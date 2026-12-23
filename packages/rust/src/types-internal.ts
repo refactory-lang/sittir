@@ -82,6 +82,8 @@ import type {
 	Literal,
 	LiteralPattern,
 	Dollar,
+	BoundByKindId,
+	LeafScalarMap,
 	TSKindId
 } from './types.js';
 export type * from './types.js';
@@ -301,6 +303,47 @@ export type TokenTreeBrace = {
 	readonly $type: TSKindId.BraceTokenTreeMacro;
 	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
 };
+
+export interface FoldFacts {
+	readonly nodes: BoundByKindId;
+	readonly scalars: LeafScalarMap;
+	readonly slots: {
+		readonly [TSKindId.ParenTokenTreeMacro]: {
+			readonly tokens: {
+				readonly texts: {};
+				readonly leaf: never;
+			};
+		};
+		readonly [TSKindId.BracketTokenTreeMacro]: {
+			readonly tokens: {
+				readonly texts: {};
+				readonly leaf: never;
+			};
+		};
+		readonly [TSKindId.BraceTokenTreeMacro]: {
+			readonly tokens: {
+				readonly texts: {};
+				readonly leaf: never;
+			};
+		};
+		readonly [TSKindId.QualifiedIdentifier]: {
+			readonly qualifier: {
+				readonly texts: {
+					readonly self: TSKindId.SelfModule;
+					readonly super: TSKindId.Super;
+					readonly crate: TSKindId.Crate;
+				};
+				readonly leaf: Identifier;
+			};
+			readonly name: {
+				readonly texts: {
+					readonly super: TSKindId.Super;
+				};
+				readonly leaf: Identifier;
+			};
+		};
+	};
+}
 
 export interface SubBuilderRowKind {
 	arrayExpression: TSKindId.ArrayExpressionList;

@@ -6,10 +6,24 @@ import type {
 	Yield,
 	Attribute,
 	Subscript,
+	IntegerHexLong,
+	IntegerHexPlain,
+	IntegerOctalLong,
+	IntegerOctalPlain,
+	IntegerBinaryLong,
+	IntegerBinaryPlain,
+	IntegerDecimalLong,
+	FloatPoint,
+	FloatLeadingPoint,
+	FloatScientific,
 	LambdaExpression,
 	Identifier,
+	IntegerDecimalImaginary,
+	IntegerDecimalPlain,
 	Pattern,
 	Expression,
+	BoundByKindId,
+	LeafScalarMap,
 	TSKindId
 } from './types.js';
 export type * from './types.js';
@@ -60,6 +74,97 @@ export type SplatPatternDictionary = {
 	readonly $type: TSKindId.MapSpreadPattern;
 	readonly pattern: () => Identifier;
 };
+
+export interface FoldFacts {
+	readonly nodes: BoundByKindId;
+	readonly scalars: LeafScalarMap;
+	readonly slots: {
+		readonly [TSKindId.DottedName]: {
+			readonly qualifier: {
+				readonly texts: {};
+				readonly leaf: never;
+			};
+			readonly name: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.SimplePattern]: {
+			readonly content: {
+				readonly texts: {
+					readonly True: TSKindId.True;
+					readonly False: TSKindId.False;
+					readonly None: TSKindId.None;
+					readonly _: TSKindId.WildcardPattern;
+				};
+				readonly leaf:
+					| IntegerDecimalImaginary
+					| IntegerDecimalPlain
+					| IntegerHexLong
+					| IntegerHexPlain
+					| IntegerOctalLong
+					| IntegerOctalPlain
+					| IntegerBinaryLong
+					| IntegerBinaryPlain
+					| IntegerDecimalLong
+					| FloatPoint
+					| FloatLeadingPoint
+					| FloatScientific;
+			};
+		};
+		readonly [TSKindId.BareTuplePattern]: {
+			readonly elements: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.SpreadPattern]: {
+			readonly pattern: {
+				readonly texts: {
+					readonly _: TSKindId.Underscore;
+				};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.MapSpreadPattern]: {
+			readonly pattern: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.LambdaExpression]: {
+			readonly parameters: {
+				readonly texts: {
+					readonly '*': TSKindId.KeywordSeparator;
+					readonly '/': TSKindId.PositionalSeparator;
+				};
+				readonly leaf: Identifier;
+			};
+			readonly body: {
+				readonly texts: {
+					readonly True: TSKindId.True;
+					readonly False: TSKindId.False;
+					readonly None: TSKindId.None;
+					readonly '...': TSKindId.Ellipsis;
+				};
+				readonly leaf:
+					| Identifier
+					| IntegerDecimalImaginary
+					| IntegerDecimalPlain
+					| IntegerHexLong
+					| IntegerHexPlain
+					| IntegerOctalLong
+					| IntegerOctalPlain
+					| IntegerBinaryLong
+					| IntegerBinaryPlain
+					| IntegerDecimalLong
+					| FloatPoint
+					| FloatLeadingPoint
+					| FloatScientific;
+			};
+		};
+	};
+}
 
 export interface SubBuilderRowKind {
 	'assignment.eq': TSKindId.AssignmentEq;

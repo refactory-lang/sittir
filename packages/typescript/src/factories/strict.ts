@@ -4,7 +4,6 @@ import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as T from '../types.js';
-
 export {
 	buildProgram,
 	buildHashBangLine,
@@ -275,7 +274,6 @@ export {
 	buildOrTypeExpression,
 	buildAndTypeExpression
 } from './raw.js';
-
 export const catchClause$seated: Seat<
 	T.CatchClause.BuildArgs,
 	ReturnType<typeof F.buildCatchClause>

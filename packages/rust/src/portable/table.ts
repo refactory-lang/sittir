@@ -299,6 +299,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 82,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -360,6 +361,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 177,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -402,6 +404,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 178,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -560,6 +563,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 243, 262, 386],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 79,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -604,6 +608,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 80,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -672,6 +677,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 237],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 81,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -781,6 +787,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 70,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -799,6 +806,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -847,6 +855,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 71,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -945,6 +954,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -985,6 +995,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 70,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -1003,6 +1014,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -1051,6 +1063,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 71,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -1155,6 +1168,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -1195,6 +1209,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 70,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -1213,6 +1228,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -1261,6 +1277,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 71,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -1330,6 +1347,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 225, 226, 227, 228, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 76,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -1373,6 +1391,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -1442,6 +1461,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -1487,6 +1507,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 66,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -1505,6 +1526,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -1548,6 +1570,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 67,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -1604,6 +1627,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -1642,6 +1666,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -2136,6 +2161,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 29,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2161,6 +2187,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 30,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -2210,6 +2237,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 31,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -2261,6 +2289,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 29,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2286,6 +2315,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 30,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -2335,6 +2365,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 31,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -2420,6 +2451,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 29,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2445,6 +2477,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 30,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -2494,6 +2527,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 31,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -2564,6 +2598,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 29,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2589,6 +2624,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 30,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -2638,6 +2674,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 31,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -2723,6 +2760,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 29,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2748,6 +2786,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 30,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -2797,6 +2836,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 31,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -2882,6 +2922,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 29,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2907,6 +2948,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 30,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -2956,6 +2998,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 31,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -3020,6 +3063,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -3187,6 +3231,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -3310,6 +3355,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 243, 262],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 13,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3343,6 +3389,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 243, 262],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 14,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3467,6 +3514,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3572,6 +3620,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 2,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -3634,6 +3683,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -3743,6 +3793,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -3921,6 +3972,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -3999,6 +4051,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -4157,6 +4210,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4262,6 +4316,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 2,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -4324,6 +4379,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -4433,6 +4489,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -4611,6 +4668,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -4689,6 +4747,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -4881,6 +4940,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4986,6 +5046,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 2,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -5048,6 +5109,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -5157,6 +5219,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -5335,6 +5398,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -5413,6 +5477,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -5590,6 +5655,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5695,6 +5761,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 2,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -5757,6 +5824,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -5866,6 +5934,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -6044,6 +6113,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -6122,6 +6192,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -6314,6 +6385,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6419,6 +6491,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 2,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -6481,6 +6554,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -6590,6 +6664,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -6768,6 +6843,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -6846,6 +6922,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -7038,6 +7115,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7143,6 +7221,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 2,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -7218,6 +7297,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -7264,6 +7344,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -7373,6 +7454,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -7551,6 +7633,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -7629,6 +7712,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -7825,6 +7909,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7931,6 +8016,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -7993,6 +8079,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -8102,6 +8189,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -8375,6 +8463,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8481,6 +8570,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -8543,6 +8633,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -8652,6 +8743,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -8959,6 +9051,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9065,6 +9158,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -9127,6 +9221,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -9236,6 +9331,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -9528,6 +9624,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9634,6 +9731,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -9696,6 +9794,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -9805,6 +9904,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -10112,6 +10212,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10218,6 +10319,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -10280,6 +10382,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -10389,6 +10492,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -10696,6 +10800,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10802,6 +10907,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -10877,6 +10983,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -10923,6 +11030,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -11032,6 +11140,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -11326,6 +11435,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 128],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 55,
 									tokens: {
 										self: 128
 									},
@@ -11352,6 +11462,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 56,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11393,6 +11504,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 128],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 55,
 									tokens: {
 										self: 128
 									},
@@ -11419,6 +11531,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 56,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11494,6 +11607,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 128],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 55,
 									tokens: {
 										self: 128
 									},
@@ -11520,6 +11634,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 56,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11580,6 +11695,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 128],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 55,
 									tokens: {
 										self: 128
 									},
@@ -11606,6 +11722,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 56,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11681,6 +11798,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 128],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 55,
 									tokens: {
 										self: 128
 									},
@@ -11707,6 +11825,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 56,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11782,6 +11901,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 128],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 55,
 									tokens: {
 										self: 128
 									},
@@ -11808,6 +11928,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 56,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11862,6 +11983,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -11946,6 +12068,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -11973,6 +12096,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 75,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12014,6 +12138,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 44,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12084,6 +12209,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 42,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12153,6 +12279,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 43,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12227,6 +12354,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 42,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12297,6 +12425,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 43,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12367,6 +12496,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 44,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12437,6 +12567,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12465,6 +12596,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -12516,6 +12648,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12544,6 +12677,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -12629,6 +12763,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12657,6 +12792,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -12727,6 +12863,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12755,6 +12892,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -12840,6 +12978,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12868,6 +13007,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -12953,6 +13093,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12981,6 +13122,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -13045,6 +13187,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -13129,6 +13272,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13157,6 +13301,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -13295,6 +13440,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13323,6 +13469,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -13494,6 +13641,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13522,6 +13670,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -13678,6 +13827,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13706,6 +13856,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -13877,6 +14028,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13905,6 +14057,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -14076,6 +14229,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14104,6 +14258,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -14168,6 +14323,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -14338,6 +14494,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14366,6 +14523,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -14461,6 +14619,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14489,6 +14648,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -14617,6 +14777,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14645,6 +14806,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -14758,6 +14920,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14786,6 +14949,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -14914,6 +15078,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14942,6 +15107,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -15070,6 +15236,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15098,6 +15265,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -15162,6 +15330,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -15289,6 +15458,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 39,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15314,6 +15484,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 40,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -15403,6 +15574,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 41,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -15466,6 +15638,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 39,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15491,6 +15664,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 40,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -15614,6 +15788,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 41,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -15711,6 +15886,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 39,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15736,6 +15912,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 40,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -15844,6 +16021,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 41,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -15926,6 +16104,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 39,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15951,6 +16130,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 40,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -16074,6 +16254,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 41,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -16171,6 +16352,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 39,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16196,6 +16378,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 40,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -16319,6 +16502,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 41,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -16416,6 +16600,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 39,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16441,6 +16626,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 40,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -16516,6 +16702,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -16627,6 +16814,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 41,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -16702,6 +16890,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -16804,6 +16993,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16909,6 +17099,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -17036,6 +17227,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -17144,6 +17336,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -17254,6 +17447,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -17332,6 +17526,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -17514,6 +17709,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17619,6 +17815,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -17748,6 +17945,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -17857,6 +18055,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -17968,6 +18167,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -18046,6 +18246,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -18238,6 +18439,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18343,6 +18545,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -18472,6 +18675,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -18581,6 +18785,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -18692,6 +18897,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -18770,6 +18976,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -18947,6 +19154,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19052,6 +19260,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -19181,6 +19390,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -19290,6 +19500,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -19401,6 +19612,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -19479,6 +19691,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -19671,6 +19884,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19776,6 +19990,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -19905,6 +20120,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -20014,6 +20230,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -20125,6 +20342,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -20203,6 +20421,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -20395,6 +20614,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20500,6 +20720,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -20642,6 +20863,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -20688,6 +20910,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -20797,6 +21020,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -20908,6 +21132,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -20986,6 +21211,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -21182,6 +21408,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21288,6 +21515,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -21350,6 +21578,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -21459,6 +21688,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -21732,6 +21962,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21838,6 +22069,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -21900,6 +22132,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -22009,6 +22242,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -22316,6 +22550,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22422,6 +22657,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -22484,6 +22720,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -22593,6 +22830,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -22885,6 +23123,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22991,6 +23230,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -23053,6 +23293,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -23162,6 +23403,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -23469,6 +23711,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23575,6 +23818,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -23637,6 +23881,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -23746,6 +23991,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -24053,6 +24299,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24159,6 +24406,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -24234,6 +24482,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -24280,6 +24529,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -24389,6 +24639,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -24700,6 +24951,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24806,6 +25058,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -24868,6 +25121,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -24977,6 +25231,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -25250,6 +25505,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25356,6 +25612,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -25418,6 +25675,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -25527,6 +25785,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -25834,6 +26093,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25940,6 +26200,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -26002,6 +26263,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -26111,6 +26373,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -26403,6 +26666,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26509,6 +26773,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -26571,6 +26836,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -26680,6 +26946,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -26987,6 +27254,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27093,6 +27361,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -27155,6 +27424,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -27264,6 +27534,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -27571,6 +27842,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27677,6 +27949,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -27752,6 +28025,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -27798,6 +28072,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -27907,6 +28182,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -28218,6 +28494,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28323,6 +28600,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -28452,6 +28730,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -28561,6 +28840,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -28672,6 +28952,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -28750,6 +29031,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -28908,6 +29190,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29013,6 +29296,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -29142,6 +29426,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -29251,6 +29536,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -29362,6 +29648,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -29440,6 +29727,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -29632,6 +29920,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29737,6 +30026,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -29866,6 +30156,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -29975,6 +30266,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -30086,6 +30378,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -30164,6 +30457,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -30341,6 +30635,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30446,6 +30741,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -30575,6 +30871,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -30684,6 +30981,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -30795,6 +31093,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -30873,6 +31172,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -31065,6 +31365,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31170,6 +31471,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -31299,6 +31601,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -31408,6 +31711,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -31519,6 +31823,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -31597,6 +31902,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -31789,6 +32095,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31894,6 +32201,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -32036,6 +32344,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -32082,6 +32391,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -32191,6 +32501,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -32302,6 +32613,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -32380,6 +32692,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -32559,6 +32872,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 27,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32595,6 +32909,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 28,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32872,6 +33187,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 27,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32942,6 +33258,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 28,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33086,6 +33403,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 27,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33141,6 +33459,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 28,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33270,6 +33589,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 27,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33340,6 +33660,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 28,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33484,6 +33805,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 27,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33554,6 +33876,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 28,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33698,6 +34021,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 27,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33752,6 +34076,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -33831,6 +34156,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 28,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33954,6 +34280,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -34041,6 +34368,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 47,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -34122,6 +34450,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 49,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -34140,6 +34469,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -34197,6 +34527,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 46,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -34232,6 +34563,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 45,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -34317,6 +34649,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 47,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -34460,6 +34793,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 48,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -34522,6 +34856,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 20,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34753,6 +35088,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 20,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35018,6 +35354,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 20,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35268,6 +35605,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 20,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35533,6 +35871,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 20,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35798,6 +36137,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 20,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36013,6 +36353,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -36126,6 +36467,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 15,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36237,6 +36579,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -36419,6 +36762,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 15,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36530,6 +36874,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -36746,6 +37091,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 15,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36857,6 +37203,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -37058,6 +37405,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 15,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37169,6 +37517,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -37385,6 +37734,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 15,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37496,6 +37846,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -37712,6 +38063,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 15,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37823,6 +38175,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -37974,6 +38327,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -38102,6 +38456,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 19,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38218,6 +38573,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38447,6 +38803,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 18,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38633,6 +38990,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38897,6 +39255,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39146,6 +39505,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39410,6 +39770,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39674,6 +40035,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39889,6 +40251,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -40001,6 +40364,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 18,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40183,6 +40547,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 18,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40399,6 +40764,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 18,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40600,6 +40966,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 18,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40816,6 +41183,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 18,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41032,6 +41400,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 18,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41199,6 +41568,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -41311,6 +41681,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 19,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41432,6 +41803,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 19,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41587,6 +41959,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 19,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41727,6 +42100,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 19,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41882,6 +42256,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 19,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42037,6 +42412,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 19,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42171,6 +42547,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -42255,6 +42632,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 24,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42360,6 +42738,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 25,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -42479,6 +42858,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 26,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42590,6 +42970,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -42687,6 +43068,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 24,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42792,6 +43174,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 25,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -42945,6 +43328,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 24,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43050,6 +43434,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 25,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -43188,6 +43573,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 24,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43293,6 +43679,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 25,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -43446,6 +43833,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 24,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43551,6 +43939,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 25,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -43704,6 +44093,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 24,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43809,6 +44199,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 25,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -43884,6 +44275,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -44025,6 +44417,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44255,6 +44648,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44519,6 +44913,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44768,6 +45163,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45032,6 +45428,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45296,6 +45693,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45511,6 +45909,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -45623,6 +46022,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 50,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45654,6 +46054,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -45708,6 +46109,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 51,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -45796,6 +46198,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -45865,6 +46268,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 52,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45890,6 +46294,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 53,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -45937,6 +46342,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 54,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45984,6 +46390,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 36,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46009,6 +46416,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 37,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -46058,6 +46466,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 38,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -46141,6 +46550,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 32,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -46159,6 +46569,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -46201,6 +46612,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 34,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -46250,6 +46662,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 35,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -46338,6 +46751,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 36,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46363,6 +46777,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 37,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -46412,6 +46827,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 38,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -46527,6 +46943,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 36,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46552,6 +46969,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 37,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -46601,6 +47019,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 38,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -46701,6 +47120,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 36,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46726,6 +47146,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 37,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -46775,6 +47196,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 38,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -46890,6 +47312,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 36,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46915,6 +47338,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 37,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -46964,6 +47388,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 38,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -47079,6 +47504,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 36,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47104,6 +47530,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 37,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -47153,6 +47580,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 38,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -47217,6 +47645,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -47364,6 +47793,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 83,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -47498,6 +47928,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 65,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -47550,6 +47981,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -47644,6 +48076,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -47718,6 +48151,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 87,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -47797,6 +48231,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 86,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47861,6 +48296,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 141, 142, 143, 144, 328],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47891,6 +48327,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -47946,6 +48383,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 152,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -48004,6 +48442,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -48067,6 +48506,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 88,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48125,6 +48565,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 89,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -48192,6 +48633,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 104,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48229,6 +48671,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 105,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48289,6 +48732,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 102,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48326,6 +48770,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 103,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48391,6 +48836,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 102,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48428,6 +48874,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 103,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48493,6 +48940,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 102,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48530,6 +48978,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 103,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48595,6 +49044,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 102,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48632,6 +49082,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 103,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48697,6 +49148,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 102,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48734,6 +49186,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 103,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48799,6 +49252,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 102,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48836,6 +49290,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 103,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48901,6 +49356,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 102,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -48938,6 +49394,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 103,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49003,6 +49460,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 102,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49040,6 +49498,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 103,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49105,6 +49564,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 102,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49142,6 +49602,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 103,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49207,6 +49668,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 102,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49244,6 +49706,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 103,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49309,6 +49772,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 112,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49369,6 +49833,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49406,6 +49871,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49471,6 +49937,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49508,6 +49975,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49573,6 +50041,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49610,6 +50079,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49675,6 +50145,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49712,6 +50183,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49777,6 +50249,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49814,6 +50287,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49879,6 +50353,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49916,6 +50391,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -49981,6 +50457,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50018,6 +50495,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50083,6 +50561,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50120,6 +50599,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50185,6 +50665,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50222,6 +50703,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50287,6 +50769,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50324,6 +50807,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50389,6 +50873,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50426,6 +50911,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50491,6 +50977,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50528,6 +51015,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50593,6 +51081,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50630,6 +51119,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50695,6 +51185,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50732,6 +51223,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50797,6 +51289,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50834,6 +51327,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50899,6 +51393,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -50936,6 +51431,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -51001,6 +51497,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -51038,6 +51535,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -51103,6 +51601,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -51140,6 +51639,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -51205,6 +51705,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 91,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -51268,6 +51769,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 82,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -51320,6 +51822,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 92,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51406,6 +51909,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 260],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 93,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51511,6 +52015,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 82,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -51691,6 +52196,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 82,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -51828,6 +52334,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 118,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -51863,6 +52370,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 119,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -51936,6 +52444,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 122,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -51994,6 +52503,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 123,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -52031,6 +52541,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 124,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -52082,6 +52593,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 244, 261],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 125,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52167,6 +52679,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 121,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -52225,6 +52738,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 260, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 92,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52338,6 +52852,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 111,
 									tokens: {
 										'()': 278,
 										_: 136,
@@ -52410,6 +52925,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -52490,6 +53006,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -52626,6 +53143,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 110,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -52700,6 +53218,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -52778,6 +53297,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -52882,6 +53402,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 106,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -52914,6 +53435,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 141, 142, 143, 144, 328],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 107,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52963,6 +53485,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 120,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53019,6 +53542,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 101,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53088,6 +53612,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 116,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53139,6 +53664,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 117,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53208,6 +53734,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 116,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53259,6 +53786,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 117,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53310,6 +53838,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 114,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53347,6 +53876,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 115,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53412,6 +53942,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 114,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53449,6 +53980,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 115,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53514,6 +54046,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 114,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53551,6 +54084,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 115,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53616,6 +54150,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 98,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53671,6 +54206,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 100,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53734,6 +54270,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 99,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53797,6 +54334,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 97,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53862,6 +54400,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 108,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53899,6 +54438,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 109,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -53959,6 +54499,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 96,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -54024,6 +54565,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 96,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -54089,6 +54631,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 96,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -54167,6 +54710,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 113,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -54266,6 +54810,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -54453,6 +54998,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 176,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54494,6 +55040,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 175,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54536,6 +55083,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 236, 244, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 126,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -54563,6 +55111,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 127,
 									tokens: {
 										super: 129
 									},
@@ -54700,6 +55249,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 236, 244, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 173,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -54727,6 +55277,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 174,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54772,6 +55323,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 236, 243, 244, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 171,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -54799,6 +55351,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 172,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56006,6 +56559,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -56149,6 +56703,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -56291,6 +56846,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -56438,6 +56994,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -56580,6 +57137,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -56722,6 +57280,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -57559,6 +58118,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -57731,6 +58291,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -57908,6 +58469,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -58080,6 +58642,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -58257,6 +58820,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -58429,6 +58993,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -58606,6 +59171,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -58753,6 +59319,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -58899,6 +59466,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -59045,6 +59613,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -59192,6 +59761,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -59338,6 +59908,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -59489,6 +60060,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -59630,6 +60202,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -59776,6 +60349,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -59917,6 +60491,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -60063,6 +60638,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -60204,6 +60780,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										'!': 30,
 										'!=': 84,
@@ -60532,6 +61109,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -60601,6 +61179,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 141,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60628,6 +61207,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 142,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -60693,6 +61273,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 144,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60720,6 +61301,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 145,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -60774,6 +61356,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 146,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60800,6 +61383,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 147,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -60872,6 +61456,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 135,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60937,6 +61522,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 133,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60963,6 +61549,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 134,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -60981,6 +61568,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -61078,6 +61666,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 136,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -61131,6 +61720,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 244, 261],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 130,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61199,6 +61789,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 244, 260],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 131,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61231,6 +61822,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 132,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -61256,6 +61848,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -61317,6 +61910,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 260],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 149,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61384,6 +61978,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 132,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -61409,6 +62004,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -61475,6 +62071,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 128,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -61500,6 +62097,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -61556,6 +62154,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 260],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 148,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61634,6 +62233,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 129,
 									tokens: {
 										_: 440
 									},
@@ -61651,6 +62251,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -61711,6 +62312,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 139,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -61766,6 +62368,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 139,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -61816,6 +62419,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 140,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -61875,6 +62479,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 137,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -61911,6 +62516,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 138,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -61975,6 +62581,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 140,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -62034,6 +62641,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 137,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -62070,6 +62678,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 138,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -62134,6 +62743,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 137,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -62170,6 +62780,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 138,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -62234,6 +62845,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 143,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -62332,6 +62944,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -62410,6 +63023,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -62512,6 +63126,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -62586,6 +63201,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -62663,6 +63279,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -62741,6 +63358,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -62834,6 +63452,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -62912,6 +63531,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -62989,6 +63609,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -63067,6 +63688,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -63160,6 +63782,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -63238,6 +63861,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -63315,6 +63939,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -63393,6 +64018,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -63462,6 +64088,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 64,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -63556,6 +64183,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 57,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -63619,6 +64247,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -63697,6 +64326,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -63770,6 +64400,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 225, 226, 227, 228, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 63,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -63816,6 +64447,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 225, 226, 227, 228, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 63,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -63896,6 +64528,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 225, 226, 227, 228, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 63,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -63961,6 +64594,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 225, 226, 227, 228, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 63,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -64041,6 +64675,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 225, 226, 227, 228, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 63,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -64121,6 +64756,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 225, 226, 227, 228, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 63,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -64180,6 +64816,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 260, 495],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 495,
@@ -64312,6 +64949,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -64390,6 +65028,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -64457,6 +65096,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 59,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -64475,6 +65115,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'..': 318,
 										_: 440
@@ -64518,6 +65159,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 60,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -64581,6 +65223,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -64659,6 +65302,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -64732,6 +65376,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 58,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -64795,6 +65440,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -64873,6 +65519,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -64929,6 +65576,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 62,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -65020,6 +65668,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 61,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -65072,6 +65721,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 216, 217, 237, 243, 246, 262, 386, 437],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 165,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65120,6 +65770,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 216, 217, 237, 243, 246, 262, 386, 437],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 166,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65168,6 +65819,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 216, 217, 237, 243, 246, 262, 386, 437],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 167,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65210,6 +65862,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 260],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 168,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65270,6 +65923,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 158,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -65335,6 +65989,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 156,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -65383,6 +66038,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 157,
 									tokens: {
 										'()': 278,
 										self: 128
@@ -65443,6 +66099,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 159,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -65506,6 +66163,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 262],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 162,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65532,6 +66190,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 163,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -65594,6 +66253,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -65788,6 +66448,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 164,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -65850,6 +66511,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -65964,6 +66626,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 262],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 150,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66038,6 +66701,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 260],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 151,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66112,6 +66776,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 243, 245, 262, 386],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 161,
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66160,6 +66825,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 160,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -66285,6 +66951,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 153,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -66366,6 +67033,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 155,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -66430,6 +67098,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 154,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -66944,6 +67613,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 169,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -66991,6 +67661,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 170,
 									tokens: {
 										'!': 251,
 										'()': 241,
@@ -67161,5 +67832,1018 @@ export const build: PortableBuildTable = {
 		'410': [413],
 		'411': [414],
 		'412': [415]
-	}
+	},
+	wordSites: [
+		{
+			site: 'ExpressionStatementWithSemi.expression',
+			words: 0
+		},
+		{
+			site: 'FunctionItem.name',
+			words: 0
+		},
+		{
+			site: 'FunctionItem.returnType',
+			words: 0
+		},
+		{
+			site: 'AttributedParameter.content',
+			words: 1
+		},
+		{
+			site: 'Block.trailingExpression',
+			words: 0
+		},
+		{
+			site: 'VisibilityModifierPubScopeInPath.path',
+			words: 2
+		},
+		{
+			site: 'FunctionSignatureItem.name',
+			words: 0
+		},
+		{
+			site: 'FunctionSignatureItem.returnType',
+			words: 0
+		},
+		{
+			site: 'SignatureMethodDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'SignatureMethodDeclaration.returnType',
+			words: 0
+		},
+		{
+			site: 'MethodDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'MethodDeclaration.returnType',
+			words: 0
+		},
+		{
+			site: 'ImplItem.type',
+			words: 0
+		},
+		{
+			site: 'ImplItemPositiveClause.trait',
+			words: 0
+		},
+		{
+			site: 'ImplItemNegativeClause.trait',
+			words: 0
+		},
+		{
+			site: 'TraitItem.name',
+			words: 0
+		},
+		{
+			site: 'TraitBounds.bounds',
+			words: 0
+		},
+		{
+			site: 'StructItemBrace.name',
+			words: 0
+		},
+		{
+			site: 'StructItemTuple.name',
+			words: 0
+		},
+		{
+			site: 'StructItemUnit.name',
+			words: 0
+		},
+		{
+			site: 'EnumItem.name',
+			words: 0
+		},
+		{
+			site: 'EnumVariant.name',
+			words: 0
+		},
+		{
+			site: 'EnumVariant.value',
+			words: 0
+		},
+		{
+			site: 'UnionItem.name',
+			words: 0
+		},
+		{
+			site: 'TypeItem.name',
+			words: 0
+		},
+		{
+			site: 'TypeItem.value',
+			words: 0
+		},
+		{
+			site: 'AssociatedType.name',
+			words: 0
+		},
+		{
+			site: 'ModItemExternal.name',
+			words: 0
+		},
+		{
+			site: 'ModItemInline.name',
+			words: 0
+		},
+		{
+			site: 'ConstItem.name',
+			words: 0
+		},
+		{
+			site: 'ConstItem.type',
+			words: 0
+		},
+		{
+			site: 'ConstItem.value',
+			words: 0
+		},
+		{
+			site: 'LetDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'OrPatternPrefix.pattern',
+			words: 0
+		},
+		{
+			site: 'LetDeclaration.type',
+			words: 0
+		},
+		{
+			site: 'LetDeclaration.value',
+			words: 0
+		},
+		{
+			site: 'StaticItem.name',
+			words: 0
+		},
+		{
+			site: 'StaticItem.type',
+			words: 0
+		},
+		{
+			site: 'StaticItem.value',
+			words: 0
+		},
+		{
+			site: 'FieldDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'FieldDeclaration.type',
+			words: 0
+		},
+		{
+			site: 'AttributedOrderedField.type',
+			words: 0
+		},
+		{
+			site: 'MacroDefinitionBrace.name',
+			words: 0
+		},
+		{
+			site: 'MacroDefinitionBracket.name',
+			words: 0
+		},
+		{
+			site: 'MacroDefinitionParen.name',
+			words: 0
+		},
+		{
+			site: 'Parameter.type',
+			words: 0
+		},
+		{
+			site: 'Parameter.name',
+			words: 0
+		},
+		{
+			site: 'ReceiverParameterDeclaration.type',
+			words: 0
+		},
+		{
+			site: 'VariadicParameter.pattern',
+			words: 0
+		},
+		{
+			site: 'ClosureParameter.content',
+			words: 0
+		},
+		{
+			site: 'TypeParameter.name',
+			words: 0
+		},
+		{
+			site: 'TypeParameter.default',
+			words: 0
+		},
+		{
+			site: 'ConstParameter.name',
+			words: 0
+		},
+		{
+			site: 'ConstParameter.type',
+			words: 0
+		},
+		{
+			site: 'ConstParameter.default',
+			words: 0
+		},
+		{
+			site: 'ExternCrateDeclaration.module',
+			words: 3
+		},
+		{
+			site: 'ExternCrateDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'IfExpression.condition',
+			words: 0
+		},
+		{
+			site: 'WhileExpression.condition',
+			words: 0
+		},
+		{
+			site: 'ForExpression.target',
+			words: 0
+		},
+		{
+			site: 'ForExpression.iterable',
+			words: 0
+		},
+		{
+			site: 'ReturnExpression.expression',
+			words: 0
+		},
+		{
+			site: 'MatchExpression.subject',
+			words: 0
+		},
+		{
+			site: 'UseDeclaration.argument',
+			words: 2
+		},
+		{
+			site: 'BreakExpression.expression',
+			words: 0
+		},
+		{
+			site: 'WherePredicateTypeBound.bounded',
+			words: 0
+		},
+		{
+			site: 'LetCondition.pattern',
+			words: 0
+		},
+		{
+			site: 'LetCondition.value',
+			words: 0
+		},
+		{
+			site: 'LetChain.left',
+			words: 0
+		},
+		{
+			site: 'LetChain.rights',
+			words: 0
+		},
+		{
+			site: 'MatchPattern.pattern',
+			words: 0
+		},
+		{
+			site: 'MatchPattern.condition',
+			words: 0
+		},
+		{
+			site: 'MatchArmWithComma.body',
+			words: 0
+		},
+		{
+			site: 'LastMatchArm.body',
+			words: 0
+		},
+		{
+			site: 'UseAsClause.path',
+			words: 2
+		},
+		{
+			site: 'UseAsClause.name',
+			words: 0
+		},
+		{
+			site: 'UseClauses.items',
+			words: 2
+		},
+		{
+			site: 'ScopedUseList.path',
+			words: 2
+		},
+		{
+			site: 'UseWildcardGroup.path',
+			words: 2
+		},
+		{
+			site: 'HigherRankedTraitBound.type',
+			words: 0
+		},
+		{
+			site: 'RemovedTraitBound.type',
+			words: 0
+		},
+		{
+			site: 'UseBoundsElements.items',
+			words: 0
+		},
+		{
+			site: 'Argument.expression',
+			words: 0
+		},
+		{
+			site: 'AttributedElement.expression',
+			words: 0
+		},
+		{
+			site: 'FieldInitializer.name',
+			words: 0
+		},
+		{
+			site: 'FieldInitializer.value',
+			words: 0
+		},
+		{
+			site: 'ShorthandFieldInitializer.name',
+			words: 0
+		},
+		{
+			site: 'BaseFieldInitializer.value',
+			words: 0
+		},
+		{
+			site: 'TypeBinding.associatedType',
+			words: 0
+		},
+		{
+			site: 'TypeBinding.type',
+			words: 0
+		},
+		{
+			site: 'NonSpecialToken.content',
+			words: 4
+		},
+		{
+			site: 'CallExpression.function',
+			words: 3
+		},
+		{
+			site: 'GenericFunction.function',
+			words: 0
+		},
+		{
+			site: 'MacroInvocation.callee',
+			words: 0
+		},
+		{
+			site: 'BinaryExpression.left',
+			words: 0
+		},
+		{
+			site: 'BinaryExpression.right',
+			words: 0
+		},
+		{
+			site: 'UnaryExpression.argument',
+			words: 0
+		},
+		{
+			site: 'ReferenceExpressionBare.argument',
+			words: 0
+		},
+		{
+			site: 'ReferenceExpressionMut.argument',
+			words: 0
+		},
+		{
+			site: 'ReferenceExpressionRawConst.argument',
+			words: 0
+		},
+		{
+			site: 'ReferenceExpressionRawMut.argument',
+			words: 0
+		},
+		{
+			site: 'TryExpression.argument',
+			words: 0
+		},
+		{
+			site: 'CompoundAssignmentExpr.left',
+			words: 0
+		},
+		{
+			site: 'CompoundAssignmentExpr.right',
+			words: 0
+		},
+		{
+			site: 'AssignmentExpression.left',
+			words: 0
+		},
+		{
+			site: 'AssignmentExpression.right',
+			words: 0
+		},
+		{
+			site: 'FieldExpression.object',
+			words: 0
+		},
+		{
+			site: 'FieldExpression.property',
+			words: 0
+		},
+		{
+			site: 'IndexExpression.object',
+			words: 0
+		},
+		{
+			site: 'IndexExpression.index',
+			words: 0
+		},
+		{
+			site: 'ClosureExpressionBlock.returnType',
+			words: 0
+		},
+		{
+			site: 'ClosureExpressionExpr.body',
+			words: 1
+		},
+		{
+			site: 'AwaitExpression.expression',
+			words: 0
+		},
+		{
+			site: 'YieldExpression.expression',
+			words: 0
+		},
+		{
+			site: 'RangeExpressionBounded.start',
+			words: 0
+		},
+		{
+			site: 'RangeExpressionBounded.end',
+			words: 0
+		},
+		{
+			site: 'RangeExpressionLowerBounded.start',
+			words: 0
+		},
+		{
+			site: 'RangeExpressionUpperBounded.end',
+			words: 0
+		},
+		{
+			site: 'TypeCastExpression.expression',
+			words: 0
+		},
+		{
+			site: 'TypeCastExpression.type',
+			words: 0
+		},
+		{
+			site: 'ParenthesizedExpression.expression',
+			words: 0
+		},
+		{
+			site: 'TupleExpressionElements.items',
+			words: 0
+		},
+		{
+			site: 'ArrayExpressionListElements.items',
+			words: 0
+		},
+		{
+			site: 'ArrayExpressionRepeat.element',
+			words: 0
+		},
+		{
+			site: 'ArrayExpressionRepeat.length',
+			words: 0
+		},
+		{
+			site: 'StructExpression.type',
+			words: 0
+		},
+		{
+			site: 'ScopedIdentifier.qualifier',
+			words: 2
+		},
+		{
+			site: 'ScopedIdentifier.name',
+			words: 5
+		},
+		{
+			site: 'TuplePatternElements.items',
+			words: 0
+		},
+		{
+			site: 'ParenthesizedPattern.pattern',
+			words: 0
+		},
+		{
+			site: 'StructPattern.type',
+			words: 0
+		},
+		{
+			site: 'TupleStructPattern.type',
+			words: 0
+		},
+		{
+			site: 'Patterns.items',
+			words: 0
+		},
+		{
+			site: 'FieldPatternNamed.member',
+			words: 0
+		},
+		{
+			site: 'FieldPatternNamed.pattern',
+			words: 0
+		},
+		{
+			site: 'FieldPatternShorthand.member',
+			words: 0
+		},
+		{
+			site: 'OrPatternElements.items',
+			words: 0
+		},
+		{
+			site: 'RangePatternBounded.start',
+			words: 2
+		},
+		{
+			site: 'RangePatternBounded.end',
+			words: 2
+		},
+		{
+			site: 'RangePatternLowerBounded.start',
+			words: 2
+		},
+		{
+			site: 'RangePatternUpperBounded.end',
+			words: 2
+		},
+		{
+			site: 'RefPattern.name',
+			words: 0
+		},
+		{
+			site: 'RefPattern.pattern',
+			words: 0
+		},
+		{
+			site: 'ReferencePattern.pattern',
+			words: 0
+		},
+		{
+			site: 'MutPattern.name',
+			words: 0
+		},
+		{
+			site: 'MutPattern.pattern',
+			words: 0
+		},
+		{
+			site: 'CapturedPattern.name',
+			words: 0
+		},
+		{
+			site: 'CapturedPattern.pattern',
+			words: 0
+		},
+		{
+			site: 'GenericPattern.type',
+			words: 0
+		},
+		{
+			site: 'MacroPattern.callee',
+			words: 0
+		},
+		{
+			site: 'GenericType.type',
+			words: 0
+		},
+		{
+			site: 'GenericTypeWithTurbofish.type',
+			words: 0
+		},
+		{
+			site: 'TypeArgument.content',
+			words: 0
+		},
+		{
+			site: 'ReferenceType.type',
+			words: 0
+		},
+		{
+			site: 'PointerTypeConst.type',
+			words: 0
+		},
+		{
+			site: 'PointerTypeMut.type',
+			words: 0
+		},
+		{
+			site: 'ArrayType.element',
+			words: 0
+		},
+		{
+			site: 'ArrayType.length',
+			words: 0
+		},
+		{
+			site: 'SliceType.element',
+			words: 0
+		},
+		{
+			site: 'TupleTypeElements.items',
+			words: 0
+		},
+		{
+			site: 'ParenthesizedType.type',
+			words: 0
+		},
+		{
+			site: 'ParenthesizedTraitBound.type',
+			words: 0
+		},
+		{
+			site: 'FunctionTypeTraitForm.trait',
+			words: 0
+		},
+		{
+			site: 'FunctionTypeTraitForm.returnType',
+			words: 0
+		},
+		{
+			site: 'FunctionTypeFnForm.returnType',
+			words: 0
+		},
+		{
+			site: 'AbstractTypeElements.items',
+			words: 0
+		},
+		{
+			site: 'DynamicTypeElements.items',
+			words: 0
+		},
+		{
+			site: 'BoundedTypeElements.items',
+			words: 0
+		},
+		{
+			site: 'MacroType.callee',
+			words: 0
+		},
+		{
+			site: 'BracketedType.type',
+			words: 0
+		},
+		{
+			site: 'BracketedType.trait',
+			words: 0
+		},
+		{
+			site: 'ScopedTypeIdentifier.qualifier',
+			words: 2
+		},
+		{
+			site: 'ScopedTypeIdentifier.name',
+			words: 0
+		},
+		{
+			site: 'ScopedTypeIdentifierInExpressionPosition.qualifier',
+			words: 2
+		},
+		{
+			site: 'ScopedTypeIdentifierInExpressionPosition.name',
+			words: 0
+		},
+		{
+			site: 'Lifetime.name',
+			words: 6
+		},
+		{
+			site: 'Label.name',
+			words: 0
+		},
+		{
+			site: 'Attribute.path',
+			words: 7
+		},
+		{
+			site: 'AttributeInput.value',
+			words: 0
+		}
+	],
+	slotWords: [
+		{
+			as: 'is a reserved word',
+			break: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			crate: 'is a reserved word',
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extern: 'is a reserved word',
+			false: 'is a reserved word',
+			fn: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			impl: 'is a reserved word',
+			in: 'is a reserved word',
+			let: 'is a reserved word',
+			loop: 'is a reserved word',
+			match: 'is a reserved word',
+			mod: 'is a reserved word',
+			move: 'is a reserved word',
+			mut: 'is a reserved word',
+			pub: 'is a reserved word',
+			ref: 'is a reserved word',
+			return: 'is a reserved word',
+			self: 'is a reserved word',
+			static: 'is a reserved word',
+			struct: 'is a reserved word',
+			super: 'is a reserved word',
+			trait: 'is a reserved word',
+			true: 'is a reserved word',
+			type: 'is a reserved word',
+			unsafe: 'is a reserved word',
+			use: 'is a reserved word',
+			where: 'is a reserved word',
+			while: 'is a reserved word',
+			yield: 'is a reserved word'
+		},
+		{
+			as: 'is a reserved word',
+			break: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			crate: 'is a reserved word',
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extern: 'is a reserved word',
+			false: 'is a reserved word',
+			fn: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			impl: 'is a reserved word',
+			in: 'is a reserved word',
+			let: 'is a reserved word',
+			loop: 'is a reserved word',
+			match: 'is a reserved word',
+			mod: 'is a reserved word',
+			move: 'is a reserved word',
+			mut: 'is a reserved word',
+			pub: 'is a reserved word',
+			ref: 'is a reserved word',
+			return: 'is a reserved word',
+			self: 'is a reserved word',
+			static: 'is a reserved word',
+			struct: 'is a reserved word',
+			super: 'is a reserved word',
+			trait: 'is a reserved word',
+			true: 'is a reserved word',
+			type: 'is a reserved word',
+			unsafe: 'is a reserved word',
+			use: 'is a reserved word',
+			where: 'is a reserved word',
+			while: 'is a reserved word',
+			yield: 'is a reserved word',
+			_: 136
+		},
+		{
+			as: 'is a reserved word',
+			break: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			crate: 130,
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extern: 'is a reserved word',
+			false: 'is a reserved word',
+			fn: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			impl: 'is a reserved word',
+			in: 'is a reserved word',
+			let: 'is a reserved word',
+			loop: 'is a reserved word',
+			match: 'is a reserved word',
+			mod: 'is a reserved word',
+			move: 'is a reserved word',
+			mut: 'is a reserved word',
+			pub: 'is a reserved word',
+			ref: 'is a reserved word',
+			return: 'is a reserved word',
+			self: 495,
+			static: 'is a reserved word',
+			struct: 'is a reserved word',
+			super: 129,
+			trait: 'is a reserved word',
+			true: 'is a reserved word',
+			type: 'is a reserved word',
+			unsafe: 'is a reserved word',
+			use: 'is a reserved word',
+			where: 'is a reserved word',
+			while: 'is a reserved word',
+			yield: 'is a reserved word'
+		},
+		{
+			as: 'is a reserved word',
+			break: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			crate: 'is a reserved word',
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extern: 'is a reserved word',
+			false: 'is a reserved word',
+			fn: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			impl: 'is a reserved word',
+			in: 'is a reserved word',
+			let: 'is a reserved word',
+			loop: 'is a reserved word',
+			match: 'is a reserved word',
+			mod: 'is a reserved word',
+			move: 'is a reserved word',
+			mut: 'is a reserved word',
+			pub: 'is a reserved word',
+			ref: 'is a reserved word',
+			return: 'is a reserved word',
+			self: 128,
+			static: 'is a reserved word',
+			struct: 'is a reserved word',
+			super: 'is a reserved word',
+			trait: 'is a reserved word',
+			true: 'is a reserved word',
+			type: 'is a reserved word',
+			unsafe: 'is a reserved word',
+			use: 'is a reserved word',
+			where: 'is a reserved word',
+			while: 'is a reserved word',
+			yield: 'is a reserved word'
+		},
+		{
+			mut: 60,
+			self: 128,
+			super: 129,
+			crate: 130,
+			_: 136,
+			as: 50,
+			async: 114,
+			await: 113,
+			break: 110,
+			const: 37,
+			continue: 111,
+			default: 54,
+			enum: 35,
+			fn: 40,
+			for: 44,
+			gen: 55,
+			if: 104,
+			impl: 42,
+			let: 47,
+			loop: 108,
+			match: 106,
+			mod: 138,
+			pub: 139,
+			return: 101,
+			static: 53,
+			struct: 140,
+			trait: 43,
+			type: 38,
+			union: 34,
+			unsafe: 31,
+			use: 48,
+			where: 41,
+			while: 107
+		},
+		{
+			as: 'is a reserved word',
+			break: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			crate: 'is a reserved word',
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extern: 'is a reserved word',
+			false: 'is a reserved word',
+			fn: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			impl: 'is a reserved word',
+			in: 'is a reserved word',
+			let: 'is a reserved word',
+			loop: 'is a reserved word',
+			match: 'is a reserved word',
+			mod: 'is a reserved word',
+			move: 'is a reserved word',
+			mut: 'is a reserved word',
+			pub: 'is a reserved word',
+			ref: 'is a reserved word',
+			return: 'is a reserved word',
+			self: 'is a reserved word',
+			static: 'is a reserved word',
+			struct: 'is a reserved word',
+			super: 129,
+			trait: 'is a reserved word',
+			true: 'is a reserved word',
+			type: 'is a reserved word',
+			unsafe: 'is a reserved word',
+			use: 'is a reserved word',
+			where: 'is a reserved word',
+			while: 'is a reserved word',
+			yield: 'is a reserved word'
+		},
+		{
+			as: 'is a reserved word',
+			break: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			crate: 'is a reserved word',
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extern: 'is a reserved word',
+			false: 'is a reserved word',
+			fn: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			impl: 'is a reserved word',
+			in: 'is a reserved word',
+			let: 'is a reserved word',
+			loop: 'is a reserved word',
+			match: 'is a reserved word',
+			mod: 'is a reserved word',
+			move: 'is a reserved word',
+			mut: 'is a reserved word',
+			pub: 'is a reserved word',
+			ref: 'is a reserved word',
+			return: 'is a reserved word',
+			self: 'is a reserved word',
+			struct: 'is a reserved word',
+			super: 'is a reserved word',
+			trait: 'is a reserved word',
+			true: 'is a reserved word',
+			type: 'is a reserved word',
+			unsafe: 'is a reserved word',
+			use: 'is a reserved word',
+			where: 'is a reserved word',
+			while: 'is a reserved word',
+			yield: 'is a reserved word'
+		},
+		{
+			as: 'is a reserved word',
+			break: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			crate: 130,
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extern: 'is a reserved word',
+			false: 'is a reserved word',
+			fn: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			impl: 'is a reserved word',
+			in: 'is a reserved word',
+			let: 'is a reserved word',
+			loop: 'is a reserved word',
+			match: 'is a reserved word',
+			mod: 'is a reserved word',
+			move: 'is a reserved word',
+			mut: 'is a reserved word',
+			pub: 'is a reserved word',
+			ref: 'is a reserved word',
+			return: 'is a reserved word',
+			self: 495,
+			static: 'is a reserved word',
+			struct: 'is a reserved word',
+			super: 129,
+			trait: 'is a reserved word',
+			true: 'is a reserved word',
+			type: 'is a reserved word',
+			use: 'is a reserved word',
+			where: 'is a reserved word',
+			while: 'is a reserved word',
+			yield: 'is a reserved word'
+		}
+	]
 };

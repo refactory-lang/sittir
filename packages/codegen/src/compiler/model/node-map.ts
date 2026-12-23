@@ -1691,6 +1691,7 @@ export class AssembledNonterminal implements SlotShape {
 	contentLeaf?: string;
 	effectiveWordsets?: readonly string[];
 	reservedWords?: readonly string[];
+	foldedSlots?: readonly (readonly AssembledNonterminal[])[];
 
 	get storageName(): string {
 		return projectSlotNaming(this).storageName;

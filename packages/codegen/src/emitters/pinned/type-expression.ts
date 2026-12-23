@@ -1,6 +1,6 @@
 import type { PropertyName, PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
 import { needsOperandParentheses } from '../type-expression.ts';
-import { stringOf, type B, type TypeArgument } from './code.ts';
+import { codeKit, stringOf, type B, type TypeArgument } from './code.ts';
 
 export type OperandPosition = 'element' | 'union' | 'intersection';
 
@@ -42,6 +42,13 @@ export const signatureOf = (t: B, member: PropertySignature, verbatim?: Verbatim
 		type: t.typeAnnotation(typeNodeOf(t, member.type, verbatim))
 	});
 
+const tupleMemberOf = (t: B, member: Extract<TypeExpression, { readonly kind: 'tupleParameter' }>, verbatim: VerbatimTypes | undefined) => {
+	const type = t.typeAnnotation(typeNodeOf(t, member.type, verbatim));
+	if (member.optional !== true) return t.tupleParameter({ name: member.rest === true ? t.restPattern(member.name) : member.name, type });
+	if (member.rest === true) throw new Error(`a rest member is not optional: '${member.name}'`);
+	return t.optionalTupleParameter({ name: member.name, type });
+};
+
 export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes): TypeArgument {
 	switch (type.kind) {
 		case 'predefinedType':
@@ -51,7 +58,9 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 			return qualifiedNameOf(t, type.qualifier, type.name);
 		case 'genericType': {
 			const [first, ...rest] = type.typeArguments.map((argument) => typeNodeOf(t, argument, verbatim));
-			return t.genericType({ name: type.name, typeArguments: t.typeArguments(first!, ...rest) });
+			const dot = type.name.lastIndexOf('.');
+			const name = dot === -1 ? type.name : qualifiedNameOf(t, type.name.slice(0, dot), type.name.slice(dot + 1));
+			return t.genericType({ name, typeArguments: t.typeArguments(first!, ...rest) });
 		}
 		case 'literalType':
 			if (typeof type.value === 'string') return t.literalType(stringOf(t, type.value));
@@ -69,22 +78,41 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 			return t.lookupType({ type: operandOf(t, type.type, 'element', verbatim), indexType: typeNodeOf(t, type.indexType, verbatim) });
 		case 'parenthesizedType':
 			return t.parenthesizedType(typeNodeOf(t, type.type, verbatim));
-		case 'functionType':
-			return t.functionType({ parameters: t.formalParameters(), returnType: typeNodeOf(t, type.returnType, verbatim) });
+		case 'functionType': {
+			const [first, ...rest] = (type.parameters ?? []).map((parameter) => t.requiredParameter({ name: parameter.name, type: t.typeAnnotation(typeNodeOf(t, parameter.type, verbatim)) }));
+			const parameters = first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...rest));
+			return t.functionType({ parameters, returnType: typeNodeOf(t, type.returnType, verbatim) });
+		}
 		case 'arrayType': {
 			return t.arrayType(operandOf(t, type.element, 'element', verbatim));
 		}
 		case 'tupleType': {
-			const [first, ...rest] = type.elements.map((element) => typeNodeOf(t, element, verbatim));
+			const [first, ...rest] = type.elements.map((element) => (element.kind === 'tupleParameter' ? tupleMemberOf(t, element, verbatim) : typeNodeOf(t, element, verbatim)));
 			return first === undefined ? t.tupleType() : t.tupleType(first, ...rest);
 		}
 		case 'restType':
 			return t.restType(typeNodeOf(t, type.type, verbatim));
+		case 'tupleParameter':
+			throw new Error(`'${type.name}' is a tuple's member, not a type`);
 		case 'readonlyType':
 			return t.readonlyType(typeNodeOf(t, type.type, verbatim));
 		case 'keyofType':
 			return t.indexTypeQuery(operandOf(t, type.type, 'element', verbatim));
-		case 'objectType':
-			return t.objectType({ opening: '{', members: type.members.map((member) => signatureOf(t, member, verbatim)), closing: '}' });
+		case 'typeofType':
+			return t.typeQuery({ expression: codeKit(t).queried(type.name.split('.')) });
+		case 'objectType': {
+			const index =
+				type.index === undefined
+					? []
+					: [
+							t.indexSignature.colon({
+								...(type.index.readonly === true ? { readonly: true as const } : {}),
+								name: type.index.name,
+								indexType: typeNodeOf(t, type.index.indexType, verbatim) as never,
+								type: t.typeAnnotation(typeNodeOf(t, type.index.type, verbatim))
+							})
+						];
+			return t.objectType({ opening: '{', members: [...index, ...type.members.map((member) => signatureOf(t, member, verbatim))] as never, closing: '}' });
+		}
 	}
 }

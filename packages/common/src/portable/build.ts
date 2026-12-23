@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, statedTextOf, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind, tooFewError } from './facts.ts';
+import { admittedWord, builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, statedTextOf, statesOnly, tableSeats, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind, tooFewError } from './facts.ts';
 import { modifierFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, kindsWithWrappers, modifierSeatsOf, mountHolderOf, reachApart, readsWhole, seatsOfBuilt, wrapperSeats } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
@@ -395,13 +395,25 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const leaf = leafSeatOf(value, seats)?.leaf;
 			return leaf === undefined ? value : leafOf(leaf, value);
 		};
+		const wordAt = (text: string, seat: PortableSeat): string | number => {
+			if (seat.wordSite === undefined) return text;
+			const { site, words } = table.wordSites![seat.wordSite]!;
+			const listed = table.slotWords![words]!;
+			const taken = Object.hasOwn(listed, text) ? listed[text] : undefined;
+			return typeof taken === 'number' ? taken : admittedWord(text, listed, site);
+		};
+		const wordOrLeaf = (value: string, seats: readonly PortableSeat[]): unknown => {
+			const seat = leafSeatOf(value, seats);
+			const word = seat === undefined ? value : wordAt(value, seat);
+			return typeof word === 'number' ? word : textOf(word, seats);
+		};
 		const kindOf = (value: unknown, slot: PortableSlotRoute): number | undefined => {
 			if (isNumber(value) || typeof value === 'boolean') {
 				const scalar = taken(value, slot);
 				return scalar === undefined ? undefined : pick(scalar, slot.seats)?.arm.kind;
 			}
 			if (isStructure(value)) return pick(value, slot.seats)?.arm.kind;
-			const placed = typeof value === 'string' ? (tokenKind(value, slot.seats) ?? textOf(value, slot.seats)) : value;
+			const placed = typeof value === 'string' ? (tokenKind(value, slot.seats) ?? wordOrLeaf(value, slot.seats)) : value;
 			return hasKind(placed) ? placed.$type : typeof placed === 'number' ? placed : undefined;
 		};
 		const passes = (test: PortablePickTest, arm: PortableBuildArm, structure: PortableStructure, arms: readonly PortableBuildArm[]): boolean => {
@@ -618,6 +630,13 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const unbuiltOf = ({ holder }: Built, containers: readonly PortableContainer[]): readonly PortableContainer[] => (holder === 'built' ? containers.slice(0, -1) : containers);
 		const element = (value: unknown, slot: PortableSlotRoute, seats: readonly PortableSeat[], depth: number): Placed => {
 			if (isStructure(value)) {
+				const text = value.$value;
+				if (typeof text === 'string' && seats.some((seat) => seat.wordSite !== undefined)) {
+					const chosen = pick(value, seats);
+					const leaf = chosen?.seat;
+					const word = leaf !== undefined && chosen!.arm.builder === leaf.leaf ? wordAt(text, leaf) : text;
+					if (typeof word === 'number' && statesOnly(value, text)) return seated(word, within(leaf!).slice(depth), false);
+				}
 				const built = build(value, seats);
 				if (built.holder === 'host') return { value: undefined, host: { structure: value, seats } };
 				const containers = within(built.seat ?? seats[0]!).slice(depth);
@@ -631,7 +650,8 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			}
 			if (typeof value === 'string') {
 				const seat = leafSeatOf(value, seats) ?? seats[0]!;
-				return seated(textOf(value, [seat]), within(seat).slice(depth), false);
+				const word = wordAt(value, seat);
+				return seated(typeof word === 'number' ? word : textOf(word, [seat]), within(seat).slice(depth), false);
 			}
 			const kind = hasKind(value) ? value.$type : undefined;
 			const seat = seats.find((s) => seatTakes(s, value)) ?? seatsOfBuilt(seats).find((s) => kind !== undefined && seatHolds(s, kind, table.folds)) ?? seats[0]!;

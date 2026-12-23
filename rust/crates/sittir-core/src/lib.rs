@@ -26,6 +26,8 @@ pub mod list_slots;
 pub mod napi_engine;
 pub mod options;
 pub mod output;
+#[cfg(feature = "napi-bindings")]
+mod output_string;
 pub mod points;
 pub mod trivia_table;
 pub mod prepare;

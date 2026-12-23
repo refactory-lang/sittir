@@ -154,7 +154,15 @@ The type of an engine's `build` for a surface: the builder namespace, its strict
 
 ### `packages/types/src/engine-api.ts::Engine`
 
-A language engine: the only value surface of a language. It carries its `EngineIdentity` (descriptor, render module hash, options, trivia facts), and builds, guards (the node guards narrow to this engine's language, by the language a node's engine carries), parses and renders. Its `read`, `create` and `write` file verbs remain unimplemented. The engine's `types` member is type-only, mapping each kind to its node type for generic code. Its mode parameter is invariant (`in out`), so an engine built for either mode is not assignable to one built for the strict mode.
+A language engine: the only value surface of a language. It carries its `EngineIdentity` (descriptor, render module hash, options, trivia facts), and builds, guards (the node guards narrow to this engine's language, by the language a node's engine carries), parses and renders. Its `read` parses a UTF-8 file into a root, and `create` and `write` save a root through the native writer. The engine's `types` member is type-only, mapping each kind to its node type for generic code. Its mode parameter is invariant (`in out`), so an engine built for either mode is not assignable to one built for the strict mode.
+
+### `packages/types/src/engine-api.ts::Engine::read`
+
+Reads and validates a regular UTF-8 file in native code and parses it on the calling thread. The promise resolves to the same root as `parse` of the text, with the same options, or rejects with the read or parse error. Only a parse hook calling `call.source()` needs the complete JavaScript string.
+
+### `packages/types/src/engine-api.ts::NativeLanguageEngine::readSource`
+
+Returns an opaque native input for arena parsing, a way to parse it into an object tree and a way to request the original text for an interceptor. A backend without this capability refuses file reads.
 
 ### `packages/types/src/engine-api.ts::RenderInput`
 
@@ -188,6 +196,10 @@ The keys `Admit` keeps from a narrowed node, its accessors that a narrowing rety
 
 What accessor `P` of a node type reads; `never` where the type has no such accessor. The setters read the declared type of a slot with it, and the loose config of a narrowed slot reads both the kind's type and the narrowing's (`LooseProjection`).
 
+### `packages/types/src/type-utils.ts::ItemOfRead`
+
+The item type of a slot's read when the slot is a list, else the read itself. A word is refused on each item of a list, so the lookups that compare a read with keywords take the item.
+
 ### `packages/types/src/type-utils.ts::IsExactly`
 
 Whether two types are identical, by comparing two generic signatures that differ only in `A` and `B`. The comparison is between function types, which are not generic objects, so it resolves even while `A` and `B` are still deferred type parameters. It is the one identity test of `@sittir/types`: `RenderOptionsCheck` skips its check on it, and the refusal walk stops on it (`Refusals`). It lives in a module the package does not re-export, so it is not public. type-fest's `IsEqual` is not used in its place: it first tests assignability both ways, which does not resolve while `A` and `B` are deferred type parameters, so a caller generic over the language could no longer forward options typed `API['options']`, and across the refusal walk it costs about nine percent more instantiations.
@@ -198,7 +210,7 @@ An engine's options, grouped by concern: the API selection (`ApiSelection`, whic
 
 ### `packages/types/src/engine-api.ts::Interceptor`
 
-Middleware around an engine's operations. Each hook receives the call and a `next` that runs the rest of the chain; it may observe, change the result, or refuse by throwing. `createEngine` activates build, parse and render hooks in registration order, with the first outermost. Build includes nested variants and strict/coerce flavours inside engine scope; parse includes wrapping and error handling. Render hooks run lazily on first text materialization, see merged engine/per-call options, and their transformed text is shared by `toString`, `print` and `save`. Diagnostic reads bypass parse middleware. File verbs remain unimplemented, so the `file` hook is reserved for their future write pipeline; it does not run today.
+Middleware around an engine's operations. Each hook receives the call and a `next` that runs the rest of the chain. The first registered hook is outermost. A parse hook wraps both `parse` and `read`, including wrapping the result and handling errors. Its `call.source()` method returns the original input before or after `next()`. For a file the first call loads the snapshot into a string and later calls reuse it. Diagnostic reads bypass parse middleware. Render hooks can transform the rendered text. File hooks run before a pending write or creation commits and can request a diff.
 
 ### `packages/types/src/engine-api.ts::Project`
 
@@ -1028,27 +1040,93 @@ The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a
 
 ### `packages/types/src/node-surface.ts::FoldRead`
 
-The read a fold builder's result gives for one slot, from the value its caller passed. A fold is one kind standing for several grammar kinds, and a position narrows its slot type to the grammar kind it holds, so the builder's result has to say exactly what it was given for a position to take it or refuse it. A keyword's text (`'super'`) reads as the kind id the slot stores it under, which `Texts` maps; any other text reads as `Leaf`, the leaf the slot's resolver builds from text (`never` for a strict builder, whose inputs are never text); a node reads as itself, and `SupertypeSurface` then resolves it to its bound form. A list reads item by item (`FoldReadEach`), whether it is a strict builder's rest parameter, a config's list or a coerced one, and the read is `readonly`, as the kind's own accessor declares it: without that, the kind's bound node would not be assignable to what its builder returns. It distributes over `V`, so a union-typed value reads as the union of its members' reads: a widened `'Y' | 'super'` reads as `Identifier | Super`, and a position that takes only an identifier refuses it. The strict and the loose fold builders both read through it, so the two surfaces agree on what a slot was given.
+A position narrows its slot to the grammar kind it holds, so a fold builder's result has to say exactly what it was given for a position to take it or refuse it. Every fold builder, strict and loose, reads each slot through this one type, whatever form the value came in, so a value reads the same wherever it is given. Three rules decide the read:
 
-### `packages/types/src/node-surface.ts::FoldReadEach`
+- Where the types can tell what a value builds, the read is that kind and no other. A keyword's text is its kind id, other text is the leaf the slot builds from it, a number or boolean is the leaves whose scalar takes it, and a config is the node of its kind.
+- Where they can't, the read is what the slot reads, `Read`, which is at least as wide as what may be built. A position narrower than that then refuses the node, and never takes a node it can't hold.
+- A node reads as itself, even where the slot holds no such node. Reading it as the slot's own member of that kind would hide a misfit, and every position would take the result.
 
-`FoldRead` over each item of a list `A`. The list is the alias's own type parameter, so the mapped type stays homomorphic and a tuple keeps its arity: a `readonly [X, ...Y[]]` reads as a non-empty tuple of reads, which a position typed `NonEmptyArray<…>` still takes.
+A builder's parameter takes only what the slot holds, a node or a config alike and however deep the config, so the last two rules rest on it: a config nested in a slot is read against the node the slot holds, and that is safe because one the slot doesn't hold was refused at the call. What a position compares then never has to be exact far down. That matters because TypeScript compares two types that recurse through the same declaration only three levels down when each level's type is newer than the one above it, and then takes them as assignable. A type read back from an emitted declaration file always resolves in that order.
+
+What text and scalars build depends on the grammar and not on the builder, so it is not spelled at each builder: `Facts` is the grammar's one table (the generated `FoldFacts`), and a config nested in a slot is read from the same table as the outer one. `Depth` counts the configs of folds opened on the way down. A fold's loose config holds its own kind again, so without a limit TypeScript would expand it without end; past `MaxFoldDepth` a config reads as the slot's node of its fold.
+
+A slot whose read is a list goes to `FoldList`, any other to `FoldValue`. Some node types are list-like, so `ListIn` counts only the members with no `$type`. A value typed `any` reads as `any`, so it passes in a narrower place as it does everywhere.
+
+### `packages/types/src/node-surface.ts::FoldList`
+
+What a list slot reads from the value given for it. A tuple keeps its length and each item's own read, taken apart by first and rest because a mapped type over a tuple that carries a marker is no longer a tuple. An array with no items reads as `undefined` where it leaves the slot absent, and as an empty list elsewhere, which a slot that needs an item doesn't take. An array of unknown length may be either (`FoldArray`). One value given alone is a list of that value. A node that is not one of the slot's items is the list node or the wrapper passed whole, so it reads as the slot's own read. The read is `readonly`, as the kind's accessor declares it: without that, the kind's bound node would not be assignable to what its builder returns.
+
+### `packages/types/src/node-surface.ts::FoldItem`
+
+One item of a list slot, read from the value given for it. An item that is or may be `undefined` builds no kind then, and the list has a gap in its place, so `undefined` stays in the read and a slot whose items are nodes doesn't take the list. An item typed `any` reads as `any`. Any other reads as `FoldValue` reads it.
+
+### `packages/types/src/node-surface.ts::FoldArray`
+
+What a list slot reads from an array of unknown length (`V`). One that has an item at its end, as `[...names, 'last']` does, is never empty, and reads as a list with at least one. Any other may turn out empty. Where the slot may be absent (`Absent` is `undefined`) an empty array leaves it so, and any other gives the slot's list, with at least one item where the list always has one. Where the slot is always there, nothing tells an empty array from another, so it reads as an array of any length: a slot that needs an item doesn't take it, as it doesn't take the empty array the caller may be holding.
+
+### `packages/types/src/node-surface.ts::FoldValue`
+
+What a slot, or one item of a list slot, reads from one value. It distributes over a union, so `'Y' | 'super'` reads as `Identifier | Super` and a position that takes only an identifier refuses it. `Otherwise` is the read of a value the types can't place: the slot's own read for a slot, the item type for a list's item, and `never` for a value given alone to a list slot, which tells `FoldList` that the value is not an item.
+
+### `packages/types/src/node-surface.ts::FoldNode`
+
+The node a config of a fold builds: the fold's node, narrowed to what each of its slots reads from the config. An omitted slot reads as `undefined` given. `FoldBuilt` reads the outer value through it and `FoldValue` a config nested in a slot, so both levels follow the same rules. `Held` is the node whose reads stand in where the types can't tell: any node of the fold for the outer value, and the node the slot holds for a nested config.
+
+It builds the narrowed node itself instead of giving the reads to `SupertypeSurface`, because that resolves every node in them again. A node that was built is already the bound node its accessor returns. Resolving it once more makes a pair of nodes of it, one for each mark a node may carry, so a path built one step at a time doubled in size with each step and stopped type-checking at the eleventh.
+
+### `packages/types/src/node-surface.ts::FoldSurface`
+
+What an accessor of a fold's node returns for a read: each leaf, kind id and unnarrowed node resolved to its bound node, as `Resolve` does, a list item by item, and a node that is already a narrowed bound node as it is (`ReadsAsBound`).
+
+### `packages/types/src/node-surface.ts::ReadsAsBound`
+
+Whether a node is a bound node read as narrower than its kind, which is what a fold builder returns and needs no more resolving. A leaf as its builder returns it, a node of its whole kind and a parsed node are not. It answers with a type of its own and not in a condition over the read, because in the true branch of a condition TypeScript intersects the type with what it was tested against. For a builder's own type parameter that crosses every node of the grammar with the test, and the checker gives up.
+
+### `packages/types/src/node-surface.ts::FoldReads`
+
+The reads of a fold's slots, from what a config of the fold gives for each: the values `FoldNode` makes accessors of. `Held` is the node whose own reads they fall back on.
+
+### `packages/types/src/node-surface.ts::FoldText`
+
+What text builds at a slot, from the slot's row in the grammar's table: a text in `texts` is that kind, any other text is `leaf`. A slot whose other text goes to a compound kind's coercer has `never` as its leaf, since what the coercer builds depends on the text, and then reads as `Otherwise`. Text known only at run time (`string`) reads as `leaf` too, though it may spell a keyword: most names a caller holds are such strings, and a type can't refuse them without refusing every one.
+
+### `packages/types/src/node-surface.ts::FoldScalar`
+
+What a number, bigint or boolean builds at a slot: the slot's leaves whose scalar takes it, found in the grammar's `LeafScalarMap`. A number that is one of the kind ids the slot holds is that id. The type `number` may be either, so it reads as both. It is told from a literal by its template text: `number` is assignable to a numeric enum member, so asking whether it extends the slot's ids would answer yes. A whole number also counts as a bigint, because an integer leaf takes both.
 
 ### `packages/types/src/node-surface.ts::AfterOptions`
 
-The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor an array: the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names.
+The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor a number or boolean, nor an array: the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names.
 
-### `packages/types/src/node-surface.ts::InConfigHead`
+### `packages/types/src/node-surface.ts::FoldSelf`
 
-The items of a loose list builder's arguments when they come as one config holding them under the list's key `Key` (`{ elements: [...] }`, or a single item under it), as the generated builder unwraps a lone config head at run time; a lone array is its own items. With no key (`never`) the arguments are the items.
+What a builder over one slot or one list hands back unchanged when it is given alone. For most folds it is a node or config of the fold. A fold that holds its own kind (`SelfHeld`) hands back only the config: go's `pointerType(pointerType('T'))` is a pointer to a pointer, so a node given to it is the slot's value. The generator passes the flag by the test that decides the builder's own check (`emitters/shared.ts::holdsOwnKind`).
 
 ### `packages/types/src/node-surface.ts::FoldItems`
 
-A loose fold list builder's read of its list: the items it was given, past a leading options object (`AfterOptions`), then out of one array of them or a lone config holding them under the builder's key (`InConfigHead`) as the generated builder finds them at run time, each read as `FoldRead` reads a value. A node given alone is never read as its items. The loose builder of a list fold (python's `bare_tuple_pattern`) returns its elements through it, so a tuple rebuilt from a parsed case tuple's case patterns is still a case tuple where a `case_clause` takes one, and a tuple of plain patterns is refused there.
+The type-level side of how a generated list builder finds its items: after a leading options object (`AfterOptions`), in one array, or under the list's key in a lone config. It gives a config of the one slot instead of a read, so a list builder's result goes through the same `FoldBuilt` as every other fold builder's. A lone node with a `$type` is an item unless its kind is the fold's own, since the builder hands back a node of its own kind and never reads it as its items. `Keyed` is a parameter because a builder that takes options takes no config under its key.
+
+It spells the arguments by their parts (`readonly [Head, ...Rest]`, `readonly [Only]`) and not as `A`, because in the true branch of a condition TypeScript intersects a type parameter with what it was tested against. Where the head is a union, each member would then be crossed with the whole tuple, and the list would read as one of unknown length that no slot takes.
+
+### `packages/types/src/node-surface.ts::FoldSpread`
+
+The arguments of a list builder as its items. An argument alone may be no item: a lone array is the items, a lone object without a `$type` is the options, and a lone node of the list's own kind (`Self`) comes back as it is, with what it holds. `FoldArguments` has read a call of one argument already, so here such a node stands among others, where the list doesn't hold it, or in a call that may turn out to have no other. Either way the arguments read as an array of any length, which may be empty (`FoldArray`), and a slot that needs an item doesn't take it.
+
+Where the number of arguments isn't known, the same holds for the other two: a call written `(...names, last)` has one argument when `names` is empty. So the arguments are certainly items only when the first is in place and is an item on its own (`ItemArgument`), when two of them are always there with the first in place, or when each would be an item on its own. Two arguments at the end only, after a spread, don't count as two: the first of them may be the options. Each argument is looked at in its own place, because one typed `any` would hide the others in a union.
+
+### `packages/types/src/node-surface.ts::ItemArgument`
+
+An argument a list builder takes as an item even when it is the only one: a text, a number or boolean, and anything with a `$type`. An array is the items and any other object the options or the list's config.
 
 ### `packages/types/src/node-surface.ts::FoldBuilt`
 
-The return of a fold's loose builder for input `I`. The builder hands back a node of its own kind unchanged, so such an input reads as itself; any other input builds `Built`, the record `FoldRead` and `FoldItems` describe. An input typed `never` (a cast) says nothing about what was given, so it returns `Widest`, the builder's declared result, where a distributive conditional over it would collapse to `never`. The strict builder needs no such wrapper: its type parameters are the slot values themselves.
+The return of every fold builder, strict or loose, and the only type a generated builder names for it. The input is first put as a config of the fold's slots (`FoldItems`, `FoldGiven`, or the config the builder takes), so one derivation reads them all. A builder hands back a node of its own kind unchanged, so such an input keeps its own type (`FoldOwn`); the marker tells it from a config with the same `$type`, which is built. An input typed `never` (a cast) says nothing about what was given, so it returns the fold's bound node, where a conditional over it would collapse to `never`.
+
+It takes `Given` through `[Given] extends [infer Known]`, so that a builder called inside another's config is typed from its own argument alone. TypeScript also infers a call's type parameter by matching the return type with what the place expects. With the parameter in sight inside the return type, it unrolled the outer builder's whole input to find a match, and go's `pointerType({ type: pointerType('T') })` failed as excessively deep. Inference doesn't look through the checked side of a condition. `NoInfer` around the parameter would stop it too, but it stays around the value, and a union in it is then no longer read member by member.
+
+### `packages/types/src/node-surface.ts::FoldOwn`
+
+A node of the fold handed back by its own builder. A bound node keeps its exact type, narrowings included. A node type named without its bound surface is resolved to it, since what the builder returns has the surface.
 
 ### `packages/types/src/node-surface.ts::AdmitNode`
 
@@ -1080,13 +1158,13 @@ What a slot reads as once a value of type `V` was given to it, where the kind's 
 
 ### `packages/types/src/node-surface.ts::FoldGiven`
 
-What a fold's loose list builder was given, as `FoldBuilt` reads it: the one argument past a leading options object (`AfterOptions`) when `Options`, else the arguments as given. Given a node of its own kind, alone or after an options object, the builder hands it back unchanged (python's `bareTuplePattern({ delimiter: undefined }, tuple)` returns `tuple`), so its return is that node's type, not a new list holding it.
+A builder over one slot takes that slot's value bare or in a config under the slot's name. This puts both as the config, by the generated builder's own test: a value with a `$type` or a text is the slot's value, and an object holding the slot's key is the config. A node or config of the fold itself is given as it is.
 
 ### `packages/types/src/node-surface.ts::RefusesWords`
 
 Its key, `refusedWords`, is a unique symbol that is declared and never defined, so no object literal can name it. Because the property is optional, every value assigns to a type carrying it and that type assigns back: a read node (whose text is `string`), a built node and run-time text all pass. Only a leaf whose literal text is one of the words is refused, by `WordRefusals`. `Admit`'s `NarrowedKeys` skips the key. Counted as a key, it would make a value read as a full node and lose its narrowed accessors.
 
-The words come from one source, the node's words table (`__refusedWords__`), which the codegen writes from the run-time check's site map. Every surface reads them by slot key: `RefusedWordsAt` where only the words are needed, `WithRefusedWords` on the loose bag's values.
+The words come from one source, the node's words table (`__refusedWords__`), which the codegen writes from the run-time check's site map, with a fold's further keywords beside it (`__foldKeywords__`). Every surface reads them by slot key: `RefusedWordsAt` where only the words are needed, `WithRefusedWords` on the loose bag's values.
 
 ### `packages/types/src/node-surface.ts::WordsAt`
 
@@ -1100,9 +1178,23 @@ The refusal of a node value placed where its declared type carries words: a word
 
 A node type's words table, the generated `__refusedWords__` member: each word slot's key mapped to the union of words it refuses. A node with no word slot has no table, and the lookups through it give nothing.
 
+### `packages/types/src/node-surface.ts::FoldKeywordsAt`
+
+The keywords of a fold's slot that only some of the kinds under the fold hold, each text with its kind id, from the node's `__foldKeywords__` table. The words table can't say these: whether python's `rest_pattern` refuses `_` as a name depends on whether it is a case pattern, and the fold's builder does not know.
+
+### `packages/types/src/node-surface.ts::HeldKeywords`
+
+The keywords a narrower read holds, and so refuses as a word's text. A keyword counts when its kind id is in the read, because there the parser reads the text as the keyword. A read that holds keywords and no word refuses none, since no leaf text can be placed there at all.
+
 ### `packages/types/src/node-surface.ts::RefusedWordsAt`
 
-Read by the strict config bag per key (`RefusingConfig`), by positional and list builders and by every `$with` setter. No declared type names a node's `Config`. `NonNullable<T.<Kind>.Config>[key]` in a builder's declared type is instantiated with every instantiation of the builder. It pushes TypeScript's checks of unions over every node past its instantiation limit (TS2589 on csharp), at sites that depend on check order: one project passes while another that reaches the same files fails. The walker treats a declared type that holds only these words as shapeless (`Shaped`) and hands it to a list's items (`WordsOnly`).
+Read by the strict config bag per key (`RefusingConfig`), by positional and list builders, and by the setters of a narrowed node. No declared type names a node's `Config`. `NonNullable<T.<Kind>.Config>[key]` in a builder's declared type is instantiated with every instantiation of the builder. It pushes TypeScript's checks of unions over every node past its instantiation limit (TS2589 on csharp), at sites that depend on check order: one project passes while another that reaches the same files fails. The walker treats a declared type that holds only these words as shapeless (`Shaped`) and hands it to a list's items (`WordsOnly`).
+
+`Read` is for a fold. Its builder takes a word as text whenever one of the fold's kinds does, and the position the node is put into decides; a slot already narrowed to one grammar kind refuses that kind's keywords (`HeldKeywords`). A builder passes no `Read`.
+
+### `packages/types/src/node-surface.ts::SetterWordsAt`
+
+The words the setters of a node of the whole kind refuse: `RefusedWordsAt`'s, and on a fold every keyword any kind under it holds. Setting a slot on such a node gives the whole kind back, so no later position can tell that the text was a keyword of the grammar kind the node really is. It names the keywords by key and not by the slot's read, because a setter that reads its own node's slots makes the type of `$with` circular.
 
 ### `packages/types/src/node-surface.ts::ShadowsTexts`
 
@@ -1110,11 +1202,11 @@ The texts a slot's enum arms spell where the slot also admits another arm that a
 
 ### `packages/types/src/node-surface.ts::ShadowedTextsAt`
 
-The member texts node `N` shadows at slot `Key`, read from the node's `__shadowedTexts__` table as the `ShadowsTexts` a refusal reads; `never` when the slot shadows none. A coercer's declared input names it beside `RefusedWordsAt`, for a kind whose bare slot has some, and the options overloads and a list coercer's items name it alone. The loose bag carries it on a value's string arms only. The strict builders and the setters read `RefusedWordsAt` alone.
+The member texts node `N` shadows at slot `Key`, read from the node's `__shadowedTexts__` table as the `ShadowsTexts` a refusal reads; `never` when the slot shadows none. A coercer's declared input names it beside `RefusedWordsAt`, for a kind whose bare slot has some, and the options overloads and a list coercer's items name it alone. The loose bag carries it on a value's string arms only. The strict builders and the setters read the words alone.
 
 ### `packages/types/src/node-surface.ts::WithRefusedWords`
 
-Used by the loose bag (`LooseConfigBody`), keyed by each field's slot key. There, the declared type the loose builder's refusal walks is the loose input itself, and loose bags nest, so the words ride on each value rather than beside it. A strict surface hands its refusal `RefusedWordsAt` instead; `ConfigOf` carries no words.
+Used by the loose bag (`LooseConfigBody`), keyed by each field's slot key. There, the declared type the loose builder's refusal walks is the loose input itself, and loose bags nest, so the words ride on each value rather than beside it. Where the bag belongs to a narrowed kind (`NarrowedLooseValue`), it hands on what the slot reads there, as `RefusedWordsAt` takes it. A strict surface hands its refusal `RefusedWordsAt` instead; `ConfigOf` carries no words.
 
 ### `packages/types/src/node-surface.ts::CarriedWords`
 
@@ -1142,7 +1234,7 @@ Refuses a lone array argument that is not the item list. A lone node passes as i
 
 ### `packages/types/src/node-surface.ts::FoldHoistedRead`
 
-`FoldRead` for a slot that reads through its wrapper (a hoisted slot), where what the caller passed is not what the slot reads back. A wrapper or list node passed whole reads as the slot's own read `Read`, which `foldBuiltType` references from the kind's accessor (`ReturnType<T.Kind['slot']>`) rather than spelling it again. An array of unknown length also reads as `Read`, since an empty array leaves the slot absent and a non-empty one is what `Read` already says. A non-empty tuple keeps its items' reads, and anything else (text, `undefined`) reads as `FoldRead` reads it. Without it, a list node passed whole would read as its interface mapped item by item, which a never-empty read (`NonEmptyArray<E> | undefined`) does not take.
+Kept for callers that name it; no generated module does. `FoldRead` takes the slot's own read and so covers a slot that reads through its wrapper: the wrapper or list node passed whole is not one of the slot's items, and reads as the slot does. It has no facts of a grammar, so a config nested in the value reads as the slot holds that kind.
 
 ### `packages/types/src/engine-api.ts::StructureRow::single`
 
@@ -3808,6 +3900,14 @@ The loose form of one key of a narrowing: what the narrowing reads there (`Read`
 
 A wrapper the slot is read through is taken as the kind takes it (`WrapperLooseValue`), because the narrowing says what the slot reads and nothing of what the wrapper may hold; under `verifyStructure: 'runtime'` its items are checked. A text that would build a kind the narrowing leaves out is refused as a literal (`NarrowedOutTexts`), the way a shadowed text is.
 
+### `packages/types/src/index.ts::NarrowedOutKinds`
+
+The kind ids of the nodes a kind reads at a slot and its narrowing does not. The kind's coercer reads the slot whole, so it places a value of such a kind there by its `$type`, whatever the narrowing says. The narrowing's own widening doesn't know the kind, and would take the value through the bare slot of another kind it does hold: rust's `BracketedType` holds any type bare, so a path that must continue a path took a generic type. `NarrowedOutTexts` is the same rule for texts.
+
+### `packages/types/src/index.ts::WithoutNarrowedOut`
+
+The input of a narrowing's slot without the kinds the narrowing leaves out: of each item where the slot reads a list, and of the value elsewhere.
+
 ### `packages/types/src/index.ts::NarrowedOutTexts`
 
 The texts of the kind ids a kind reads at a slot and its narrowing does not, less any text a kept id has too. A loose builder makes the kind id from such a text, so the slot refuses it as a literal (`ShadowsTexts`): `'super'` as the name of a type path, `'_'` as the pattern of a rest parameter. A value typed `string` is not refused; `verifyStructure: 'runtime'` finds the kind it built.
@@ -3815,3 +3915,17 @@ The texts of the kind ids a kind reads at a slot and its narrowing does not, les
 ### `packages/types/src/index.ts::WrapperLooseValue`
 
 What a hoisted slot takes for its wrapper beside its items: the wrapper node, and the wrapper's own loose forms other than a list, which is the items. A slot of a kind and a slot of its narrowing take the same.
+
+### `packages/types/src/index.ts::ExceptKinds`
+
+Input without the nodes and tagged configs of the kinds `Kinds`. A slot takes a value two ways: as one of the kinds it holds, or through the bare slot of one of them, as `[T]` goes into the brackets of `<[T]>`. The resolver looks at a value's `$type` first, so a node of a kind the slot holds never goes through a bare slot, not even where the slot holds that kind only in a narrower form. Without this the types took rust's `Vec<T>::y` as the qualifier of a path, as the type inside `<…>`, and the build put it there as the path itself, which no parse gives.
+
+An array is left whole. It goes to a list kind, and that kind's own slot says what its items may be.
+
+### `packages/types/src/index.ts::NarrowedKindsOf`
+
+The kinds a slot holds only in a narrower form than the kind's own. They are the ones `ExceptKinds` leaves out of a slot's bare arms: for any other kind the slot holds, a value taken through a bare arm is one the slot takes anyway. It is asked before the arms are made, so a grammar without folds does none of the work.
+
+### `packages/types/src/index.ts::WidenChildSlot`
+
+The loose input of a list's items where a builder takes them as arguments (`LooseValue`). Each member of the item's union is widened on its own, so one member's widening doesn't see that another holds a kind in a narrower form. `Narrowed` is asked of the whole union first and hands each member the kinds it must leave out, by the rule of `ExceptKinds`: python's case pattern takes a wildcard rest bare, but as an item of a tuple the builder places the rest itself, which no parse gives.

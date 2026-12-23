@@ -3,22 +3,20 @@ import type * as F from '../raw.js';
 import type {
 	ArgsOf,
 	ConfigObject,
-	FoldRead,
+	FoldBuilt,
 	FormArgs,
 	FormValue,
 	OmitEach,
 	OptionsArg,
 	RefuseUndeclared,
-	Seat,
-	SupertypeSurface
+	Seat
 } from '@sittir/types';
 import { formArgument, formConfig, isFormConfig, isGroupConfig } from '@sittir/common/utils';
 import { TSKindId } from '../../types.js';
-import type * as T from '../../types.js';
+import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
 import type * as StrictBuilders from '../strict.js';
-
 export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
 export interface Routes<Builders extends AnyBuilders> {
@@ -737,644 +735,198 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly simplePattern$classPattern: Seat<
 		ArgsOf<Builders['buildClassPattern']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildClassPattern']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildClassPattern']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$unionPattern: Seat<
 		ArgsOf<Builders['buildUnionPattern']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildUnionPattern']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildUnionPattern']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$caseListPattern: Seat<
 		ArgsOf<Builders['buildCaseListPattern']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildCaseListPattern']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildCaseListPattern']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$caseTuplePattern: Seat<
 		ArgsOf<Builders['buildCaseTuplePattern']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildCaseTuplePattern']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildCaseTuplePattern']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$dictPattern: Seat<
 		ArgsOf<Builders['buildDictPattern']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildDictPattern']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildDictPattern']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$string: Seat<
 		ArgsOf<Overlay.Routes<Builders>['string']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Overlay.Routes<Builders>['string']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Overlay.Routes<Builders>['string']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$concatenatedString: Seat<
 		ArgsOf<Builders['buildConcatenatedString']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildConcatenatedString']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Builders['buildConcatenatedString']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$true: (
 		options?: OptionsArg<Builders['buildSimplePattern']>
-	) => SupertypeSurface<
-		{
-			readonly $type: TSKindId.SimplePattern;
-			readonly content: () => FoldRead<
-				TSKindId.True,
-				{
-					readonly True: TSKindId.True;
-					readonly False: TSKindId.False;
-					readonly None: TSKindId.None;
-					readonly _: TSKindId.WildcardPattern;
-				},
-				never
-			>;
-		},
-		T.BoundByKindId
-	>;
+	) => FoldBuilt<{ readonly content: TSKindId.True }, TSKindId.SimplePattern, T.FoldFacts>;
 	readonly simplePattern$false: (
 		options?: OptionsArg<Builders['buildSimplePattern']>
-	) => SupertypeSurface<
-		{
-			readonly $type: TSKindId.SimplePattern;
-			readonly content: () => FoldRead<
-				TSKindId.False,
-				{
-					readonly True: TSKindId.True;
-					readonly False: TSKindId.False;
-					readonly None: TSKindId.None;
-					readonly _: TSKindId.WildcardPattern;
-				},
-				never
-			>;
-		},
-		T.BoundByKindId
-	>;
+	) => FoldBuilt<{ readonly content: TSKindId.False }, TSKindId.SimplePattern, T.FoldFacts>;
 	readonly simplePattern$none: (
 		options?: OptionsArg<Builders['buildSimplePattern']>
-	) => SupertypeSurface<
-		{
-			readonly $type: TSKindId.SimplePattern;
-			readonly content: () => FoldRead<
-				TSKindId.None,
-				{
-					readonly True: TSKindId.True;
-					readonly False: TSKindId.False;
-					readonly None: TSKindId.None;
-					readonly _: TSKindId.WildcardPattern;
-				},
-				never
-			>;
-		},
-		T.BoundByKindId
-	>;
+	) => FoldBuilt<{ readonly content: TSKindId.None }, TSKindId.SimplePattern, T.FoldFacts>;
 	readonly simplePattern$hex: Seat<
 		ArgsOf<Overlay.Routes<Builders>['integerHex']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Overlay.Routes<Builders>['integerHex']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Overlay.Routes<Builders>['integerHex']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$octal: Seat<
 		ArgsOf<Overlay.Routes<Builders>['integerOctal']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Overlay.Routes<Builders>['integerOctal']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Overlay.Routes<Builders>['integerOctal']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$binary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['integerBinary']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Overlay.Routes<Builders>['integerBinary']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Overlay.Routes<Builders>['integerBinary']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$legacyOctal: Seat<
 		ArgsOf<Overlay.Routes<Builders>['integerLegacyOctal']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Overlay.Routes<Builders>['integerLegacyOctal']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Overlay.Routes<Builders>['integerLegacyOctal']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$decimal: Seat<
 		ArgsOf<Overlay.Routes<Builders>['integerDecimal']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Overlay.Routes<Builders>['integerDecimal']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Overlay.Routes<Builders>['integerDecimal']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$point: Seat<
 		ArgsOf<Overlay.Routes<Builders>['floatPoint']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Overlay.Routes<Builders>['floatPoint']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Overlay.Routes<Builders>['floatPoint']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$leadingPoint: Seat<
 		ArgsOf<Overlay.Routes<Builders>['floatLeadingPoint']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Overlay.Routes<Builders>['floatLeadingPoint']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Overlay.Routes<Builders>['floatLeadingPoint']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$scientific: Seat<
 		ArgsOf<Builders['buildFloatScientific']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildFloatScientific']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildFloatScientific']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$negative: Seat<
 		ArgsOf<Builders['buildSimplePatternNegative']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildSimplePatternNegative']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Builders['buildSimplePatternNegative']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$complexPattern: Seat<
 		ArgsOf<Builders['buildComplexPattern']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildComplexPattern']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildComplexPattern']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$dottedName: Seat<
 		ArgsOf<Builders['buildDottedName']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildDottedName']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildDottedName']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$wildcardPattern: (
 		options?: OptionsArg<Builders['buildSimplePattern']>
-	) => SupertypeSurface<
-		{
-			readonly $type: TSKindId.SimplePattern;
-			readonly content: () => FoldRead<
-				TSKindId.WildcardPattern,
-				{
-					readonly True: TSKindId.True;
-					readonly False: TSKindId.False;
-					readonly None: TSKindId.None;
-					readonly _: TSKindId.WildcardPattern;
-				},
-				never
-			>;
-		},
-		T.BoundByKindId
-	>;
+	) => FoldBuilt<{ readonly content: TSKindId.WildcardPattern }, TSKindId.SimplePattern, T.FoldFacts>;
 	readonly simplePattern$caseParenthesizedPattern: Seat<
 		ArgsOf<Builders['buildCaseParenthesizedPattern']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildCaseParenthesizedPattern']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Builders['buildCaseParenthesizedPattern']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$hex$long: Seat<
 		ArgsOf<Builders['buildIntegerHexLong']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildIntegerHexLong']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildIntegerHexLong']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$hex$plain: Seat<
 		ArgsOf<Builders['buildIntegerHexPlain']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildIntegerHexPlain']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildIntegerHexPlain']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$octal$long: Seat<
 		ArgsOf<Builders['buildIntegerOctalLong']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildIntegerOctalLong']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildIntegerOctalLong']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$octal$plain: Seat<
 		ArgsOf<Builders['buildIntegerOctalPlain']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildIntegerOctalPlain']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildIntegerOctalPlain']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$binary$long: Seat<
 		ArgsOf<Builders['buildIntegerBinaryLong']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildIntegerBinaryLong']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
-		>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildIntegerBinaryLong']> }, TSKindId.SimplePattern, T.FoldFacts>
 	>;
 	readonly simplePattern$binary$plain: Seat<
 		ArgsOf<Builders['buildIntegerBinaryPlain']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildIntegerBinaryPlain']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Builders['buildIntegerBinaryPlain']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$legacyOctal$long: Seat<
 		ArgsOf<Builders['buildIntegerLegacyOctalLong']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildIntegerLegacyOctalLong']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Builders['buildIntegerLegacyOctalLong']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$legacyOctal$plain: Seat<
 		ArgsOf<typeof F.buildIntegerLegacyOctalPlain>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<typeof F.buildIntegerLegacyOctalPlain>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<typeof F.buildIntegerLegacyOctalPlain> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$decimal$long: Seat<
 		ArgsOf<Builders['buildIntegerDecimalLong']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildIntegerDecimalLong']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Builders['buildIntegerDecimalLong']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$decimal$imaginary: Seat<
 		ArgsOf<Builders['buildIntegerDecimalImaginary']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildIntegerDecimalImaginary']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Builders['buildIntegerDecimalImaginary']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern$decimal$plain: Seat<
 		ArgsOf<Builders['buildIntegerDecimalPlain']>,
-		SupertypeSurface<
-			{
-				readonly $type: TSKindId.SimplePattern;
-				readonly content: () => FoldRead<
-					ReturnType<Builders['buildIntegerDecimalPlain']>,
-					{
-						readonly True: TSKindId.True;
-						readonly False: TSKindId.False;
-						readonly None: TSKindId.None;
-						readonly _: TSKindId.WildcardPattern;
-					},
-					never
-				>;
-			},
-			T.BoundByKindId
+		FoldBuilt<
+			{ readonly content: ReturnType<Builders['buildIntegerDecimalPlain']> },
+			TSKindId.SimplePattern,
+			T.FoldFacts
 		>
 	>;
 	readonly simplePattern: Builders['buildSimplePattern'] & {
@@ -3936,6 +3488,7 @@ export const futureImportStatement$importList =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const futureImportStatement$parenthesizedImportList =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -3955,12 +3508,14 @@ export const importFromStatement$wildcardImport =
 				: { module: value, content: pins.content },
 			options
 		);
+
 export const importFromStatement$importList =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { content: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
+
 export const importFromStatement$parenthesizedImportList =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -3975,6 +3530,7 @@ export const printStatement$chevron =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const printStatement$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -3999,6 +3555,7 @@ export const string$flatten$stringStart =
 			options
 		);
 	};
+
 export const string$flatten$stringEnd =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
@@ -4055,6 +3612,7 @@ export const exceptClauseException$as =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const exceptClauseException$list =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -4069,6 +3627,7 @@ export const exceptClause$exception =
 		const { exception: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, exception: _c(child)(seated) } as never, options as never);
 	};
+
 export const exceptClause$exception$as =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4078,6 +3637,7 @@ export const exceptClause$exception$as =
 		const { exception: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, exception: _c(child)(...seated) } as never, options as never);
 	};
+
 export const exceptClause$exception$list =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4133,12 +3693,14 @@ export const keywordPattern$classPattern =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const keywordPattern$unionPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$caseListPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4148,6 +3710,7 @@ export const keywordPattern$caseListPattern =
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
+
 export const keywordPattern$caseTuplePattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4157,6 +3720,7 @@ export const keywordPattern$caseTuplePattern =
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
+
 export const keywordPattern$dictPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4166,6 +3730,7 @@ export const keywordPattern$dictPattern =
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
+
 export const keywordPattern$string =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4180,12 +3745,14 @@ export const keywordPattern$string =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const keywordPattern$concatenatedString =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$true =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -4200,6 +3767,7 @@ export const keywordPattern$true =
 				: { member: value, pattern: pins.pattern },
 			options
 		);
+
 export const keywordPattern$false =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -4214,6 +3782,7 @@ export const keywordPattern$false =
 				: { member: value, pattern: pins.pattern },
 			options
 		);
+
 export const keywordPattern$none =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -4228,36 +3797,42 @@ export const keywordPattern$none =
 				: { member: value, pattern: pins.pattern },
 			options
 		);
+
 export const keywordPattern$hex =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$octal =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$binary =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$legacyOctal =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$decimal =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$point =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4280,6 +3855,7 @@ export const keywordPattern$point =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const keywordPattern$leadingPoint =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4302,6 +3878,7 @@ export const keywordPattern$leadingPoint =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const keywordPattern$scientific =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4317,6 +3894,7 @@ export const keywordPattern$scientific =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const keywordPattern$negative =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4326,6 +3904,7 @@ export const keywordPattern$negative =
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
+
 export const keywordPattern$complexPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4340,6 +3919,7 @@ export const keywordPattern$complexPattern =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const keywordPattern$dottedName =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4354,6 +3934,7 @@ export const keywordPattern$dottedName =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const keywordPattern$wildcardPattern =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -4368,6 +3949,7 @@ export const keywordPattern$wildcardPattern =
 				: { member: value, pattern: pins.pattern },
 			options
 		);
+
 export const keywordPattern$caseParenthesizedPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4377,66 +3959,77 @@ export const keywordPattern$caseParenthesizedPattern =
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
+
 export const keywordPattern$hex$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$hex$plain =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$octal$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$octal$plain =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$binary$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$binary$plain =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$legacyOctal$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$legacyOctal$plain =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$decimal$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$decimal$imaginary =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keywordPattern$decimal$plain =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -4451,6 +4044,7 @@ export const simplePattern$classPattern =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$unionPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4458,6 +4052,7 @@ export const simplePattern$unionPattern =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$caseListPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4465,6 +4060,7 @@ export const simplePattern$caseListPattern =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$caseTuplePattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4472,6 +4068,7 @@ export const simplePattern$caseTuplePattern =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$dictPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4479,6 +4076,7 @@ export const simplePattern$dictPattern =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4486,6 +4084,7 @@ export const simplePattern$string =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4493,18 +4092,22 @@ export const simplePattern$concatenatedString =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$true =
 	<PF extends (value: never) => unknown, R = ReturnType<PF>>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): R =>
 		_s<R>(parent)(value as never, options as never);
+
 export const simplePattern$false =
 	<PF extends (value: never) => unknown, R = ReturnType<PF>>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): R =>
 		_s<R>(parent)(value as never, options as never);
+
 export const simplePattern$none =
 	<PF extends (value: never) => unknown, R = ReturnType<PF>>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): R =>
 		_s<R>(parent)(value as never, options as never);
+
 export const simplePattern$hex =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4512,6 +4115,7 @@ export const simplePattern$hex =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$octal =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4519,6 +4123,7 @@ export const simplePattern$octal =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4526,6 +4131,7 @@ export const simplePattern$binary =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$legacyOctal =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4533,6 +4139,7 @@ export const simplePattern$legacyOctal =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$decimal =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4540,6 +4147,7 @@ export const simplePattern$decimal =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$point =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4547,6 +4155,7 @@ export const simplePattern$point =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$leadingPoint =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4554,6 +4163,7 @@ export const simplePattern$leadingPoint =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$scientific =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4561,6 +4171,7 @@ export const simplePattern$scientific =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$negative =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4568,6 +4179,7 @@ export const simplePattern$negative =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$complexPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4575,6 +4187,7 @@ export const simplePattern$complexPattern =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$dottedName =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4582,10 +4195,12 @@ export const simplePattern$dottedName =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$wildcardPattern =
 	<PF extends (value: never) => unknown, R = ReturnType<PF>>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): R =>
 		_s<R>(parent)(value as never, options as never);
+
 export const simplePattern$caseParenthesizedPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4593,6 +4208,7 @@ export const simplePattern$caseParenthesizedPattern =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$hex$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4600,6 +4216,7 @@ export const simplePattern$hex$long =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$hex$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4607,6 +4224,7 @@ export const simplePattern$hex$plain =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$octal$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4614,6 +4232,7 @@ export const simplePattern$octal$long =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$octal$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4621,6 +4240,7 @@ export const simplePattern$octal$plain =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$binary$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4628,6 +4248,7 @@ export const simplePattern$binary$long =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$binary$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4635,6 +4256,7 @@ export const simplePattern$binary$plain =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$legacyOctal$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4642,6 +4264,7 @@ export const simplePattern$legacyOctal$long =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$legacyOctal$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4649,6 +4272,7 @@ export const simplePattern$legacyOctal$plain =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$decimal$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4656,6 +4280,7 @@ export const simplePattern$decimal$long =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$decimal$imaginary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4663,6 +4288,7 @@ export const simplePattern$decimal$imaginary =
 	) =>
 	(...args: ArgsOf<CF>): R =>
 		_p<R>(parent)(_c(child)(...args));
+
 export const simplePattern$decimal$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4675,282 +4301,352 @@ export const casePattern$caseAsPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$classPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$unionPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$caseListPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$caseTuplePattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$dictPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$true =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$false =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$none =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$hex =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$octal =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$legacyOctal =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$decimal =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$point =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$leadingPoint =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$scientific =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$negative =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$complexPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$dottedName =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$wildcardPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$caseParenthesizedPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$hex$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$hex$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$octal$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$octal$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$binary$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$binary$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$legacyOctal$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$legacyOctal$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$decimal$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$decimal$imaginary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$keywordPattern$decimal$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$classPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$unionPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$caseListPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$caseTuplePattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$dictPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$true =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$false =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$none =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$hex =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$octal =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$legacyOctal =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$decimal =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$point =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$leadingPoint =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$scientific =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$negative =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$complexPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$dottedName =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$wildcardPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$caseParenthesizedPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$hex$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$hex$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$octal$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$octal$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$binary$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$binary$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$legacyOctal$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$legacyOctal$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$decimal$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$decimal$imaginary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const casePattern$simplePattern$decimal$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -4967,12 +4663,14 @@ export const keyValuePattern$string =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
+
 export const keyValuePattern$concatenatedString =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$true =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -4988,6 +4686,7 @@ export const keyValuePattern$true =
 				? { ...formConfig(args[0], kind, pins), key: pins.key }
 				: { value: formArgument(args, held, _c(child)), key: pins.key }
 		);
+
 export const keyValuePattern$false =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5003,6 +4702,7 @@ export const keyValuePattern$false =
 				? { ...formConfig(args[0], kind, pins), key: pins.key }
 				: { value: formArgument(args, held, _c(child)), key: pins.key }
 		);
+
 export const keyValuePattern$none =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5018,36 +4718,42 @@ export const keyValuePattern$none =
 				? { ...formConfig(args[0], kind, pins), key: pins.key }
 				: { value: formArgument(args, held, _c(child)), key: pins.key }
 		);
+
 export const keyValuePattern$hex =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$octal =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$binary =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$legacyOctal =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$decimal =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$point =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -5067,6 +4773,7 @@ export const keyValuePattern$point =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
+
 export const keyValuePattern$leadingPoint =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -5086,6 +4793,7 @@ export const keyValuePattern$leadingPoint =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
+
 export const keyValuePattern$scientific =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -5098,12 +4806,14 @@ export const keyValuePattern$scientific =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
+
 export const keyValuePattern$negative =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(seated) } as never, options as never);
 	};
+
 export const keyValuePattern$complexPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -5115,6 +4825,7 @@ export const keyValuePattern$complexPattern =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
+
 export const keyValuePattern$dottedName =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -5126,66 +4837,77 @@ export const keyValuePattern$dottedName =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
+
 export const keyValuePattern$hex$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$hex$plain =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$octal$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$octal$plain =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$binary$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$binary$plain =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$legacyOctal$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$legacyOctal$plain =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$decimal$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$decimal$imaginary =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { key: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
+
 export const keyValuePattern$decimal$plain =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -5197,106 +4919,132 @@ export const yieldFromClause$comparison =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$not =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$boolean =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$lambda =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$conditional =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$named =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$await =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$float =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$unary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$attribute =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$subscript =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$call =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$list =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$listComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$dictionary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$dictionaryComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$set =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$setComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$tuple =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$primary$generator =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldFromClause$named$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -5306,222 +5054,277 @@ export const yield_$fromClause =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$comparison =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$not =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$boolean =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$lambda =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$conditional =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$named =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$expressionList =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$comparison =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$not =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$boolean =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$lambda =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$conditional =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$named =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$await =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$float =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$unary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$attribute =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$subscript =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$call =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$list =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$listComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$dictionary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$dictionaryComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$set =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$setComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$tuple =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$primary$generator =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$fromClause$named$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$await =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$float =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$unary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$attribute =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$subscript =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$call =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$list =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$listComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$dictionary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$dictionaryComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$set =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$setComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$tuple =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$primary$generator =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yield_$named$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -5531,354 +5334,442 @@ export const expressionStatement$comparison =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$not =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$boolean =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$lambda =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$conditional =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$named =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$tuple =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$eq =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$type =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$typed =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$augmentedAssignment =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$await =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$float =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$unary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$attribute =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$subscript =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$call =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$list =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$listComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$dictionary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$dictionaryComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$set =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$setComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$tuple =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$primary$generator =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$named$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$comparison =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$not =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$boolean =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$lambda =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$conditional =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$named =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$expressionList =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$comparison =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$not =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$boolean =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$lambda =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$conditional =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$named =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$await =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$float =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$unary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$attribute =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$subscript =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$call =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$list =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$listComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$dictionary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$dictionaryComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$set =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$setComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$tuple =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$primary$generator =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$fromClause$named$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$await =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$float =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$unary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$attribute =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$subscript =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$call =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$list =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$listComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$dictionary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$dictionaryComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$set =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$setComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$tuple =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$primary$generator =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$yield$named$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -5888,110 +5779,137 @@ export const returnStatement$comparison =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$not =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$boolean =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$lambda =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$conditional =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$named =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$expressionList =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$await =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$float =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$unary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$attribute =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$subscript =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$call =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$list =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$listComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$dictionary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$dictionaryComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$set =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$setComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$tuple =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$primary$generator =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const returnStatement$named$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -6001,110 +5919,137 @@ export const deleteStatement$comparison =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$not =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$boolean =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$lambda =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$conditional =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$named =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$expressionList =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$await =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$float =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$unary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$attribute =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$subscript =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$call =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$list =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$listComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$dictionary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$dictionaryComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$set =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$setComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$tuple =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$primary$generator =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const deleteStatement$named$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -6124,6 +6069,7 @@ export const raiseStatement$comparison =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 	};
+
 export const raiseStatement$not =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6133,6 +6079,7 @@ export const raiseStatement$not =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(seated) } as never, options as never);
 	};
+
 export const raiseStatement$boolean =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6147,6 +6094,7 @@ export const raiseStatement$boolean =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 	};
+
 export const raiseStatement$lambda =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6161,6 +6109,7 @@ export const raiseStatement$lambda =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 	};
+
 export const raiseStatement$conditional =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6175,6 +6124,7 @@ export const raiseStatement$conditional =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 	};
+
 export const raiseStatement$named =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6189,6 +6139,7 @@ export const raiseStatement$named =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 	};
+
 export const raiseStatement$expressionList =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6198,6 +6149,7 @@ export const raiseStatement$expressionList =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$await =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6207,6 +6159,7 @@ export const raiseStatement$primary$await =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$binary =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6216,6 +6169,7 @@ export const raiseStatement$primary$binary =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$identifier =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6225,6 +6179,7 @@ export const raiseStatement$primary$identifier =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$string =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6234,6 +6189,7 @@ export const raiseStatement$primary$string =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$concatenatedString =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6243,6 +6199,7 @@ export const raiseStatement$primary$concatenatedString =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$integer =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6252,6 +6209,7 @@ export const raiseStatement$primary$integer =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$float =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6261,6 +6219,7 @@ export const raiseStatement$primary$float =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$unary =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6270,6 +6229,7 @@ export const raiseStatement$primary$unary =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$attribute =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6279,6 +6239,7 @@ export const raiseStatement$primary$attribute =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$subscript =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6288,6 +6249,7 @@ export const raiseStatement$primary$subscript =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$call =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6297,6 +6259,7 @@ export const raiseStatement$primary$call =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$list =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6306,6 +6269,7 @@ export const raiseStatement$primary$list =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$listComprehension =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6315,6 +6279,7 @@ export const raiseStatement$primary$listComprehension =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$dictionary =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6324,6 +6289,7 @@ export const raiseStatement$primary$dictionary =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$dictionaryComprehension =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6333,6 +6299,7 @@ export const raiseStatement$primary$dictionaryComprehension =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$set =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6342,6 +6309,7 @@ export const raiseStatement$primary$set =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$setComprehension =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6351,6 +6319,7 @@ export const raiseStatement$primary$setComprehension =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$tuple =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6360,6 +6329,7 @@ export const raiseStatement$primary$tuple =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$parenthesized =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6369,6 +6339,7 @@ export const raiseStatement$primary$parenthesized =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$primary$generator =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6378,6 +6349,7 @@ export const raiseStatement$primary$generator =
 		const { expressions: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
+
 export const raiseStatement$named$identifier =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6392,126 +6364,157 @@ export const type$comparison =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$not =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$boolean =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$lambda =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$conditional =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$named =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$splatType =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$genericType =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$unionType =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$constrainedType =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$memberType =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$await =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$concatenatedString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$float =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$unary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$attribute =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$subscript =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$call =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$list =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$listComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$dictionary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$dictionaryComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$set =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$setComprehension =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$tuple =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$primary$generator =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const type$named$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>

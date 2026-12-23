@@ -17,7 +17,16 @@ import type {
 	LambdaExpression as Built$LambdaExpression,
 	MapSpreadPattern as Built$MapSpreadPattern
 } from '../types.js';
-import { atLeast, decimalSpelling, respelled, spelledValueIs, textIsOneOf } from '@sittir/common/portable/utils';
+import {
+	admittedStructure,
+	admittedWord,
+	atLeast,
+	decimalSpelling,
+	respelled,
+	spelledValueIs,
+	statesOnly,
+	textIsOneOf
+} from '@sittir/common/portable/utils';
 import type { PythonNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is PythonNode => isAnyNode(value);
@@ -123,6 +132,119 @@ const withSpelled = <T>(
 ];
 const noSpelling = (owner: string, spelling: string | undefined): never => {
 	throw new Error(owner + ' has no spelling ' + JSON.stringify(spelling));
+};
+const slotWords0 = {
+	False: 'is a reserved word',
+	await: 'is a reserved word',
+	else: 'is a reserved word',
+	import: 'is a reserved word',
+	pass: 'is a reserved word',
+	None: 'is a reserved word',
+	break: 'is a reserved word',
+	except: 'is a reserved word',
+	in: 'is a reserved word',
+	raise: 'is a reserved word',
+	True: 'is a reserved word',
+	class: 'is a reserved word',
+	finally: 'is a reserved word',
+	is: 'is a reserved word',
+	return: 'is a reserved word',
+	and: 'is a reserved word',
+	continue: 'is a reserved word',
+	for: 'is a reserved word',
+	lambda: 'is a reserved word',
+	try: 'is a reserved word',
+	as: 'is a reserved word',
+	def: 'is a reserved word',
+	from: 'is a reserved word',
+	nonlocal: 'is a reserved word',
+	while: 'is a reserved word',
+	assert: 'is a reserved word',
+	del: 'is a reserved word',
+	global: 'is a reserved word',
+	not: 'is a reserved word',
+	with: 'is a reserved word',
+	async: 'is a reserved word',
+	elif: 'is a reserved word',
+	if: 'is a reserved word',
+	or: 'is a reserved word',
+	yield: 'is a reserved word'
+};
+const slotWords1 = {
+	False: 'is a reserved word',
+	await: 'is a reserved word',
+	else: 'is a reserved word',
+	import: 'is a reserved word',
+	pass: 'is a reserved word',
+	None: 'is a reserved word',
+	break: 'is a reserved word',
+	except: 'is a reserved word',
+	in: 'is a reserved word',
+	raise: 'is a reserved word',
+	True: 'is a reserved word',
+	class: 'is a reserved word',
+	finally: 'is a reserved word',
+	is: 'is a reserved word',
+	return: 'is a reserved word',
+	and: 'is a reserved word',
+	continue: 'is a reserved word',
+	for: 'is a reserved word',
+	lambda: 'is a reserved word',
+	try: 'is a reserved word',
+	as: 'is a reserved word',
+	def: 'is a reserved word',
+	from: 'is a reserved word',
+	nonlocal: 'is a reserved word',
+	while: 'is a reserved word',
+	assert: 'is a reserved word',
+	del: 'is a reserved word',
+	global: 'is a reserved word',
+	not: 'is a reserved word',
+	with: 'is a reserved word',
+	async: 'is a reserved word',
+	elif: 'is a reserved word',
+	if: 'is a reserved word',
+	or: 'is a reserved word',
+	yield: 'is a reserved word',
+	_: 89
+};
+const slotWords2 = {
+	False: 'is a reserved word',
+	await: 'is a reserved word',
+	else: 'is a reserved word',
+	import: 'is a reserved word',
+	pass: 'is a reserved word',
+	None: 'is a reserved word',
+	break: 'is a reserved word',
+	except: 'is a reserved word',
+	in: 'is a reserved word',
+	raise: 'is a reserved word',
+	True: 'is a reserved word',
+	class: 'is a reserved word',
+	finally: 'is a reserved word',
+	is: 'is a reserved word',
+	return: 'is a reserved word',
+	and: 'is a reserved word',
+	continue: 'is a reserved word',
+	for: 'is a reserved word',
+	lambda: 'is a reserved word',
+	try: 'is a reserved word',
+	as: 'is a reserved word',
+	def: 'is a reserved word',
+	from: 'is a reserved word',
+	nonlocal: 'is a reserved word',
+	while: 'is a reserved word',
+	assert: 'is a reserved word',
+	del: 'is a reserved word',
+	global: 'is a reserved word',
+	not: 'is a reserved word',
+	with: 'is a reserved word',
+	async: 'is a reserved word',
+	elif: 'is a reserved word',
+	if: 'is a reserved word',
+	or: 'is a reserved word',
+	yield: 'is a reserved word',
+	_: 'is a reserved word'
 };
 type argument_named$Slots = {
 	readonly value: argument_named$236_value$Item;
@@ -701,8 +823,9 @@ type argument_named$236_parameter$Item =
 	| PythonMap['nodes']['identifier'];
 const argument_named$236_parameter = (value: argument_named$236_parameter$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'KeywordArgument.parameter'));
+		return b.identifier(admittedWord(value, slotWords0, 'KeywordArgument.parameter'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('argument.named.parameter', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -713,7 +836,7 @@ const argument_named$236_parameter = (value: argument_named$236_parameter$Item) 
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'KeywordArgument.parameter'));
 		default:
 			return unbuilt('argument.named.parameter', value);
 	}
@@ -1035,8 +1158,9 @@ type argument_named$236_value$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const argument_named$236_value = (value: argument_named$Slots['value']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'KeywordArgument.value'));
+		return b.identifier(admittedWord(value, slotWords0, 'KeywordArgument.value'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -1210,7 +1334,7 @@ const argument_named$236_value = (value: argument_named$Slots['value']) => {
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'KeywordArgument.value'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -1634,8 +1758,9 @@ type clause_case_match$161_guard$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const clause_case_match$161_guard = (value: clause_case_match$Slots['guard']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.ifClause(b.identifier(value));
-		return b.ifClause(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.ifClause(b.identifier(admittedWord(value, slotWords0, 'IfClause.condition')));
+		return b.ifClause(b.identifier(admittedWord(value, slotWords0, 'IfClause.condition')));
 	}
 	if (typeof value === 'bigint') {
 		return b.ifClause(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -1809,7 +1934,7 @@ const clause_case_match$161_guard = (value: clause_case_match$Slots['guard']) =>
 		case 'expression.unary.plus':
 			return b.ifClause(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.ifClause(identifier$1(value));
+			return b.ifClause(identifier$1(admittedStructure(value, slotWords0, 'IfClause.condition')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.ifClause(literal_boolean_false$69(value));
@@ -2808,8 +2933,16 @@ const clause_case_match$161_statements$item = (value: clause_case_match$Slots['s
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -3178,7 +3311,11 @@ const clause_case_match$161_statements$item = (value: clause_case_match$Slots['s
 		case 'expression.yield.delegate':
 			return unbuilt('clause.case.match.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -3683,8 +3820,9 @@ type clause_comprehension_for$248_iterables$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const clause_comprehension_for$248_iterables = (value: clause_comprehension_for$Slots['iterables']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ForInClause.iterables'));
+		return b.identifier(admittedWord(value, slotWords0, 'ForInClause.iterables'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -3868,7 +4006,7 @@ const clause_comprehension_for$248_iterables = (value: clause_comprehension_for$
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ForInClause.iterables'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -4020,8 +4158,9 @@ type clause_comprehension_for$248_target$Item =
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 const clause_comprehension_for$248_target = (value: clause_comprehension_for$Slots['target']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ForInClause.target'));
+		return b.identifier(admittedWord(value, slotWords0, 'ForInClause.target'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.comprehension.for.target', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4038,7 +4177,7 @@ const clause_comprehension_for$248_target = (value: clause_comprehension_for$Slo
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ForInClause.target'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -4375,8 +4514,9 @@ type clause_comprehension_if$249_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const clause_comprehension_if$249_condition = (value: clause_comprehension_if$Slots['condition']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'IfClause.condition'));
+		return b.identifier(admittedWord(value, slotWords0, 'IfClause.condition'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -4550,7 +4690,7 @@ const clause_comprehension_if$249_condition = (value: clause_comprehension_if$Sl
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'IfClause.condition'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -4995,8 +5135,9 @@ type declaration_function$170_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const declaration_function$170_decorators = (value: declaration_function$Slots['decorators']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -5171,7 +5312,7 @@ const declaration_function$170_decorators = (value: declaration_function$Slots['
 		case 'expression.unary.plus':
 			return b.decorator(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.decorator(literal_boolean_false$69(value));
@@ -5485,8 +5626,9 @@ type declaration_function$170_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_function$170_name = (value: declaration_function$170_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'FunctionDefinition.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'FunctionDefinition.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -5497,7 +5639,7 @@ const declaration_function$170_name = (value: declaration_function$170_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'FunctionDefinition.name'));
 		default:
 			return unbuilt('declaration.function.name', value);
 	}
@@ -5534,8 +5676,9 @@ const declaration_function$170_parameters$item = (value: declaration_function$Sl
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5554,7 +5697,7 @@ const declaration_function$170_parameters$item = (value: declaration_function$Sl
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -5904,8 +6047,9 @@ type declaration_function$170_returnType$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_function$170_returnType = (value: declaration_function$Slots['returnType']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -6078,7 +6222,7 @@ const declaration_function$170_returnType = (value: declaration_function$Slots['
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -6726,8 +6870,16 @@ const declaration_function$170_statements$item = (value: declaration_function$Sl
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -7096,7 +7248,11 @@ const declaration_function$170_statements$item = (value: declaration_function$Sl
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.function.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -7669,8 +7825,9 @@ type declaration_function$327_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const declaration_function$327_decorators = (value: declaration_function$327_373$Slots['decorators']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -7845,7 +8002,7 @@ const declaration_function$327_decorators = (value: declaration_function$327_373
 		case 'expression.unary.plus':
 			return b.decorator(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.decorator(literal_boolean_false$69(value));
@@ -8184,8 +8341,9 @@ const declaration_function$327_parameters$item = (value: declaration_function$32
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -8204,7 +8362,7 @@ const declaration_function$327_parameters$item = (value: declaration_function$32
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -8554,8 +8712,9 @@ type declaration_function$327_returnType$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_function$327_returnType = (value: declaration_function$327_373$Slots['returnType']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -8728,7 +8887,7 @@ const declaration_function$327_returnType = (value: declaration_function$327_373
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -9376,8 +9535,16 @@ const declaration_function$327_statements$item = (value: declaration_function$32
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -9746,7 +9913,11 @@ const declaration_function$327_statements$item = (value: declaration_function$32
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.function.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -10319,8 +10490,9 @@ type declaration_function$373_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const declaration_function$373_decorators = (value: declaration_function$327_373$Slots['decorators']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -10495,7 +10667,7 @@ const declaration_function$373_decorators = (value: declaration_function$327_373
 		case 'expression.unary.plus':
 			return b.decorator(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.decorator(literal_boolean_false$69(value));
@@ -10809,8 +10981,9 @@ type declaration_function$373_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_function$373_name = (value: declaration_function$373_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -10821,7 +10994,7 @@ const declaration_function$373_name = (value: declaration_function$373_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MethodDeclaration.name'));
 		default:
 			return unbuilt('declaration.function.name', value);
 	}
@@ -10858,8 +11031,9 @@ const declaration_function$373_parameters$item = (value: declaration_function$32
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -10878,7 +11052,7 @@ const declaration_function$373_parameters$item = (value: declaration_function$32
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -11228,8 +11402,9 @@ type declaration_function$373_returnType$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_function$373_returnType = (value: declaration_function$327_373$Slots['returnType']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -11402,7 +11577,7 @@ const declaration_function$373_returnType = (value: declaration_function$327_373
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -12050,8 +12225,16 @@ const declaration_function$373_statements$item = (value: declaration_function$32
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -12420,7 +12603,11 @@ const declaration_function$373_statements$item = (value: declaration_function$32
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.function.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -12698,8 +12885,9 @@ type declaration_import_namespace$311_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_import_namespace$311_name = (value: declaration_import_namespace$311_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'NamespaceImportDeclaration.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'NamespaceImportDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.namespace.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -12710,7 +12898,7 @@ const declaration_import_namespace$311_name = (value: declaration_import_namespa
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'NamespaceImportDeclaration.name'));
 		default:
 			return unbuilt('declaration.import.namespace.name', value);
 	}
@@ -12737,8 +12925,9 @@ type declaration_import_specifier$142_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_import_specifier$142_name = (value: declaration_import_specifier$142_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AliasedImport.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'AliasedImport.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.specifier.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -12749,7 +12938,7 @@ const declaration_import_specifier$142_name = (value: declaration_import_specifi
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AliasedImport.name'));
 		default:
 			return unbuilt('declaration.import.specifier.name', value);
 	}
@@ -12784,8 +12973,9 @@ const declaration_member_accessor_getter$373_decorators = (
 	value: declaration_member_accessor_getter$Slots['decorators']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -12819,7 +13009,7 @@ const declaration_member_accessor_getter$373_decorators = (
 		case 'expression.member':
 			return b.decorator(expression_member$225(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
@@ -13067,8 +13257,9 @@ type declaration_member_accessor_getter$373_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_member_accessor_getter$373_name = (value: declaration_member_accessor_getter$373_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.accessor.getter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -13079,7 +13270,7 @@ const declaration_member_accessor_getter$373_name = (value: declaration_member_a
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MethodDeclaration.name'));
 		default:
 			return unbuilt('declaration.member.accessor.getter.name', value);
 	}
@@ -13610,8 +13801,16 @@ const declaration_member_accessor_getter$373_statements$item = (
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -13980,7 +14179,11 @@ const declaration_member_accessor_getter$373_statements$item = (
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.accessor.getter.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -14502,8 +14705,9 @@ type declaration_member_accessor_getter$373_type$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_member_accessor_getter$373_type = (value: declaration_member_accessor_getter$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -14676,7 +14880,7 @@ const declaration_member_accessor_getter$373_type = (value: declaration_member_a
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -14870,8 +15074,9 @@ const declaration_member_accessor_setter$373_decorators = (
 	value: declaration_member_accessor_setter$Slots['decorators']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -14905,7 +15110,7 @@ const declaration_member_accessor_setter$373_decorators = (
 		case 'expression.member':
 			return b.decorator(expression_member$225(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
@@ -15153,8 +15358,9 @@ type declaration_member_accessor_setter$373_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_member_accessor_setter$373_name = (value: declaration_member_accessor_setter$373_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.accessor.setter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -15165,7 +15371,7 @@ const declaration_member_accessor_setter$373_name = (value: declaration_member_a
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MethodDeclaration.name'));
 		default:
 			return unbuilt('declaration.member.accessor.setter.name', value);
 	}
@@ -15204,8 +15410,9 @@ const declaration_member_accessor_setter$373_parameter$item = (
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15227,7 +15434,7 @@ const declaration_member_accessor_setter$373_parameter$item = (
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -15579,8 +15786,9 @@ const declaration_member_accessor_setter$373_returnType = (
 	value: declaration_member_accessor_setter$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -15753,7 +15961,7 @@ const declaration_member_accessor_setter$373_returnType = (
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -16403,8 +16611,16 @@ const declaration_member_accessor_setter$373_statements$item = (
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -16773,7 +16989,11 @@ const declaration_member_accessor_setter$373_statements$item = (
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.accessor.setter.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -17316,8 +17536,9 @@ type declaration_member_constructor$327_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const declaration_member_constructor$327_decorators = (value: declaration_member_constructor$Slots['decorators']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -17492,7 +17713,7 @@ const declaration_member_constructor$327_decorators = (value: declaration_member
 		case 'expression.unary.plus':
 			return b.decorator(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.decorator(literal_boolean_false$69(value));
@@ -17835,8 +18056,9 @@ const declaration_member_constructor$327_parameters$item = (
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17855,7 +18077,7 @@ const declaration_member_constructor$327_parameters$item = (
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -18205,8 +18427,9 @@ type declaration_member_constructor$327_returnType$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_member_constructor$327_returnType = (value: declaration_member_constructor$Slots['returnType']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -18379,7 +18602,7 @@ const declaration_member_constructor$327_returnType = (value: declaration_member
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -19029,8 +19252,16 @@ const declaration_member_constructor$327_statements$item = (
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -19399,7 +19630,11 @@ const declaration_member_constructor$327_statements$item = (
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.constructor.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -19982,8 +20217,9 @@ type declaration_member_method$373_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const declaration_member_method$373_decorators = (value: declaration_member_method$Slots['decorators']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -20158,7 +20394,7 @@ const declaration_member_method$373_decorators = (value: declaration_member_meth
 		case 'expression.unary.plus':
 			return b.decorator(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.decorator(literal_boolean_false$69(value));
@@ -20471,8 +20707,9 @@ type declaration_member_method$373_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_member_method$373_name = (value: declaration_member_method$373_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -20483,7 +20720,7 @@ const declaration_member_method$373_name = (value: declaration_member_method$373
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MethodDeclaration.name'));
 		default:
 			return unbuilt('declaration.member.method.name', value);
 	}
@@ -20520,8 +20757,9 @@ const declaration_member_method$373_parameters$item = (value: declaration_member
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -20540,7 +20778,7 @@ const declaration_member_method$373_parameters$item = (value: declaration_member
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -20890,8 +21128,9 @@ type declaration_member_method$373_returnType$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_member_method$373_returnType = (value: declaration_member_method$$Slots['returnType']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -21064,7 +21303,7 @@ const declaration_member_method$373_returnType = (value: declaration_member_meth
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -21712,8 +21951,16 @@ const declaration_member_method$373_statements$item = (value: declaration_member
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -22082,7 +22329,11 @@ const declaration_member_method$373_statements$item = (value: declaration_member
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.method.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -22368,8 +22619,9 @@ type declaration_member_method_class$373_decorators$Item =
 	  };
 const declaration_member_method_class$373_decorators = (value: declaration_member_method_class$Slots['decorators']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -22403,7 +22655,7 @@ const declaration_member_method_class$373_decorators = (value: declaration_membe
 		case 'expression.member':
 			return b.decorator(expression_member$225(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
@@ -22651,8 +22903,9 @@ type declaration_member_method_class$373_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_member_method_class$373_name = (value: declaration_member_method_class$373_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.class.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -22663,7 +22916,7 @@ const declaration_member_method_class$373_name = (value: declaration_member_meth
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MethodDeclaration.name'));
 		default:
 			return unbuilt('declaration.member.method.class.name', value);
 	}
@@ -22702,8 +22955,9 @@ const declaration_member_method_class$373_parameters$item = (
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -22722,7 +22976,7 @@ const declaration_member_method_class$373_parameters$item = (
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -23072,8 +23326,9 @@ type declaration_member_method_class$373_returnType$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_member_method_class$373_returnType = (value: declaration_member_method_class$Slots['returnType']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -23246,7 +23501,7 @@ const declaration_member_method_class$373_returnType = (value: declaration_membe
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -23896,8 +24151,16 @@ const declaration_member_method_class$373_statements$item = (
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -24266,7 +24529,11 @@ const declaration_member_method_class$373_statements$item = (
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.method.class.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -24851,8 +25118,9 @@ const declaration_member_method_special$373$1_decorators = (
 	value: declaration_member_method_special$Slots['decorators']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -25027,7 +25295,7 @@ const declaration_member_method_special$373$1_decorators = (
 		case 'expression.unary.plus':
 			return b.decorator(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.decorator(literal_boolean_false$69(value));
@@ -25342,8 +25610,9 @@ type declaration_member_method_special$373$1_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_member_method_special$373$1_name = (value: declaration_member_method_special$373$1_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.special.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -25354,7 +25623,7 @@ const declaration_member_method_special$373$1_name = (value: declaration_member_
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MethodDeclaration.name'));
 		default:
 			return unbuilt('declaration.member.method.special.name', value);
 	}
@@ -25393,8 +25662,9 @@ const declaration_member_method_special$373$1_parameters$item = (
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -25416,7 +25686,7 @@ const declaration_member_method_special$373$1_parameters$item = (
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -25768,8 +26038,9 @@ const declaration_member_method_special$373$1_returnType = (
 	value: declaration_member_method_special$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -25942,7 +26213,7 @@ const declaration_member_method_special$373$1_returnType = (
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -26592,8 +26863,16 @@ const declaration_member_method_special$373$1_statements$item = (
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -26962,7 +27241,11 @@ const declaration_member_method_special$373$1_statements$item = (
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.method.special.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -27547,8 +27830,9 @@ const declaration_member_method_special$373_decorators = (
 	value: declaration_member_method_special$Slots['decorators']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -27723,7 +28007,7 @@ const declaration_member_method_special$373_decorators = (
 		case 'expression.unary.plus':
 			return b.decorator(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.decorator(literal_boolean_false$69(value));
@@ -28038,8 +28322,9 @@ type declaration_member_method_special$373_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_member_method_special$373_name = (value: declaration_member_method_special$373_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.special.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -28050,7 +28335,7 @@ const declaration_member_method_special$373_name = (value: declaration_member_me
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MethodDeclaration.name'));
 		default:
 			return unbuilt('declaration.member.method.special.name', value);
 	}
@@ -28089,8 +28374,9 @@ const declaration_member_method_special$373_parameters$item = (
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -28112,7 +28398,7 @@ const declaration_member_method_special$373_parameters$item = (
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -28464,8 +28750,9 @@ const declaration_member_method_special$373_returnType = (
 	value: declaration_member_method_special$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -28638,7 +28925,7 @@ const declaration_member_method_special$373_returnType = (
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -29288,8 +29575,16 @@ const declaration_member_method_special$373_statements$item = (
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -29658,7 +29953,11 @@ const declaration_member_method_special$373_statements$item = (
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.method.special.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -29954,8 +30253,9 @@ const declaration_member_method_static$373_decorators = (
 	value: declaration_member_method_static$Slots['decorators']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -29989,7 +30289,7 @@ const declaration_member_method_static$373_decorators = (
 		case 'expression.member':
 			return b.decorator(expression_member$225(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
@@ -30237,8 +30537,9 @@ type declaration_member_method_static$373_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_member_method_static$373_name = (value: declaration_member_method_static$373_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MethodDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.static.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -30249,7 +30550,7 @@ const declaration_member_method_static$373_name = (value: declaration_member_met
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MethodDeclaration.name'));
 		default:
 			return unbuilt('declaration.member.method.static.name', value);
 	}
@@ -30288,8 +30589,9 @@ const declaration_member_method_static$373_parameters$item = (
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -30308,7 +30610,7 @@ const declaration_member_method_static$373_parameters$item = (
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -30660,8 +30962,9 @@ const declaration_member_method_static$373_returnType = (
 	value: declaration_member_method_static$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -30834,7 +31137,7 @@ const declaration_member_method_static$373_returnType = (
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -31484,8 +31787,16 @@ const declaration_member_method_static$373_statements$item = (
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -31854,7 +32165,11 @@ const declaration_member_method_static$373_statements$item = (
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.method.static.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -32437,8 +32752,9 @@ type declaration_parameter$203_default$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const declaration_parameter$203_default = (value: declaration_parameter$Slots['default']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'DefaultParameter.default'));
+		return b.identifier(admittedWord(value, slotWords0, 'DefaultParameter.default'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -32612,7 +32928,7 @@ const declaration_parameter$203_default = (value: declaration_parameter$Slots['d
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'DefaultParameter.default'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -32734,8 +33050,9 @@ type declaration_parameter$203_name$Item =
 	| PythonMap['nodes']['pattern.expression.collection.tuple'];
 const declaration_parameter$203_name = (value: declaration_parameter$Slots['name']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'DefaultParameter.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'DefaultParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -32746,7 +33063,7 @@ const declaration_parameter$203_name = (value: declaration_parameter$Slots['name
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'DefaultParameter.name'));
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
 			return pattern_expression_collection_tuple$201(value);
@@ -33071,8 +33388,9 @@ type declaration_parameter$204_default$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const declaration_parameter$204_default = (value: declaration_parameter$Slots['default']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TypedDefaultParameter.default'));
+		return b.identifier(admittedWord(value, slotWords0, 'TypedDefaultParameter.default'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -33246,7 +33564,7 @@ const declaration_parameter$204_default = (value: declaration_parameter$Slots['d
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypedDefaultParameter.default'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -33359,8 +33677,9 @@ type declaration_parameter$204_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_parameter$204_name = (value: declaration_parameter$Slots['name']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TypedDefaultParameter.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'TypedDefaultParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -33371,7 +33690,7 @@ const declaration_parameter$204_name = (value: declaration_parameter$Slots['name
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypedDefaultParameter.name'));
 		default:
 			return unbuilt('declaration.parameter.name', value);
 	}
@@ -33712,8 +34031,9 @@ type declaration_parameter$204_type$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_parameter$204_type = (value: declaration_parameter$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -33886,7 +34206,7 @@ const declaration_parameter$204_type = (value: declaration_parameter$Slots['type
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -34022,8 +34342,9 @@ type declaration_parameter$229_name$Item =
 	| PythonMap['nodes']['pattern.element.spread.map'];
 const declaration_parameter$229_name = (value: declaration_parameter$Slots['name']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TypedParameter.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'TypedParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -34034,7 +34355,7 @@ const declaration_parameter$229_name = (value: declaration_parameter$Slots['name
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypedParameter.name'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -34381,8 +34702,9 @@ type declaration_parameter$229_type$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_parameter$229_type = (value: declaration_parameter$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -34555,7 +34877,7 @@ const declaration_parameter$229_type = (value: declaration_parameter$Slots['type
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -35010,8 +35332,9 @@ type declaration_type_class$179_bases$item$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const declaration_type_class$179_bases$item = (value: declaration_type_class$Slots['bases']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ArgumentListElements.items'));
+		return b.identifier(admittedWord(value, slotWords0, 'ArgumentListElements.items'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -35196,7 +35519,7 @@ const declaration_type_class$179_bases$item = (value: declaration_type_class$Slo
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ArgumentListElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -35620,8 +35943,9 @@ type declaration_type_class$179_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const declaration_type_class$179_decorators = (value: declaration_type_class$Slots['decorators']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
 	}
 	if (typeof value === 'bigint') {
 		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -35796,7 +36120,7 @@ const declaration_type_class$179_decorators = (value: declaration_type_class$Slo
 		case 'expression.unary.plus':
 			return b.decorator(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.decorator(identifier$1(value));
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.decorator(literal_boolean_false$69(value));
@@ -36644,8 +36968,16 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$S
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -37126,7 +37458,11 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$S
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.type.class.members', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -37318,8 +37654,9 @@ type declaration_type_class$179_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_type_class$179_name = (value: declaration_type_class$179_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ClassDefinition.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'ClassDefinition.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.class.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -37330,7 +37667,7 @@ const declaration_type_class$179_name = (value: declaration_type_class$179_name$
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ClassDefinition.name'));
 		default:
 			return unbuilt('declaration.type.class.name', value);
 	}
@@ -37741,8 +38078,9 @@ type declaration_type_parameter$321_bounds$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_type_parameter$321_bounds = (value: declaration_type_parameter$Slots['bounds']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -37915,7 +38253,7 @@ const declaration_type_parameter$321_bounds = (value: declaration_type_parameter
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -38056,8 +38394,9 @@ type declaration_type_parameter$321_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_type_parameter$321_name = (value: declaration_type_parameter$321_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TypeParamTypeVar.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'TypeParamTypeVar.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -38068,7 +38407,7 @@ const declaration_type_parameter$321_name = (value: declaration_type_parameter$3
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypeParamTypeVar.name'));
 		default:
 			return unbuilt('declaration.type_parameter.name', value);
 	}
@@ -38079,8 +38418,9 @@ type declaration_type_parameter_parameters$323_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_type_parameter_parameters$323_name = (value: declaration_type_parameter_parameters$323_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TypeParamParamSpec.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'TypeParamParamSpec.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.parameters.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -38091,7 +38431,7 @@ const declaration_type_parameter_parameters$323_name = (value: declaration_type_
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypeParamParamSpec.name'));
 		default:
 			return unbuilt('declaration.type_parameter.parameters.name', value);
 	}
@@ -38102,8 +38442,9 @@ type declaration_type_parameter_variadic$322_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_type_parameter_variadic$322_name = (value: declaration_type_parameter_variadic$322_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TypeParamTypeVarTuple.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'TypeParamTypeVarTuple.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.variadic.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -38114,7 +38455,7 @@ const declaration_type_parameter_variadic$322_name = (value: declaration_type_pa
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypeParamTypeVarTuple.name'));
 		default:
 			return unbuilt('declaration.type_parameter.variadic.name', value);
 	}
@@ -38125,8 +38466,9 @@ type declaration_type_type_alias$178_name$Item =
 	| PythonMap['nodes']['identifier'];
 const declaration_type_type_alias$178_name = (value: declaration_type_type_alias$178_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TypeAliasStatement.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'TypeAliasStatement.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -38137,7 +38479,7 @@ const declaration_type_type_alias$178_name = (value: declaration_type_type_alias
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypeAliasStatement.name'));
 		default:
 			return unbuilt('declaration.type.type_alias.name', value);
 	}
@@ -38515,8 +38857,9 @@ type declaration_type_type_alias$178_value$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_type_type_alias$178_value = (value: declaration_type_type_alias$Slots['value']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -38689,7 +39032,7 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -38858,8 +39201,9 @@ type declaration_variable$302_name$Item =
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 const declaration_variable$302_name = (value: declaration_variable$Slots['name']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -38876,7 +39220,7 @@ const declaration_variable$302_name = (value: declaration_variable$Slots['name']
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentEq.name'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -39232,8 +39576,9 @@ type declaration_variable$302_value$Item =
 	| PythonMap['narrowings']['declaration.variable']['value']['pattern.expression.collection.tuple.bare'];
 const declaration_variable$302_value = (value: declaration_variable$Slots['value']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.value'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.value'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -39425,7 +39770,7 @@ const declaration_variable$302_value = (value: declaration_variable$Slots['value
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.variable.value', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentEq.value'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -39579,8 +39924,9 @@ type declaration_variable$303_name$Item =
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 const declaration_variable$303_name = (value: declaration_variable$Slots['name']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AssignmentType.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssignmentType.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -39597,7 +39943,7 @@ const declaration_variable$303_name = (value: declaration_variable$Slots['name']
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentType.name'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -39953,8 +40299,9 @@ type declaration_variable$303_type$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_variable$303_type = (value: declaration_variable$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -40127,7 +40474,7 @@ const declaration_variable$303_type = (value: declaration_variable$Slots['type']
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -40296,8 +40643,9 @@ type declaration_variable$304_name$Item =
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 const declaration_variable$304_name = (value: declaration_variable$Slots['name']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AssignmentTyped.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssignmentTyped.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -40314,7 +40662,7 @@ const declaration_variable$304_name = (value: declaration_variable$Slots['name']
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentTyped.name'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -40670,8 +41018,9 @@ type declaration_variable$304_type$Item =
 	| PythonMap['nodes']['type.rest'];
 const declaration_variable$304_type = (value: declaration_variable$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -40844,7 +41193,7 @@ const declaration_variable$304_type = (value: declaration_variable$Slots['type']
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -41298,8 +41647,9 @@ type declaration_variable$304_value$Item =
 	| PythonMap['narrowings']['declaration.variable']['value']['pattern.expression.collection.tuple.bare'];
 const declaration_variable$304_value = (value: declaration_variable$Slots['value']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AssignmentTyped.value'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssignmentTyped.value'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -41481,7 +41831,7 @@ const declaration_variable$304_value = (value: declaration_variable$Slots['value
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.variable.value', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentTyped.value'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -41907,8 +42257,9 @@ type element_pair$241_key$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const element_pair$241_key = (value: element_pair$Slots['key']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Pair.key'));
+		return b.identifier(admittedWord(value, slotWords0, 'Pair.key'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -42082,7 +42433,7 @@ const element_pair$241_key = (value: element_pair$Slots['key']) => {
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Pair.key'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -42506,8 +42857,9 @@ type element_pair$241_value$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const element_pair$241_value = (value: element_pair$Slots['value']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Pair.value'));
+		return b.identifier(admittedWord(value, slotWords0, 'Pair.value'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -42681,7 +43033,7 @@ const element_pair$241_value = (value: element_pair$Slots['value']) => {
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Pair.value'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -43105,8 +43457,9 @@ type element_spread$173_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const element_spread$173_expression = (value: element_spread$Slots['expression']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ListSplat.expression'));
+		return b.identifier(admittedWord(value, slotWords0, 'ListSplat.expression'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -43280,7 +43633,7 @@ const element_spread$173_expression = (value: element_spread$Slots['expression']
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ListSplat.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -43704,8 +44057,9 @@ type element_spread_map$174_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const element_spread_map$174_expression = (value: element_spread_map$Slots['expression']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'DictionarySplat.expression'));
+		return b.identifier(admittedWord(value, slotWords0, 'DictionarySplat.expression'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -43879,7 +44233,7 @@ const element_spread_map$174_expression = (value: element_spread_map$Slots['expr
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'DictionarySplat.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -44021,8 +44375,9 @@ type expression_assignment$148_left$Item =
 	| PythonMap['nodes']['identifier'];
 const expression_assignment$148_left = (value: expression_assignment$148_left$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'NamedExpression.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'NamedExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -44033,7 +44388,7 @@ const expression_assignment$148_left = (value: expression_assignment$148_left$It
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'NamedExpression.left'));
 		default:
 			return unbuilt('expression.assignment.left', value);
 	}
@@ -44355,8 +44710,9 @@ type expression_assignment$148_right$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_assignment$148_right = (value: expression_assignment$Slots['right']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'NamedExpression.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'NamedExpression.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -44530,7 +44886,7 @@ const expression_assignment$148_right = (value: expression_assignment$Slots['rig
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'NamedExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -44682,8 +45038,9 @@ type expression_assignment_compound_add$221_left$Item =
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 const expression_assignment_compound_add$221_left = (value: expression_assignment_compound_add$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.add.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -44700,7 +45057,7 @@ const expression_assignment_compound_add$221_left = (value: expression_assignmen
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -45050,8 +45407,9 @@ type expression_assignment_compound_add$221_right$Item =
 	| PythonMap['narrowings']['expression.assignment.compound.add']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_add$221_right = (value: expression_assignment_compound_add$Slots['right']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -45233,7 +45591,7 @@ const expression_assignment_compound_add$221_right = (value: expression_assignme
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.add.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -45389,8 +45747,9 @@ const expression_assignment_compound_bitwise_and$221_left = (
 	value: expression_assignment_compound_bitwise_and$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -45410,7 +45769,7 @@ const expression_assignment_compound_bitwise_and$221_left = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -45762,8 +46121,9 @@ const expression_assignment_compound_bitwise_and$221_right = (
 	value: expression_assignment_compound_bitwise_and$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -45945,7 +46305,7 @@ const expression_assignment_compound_bitwise_and$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -46101,8 +46461,9 @@ const expression_assignment_compound_bitwise_or$221_left = (
 	value: expression_assignment_compound_bitwise_or$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -46122,7 +46483,7 @@ const expression_assignment_compound_bitwise_or$221_left = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -46474,8 +46835,9 @@ const expression_assignment_compound_bitwise_or$221_right = (
 	value: expression_assignment_compound_bitwise_or$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -46657,7 +47019,7 @@ const expression_assignment_compound_bitwise_or$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -46813,8 +47175,9 @@ const expression_assignment_compound_bitwise_xor$221_left = (
 	value: expression_assignment_compound_bitwise_xor$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -46834,7 +47197,7 @@ const expression_assignment_compound_bitwise_xor$221_left = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -47186,8 +47549,9 @@ const expression_assignment_compound_bitwise_xor$221_right = (
 	value: expression_assignment_compound_bitwise_xor$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -47369,7 +47733,7 @@ const expression_assignment_compound_bitwise_xor$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -47523,8 +47887,9 @@ type expression_assignment_compound_divide$221_left$Item =
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 const expression_assignment_compound_divide$221_left = (value: expression_assignment_compound_divide$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.divide.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -47541,7 +47906,7 @@ const expression_assignment_compound_divide$221_left = (value: expression_assign
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -47893,8 +48258,9 @@ const expression_assignment_compound_divide$221_right = (
 	value: expression_assignment_compound_divide$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -48076,7 +48442,7 @@ const expression_assignment_compound_divide$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -48232,8 +48598,9 @@ const expression_assignment_compound_exponent$221_left = (
 	value: expression_assignment_compound_exponent$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -48253,7 +48620,7 @@ const expression_assignment_compound_exponent$221_left = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -48605,8 +48972,9 @@ const expression_assignment_compound_exponent$221_right = (
 	value: expression_assignment_compound_exponent$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -48788,7 +49156,7 @@ const expression_assignment_compound_exponent$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.exponent.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -48944,8 +49312,9 @@ const expression_assignment_compound_floor_divide$221_left = (
 	value: expression_assignment_compound_floor_divide$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -48965,7 +49334,7 @@ const expression_assignment_compound_floor_divide$221_left = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -49317,8 +49686,9 @@ const expression_assignment_compound_floor_divide$221_right = (
 	value: expression_assignment_compound_floor_divide$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -49500,7 +49870,7 @@ const expression_assignment_compound_floor_divide$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.floor_divide.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -49656,8 +50026,9 @@ const expression_assignment_compound_matrix_multiply$221_left = (
 	value: expression_assignment_compound_matrix_multiply$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -49677,7 +50048,7 @@ const expression_assignment_compound_matrix_multiply$221_left = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -50029,8 +50400,9 @@ const expression_assignment_compound_matrix_multiply$221_right = (
 	value: expression_assignment_compound_matrix_multiply$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -50212,7 +50584,7 @@ const expression_assignment_compound_matrix_multiply$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -50366,8 +50738,9 @@ type expression_assignment_compound_modulo$221_left$Item =
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 const expression_assignment_compound_modulo$221_left = (value: expression_assignment_compound_modulo$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.modulo.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -50384,7 +50757,7 @@ const expression_assignment_compound_modulo$221_left = (value: expression_assign
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -50736,8 +51109,9 @@ const expression_assignment_compound_modulo$221_right = (
 	value: expression_assignment_compound_modulo$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -50919,7 +51293,7 @@ const expression_assignment_compound_modulo$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -51075,8 +51449,9 @@ const expression_assignment_compound_multiply$221_left = (
 	value: expression_assignment_compound_multiply$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -51096,7 +51471,7 @@ const expression_assignment_compound_multiply$221_left = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -51448,8 +51823,9 @@ const expression_assignment_compound_multiply$221_right = (
 	value: expression_assignment_compound_multiply$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -51631,7 +52007,7 @@ const expression_assignment_compound_multiply$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -51787,8 +52163,9 @@ const expression_assignment_compound_shift_left$221_left = (
 	value: expression_assignment_compound_shift_left$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -51808,7 +52185,7 @@ const expression_assignment_compound_shift_left$221_left = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -52160,8 +52537,9 @@ const expression_assignment_compound_shift_left$221_right = (
 	value: expression_assignment_compound_shift_left$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -52343,7 +52721,7 @@ const expression_assignment_compound_shift_left$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -52499,8 +52877,9 @@ const expression_assignment_compound_shift_right$221_left = (
 	value: expression_assignment_compound_shift_right$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -52520,7 +52899,7 @@ const expression_assignment_compound_shift_right$221_left = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -52872,8 +53251,9 @@ const expression_assignment_compound_shift_right$221_right = (
 	value: expression_assignment_compound_shift_right$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -53055,7 +53435,7 @@ const expression_assignment_compound_shift_right$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -53211,8 +53591,9 @@ const expression_assignment_compound_subtract$221_left = (
 	value: expression_assignment_compound_subtract$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -53232,7 +53613,7 @@ const expression_assignment_compound_subtract$221_left = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.left'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -53584,8 +53965,9 @@ const expression_assignment_compound_subtract$221_right = (
 	value: expression_assignment_compound_subtract$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'AugmentedAssignment.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -53767,7 +54149,7 @@ const expression_assignment_compound_subtract$221_right = (
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -54136,8 +54518,9 @@ type expression_await$261_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_await$261_expression = (value: expression_await$Slots['expression']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Await.expression'));
+		return b.identifier(admittedWord(value, slotWords0, 'Await.expression'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -54256,7 +54639,7 @@ const expression_await$261_expression = (value: expression_await$Slots['expressi
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Await.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -54623,8 +55006,9 @@ type expression_binary_arithmetic_add$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_arithmetic_add$213_left = (value: expression_binary_arithmetic_add$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -54743,7 +55127,7 @@ const expression_binary_arithmetic_add$213_left = (value: expression_binary_arit
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -55110,8 +55494,9 @@ type expression_binary_arithmetic_add$213_right$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_arithmetic_add$213_right = (value: expression_binary_arithmetic_add$Slots['right']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -55230,7 +55615,7 @@ const expression_binary_arithmetic_add$213_right = (value: expression_binary_ari
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -55597,8 +55982,9 @@ type expression_binary_arithmetic_divide$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_arithmetic_divide$213_left = (value: expression_binary_arithmetic_divide$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -55717,7 +56103,7 @@ const expression_binary_arithmetic_divide$213_left = (value: expression_binary_a
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -56084,8 +56470,9 @@ type expression_binary_arithmetic_divide$213_right$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_arithmetic_divide$213_right = (value: expression_binary_arithmetic_divide$Slots['right']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -56204,7 +56591,7 @@ const expression_binary_arithmetic_divide$213_right = (value: expression_binary_
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -56571,8 +56958,9 @@ type expression_binary_arithmetic_exponent$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_arithmetic_exponent$213_left = (value: expression_binary_arithmetic_exponent$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -56691,7 +57079,7 @@ const expression_binary_arithmetic_exponent$213_left = (value: expression_binary
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -57060,8 +57448,9 @@ const expression_binary_arithmetic_exponent$213_right = (
 	value: expression_binary_arithmetic_exponent$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -57180,7 +57569,7 @@ const expression_binary_arithmetic_exponent$213_right = (
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -57549,8 +57938,9 @@ const expression_binary_arithmetic_floor_divide$213_left = (
 	value: expression_binary_arithmetic_floor_divide$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -57669,7 +58059,7 @@ const expression_binary_arithmetic_floor_divide$213_left = (
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -58038,8 +58428,9 @@ const expression_binary_arithmetic_floor_divide$213_right = (
 	value: expression_binary_arithmetic_floor_divide$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -58158,7 +58549,7 @@ const expression_binary_arithmetic_floor_divide$213_right = (
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -58525,8 +58916,9 @@ type expression_binary_arithmetic_modulo$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_arithmetic_modulo$213_left = (value: expression_binary_arithmetic_modulo$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -58645,7 +59037,7 @@ const expression_binary_arithmetic_modulo$213_left = (value: expression_binary_a
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -59012,8 +59404,9 @@ type expression_binary_arithmetic_modulo$213_right$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_arithmetic_modulo$213_right = (value: expression_binary_arithmetic_modulo$Slots['right']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -59132,7 +59525,7 @@ const expression_binary_arithmetic_modulo$213_right = (value: expression_binary_
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -59499,8 +59892,9 @@ type expression_binary_arithmetic_multiply$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_arithmetic_multiply$213_left = (value: expression_binary_arithmetic_multiply$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -59619,7 +60013,7 @@ const expression_binary_arithmetic_multiply$213_left = (value: expression_binary
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -59988,8 +60382,9 @@ const expression_binary_arithmetic_multiply$213_right = (
 	value: expression_binary_arithmetic_multiply$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -60108,7 +60503,7 @@ const expression_binary_arithmetic_multiply$213_right = (
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -60475,8 +60870,9 @@ type expression_binary_arithmetic_subtract$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_arithmetic_subtract$213_left = (value: expression_binary_arithmetic_subtract$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -60595,7 +60991,7 @@ const expression_binary_arithmetic_subtract$213_left = (value: expression_binary
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -60964,8 +61360,9 @@ const expression_binary_arithmetic_subtract$213_right = (
 	value: expression_binary_arithmetic_subtract$Slots['right']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -61084,7 +61481,7 @@ const expression_binary_arithmetic_subtract$213_right = (
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -61451,8 +61848,9 @@ type expression_binary_bitwise_and$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_bitwise_and$213_left = (value: expression_binary_bitwise_and$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -61571,7 +61969,7 @@ const expression_binary_bitwise_and$213_left = (value: expression_binary_bitwise
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -61938,8 +62336,9 @@ type expression_binary_bitwise_and$213_right$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_bitwise_and$213_right = (value: expression_binary_bitwise_and$Slots['right']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -62058,7 +62457,7 @@ const expression_binary_bitwise_and$213_right = (value: expression_binary_bitwis
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -62425,8 +62824,9 @@ type expression_binary_bitwise_or$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_bitwise_or$213_left = (value: expression_binary_bitwise_or$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -62545,7 +62945,7 @@ const expression_binary_bitwise_or$213_left = (value: expression_binary_bitwise_
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -62912,8 +63312,9 @@ type expression_binary_bitwise_or$213_right$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_bitwise_or$213_right = (value: expression_binary_bitwise_or$Slots['right']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -63032,7 +63433,7 @@ const expression_binary_bitwise_or$213_right = (value: expression_binary_bitwise
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -63399,8 +63800,9 @@ type expression_binary_bitwise_xor$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_bitwise_xor$213_left = (value: expression_binary_bitwise_xor$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -63519,7 +63921,7 @@ const expression_binary_bitwise_xor$213_left = (value: expression_binary_bitwise
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -63886,8 +64288,9 @@ type expression_binary_bitwise_xor$213_right$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_bitwise_xor$213_right = (value: expression_binary_bitwise_xor$Slots['right']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -64006,7 +64409,7 @@ const expression_binary_bitwise_xor$213_right = (value: expression_binary_bitwis
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -64461,8 +64864,9 @@ type expression_binary_comparison_chain$217_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_comparison_chain$217_left = (value: expression_binary_comparison_chain$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ComparisonOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'ComparisonOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -64581,7 +64985,7 @@ const expression_binary_comparison_chain$217_left = (value: expression_binary_co
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -65005,8 +65409,9 @@ type expression_binary_logical_and$212_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_logical_and$212_left = (value: expression_binary_logical_and$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BooleanOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BooleanOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -65180,7 +65585,7 @@ const expression_binary_logical_and$212_left = (value: expression_binary_logical
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BooleanOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -65604,8 +66009,9 @@ type expression_binary_logical_and$212_right$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_logical_and$212_right = (value: expression_binary_logical_and$Slots['right']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BooleanOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BooleanOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -65779,7 +66185,7 @@ const expression_binary_logical_and$212_right = (value: expression_binary_logica
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BooleanOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -66203,8 +66609,9 @@ type expression_binary_logical_or$212_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_logical_or$212_left = (value: expression_binary_logical_or$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BooleanOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BooleanOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -66378,7 +66785,7 @@ const expression_binary_logical_or$212_left = (value: expression_binary_logical_
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BooleanOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -66802,8 +67209,9 @@ type expression_binary_logical_or$212_right$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_logical_or$212_right = (value: expression_binary_logical_or$Slots['right']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BooleanOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BooleanOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -66977,7 +67385,7 @@ const expression_binary_logical_or$212_right = (value: expression_binary_logical
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BooleanOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -67344,8 +67752,9 @@ type expression_binary_matrix_multiply$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_matrix_multiply$213_left = (value: expression_binary_matrix_multiply$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -67464,7 +67873,7 @@ const expression_binary_matrix_multiply$213_left = (value: expression_binary_mat
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -67831,8 +68240,9 @@ type expression_binary_matrix_multiply$213_right$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_matrix_multiply$213_right = (value: expression_binary_matrix_multiply$Slots['right']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -67951,7 +68361,7 @@ const expression_binary_matrix_multiply$213_right = (value: expression_binary_ma
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -68318,8 +68728,9 @@ type expression_binary_shift_left$213_count$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_shift_left$213_count = (value: expression_binary_shift_left$Slots['count']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -68438,7 +68849,7 @@ const expression_binary_shift_left$213_count = (value: expression_binary_shift_l
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -68805,8 +69216,9 @@ type expression_binary_shift_left$213_operand$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_shift_left$213_operand = (value: expression_binary_shift_left$Slots['operand']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -68925,7 +69337,7 @@ const expression_binary_shift_left$213_operand = (value: expression_binary_shift
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -69292,8 +69704,9 @@ type expression_binary_shift_right$213_count$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_shift_right$213_count = (value: expression_binary_shift_right$Slots['count']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.right'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -69412,7 +69825,7 @@ const expression_binary_shift_right$213_count = (value: expression_binary_shift_
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -69779,8 +70192,9 @@ type expression_binary_shift_right$213_operand$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_binary_shift_right$213_operand = (value: expression_binary_shift_right$Slots['operand']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
+		return b.identifier(admittedWord(value, slotWords0, 'BinaryOperator.left'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -69899,7 +70313,7 @@ const expression_binary_shift_right$213_operand = (value: expression_binary_shif
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -70338,8 +70752,12 @@ type expression_call$228_arguments$Item =
 const expression_call$228_arguments = (value: expression_call$Slots['arguments']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.argumentList(b.argumentListElements(b.identifier(value)));
-		return b.argumentList(b.argumentListElements(b.identifier(value)));
+			return b.argumentList(
+				b.argumentListElements(b.identifier(admittedWord(value, slotWords0, 'ArgumentListElements.items')))
+			);
+		return b.argumentList(
+			b.argumentListElements(b.identifier(admittedWord(value, slotWords0, 'ArgumentListElements.items')))
+		);
 	}
 	if (typeof value === 'bigint') {
 		return b.argumentList(
@@ -70537,7 +70955,9 @@ const expression_call$228_arguments = (value: expression_call$Slots['arguments']
 		case 'expression.unary.plus':
 			return b.argumentList(b.argumentListElements(expression_unary_plus$214(value)));
 		case 'identifier':
-			return b.argumentList(b.argumentListElements(identifier$1(value)));
+			return b.argumentList(
+				b.argumentListElements(identifier$1(admittedStructure(value, slotWords0, 'ArgumentListElements.items')))
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.argumentList(b.argumentListElements(literal_boolean_false$69(value)));
@@ -70975,8 +71395,9 @@ type expression_call$228_arguments$item$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_call$228_arguments$item = (value: expression_call$Slots['arguments']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ArgumentListElements.items'));
+		return b.identifier(admittedWord(value, slotWords0, 'ArgumentListElements.items'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -71161,7 +71582,7 @@ const expression_call$228_arguments$item = (value: expression_call$Slots['argume
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ArgumentListElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -71526,8 +71947,9 @@ type expression_call$228_callee$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_call$228_callee = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Call.callee'));
+		return b.identifier(admittedWord(value, slotWords0, 'Call.callee'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -71644,7 +72066,7 @@ const expression_call$228_callee = (value: expression_call$Slots['callee']) => {
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Call.callee'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -72082,8 +72504,9 @@ type expression_collection_list$237_elements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_collection_list$237_elements$item = (value: expression_collection_list$Slots['elements']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'CollectionElements.items'));
+		return b.identifier(admittedWord(value, slotWords0, 'CollectionElements.items'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -72268,7 +72691,7 @@ const expression_collection_list$237_elements$item = (value: expression_collecti
 		case 'expression.yield.delegate':
 			return unbuilt('expression.collection.list.elements', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CollectionElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -72735,8 +73158,9 @@ type expression_collection_set$238_elements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_collection_set$238_elements$item = (value: expression_collection_set$Slots['elements']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'CollectionElements.items'));
+		return b.identifier(admittedWord(value, slotWords0, 'CollectionElements.items'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -72921,7 +73345,7 @@ const expression_collection_set$238_elements$item = (value: expression_collectio
 		case 'expression.yield.delegate':
 			return unbuilt('expression.collection.set.elements', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CollectionElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -73359,8 +73783,9 @@ type expression_collection_tuple$239_elements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_collection_tuple$239_elements$item = (value: expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TupleElements.items'));
+		return b.identifier(admittedWord(value, slotWords0, 'TupleElements.items'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -73545,7 +73970,7 @@ const expression_collection_tuple$239_elements$item = (value: expression_collect
 		case 'expression.yield.delegate':
 			return unbuilt('expression.collection.tuple.elements', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TupleElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -73972,8 +74397,9 @@ type expression_collection_tuple_bare$186_elements$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_collection_tuple_bare$186_elements = (value: expression_collection_tuple_bare$Slots['elements']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ExpressionList.elements'));
+		return b.identifier(admittedWord(value, slotWords0, 'ExpressionList.elements'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -74150,7 +74576,7 @@ const expression_collection_tuple_bare$186_elements = (value: expression_collect
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ExpressionList.elements'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -74577,8 +75003,9 @@ type expression_comprehension_generator$245_body$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_comprehension_generator$245_body = (value: expression_comprehension_generator$Slots['body']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'GeneratorExpression.body'));
+		return b.identifier(admittedWord(value, slotWords0, 'GeneratorExpression.body'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -74755,7 +75182,7 @@ const expression_comprehension_generator$245_body = (value: expression_comprehen
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'GeneratorExpression.body'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -75213,8 +75640,9 @@ type expression_comprehension_list$242_body$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_comprehension_list$242_body = (value: expression_comprehension_list$Slots['body']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ListComprehension.body'));
+		return b.identifier(admittedWord(value, slotWords0, 'ListComprehension.body'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -75391,7 +75819,7 @@ const expression_comprehension_list$242_body = (value: expression_comprehension_
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ListComprehension.body'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -75905,8 +76333,9 @@ type expression_comprehension_set$244_body$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_comprehension_set$244_body = (value: expression_comprehension_set$Slots['body']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'SetComprehension.body'));
+		return b.identifier(admittedWord(value, slotWords0, 'SetComprehension.body'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -76083,7 +76512,7 @@ const expression_comprehension_set$244_body = (value: expression_comprehension_s
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'SetComprehension.body'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -76536,8 +76965,9 @@ type expression_conditional$250_alternative$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_conditional$250_alternative = (value: expression_conditional$Slots['alternative']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ConditionalExpression.alternative'));
+		return b.identifier(admittedWord(value, slotWords0, 'ConditionalExpression.alternative'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -76711,7 +77141,7 @@ const expression_conditional$250_alternative = (value: expression_conditional$Sl
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ConditionalExpression.alternative'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -77135,8 +77565,9 @@ type expression_conditional$250_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_conditional$250_condition = (value: expression_conditional$Slots['condition']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ConditionalExpression.condition'));
+		return b.identifier(admittedWord(value, slotWords0, 'ConditionalExpression.condition'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -77310,7 +77741,7 @@ const expression_conditional$250_condition = (value: expression_conditional$Slot
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ConditionalExpression.condition'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -77734,8 +78165,9 @@ type expression_conditional$250_consequence$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_conditional$250_consequence = (value: expression_conditional$Slots['consequence']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ConditionalExpression.consequence'));
+		return b.identifier(admittedWord(value, slotWords0, 'ConditionalExpression.consequence'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -77909,7 +78341,7 @@ const expression_conditional$250_consequence = (value: expression_conditional$Sl
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ConditionalExpression.consequence'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -78369,8 +78801,9 @@ type expression_interpolation$254_expression$Item =
 	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.expression.collection.tuple.bare'];
 const expression_interpolation$254_expression = (value: expression_interpolation$254$Slots['expression']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Interpolation.expression'));
+		return b.identifier(admittedWord(value, slotWords0, 'Interpolation.expression'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -78552,7 +78985,7 @@ const expression_interpolation$254_expression = (value: expression_interpolation
 		case 'expression.yield.delegate':
 			return unbuilt('expression.interpolation.expression', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Interpolation.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -79030,8 +79463,9 @@ type expression_interpolation$372_expression$Item =
 	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.expression.collection.tuple.bare'];
 const expression_interpolation$372_expression = (value: expression_interpolation$372$Slots['expression']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'FormatExpression.expression'));
+		return b.identifier(admittedWord(value, slotWords0, 'FormatExpression.expression'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -79213,7 +79647,7 @@ const expression_interpolation$372_expression = (value: expression_interpolation
 		case 'expression.yield.delegate':
 			return unbuilt('expression.interpolation.expression', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'FormatExpression.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -79673,8 +80107,9 @@ type expression_lambda$218_body$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_lambda$218_body = (value: expression_lambda$218_219$Slots['body']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Lambda.body'));
+		return b.identifier(admittedWord(value, slotWords0, 'Lambda.body'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -79848,7 +80283,7 @@ const expression_lambda$218_body = (value: expression_lambda$218_219$Slots['body
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Lambda.body'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -80574,8 +81009,12 @@ const expression_lambda$218_parameters = (value: expression_lambda$218_219$Slots
 				return b.lambdaParameters(b.parametersElements(262));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.lambdaParameters(b.parametersElements(b.identifier(value)));
-				return b.lambdaParameters(b.parametersElements(b.identifier(value)));
+					return b.lambdaParameters(
+						b.parametersElements(b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items')))
+					);
+				return b.lambdaParameters(
+					b.parametersElements(b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items')))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -80595,7 +81034,9 @@ const expression_lambda$218_parameters = (value: expression_lambda$218_219$Slots
 				return b.lambdaParameters(b.parametersElements(declaration_parameter$203(value)));
 			return b.lambdaParameters(b.parametersElements(declaration_parameter$204(value)));
 		case 'identifier':
-			return b.lambdaParameters(b.parametersElements(identifier$1(value)));
+			return b.lambdaParameters(
+				b.parametersElements(identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items')))
+			);
 		case 'spread':
 		case 'pattern.element.spread':
 			return b.lambdaParameters(b.parametersElements(pattern_element_spread$205(value)));
@@ -80641,8 +81082,9 @@ const expression_lambda$218_parameters$item = (value: expression_lambda$218_219$
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -80661,7 +81103,7 @@ const expression_lambda$218_parameters$item = (value: expression_lambda$218_219$
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -80994,8 +81436,9 @@ type expression_lambda$219_body$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_lambda$219_body = (value: expression_lambda$218_219$Slots['body']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'LambdaWithinForInClause.body'));
+		return b.identifier(admittedWord(value, slotWords0, 'LambdaWithinForInClause.body'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -81179,7 +81622,7 @@ const expression_lambda$219_body = (value: expression_lambda$218_219$Slots['body
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'LambdaWithinForInClause.body'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -81319,8 +81762,12 @@ const expression_lambda$219_parameters = (value: expression_lambda$218_219$Slots
 				return b.lambdaParameters(b.parametersElements(262));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.lambdaParameters(b.parametersElements(b.identifier(value)));
-				return b.lambdaParameters(b.parametersElements(b.identifier(value)));
+					return b.lambdaParameters(
+						b.parametersElements(b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items')))
+					);
+				return b.lambdaParameters(
+					b.parametersElements(b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items')))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -81340,7 +81787,9 @@ const expression_lambda$219_parameters = (value: expression_lambda$218_219$Slots
 				return b.lambdaParameters(b.parametersElements(declaration_parameter$203(value)));
 			return b.lambdaParameters(b.parametersElements(declaration_parameter$204(value)));
 		case 'identifier':
-			return b.lambdaParameters(b.parametersElements(identifier$1(value)));
+			return b.lambdaParameters(
+				b.parametersElements(identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items')))
+			);
 		case 'spread':
 		case 'pattern.element.spread':
 			return b.lambdaParameters(b.parametersElements(pattern_element_spread$205(value)));
@@ -81386,8 +81835,9 @@ const expression_lambda$219_parameters$item = (value: expression_lambda$218_219$
 			case '/':
 				return 262;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParametersElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -81406,7 +81856,7 @@ const expression_lambda$219_parameters$item = (value: expression_lambda$218_219$
 				return declaration_parameter$203(value);
 			return declaration_parameter$204(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParametersElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -81680,8 +82130,9 @@ type expression_member$225_object$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_member$225_object = (value: expression_member$$Slots['object']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Attribute.object'));
+		return b.identifier(admittedWord(value, slotWords0, 'Attribute.object'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -81800,7 +82251,7 @@ const expression_member$225_object = (value: expression_member$$Slots['object'])
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Attribute.object'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -81913,8 +82364,9 @@ type expression_member$225_property$Item =
 	| PythonMap['nodes']['identifier'];
 const expression_member$225_property = (value: expression_member$225_property$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Attribute.property'));
+		return b.identifier(admittedWord(value, slotWords0, 'Attribute.property'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -81925,7 +82377,7 @@ const expression_member$225_property = (value: expression_member$225_property$It
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Attribute.property'));
 		default:
 			return unbuilt('expression.member.property', value);
 	}
@@ -82253,8 +82705,9 @@ type expression_parenthesized$246_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_parenthesized$246_expression = (value: expression_parenthesized$Slots['expression']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedExpression.expression'));
+		return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedExpression.expression'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -82434,7 +82887,7 @@ const expression_parenthesized$246_expression = (value: expression_parenthesized
 		case 'expression.yield.delegate':
 			return unbuilt('expression.parenthesized.expression', value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParenthesizedExpression.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -82867,8 +83320,9 @@ type expression_subscript$226_index$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_subscript$226_index = (value: expression_subscript$Slots['index']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.subscripts(b.identifier(value));
-		return b.subscripts(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.subscripts(b.identifier(admittedWord(value, slotWords0, 'Subscripts.elements')));
+		return b.subscripts(b.identifier(admittedWord(value, slotWords0, 'Subscripts.elements')));
 	}
 	if (typeof value === 'bigint') {
 		return b.subscripts(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -83053,7 +83507,7 @@ const expression_subscript$226_index = (value: expression_subscript$Slots['index
 		case 'expression.unary.plus':
 			return b.subscripts(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.subscripts(identifier$1(value));
+			return b.subscripts(identifier$1(admittedStructure(value, slotWords0, 'Subscripts.elements')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.subscripts(literal_boolean_false$69(value));
@@ -83420,8 +83874,9 @@ type expression_subscript$226_object$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_subscript$226_object = (value: expression_subscript$Slots['object']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Subscript.object'));
+		return b.identifier(admittedWord(value, slotWords0, 'Subscript.object'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -83540,7 +83995,7 @@ const expression_subscript$226_object = (value: expression_subscript$Slots['obje
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Subscript.object'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -83907,8 +84362,9 @@ type expression_unary_bitwise_not$214_argument$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_unary_bitwise_not$214_argument = (value: expression_unary_bitwise_not$Slots['argument']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'UnaryOperator.argument'));
+		return b.identifier(admittedWord(value, slotWords0, 'UnaryOperator.argument'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -84027,7 +84483,7 @@ const expression_unary_bitwise_not$214_argument = (value: expression_unary_bitwi
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'UnaryOperator.argument'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -84394,8 +84850,9 @@ type expression_unary_negation$214_argument$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_unary_negation$214_argument = (value: expression_unary_negation$Slots['argument']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'UnaryOperator.argument'));
+		return b.identifier(admittedWord(value, slotWords0, 'UnaryOperator.argument'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -84514,7 +84971,7 @@ const expression_unary_negation$214_argument = (value: expression_unary_negation
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'UnaryOperator.argument'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -84938,8 +85395,9 @@ type expression_unary_not$211_argument$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_unary_not$211_argument = (value: expression_unary_not$Slots['argument']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'NotOperator.argument'));
+		return b.identifier(admittedWord(value, slotWords0, 'NotOperator.argument'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -85113,7 +85571,7 @@ const expression_unary_not$211_argument = (value: expression_unary_not$Slots['ar
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'NotOperator.argument'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -85480,8 +85938,9 @@ type expression_unary_plus$214_argument$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_unary_plus$214_argument = (value: expression_unary_plus$Slots['argument']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'UnaryOperator.argument'));
+		return b.identifier(admittedWord(value, slotWords0, 'UnaryOperator.argument'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -85600,7 +86059,7 @@ const expression_unary_plus$214_argument = (value: expression_unary_plus$Slots['
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'UnaryOperator.argument'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -86027,8 +86486,9 @@ type expression_yield$224_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const expression_yield$224_expression = (value: expression_yield$Slots['expression']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Yield.content'));
+		return b.identifier(admittedWord(value, slotWords0, 'Yield.content'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -86205,7 +86665,7 @@ const expression_yield$224_expression = (value: expression_yield$Slots['expressi
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Yield.content'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -86836,8 +87296,16 @@ const file$133_statements = (value: file$Slots['statements']) => {
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -87206,7 +87674,11 @@ const file$133_statements = (value: file$Slots['statements']) => {
 		case 'expression.yield.delegate':
 			return unbuilt('file.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -87398,8 +87870,9 @@ type identifier_qualified$187_name$Item =
 	| PythonMap['nodes']['identifier'];
 const identifier_qualified$187_name = (value: identifier_qualified$187_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'DottedName.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'DottedName.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -87410,7 +87883,7 @@ const identifier_qualified$187_name = (value: identifier_qualified$187_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'DottedName.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -87444,8 +87917,9 @@ type identifier_qualified$235_name$Item =
 	| PythonMap['nodes']['identifier'];
 const identifier_qualified$235_name = (value: identifier_qualified$235_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MemberType.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MemberType.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -87456,7 +87930,7 @@ const identifier_qualified$235_name = (value: identifier_qualified$235_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MemberType.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -87505,8 +87979,9 @@ type identifier_qualified$319_name$Item =
 	| PythonMap['nodes']['identifier'];
 const identifier_qualified$319_name = (value: identifier_qualified$319_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'DottedName.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'DottedName.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -87517,7 +87992,7 @@ const identifier_qualified$319_name = (value: identifier_qualified$319_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'DottedName.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -88354,8 +88829,9 @@ type pattern_declaration_variable$190_name$Item =
 	| PythonMap['nodes']['identifier'];
 const pattern_declaration_variable$190_name = (value: pattern_declaration_variable$190_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'CaseAsPattern.identifier'));
+		return b.identifier(admittedWord(value, slotWords0, 'CaseAsPattern.identifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -88366,7 +88842,7 @@ const pattern_declaration_variable$190_name = (value: pattern_declaration_variab
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CaseAsPattern.identifier'));
 		default:
 			return unbuilt('pattern.declaration.variable.name', value);
 	}
@@ -89370,8 +89846,9 @@ type pattern_element_spread$205_pattern$Item =
 	| PythonMap['nodes']['identifier'];
 const pattern_element_spread$205_pattern = (value: pattern_element_spread$205$Slots['pattern']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ListSplatPattern.pattern'));
+		return b.identifier(admittedWord(value, slotWords0, 'ListSplatPattern.pattern'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.element.spread.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -89388,7 +89865,7 @@ const pattern_element_spread$205_pattern = (value: pattern_element_spread$205$Sl
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ListSplatPattern.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
@@ -89404,8 +89881,12 @@ const pattern_element_spread$300_pattern = (value: pattern_element_spread$300$Sl
 			case '_':
 				return 89;
 			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === '_') return 89;
+					return b.identifier(admittedWord(value, slotWords1, 'SplatPatternList.pattern'));
+				}
+				if (value === '_') return 89;
+				return b.identifier(admittedWord(value, slotWords1, 'SplatPatternList.pattern'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -89417,7 +89898,9 @@ const pattern_element_spread$300_pattern = (value: pattern_element_spread$300$Sl
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return statesOnly(value, '_')
+				? 89
+				: identifier$1(admittedStructure(value, slotWords1, 'SplatPatternList.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
@@ -89434,8 +89917,9 @@ type pattern_element_spread_map$206_pattern$Item =
 	| PythonMap['nodes']['identifier'];
 const pattern_element_spread_map$206_pattern = (value: pattern_element_spread_map$Slots['pattern']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'DictionarySplatPattern.pattern'));
+		return b.identifier(admittedWord(value, slotWords0, 'DictionarySplatPattern.pattern'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.element.spread.map.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -89452,7 +89936,7 @@ const pattern_element_spread_map$206_pattern = (value: pattern_element_spread_ma
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'DictionarySplatPattern.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.map.pattern', value);
 	}
@@ -89463,8 +89947,9 @@ type pattern_element_spread_map$301_pattern$Item =
 	| PythonMap['nodes']['identifier'];
 const pattern_element_spread_map$301_pattern = (value: pattern_element_spread_map$301$Slots['pattern']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords2, 'SplatPatternDictionary.pattern'));
+		return b.identifier(admittedWord(value, slotWords2, 'SplatPatternDictionary.pattern'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.element.spread.map.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -89475,7 +89960,7 @@ const pattern_element_spread_map$301_pattern = (value: pattern_element_spread_ma
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords2, 'SplatPatternDictionary.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.map.pattern', value);
 	}
@@ -89486,8 +89971,9 @@ type pattern_element_struct_field$194_member$Item =
 	| PythonMap['nodes']['identifier'];
 const pattern_element_struct_field$194_member = (value: pattern_element_struct_field$194_member$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'KeywordPattern.member'));
+		return b.identifier(admittedWord(value, slotWords0, 'KeywordPattern.member'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.element.struct.field.member', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -89498,7 +89984,7 @@ const pattern_element_struct_field$194_member = (value: pattern_element_struct_f
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'KeywordPattern.member'));
 		default:
 			return unbuilt('pattern.element.struct.field.member', value);
 	}
@@ -90667,8 +91153,9 @@ const pattern_expression_collection_list$202_elements$item = (
 	value: pattern_expression_collection_list$202$Slots['elements']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Patterns.items'));
+		return b.identifier(admittedWord(value, slotWords0, 'Patterns.items'));
 	}
 	if (typeof value === 'bigint') {
 		return unnumbered('pattern.expression.collection.list.elements', 'bigint');
@@ -90691,7 +91178,7 @@ const pattern_expression_collection_list$202_elements$item = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Patterns.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -91221,8 +91708,9 @@ const pattern_expression_collection_tuple$201_elements$item = (
 	value: pattern_expression_collection_tuple$201$Slots['elements']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TuplePatternElements.items'));
+		return b.identifier(admittedWord(value, slotWords0, 'TuplePatternElements.items'));
 	}
 	if (typeof value === 'bigint') {
 		return unnumbered('pattern.expression.collection.tuple.elements', 'bigint');
@@ -91248,7 +91736,7 @@ const pattern_expression_collection_tuple$201_elements$item = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TuplePatternElements.items'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -91716,8 +92204,9 @@ const pattern_expression_collection_tuple_bare$222_elements = (
 	value: pattern_expression_collection_tuple_bare$222$Slots['elements']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'PatternList.elements'));
+		return b.identifier(admittedWord(value, slotWords0, 'PatternList.elements'));
 	}
 	if (typeof value === 'bigint') {
 		return unnumbered('pattern.expression.collection.tuple.bare.elements', 'bigint');
@@ -91743,7 +92232,7 @@ const pattern_expression_collection_tuple_bare$222_elements = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'PatternList.elements'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -92562,8 +93051,9 @@ type pattern_expression_parenthesized$325_pattern$Item =
 	  };
 const pattern_expression_parenthesized$325_pattern = (value: pattern_expression_parenthesized$325$Slots['pattern']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedPattern.pattern'));
+		return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedPattern.pattern'));
 	}
 	if (typeof value === 'bigint') {
 		return unnumbered('pattern.expression.parenthesized.pattern', 'bigint');
@@ -92586,7 +93076,7 @@ const pattern_expression_parenthesized$325_pattern = (value: pattern_expression_
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParenthesizedPattern.pattern'));
 		case 'list':
 		case 'pattern.expression.collection.list':
 			return pattern_expression_collection_list$202(value);
@@ -92917,8 +93407,9 @@ type statement_assert$146_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_assert$146_condition = (value: statement_assert$Slots['condition']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AssertStatement.condition'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssertStatement.condition'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -93092,7 +93583,7 @@ const statement_assert$146_condition = (value: statement_assert$Slots['condition
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AssertStatement.condition'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -93516,8 +94007,9 @@ type statement_assert$146_message$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_assert$146_message = (value: statement_assert$Slots['message']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AssertStatement.message'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssertStatement.message'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -93691,7 +94183,7 @@ const statement_assert$146_message = (value: statement_assert$Slots['message']) 
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AssertStatement.message'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -94118,8 +94610,9 @@ type statement_delete$151_targets$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_delete$151_targets = (value: statement_delete$Slots['targets']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'DeleteStatement.expressions'));
+		return b.identifier(admittedWord(value, slotWords0, 'DeleteStatement.expressions'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -94296,7 +94789,7 @@ const statement_delete$151_targets = (value: statement_delete$Slots['targets']) 
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'DeleteStatement.expressions'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -94472,8 +94965,9 @@ type statement_exec$177_code$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_exec$177_code = (value: statement_exec$Slots['code']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ExecStatement.code'));
+		return b.identifier(admittedWord(value, slotWords0, 'ExecStatement.code'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.exec.code', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -94484,7 +94978,7 @@ const statement_exec$177_code = (value: statement_exec$Slots['code']) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ExecStatement.code'));
 		case 'string':
 		case 'literal.string':
 			return literal_string$252(value);
@@ -94857,8 +95351,9 @@ type statement_exec$177_globals$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_exec$177_globals = (value: statement_exec$Slots['globals']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ExecStatement.globals'));
+		return b.identifier(admittedWord(value, slotWords0, 'ExecStatement.globals'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -95032,7 +95527,7 @@ const statement_exec$177_globals = (value: statement_exec$Slots['globals']) => {
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ExecStatement.globals'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -95456,8 +95951,9 @@ type statement_exec$177_locals$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_exec$177_locals = (value: statement_exec$Slots['locals']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ExecStatement.locals'));
+		return b.identifier(admittedWord(value, slotWords0, 'ExecStatement.locals'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -95631,7 +96127,7 @@ const statement_exec$177_locals = (value: statement_exec$Slots['locals']) => {
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ExecStatement.locals'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -95744,8 +96240,9 @@ type statement_global$175_names$Item =
 	| PythonMap['nodes']['identifier'];
 const statement_global$175_names = (value: statement_global$175_names$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'GlobalStatement.names'));
+		return b.identifier(admittedWord(value, slotWords0, 'GlobalStatement.names'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.global.names', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -95756,7 +96253,7 @@ const statement_global$175_names = (value: statement_global$175_names$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'GlobalStatement.names'));
 		default:
 			return unbuilt('statement.global.names', value);
 	}
@@ -96287,8 +96784,16 @@ const statement_if$156_alternative$item = (value: statement_if$156_157$Slots['al
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -96657,7 +97162,11 @@ const statement_if$156_alternative$item = (value: statement_if$156_157$Slots['al
 		case 'expression.yield.delegate':
 			return unbuilt('statement.if.alternative', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -97178,8 +97687,9 @@ type statement_if$156_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_if$156_condition = (value: statement_if$156_157$Slots['condition']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'IfStatement.condition'));
+		return b.identifier(admittedWord(value, slotWords0, 'IfStatement.condition'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -97353,7 +97863,7 @@ const statement_if$156_condition = (value: statement_if$156_157$Slots['condition
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'IfStatement.condition'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -97984,8 +98494,16 @@ const statement_if$156_statements$item = (value: statement_if$156_157$Slots['sta
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -98354,7 +98872,11 @@ const statement_if$156_statements$item = (value: statement_if$156_157$Slots['sta
 		case 'expression.yield.delegate':
 			return unbuilt('statement.if.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -99066,8 +99588,16 @@ const statement_if$157_alternative$item = (value: statement_if$156_157$Slots['al
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -99436,7 +99966,11 @@ const statement_if$157_alternative$item = (value: statement_if$156_157$Slots['al
 		case 'expression.yield.delegate':
 			return unbuilt('statement.if.alternative', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -99957,8 +100491,9 @@ type statement_if$157_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_if$157_condition = (value: statement_if$156_157$Slots['condition']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ElifClause.condition'));
+		return b.identifier(admittedWord(value, slotWords0, 'ElifClause.condition'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -100132,7 +100667,7 @@ const statement_if$157_condition = (value: statement_if$156_157$Slots['condition
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ElifClause.condition'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -100763,8 +101298,16 @@ const statement_if$157_statements$item = (value: statement_if$156_157$Slots['sta
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -101133,7 +101676,11 @@ const statement_if$157_statements$item = (value: statement_if$156_157$Slots['sta
 		case 'expression.yield.delegate':
 			return unbuilt('statement.if.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -101901,8 +102448,16 @@ const statement_loop_for_each$162_alternative$item = (value: statement_loop_for_
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -102271,7 +102826,11 @@ const statement_loop_for_each$162_alternative$item = (value: statement_loop_for_
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.for_each.alternative', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -102777,8 +103336,9 @@ type statement_loop_for_each$162_iterable$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_loop_for_each$162_iterable = (value: statement_loop_for_each$Slots['iterable']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ForStatement.iterable'));
+		return b.identifier(admittedWord(value, slotWords0, 'ForStatement.iterable'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -102955,7 +103515,7 @@ const statement_loop_for_each$162_iterable = (value: statement_loop_for_each$Slo
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ForStatement.iterable'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -103586,8 +104146,16 @@ const statement_loop_for_each$162_statements$item = (value: statement_loop_for_e
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -103956,7 +104524,11 @@ const statement_loop_for_each$162_statements$item = (value: statement_loop_for_e
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -104187,8 +104759,9 @@ type statement_loop_for_each$162_target$Item =
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 const statement_loop_for_each$162_target = (value: statement_loop_for_each$Slots['target']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ForStatement.target'));
+		return b.identifier(admittedWord(value, slotWords0, 'ForStatement.target'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.for_each.target', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -104205,7 +104778,7 @@ const statement_loop_for_each$162_target = (value: statement_loop_for_each$Slots
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ForStatement.target'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -104749,8 +105322,16 @@ const statement_loop_while$163_alternative$item = (value: statement_loop_while$S
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -105119,7 +105700,11 @@ const statement_loop_while$163_alternative$item = (value: statement_loop_while$S
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.while.alternative', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -105622,8 +106207,9 @@ type statement_loop_while$163_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_loop_while$163_condition = (value: statement_loop_while$Slots['condition']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'WhileStatement.condition'));
+		return b.identifier(admittedWord(value, slotWords0, 'WhileStatement.condition'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -105797,7 +106383,7 @@ const statement_loop_while$163_condition = (value: statement_loop_while$Slots['c
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'WhileStatement.condition'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -106428,8 +107014,16 @@ const statement_loop_while$163_statements$item = (value: statement_loop_while$Sl
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -106798,7 +107392,11 @@ const statement_loop_while$163_statements$item = (value: statement_loop_while$Sl
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.while.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -107320,8 +107918,9 @@ type statement_match$159_subject$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_match$159_subject = (value: statement_match$Slots['subject']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MatchStatement.subject'));
+		return b.identifier(admittedWord(value, slotWords0, 'MatchStatement.subject'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -107498,7 +108097,7 @@ const statement_match$159_subject = (value: statement_match$Slots['subject']) =>
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MatchStatement.subject'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -107611,8 +108210,9 @@ type statement_nonlocal$176_names$Item =
 	| PythonMap['nodes']['identifier'];
 const statement_nonlocal$176_names = (value: statement_nonlocal$176_names$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'NonlocalStatement.names'));
+		return b.identifier(admittedWord(value, slotWords0, 'NonlocalStatement.names'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.nonlocal.names', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -107623,7 +108223,7 @@ const statement_nonlocal$176_names = (value: statement_nonlocal$176_names$Item) 
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'NonlocalStatement.names'));
 		default:
 			return unbuilt('statement.nonlocal.names', value);
 	}
@@ -108168,8 +108768,16 @@ const statement_resource$167_statements$item = (value: statement_resource$Slots[
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -108538,7 +109146,11 @@ const statement_resource$167_statements$item = (value: statement_resource$Slots[
 		case 'expression.yield.delegate':
 			return unbuilt('statement.resource.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -109044,8 +109656,9 @@ type statement_return$150_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_return$150_expression = (value: statement_return$Slots['expression']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ReturnStatement.expressions'));
+		return b.identifier(admittedWord(value, slotWords0, 'ReturnStatement.expressions'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -109222,7 +109835,7 @@ const statement_return$150_expression = (value: statement_return$Slots['expressi
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ReturnStatement.expressions'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -109646,8 +110259,9 @@ type statement_throw$152_cause$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_throw$152_cause = (value: statement_throw$Slots['cause']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'RaiseStatement.cause'));
+		return b.identifier(admittedWord(value, slotWords0, 'RaiseStatement.cause'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -109821,7 +110435,7 @@ const statement_throw$152_cause = (value: statement_throw$Slots['cause']) => {
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RaiseStatement.cause'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -110248,8 +110862,9 @@ type statement_throw$152_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode'];
 const statement_throw$152_expression = (value: statement_throw$Slots['expression']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'RaiseStatement.expressions'));
+		return b.identifier(admittedWord(value, slotWords0, 'RaiseStatement.expressions'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -110426,7 +111041,7 @@ const statement_throw$152_expression = (value: statement_throw$Slots['expression
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RaiseStatement.expressions'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -111057,8 +111672,16 @@ const statement_try$164_alternative$item = (value: statement_try$Slots['alternat
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -111427,7 +112050,11 @@ const statement_try$164_alternative$item = (value: statement_try$Slots['alternat
 		case 'expression.yield.delegate':
 			return unbuilt('statement.try.alternative', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -112137,8 +112764,16 @@ const statement_try$164_finalizer$item = (value: statement_try$Slots['finalizer'
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -112507,7 +113142,11 @@ const statement_try$164_finalizer$item = (value: statement_try$Slots['finalizer'
 		case 'expression.yield.delegate':
 			return unbuilt('statement.try.finalizer', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -113231,8 +113870,16 @@ const statement_try$164_statements$item = (value: statement_try$Slots['statement
 				return b.simpleStatements(b.simpleStatementsElements(153));
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-				return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+					return b.simpleStatements(
+						b.simpleStatementsElements(
+							b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+						)
+					);
+				return b.simpleStatements(
+					b.simpleStatementsElements(
+						b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.content')))
+					)
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -113601,7 +114248,11 @@ const statement_try$164_statements$item = (value: statement_try$Slots['statement
 		case 'expression.yield.delegate':
 			return unbuilt('statement.try.statements', value);
 		case 'identifier':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(identifier$1(value))));
+			return b.simpleStatements(
+				b.simpleStatementsElements(
+					b.expressionStatement(identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.content')))
+				)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$69(value))));
@@ -114123,8 +114774,9 @@ type type_constrained$234_baseType$Item =
 	| PythonMap['nodes']['type.rest'];
 const type_constrained$234_baseType = (value: type_constrained$Slots['baseType']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -114297,7 +114949,7 @@ const type_constrained$234_baseType = (value: type_constrained$Slots['baseType']
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -114757,8 +115409,9 @@ type type_constrained$234_constraint$Item =
 	| PythonMap['nodes']['type.rest'];
 const type_constrained$234_constraint = (value: type_constrained$Slots['constraint']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -114931,7 +115584,7 @@ const type_constrained$234_constraint = (value: type_constrained$Slots['constrai
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -115327,8 +115980,9 @@ type type_expression_binary_logical_or$233_types$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable'];
 const type_expression_binary_logical_or$233_types = (value: type_expression_binary_logical_or$Slots['types']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'UnionType.types'));
+		return b.identifier(admittedWord(value, slotWords0, 'UnionType.types'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -115447,7 +116101,7 @@ const type_expression_binary_logical_or$233_types = (value: type_expression_bina
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'UnionType.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$235(value);
@@ -115569,8 +116223,9 @@ type type_expression_instantiation$232_type$Item =
 	| PythonMap['nodes']['identifier'];
 const type_expression_instantiation$232_type = (value: type_expression_instantiation$232_type$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'GenericType.type'));
+		return b.identifier(admittedWord(value, slotWords0, 'GenericType.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.instantiation.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -115581,7 +116236,7 @@ const type_expression_instantiation$232_type = (value: type_expression_instantia
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'GenericType.type'));
 		default:
 			return unbuilt('type.expression.instantiation.type', value);
 	}
@@ -115924,8 +116579,9 @@ const type_expression_instantiation$232_typeArguments$item = (
 	value: type_expression_instantiation$Slots['typeArguments']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, slotWords0, 'Type.content')));
 	}
 	if (typeof value === 'bigint') {
 		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
@@ -116098,7 +116754,7 @@ const type_expression_instantiation$232_typeArguments$item = (
 		case 'expression.unary.plus':
 			return b.type(expression_unary_plus$214(value));
 		case 'identifier':
-			return b.type(identifier$1(value));
+			return b.type(identifier$1(admittedStructure(value, slotWords0, 'Type.content')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.type(identifier_qualified$235(value));
@@ -116494,8 +117150,9 @@ type type_rest$231_type$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable'];
 const type_rest$231_type = (value: type_rest$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'SplatType.type'));
+		return b.identifier(admittedWord(value, slotWords0, 'SplatType.type'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -116614,7 +117271,7 @@ const type_rest$231_type = (value: type_rest$Slots['type']) => {
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'SplatType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$235(value);

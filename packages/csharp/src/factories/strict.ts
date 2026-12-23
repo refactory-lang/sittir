@@ -4,7 +4,6 @@ import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
 import type { EmptyForm, Seat } from '@sittir/types';
 import type * as T from '../types.js';
-
 export {
 	buildCompilationUnit,
 	buildGlobalStatement,
@@ -300,7 +299,6 @@ export {
 	buildDedent,
 	buildElementBindingExpression
 } from './raw.js';
-
 export const forStatement$seated: Seat<
 	T.ForStatement.BuildArgs,
 	ReturnType<typeof F.buildForStatement>

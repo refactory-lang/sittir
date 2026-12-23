@@ -17,8 +17,7 @@ import type {
 	OmitEach,
 	RefuseUndeclared,
 	RefusingConfig,
-	SupertypeSurface,
-	FoldRead,
+	FoldBuilt,
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
@@ -24426,12 +24425,7 @@ export function buildParenTokenTreeMacro<
 			| T.TokenBindingPattern
 		)[]
 	>
->(
-	...children: A & RefuseUndeclared<A>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.ParenTokenTreeMacro; readonly tokens: () => FoldRead<A, {}, never> },
-	T.BoundByKindId
->;
+>(...children: A & RefuseUndeclared<A>): FoldBuilt<{ readonly tokens: A }, TSKindId.ParenTokenTreeMacro, T.FoldFacts>;
 export function buildParenTokenTreeMacro<
 	V extends ListItems<
 		Admit<
@@ -24446,12 +24440,7 @@ export function buildParenTokenTreeMacro<
 			)[]
 		>
 	>
->(
-	children: V & RefuseUndeclared<V>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.ParenTokenTreeMacro; readonly tokens: () => FoldRead<V, {}, never> },
-	T.BoundByKindId
->;
+>(children: V & RefuseUndeclared<V>): FoldBuilt<{ readonly tokens: V }, TSKindId.ParenTokenTreeMacro, T.FoldFacts>;
 export function buildParenTokenTreeMacro(...args: unknown[]): T.ParenTokenTreeMacro.Bound {
 	const children = restItems(args) as unknown as Admit<
 		(
@@ -24535,12 +24524,7 @@ export function buildBracketTokenTreeMacro<
 			| T.TokenBindingPattern
 		)[]
 	>
->(
-	...children: A & RefuseUndeclared<A>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.BracketTokenTreeMacro; readonly tokens: () => FoldRead<A, {}, never> },
-	T.BoundByKindId
->;
+>(...children: A & RefuseUndeclared<A>): FoldBuilt<{ readonly tokens: A }, TSKindId.BracketTokenTreeMacro, T.FoldFacts>;
 export function buildBracketTokenTreeMacro<
 	V extends ListItems<
 		Admit<
@@ -24555,12 +24539,7 @@ export function buildBracketTokenTreeMacro<
 			)[]
 		>
 	>
->(
-	children: V & RefuseUndeclared<V>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.BracketTokenTreeMacro; readonly tokens: () => FoldRead<V, {}, never> },
-	T.BoundByKindId
->;
+>(children: V & RefuseUndeclared<V>): FoldBuilt<{ readonly tokens: V }, TSKindId.BracketTokenTreeMacro, T.FoldFacts>;
 export function buildBracketTokenTreeMacro(...args: unknown[]): T.BracketTokenTreeMacro.Bound {
 	const children = restItems(args) as unknown as Admit<
 		(
@@ -24644,12 +24623,7 @@ export function buildBraceTokenTreeMacro<
 			| T.TokenBindingPattern
 		)[]
 	>
->(
-	...children: A & RefuseUndeclared<A>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.BraceTokenTreeMacro; readonly tokens: () => FoldRead<A, {}, never> },
-	T.BoundByKindId
->;
+>(...children: A & RefuseUndeclared<A>): FoldBuilt<{ readonly tokens: A }, TSKindId.BraceTokenTreeMacro, T.FoldFacts>;
 export function buildBraceTokenTreeMacro<
 	V extends ListItems<
 		Admit<
@@ -24664,12 +24638,7 @@ export function buildBraceTokenTreeMacro<
 			)[]
 		>
 	>
->(
-	children: V & RefuseUndeclared<V>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.BraceTokenTreeMacro; readonly tokens: () => FoldRead<V, {}, never> },
-	T.BoundByKindId
->;
+>(children: V & RefuseUndeclared<V>): FoldBuilt<{ readonly tokens: V }, TSKindId.BraceTokenTreeMacro, T.FoldFacts>;
 export function buildBraceTokenTreeMacro(...args: unknown[]): T.BraceTokenTreeMacro.Bound {
 	const children = restItems(args) as unknown as Admit<
 		(
@@ -24751,18 +24720,7 @@ export function buildQualifiedIdentifier<
 		{ qualifier: QualifierSlot; name: NameSlot },
 		T.QualifiedIdentifier
 	>
-): SupertypeSurface<
-	{
-		readonly $type: TSKindId.QualifiedIdentifier;
-		readonly qualifier: () => FoldRead<
-			QualifierSlot,
-			{ readonly self: TSKindId.SelfModule; readonly super: TSKindId.Super; readonly crate: TSKindId.Crate },
-			never
-		>;
-		readonly name: () => FoldRead<NameSlot, { readonly super: TSKindId.Super }, never>;
-	},
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly qualifier: QualifierSlot; readonly name: NameSlot }, TSKindId.QualifiedIdentifier, T.FoldFacts>;
 export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
 	const _qualifier = kindIdStorage<NonNullable<T.QualifiedIdentifier['_qualifier']>>(config.qualifier);

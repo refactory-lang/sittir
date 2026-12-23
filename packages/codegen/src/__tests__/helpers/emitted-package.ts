@@ -22,10 +22,10 @@ export async function emitted(grammar: { rules: readonly string[]; options: stri
 	const renderRules = resolveRenderRules(rulesConfig, (spaced) => stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)).seamed;
 	collectSitePreferences({ nodeMap, kindEntries, renderRules, options: raw.options });
 	const pkg = emitAll({ grammar: 'demo', nodeMap, generatedIdTables, joins: NO_JOINS, options: raw.options, renderAs: raw.renderAs, triviaKinds: [] });
-	return { factories: pkg.factories, loose: pkg.from, pkg };
+	return { factories: pkg.factories, loose: printTypesInput(pkg.from), pkg };
 }
 
-const flatSpecifiers = (text: string): string => text.replace(/from '(?:\.\.?\/)+([^']+)\.js'/g, "from './$1.ts'");
+const flatSpecifiers = (text: string): string => text.replace(/from ['"](?:\.\.?\/)+([^'"]+)\.js['"]/g, "from './$1.ts'");
 
 export async function typeProbe(pkg: EmitAllResult, probe: string): Promise<TypeCheckDiagnostic[]> {
 	return probeDiagnostics(
@@ -37,7 +37,7 @@ export async function typeProbe(pkg: EmitAllResult, probe: string): Promise<Type
 				'kinds.ts': flatSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
 				'is.ts': flatSpecifiers(emitThroughPin('src/is.ts', pkg.is).text!),
 				'factories.ts': flatSpecifiers(pkg.factories),
-				'from.ts': flatSpecifiers(pkg.from),
+				'from.ts': flatSpecifiers(printTypesInput(pkg.from)),
 				'raw.ts': flatSpecifiers(pkg.factories),
 				'probe.ts': probe
 			}

@@ -15,9 +15,7 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
-	SupertypeSurface,
-	FoldRead,
-	FoldHoistedRead,
+	FoldBuilt,
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
@@ -5152,14 +5150,7 @@ export function buildDottedName<
 	NameSlot extends T.DottedName.Config['name'] = T.DottedName.Config['name']
 >(
 	config: RefusingConfig<T.DottedName.Config, { qualifier: QualifierSlot; name: NameSlot }, T.DottedName>
-): SupertypeSurface<
-	{
-		readonly $type: TSKindId.DottedName;
-		readonly qualifier: () => FoldRead<QualifierSlot, {}, never>;
-		readonly name: () => FoldRead<NameSlot, {}, never>;
-	},
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly qualifier: QualifierSlot; readonly name: NameSlot }, TSKindId.DottedName, T.FoldFacts>;
 export function buildDottedName(config: T.DottedName.Config): T.DottedName.Bound {
 	currentHandle()?.admit?.(TSKindId.DottedName, [config]);
 	const _qualifier = config.qualifier;
@@ -5313,24 +5304,7 @@ export function buildSimplePattern<
 		| TSKindId.WildcardPattern
 		| T.CaseParenthesizedPattern
 	>
->(
-	value: V & RefuseUndeclared<V>
-): SupertypeSurface<
-	{
-		readonly $type: TSKindId.SimplePattern;
-		readonly content: () => FoldRead<
-			V,
-			{
-				readonly True: TSKindId.True;
-				readonly False: TSKindId.False;
-				readonly None: TSKindId.None;
-				readonly _: TSKindId.WildcardPattern;
-			},
-			never
-		>;
-	},
-	T.BoundByKindId
->;
+>(value: V & RefuseUndeclared<V>): FoldBuilt<{ readonly content: V }, TSKindId.SimplePattern, T.FoldFacts>;
 export function buildSimplePattern(
 	value: Admit<
 		| T.ClassPattern
@@ -20779,34 +20753,22 @@ function withDecoratedDefinitionClassDeclaration(node: object, setter: string, a
 
 export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldRead<A, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly elements: A }, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function buildBareTuplePattern<
 	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldRead<V, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly elements: V }, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldRead<A, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly elements: A }, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function buildBareTuplePattern<
 	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldRead<V, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly elements: V }, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function buildBareTuplePattern(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -20922,13 +20884,7 @@ function withBareTuplePattern(node: object, setter: string, args: readonly unkno
 
 export function buildSpreadPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.SpreadPattern, 'pattern'>>
-): SupertypeSurface<
-	{
-		readonly $type: TSKindId.SpreadPattern;
-		readonly pattern: () => FoldRead<V, { readonly _: TSKindId.Underscore }, never>;
-	},
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly pattern: V }, TSKindId.SpreadPattern, T.FoldFacts>;
 export function buildSpreadPattern(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
 ): T.SpreadPattern.Bound {
@@ -20976,10 +20932,7 @@ function withSpreadPattern(node: object, setter: string, args: readonly unknown[
 
 export function buildMapSpreadPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.MapSpreadPattern, 'pattern'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.MapSpreadPattern; readonly pattern: () => FoldRead<V, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly pattern: V }, TSKindId.MapSpreadPattern, T.FoldFacts>;
 export function buildMapSpreadPattern(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute>
 ): T.MapSpreadPattern.Bound {
@@ -21069,14 +21022,7 @@ export function buildLambdaExpression<
 	BodySlot extends T.LambdaExpression.Config['body'] = T.LambdaExpression.Config['body']
 >(
 	config: RefusingConfig<T.LambdaExpression.Config, { parameters: ParametersSlot; body: BodySlot }, T.LambdaExpression>
-): SupertypeSurface<
-	{
-		readonly $type: TSKindId.LambdaExpression;
-		readonly parameters: () => FoldHoistedRead<ParametersSlot, {}, never, ReturnType<T.LambdaExpression['parameters']>>;
-		readonly body: () => FoldRead<BodySlot, {}, never>;
-	},
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly parameters: ParametersSlot; readonly body: BodySlot }, TSKindId.LambdaExpression, T.FoldFacts>;
 export function buildLambdaExpression(config: T.LambdaExpression.Config): T.LambdaExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.LambdaExpression, [config]);
 	const _parameters = wrapHoisted(

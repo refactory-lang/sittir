@@ -15,7 +15,16 @@ import type {
 	TokenTreePatternBracket,
 	TokenTreePatternParen
 } from '../types-internal.js';
-import { atLeast, literalValueIs, noFormBuildsError, partIs, spelledValueIs } from '@sittir/common/portable/utils';
+import {
+	admittedStructure,
+	admittedWord,
+	atLeast,
+	literalValueIs,
+	noFormBuildsError,
+	partIs,
+	spelledValueIs,
+	statesOnly
+} from '@sittir/common/portable/utils';
 import type { RustNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is RustNode => isAnyNode(value);
@@ -101,6 +110,228 @@ const untexted = (owner: string, value: string): never => {
 };
 const unnumbered = (owner: string, scalar: string): never => {
 	throw new Error(owner + ' builds no ' + scalar + ' number');
+};
+const slotWords0 = {
+	as: 'is a reserved word',
+	break: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	crate: 'is a reserved word',
+	else: 'is a reserved word',
+	enum: 'is a reserved word',
+	extern: 'is a reserved word',
+	false: 'is a reserved word',
+	fn: 'is a reserved word',
+	for: 'is a reserved word',
+	if: 'is a reserved word',
+	impl: 'is a reserved word',
+	in: 'is a reserved word',
+	let: 'is a reserved word',
+	loop: 'is a reserved word',
+	match: 'is a reserved word',
+	mod: 'is a reserved word',
+	move: 'is a reserved word',
+	mut: 'is a reserved word',
+	pub: 'is a reserved word',
+	ref: 'is a reserved word',
+	return: 'is a reserved word',
+	self: 'is a reserved word',
+	static: 'is a reserved word',
+	struct: 'is a reserved word',
+	super: 'is a reserved word',
+	trait: 'is a reserved word',
+	true: 'is a reserved word',
+	type: 'is a reserved word',
+	unsafe: 'is a reserved word',
+	use: 'is a reserved word',
+	where: 'is a reserved word',
+	while: 'is a reserved word',
+	yield: 'is a reserved word'
+};
+const slotWords1 = {
+	as: 'is a reserved word',
+	break: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	crate: 'is a reserved word',
+	else: 'is a reserved word',
+	enum: 'is a reserved word',
+	extern: 'is a reserved word',
+	false: 'is a reserved word',
+	fn: 'is a reserved word',
+	for: 'is a reserved word',
+	if: 'is a reserved word',
+	impl: 'is a reserved word',
+	in: 'is a reserved word',
+	let: 'is a reserved word',
+	loop: 'is a reserved word',
+	match: 'is a reserved word',
+	mod: 'is a reserved word',
+	move: 'is a reserved word',
+	mut: 'is a reserved word',
+	pub: 'is a reserved word',
+	ref: 'is a reserved word',
+	return: 'is a reserved word',
+	self: 'is a reserved word',
+	static: 'is a reserved word',
+	struct: 'is a reserved word',
+	super: 'is a reserved word',
+	trait: 'is a reserved word',
+	true: 'is a reserved word',
+	type: 'is a reserved word',
+	unsafe: 'is a reserved word',
+	use: 'is a reserved word',
+	where: 'is a reserved word',
+	while: 'is a reserved word',
+	yield: 'is a reserved word',
+	_: 136
+};
+const slotWords2 = {
+	as: 'is a reserved word',
+	break: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	crate: 130,
+	else: 'is a reserved word',
+	enum: 'is a reserved word',
+	extern: 'is a reserved word',
+	false: 'is a reserved word',
+	fn: 'is a reserved word',
+	for: 'is a reserved word',
+	if: 'is a reserved word',
+	impl: 'is a reserved word',
+	in: 'is a reserved word',
+	let: 'is a reserved word',
+	loop: 'is a reserved word',
+	match: 'is a reserved word',
+	mod: 'is a reserved word',
+	move: 'is a reserved word',
+	mut: 'is a reserved word',
+	pub: 'is a reserved word',
+	ref: 'is a reserved word',
+	return: 'is a reserved word',
+	self: 495,
+	static: 'is a reserved word',
+	struct: 'is a reserved word',
+	super: 129,
+	trait: 'is a reserved word',
+	true: 'is a reserved word',
+	type: 'is a reserved word',
+	unsafe: 'is a reserved word',
+	use: 'is a reserved word',
+	where: 'is a reserved word',
+	while: 'is a reserved word',
+	yield: 'is a reserved word'
+};
+const slotWords3 = {
+	as: 'is a reserved word',
+	break: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	crate: 'is a reserved word',
+	else: 'is a reserved word',
+	enum: 'is a reserved word',
+	extern: 'is a reserved word',
+	false: 'is a reserved word',
+	fn: 'is a reserved word',
+	for: 'is a reserved word',
+	if: 'is a reserved word',
+	impl: 'is a reserved word',
+	in: 'is a reserved word',
+	let: 'is a reserved word',
+	loop: 'is a reserved word',
+	match: 'is a reserved word',
+	mod: 'is a reserved word',
+	move: 'is a reserved word',
+	mut: 'is a reserved word',
+	pub: 'is a reserved word',
+	ref: 'is a reserved word',
+	return: 'is a reserved word',
+	self: 128,
+	static: 'is a reserved word',
+	struct: 'is a reserved word',
+	super: 'is a reserved word',
+	trait: 'is a reserved word',
+	true: 'is a reserved word',
+	type: 'is a reserved word',
+	unsafe: 'is a reserved word',
+	use: 'is a reserved word',
+	where: 'is a reserved word',
+	while: 'is a reserved word',
+	yield: 'is a reserved word'
+};
+const slotWords5 = {
+	as: 'is a reserved word',
+	break: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	crate: 'is a reserved word',
+	else: 'is a reserved word',
+	enum: 'is a reserved word',
+	extern: 'is a reserved word',
+	false: 'is a reserved word',
+	fn: 'is a reserved word',
+	for: 'is a reserved word',
+	if: 'is a reserved word',
+	impl: 'is a reserved word',
+	in: 'is a reserved word',
+	let: 'is a reserved word',
+	loop: 'is a reserved word',
+	match: 'is a reserved word',
+	mod: 'is a reserved word',
+	move: 'is a reserved word',
+	mut: 'is a reserved word',
+	pub: 'is a reserved word',
+	ref: 'is a reserved word',
+	return: 'is a reserved word',
+	self: 'is a reserved word',
+	static: 'is a reserved word',
+	struct: 'is a reserved word',
+	super: 129,
+	trait: 'is a reserved word',
+	true: 'is a reserved word',
+	type: 'is a reserved word',
+	unsafe: 'is a reserved word',
+	use: 'is a reserved word',
+	where: 'is a reserved word',
+	while: 'is a reserved word',
+	yield: 'is a reserved word'
+};
+const slotWords6 = {
+	as: 'is a reserved word',
+	break: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	crate: 'is a reserved word',
+	else: 'is a reserved word',
+	enum: 'is a reserved word',
+	extern: 'is a reserved word',
+	false: 'is a reserved word',
+	fn: 'is a reserved word',
+	for: 'is a reserved word',
+	if: 'is a reserved word',
+	impl: 'is a reserved word',
+	in: 'is a reserved word',
+	let: 'is a reserved word',
+	loop: 'is a reserved word',
+	match: 'is a reserved word',
+	mod: 'is a reserved word',
+	move: 'is a reserved word',
+	mut: 'is a reserved word',
+	pub: 'is a reserved word',
+	ref: 'is a reserved word',
+	return: 'is a reserved word',
+	self: 'is a reserved word',
+	struct: 'is a reserved word',
+	super: 'is a reserved word',
+	trait: 'is a reserved word',
+	true: 'is a reserved word',
+	type: 'is a reserved word',
+	unsafe: 'is a reserved word',
+	use: 'is a reserved word',
+	where: 'is a reserved word',
+	while: 'is a reserved word',
+	yield: 'is a reserved word'
 };
 type clause_bounds_removed$Slots = {
 	readonly type: clause_bounds_removed$217_type$Item;
@@ -701,8 +932,9 @@ const clause_bounds_removed$217_type = (value: clause_bounds_removed$Slots['type
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RemovedTraitBound.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'RemovedTraitBound.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -723,7 +955,7 @@ const clause_bounds_removed$217_type = (value: clause_bounds_removed$Slots['type
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RemovedTraitBound.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -775,8 +1007,9 @@ type clause_bounds_use$246_bounds$item$Item =
 	| RustMap['nodes']['identifier.lifetime'];
 const clause_bounds_use$246_bounds$item = (value: clause_bounds_use$246_bounds$item$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'UseBoundsElements.items'));
+		return b.identifier(admittedWord(value, slotWords0, 'UseBoundsElements.items'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.bounds.use.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -787,7 +1020,7 @@ const clause_bounds_use$246_bounds$item = (value: clause_bounds_use$246_bounds$i
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'UseBoundsElements.items'));
 		case undefined:
 		case 'lifetime':
 		case 'identifier.lifetime':
@@ -828,8 +1061,16 @@ const clause_import_list$226_items$item = (value: clause_import_list$Slots['item
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'UseClauses.items'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'UseClauses.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -856,7 +1097,13 @@ const clause_import_list$226_items$item = (value: clause_import_list$Slots['item
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'UseClauses.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -900,8 +1147,16 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'ScopedUseList.path'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'ScopedUseList.path'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -916,7 +1171,13 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'ScopedUseList.path'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -1062,10 +1323,11 @@ const clause_let$285_pattern = (value: clause_let$Slots['pattern']) => {
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.orPatternPrefix(b.identifier(value));
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, slotWords0, 'LetCondition.pattern'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.orPatternPrefix(b.identifier(admittedWord(value, slotWords0, 'OrPatternPrefix.pattern')));
+				return b.identifier(admittedWord(value, slotWords0, 'LetCondition.pattern'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -1094,7 +1356,7 @@ const clause_let$285_pattern = (value: clause_let$Slots['pattern']) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'LetCondition.pattern'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -1589,8 +1851,9 @@ const clause_let$285_value = (value: clause_let$Slots['value']) => {
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'LetCondition.value'));
+				return b.identifier(admittedWord(value, slotWords0, 'LetCondition.value'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -1820,7 +2083,7 @@ const clause_let$285_value = (value: clause_let$Slots['value']) => {
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'LetCondition.value'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -2305,8 +2568,9 @@ const clause_let_chain$286_left = (value: clause_let_chain$Slots['left']) => {
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'LetChain.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'LetChain.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -2542,7 +2806,7 @@ const clause_let_chain$286_left = (value: clause_let_chain$Slots['left']) => {
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'LetChain.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -3024,8 +3288,9 @@ const clause_let_chain$286_rights = (value: clause_let_chain$Slots['rights']) =>
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'LetChain.rights'));
+				return b.identifier(admittedWord(value, slotWords0, 'LetChain.rights'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3258,7 +3523,7 @@ const clause_let_chain$286_rights = (value: clause_let_chain$Slots['rights']) =>
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'LetChain.rights'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -3386,8 +3651,9 @@ type declaration_constant$205_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_constant$205_name = (value: declaration_constant$205_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ConstItem.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'ConstItem.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.constant.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -3398,7 +3664,7 @@ const declaration_constant$205_name = (value: declaration_constant$205_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ConstItem.name'));
 		default:
 			return unbuilt('declaration.constant.name', value);
 	}
@@ -3526,8 +3792,9 @@ const declaration_constant$205_type = (value: declaration_constant$Slots['type']
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ConstItem.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'ConstItem.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3548,7 +3815,7 @@ const declaration_constant$205_type = (value: declaration_constant$Slots['type']
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ConstItem.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -3951,8 +4218,9 @@ const declaration_constant$205_value = (value: declaration_constant$Slots['value
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ConstItem.value'));
+				return b.identifier(admittedWord(value, slotWords0, 'ConstItem.value'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -4182,7 +4450,7 @@ const declaration_constant$205_value = (value: declaration_constant$Slots['value
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ConstItem.value'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -4316,8 +4584,12 @@ const declaration_import_package$204_module = (value: declaration_import_package
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 128;
+					return b.identifier(admittedWord(value, slotWords3, 'ExternCrateDeclaration.module'));
+				}
+				if (value === 'self') return 128;
+				return b.identifier(admittedWord(value, slotWords3, 'ExternCrateDeclaration.module'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -4329,7 +4601,9 @@ const declaration_import_package$204_module = (value: declaration_import_package
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 128
+				: identifier$1(admittedStructure(value, slotWords3, 'ExternCrateDeclaration.module'));
 		default:
 			return unbuilt('declaration.import.package.module', value);
 	}
@@ -4340,8 +4614,9 @@ type declaration_import_package$204_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_import_package$204_name = (value: declaration_import_package$204_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ExternCrateDeclaration.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'ExternCrateDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.package.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4352,7 +4627,7 @@ const declaration_import_package$204_name = (value: declaration_import_package$2
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ExternCrateDeclaration.name'));
 		default:
 			return unbuilt('declaration.import.package.name', value);
 	}
@@ -4363,8 +4638,9 @@ type declaration_import_specifier$227_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_import_specifier$227_name = (value: declaration_import_specifier$227_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'UseAsClause.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'UseAsClause.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.specifier.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4375,7 +4651,7 @@ const declaration_import_specifier$227_name = (value: declaration_import_specifi
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'UseAsClause.name'));
 		default:
 			return unbuilt('declaration.import.specifier.name', value);
 	}
@@ -4400,8 +4676,16 @@ const declaration_import_specifier$227_path = (value: declaration_import_specifi
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'UseAsClause.path'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'UseAsClause.path'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -4416,7 +4700,13 @@ const declaration_import_specifier$227_path = (value: declaration_import_specifi
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'UseAsClause.path'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -4431,8 +4721,9 @@ type declaration_macro$421_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_macro$421_name = (value: declaration_macro$421_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionParen.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionParen.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4443,7 +4734,7 @@ const declaration_macro$421_name = (value: declaration_macro$421_name$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MacroDefinitionParen.name'));
 		default:
 			return unbuilt('declaration.macro.name', value);
 	}
@@ -4470,8 +4761,9 @@ type declaration_macro$422_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_macro$422_name = (value: declaration_macro$422_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionBracket.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionBracket.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4482,7 +4774,7 @@ const declaration_macro$422_name = (value: declaration_macro$422_name$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MacroDefinitionBracket.name'));
 		default:
 			return unbuilt('declaration.macro.name', value);
 	}
@@ -4509,8 +4801,9 @@ type declaration_macro$423_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_macro$423_name = (value: declaration_macro$423_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionBrace.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionBrace.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4521,7 +4814,7 @@ const declaration_macro$423_name = (value: declaration_macro$423_name$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MacroDefinitionBrace.name'));
 		default:
 			return unbuilt('declaration.macro.name', value);
 	}
@@ -4548,8 +4841,9 @@ type declaration_macro_brace$423_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_macro_brace$423_name = (value: declaration_macro_brace$423_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionBrace.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionBrace.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.brace.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4560,7 +4854,7 @@ const declaration_macro_brace$423_name = (value: declaration_macro_brace$423_nam
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MacroDefinitionBrace.name'));
 		default:
 			return unbuilt('declaration.macro.brace.name', value);
 	}
@@ -4587,8 +4881,9 @@ type declaration_macro_bracket$422_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_macro_bracket$422_name = (value: declaration_macro_bracket$422_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionBracket.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionBracket.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.bracket.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4599,7 +4894,7 @@ const declaration_macro_bracket$422_name = (value: declaration_macro_bracket$422
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MacroDefinitionBracket.name'));
 		default:
 			return unbuilt('declaration.macro.bracket.name', value);
 	}
@@ -4626,8 +4921,9 @@ type declaration_macro_paren$421_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_macro_paren$421_name = (value: declaration_macro_paren$421_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionParen.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MacroDefinitionParen.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.paren.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4638,7 +4934,7 @@ const declaration_macro_paren$421_name = (value: declaration_macro_paren$421_nam
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MacroDefinitionParen.name'));
 		default:
 			return unbuilt('declaration.macro.paren.name', value);
 	}
@@ -4665,8 +4961,9 @@ type declaration_member_enum_member$200_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_member_enum_member$200_name = (value: declaration_member_enum_member$200_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'EnumVariant.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'EnumVariant.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.enum_member.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4677,7 +4974,7 @@ const declaration_member_enum_member$200_name = (value: declaration_member_enum_
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'EnumVariant.name'));
 		default:
 			return unbuilt('declaration.member.enum_member.name', value);
 	}
@@ -5039,8 +5336,9 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'EnumVariant.value'));
+				return b.identifier(admittedWord(value, slotWords0, 'EnumVariant.value'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5270,7 +5568,7 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'EnumVariant.value'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -5398,8 +5696,9 @@ type declaration_module$390_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_module$390_name = (value: declaration_module$390_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ModItemExternal.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'ModItemExternal.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -5410,7 +5709,7 @@ const declaration_module$390_name = (value: declaration_module$390_name$Item) =>
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ModItemExternal.name'));
 		default:
 			return unbuilt('declaration.module.name', value);
 	}
@@ -5421,8 +5720,9 @@ type declaration_module$391_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_module$391_name = (value: declaration_module$391_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ModItemInline.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'ModItemInline.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -5433,7 +5733,7 @@ const declaration_module$391_name = (value: declaration_module$391_name$Item) =>
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ModItemInline.name'));
 		default:
 			return unbuilt('declaration.module.name', value);
 	}
@@ -6795,8 +7095,9 @@ const declaration_parameter_receiver$451_type = (value: declaration_parameter_re
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ReceiverParameterDeclaration.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'ReceiverParameterDeclaration.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -6817,7 +7118,7 @@ const declaration_parameter_receiver$451_type = (value: declaration_parameter_re
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ReceiverParameterDeclaration.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -6994,8 +7295,9 @@ const declaration_parameter_variadic$231_pattern = (value: declaration_parameter
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'VariadicParameter.pattern'));
+				return b.identifier(admittedWord(value, slotWords0, 'VariadicParameter.pattern'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -7023,7 +7325,7 @@ const declaration_parameter_variadic$231_pattern = (value: declaration_parameter
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'VariadicParameter.pattern'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -7287,8 +7589,9 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'TraitBounds.bounds'));
+				return b.identifier(admittedWord(value, slotWords0, 'TraitBounds.bounds'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -7315,7 +7618,7 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 		case 'clause.bounds.removed':
 			return clause_bounds_removed$217(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TraitBounds.bounds'));
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
@@ -7484,8 +7787,9 @@ const declaration_type_parameter$220_default = (value: declaration_type_paramete
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'TypeParameter.default'));
+				return b.identifier(admittedWord(value, slotWords0, 'TypeParameter.default'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -7506,7 +7810,7 @@ const declaration_type_parameter$220_default = (value: declaration_type_paramete
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypeParameter.default'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -7558,8 +7862,9 @@ type declaration_type_parameter$220_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_type_parameter$220_name = (value: declaration_type_parameter$220_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TypeParameter.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'TypeParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -7570,7 +7875,7 @@ const declaration_type_parameter$220_name = (value: declaration_type_parameter$2
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypeParameter.name'));
 		default:
 			return unbuilt('declaration.type_parameter.name', value);
 	}
@@ -7706,8 +8011,9 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'TraitBounds.bounds'));
+				return b.identifier(admittedWord(value, slotWords0, 'TraitBounds.bounds'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -7734,7 +8040,7 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 		case 'clause.bounds.removed':
 			return clause_bounds_removed$217(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TraitBounds.bounds'));
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
@@ -7857,8 +8163,9 @@ type declaration_type_parameter_value$219_default$Item =
 	| RustMap['nodes']['statement.block'];
 const declaration_type_parameter_value$219_default = (value: declaration_type_parameter_value$Slots['default']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ConstParameter.default'));
+		return b.identifier(admittedWord(value, slotWords0, 'ConstParameter.default'));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
@@ -7885,7 +8192,7 @@ const declaration_type_parameter_value$219_default = (value: declaration_type_pa
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ConstParameter.default'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$119(value);
@@ -7975,8 +8282,9 @@ type declaration_type_parameter_value$219_name$Item =
 	| RustMap['nodes']['identifier'];
 const declaration_type_parameter_value$219_name = (value: declaration_type_parameter_value$219_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ConstParameter.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'ConstParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.value.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -7987,7 +8295,7 @@ const declaration_type_parameter_value$219_name = (value: declaration_type_param
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ConstParameter.name'));
 		default:
 			return unbuilt('declaration.type_parameter.value.name', value);
 	}
@@ -8115,8 +8423,9 @@ const declaration_type_parameter_value$219_type = (value: declaration_type_param
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ConstParameter.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'ConstParameter.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -8137,7 +8446,7 @@ const declaration_type_parameter_value$219_type = (value: declaration_type_param
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ConstParameter.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -8232,8 +8541,9 @@ type declaration_variable$206_name$Item =
 	  };
 const declaration_variable$206_name = (value: declaration_variable$Slots['name']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'StaticItem.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'StaticItem.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -8247,7 +8557,7 @@ const declaration_variable$206_name = (value: declaration_variable$Slots['name']
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'StaticItem.name'));
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -8375,8 +8685,9 @@ const declaration_variable$206_type = (value: declaration_variable$Slots['type']
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'StaticItem.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'StaticItem.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -8397,7 +8708,7 @@ const declaration_variable$206_type = (value: declaration_variable$Slots['type']
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'StaticItem.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -8800,8 +9111,9 @@ const declaration_variable$206_value = (value: declaration_variable$Slots['value
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'StaticItem.value'));
+				return b.identifier(admittedWord(value, slotWords0, 'StaticItem.value'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -9031,7 +9343,7 @@ const declaration_variable$206_value = (value: declaration_variable$Slots['value
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'StaticItem.value'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -9306,10 +9618,11 @@ const declaration_variable$222_name = (value: declaration_variable$Slots['name']
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.orPatternPrefix(b.identifier(value));
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, slotWords0, 'LetDeclaration.name'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.orPatternPrefix(b.identifier(admittedWord(value, slotWords0, 'OrPatternPrefix.pattern')));
+				return b.identifier(admittedWord(value, slotWords0, 'LetDeclaration.name'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -9338,7 +9651,7 @@ const declaration_variable$222_name = (value: declaration_variable$Slots['name']
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'LetDeclaration.name'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -9599,8 +9912,9 @@ const declaration_variable$222_type = (value: declaration_variable$Slots['type']
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'LetDeclaration.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'LetDeclaration.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -9621,7 +9935,7 @@ const declaration_variable$222_type = (value: declaration_variable$Slots['type']
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'LetDeclaration.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -10024,8 +10338,9 @@ const declaration_variable$222_value = (value: declaration_variable$Slots['value
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'LetDeclaration.value'));
+				return b.identifier(admittedWord(value, slotWords0, 'LetDeclaration.value'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -10255,7 +10570,7 @@ const declaration_variable$222_value = (value: declaration_variable$Slots['value
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'LetDeclaration.value'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -10748,8 +11063,9 @@ const element_attributed$369_value = (value: element_attributed$Slots['value']) 
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'AttributedElement.expression'));
+				return b.identifier(admittedWord(value, slotWords0, 'AttributedElement.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -10979,7 +11295,7 @@ const element_attributed$369_value = (value: element_attributed$Slots['value']) 
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AttributedElement.expression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -11246,8 +11562,9 @@ const element_predicate_lifetime$388_bounds$item = (value: element_predicate_lif
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'TraitBounds.bounds'));
+				return b.identifier(admittedWord(value, slotWords0, 'TraitBounds.bounds'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -11274,7 +11591,7 @@ const element_predicate_lifetime$388_bounds$item = (value: element_predicate_lif
 		case 'clause.bounds.removed':
 			return clause_bounds_removed$217(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TraitBounds.bounds'));
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
@@ -11677,8 +11994,9 @@ const element_struct_base$283_value = (value: element_struct_base$Slots['value']
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BaseFieldInitializer.value'));
+				return b.identifier(admittedWord(value, slotWords0, 'BaseFieldInitializer.value'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -11908,7 +12226,7 @@ const element_struct_base$283_value = (value: element_struct_base$Slots['value']
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BaseFieldInitializer.value'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -12063,8 +12381,9 @@ type element_struct_field$281_name$Item =
 	| RustMap['nodes']['literal.number.integer.octal'];
 const element_struct_field$281_name = (value: element_struct_field$281_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ShorthandFieldInitializer.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'ShorthandFieldInitializer.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('element.struct.field.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -12075,7 +12394,7 @@ const element_struct_field$281_name = (value: element_struct_field$281_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ShorthandFieldInitializer.name'));
 		case 'integer':
 		case 'literal.number.integer':
 			return unbuilt('element.struct.field.name', value);
@@ -12125,8 +12444,9 @@ type element_struct_field$282_name$Item =
 	| RustMap['nodes']['literal.number.integer.octal'];
 const element_struct_field$282_name = (value: element_struct_field$282_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'FieldInitializer.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'FieldInitializer.name'));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
@@ -12140,7 +12460,7 @@ const element_struct_field$282_name = (value: element_struct_field$282_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'FieldInitializer.name'));
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$141(value);
@@ -12514,8 +12834,9 @@ const element_struct_field$282_value = (value: element_struct_field$Slots['value
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'FieldInitializer.value'));
+				return b.identifier(admittedWord(value, slotWords0, 'FieldInitializer.value'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -12745,7 +13066,7 @@ const element_struct_field$282_value = (value: element_struct_field$Slots['value
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'FieldInitializer.value'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -12873,8 +13194,9 @@ type element_type_binding$248_associatedType$Item =
 	| RustMap['nodes']['identifier'];
 const element_type_binding$248_associatedType = (value: element_type_binding$248_associatedType$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TypeBinding.associatedType'));
+		return b.identifier(admittedWord(value, slotWords0, 'TypeBinding.associatedType'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('element.type_binding.associatedType', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -12885,7 +13207,7 @@ const element_type_binding$248_associatedType = (value: element_type_binding$248
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypeBinding.associatedType'));
 		default:
 			return unbuilt('element.type_binding.associatedType', value);
 	}
@@ -13013,8 +13335,9 @@ const element_type_binding$248_type = (value: element_type_binding$Slots['type']
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'TypeBinding.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'TypeBinding.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13035,7 +13358,7 @@ const element_type_binding$248_type = (value: element_type_binding$Slots['type']
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypeBinding.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -13454,8 +13777,9 @@ const expression_assignment$268_left = (value: expression_assignment$Slots['left
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13685,7 +14009,7 @@ const expression_assignment$268_left = (value: expression_assignment$Slots['left
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -14164,8 +14488,9 @@ const expression_assignment$268_right = (value: expression_assignment$Slots['rig
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14395,7 +14720,7 @@ const expression_assignment$268_right = (value: expression_assignment$Slots['rig
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -14874,8 +15199,9 @@ const expression_assignment_compound_add$269_left = (value: expression_assignmen
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15105,7 +15431,7 @@ const expression_assignment_compound_add$269_left = (value: expression_assignmen
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -15584,8 +15910,9 @@ const expression_assignment_compound_add$269_right = (value: expression_assignme
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15815,7 +16142,7 @@ const expression_assignment_compound_add$269_right = (value: expression_assignme
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -16296,8 +16623,9 @@ const expression_assignment_compound_bitwise_and$269_left = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16527,7 +16855,7 @@ const expression_assignment_compound_bitwise_and$269_left = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -17008,8 +17336,9 @@ const expression_assignment_compound_bitwise_and$269_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17239,7 +17568,7 @@ const expression_assignment_compound_bitwise_and$269_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -17720,8 +18049,9 @@ const expression_assignment_compound_bitwise_or$269_left = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17951,7 +18281,7 @@ const expression_assignment_compound_bitwise_or$269_left = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -18432,8 +18762,9 @@ const expression_assignment_compound_bitwise_or$269_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -18663,7 +18994,7 @@ const expression_assignment_compound_bitwise_or$269_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -19144,8 +19475,9 @@ const expression_assignment_compound_bitwise_xor$269_left = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -19375,7 +19707,7 @@ const expression_assignment_compound_bitwise_xor$269_left = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -19856,8 +20188,9 @@ const expression_assignment_compound_bitwise_xor$269_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -20087,7 +20420,7 @@ const expression_assignment_compound_bitwise_xor$269_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -20566,8 +20899,9 @@ const expression_assignment_compound_divide$269_left = (value: expression_assign
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -20797,7 +21131,7 @@ const expression_assignment_compound_divide$269_left = (value: expression_assign
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -21278,8 +21612,9 @@ const expression_assignment_compound_divide$269_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -21509,7 +21844,7 @@ const expression_assignment_compound_divide$269_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -21988,8 +22323,9 @@ const expression_assignment_compound_modulo$269_left = (value: expression_assign
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -22219,7 +22555,7 @@ const expression_assignment_compound_modulo$269_left = (value: expression_assign
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -22700,8 +23036,9 @@ const expression_assignment_compound_modulo$269_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -22931,7 +23268,7 @@ const expression_assignment_compound_modulo$269_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -23412,8 +23749,9 @@ const expression_assignment_compound_multiply$269_left = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -23643,7 +23981,7 @@ const expression_assignment_compound_multiply$269_left = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -24124,8 +24462,9 @@ const expression_assignment_compound_multiply$269_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -24355,7 +24694,7 @@ const expression_assignment_compound_multiply$269_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -24836,8 +25175,9 @@ const expression_assignment_compound_shift_left$269_left = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -25067,7 +25407,7 @@ const expression_assignment_compound_shift_left$269_left = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -25548,8 +25888,9 @@ const expression_assignment_compound_shift_left$269_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -25779,7 +26120,7 @@ const expression_assignment_compound_shift_left$269_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -26260,8 +26601,9 @@ const expression_assignment_compound_shift_right$269_left = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -26491,7 +26833,7 @@ const expression_assignment_compound_shift_right$269_left = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -26972,8 +27314,9 @@ const expression_assignment_compound_shift_right$269_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -27203,7 +27546,7 @@ const expression_assignment_compound_shift_right$269_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -27684,8 +28027,9 @@ const expression_assignment_compound_subtract$269_left = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -27915,7 +28259,7 @@ const expression_assignment_compound_subtract$269_left = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -28396,8 +28740,9 @@ const expression_assignment_compound_subtract$269_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -28627,7 +28972,7 @@ const expression_assignment_compound_subtract$269_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CompoundAssignmentExpr.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -29106,8 +29451,9 @@ const expression_await$304_expression = (value: expression_await$Slots['expressi
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'AwaitExpression.expression'));
+				return b.identifier(admittedWord(value, slotWords0, 'AwaitExpression.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -29337,7 +29683,7 @@ const expression_await$304_expression = (value: expression_await$Slots['expressi
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AwaitExpression.expression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -29816,8 +30162,9 @@ const expression_binary_arithmetic_add$267_left = (value: expression_binary_arit
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -30047,7 +30394,7 @@ const expression_binary_arithmetic_add$267_left = (value: expression_binary_arit
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -30526,8 +30873,9 @@ const expression_binary_arithmetic_add$267_right = (value: expression_binary_ari
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -30757,7 +31105,7 @@ const expression_binary_arithmetic_add$267_right = (value: expression_binary_ari
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -31236,8 +31584,9 @@ const expression_binary_arithmetic_divide$267_left = (value: expression_binary_a
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -31467,7 +31816,7 @@ const expression_binary_arithmetic_divide$267_left = (value: expression_binary_a
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -31946,8 +32295,9 @@ const expression_binary_arithmetic_divide$267_right = (value: expression_binary_
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -32177,7 +32527,7 @@ const expression_binary_arithmetic_divide$267_right = (value: expression_binary_
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -32656,8 +33006,9 @@ const expression_binary_arithmetic_modulo$267_left = (value: expression_binary_a
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -32887,7 +33238,7 @@ const expression_binary_arithmetic_modulo$267_left = (value: expression_binary_a
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -33366,8 +33717,9 @@ const expression_binary_arithmetic_modulo$267_right = (value: expression_binary_
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -33597,7 +33949,7 @@ const expression_binary_arithmetic_modulo$267_right = (value: expression_binary_
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -34076,8 +34428,9 @@ const expression_binary_arithmetic_multiply$267_left = (value: expression_binary
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -34307,7 +34660,7 @@ const expression_binary_arithmetic_multiply$267_left = (value: expression_binary
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -34788,8 +35141,9 @@ const expression_binary_arithmetic_multiply$267_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -35019,7 +35373,7 @@ const expression_binary_arithmetic_multiply$267_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -35498,8 +35852,9 @@ const expression_binary_arithmetic_subtract$267_left = (value: expression_binary
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -35729,7 +36084,7 @@ const expression_binary_arithmetic_subtract$267_left = (value: expression_binary
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -36210,8 +36565,9 @@ const expression_binary_arithmetic_subtract$267_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -36441,7 +36797,7 @@ const expression_binary_arithmetic_subtract$267_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -36920,8 +37276,9 @@ const expression_binary_bitwise_and$267_left = (value: expression_binary_bitwise
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -37151,7 +37508,7 @@ const expression_binary_bitwise_and$267_left = (value: expression_binary_bitwise
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -37630,8 +37987,9 @@ const expression_binary_bitwise_and$267_right = (value: expression_binary_bitwis
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -37861,7 +38219,7 @@ const expression_binary_bitwise_and$267_right = (value: expression_binary_bitwis
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -38340,8 +38698,9 @@ const expression_binary_bitwise_or$267_left = (value: expression_binary_bitwise_
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -38571,7 +38930,7 @@ const expression_binary_bitwise_or$267_left = (value: expression_binary_bitwise_
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -39050,8 +39409,9 @@ const expression_binary_bitwise_or$267_right = (value: expression_binary_bitwise
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -39281,7 +39641,7 @@ const expression_binary_bitwise_or$267_right = (value: expression_binary_bitwise
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -39760,8 +40120,9 @@ const expression_binary_bitwise_xor$267_left = (value: expression_binary_bitwise
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -39991,7 +40352,7 @@ const expression_binary_bitwise_xor$267_left = (value: expression_binary_bitwise
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -40470,8 +40831,9 @@ const expression_binary_bitwise_xor$267_right = (value: expression_binary_bitwis
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -40701,7 +41063,7 @@ const expression_binary_bitwise_xor$267_right = (value: expression_binary_bitwis
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -41180,8 +41542,9 @@ const expression_binary_comparison_equal$267_left = (value: expression_binary_co
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -41411,7 +41774,7 @@ const expression_binary_comparison_equal$267_left = (value: expression_binary_co
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -41890,8 +42253,9 @@ const expression_binary_comparison_equal$267_right = (value: expression_binary_c
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -42121,7 +42485,7 @@ const expression_binary_comparison_equal$267_right = (value: expression_binary_c
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -42600,8 +42964,9 @@ const expression_binary_comparison_greater$267_left = (value: expression_binary_
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -42831,7 +43196,7 @@ const expression_binary_comparison_greater$267_left = (value: expression_binary_
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -43310,8 +43675,9 @@ const expression_binary_comparison_greater$267_right = (value: expression_binary
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -43541,7 +43907,7 @@ const expression_binary_comparison_greater$267_right = (value: expression_binary
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -44022,8 +44388,9 @@ const expression_binary_comparison_greater_equal$267_left = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -44253,7 +44620,7 @@ const expression_binary_comparison_greater_equal$267_left = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -44734,8 +45101,9 @@ const expression_binary_comparison_greater_equal$267_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -44965,7 +45333,7 @@ const expression_binary_comparison_greater_equal$267_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -45444,8 +45812,9 @@ const expression_binary_comparison_less$267_left = (value: expression_binary_com
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -45675,7 +46044,7 @@ const expression_binary_comparison_less$267_left = (value: expression_binary_com
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -46154,8 +46523,9 @@ const expression_binary_comparison_less$267_right = (value: expression_binary_co
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -46385,7 +46755,7 @@ const expression_binary_comparison_less$267_right = (value: expression_binary_co
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -46866,8 +47236,9 @@ const expression_binary_comparison_less_equal$267_left = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -47097,7 +47468,7 @@ const expression_binary_comparison_less_equal$267_left = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -47578,8 +47949,9 @@ const expression_binary_comparison_less_equal$267_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -47809,7 +48181,7 @@ const expression_binary_comparison_less_equal$267_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -48290,8 +48662,9 @@ const expression_binary_comparison_not_equal$267_left = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -48521,7 +48894,7 @@ const expression_binary_comparison_not_equal$267_left = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -49002,8 +49375,9 @@ const expression_binary_comparison_not_equal$267_right = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -49233,7 +49607,7 @@ const expression_binary_comparison_not_equal$267_right = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -49712,8 +50086,9 @@ const expression_binary_logical_and$267_left = (value: expression_binary_logical
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -49943,7 +50318,7 @@ const expression_binary_logical_and$267_left = (value: expression_binary_logical
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -50422,8 +50797,9 @@ const expression_binary_logical_and$267_right = (value: expression_binary_logica
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -50653,7 +51029,7 @@ const expression_binary_logical_and$267_right = (value: expression_binary_logica
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -51132,8 +51508,9 @@ const expression_binary_logical_or$267_left = (value: expression_binary_logical_
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -51363,7 +51740,7 @@ const expression_binary_logical_or$267_left = (value: expression_binary_logical_
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -51842,8 +52219,9 @@ const expression_binary_logical_or$267_right = (value: expression_binary_logical
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -52073,7 +52451,7 @@ const expression_binary_logical_or$267_right = (value: expression_binary_logical
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -52552,8 +52930,9 @@ const expression_binary_shift_left$267_count = (value: expression_binary_shift_l
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -52783,7 +53162,7 @@ const expression_binary_shift_left$267_count = (value: expression_binary_shift_l
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -53262,8 +53641,9 @@ const expression_binary_shift_left$267_operand = (value: expression_binary_shift
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -53493,7 +53873,7 @@ const expression_binary_shift_left$267_operand = (value: expression_binary_shift
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -53972,8 +54352,9 @@ const expression_binary_shift_right$267_count = (value: expression_binary_shift_
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -54203,7 +54584,7 @@ const expression_binary_shift_right$267_count = (value: expression_binary_shift_
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -54682,8 +55063,9 @@ const expression_binary_shift_right$267_operand = (value: expression_binary_shif
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -54913,7 +55295,7 @@ const expression_binary_shift_right$267_operand = (value: expression_binary_shif
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -55079,8 +55461,9 @@ type expression_call_macro$256_callee$Item =
 	| RustMap['narrowings']['expression.call.macro']['callee']['identifier.qualified'];
 const expression_call_macro$256_callee = (value: expression_call_macro$Slots['callee']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MacroInvocation.callee'));
+		return b.identifier(admittedWord(value, slotWords0, 'MacroInvocation.callee'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.call.macro.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -55091,7 +55474,7 @@ const expression_call_macro$256_callee = (value: expression_call_macro$Slots['ca
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MacroInvocation.callee'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -55457,8 +55840,9 @@ const expression_cast_conversion$270_expression = (value: expression_cast_conver
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'TypeCastExpression.expression'));
+				return b.identifier(admittedWord(value, slotWords0, 'TypeCastExpression.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -55688,7 +56072,7 @@ const expression_cast_conversion$270_expression = (value: expression_cast_conver
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypeCastExpression.expression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -55933,8 +56317,9 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$S
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'TypeCastExpression.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'TypeCastExpression.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -55955,7 +56340,7 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$S
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TypeCastExpression.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -56361,8 +56746,9 @@ const expression_collection_list$447_elements$item = (value: expression_collecti
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ArrayExpressionListElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'ArrayExpressionListElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -56595,7 +56981,7 @@ const expression_collection_list$447_elements$item = (value: expression_collecti
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ArrayExpressionListElements.items'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -57074,8 +57460,9 @@ const expression_collection_list_repeat$446_element = (value: expression_collect
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ArrayExpressionRepeat.element'));
+				return b.identifier(admittedWord(value, slotWords0, 'ArrayExpressionRepeat.element'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -57305,7 +57692,7 @@ const expression_collection_list_repeat$446_element = (value: expression_collect
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ArrayExpressionRepeat.element'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -57784,8 +58171,9 @@ const expression_collection_list_repeat$446_length = (value: expression_collecti
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ArrayExpressionRepeat.length'));
+				return b.identifier(admittedWord(value, slotWords0, 'ArrayExpressionRepeat.length'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -58015,7 +58403,7 @@ const expression_collection_list_repeat$446_length = (value: expression_collecti
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ArrayExpressionRepeat.length'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -58185,8 +58573,9 @@ type expression_collection_struct$279_type$Item =
 	| RustMap['nodes']['type.expression.instantiation.turbofish'];
 const expression_collection_struct$279_type = (value: expression_collection_struct$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'StructExpression.type'));
+		return b.identifier(admittedWord(value, slotWords0, 'StructExpression.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.collection.struct.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -58197,7 +58586,7 @@ const expression_collection_struct$279_type = (value: expression_collection_stru
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'StructExpression.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$261(value);
@@ -58568,8 +58957,9 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'TupleExpressionElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'TupleExpressionElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -58802,7 +59192,7 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TupleExpressionElements.items'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -58936,8 +59326,9 @@ type expression_instantiation$242_function$Item =
 	| RustMap['narrowings']['expression.instantiation']['function']['identifier.qualified'];
 const expression_instantiation$242_function = (value: expression_instantiation$Slots['function']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'GenericFunction.function'));
+		return b.identifier(admittedWord(value, slotWords0, 'GenericFunction.function'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.instantiation.function', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -58951,7 +59342,7 @@ const expression_instantiation$242_function = (value: expression_instantiation$S
 		case 'expression.member':
 			return expression_member$305(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'GenericFunction.function'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -59159,8 +59550,9 @@ const expression_lambda$375_returnType = (value: expression_lambda$Slots['return
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ClosureExpressionBlock.returnType'));
+				return b.identifier(admittedWord(value, slotWords0, 'ClosureExpressionBlock.returnType'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -59181,7 +59573,7 @@ const expression_lambda$375_returnType = (value: expression_lambda$Slots['return
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ClosureExpressionBlock.returnType'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -59864,8 +60256,12 @@ const expression_lambda$375_statements = (value: expression_lambda$Slots['statem
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -60382,7 +60778,9 @@ const expression_lambda$375_statements = (value: expression_lambda$Slots['statem
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -60879,8 +61277,9 @@ const expression_lambda$375_trailingExpression = (value: expression_lambda$Slots
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -61110,7 +61509,7 @@ const expression_lambda$375_trailingExpression = (value: expression_lambda$Slots
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -61589,8 +61988,12 @@ const expression_lambda$376_body = (value: expression_lambda$Slots['body']) => {
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === '_') return 136;
+					return b.identifier(admittedWord(value, slotWords1, 'ClosureExpressionExpr.body'));
+				}
+				if (value === '_') return 136;
+				return b.identifier(admittedWord(value, slotWords1, 'ClosureExpressionExpr.body'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -61819,7 +62222,9 @@ const expression_lambda$376_body = (value: expression_lambda$Slots['body']) => {
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return statesOnly(value, '_')
+				? 136
+				: identifier$1(admittedStructure(value, slotWords1, 'ClosureExpressionExpr.body'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -62634,8 +63039,12 @@ const expression_lambda$376_statements = (value: expression_lambda$Slots['statem
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -63152,7 +63561,9 @@ const expression_lambda$376_statements = (value: expression_lambda$Slots['statem
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -63649,8 +64060,9 @@ const expression_lambda$376_trailingExpression = (value: expression_lambda$Slots
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -63880,7 +64292,7 @@ const expression_lambda$376_trailingExpression = (value: expression_lambda$Slots
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -64359,8 +64771,9 @@ const expression_member$305_object = (value: expression_member$Slots['object']) 
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'FieldExpression.object'));
+				return b.identifier(admittedWord(value, slotWords0, 'FieldExpression.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -64590,7 +65003,7 @@ const expression_member$305_object = (value: expression_member$Slots['object']) 
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'FieldExpression.object'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -64731,8 +65144,9 @@ type expression_member$305_property$Item =
 	| RustMap['nodes']['literal.number.integer.octal'];
 const expression_member$305_property = (value: expression_member$305_property$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'FieldExpression.property'));
+		return b.identifier(admittedWord(value, slotWords0, 'FieldExpression.property'));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
@@ -64746,7 +65160,7 @@ const expression_member$305_property = (value: expression_member$305_property$It
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'FieldExpression.property'));
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$141(value);
@@ -65120,8 +65534,9 @@ const expression_parenthesized$276_expression = (value: expression_parenthesized
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedExpression.expression'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedExpression.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -65351,7 +65766,7 @@ const expression_parenthesized$276_expression = (value: expression_parenthesized
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParenthesizedExpression.expression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -65830,8 +66245,9 @@ const expression_propagate$265_argument = (value: expression_propagate$Slots['ar
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'TryExpression.argument'));
+				return b.identifier(admittedWord(value, slotWords0, 'TryExpression.argument'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -66061,7 +66477,7 @@ const expression_propagate$265_argument = (value: expression_propagate$Slots['ar
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TryExpression.argument'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -66540,8 +66956,9 @@ const expression_range$396_start = (value: expression_range$Slots['start']) => {
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionLowerBounded.start'));
+				return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionLowerBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -66771,7 +67188,7 @@ const expression_range$396_start = (value: expression_range$Slots['start']) => {
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RangeExpressionLowerBounded.start'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -67250,8 +67667,9 @@ const expression_range$397_end = (value: expression_range$Slots['end']) => {
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionUpperBounded.end'));
+				return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionUpperBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -67481,7 +67899,7 @@ const expression_range$397_end = (value: expression_range$Slots['end']) => {
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RangeExpressionUpperBounded.end'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -67960,8 +68378,9 @@ const expression_range_exclusive$395_end = (value: expression_range_exclusive$Sl
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.end'));
+				return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -68191,7 +68610,7 @@ const expression_range_exclusive$395_end = (value: expression_range_exclusive$Sl
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RangeExpressionBounded.end'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -68670,8 +69089,9 @@ const expression_range_exclusive$395_start = (value: expression_range_exclusive$
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.start'));
+				return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -68901,7 +69321,7 @@ const expression_range_exclusive$395_start = (value: expression_range_exclusive$
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RangeExpressionBounded.start'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -69380,8 +69800,9 @@ const expression_range_exclusive$396_start = (value: expression_range_exclusive$
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionLowerBounded.start'));
+				return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionLowerBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -69611,7 +70032,7 @@ const expression_range_exclusive$396_start = (value: expression_range_exclusive$
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RangeExpressionLowerBounded.start'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -70090,8 +70511,9 @@ const expression_range_exclusive$397_end = (value: expression_range_exclusive$Sl
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionUpperBounded.end'));
+				return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionUpperBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -70321,7 +70743,7 @@ const expression_range_exclusive$397_end = (value: expression_range_exclusive$Sl
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RangeExpressionUpperBounded.end'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -70800,8 +71222,9 @@ const expression_range_inclusive$395_end = (value: expression_range_inclusive$Sl
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.end'));
+				return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -71031,7 +71454,7 @@ const expression_range_inclusive$395_end = (value: expression_range_inclusive$Sl
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RangeExpressionBounded.end'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -71510,8 +71933,9 @@ const expression_range_inclusive$395_start = (value: expression_range_inclusive$
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.start'));
+				return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -71741,7 +72165,7 @@ const expression_range_inclusive$395_start = (value: expression_range_inclusive$
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RangeExpressionBounded.start'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -72220,8 +72644,9 @@ const expression_range_inclusive_legacy$395_end = (value: expression_range_inclu
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.end'));
+				return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -72451,7 +72876,7 @@ const expression_range_inclusive_legacy$395_end = (value: expression_range_inclu
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RangeExpressionBounded.end'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -72930,8 +73355,9 @@ const expression_range_inclusive_legacy$395_start = (value: expression_range_inc
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.start'));
+				return b.identifier(admittedWord(value, slotWords0, 'RangeExpressionBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -73161,7 +73587,7 @@ const expression_range_inclusive_legacy$395_start = (value: expression_range_inc
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RangeExpressionBounded.start'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -73640,8 +74066,9 @@ const expression_reference$377_argument = (value: expression_reference$Slots['ar
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ReferenceExpressionRawConst.argument'));
+				return b.identifier(admittedWord(value, slotWords0, 'ReferenceExpressionRawConst.argument'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -73871,7 +74298,7 @@ const expression_reference$377_argument = (value: expression_reference$Slots['ar
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ReferenceExpressionRawConst.argument'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -74350,8 +74777,9 @@ const expression_reference$378_argument = (value: expression_reference$Slots['ar
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ReferenceExpressionRawMut.argument'));
+				return b.identifier(admittedWord(value, slotWords0, 'ReferenceExpressionRawMut.argument'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -74581,7 +75009,7 @@ const expression_reference$378_argument = (value: expression_reference$Slots['ar
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ReferenceExpressionRawMut.argument'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -75060,8 +75488,9 @@ const expression_reference$379_argument = (value: expression_reference$Slots['ar
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ReferenceExpressionMut.argument'));
+				return b.identifier(admittedWord(value, slotWords0, 'ReferenceExpressionMut.argument'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -75291,7 +75720,7 @@ const expression_reference$379_argument = (value: expression_reference$Slots['ar
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ReferenceExpressionMut.argument'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -75770,8 +76199,9 @@ const expression_reference$380_argument = (value: expression_reference$Slots['ar
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ReferenceExpressionBare.argument'));
+				return b.identifier(admittedWord(value, slotWords0, 'ReferenceExpressionBare.argument'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -76001,7 +76431,7 @@ const expression_reference$380_argument = (value: expression_reference$Slots['ar
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ReferenceExpressionBare.argument'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -76480,8 +76910,9 @@ const expression_subscript$303_index = (value: expression_subscript$Slots['index
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'IndexExpression.index'));
+				return b.identifier(admittedWord(value, slotWords0, 'IndexExpression.index'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -76711,7 +77142,7 @@ const expression_subscript$303_index = (value: expression_subscript$Slots['index
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'IndexExpression.index'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -77190,8 +77621,9 @@ const expression_subscript$303_object = (value: expression_subscript$Slots['obje
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'IndexExpression.object'));
+				return b.identifier(admittedWord(value, slotWords0, 'IndexExpression.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -77421,7 +77853,7 @@ const expression_subscript$303_object = (value: expression_subscript$Slots['obje
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'IndexExpression.object'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -77900,8 +78332,9 @@ const expression_unary_deref$264_argument = (value: expression_unary_deref$Slots
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'UnaryExpression.argument'));
+				return b.identifier(admittedWord(value, slotWords0, 'UnaryExpression.argument'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -78131,7 +78564,7 @@ const expression_unary_deref$264_argument = (value: expression_unary_deref$Slots
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'UnaryExpression.argument'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -78610,8 +79043,9 @@ const expression_unary_negation$264_argument = (value: expression_unary_negation
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'UnaryExpression.argument'));
+				return b.identifier(admittedWord(value, slotWords0, 'UnaryExpression.argument'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -78841,7 +79275,7 @@ const expression_unary_negation$264_argument = (value: expression_unary_negation
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'UnaryExpression.argument'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -79320,8 +79754,9 @@ const expression_unary_not$264_argument = (value: expression_unary_not$Slots['ar
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'UnaryExpression.argument'));
+				return b.identifier(admittedWord(value, slotWords0, 'UnaryExpression.argument'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -79551,7 +79986,7 @@ const expression_unary_not$264_argument = (value: expression_unary_not$Slots['ar
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'UnaryExpression.argument'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -80030,8 +80465,9 @@ const expression_yield$272_expression = (value: expression_yield$Slots['expressi
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'YieldExpression.expression'));
+				return b.identifier(admittedWord(value, slotWords0, 'YieldExpression.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -80261,7 +80697,7 @@ const expression_yield$272_expression = (value: expression_yield$Slots['expressi
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'YieldExpression.expression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -81033,8 +81469,12 @@ const file$176_statements = (value: file$Slots['statements']) => {
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -81551,7 +81991,9 @@ const file$176_statements = (value: file$Slots['statements']) => {
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -81697,8 +82139,9 @@ type identifier_label$300_name$Item =
 	| RustMap['nodes']['identifier'];
 const identifier_label$300_name = (value: identifier_label$300_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'Label.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'Label.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.label.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -81709,7 +82152,7 @@ const identifier_label$300_name = (value: identifier_label$300_name$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Label.name'));
 		default:
 			return unbuilt('identifier.label.name', value);
 	}
@@ -81720,8 +82163,9 @@ type identifier_lifetime$237_name$Item =
 	| RustMap['nodes']['identifier'];
 const identifier_lifetime$237_name = (value: identifier_lifetime$237_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords6, 'Lifetime.name'));
+		return b.identifier(admittedWord(value, slotWords6, 'Lifetime.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.lifetime.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -81732,7 +82176,7 @@ const identifier_lifetime$237_name = (value: identifier_lifetime$237_name$Item) 
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords6, 'Lifetime.name'));
 		default:
 			return unbuilt('identifier.lifetime.name', value);
 	}
@@ -81748,8 +82192,12 @@ const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords5, 'ScopedIdentifier.name'));
+				}
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords5, 'ScopedIdentifier.name'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -81762,7 +82210,9 @@ const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
-			return identifier$1(value);
+			return statesOnly(value, 'super')
+				? 129
+				: identifier$1(admittedStructure(value, slotWords5, 'ScopedIdentifier.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -81797,8 +82247,16 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'ScopedIdentifier.qualifier'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'ScopedIdentifier.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -81813,7 +82271,13 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'ScopedIdentifier.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'turbofish':
@@ -81832,8 +82296,9 @@ type identifier_qualified$261_name$Item =
 	| RustMap['nodes']['identifier'];
 const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ScopedTypeIdentifierInExpressionPosition.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'ScopedTypeIdentifierInExpressionPosition.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -81844,7 +82309,7 @@ const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ScopedTypeIdentifierInExpressionPosition.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -81879,8 +82344,16 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'ScopedTypeIdentifierInExpressionPosition.qualifier'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'ScopedTypeIdentifierInExpressionPosition.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -81895,7 +82368,13 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'ScopedTypeIdentifierInExpressionPosition.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'turbofish':
@@ -81914,8 +82393,9 @@ type identifier_qualified$262_name$Item =
 	| RustMap['nodes']['identifier'];
 const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ScopedTypeIdentifier.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'ScopedTypeIdentifier.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -81926,7 +82406,7 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ScopedTypeIdentifier.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -81964,8 +82444,16 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slot
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'ScopedTypeIdentifier.qualifier'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'ScopedTypeIdentifier.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -81980,7 +82468,13 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slot
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'ScopedTypeIdentifier.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'instantiation':
@@ -82755,8 +83249,75 @@ const macro_group$416_tokens = (value: macro_group$416_tokens$Item) => {
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -82792,7 +83353,75 @@ const macro_group$416_tokens = (value: macro_group$416_tokens$Item) => {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -83180,8 +83809,75 @@ const macro_group$417_tokens = (value: macro_group$417_tokens$Item) => {
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -83217,7 +83913,75 @@ const macro_group$417_tokens = (value: macro_group$417_tokens$Item) => {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -83605,8 +84369,75 @@ const macro_group$418_tokens = (value: macro_group$418_tokens$Item) => {
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -83642,7 +84473,75 @@ const macro_group$418_tokens = (value: macro_group$418_tokens$Item) => {
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -84030,8 +84929,75 @@ const macro_group_brace$418_tokens = (value: macro_group_brace$418_tokens$Item) 
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -84067,7 +85033,75 @@ const macro_group_brace$418_tokens = (value: macro_group_brace$418_tokens$Item) 
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -84455,8 +85489,75 @@ const macro_group_bracket$417_tokens = (value: macro_group_bracket$417_tokens$It
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -84492,7 +85593,75 @@ const macro_group_bracket$417_tokens = (value: macro_group_bracket$417_tokens$It
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -84880,8 +86049,75 @@ const macro_group_paren$416_tokens = (value: macro_group_paren$416_tokens$Item) 
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -84917,7 +86153,75 @@ const macro_group_paren$416_tokens = (value: macro_group_paren$416_tokens$Item) 
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -85726,8 +87030,75 @@ const macro_repetition_one_or_more$185_tokens = (value: macro_repetition_one_or_
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -85763,7 +87134,75 @@ const macro_repetition_one_or_more$185_tokens = (value: macro_repetition_one_or_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -86235,8 +87674,75 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -86272,7 +87778,75 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -86741,8 +88315,75 @@ const macro_repetition_zero_or_more$185_tokens = (value: macro_repetition_zero_o
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -86778,7 +88419,75 @@ const macro_repetition_zero_or_more$185_tokens = (value: macro_repetition_zero_o
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -87250,8 +88959,75 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -87287,7 +89063,75 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -87756,8 +89600,75 @@ const macro_repetition_zero_or_one$185_tokens = (value: macro_repetition_zero_or
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -87793,7 +89704,75 @@ const macro_repetition_zero_or_one$185_tokens = (value: macro_repetition_zero_or
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -88265,8 +90244,75 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -88302,7 +90348,75 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -88756,8 +90870,75 @@ const macro_token_tree_brace$412_tokens = (value: macro_token_tree_brace$412_tok
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -88793,7 +90974,75 @@ const macro_token_tree_brace$412_tokens = (value: macro_token_tree_brace$412_tok
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -89250,8 +91499,75 @@ const macro_token_tree_brace$415_tokens = (value: macro_token_tree_brace$415$Slo
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -89287,7 +91603,75 @@ const macro_token_tree_brace$415_tokens = (value: macro_token_tree_brace$415$Slo
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -89741,8 +92125,75 @@ const macro_token_tree_bracket$411_tokens = (value: macro_token_tree_bracket$411
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -89778,7 +92229,75 @@ const macro_token_tree_bracket$411_tokens = (value: macro_token_tree_bracket$411
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -90235,8 +92754,75 @@ const macro_token_tree_bracket$414_tokens = (value: macro_token_tree_bracket$414
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -90272,7 +92858,75 @@ const macro_token_tree_bracket$414_tokens = (value: macro_token_tree_bracket$414
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -90726,8 +93380,75 @@ const macro_token_tree_paren$410_tokens = (value: macro_token_tree_paren$410_tok
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -90763,7 +93484,75 @@ const macro_token_tree_paren$410_tokens = (value: macro_token_tree_paren$410_tok
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -91220,8 +94009,75 @@ const macro_token_tree_paren$413_tokens = (value: macro_token_tree_paren$413$Slo
 			case '||':
 				return b.nonSpecialToken(80);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(40);
+					if (value === 'for') return b.nonSpecialToken(44);
+					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(42);
+					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(43);
+					if (value === 'type') return b.nonSpecialToken(38);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(48);
+					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(40);
+				if (value === 'for') return b.nonSpecialToken(44);
+				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(42);
+				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(43);
+				if (value === 'type') return b.nonSpecialToken(38);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(48);
+				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -91257,7 +94113,75 @@ const macro_token_tree_paren$413_tokens = (value: macro_token_tree_paren$413$Slo
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 50
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 54
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 40
+																		: statesOnly(value, 'for')
+																			? 44
+																			: statesOnly(value, 'gen')
+																				? 55
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 42
+																						: statesOnly(value, 'let')
+																							? 47
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 138
+																										: statesOnly(value, 'pub')
+																											? 139
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 53
+																													: statesOnly(value, 'struct')
+																														? 140
+																														: statesOnly(value, 'trait')
+																															? 43
+																															: statesOnly(value, 'type')
+																																? 38
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 48
+																																			: statesOnly(value, 'where')
+																																				? 41
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -91397,8 +94321,9 @@ type pattern_declaration_variable$319_name$Item =
 	| RustMap['nodes']['identifier'];
 const pattern_declaration_variable$319_name = (value: pattern_declaration_variable$319_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MutPattern.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'MutPattern.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -91409,7 +94334,7 @@ const pattern_declaration_variable$319_name = (value: pattern_declaration_variab
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MutPattern.name'));
 		default:
 			return unbuilt('pattern.declaration.variable.name', value);
 	}
@@ -91545,8 +94470,9 @@ const pattern_declaration_variable$319_pattern = (value: pattern_declaration_var
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'MutPattern.pattern'));
+				return b.identifier(admittedWord(value, slotWords0, 'MutPattern.pattern'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -91574,7 +94500,7 @@ const pattern_declaration_variable$319_pattern = (value: pattern_declaration_var
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MutPattern.pattern'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -91715,8 +94641,9 @@ type pattern_declaration_variable$321_name$Item =
 	| RustMap['nodes']['identifier'];
 const pattern_declaration_variable$321_name = (value: pattern_declaration_variable$321_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'RefPattern.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'RefPattern.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -91727,7 +94654,7 @@ const pattern_declaration_variable$321_name = (value: pattern_declaration_variab
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RefPattern.name'));
 		default:
 			return unbuilt('pattern.declaration.variable.name', value);
 	}
@@ -91863,8 +94790,9 @@ const pattern_declaration_variable$321_pattern = (value: pattern_declaration_var
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'RefPattern.pattern'));
+				return b.identifier(admittedWord(value, slotWords0, 'RefPattern.pattern'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -91892,7 +94820,7 @@ const pattern_declaration_variable$321_pattern = (value: pattern_declaration_var
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'RefPattern.pattern'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -92033,8 +94961,9 @@ type pattern_declaration_variable$322_name$Item =
 	| RustMap['nodes']['identifier'];
 const pattern_declaration_variable$322_name = (value: pattern_declaration_variable$322_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'CapturedPattern.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'CapturedPattern.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -92045,7 +94974,7 @@ const pattern_declaration_variable$322_name = (value: pattern_declaration_variab
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CapturedPattern.name'));
 		default:
 			return unbuilt('pattern.declaration.variable.name', value);
 	}
@@ -92181,8 +95110,9 @@ const pattern_declaration_variable$322_pattern = (value: pattern_declaration_var
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'CapturedPattern.pattern'));
+				return b.identifier(admittedWord(value, slotWords0, 'CapturedPattern.pattern'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -92210,7 +95140,7 @@ const pattern_declaration_variable$322_pattern = (value: pattern_declaration_var
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'CapturedPattern.pattern'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -92351,8 +95281,9 @@ type pattern_element_struct_field$419_member$Item =
 	| RustMap['nodes']['identifier'];
 const pattern_element_struct_field$419_member = (value: pattern_element_struct_field$419_member$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'FieldPatternShorthand.member'));
+		return b.identifier(admittedWord(value, slotWords0, 'FieldPatternShorthand.member'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.element.struct.field.member', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -92363,7 +95294,7 @@ const pattern_element_struct_field$419_member = (value: pattern_element_struct_f
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'FieldPatternShorthand.member'));
 		default:
 			return unbuilt('pattern.element.struct.field.member', value);
 	}
@@ -92374,8 +95305,9 @@ type pattern_element_struct_field$420_member$Item =
 	| RustMap['nodes']['identifier'];
 const pattern_element_struct_field$420_member = (value: pattern_element_struct_field$420_member$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'FieldPatternNamed.member'));
+		return b.identifier(admittedWord(value, slotWords0, 'FieldPatternNamed.member'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.element.struct.field.member', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -92386,7 +95318,7 @@ const pattern_element_struct_field$420_member = (value: pattern_element_struct_f
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'FieldPatternNamed.member'));
 		default:
 			return unbuilt('pattern.element.struct.field.member', value);
 	}
@@ -92528,10 +95460,11 @@ const pattern_element_struct_field$420_pattern = (value: pattern_element_struct_
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.orPatternPrefix(b.identifier(value));
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, slotWords0, 'FieldPatternNamed.pattern'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.orPatternPrefix(b.identifier(admittedWord(value, slotWords0, 'OrPatternPrefix.pattern')));
+				return b.identifier(admittedWord(value, slotWords0, 'FieldPatternNamed.pattern'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -92560,7 +95493,7 @@ const pattern_element_struct_field$420_pattern = (value: pattern_element_struct_
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'FieldPatternNamed.pattern'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -92831,8 +95764,9 @@ const pattern_expression_binary_logical_or$443_patterns$item = (
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'OrPatternElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'OrPatternElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -92860,7 +95794,7 @@ const pattern_expression_binary_logical_or$443_patterns$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'OrPatternElements.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -93134,10 +96068,11 @@ const pattern_expression_call_construct$315_arguments$item = (
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.orPatternPrefix(b.identifier(value));
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, slotWords0, 'Patterns.items'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.orPatternPrefix(b.identifier(admittedWord(value, slotWords0, 'OrPatternPrefix.pattern')));
+				return b.identifier(admittedWord(value, slotWords0, 'Patterns.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -93166,7 +96101,7 @@ const pattern_expression_call_construct$315_arguments$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Patterns.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -93324,8 +96259,9 @@ type pattern_expression_call_construct$315_type$Item =
 	| RustMap['nodes']['type.expression.instantiation.turbofish'];
 const pattern_expression_call_construct$315_type = (value: pattern_expression_call_construct$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'TupleStructPattern.type'));
+		return b.identifier(admittedWord(value, slotWords0, 'TupleStructPattern.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.expression.call.construct.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -93336,7 +96272,7 @@ const pattern_expression_call_construct$315_type = (value: pattern_expression_ca
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TupleStructPattern.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -93400,8 +96336,9 @@ type pattern_expression_call_construct$316_type$Item =
 	| RustMap['nodes']['type.expression.instantiation.turbofish'];
 const pattern_expression_call_construct$316_type = (value: pattern_expression_call_construct$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'StructPattern.type'));
+		return b.identifier(admittedWord(value, slotWords0, 'StructPattern.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.expression.call.construct.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -93412,7 +96349,7 @@ const pattern_expression_call_construct$316_type = (value: pattern_expression_ca
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'StructPattern.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$261(value);
@@ -93467,8 +96404,9 @@ type pattern_expression_call_macro$492_callee$Item =
 	| RustMap['narrowings']['pattern.expression.call.macro']['callee']['identifier.qualified'];
 const pattern_expression_call_macro$492_callee = (value: pattern_expression_call_macro$Slots['callee']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MacroPattern.callee'));
+		return b.identifier(admittedWord(value, slotWords0, 'MacroPattern.callee'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.expression.call.macro.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -93479,7 +96417,7 @@ const pattern_expression_call_macro$492_callee = (value: pattern_expression_call
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MacroPattern.callee'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -93627,10 +96565,11 @@ const pattern_expression_collection_list$314_elements$item = (
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.orPatternPrefix(b.identifier(value));
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, slotWords0, 'Patterns.items'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.orPatternPrefix(b.identifier(admittedWord(value, slotWords0, 'OrPatternPrefix.pattern')));
+				return b.identifier(admittedWord(value, slotWords0, 'Patterns.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -93659,7 +96598,7 @@ const pattern_expression_collection_list$314_elements$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Patterns.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -93936,10 +96875,11 @@ const pattern_expression_collection_tuple$313_elements$item = (
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.orPatternPrefix(b.identifier(value));
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, slotWords0, 'TuplePatternElements.items'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.orPatternPrefix(b.identifier(admittedWord(value, slotWords0, 'OrPatternPrefix.pattern')));
+				return b.identifier(admittedWord(value, slotWords0, 'TuplePatternElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -93968,7 +96908,7 @@ const pattern_expression_collection_tuple$313_elements$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TuplePatternElements.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -94115,8 +97055,9 @@ type pattern_expression_instantiation$312_type$Item =
 	| RustMap['narrowings']['pattern.expression.instantiation']['type']['identifier.qualified'];
 const pattern_expression_instantiation$312_type = (value: pattern_expression_instantiation$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'GenericPattern.type'));
+		return b.identifier(admittedWord(value, slotWords0, 'GenericPattern.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.expression.instantiation.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -94127,7 +97068,7 @@ const pattern_expression_instantiation$312_type = (value: pattern_expression_ins
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'GenericPattern.type'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -94294,10 +97235,11 @@ const pattern_expression_parenthesized$441_pattern = (value: pattern_expression_
 			case '..':
 				return b.orPatternPrefix(318);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.orPatternPrefix(b.identifier(value));
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedPattern.pattern'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.orPatternPrefix(b.identifier(admittedWord(value, slotWords0, 'OrPatternPrefix.pattern')));
+				return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedPattern.pattern'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -94326,7 +97268,7 @@ const pattern_expression_parenthesized$441_pattern = (value: pattern_expression_
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParenthesizedPattern.pattern'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -94536,8 +97478,16 @@ const pattern_expression_range$426_start = (value: pattern_expression_range$Slot
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'RangePatternLowerBounded.start'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'RangePatternLowerBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -94568,7 +97518,13 @@ const pattern_expression_range$426_start = (value: pattern_expression_range$Slot
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'RangePatternLowerBounded.start'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -94724,8 +97680,16 @@ const pattern_expression_range_exclusive$424_end = (value: pattern_expression_ra
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'RangePatternUpperBounded.end'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'RangePatternUpperBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -94756,7 +97720,13 @@ const pattern_expression_range_exclusive$424_end = (value: pattern_expression_ra
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'RangePatternUpperBounded.end'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -94912,8 +97882,16 @@ const pattern_expression_range_exclusive$425_end = (value: pattern_expression_ra
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.end'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -94944,7 +97922,13 @@ const pattern_expression_range_exclusive$425_end = (value: pattern_expression_ra
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'RangePatternBounded.end'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -95100,8 +98084,16 @@ const pattern_expression_range_exclusive$425_start = (value: pattern_expression_
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.start'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -95132,7 +98124,13 @@ const pattern_expression_range_exclusive$425_start = (value: pattern_expression_
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'RangePatternBounded.start'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -95288,8 +98286,16 @@ const pattern_expression_range_exclusive$426_start = (value: pattern_expression_
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'RangePatternLowerBounded.start'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'RangePatternLowerBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -95320,7 +98326,13 @@ const pattern_expression_range_exclusive$426_start = (value: pattern_expression_
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'RangePatternLowerBounded.start'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -95476,8 +98488,16 @@ const pattern_expression_range_inclusive$424_end = (value: pattern_expression_ra
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'RangePatternUpperBounded.end'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'RangePatternUpperBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -95508,7 +98528,13 @@ const pattern_expression_range_inclusive$424_end = (value: pattern_expression_ra
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'RangePatternUpperBounded.end'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -95664,8 +98690,16 @@ const pattern_expression_range_inclusive$425_end = (value: pattern_expression_ra
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.end'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -95696,7 +98730,13 @@ const pattern_expression_range_inclusive$425_end = (value: pattern_expression_ra
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'RangePatternBounded.end'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -95852,8 +98892,16 @@ const pattern_expression_range_inclusive$425_start = (value: pattern_expression_
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.start'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -95884,7 +98932,13 @@ const pattern_expression_range_inclusive$425_start = (value: pattern_expression_
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'RangePatternBounded.start'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -96042,8 +99096,16 @@ const pattern_expression_range_inclusive_legacy$425_end = (
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.end'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -96074,7 +99136,13 @@ const pattern_expression_range_inclusive_legacy$425_end = (
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'RangePatternBounded.end'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -96232,8 +99300,16 @@ const pattern_expression_range_inclusive_legacy$425_start = (
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.start'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'RangePatternBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -96264,7 +99340,13 @@ const pattern_expression_range_inclusive_legacy$425_start = (
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'RangePatternBounded.start'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -96458,8 +99540,9 @@ const pattern_expression_reference$323_pattern = (value: pattern_expression_refe
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ReferencePattern.pattern'));
+				return b.identifier(admittedWord(value, slotWords0, 'ReferencePattern.pattern'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -96487,7 +99570,7 @@ const pattern_expression_reference$323_pattern = (value: pattern_expression_refe
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ReferencePattern.pattern'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -97247,8 +100330,12 @@ const pattern_statement_block_const$489_statements = (value: pattern_statement_b
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -97765,7 +100852,9 @@ const pattern_statement_block_const$489_statements = (value: pattern_statement_b
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -98264,8 +101353,9 @@ const pattern_statement_block_const$489_trailingExpression = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -98495,7 +101585,7 @@ const pattern_statement_block_const$489_trailingExpression = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -99268,8 +102358,12 @@ const statement_block$310_statements = (value: statement_block$Slots['statements
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -99786,7 +102880,9 @@ const statement_block$310_statements = (value: statement_block$Slots['statements
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -100283,8 +103379,9 @@ const statement_block$310_trailingExpression = (value: statement_block$Slots['tr
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -100514,7 +103611,7 @@ const statement_block$310_trailingExpression = (value: statement_block$Slots['tr
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -101273,8 +104370,12 @@ const statement_block_async$307_statements = (value: statement_block_async$Slots
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -101791,7 +104892,9 @@ const statement_block_async$307_statements = (value: statement_block_async$Slots
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -102288,8 +105391,9 @@ const statement_block_async$307_trailingExpression = (value: statement_block_asy
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -102519,7 +105623,7 @@ const statement_block_async$307_trailingExpression = (value: statement_block_asy
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -103278,8 +106382,12 @@ const statement_block_const$297_statements = (value: statement_block_const$Slots
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -103796,7 +106904,9 @@ const statement_block_const$297_statements = (value: statement_block_const$Slots
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -104293,8 +107403,9 @@ const statement_block_const$297_trailingExpression = (value: statement_block_con
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -104524,7 +107635,7 @@ const statement_block_const$297_trailingExpression = (value: statement_block_con
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -105283,8 +108394,12 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -105801,7 +108916,9 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -106300,8 +109417,9 @@ const statement_block_generator$308_trailingExpression = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -106531,7 +109649,7 @@ const statement_block_generator$308_trailingExpression = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -107290,8 +110408,12 @@ const statement_block_try$309_statements = (value: statement_block_try$Slots['st
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -107808,7 +110930,9 @@ const statement_block_try$309_statements = (value: statement_block_try$Slots['st
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -108305,8 +111429,9 @@ const statement_block_try$309_trailingExpression = (value: statement_block_try$S
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -108536,7 +111661,7 @@ const statement_block_try$309_trailingExpression = (value: statement_block_try$S
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -109295,8 +112420,12 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$Slo
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -109813,7 +112942,9 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$Slo
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -110310,8 +113441,9 @@ const statement_block_unsafe$306_trailingExpression = (value: statement_block_un
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -110541,7 +113673,7 @@ const statement_block_unsafe$306_trailingExpression = (value: statement_block_un
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -111020,8 +114152,9 @@ const statement_break$301_expression = (value: statement_break$Slots['expression
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BreakExpression.expression'));
+				return b.identifier(admittedWord(value, slotWords0, 'BreakExpression.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -111251,7 +114384,7 @@ const statement_break$301_expression = (value: statement_break$Slots['expression
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BreakExpression.expression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -111801,8 +114934,9 @@ const statement_if$284_condition = (value: statement_if$Slots['condition']) => {
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'IfExpression.condition'));
+				return b.identifier(admittedWord(value, slotWords0, 'IfExpression.condition'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -112038,7 +115172,7 @@ const statement_if$284_condition = (value: statement_if$Slots['condition']) => {
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'IfExpression.condition'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -112797,8 +115931,12 @@ const statement_if$284_statements = (value: statement_if$Slots['statements']) =>
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -113315,7 +116453,9 @@ const statement_if$284_statements = (value: statement_if$Slots['statements']) =>
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -113812,8 +116952,9 @@ const statement_if$284_trailingExpression = (value: statement_if$Slots['trailing
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -114043,7 +117184,7 @@ const statement_if$284_trailingExpression = (value: statement_if$Slots['trailing
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -114197,8 +117338,16 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 495;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, slotWords2, 'UseDeclaration.argument'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 495;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, slotWords2, 'UseDeclaration.argument'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -114225,7 +117374,13 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$495(value);
-			return identifier$1(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 495
+					: statesOnly(value, 'super')
+						? 129
+						: identifier$1(admittedStructure(value, slotWords2, 'UseDeclaration.argument'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -114884,8 +118039,12 @@ const statement_loop$295_statements = (value: statement_loop$Slots['statements']
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -115402,7 +118561,9 @@ const statement_loop$295_statements = (value: statement_loop$Slots['statements']
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -115899,8 +119060,9 @@ const statement_loop$295_trailingExpression = (value: statement_loop$Slots['trai
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -116130,7 +119292,7 @@ const statement_loop$295_trailingExpression = (value: statement_loop$Slots['trai
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -116609,8 +119771,9 @@ const statement_loop_for_each$296_iterable = (value: statement_loop_for_each$Slo
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ForExpression.iterable'));
+				return b.identifier(admittedWord(value, slotWords0, 'ForExpression.iterable'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -116840,7 +120003,7 @@ const statement_loop_for_each$296_iterable = (value: statement_loop_for_each$Slo
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ForExpression.iterable'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -117615,8 +120778,12 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$S
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -118133,7 +121300,9 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$S
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -118410,10 +121579,11 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$Slots
 			case '_':
 				return 440;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.orPatternPrefix(b.identifier(value));
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, slotWords0, 'ForExpression.target'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.orPatternPrefix(b.identifier(admittedWord(value, slotWords0, 'OrPatternPrefix.pattern')));
+				return b.identifier(admittedWord(value, slotWords0, 'ForExpression.target'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -118442,7 +121612,7 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$Slots
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ForExpression.target'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -118937,8 +122107,9 @@ const statement_loop_for_each$296_trailingExpression = (value: statement_loop_fo
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -119168,7 +122339,7 @@ const statement_loop_for_each$296_trailingExpression = (value: statement_loop_fo
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -119653,8 +122824,9 @@ const statement_loop_while$294_condition = (value: statement_loop_while$Slots['c
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'WhileExpression.condition'));
+				return b.identifier(admittedWord(value, slotWords0, 'WhileExpression.condition'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -119890,7 +123062,7 @@ const statement_loop_while$294_condition = (value: statement_loop_while$Slots['c
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'WhileExpression.condition'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -120665,8 +123837,12 @@ const statement_loop_while$294_statements = (value: statement_loop_while$Slots['
 				return b.expressionStatement.withSemi(128);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.expressionStatement.withSemi(b.identifier(value));
-				return b.expressionStatement.withSemi(b.identifier(value));
+					return b.expressionStatement.withSemi(
+						b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+					);
+				return b.expressionStatement.withSemi(
+					b.identifier(admittedWord(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -121183,7 +124359,9 @@ const statement_loop_while$294_statements = (value: statement_loop_while$Slots['
 		case 'expression.yield':
 			return b.expressionStatement.withSemi(expression_yield$272(value));
 		case 'identifier':
-			return b.expressionStatement.withSemi(identifier$1(value));
+			return b.expressionStatement.withSemi(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatementWithSemi.expression'))
+			);
 		case 'identifier.qualified':
 			return b.expressionStatement.withSemi(identifier_qualified$260(value));
 		case 'false':
@@ -121680,8 +124858,9 @@ const statement_loop_while$294_trailingExpression = (value: statement_loop_while
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
+				return b.identifier(admittedWord(value, slotWords0, 'Block.trailingExpression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -121911,7 +125090,7 @@ const statement_loop_while$294_trailingExpression = (value: statement_loop_while
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'Block.trailingExpression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -122390,8 +125569,9 @@ const statement_return$271_expression = (value: statement_return$Slots['expressi
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ReturnExpression.expression'));
+				return b.identifier(admittedWord(value, slotWords0, 'ReturnExpression.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -122621,7 +125801,7 @@ const statement_return$271_expression = (value: statement_return$Slots['expressi
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ReturnExpression.expression'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -122776,8 +125956,9 @@ type type_abstract$252_bounds$item$Item =
 	| RustMap['nodes']['type.expression.parenthesized'];
 const type_abstract$252_bounds$item = (value: type_abstract$Slots['bounds']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'AbstractTypeElements.items'));
+		return b.identifier(admittedWord(value, slotWords0, 'AbstractTypeElements.items'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.abstract.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -122797,7 +125978,7 @@ const type_abstract$252_bounds$item = (value: type_abstract$Slots['bounds']) => 
 		case 'clause.bounds.use':
 			return clause_bounds_use$246(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'AbstractTypeElements.items'));
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
@@ -122850,8 +126031,9 @@ type type_dynamic$253_bounds$item$Item =
 	| RustMap['nodes']['type.expression.parenthesized'];
 const type_dynamic$253_bounds$item = (value: type_dynamic$Slots['bounds']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'DynamicTypeElements.items'));
+		return b.identifier(admittedWord(value, slotWords0, 'DynamicTypeElements.items'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.dynamic.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -122871,7 +126053,7 @@ const type_dynamic$253_bounds$item = (value: type_dynamic$Slots['bounds']) => {
 		case 'clause.bounds.use':
 			return clause_bounds_use$246(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'DynamicTypeElements.items'));
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
@@ -122924,8 +126106,9 @@ type type_dynamic_bare$245_bounds$item$Item =
 	| RustMap['nodes']['type.expression.parenthesized'];
 const type_dynamic_bare$245_bounds$item = (value: type_dynamic_bare$Slots['bounds']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'BoundedTypeElements.items'));
+		return b.identifier(admittedWord(value, slotWords0, 'BoundedTypeElements.items'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.dynamic.bare.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -122945,7 +126128,7 @@ const type_dynamic_bare$245_bounds$item = (value: type_dynamic_bare$Slots['bound
 		case 'clause.bounds.use':
 			return clause_bounds_use$246(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BoundedTypeElements.items'));
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$237(value);
@@ -123009,8 +126192,9 @@ type type_expression_call_macro$493_callee$Item =
 	| RustMap['narrowings']['type.expression.call.macro']['callee']['identifier.qualified'];
 const type_expression_call_macro$493_callee = (value: type_expression_call_macro$Slots['callee']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'MacroType.callee'));
+		return b.identifier(admittedWord(value, slotWords0, 'MacroType.callee'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.call.macro.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -123021,7 +126205,7 @@ const type_expression_call_macro$493_callee = (value: type_expression_call_macro
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'MacroType.callee'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -123153,8 +126337,9 @@ const type_expression_collection_list$364_element = (value: type_expression_coll
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'SliceType.element'));
+				return b.identifier(admittedWord(value, slotWords0, 'SliceType.element'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -123175,7 +126360,7 @@ const type_expression_collection_list$364_element = (value: type_expression_coll
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'SliceType.element'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -123346,8 +126531,9 @@ const type_expression_collection_list_sized$238_element = (
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ArrayType.element'));
+				return b.identifier(admittedWord(value, slotWords0, 'ArrayType.element'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -123371,7 +126557,7 @@ const type_expression_collection_list_sized$238_element = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ArrayType.element'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -123776,8 +126962,9 @@ const type_expression_collection_list_sized$238_length = (
 			case 'self':
 				return 128;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ArrayType.length'));
+				return b.identifier(admittedWord(value, slotWords0, 'ArrayType.length'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -124007,7 +127194,7 @@ const type_expression_collection_list_sized$238_length = (
 		case 'expression.yield':
 			return expression_yield$272(value);
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ArrayType.length'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'false':
@@ -124254,8 +127441,9 @@ const type_expression_collection_tuple$240_elements$item = (
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'TupleTypeElements.items'));
+				return b.identifier(admittedWord(value, slotWords0, 'TupleTypeElements.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -124276,7 +127464,7 @@ const type_expression_collection_tuple$240_elements$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'TupleTypeElements.items'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -124331,8 +127519,9 @@ type type_expression_instantiation$243_type$Item =
 	| RustMap['narrowings']['type.expression.instantiation']['type']['identifier.qualified'];
 const type_expression_instantiation$243_type = (value: type_expression_instantiation$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'GenericType.type'));
+		return b.identifier(admittedWord(value, slotWords0, 'GenericType.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.instantiation.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -124343,7 +127532,7 @@ const type_expression_instantiation$243_type = (value: type_expression_instantia
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'GenericType.type'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -124381,8 +127570,9 @@ const type_expression_instantiation_turbofish$244_type = (
 	value: type_expression_instantiation_turbofish$Slots['type']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'GenericTypeWithTurbofish.type'));
+		return b.identifier(admittedWord(value, slotWords0, 'GenericTypeWithTurbofish.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -124396,7 +127586,7 @@ const type_expression_instantiation_turbofish$244_type = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'GenericTypeWithTurbofish.type'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -124549,8 +127739,9 @@ const type_expression_parenthesized$362_type = (value: type_expression_parenthes
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedType.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -124571,7 +127762,7 @@ const type_expression_parenthesized$362_type = (value: type_expression_parenthes
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParenthesizedType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -124667,8 +127858,9 @@ type type_expression_parenthesized$437_type$Item =
 	| RustMap['nodes']['type.expression.instantiation'];
 const type_expression_parenthesized$437_type = (value: type_expression_parenthesized$437$Slots['type']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedTraitBound.type'));
+		return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedTraitBound.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.parenthesized.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -124679,7 +127871,7 @@ const type_expression_parenthesized$437_type = (value: type_expression_parenthes
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ParenthesizedTraitBound.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -124835,8 +128027,9 @@ const type_expression_reference$249_type = (value: type_expression_reference$Slo
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'ReferenceType.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'ReferenceType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -124857,7 +128050,7 @@ const type_expression_reference$249_type = (value: type_expression_reference$Slo
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'ReferenceType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -125026,8 +128219,9 @@ const type_expression_reference_raw$392_type = (value: type_expression_reference
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'PointerTypeConst.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'PointerTypeConst.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -125048,7 +128242,7 @@ const type_expression_reference_raw$392_type = (value: type_expression_reference
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'PointerTypeConst.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -125217,8 +128411,9 @@ const type_expression_reference_raw$393_type = (value: type_expression_reference
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'PointerTypeMut.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'PointerTypeMut.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -125239,7 +128434,7 @@ const type_expression_reference_raw$393_type = (value: type_expression_reference
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'PointerTypeMut.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -125405,8 +128600,9 @@ const type_qualified$236_trait = (value: type_qualified$Slots['trait']) => {
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BracketedType.trait'));
+				return b.identifier(admittedWord(value, slotWords0, 'BracketedType.trait'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -125427,7 +128623,7 @@ const type_qualified$236_trait = (value: type_qualified$Slots['trait']) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BracketedType.trait'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
@@ -125593,8 +128789,9 @@ const type_qualified$236_type = (value: type_qualified$Slots['type']) => {
 			case 'usize':
 				return 72;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'BracketedType.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'BracketedType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -125615,7 +128812,7 @@ const type_qualified$236_type = (value: type_qualified$Slots['type']) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return identifier$1(admittedStructure(value, slotWords0, 'BracketedType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);

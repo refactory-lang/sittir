@@ -16,8 +16,7 @@ import type {
 	OmitEach,
 	RefuseUndeclared,
 	RefusingConfig,
-	SupertypeSurface,
-	FoldRead,
+	FoldBuilt,
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
@@ -7421,14 +7420,7 @@ export function buildPair<
 	ValueSlot extends T.Pair.Config['value'] = T.Pair.Config['value']
 >(
 	config: RefusingConfig<T.Pair.Config, { key: KeySlot; value: ValueSlot }, T.Pair>
-): SupertypeSurface<
-	{
-		readonly $type: TSKindId.Pair;
-		readonly key: () => FoldRead<KeySlot, {}, never>;
-		readonly value: () => FoldRead<ValueSlot, {}, never>;
-	},
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly key: KeySlot; readonly value: ValueSlot }, TSKindId.Pair, T.FoldFacts>;
 export function buildPair(config: T.Pair.Config): T.Pair.Bound {
 	currentHandle()?.admit?.(TSKindId.Pair, [config]);
 	const _key = config.key;
@@ -24885,14 +24877,7 @@ export function buildQualifiedIdentifier<
 		{ qualifier: QualifierSlot; name: NameSlot },
 		T.QualifiedIdentifier
 	>
-): SupertypeSurface<
-	{
-		readonly $type: TSKindId.QualifiedIdentifier;
-		readonly qualifier: () => FoldRead<QualifierSlot, {}, never>;
-		readonly name: () => FoldRead<NameSlot, {}, never>;
-	},
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly qualifier: QualifierSlot; readonly name: NameSlot }, TSKindId.QualifiedIdentifier, T.FoldFacts>;
 export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
 	const _qualifier = config.qualifier;
@@ -25084,36 +25069,24 @@ export function buildOrTypeExpression<
 	A extends NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>
 >(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.OrTypeExpression, 'types'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<A, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly types: A }, TSKindId.OrTypeExpression, T.FoldFacts>;
 export function buildOrTypeExpression<
 	V extends ListItems<NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>>
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.OrTypeExpression, 'types'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<V, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly types: V }, TSKindId.OrTypeExpression, T.FoldFacts>;
 export function buildOrTypeExpression<
 	A extends NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.OrTypeExpression, 'types'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<A, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly types: A }, TSKindId.OrTypeExpression, T.FoldFacts>;
 export function buildOrTypeExpression<
 	V extends ListItems<NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.OrTypeExpression, 'types'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<V, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly types: V }, TSKindId.OrTypeExpression, T.FoldFacts>;
 export function buildOrTypeExpression(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -25259,34 +25232,22 @@ export function objectOrTypeExpression$with$delimiter(this: WithMembers, ...args
 
 export function buildAndTypeExpression<A extends NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.AndTypeExpression, 'types'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<A, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly types: A }, TSKindId.AndTypeExpression, T.FoldFacts>;
 export function buildAndTypeExpression<
 	V extends ListItems<NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.AndTypeExpression, 'types'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<V, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly types: V }, TSKindId.AndTypeExpression, T.FoldFacts>;
 export function buildAndTypeExpression<A extends NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.AndTypeExpression, 'types'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<A, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly types: A }, TSKindId.AndTypeExpression, T.FoldFacts>;
 export function buildAndTypeExpression<
 	V extends ListItems<NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.AndTypeExpression, 'types'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<V, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly types: V }, TSKindId.AndTypeExpression, T.FoldFacts>;
 export function buildAndTypeExpression(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&

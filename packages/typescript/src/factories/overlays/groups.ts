@@ -2,9 +2,7 @@
 import type * as F from '../raw.js';
 import type { AnyBuilders, Routes } from './routes.js';
 import type * as Overlay from './routes.js';
-
 export type { Routes };
-
 export interface Groups<Builders extends AnyBuilders> {
 	readonly expression: {
 		readonly as: Builders['buildAsExpression'];
@@ -70,8 +68,12 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly mapped: Builders['buildMappedType'];
 		readonly import: Builders['buildImportType'];
 	};
-	readonly unionType: { readonly orExpression: Builders['buildOrTypeExpression'] };
-	readonly intersectionType: { readonly andExpression: Builders['buildAndTypeExpression'] };
+	readonly unionType: {
+		readonly orExpression: Builders['buildOrTypeExpression'];
+	};
+	readonly intersectionType: {
+		readonly andExpression: Builders['buildAndTypeExpression'];
+	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;
 		readonly space: typeof F.buildSpace;

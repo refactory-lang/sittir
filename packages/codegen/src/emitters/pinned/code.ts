@@ -124,7 +124,7 @@ export function codeKit(t: B) {
 	const doc = (...lines: string[]) => t.comment.block(docText(lines));
 	const specifier = (name: string) => t.importSpecifier.name({ name });
 	const typeSpecifier = (name: string) => t.importSpecifier.name({ typeKeyword: 'type', name });
-	const renamed = (name: string, alias: string) => t.importSpecifier.as({ name, alias });
+	const renamed = (name: string, alias: string, typeOnly?: boolean) => t.importSpecifier.as({ ...(typeOnly === true ? { typeKeyword: 'type' as const } : {}), name, alias });
 	const clause = (specifiers: readonly (Built<B['importSpecifier']['name']> | Built<B['importSpecifier']['as']>)[]) => {
 		const [first, ...rest] = specifiers;
 		return t.importClause(t.namedImports(first!, ...rest));

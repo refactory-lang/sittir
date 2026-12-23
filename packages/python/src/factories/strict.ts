@@ -3,7 +3,6 @@ import * as F from './raw.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
 import type * as T from '../types.js';
-
 export {
 	buildModule,
 	buildSimpleStatements,
@@ -213,7 +212,6 @@ export {
 	buildFormatExpression,
 	buildMethodDeclaration
 } from './raw.js';
-
 export const string$seated: Seat<T.String.BuildArgs, ReturnType<typeof F.buildString>> = K.string$flatten$stringEnd(
 	K.string$flatten$stringStart(F.buildString, F.buildStringStart),
 	F.buildStringEnd

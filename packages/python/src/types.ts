@@ -6862,7 +6862,12 @@ export interface SpreadPattern {
 		readonly pattern: KindEnum<'_', TSKindId.Underscore> | Identifier | Subscript | Attribute;
 	};
 	readonly __refusedWords__?: {
-		readonly pattern: _W1;
+		readonly pattern: _W0;
+	};
+	readonly __foldKeywords__?: {
+		readonly pattern: {
+			readonly _: TSKindId.Underscore;
+		};
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>;
@@ -7090,43 +7095,6 @@ type _W0 =
 	| 'if'
 	| 'or'
 	| 'yield';
-type _W1 =
-	| 'False'
-	| 'await'
-	| 'else'
-	| 'import'
-	| 'pass'
-	| 'None'
-	| 'break'
-	| 'except'
-	| 'in'
-	| 'raise'
-	| 'True'
-	| 'class'
-	| 'finally'
-	| 'is'
-	| 'return'
-	| 'and'
-	| 'continue'
-	| 'for'
-	| 'lambda'
-	| 'try'
-	| 'as'
-	| 'def'
-	| 'from'
-	| 'nonlocal'
-	| 'while'
-	| 'assert'
-	| 'del'
-	| 'global'
-	| 'not'
-	| 'with'
-	| 'async'
-	| 'elif'
-	| 'if'
-	| 'or'
-	| 'yield'
-	| '_';
 // Leaf node types
 export type WildcardImport = TSKindId.WildcardImport;
 

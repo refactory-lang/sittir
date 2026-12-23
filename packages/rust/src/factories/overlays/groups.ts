@@ -2,9 +2,7 @@
 import type * as F from '../raw.js';
 import type { AnyBuilders, Routes } from './routes.js';
 import type * as Overlay from './routes.js';
-
 export type { Routes };
-
 export interface Groups<Builders extends AnyBuilders> {
 	readonly statement: {
 		readonly expression: Overlay.Routes<Builders>['expressionStatement'];
@@ -88,7 +86,9 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly constBlock: Builders['buildConstBlock'];
 		readonly range: Overlay.Routes<Builders>['rangeExpression'];
 	};
-	readonly pattern: { readonly or: Overlay.Routes<Builders>['orPattern'] };
+	readonly pattern: {
+		readonly or: Overlay.Routes<Builders>['orPattern'];
+	};
 	readonly literal: {
 		readonly string: Builders['buildStringLiteral'];
 		readonly rawString: Overlay.Routes<Builders>['rawStringLiteral'];
@@ -104,7 +104,9 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly float: typeof F.buildFloatLiteral;
 		readonly negative: Builders['buildNegativeLiteral'];
 	};
-	readonly patternNoTopAlt: { readonly range: Overlay.Routes<Builders>['rangePattern'] };
+	readonly patternNoTopAlt: {
+		readonly range: Overlay.Routes<Builders>['rangePattern'];
+	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;
 		readonly space: typeof F.buildSpace;
