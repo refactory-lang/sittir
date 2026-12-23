@@ -1795,7 +1795,12 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 				: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.TypeParameterList
 	);
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _type_parameter_constraints_clause = listStorage<
 		NonNullable<T.InterfaceDeclaration['_type_parameter_constraints_clause']>
 	>(config.typeParameterConstraintsClauses ?? []);
@@ -1916,8 +1921,41 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 				TSKindId.TypeParameterList
 			);
 		case 'baseList':
-			return applySetter(args, (value?: Admit<T.BaseList>) =>
-				rebuilt(node, handle, () => buildInterfaceDeclaration({ ...config, baseList: value }))
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: buildBaseList
+								},
+								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['baseList']>) =>
+									buildInterfaceDeclaration({ ...config, baseList: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				TSKindId.BaseList
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -1947,8 +1985,9 @@ const objectInterfaceDeclaration$typeParameters$hops: readonly HoistHop[] = [
 export function objectInterfaceDeclaration$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_type_parameters'), objectInterfaceDeclaration$typeParameters$hops, true);
 }
+const objectInterfaceDeclaration$baseList$hops: readonly HoistHop[] = [objectHop('types', '_type', true)];
 export function objectInterfaceDeclaration$baseList(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_base_list');
+	return hoistRead(objectSlot(this, '_base_list'), objectInterfaceDeclaration$baseList$hops, true);
 }
 export function objectInterfaceDeclaration$typeParameterConstraintsClauses(
 	this: Held & Readonly<Record<string, unknown>>
@@ -2708,27 +2747,24 @@ export function objectTypeParameter$with$name(this: WithMembers, ...args: unknow
 	return callSetter(this, 'name', args);
 }
 
-export function buildBaseList(): T.EmptyBaseList;
-export function buildBaseList<
-	TypesSlot extends T.BaseList.Config['types'],
-	ArgumentListSlot extends T.BaseList.Config['argumentList']
->(
-	config?: RefusingConfig<Partial<T.BaseList.Config>, { types: TypesSlot; argumentList: ArgumentListSlot }, T.BaseList>
+export function buildBaseList<A extends NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>>(
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.BaseList, 'types'>>
 ): T.BaseList.Bound;
-export function buildBaseList(config: Partial<T.BaseList.Config> = {}): T.BaseList.Bound {
-	currentHandle()?.admit?.(TSKindId.BaseList, [config]);
-	const _type = listStorage<NonNullable<T.BaseList['_type']>>(config.types ?? [], kindIdStorage);
-	const _argument_list = listStorage<NonNullable<T.BaseList['_argument_list']>>(config.argumentList ?? []);
+export function buildBaseList<V extends ListItems<NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.BaseList, 'types'>>
+): T.BaseList.Bound;
+export function buildBaseList(...args: unknown[]): T.BaseList.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>;
+	currentHandle()?.admit?.(TSKindId.BaseList, children);
+	const _type = rejectBareText(children, 'BaseList.types', 'a built Type / PrimaryConstructorBaseType');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'base_list', { types: _type, argumentList: _argument_list });
+	if (handle !== undefined) admitChildren(handle, 'base_list', { types: _type });
 	const node = {
 		$type: TSKindId.BaseList as const,
 		_type,
-		_argument_list,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		types: objectBaseList$types,
-		argumentList: objectBaseList$argumentList,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -2737,29 +2773,20 @@ export function buildBaseList(config: Partial<T.BaseList.Config> = {}): T.BaseLi
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
-		[INPUT]: config,
 		[WITH]: buildBaseList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { types: objectBaseList$with$types, argumentList: objectBaseList$with$argumentList, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	node.$with = { types: objectBaseList$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.BaseList.Bound;
 }
 
 function buildBaseList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.BaseList.Config;
 	switch (setter) {
 		case 'types':
-			return applySetter(
-				args,
-				(
-					...values: Admit<Extract<NonNullable<NonNullable<T.BaseList.Config>['types']>, readonly unknown[]>[number][]>
-				) => rebuilt(node, handle, () => buildBaseList({ ...config, types: restItems(values) }))
-			);
-		case 'argumentList':
-			return applySetter(args, (...values: Admit<T.ArgumentList[]>) =>
-				rebuilt(node, handle, () => buildBaseList({ ...config, argumentList: restItems(values) }))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>) =>
+				rebuilt(node, handle, () => buildBaseList(...restItems(vs)))
 			);
 	}
 	throw new Error(`base_list has no $with.${setter}`);
@@ -2767,14 +2794,8 @@ function buildBaseList$with(node: Held, setter: string, args: readonly unknown[]
 export function objectBaseList$types(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlots(this, '_type');
 }
-export function objectBaseList$argumentList(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_argument_list');
-}
 export function objectBaseList$with$types(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'types', args);
-}
-export function objectBaseList$with$argumentList(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'argumentList', args);
 }
 
 export function buildTypeParameterConstraintsClause<
@@ -24138,7 +24159,12 @@ export function buildEnumDeclarationWithBody(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -24226,8 +24252,41 @@ function buildEnumDeclarationWithBody$with(node: Held, setter: string, args: rea
 				rebuilt(node, handle, () => buildEnumDeclarationWithBody({ ...config, name: value }))
 			);
 		case 'baseList':
-			return applySetter(args, (value?: Admit<T.BaseList>) =>
-				rebuilt(node, handle, () => buildEnumDeclarationWithBody({ ...config, baseList: value }))
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: buildBaseList
+								},
+								(value?: Admit<NonNullable<T.EnumDeclarationWithBody.Config>['baseList']>) =>
+									buildEnumDeclarationWithBody({ ...config, baseList: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				TSKindId.BaseList
 			);
 		case 'body':
 			return hoistedWith(
@@ -24284,8 +24343,9 @@ export function objectEnumDeclarationWithBody$modifiers(this: Held & Readonly<Re
 export function objectEnumDeclarationWithBody$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
+const objectEnumDeclarationWithBody$baseList$hops: readonly HoistHop[] = [objectHop('types', '_type', true)];
 export function objectEnumDeclarationWithBody$baseList(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_base_list');
+	return hoistRead(objectSlot(this, '_base_list'), objectEnumDeclarationWithBody$baseList$hops, true);
 }
 const objectEnumDeclarationWithBody$body$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectEnumDeclarationWithBody$body(this: Held & Readonly<Record<string, unknown>>): unknown {
@@ -24330,7 +24390,12 @@ export function buildEnumDeclarationWithoutBody(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'enum_declaration_without_body', {
@@ -24399,8 +24464,41 @@ function buildEnumDeclarationWithoutBody$with(node: Held, setter: string, args: 
 				rebuilt(node, handle, () => buildEnumDeclarationWithoutBody({ ...config, name: value }))
 			);
 		case 'baseList':
-			return applySetter(args, (value?: Admit<T.BaseList>) =>
-				rebuilt(node, handle, () => buildEnumDeclarationWithoutBody({ ...config, baseList: value }))
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: buildBaseList
+								},
+								(value?: Admit<NonNullable<T.EnumDeclarationWithoutBody.Config>['baseList']>) =>
+									buildEnumDeclarationWithoutBody({ ...config, baseList: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				TSKindId.BaseList
 			);
 	}
 	throw new Error(`enum_declaration_without_body has no $with.${setter}`);
@@ -24416,8 +24514,9 @@ export function objectEnumDeclarationWithoutBody$modifiers(this: Held & Readonly
 export function objectEnumDeclarationWithoutBody$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
+const objectEnumDeclarationWithoutBody$baseList$hops: readonly HoistHop[] = [objectHop('types', '_type', true)];
 export function objectEnumDeclarationWithoutBody$baseList(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_base_list');
+	return hoistRead(objectSlot(this, '_base_list'), objectEnumDeclarationWithoutBody$baseList$hops, true);
 }
 export function objectEnumDeclarationWithoutBody$with$attributeLists(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'attributeLists', args);

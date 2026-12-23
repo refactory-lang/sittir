@@ -1456,13 +1456,44 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 				TSKindId.TypeParameterList
 			);
 		case 'baseList':
-			return applySetter(args, (v: NonNullable<T.InterfaceDeclaration['_base_list']>) =>
-				rebuilt(node, handle, () =>
-					wrapInterfaceDeclaration(
-						{ ...$edited(data), _base_list: admitSlot(handle, TSKindId.InterfaceDeclaration, 'baseList', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: RAW.buildBaseList
+								},
+								(v: NonNullable<T.InterfaceDeclaration['_base_list']>) =>
+									wrapInterfaceDeclaration(
+										{ ...$edited(data), _base_list: admitSlot(handle, TSKindId.InterfaceDeclaration, 'baseList', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.BaseList
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(
@@ -1502,6 +1533,11 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 function wrapInterfaceDeclaration$typeParameters$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.TypeParameterList | undefined>(this, '_type_parameters', tree);
+}
+
+function wrapInterfaceDeclaration$baseList$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.BaseList | undefined>(this, '_base_list', tree);
 }
 
 export function wrapDelegateDeclaration(data: T.DelegateDeclaration, tree: TreeHandle): T.DelegateDeclaration.Parsed {
@@ -2073,7 +2109,6 @@ export function wrapBaseList(data: T.BaseList, tree: TreeHandle): T.BaseList.Par
 		$type: TSKindId.BaseList as const,
 		$with: undefined as unknown as object,
 		types: O.objectBaseList$types,
-		argumentList: O.objectBaseList$argumentList,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -2090,12 +2125,8 @@ export function wrapBaseList(data: T.BaseList, tree: TreeHandle): T.BaseList.Par
 		[WITH]: wrapBaseList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		types: O.objectBaseList$with$types,
-		argumentList: O.objectBaseList$with$argumentList,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	node.$with = { types: O.objectBaseList$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.BaseList.Parsed;
 }
 function wrapBaseList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -2104,18 +2135,9 @@ function wrapBaseList$with(node: Held, setter: string, args: readonly unknown[])
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...v: NonNullable<T.BaseList['_type']>[number][]) =>
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.BaseList['_type']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapBaseList({ ...$edited(data), _type: admitSlot(handle, TSKindId.BaseList, 'types', restItems(v)) }, tree)
-				)
-			);
-		case 'argumentList':
-			return applySetter(args, (...v: NonNullable<T.BaseList['_argument_list']>[number][]) =>
-				rebuilt(node, handle, () =>
-					wrapBaseList(
-						{ ...$edited(data), _argument_list: admitSlot(handle, TSKindId.BaseList, 'argumentList', restItems(v)) },
-						tree
-					)
 				)
 			);
 	}
@@ -18821,13 +18843,47 @@ function wrapEnumDeclarationWithBody$with(node: Held, setter: string, args: read
 				)
 			);
 		case 'baseList':
-			return applySetter(args, (v: NonNullable<T.EnumDeclarationWithBody['_base_list']>) =>
-				rebuilt(node, handle, () =>
-					wrapEnumDeclarationWithBody(
-						{ ...$edited(data), _base_list: admitSlot(handle, TSKindId.EnumDeclarationWithBody, 'baseList', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: RAW.buildBaseList
+								},
+								(v: NonNullable<T.EnumDeclarationWithBody['_base_list']>) =>
+									wrapEnumDeclarationWithBody(
+										{
+											...$edited(data),
+											_base_list: admitSlot(handle, TSKindId.EnumDeclarationWithBody, 'baseList', v)
+										},
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.BaseList
 			);
 		case 'body':
 			return hoistedWith(
@@ -18877,6 +18933,11 @@ function wrapEnumDeclarationWithBody$with(node: Held, setter: string, args: read
 			);
 	}
 	throw new Error(`enum_declaration_with_body has no $with.${setter}`);
+}
+
+function wrapEnumDeclarationWithBody$baseList$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.BaseList | undefined>(this, '_base_list', tree);
 }
 
 function wrapEnumDeclarationWithBody$body$native(this: object) {
@@ -18962,16 +19023,55 @@ function wrapEnumDeclarationWithoutBody$with(node: Held, setter: string, args: r
 				)
 			);
 		case 'baseList':
-			return applySetter(args, (v: NonNullable<T.EnumDeclarationWithoutBody['_base_list']>) =>
-				rebuilt(node, handle, () =>
-					wrapEnumDeclarationWithoutBody(
-						{ ...$edited(data), _base_list: admitSlot(handle, TSKindId.EnumDeclarationWithoutBody, 'baseList', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: RAW.buildBaseList
+								},
+								(v: NonNullable<T.EnumDeclarationWithoutBody['_base_list']>) =>
+									wrapEnumDeclarationWithoutBody(
+										{
+											...$edited(data),
+											_base_list: admitSlot(handle, TSKindId.EnumDeclarationWithoutBody, 'baseList', v)
+										},
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.BaseList
 			);
 	}
 	throw new Error(`enum_declaration_without_body has no $with.${setter}`);
+}
+
+function wrapEnumDeclarationWithoutBody$baseList$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.BaseList | undefined>(this, '_base_list', tree);
 }
 
 export function wrapDeclarationListBodyWithBody(
@@ -20057,7 +20157,15 @@ function viewInterfaceDeclaration$typeParameters(this: RecordHandle) {
 	);
 }
 function viewInterfaceDeclaration$baseList(this: RecordHandle) {
-	return viewSlot<T.BaseList | undefined>(this, 6);
+	return hoistRead(
+		viewSlot<T.BaseList | undefined>(this, 6),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+			}
+		],
+		true
+	);
 }
 function viewInterfaceDeclaration$typeParameterConstraintsClauses(this: RecordHandle) {
 	return viewSlots<T.TypeParameterConstraintsClause>(this, 7, true);
@@ -20067,6 +20175,9 @@ function viewInterfaceDeclaration$declarationListBody(this: RecordHandle) {
 }
 function viewInterfaceDeclaration$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameterList | undefined>(this, 5);
+}
+function viewInterfaceDeclaration$baseList$native(this: RecordHandle) {
+	return viewSlot<T.BaseList | undefined>(this, 6);
 }
 function viewInterfaceDeclaration(data: RecordPosition, tree: TreeHandle): T.InterfaceDeclaration.Parsed {
 	const node = {
@@ -20365,10 +20476,7 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 }
 
 function viewBaseList$types(this: RecordHandle) {
-	return viewSlots<T.Type>(this, 2, true);
-}
-function viewBaseList$argumentList(this: RecordHandle) {
-	return viewSlots<T.ArgumentList>(this, 3, true);
+	return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
 }
 function viewBaseList(data: RecordPosition, tree: TreeHandle): T.BaseList.Parsed {
 	const node = {
@@ -20379,7 +20487,6 @@ function viewBaseList(data: RecordPosition, tree: TreeHandle): T.BaseList.Parsed
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		types: viewBaseList$types,
-		argumentList: viewBaseList$argumentList,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -20391,8 +20498,8 @@ function viewBaseList(data: RecordPosition, tree: TreeHandle): T.BaseList.Parsed
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { types: $with$types, argumentList: $with$argumentList, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	node.$with = { types: $with$types, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.BaseList.Parsed;
 }
 
@@ -29245,10 +29352,21 @@ function viewEnumDeclarationWithBody$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 4);
 }
 function viewEnumDeclarationWithBody$baseList(this: RecordHandle) {
-	return viewSlot<T.BaseList | undefined>(this, 5);
+	return hoistRead(
+		viewSlot<T.BaseList | undefined>(this, 5),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+			}
+		],
+		true
+	);
 }
 function viewEnumDeclarationWithBody$body(this: RecordHandle) {
 	return hoistRead(viewSlot<T.EnumMemberDeclarationList>(this, 6), [listElementsHop('elements', 'items')], true);
+}
+function viewEnumDeclarationWithBody$baseList$native(this: RecordHandle) {
+	return viewSlot<T.BaseList | undefined>(this, 5);
 }
 function viewEnumDeclarationWithBody$body$native(this: RecordHandle) {
 	return viewSlot<T.EnumMemberDeclarationList>(this, 6);
@@ -29299,6 +29417,17 @@ function viewEnumDeclarationWithoutBody$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 4);
 }
 function viewEnumDeclarationWithoutBody$baseList(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.BaseList | undefined>(this, 5),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+			}
+		],
+		true
+	);
+}
+function viewEnumDeclarationWithoutBody$baseList$native(this: RecordHandle) {
 	return viewSlot<T.BaseList | undefined>(this, 5);
 }
 function viewEnumDeclarationWithoutBody(data: RecordPosition, tree: TreeHandle): T.EnumDeclarationWithoutBody.Parsed {
@@ -30704,6 +30833,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewInterfaceDeclaration$typeParameters$native.call(this as unknown as RecordHandle)
 				: wrapInterfaceDeclaration$typeParameters$native.call(this);
+		},
+		baseList(this: object) {
+			return isRecordPosition(this)
+				? viewInterfaceDeclaration$baseList$native.call(this as unknown as RecordHandle)
+				: wrapInterfaceDeclaration$baseList$native.call(this);
 		}
 	}),
 	[TSKindId.DelegateDeclaration]: Object.freeze({
@@ -31050,10 +31184,22 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.EnumDeclarationWithBody]: Object.freeze({
+		baseList(this: object) {
+			return isRecordPosition(this)
+				? viewEnumDeclarationWithBody$baseList$native.call(this as unknown as RecordHandle)
+				: wrapEnumDeclarationWithBody$baseList$native.call(this);
+		},
 		body(this: object) {
 			return isRecordPosition(this)
 				? viewEnumDeclarationWithBody$body$native.call(this as unknown as RecordHandle)
 				: wrapEnumDeclarationWithBody$body$native.call(this);
+		}
+	}),
+	[TSKindId.EnumDeclarationWithoutBody]: Object.freeze({
+		baseList(this: object) {
+			return isRecordPosition(this)
+				? viewEnumDeclarationWithoutBody$baseList$native.call(this as unknown as RecordHandle)
+				: wrapEnumDeclarationWithoutBody$baseList$native.call(this);
 		}
 	}),
 	[TSKindId.DeclarationListBodyWithBody]: Object.freeze({

@@ -58,6 +58,12 @@ export default grammar(enrich(base), wire({
 		raw_string_content: /[\s\S]+/
 	}),
 	edits: {
+		base_list: {
+			'.': ($) => {
+				const base = () => field('type', choice($.type, $.primary_constructor_base_type));
+				return seq(':', base(), repeat(seq(',', base())));
+			}
+		},
 		_bracketed_parameter_list_optional1: { '0/0/1': alias('parameter_array'), '1/0/1/0/1': alias('parameter_array') },
 		switch_statement: { '1/0': variant('parenthesized'), '1/1': variant('tuple') },
 		type_parameter_constraint: { 0: variant('class'), 1: variant('struct'), 2: variant('notnull'), 3: variant('unmanaged'), '*': variant('', { default: true }) },
