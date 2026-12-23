@@ -3213,7 +3213,8 @@
                     "type": "SYMBOL",
                     "name": "parameters_elements",
                     "annotations": {
-                      "symbolSource": "group-lift"
+                      "symbolSource": "group-lift",
+                      "default": true
                     }
                   },
                   {

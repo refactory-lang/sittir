@@ -444,10 +444,10 @@ const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined }
 const _wrapDirectKinds: ReadonlySet<string> = new Set(['capture', 'string', 'immediate_string', 'negated_field']);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
-	const items = children.length === 1 && Array.isArray(children[0]) ? [children] : children;
+	const items = children.length === 1 && isNodeValue(children[0]) ? children : [children];
 	switch (kind) {
 		case 'program':
-			return (coerceToProgram as (...args: unknown[]) => unknown)(...items);
+			return (coerceToProgram as (...args: readonly unknown[]) => unknown)(...items);
 		case 'capture':
 			return F.buildCapture(children[0] as Parameters<typeof F.buildCapture>[0]);
 		case 'string':
@@ -455,9 +455,9 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'immediate_string':
 			return F.buildImmediateString(children[0] as Parameters<typeof F.buildImmediateString>[0]);
 		case 'string_content':
-			return (coerceToStringContent as (...args: unknown[]) => unknown)(...items);
+			return (coerceToStringContent as (...args: readonly unknown[]) => unknown)(...items);
 		case 'parameters':
-			return (coerceToParameters as (...args: unknown[]) => unknown)(...items);
+			return (coerceToParameters as (...args: readonly unknown[]) => unknown)(...items);
 		case 'negated_field':
 			return F.buildNegatedField(children[0] as Parameters<typeof F.buildNegatedField>[0]);
 		default:

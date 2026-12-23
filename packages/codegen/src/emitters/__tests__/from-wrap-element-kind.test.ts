@@ -68,7 +68,7 @@ describe('from() auto-wrapped array elements', () => {
 
 	it('resolves a bare element against the element kind, never the container kind', () => {
 		expect(emitted).toContain(
-			'case "_struct_pattern_elements": return (coerceToStructPatternElements as (...args: unknown[]) => unknown)(...items);'
+			'case "_struct_pattern_elements": return (coerceToStructPatternElements as (...args: readonly unknown[]) => unknown)(...items);'
 		);
 		expect(emitted).toContain(
 			'_resolveKindEnumItems(els, [TSKindId.RemainingFieldPattern], (_v) => _resolveManyBranch<T.FieldPattern | TSKindId.RemainingFieldPattern>(_v, "field_pattern", '

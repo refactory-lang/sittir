@@ -3846,7 +3846,8 @@
           "annotations": {
             "variant": "literal_value",
             "variantOf": "literal_element",
-            "definedBy": "enrich"
+            "definedBy": "enrich",
+            "default": true
           }
         }
       ]

@@ -7434,10 +7434,6 @@ The required, multiple and non-empty facts of a hoisted slot: required when the 
 
 Whether a hoisted slot reads as a list: the slot is multiple, its last wrapper slot admits a list kind, or any hop is a list or holds one.
 
-### `packages/codegen/src/compiler/model/wrapper-chain.ts::endsAChain`
-
-Whether `slot` is the last slot of some chain: a slot the hoisted surface reads its content from, so its own accessors keep the stored shape.
-
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::isListHop`
 
 Whether hop `hop` of a chain is a list or holds one: its wrapper is a list node or the wrapper's slot is multiple. The one per-hop list fact: `chainWrapExpr` spreads items at such a hop, `hoistedCardinality` makes the hoisted slot multiple, and `chainReadsAsList` reads the slot as a list.
@@ -8435,11 +8431,9 @@ of these that names exactly one kind:
 Preferences and flagged arms are not pooled. A slot that holds typescript's `string` and `number` has the preferred
 quotes of the one and the flagged arm of the other, and keeps the string.
 
-A slot that ends a wrapper chain (`wrapper-chain.ts::endsAChain`) beside other kinds takes the one list kind it
-lists (`isListKind`), so a bare array there builds that list: a list's own slot (java's `variable_initializers`,
-rust's `use_clauses`) as well as a compound's. Where its resolver reaches a second one, listed beside it or by a
-supertype the slot holds, neither is taken, and an array is refused until an arm is declared the default. A list kind
-only a supertype lists is never taken.
+A list beside other kinds is never taken for being the only list there. An array is refused until an arm is declared
+the default, in the grammar or by the verb that made the arms: a `lead` declares the plain list, so rust's
+`parameters` takes the elements without a receiver.
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::isAffixedLeaf`
 

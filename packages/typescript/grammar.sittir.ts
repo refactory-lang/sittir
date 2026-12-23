@@ -13,6 +13,7 @@ import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 import type { ChoiceRule, GrammarRule, SeqRule, SymbolRule } from '@sittir/model/grammar-json';
 import {
+	arm,
 	field,
 	alias,
 	refine,
@@ -718,9 +719,10 @@ export default grammar(enrich(base), wire({
 			{ '1/0': field('types'), '1/1/0/1': field('types') }
 		],
 
-		import_clause: {
-			'2': variant('default_import')
-		},
+		import_clause: [
+			{ '1': arm.default, '2/1/0/1/1': arm.default },
+			{ '2': variant('default_import') }
+		],
 
 		// See docs/typescript-grammar-sittir-glossary.md::export_statement_default unfielded declaration arms
 		export_statement_default: {

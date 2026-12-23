@@ -2064,16 +2064,6 @@ supplied by `emitSeparatedListFrom`.
 // Emit _wrapWithChildren dispatcher
 ```
 
-#### body
-
-```text
-// 'list' — the factory's spread-with-leading-options
-// signature takes the elements as REST arguments; spread the array
-// into the call (the `unknown` launder is unavoidable here: the
-// overloaded signature's Parameters<> resolves to the
-// options-leading overload, not the rest tuple).
-```
-
 `_wrapItemKinds` names, for each kind that takes its items one by one (`'spread'`), the kinds one item may be. `_resolveOneBranch` reads it to check the tag of a config: at a slot that holds go's `expression_list`, a config tagged `binary_expression` is one item of the list and is wrapped as the item's node is. `_BARE_ACCEPTS` can't answer this. It leaves these kinds out on purpose, and `_resolveOne` picks an arm by it.
 
 #### spread and array kinds build through their coercer
@@ -2088,9 +2078,11 @@ array of a direct kind to that kind's coercer, which reads it as its child's
 slot does, and any other to `_wrapWithChildren`. One element resolver per
 kind, in its coercer.
 
-A list builder called with one array takes that array for its items (`restItems`), so items that are one array can't be
-spread into its call: the nesting would be lost. `_wrapWithChildren` then passes the items as one array, which the
-builder unwraps once: java's `arrayInitializer([[1, 2]])` is `{ { 1 , 2 } }`.
+A list builder called with one array takes that array for its items (`restItems`), so `_wrapWithChildren` passes the
+children as the one array they are. Spread into the call, an only child would be read as the builder's own argument, and
+a level would be lost: java's `arrayInitializer([[1, 2]])` is `{ { 1 , 2 } }`, and a config of rust's token tree in an
+array of one is a tree inside the tree, not the tree itself. An only child that is a node is passed alone: the builder
+knows whether it is an item or, where the list holds no list of its own kind, the list already built.
 
 An array for a direct kind without a list inside goes to a slot that takes one thing, and that slot refuses it, an array
 of one item too. The types refuse it as well.
@@ -6738,7 +6730,7 @@ there, not by the hoisted flag here.
 
 ### `packages/codegen/src/emitters/shared.ts::defaultArrayKind`
 
-The kind an array at the slot builds, where the slot's default (`bare-text.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default, so both take an array at the same slots.
+The kind an array at the slot builds, where the slot's default (`bare-text.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default. A default with no bare slot (rust's token trees, a quoted string) is left out: its coercer takes an array, and the types refuse it.
 
 ### `packages/codegen/src/emitters/shared.ts::emptyArrayIsAbsent`
 

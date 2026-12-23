@@ -401,7 +401,7 @@ Applies one lead to the context:
 - The owners are the rules other than the list and the lead copies made so far. They must hold the list only as a field's whole content (`listSites`), all under one field name; otherwise the lead is `edit-entry-invalid`.
 - The group is `seq(SEP, optional(field(F, <list>)))`, where `SEP` is the list's separator and `F` the owners' field, the field required when the list takes no trailing separator, named as enrich's automatic-group primitive names it, `<list>_<field>_group` (`automatic-groups.ts::visibleGroupSynthName`). A group it cannot name is `edit-entry-invalid`.
 - The receiver form is a copy of the list in the context of the lead's field, `_<list>_<field>`, shown as `<list>_<field>`, with the body `seq(field(<field>, HEAD), optional(group))`, its optionals written as choices with a blank (`optional`).
-- Every owner field that held the list then holds a choice of the plain list and the receiver form (`withReceiverForm`), so the parser takes the receiver only first.
+- Every owner field that held the list then holds a choice of the plain list and the receiver form (`withReceiverForm`), so the parser takes the receiver only first. The plain list is that choice's default: an array given there is a list without a receiver.
 - Each rule the item holds is marked reached by this lead (`verbs/narrow.ts::holdReached`), so a later narrowing cannot narrow it in place.
 
 The lead records no effect of its own: its copies carry it as their origin, and its `bindingEffects` entry is projected from them (`verbs/effects.ts::leadEffectOf`).

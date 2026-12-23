@@ -41,25 +41,17 @@ const callIn = (emitted: string, builder: string, resolver: string): string => {
 
 const itemResolverOf = async (item: string, stamp?: (slot: AssembledNonterminal) => void): Promise<string> => callIn(await emittedFor(item, stamp), 'coerceToItems', '_resolveMany<');
 
+const DEFAULT_GROUP = '{ ...$.group, annotations: { default: true } }';
+
 describe('a loose list item resolves as a value of the list slot', () => {
-	it('a bare array builds the one list kind the slot admits', async () => {
-		expect(await itemResolverOf('choice($.word, $.group)')).toMatch(/\(els, _K\d+, _K\d+, "group"\)/);
+	it('a bare array builds the list kind the grammar names the default', async () => {
+		expect(await itemResolverOf(`choice($.word, ${DEFAULT_GROUP}, $.bag)`)).toMatch(/\(els, _K\d+, _K\d+, "group"\)/);
 	}, 120_000);
 
-	it('a bare array builds neither of two list kinds the slot admits', async () => {
+	it('a bare array builds no list kind the grammar does not name the default, not even the only one', async () => {
+		expect(await itemResolverOf('choice($.word, $.group)')).toMatch(/\(els, _K\d+, _K\d+\)/);
 		expect(await itemResolverOf('choice($.word, $.group, $.bag)')).toMatch(/\(els, _K\d+, _K\d+\)/);
-	}, 120_000);
-
-	it('a bare array builds neither of two list kinds where a supertype lists one of them', async () => {
-		expect(await itemResolverOf('choice($.word, $.group, $._bagged)')).toMatch(/\(els, _K\d+, _K\d+\)/);
-	}, 120_000);
-
-	it('a bare array builds nothing where only a supertype of the slot lists the list kind', async () => {
 		expect(await itemResolverOf('choice($.word, $._grouped)')).toMatch(/\(els, _K\d+, \w+\)/);
-	}, 120_000);
-
-	it('a bare array builds the one list kind the slot admits where a supertype lists it too', async () => {
-		expect(await itemResolverOf('choice($.word, $.group, $._grouped)')).toMatch(/\(els, _K\d+, \w+, "group"\)/);
 	}, 120_000);
 
 	it('a list whose items are words or a fixed token reads the token by its text and any other text as a word', async () => {
@@ -81,11 +73,11 @@ describe('a loose list item resolves as a value of the list slot', () => {
 describe('a compound slot that ends a wrapper chain', () => {
 	const contentResolverOf = async (item: string): Promise<string> => callIn(await emittedFor(item), 'resolveBox_content', '_resolveOne<');
 
-	it('a bare array builds the one list kind the slot admits', async () => {
-		expect(await contentResolverOf('choice($.word, $.group)')).toMatch(/\(value, _K\d+, _K\d+, "group"\)/);
+	it('a bare array builds the list kind the grammar names the default', async () => {
+		expect(await contentResolverOf(`choice($.word, ${DEFAULT_GROUP})`)).toMatch(/\(value, _K\d+, _K\d+, "group"\)/);
 	}, 120_000);
 
-	it('a bare array builds neither of two list kinds the slot admits', async () => {
-		expect(await contentResolverOf('choice($.word, $.group, $.bag)')).toMatch(/\(value, _K\d+, _K\d+\)/);
+	it('a bare array builds no list kind the grammar does not name the default', async () => {
+		expect(await contentResolverOf('choice($.word, $.group)')).toMatch(/\(value, _K\d+, _K\d+\)/);
 	}, 120_000);
 });

@@ -13,7 +13,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["visibility_modifier_pub"]},"step":"upstream-declared","sourceChains":[["visibility_modifier_pub","visibility_modifier"]],"conflict":{"symbolSequence":["'struct'","identifier","'('","'pub'"],"lookahead":"'('","interpretations":["visibility_modifier_pub","visibility_modifier_pub"]}}
 	],
 	"bound": {
-		"grammarHash": "09ecfff9e385fe2c09aad4df01e33808292fded6a4bf36cae3bb95dd04fc3918",
+		"grammarHash": "a511a79063493002e7d0385b6b845330eb973d2ae6927657b014dc44a5a2db1d",
 		"resolutions": []
 	}
 }

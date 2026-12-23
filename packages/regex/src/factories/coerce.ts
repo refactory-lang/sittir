@@ -542,14 +542,14 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 ]);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
-	const items = children.length === 1 && Array.isArray(children[0]) ? [children] : children;
+	const items = children.length === 1 && isNodeValue(children[0]) ? children : [children];
 	switch (kind) {
 		case 'pattern':
 			return F.buildPattern(children[0] as Parameters<typeof F.buildPattern>[0]);
 		case 'alternation':
-			return (coerceToAlternation as (...args: unknown[]) => unknown)(...items);
+			return (coerceToAlternation as (...args: readonly unknown[]) => unknown)(...items);
 		case 'term':
-			return (coerceToTerm as (...args: unknown[]) => unknown)(...items);
+			return (coerceToTerm as (...args: readonly unknown[]) => unknown)(...items);
 		case 'lookaround_assertion':
 			return F.buildLookaroundAssertion(children[0] as Parameters<typeof F.buildLookaroundAssertion>[0]);
 		case 'posix_character_class':

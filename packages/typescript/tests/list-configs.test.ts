@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
 import typescript from '../src/index.ts';
+import type * as T from '../src/types.ts';
 
 const STORAGES = ['object', 'arena'] as const;
 const engines = await Promise.all(STORAGES.map(async (nodeStorage) => ({ nodeStorage, engine: await sharedEngine(() => createEngine(typescript, { nodeStorage })) })));
@@ -48,6 +49,14 @@ describe.each(engines)('a hole in a list that has them ($nodeStorage storage)', 
 		expect(String(build.newExpression({ function: 'a', arguments: { elements: ['b', null, 'c'] } }))).toBe('new a(b,, c)');
 	});
 
+	it('at the end is the place after the last comma, as in a parse', () => {
+		for (const [text, given] of [['[a,]', ['a', null]], ['[,]', [null, null]], ['[a,,]', ['a', null, null]]] as const) {
+			const parsed = engine.parse(`${text};`).$query().$descendants.find((node) => typeof node === 'object' && typescript.is.array(node)) as T.Array.Parsed;
+			expect(parsed.elements()).toHaveLength(given.length);
+			expect(String(build.array(...given))).toBe(text);
+		}
+	});
+
 	it('is never undefined, and a list without holes takes neither', () => {
 		// @ts-expect-error a hole is written null
 		expect(() => build.array('a', undefined, 'b')).toThrow('a hole is null, never undefined');
@@ -55,5 +64,20 @@ describe.each(engines)('a hole in a list that has them ($nodeStorage storage)', 
 		void (() => build.objectTypeContent(build.propertySignature({ name: 'a' }), undefined));
 		// @ts-expect-error nor written null
 		void (() => build.objectTypeContent(build.propertySignature({ name: 'a' }), null));
+	});
+});
+
+describe.each(engines)('an array where one of several forms goes ($nodeStorage storage)', ({ engine }) => {
+	const { build, kinds } = engine;
+
+	it('is the names in braces after an import', () => {
+		const names = [build.importSpecifier.name({ name: 'a' }), build.importSpecifier.name({ name: 'b' })];
+		const clause = build.importClause({ content: names });
+		expect(clause.content()).toMatchObject({ $type: kinds.NamedImports });
+		expect(String(clause)).toBe('{ a, b }');
+	});
+
+	it('is the list itself when the list is all it holds', () => {
+		expect(String(build.newExpression({ function: 'a', arguments: [build.arguments('b')] as never }))).toBe('new a(b)');
 	});
 });

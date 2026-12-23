@@ -30,7 +30,6 @@ import { findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import { bareSlotKinds, bareSlotOf, slotResolverKinds } from './from.ts';
 import { classifyFactoryEmission, forwardedTargetKind, lexedContentSlot, soleSlotFacts, transparentWrapperContentSlot } from './shared.ts';
 import { slotKindNames } from './slot-kinds.ts';
-import { endsAChain } from './wrapper-chain.ts';
 
 export function isAffixedLeaf(node: AssembledNode | undefined): boolean {
 	if (node === undefined || lexedContentSlot(node) === undefined) return false;
@@ -136,10 +135,7 @@ export function defaultArmKindOf(
 	const first = flagged[0];
 	if (first !== undefined && isNodeRef(first)) return storageKindOfRef(first.node);
 	const flaggedInGroups = preferred.length > 0 ? [] : heldGroupDefaults(field, nodeMap, (group) => group.defaultVariantSubtype);
-	if (flaggedInGroups.length === 1) return flaggedInGroups[0];
-	const lists = slotResolverKinds(field, nodeMap).branchKinds.filter((kind) => isListKind(nodeMap.nodes.get(kind)!, nodeMap));
-	const listed = field.values.some((v) => isNodeRef(v) && storageKindOfRef(v.node) === lists[0]);
-	return field.values.length > 1 && lists.length === 1 && listed && endsAChain(nodeMap, field) ? lists[0] : undefined;
+	return flaggedInGroups.length === 1 ? flaggedInGroups[0] : undefined;
 }
 
 function isLeafRegistryKind(kind: string, node: AssembledNode): boolean {

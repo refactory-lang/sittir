@@ -1638,20 +1638,16 @@ function emitWrapWithChildrenTable(
 	lines.push('');
 
 	lines.push('function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {');
-	lines.push('  const items = children.length === 1 && Array.isArray(children[0]) ? [children] : children;');
+	lines.push('  const items = children.length === 1 && isNodeValue(children[0]) ? children : [children];');
 	lines.push('  switch (kind) {');
 	for (const e of entries) {
 		if (e.childSurface !== 'direct' && e.fromFunctionName !== undefined) {
 			lines.push(
-				`    case ${asciiJson(e.kind)}: return (${e.fromFunctionName} as (...args: unknown[]) => unknown)(...items);`
+				`    case ${asciiJson(e.kind)}: return (${e.fromFunctionName} as (...args: readonly unknown[]) => unknown)(...items);`
 			);
-		} else if (e.childSurface === 'spread') {
+		} else if (e.childSurface !== 'direct') {
 			lines.push(
-				`    case ${asciiJson(e.kind)}: return F.${e.factoryName}(...(items as Parameters<typeof F.${e.factoryName}>));`
-			);
-		} else if (e.childSurface === 'array') {
-			lines.push(
-				`    case ${asciiJson(e.kind)}: return (F.${e.factoryName} as (...args: unknown[]) => unknown)(...items);`
+				`    case ${asciiJson(e.kind)}: return (F.${e.factoryName} as (...args: readonly unknown[]) => unknown)(...items);`
 			);
 		} else if (e.forwardsFinalSeat) {
 			lines.push(`    case ${asciiJson(e.kind)}: return (F.${e.factoryName} as (child: unknown) => unknown)(children[0]);`);
