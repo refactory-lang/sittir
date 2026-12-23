@@ -5276,7 +5276,7 @@ export function resolveUseDeclaration_argument(
 						| T.UseList
 						| T.ScopedUseList
 						| T.UseWildcard
-					>(value, _K8, _K25, undefined, _S1, 'UseDeclaration.argument')
+					>(value, _K8, _K25, 'use_list', _S1, 'UseDeclaration.argument')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)

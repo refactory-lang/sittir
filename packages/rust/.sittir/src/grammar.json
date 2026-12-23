@@ -3046,7 +3046,8 @@
           "annotations": {
             "variant": "list",
             "variantOf": "_use_clause",
-            "definedBy": "enrich"
+            "definedBy": "enrich",
+            "default": true
           }
         },
         {
