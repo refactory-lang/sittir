@@ -75,6 +75,8 @@ The local declarations are known without paths. Which module an import specifier
 
 ## Examples
 
+These examples use the proposed query shorthand. `root.$query(kind)` selects descendants of that kind in traversal order, excluding the root. On identifiers, `.where('x')` tests the spelling before JavaScript receives a node. The project acceptance cases can also run with today's lazy query API, as shown below.
+
 ### One name, three variables (Rust)
 
 ```rust
@@ -96,11 +98,11 @@ using rs = await rust.createEngine();
 using project = rs.openProject();
 
 const root = project.parse(source);
-const xs = [...root.$query().$descendants.ofType(rs.kinds.Identifier)].filter((id) => id.$text() === 'x');
-const [a, b, , c] = xs.map((x) => one(x.$reference));
+const xs = root.$query(rs.kinds.Identifier).where('x');
+const [a, b, , c, , , last] = xs.map((x) => one(x.$reference));
 ```
 
-A query finds the seven places spelled `x`. The letters group them by `$equals`.
+The query finds seven places spelled `x`. Destructuring reads the lazy view once. The letters group the bindings by `$equals`.
 
 | `let x = 1` | `let x = …` | `x + 1` | inner `let x = …` | `x * 2` | inner `consume(x)` | last `consume(x)` |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -108,11 +110,24 @@ A query finds the seven places spelled `x`. The letters group them by `$equals`.
 
 ```ts
 project.find('x'); // three bindings in declaration order
-const last = one(xs.at(-1)!.$reference);
-last.$equals(b!); // true
-last.$equals(a!); // false
-last.$equals(c!); // false
-project.references(last).length; // 2, in `x * 2` and in the last call
+last!.$equals(b!); // true
+last!.$equals(a!); // false
+last!.$equals(c!); // false
+project.references(last!).length; // 2, in `x * 2` and in the last call
+```
+
+With today's query API, use the following view in place of `xs`. It gives the same seven occurrences in this fixture. The JavaScript callback reads each identifier, including those it rejects. Neither form needs an intermediate array.
+
+```ts
+const sameXs = root.$query().$descendants
+    .ofType(rs.kinds.Identifier)
+    .filter((id) => id.$text() === 'x');
+```
+
+Once native queries integrate with project bindings, you can also search this root by identity. This optional example selects the second declaration and both of its uses. `project.references(last!)` returns only the uses and searches across contributions.
+
+```ts
+root.$query(rs.kinds.Identifier).where(last!).count(); // 3
 ```
 
 ### A closure, and a name nothing declares (Python)
@@ -131,9 +146,9 @@ using py = await python.createEngine();
 using project = py.openProject();
 
 const root = project.parse(source);
-const [, within] = [...root.$query().$descendants.ofType(py.kinds.FunctionDefinition)];
+const within = root.$query(py.kinds.FunctionDefinition).at(1)!;
 
-project.freeNames(within!).map((use) => use.binding.name); // ['total', 'limit']
+project.freeNames(within).map((use) => use.binding.name); // ['total', 'limit']
 project.unresolved().map(({ name, reason }) => `${name}: ${reason}`); // ['report: undeclared']
 ```
 
@@ -145,8 +160,7 @@ project.unresolved().map(({ name, reason }) => `${name}: ${reason}`); // ['repor
 using imports = py.openProject();
 imports.parse('import math');
 const second = imports.parse('result = math');
-const math = [...second.$query().$descendants.ofType(py.kinds.Identifier)]
-    .find((id) => id.$text() === 'math')!;
+const math = second.$query(py.kinds.Identifier).where('math').find()!;
 const local = one(math.$reference);
 local.$equals(imports.find('math', { in: imports })[0]!); // true
 imports.references(local).length; // 1
@@ -162,8 +176,8 @@ using project = ts.openProject();
 
 project.parse('class Model {}');
 const service = project.parse('class Service extends Model {}');
-const [, base] = [...service.$query().$descendants.ofType(ts.kinds.Identifier)];
-one(base!.$reference).$equals(project.find('Model')[0]!); // true
+const base = service.$query(ts.kinds.Identifier).where('Model').find()!;
+one(base.$reference).$equals(project.find('Model')[0]!); // true
 ```
 
 ```ts
@@ -173,8 +187,8 @@ const helper = project.find('helper')[0]!;
 project.references(helper).length; // 1: the call inside `outer`
 project.unresolved().map(({ name, reason }) => `${name}: ${reason}`); // ['helper: undeclared']: the call outside it
 
-const [outer] = [...root.$query().$descendants.ofType(ts.kinds.FunctionDeclaration)];
-project.parse('helper();', { in: outer!.body() }); // append a real contribution to this scope
+const outer = root.$query(ts.kinds.FunctionDeclaration).find()!;
+project.parse('helper();', { in: outer.body() }); // append a real contribution to this scope
 project.references(helper).length; // 2
 ```
 
@@ -206,8 +220,8 @@ Declaration, read and write are independent facts. Record each use once per bind
 
 ```ts
 const parsed = ts.parse('class Copied {}');
-const [decl] = [...parsed.$query().$descendants.ofType(ts.kinds.ClassDeclaration)];
-const kept = project.add(decl!);
+const decl = parsed.$query(ts.kinds.ClassDeclaration).find()!;
+const kept = project.add(decl);
 kept.$reference.$equals(project.find('Copied')[0]!); // true
 ```
 
