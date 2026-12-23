@@ -184,6 +184,41 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			expect(String(node.$with.items(x, two))).toBe('x, true /* 2 */');
 		});
 
+		it('finds a keyword by the item before it, given in its wrapper', async () => {
+			using found = await call('true /* 1 */, x, true /* 2 */');
+			const { node } = found;
+			const [, x, two] = [...node];
+			const [first, whole] = node.items();
+			expect(whole).not.toBe(x);
+			expect(String(node.$with.items(whole, two))).toBe('x, true /* 2 */');
+			expect(String(node.$with.items(first, two))).toBe('true /* 1 */, true /* 2 */');
+			expect(String(node.$with.items(two, first))).toBe('true /* 2 */, true /* 1 */');
+		});
+
+		it('finds a keyword by the item before it, edited', async () => {
+			using found = await call('true /* 1 */, x.y /* 2 */, true /* 3 */');
+			const { node } = found;
+			const [one, x, two] = [...node];
+			const edited = x.$with.property('z');
+			expect(String(node.$with.items(edited, two))).toBe('x.z /* 2 */, true /* 3 */');
+			expect(String(node.$with.items(edited, x, two))).toBe('x.z /* 2 */, x.y /* 2 */, true /* 3 */');
+			expect(String(node.$with.items(one, edited, two))).toBe('true /* 1 */, x.z /* 2 */, true /* 3 */');
+		});
+
+		it('knows an edited item the list holds, and tells it from what it was before', async () => {
+			using found = await call('true /* 1 */, x.y /* 2 */, true /* 3 */');
+			const { node } = found;
+			const [one, x, two] = [...node];
+			const [, whole] = node.items();
+			const once = node.$with.items(one, whole.$with.expression(x.$with.property('z')), two);
+			const [, edited, last] = [...once];
+			expect(String(once.$with.items(...once))).toBe('true /* 1 */, x.z /* 2 */, true /* 3 */');
+			expect(String(once.$with.items(edited, last))).toBe('x.z /* 2 */, true /* 3 */');
+			if (nodeStorage === 'object') expect(String(once.$with.items(edited.$with.property('w'), last))).toBe('x.w /* 2 */, true /* 3 */');
+			expect(String(once.$with.items(one, x, last))).toBe('true /* 1 */, x.y /* 2 */, true /* 3 */');
+			expect(String(once.$with.items(x, edited, last))).toBe('x.y /* 2 */, x.z /* 2 */, true /* 3 */');
+		});
+
 		const list = async (args: string): Promise<Found> => find('rust', `fn f() { g(${args}); }\n`, 'Arguments');
 		const GIVEN: Readonly<Record<string, readonly [args: string, given: (items: readonly any[], build: any) => readonly unknown[], printed: string]>> = {
 			'as they were': ['true /* 1 */, x /* 2 */', (items) => items, '(true /* 1 */, x /* 2 */)'],
@@ -192,6 +227,7 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			'without one': ['true /* 1 */, x /* 2 */, y /* 3 */', ([one, , y]) => [one, y], '(true /* 1 */, y /* 3 */)'],
 			'with a new one between them': ['true /* 1 */, x /* 2 */, y /* 3 */', ([one, x, y], build) => [one, build.identifier('z'), x, y], '(true /* 1 */, z, x /* 2 */, y /* 3 */)'],
 			'with another in place of one': ['true /* 1 */, x /* 2 */, y /* 3 */', ([one, , y], build) => [one, build.identifier('z'), y], '(true /* 1 */, z, y /* 3 */)'],
+			'with a new one before the later of two equal keywords': ['true /* 1 */, x, true /* 2 */', ([, x, two], build) => [x, build.identifier('z'), two], '(x, z, true /* 2 */)'],
 			reversed: ['true /* 1 */, x /* 2 */, y /* 3 */', (items) => [...items].reverse(), '(y /* 3 */, x /* 2 */, true /* 1 */)']
 		};
 
@@ -205,6 +241,15 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 				expect(`(${String(items.$with.items(...values))})`).toBe(printed);
 				expect(String(node.$with.elements(...values))).toBe(printed);
 			}
+		});
+
+		it('finds a keyword its list holds without a wrapper by the item before it', async () => {
+			using found = await find('typescript', '[true /* 1 */, x.y, true /* 2 */];\n', 'Array');
+			const { engine, node } = found;
+			const [, x, two] = node.elements();
+			expect(String(node.$with.elements([x, two]))).toBe('[x.y, true /* 2 */]');
+			expect(String(node.$with.elements([x, engine.build.identifier('z'), two]))).toBe('[x.y, z, true /* 2 */]');
+			if (nodeStorage === 'object') expect(String(node.$with.elements([x.$with.property('z'), two]))).toBe('[x.z, true /* 2 */]');
 		});
 
 		it('leaves out an attribute that was left out of the item', async () => {
