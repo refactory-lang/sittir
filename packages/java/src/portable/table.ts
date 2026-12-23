@@ -11549,8 +11549,7 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: [],
-					valueless: true
+					when: []
 				}
 			]
 		},
@@ -11562,8 +11561,7 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: [],
-					valueless: true
+					when: []
 				}
 			]
 		},
@@ -11576,8 +11574,7 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: [],
-					valueless: true
+					when: []
 				}
 			]
 		},
@@ -11590,8 +11587,7 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: [],
-					valueless: true
+					when: []
 				}
 			]
 		},
@@ -11764,8 +11760,7 @@ export const build: PortableBuildTable = {
 							absent: ['$value'],
 							required: []
 						}
-					],
-					valueless: true
+					]
 				},
 				{
 					kind: 129,
@@ -11778,8 +11773,7 @@ export const build: PortableBuildTable = {
 							absent: ['$value'],
 							required: []
 						}
-					],
-					valueless: true
+					]
 				},
 				{
 					kind: 126,

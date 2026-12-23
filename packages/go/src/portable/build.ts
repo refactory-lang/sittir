@@ -3387,12 +3387,12 @@ const identifier$1 = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof 
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
 const literal_boolean_false$72 = (input: PathInput<GoMap, 'literal.boolean.false', 'false'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.false', unroutedSlot);
 	return 72;
 };
 const literal_boolean_true$71 = (input: PathInput<GoMap, 'literal.boolean.true', 'true'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
 	return 71;
 };

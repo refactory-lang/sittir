@@ -33543,22 +33543,22 @@ const identifier$1 = (input: PathInput<JavaMap, 'identifier'>): ReturnType<typeo
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
 const identifier_receiver$115 = (input: PathInput<JavaMap, 'identifier.receiver', 'receiver'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.receiver', unroutedSlot);
 	return 115;
 };
 const identifier_super$116 = (input: PathInput<JavaMap, 'identifier.super', 'super'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.super', unroutedSlot);
 	return 116;
 };
 const literal_boolean_false$6 = (input: PathInput<JavaMap, 'literal.boolean.false', 'false'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.false', unroutedSlot);
 	return 6;
 };
 const literal_boolean_true$5 = (input: PathInput<JavaMap, 'literal.boolean.true', 'true'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
 	return 5;
 };

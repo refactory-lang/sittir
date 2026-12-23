@@ -157501,12 +157501,12 @@ const identifier_qualified$355 = (
 	});
 };
 const identifier_receiver$280 = (input: PathInput<TypeScriptMap, 'identifier.receiver', 'receiver'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.receiver', unroutedSlot);
 	return 280;
 };
 const identifier_super$281 = (input: PathInput<TypeScriptMap, 'identifier.super', 'super'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.super', unroutedSlot);
 	return 281;
 };

@@ -1981,6 +1981,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		arm.scalar !== undefined ||
 		arm.literal?.value !== undefined ||
 		unstamped.values?.[path] !== undefined ||
+		declares(path, VALUE) ||
 		arm.when.some((test) => 'text' in test || 'literal' in test || ('spelled' in test && test.spelled === '$value'));
 	const table: PortableBuildTable = {
 		...unstamped,

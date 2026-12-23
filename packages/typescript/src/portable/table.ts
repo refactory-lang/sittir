@@ -36087,8 +36087,7 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: [],
-					valueless: true
+					when: []
 				}
 			]
 		},
@@ -36100,8 +36099,7 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: [],
-					valueless: true
+					when: []
 				}
 			]
 		},

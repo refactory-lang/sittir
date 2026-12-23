@@ -2101,8 +2101,7 @@ export const build: PortableBuildTable = {
 							absent: ['$value'],
 							required: []
 						}
-					],
-					valueless: true
+					]
 				},
 				{
 					kind: 336,
@@ -49663,8 +49662,7 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: [],
-					valueless: true
+					when: []
 				}
 			]
 		},
