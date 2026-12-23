@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { containerSlots, projectionFactsOf, readableEntries, readableFlags, textBuilt, textPickOf } from '@sittir/common/engine';
+import { containerSlots, projectionFactsOf, readableEntries, readableModifiers, textBuilt, textPickOf } from '@sittir/common/engine';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import type { PortableBuildArm, PortableBuildTable, PortableRows, PortableSeat } from '@sittir/types';
@@ -20,7 +20,7 @@ const readTogether = (arms: readonly PortableBuildArm[]): PortableBuildArm => {
 		when: distinct(arms.flatMap((arm) => arm.when)),
 		slots: distinct(arms.flatMap((arm) => arm.slots)),
 		presets: distinct(arms.flatMap((arm) => arm.presets)),
-		flags: Object.assign({}, ...[...arms].reverse().map((arm) => arm.flags)),
+		modifiers: Object.assign({}, ...[...arms].reverse().map((arm) => arm.modifiers)),
 		...(readOnly.length === 0 ? {} : { readOnly }),
 		...(facts.length === 0 ? {} : { facts }),
 		...(arms.every((arm) => arm.carriesNode === true) ? { carriesNode: true as const } : {})
@@ -36,8 +36,8 @@ const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitIn
 			kind: arm.kind,
 			arm,
 			...(textPickOf(arm) === undefined ? {} : { pick: textPickOf(arm)! }),
-			readable: readableFlags(arm),
-			flags: Object.fromEntries(Object.entries(rows.flags[arm.kind] ?? {}).flatMap(([flag, plan]) => (plan === null ? [] : [[flag, plan]]))),
+			readable: readableModifiers(arm),
+			modifiers: Object.fromEntries(Object.entries(rows.modifiers[arm.kind] ?? {}).flatMap(([modifier, plan]) => (plan === null ? [] : [[modifier, plan]]))),
 			facts: rows.table.facts?.[arm.kind] ?? [],
 			textBuilt: textBuilt(table, arm),
 			tested: facts.tested(path, arm.kind)
@@ -47,7 +47,7 @@ const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitIn
 
 interface Pending {
 	readonly seat: PortableSeat;
-	readonly containers: readonly { readonly key: string; readonly sets?: { readonly kind: number; readonly flags: readonly string[]; readonly elements?: readonly number[] } }[];
+	readonly containers: readonly { readonly key: string; readonly sets?: { readonly kind: number; readonly modifiers: readonly string[]; readonly elements?: readonly number[] } }[];
 }
 
 const unwrapOf = (pending: readonly Pending[]): ProjectionUnwrap => ({

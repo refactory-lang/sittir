@@ -50,13 +50,14 @@ async function parsers() {
 
 async function removedByReauthoring({ language }: ParserLanguage): Promise<ReadonlySet<string>> {
 	const { ruleCauses = {} } = await evaluateGrammar('rust');
-	const named = Object.values(ruleCauses).flatMap((declaration) =>
-		declaration.kind === 'reauthored' ? declaration.causes.flatMap(({ witnesses = [] }) => witnesses.flatMap(({ form }) => form.flatMap((item) => (typeof item === 'string' ? [] : [item.symbol])))) : []
-	);
-	return new Set(named.filter((kind) => language.idForNodeType(kind, true) === null));
+	const causes = Object.values(ruleCauses).flatMap((declaration) => (declaration.kind === 'reauthored' ? declaration.causes : []));
+	const symbolsOf = (form: readonly (string | { readonly symbol: string })[]): string[] => form.flatMap((item) => (typeof item === 'string' ? [] : [item.symbol]));
+	const named = causes.flatMap(({ witnesses = [] }) => witnesses.flatMap(({ form }) => symbolsOf(form)));
+	const regrouped = causes.flatMap(({ cause, witnesses = [] }) => (cause === 'semantic-gap' ? witnesses.flatMap(({ kind, form }) => symbolsOf(form).map((symbol) => `${kind}>${symbol}`)) : []));
+	return new Set([...named.filter((kind) => language.idForNodeType(kind, true) === null), ...regrouped]);
 }
 
-describe('rust narrows a typed parameter and a binding mode to what rustc accepts, and reads every valid text as upstream does, but for the kinds its reauthored rules remove', () => {
+describe('rust narrows a typed parameter and a binding mode to what rustc accepts, and reads every valid text as upstream does, but for the kinds its reauthored rules remove and the nesting its semantic gaps regroup', () => {
 	it.each([...MUT_BEFORE_CLOSE_PAREN, ...KEYWORDS_AFTER_A_BINDING_MODE])('reads %j as upstream does', async (text) => {
 		const { upstream, ours, removed } = await parsers();
 		using theirs = upstream.parse(text);

@@ -16,23 +16,17 @@ export namespace Declaration {
 	}
 	export interface Extension<G extends GrammarMap, K extends Under<'declaration.extension'> = 'declaration.extension'> {
 	}
-	export namespace Extension {
-		export interface Conformance<G extends GrammarMap, K extends Under<'declaration.extension.conformance'> = 'declaration.extension.conformance'> {
-		}
-	}
 	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
 		readonly typeParameters?:
 			Slot<
 			G,
 			K,
 			'typeParameters',
-			| V.Identifier.Metavariable<G>
 			| V.Declaration.TypeParameter.Any<G>
 		> | Slot<
 			G,
 			K,
 			'typeParameters',
-			| V.Identifier.Metavariable<G>
 			| V.Declaration.TypeParameter.Any<G>
 		>[];
 	}
@@ -55,13 +49,11 @@ export namespace Declaration {
 				G,
 				K,
 				'typeParameters',
-				| V.Identifier.Metavariable<G>
 				| V.Declaration.TypeParameter.Any<G>
 			> | Slot<
 				G,
 				K,
 				'typeParameters',
-				| V.Identifier.Metavariable<G>
 				| V.Declaration.TypeParameter.Any<G>
 			>[];
 		}
@@ -86,7 +78,6 @@ export namespace Declaration {
 				G,
 				K,
 				'typeParameters',
-				| V.Identifier.Metavariable<G>
 				| V.Declaration.TypeParameter.Any<G>
 			>[];
 		}
@@ -100,17 +91,7 @@ export namespace Declaration {
 		readonly $path: K;
 		readonly const?: Flag;
 		// t only
-		readonly default?: Slot<
-			G,
-			K,
-			'default',
-			| V.Clause.Any<G>
-			| V.Expression.Call.Macro<G>
-			| V.Identifier.Any<G>
-			| V.Literal.Any<G>
-			| V.Statement.Block<G>
-			| V.Type.Any<G>
-		>;
+		readonly default?: Slot<G, K, 'default', V.Identifier.Any<G> | V.Literal.Any<G> | V.Type.Any<G>>;
 		// rt only
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
 	}

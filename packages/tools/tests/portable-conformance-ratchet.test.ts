@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { formatConformance, portableConformance } from '../src/portable/conformance.ts';
 
-const CEILING = { rust: 3, python: 3, typescript: 5, go: 111, java: 89 } as const;
+const CEILING = { rust: 0, python: 2, typescript: 3, go: 109, java: 91 } as const;
 
 const TYPE_TEST_CEILING: Readonly<Partial<Record<keyof typeof CEILING, Readonly<Record<string, number>>>>> = {
 	go: { 'packages/go/tests/map-fits.portable.test-d.ts': 1 },

@@ -33,7 +33,7 @@ type ModelNode = {
 	delimiterPreference?: { open: string; facet: { name: string; optionDefaultArm?: string } };
 };
 type Built = Record<string, (() => unknown) | undefined>;
-type Engine = { render(node: unknown): unknown; kinds: Record<string, unknown>; build: { identifier(text: string): unknown }; dispose(): unknown };
+type Engine = { render(node: unknown): unknown; kinds: Record<string, unknown>; build: { identifier(text: string): unknown; stringDouble(element: string): unknown }; dispose(): unknown };
 type Coercers = Record<string, ((...a: unknown[]) => any) | undefined>;
 type Sample = { ok: true; value: unknown; text?: string } | { ok: false; reason: string };
 type Hop = { parent: ModelNode; slot: Slot; child: ModelNode };
@@ -58,7 +58,8 @@ const DECLARED_GAPS = [
 const CONFIG_SAMPLES: Record<string, (engine: Engine) => unknown> = {
 	setter_parameter: (engine) => ({ pattern: engine.kinds.This }),
 	case_pattern: (engine) => engine.kinds.True,
-	statement: (engine) => engine.kinds.EmptyStatement
+	statement: (engine) => engine.kinds.EmptyStatement,
+	string: (engine) => engine.build.stringDouble('a')
 };
 
 function nodesOf(grammar: string): ModelNode[] {

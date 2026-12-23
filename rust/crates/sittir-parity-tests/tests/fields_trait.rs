@@ -75,7 +75,7 @@ fn render_function<N: FunctionFields + ?Sized>(node: &N, w: &mut dyn RenderSink)
         before: SeparatorSpacing { stamped: None, site: None },
         token: ",",
         after: SeparatorSpacing { stamped: None, site: None },
-        leading: false,
+        leading: sittir_core::view::Leading::No,
         trailing: sittir_core::view::Trailing::No,
         head: None,
         tail: None,

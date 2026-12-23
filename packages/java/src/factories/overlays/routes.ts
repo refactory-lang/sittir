@@ -11,7 +11,7 @@ import type {
 } from '@sittir/types';
 import { formConfig } from '@sittir/common/utils';
 import { TSKindId } from '../../types.js';
-import type * as T from '../../types.js';
+import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
 import type * as StrictBuilders from '../strict.js';

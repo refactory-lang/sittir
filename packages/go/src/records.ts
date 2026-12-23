@@ -10,7 +10,7 @@ export const records = {
 	SourceFileTextNode: { words: 2 },
 	PackageClauseNode: { words: 3, identifier: { word: 2 } },
 	ImportDeclarationNode: { words: 3, content: { word: 2 } },
-	ImportSpecNode: { words: 4, name: { word: 2 }, path: { word: 3 } },
+	ImportSpecNode: { words: 4, name: { word: 2 }, module: { word: 3 } },
 	ImportSpecListNode: { words: 3, import_spec_list_group: { word: 2 } },
 	ConstDeclarationNode: { words: 3, content: { word: 2 } },
 	ConstSpecNode: { words: 4, name: { word: 2, run: true }, const_spec_group: { word: 3 } },

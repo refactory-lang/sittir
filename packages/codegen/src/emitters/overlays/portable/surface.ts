@@ -6,7 +6,7 @@ import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { PORTABLE_SURFACE_FILE, moduleSpecifier } from '../../../grammars.ts';
 import type { GrammarRoutes, ReadEntry } from '../../../bindings/routes.ts';
 import type { VocabularyAlias } from '../../../bindings/vocabulary.ts';
-import type { SlotFlag } from './flags.ts';
+import type { SlotModifier } from './modifiers.ts';
 import { distinctReadEntries, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { descendants, namespaceTree, type NamespaceNode } from './namespaces.ts';
 
@@ -20,14 +20,14 @@ export interface PortableSurfaceConfig {
 	readonly kindIdOf: (kind: string) => string;
 	readonly fixedText: readonly (readonly [kindId: string, text: string])[];
 	readonly literals: readonly string[];
-	readonly flags: readonly (readonly [kindId: string, plans: ReadonlyMap<string, QueryPlan | null>])[];
-	readonly flagTypes: readonly (readonly [typeName: string, flags: readonly string[]])[];
-	readonly slotFlags: readonly (readonly [kindId: number, slots: ReadonlyMap<string, ReadonlyMap<string, SlotFlag>>])[];
-	readonly slotFlagTypes: readonly (readonly [typeName: string, slots: readonly (readonly [accessor: string, flags: readonly string[]])[]])[];
+	readonly modifiers: readonly (readonly [kindId: string, plans: ReadonlyMap<string, QueryPlan | null>])[];
+	readonly modifierTypes: readonly (readonly [typeName: string, flags: readonly string[]])[];
+	readonly slotModifiers: readonly (readonly [kindId: number, slots: ReadonlyMap<string, ReadonlyMap<string, SlotModifier>>])[];
+	readonly slotModifierTypes: readonly (readonly [typeName: string, slots: readonly (readonly [accessor: string, flags: readonly string[]])[]])[];
 }
 
 
-export function emitPortableSurface({ nodeType, namespaces, aliases, routes, readTest, factOf, kindIdOf, fixedText, literals, flags, flagTypes, slotFlags, slotFlagTypes }: PortableSurfaceConfig): string {
+export function emitPortableSurface({ nodeType, namespaces, aliases, routes, readTest, factOf, kindIdOf, fixedText, literals, modifiers: flags, modifierTypes: flagTypes, slotModifiers: slotFlags, slotModifierTypes: slotFlagTypes }: PortableSurfaceConfig): string {
 	const root = namespaceTree(routes.readEntries, aliases);
 	const aliasPaths = new Set(aliases.map((alias) => alias.path));
 	const nodes = descendants(root);
@@ -71,7 +71,7 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 	return [
 		GENERATED_HEADER,
 		'',
-		"import type { PortableGuard, PortableRows, PortableTable, QueryFlags, QuerySlotFlags } from '@sittir/types';",
+		"import type { PortableGuard, PortableRows, PortableTable, QueryModifiers, QuerySlotModifiers } from '@sittir/types';",
 		`import { TSKindId } from '${moduleSpecifier(PORTABLE_SURFACE_FILE, 'kinds.ts')}';`,
 		`import type { ${nodeType} } from '${moduleSpecifier(PORTABLE_SURFACE_FILE, 'types.ts')}';`,
 		`import { querySlots } from '${moduleSpecifier(PORTABLE_SURFACE_FILE, 'utils.ts')}';`,
@@ -108,22 +108,22 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 		`\tliterals: [${literals.join(', ')}],`,
 		'};',
 		'',
-		'export const queryFlags: QueryFlags = Object.freeze({',
+		'export const queryModifiers: QueryModifiers = Object.freeze({',
 		...flags.map(([id, plans]) => `\t[${id}]: ${asciiJson(Object.fromEntries(plans))},`),
-		'} satisfies QueryFlags);',
+		'} satisfies QueryModifiers);',
 		'',
-		'export const rows: PortableRows = Object.freeze({ table, querySlots, flags: queryFlags });',
+		'export const rows: PortableRows = Object.freeze({ table, querySlots, modifiers: queryModifiers });',
 		'',
-		'export const querySlotFlags: QuerySlotFlags = Object.freeze({',
+		'export const querySlotModifiers: QuerySlotModifiers = Object.freeze({',
 		...slotFlags.map(([id, slots]) => `\t${id}: ${asciiJson(Object.fromEntries([...slots].map(([accessor, held]) => [accessor, Object.fromEntries(held)])))},`),
-		'} satisfies QuerySlotFlags);',
+		'} satisfies QuerySlotModifiers);',
 		'',
 		`declare module '${moduleSpecifier(PORTABLE_SURFACE_FILE, 'types.ts')}' {`,
 		'\tinterface PortableReads extends PortableIds {}',
-		...[...namesByType(flagTypes)].flatMap(([typeName, names]) => [`\tinterface ${typeName} {`, `\t\treadonly __flags__?: ${[...names].map(q).join(' | ')};`, '\t}']),
+		...[...namesByType(flagTypes)].flatMap(([typeName, names]) => [`\tinterface ${typeName} {`, `\t\treadonly __modifiers__?: ${[...names].map(q).join(' | ')};`, '\t}']),
 		...[...slotNamesByType(slotFlagTypes)].flatMap(([typeName, slots]) => [
 			`\tinterface ${typeName} {`,
-			`\t\treadonly __slotFlags__?: { ${[...slots].map(([accessor, names]) => `readonly ${q(accessor)}: ${[...names].map(q).join(' | ')}`).join('; ')} };`,
+			`\t\treadonly __slotModifiers__?: { ${[...slots].map(([accessor, names]) => `readonly ${q(accessor)}: ${[...names].map(q).join(' | ')}`).join('; ')} };`,
 			'\t}'
 		]),
 		'}',
@@ -131,13 +131,13 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 	].join('\n');
 }
 
-function namesByType(rows: PortableSurfaceConfig['flagTypes']): ReadonlyMap<string, ReadonlySet<string>> {
+function namesByType(rows: PortableSurfaceConfig['modifierTypes']): ReadonlyMap<string, ReadonlySet<string>> {
 	const byType = new Map<string, Set<string>>();
 	for (const [typeName, names] of rows) for (const name of names) byType.set(typeName, (byType.get(typeName) ?? new Set()).add(name));
 	return byType;
 }
 
-function slotNamesByType(rows: PortableSurfaceConfig['slotFlagTypes']): ReadonlyMap<string, ReadonlyMap<string, ReadonlySet<string>>> {
+function slotNamesByType(rows: PortableSurfaceConfig['slotModifierTypes']): ReadonlyMap<string, ReadonlyMap<string, ReadonlySet<string>>> {
 	const byType = new Map<string, Map<string, Set<string>>>();
 	for (const [typeName, slots] of rows) {
 		const byAccessor = byType.get(typeName) ?? new Map<string, Set<string>>();

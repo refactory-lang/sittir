@@ -1,8 +1,8 @@
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { aliasOf, countSymbols, isBlank, listedNames, OPAQUE_RULES, optionalContentOf, refKind, refRule, replaceSymbols, throughPrec, unwrapPrec } from '../rule-patterns.ts';
 import { isParserHiddenName, isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
-import { withOwnAnnotations } from '../annotations.ts';
-import { applyPathInRules, ApplyPathSkip, blankSiteSkip, parsePath } from '../transform/transform-path.ts';
+import { withoutHoistedAnnotation, withOwnAnnotations } from '../annotations.ts';
+import { applyPathInRules, ApplyPathSkip, blankSiteSkip, isEnrichGroupLiftSymbol, parsePath } from '../transform/transform-path.ts';
 import { applyCopy, applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';
 import type { NarrowingOrigin } from './effects.ts';
 import type { LeadMatch, LeadWithin } from '@sittir/model/effects';
@@ -152,7 +152,7 @@ function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exc
 		const arms = members.map((arm) => narrowRef(n, arm, admits, exclusive)).filter((arm) => arm !== undefined);
 		if (arms.length === 0) return undefined;
 		if (arms.length === members.length && arms.every((arm, i) => arm === members[i])) return ref;
-		return throughPrec(ref, () => (arms.length === 1 ? arms[0] : { ...node, members: arms }));
+		return throughPrec(ref, () => (arms.length === 1 ? onlyArm(n, arms[0]) : { ...node, members: arms }));
 	}
 	const name = refRule(ref);
 	if (isRecord(node) && node.type === 'SYMBOL' && name !== undefined && isDescended(n, name)) {
@@ -171,6 +171,13 @@ function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exc
 	const inside = admittedInside(n, ref, new Set(admits.map((m) => m.kind)));
 	if (inside !== undefined) throw new VerbRefusal('narrow-invalid', `'${inside}' sits where the split cannot divide it`);
 	return keep ? undefined : ref;
+}
+
+function onlyArm(n: Narrowing, arm: unknown): unknown {
+	const name = isRecord(arm) && isEnrichGroupLiftSymbol(arm) ? refRule(arm) : undefined;
+	if (name === undefined || !(name in n.ctx.rules)) return arm;
+	n.site.reach.add(name);
+	return withoutHoistedAnnotation(n.ctx.rules[name]);
 }
 
 const isSupertype = (n: Narrowing, name: string): boolean => n.ctx.supertypes.has(name) && name in n.ctx.rules;

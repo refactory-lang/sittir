@@ -1524,7 +1524,7 @@
                 "_content": [
                   {
                     "$type": 238,
-                    "_key": {
+                    "_parameter": {
                       "$text": "id",
                       "$type": 1
                     },
@@ -1535,7 +1535,7 @@
                   },
                   {
                     "$type": 238,
-                    "_key": {
+                    "_parameter": {
                       "$text": "synopsis",
                       "$type": 1
                     },
@@ -1551,7 +1551,7 @@
                   },
                   {
                     "$type": 238,
-                    "_key": {
+                    "_parameter": {
                       "$text": "engineer",
                       "$type": 1
                     },
@@ -1567,7 +1567,7 @@
                   },
                   {
                     "$type": 238,
-                    "_key": {
+                    "_parameter": {
                       "$text": "date",
                       "$type": 1
                     },
@@ -1583,7 +1583,7 @@
                   }
                 ]
               },
-              "_name": {
+              "_path": {
                 "$text": "RequestForEnhancement",
                 "$type": 1
               }
@@ -1614,7 +1614,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (module_declaration annotations: (annotation name: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (decimal_integer_literal_arm2)) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))))) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body)))",
+    "expectedReparseTree": "(program toplevel_statements: (module_declaration annotations: (annotation path: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (decimal_integer_literal_arm2)) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))))) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body)))",
     "expectedSourceOut": "\n@ RequestForEnhancement ( id = 2868724 , synopsis = \"Provide time-travel functionality\" , engineer = \"Mr. Peabody\" , date = \"4/1/2004\" ) module com . foo { }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -1636,7 +1636,7 @@
             "_content": [
               {
                 "$type": 238,
-                "_key": {
+                "_parameter": {
                   "$text": "id",
                   "$type": 1
                 },
@@ -1647,7 +1647,7 @@
               },
               {
                 "$type": 238,
-                "_key": {
+                "_parameter": {
                   "$text": "synopsis",
                   "$type": 1
                 },
@@ -1663,7 +1663,7 @@
               },
               {
                 "$type": 238,
-                "_key": {
+                "_parameter": {
                   "$text": "engineer",
                   "$type": 1
                 },
@@ -1679,7 +1679,7 @@
               },
               {
                 "$type": 238,
-                "_key": {
+                "_parameter": {
                   "$text": "date",
                   "$type": 1
                 },
@@ -1695,7 +1695,7 @@
               }
             ]
           },
-          "_name": {
+          "_path": {
             "$text": "RequestForEnhancement",
             "$type": 1
           }
@@ -1724,7 +1724,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module_declaration annotations: (annotation name: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (decimal_integer_literal_arm2)) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))))) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body))",
+    "expectedReparseTree": "(module_declaration annotations: (annotation path: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (decimal_integer_literal_arm2)) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))))) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body))",
     "expectedSourceOut": "@ RequestForEnhancement ( id = 2868724 , synopsis = \"Provide time-travel functionality\" , engineer = \"Mr. Peabody\" , date = \"4/1/2004\" ) module com . foo { }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -1743,7 +1743,7 @@
         "_content": [
           {
             "$type": 238,
-            "_key": {
+            "_parameter": {
               "$text": "id",
               "$type": 1
             },
@@ -1754,7 +1754,7 @@
           },
           {
             "$type": 238,
-            "_key": {
+            "_parameter": {
               "$text": "synopsis",
               "$type": 1
             },
@@ -1770,7 +1770,7 @@
           },
           {
             "$type": 238,
-            "_key": {
+            "_parameter": {
               "$text": "engineer",
               "$type": 1
             },
@@ -1786,7 +1786,7 @@
           },
           {
             "$type": 238,
-            "_key": {
+            "_parameter": {
               "$text": "date",
               "$type": 1
             },
@@ -1802,7 +1802,7 @@
           }
         ]
       },
-      "_name": {
+      "_path": {
         "$text": "RequestForEnhancement",
         "$type": 1
       }
@@ -1813,7 +1813,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(annotation name: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (decimal_integer_literal_arm2)) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment)))))",
+    "expectedReparseTree": "(annotation path: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (decimal_integer_literal_arm2)) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment)))))",
     "expectedSourceOut": "@ RequestForEnhancement ( id = 2868724 , synopsis = \"Provide time-travel functionality\" , engineer = \"Mr. Peabody\" , date = \"4/1/2004\" )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -1830,7 +1830,7 @@
       "_content": [
         {
           "$type": 238,
-          "_key": {
+          "_parameter": {
             "$text": "id",
             "$type": 1
           },
@@ -1841,7 +1841,7 @@
         },
         {
           "$type": 238,
-          "_key": {
+          "_parameter": {
             "$text": "synopsis",
             "$type": 1
           },
@@ -1857,7 +1857,7 @@
         },
         {
           "$type": 238,
-          "_key": {
+          "_parameter": {
             "$text": "engineer",
             "$type": 1
           },
@@ -1873,7 +1873,7 @@
         },
         {
           "$type": 238,
-          "_key": {
+          "_parameter": {
             "$text": "date",
             "$type": 1
           },
@@ -1895,7 +1895,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (decimal_integer_literal_arm2)) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))))",
+    "expectedReparseTree": "(annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (decimal_integer_literal_arm2)) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))))",
     "expectedSourceOut": "( id = 2868724 , synopsis = \"Provide time-travel functionality\" , engineer = \"Mr. Peabody\" , date = \"4/1/2004\" )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -1909,7 +1909,7 @@
     "grammar": "java",
     "input": {
       "$type": 238,
-      "_key": {
+      "_parameter": {
         "$text": "id",
         "$type": 1
       },
@@ -1924,7 +1924,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(element_value_pair key: (identifier) value: (decimal_integer_literal_arm2))",
+    "expectedReparseTree": "(element_value_pair parameter: (identifier) value: (decimal_integer_literal_arm2))",
     "expectedSourceOut": "id = 2868724",
     "grammar": "java",
     "kind": "roundtrip",
@@ -1938,7 +1938,7 @@
     "grammar": "java",
     "input": {
       "$type": 238,
-      "_key": {
+      "_parameter": {
         "$text": "synopsis",
         "$type": 1
       },
@@ -1958,7 +1958,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment)))",
+    "expectedReparseTree": "(element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment)))",
     "expectedSourceOut": "synopsis = \"Provide time-travel functionality\"",
     "grammar": "java",
     "kind": "roundtrip",
@@ -1972,7 +1972,7 @@
     "grammar": "java",
     "input": {
       "$type": 238,
-      "_key": {
+      "_parameter": {
         "$text": "engineer",
         "$type": 1
       },
@@ -1992,7 +1992,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment)))",
+    "expectedReparseTree": "(element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment)))",
     "expectedSourceOut": "engineer = \"Mr. Peabody\"",
     "grammar": "java",
     "kind": "roundtrip",
@@ -2006,7 +2006,7 @@
     "grammar": "java",
     "input": {
       "$type": 238,
-      "_key": {
+      "_parameter": {
         "$text": "date",
         "$type": 1
       },
@@ -2026,7 +2026,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment)))",
+    "expectedReparseTree": "(element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment)))",
     "expectedSourceOut": "date = \"4/1/2004\"",
     "grammar": "java",
     "kind": "roundtrip",
@@ -2179,7 +2179,7 @@
           "_annotations": [
             {
               "$type": 235,
-              "_name": {
+              "_path": {
                 "$text": "Preliminary",
                 "$type": 1
               }
@@ -2207,7 +2207,7 @@
           "_annotations": [
             {
               "$type": 235,
-              "_name": {
+              "_path": {
                 "$text": "Preliminary",
                 "$type": 1
               }
@@ -2238,7 +2238,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (module_declaration annotations: (marker_annotation name: (identifier)) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body)) toplevel_statements: (module_declaration annotations: (marker_annotation name: (identifier)) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body)))",
+    "expectedReparseTree": "(program toplevel_statements: (module_declaration annotations: (marker_annotation path: (identifier)) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body)) toplevel_statements: (module_declaration annotations: (marker_annotation path: (identifier)) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body)))",
     "expectedSourceOut": "\n@ Preliminary module com . foo { } @ Preliminary open module com . foo { }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -2255,7 +2255,7 @@
       "_annotations": [
         {
           "$type": 235,
-          "_name": {
+          "_path": {
             "$text": "Preliminary",
             "$type": 1
           }
@@ -2284,7 +2284,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module_declaration annotations: (marker_annotation name: (identifier)) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body))",
+    "expectedReparseTree": "(module_declaration annotations: (marker_annotation path: (identifier)) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body))",
     "expectedSourceOut": "@ Preliminary module com . foo { }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -2301,7 +2301,7 @@
       "_annotations": [
         {
           "$type": 235,
-          "_name": {
+          "_path": {
             "$text": "Preliminary",
             "$type": 1
           }
@@ -2330,7 +2330,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module_declaration annotations: (marker_annotation name: (identifier)) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body))",
+    "expectedReparseTree": "(module_declaration annotations: (marker_annotation path: (identifier)) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body))",
     "expectedSourceOut": "@ Preliminary open module com . foo { }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -2344,7 +2344,7 @@
     "grammar": "java",
     "input": {
       "$type": 235,
-      "_name": {
+      "_path": {
         "$text": "Preliminary",
         "$type": 1
       }
@@ -2355,7 +2355,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation name: (identifier))",
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
     "expectedSourceOut": "@ Preliminary",
     "grammar": "java",
     "kind": "roundtrip",
@@ -2369,7 +2369,7 @@
     "grammar": "java",
     "input": {
       "$type": 235,
-      "_name": {
+      "_path": {
         "$text": "Preliminary",
         "$type": 1
       }
@@ -2380,7 +2380,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation name: (identifier))",
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
     "expectedSourceOut": "@ Preliminary",
     "grammar": "java",
     "kind": "roundtrip",
@@ -2517,7 +2517,7 @@
                   }
                 ]
               },
-              "_name": {
+              "_path": {
                 "$text": "Copyright",
                 "$type": 1
               }
@@ -2548,7 +2548,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (module_declaration annotations: (annotation name: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment)))) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body)))",
+    "expectedReparseTree": "(program toplevel_statements: (module_declaration annotations: (annotation path: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment)))) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body)))",
     "expectedSourceOut": "\n@ Copyright ( \"a\" ) module com . foo { }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -2579,7 +2579,7 @@
               }
             ]
           },
-          "_name": {
+          "_path": {
             "$text": "Copyright",
             "$type": 1
           }
@@ -2608,7 +2608,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module_declaration annotations: (annotation name: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment)))) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body))",
+    "expectedReparseTree": "(module_declaration annotations: (annotation path: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment)))) name: (scoped_identifier scope: (identifier) name: (identifier)) body: (module_body))",
     "expectedSourceOut": "@ Copyright ( \"a\" ) module com . foo { }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -2636,7 +2636,7 @@
           }
         ]
       },
-      "_name": {
+      "_path": {
         "$text": "Copyright",
         "$type": 1
       }
@@ -2647,7 +2647,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(annotation name: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment))))",
+    "expectedReparseTree": "(annotation path: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment))))",
     "expectedSourceOut": "@ Copyright ( \"a\" )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -15293,7 +15293,7 @@
                         "_elements": [
                           {
                             "$type": 235,
-                            "_name": {
+                            "_path": {
                               "$text": "NotNull",
                               "$type": 1
                             }
@@ -15333,7 +15333,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (record_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter modifiers: (modifiers elements: (marker_annotation name: (identifier))) type: (identifier) name: (identifier))) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (identifier) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type: (identifier) arguments: (argument_list expression: (string_literal_line))))))))))))",
+    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (record_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter modifiers: (modifiers elements: (marker_annotation path: (identifier))) type: (identifier) name: (identifier))) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (identifier) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type: (identifier) arguments: (argument_list expression: (string_literal_line))))))))))))",
     "expectedSourceOut": "\npublic class Usecase { public static record Commande ( @ NotNull String param ) { public Commande foo ( ) { return new Commande ( \"\" ) ; } } }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -15428,7 +15428,7 @@
                     "_elements": [
                       {
                         "$type": 235,
-                        "_name": {
+                        "_path": {
                           "$text": "NotNull",
                           "$type": 1
                         }
@@ -15466,7 +15466,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (record_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter modifiers: (modifiers elements: (marker_annotation name: (identifier))) type: (identifier) name: (identifier))) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (identifier) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type: (identifier) arguments: (argument_list expression: (string_literal_line)))))))))))",
+    "expectedReparseTree": "(class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (record_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter modifiers: (modifiers elements: (marker_annotation path: (identifier))) type: (identifier) name: (identifier))) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (identifier) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type: (identifier) arguments: (argument_list expression: (string_literal_line)))))))))))",
     "expectedSourceOut": "public class Usecase { public static record Commande ( @ NotNull String param ) { public Commande foo ( ) { return new Commande ( \"\" ) ; } } }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -15532,7 +15532,7 @@
       "_elements": [
         {
           "$type": 235,
-          "_name": {
+          "_path": {
             "$text": "NotNull",
             "$type": 1
           }
@@ -15545,7 +15545,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(modifiers elements: (marker_annotation name: (identifier)))",
+    "expectedReparseTree": "(modifiers elements: (marker_annotation path: (identifier)))",
     "expectedSourceOut": "@ NotNull",
     "grammar": "java",
     "kind": "roundtrip",
@@ -15662,7 +15662,7 @@
                   "_elements": [
                     {
                       "$type": 235,
-                      "_name": {
+                      "_path": {
                         "$text": "NotNull",
                         "$type": 1
                       }
@@ -15689,7 +15689,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body class_body_declarations: (record_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter modifiers: (modifiers elements: (marker_annotation name: (identifier))) type: (identifier) name: (identifier))) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (identifier) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type: (identifier) arguments: (argument_list expression: (string_literal_line))))))))))",
+    "expectedReparseTree": "(class_body class_body_declarations: (record_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter modifiers: (modifiers elements: (marker_annotation path: (identifier))) type: (identifier) name: (identifier))) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (identifier) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type: (identifier) arguments: (argument_list expression: (string_literal_line))))))))))",
     "expectedSourceOut": "{ public static record Commande ( @ NotNull String param ) { public Commande foo ( ) { return new Commande ( \"\" ) ; } } }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -15852,7 +15852,7 @@
               "_elements": [
                 {
                   "$type": 235,
-                  "_name": {
+                  "_path": {
                     "$text": "NotNull",
                     "$type": 1
                   }
@@ -15877,7 +15877,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(record_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter modifiers: (modifiers elements: (marker_annotation name: (identifier))) type: (identifier) name: (identifier))) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (identifier) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type: (identifier) arguments: (argument_list expression: (string_literal_line)))))))))",
+    "expectedReparseTree": "(record_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter modifiers: (modifiers elements: (marker_annotation path: (identifier))) type: (identifier) name: (identifier))) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (identifier) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type: (identifier) arguments: (argument_list expression: (string_literal_line)))))))))",
     "expectedSourceOut": "public static record Commande ( @ NotNull String param ) { public Commande foo ( ) { return new Commande ( \"\" ) ; } }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -15899,7 +15899,7 @@
             "_elements": [
               {
                 "$type": 235,
-                "_name": {
+                "_path": {
                   "$text": "NotNull",
                   "$type": 1
                 }
@@ -15923,7 +15923,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(formal_parameters_list element: (formal_parameter modifiers: (modifiers elements: (marker_annotation name: (identifier))) type: (identifier) name: (identifier)))",
+    "expectedReparseTree": "(formal_parameters_list element: (formal_parameter modifiers: (modifiers elements: (marker_annotation path: (identifier))) type: (identifier) name: (identifier)))",
     "expectedSourceOut": "( @ NotNull String param )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -15964,7 +15964,7 @@
         "_elements": [
           {
             "$type": 235,
-            "_name": {
+            "_path": {
               "$text": "NotNull",
               "$type": 1
             }
@@ -15986,7 +15986,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(formal_parameter modifiers: (modifiers elements: (marker_annotation name: (identifier))) type: (identifier) name: (identifier))",
+    "expectedReparseTree": "(formal_parameter modifiers: (modifiers elements: (marker_annotation path: (identifier))) type: (identifier) name: (identifier))",
     "expectedSourceOut": "@ NotNull String param",
     "grammar": "java",
     "kind": "roundtrip",
@@ -16000,7 +16000,7 @@
     "grammar": "java",
     "input": {
       "$type": 235,
-      "_name": {
+      "_path": {
         "$text": "NotNull",
         "$type": 1
       }
@@ -16011,7 +16011,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation name: (identifier))",
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
     "expectedSourceOut": "@ NotNull",
     "grammar": "java",
     "kind": "roundtrip",
@@ -19758,7 +19758,7 @@
                             "_annotations": [
                               {
                                 "$type": 235,
-                                "_name": {
+                                "_path": {
                                   "$text": "Anno",
                                   "$type": 1
                                 }
@@ -19815,7 +19815,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) arguments: (argument_list))))))))))",
+    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) arguments: (argument_list))))))))))",
     "expectedSourceOut": "\npublic class Anno { public void anno ( ) { this . ABCÃ¢ = new @ Anno Point ( ) ; } }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -19858,7 +19858,7 @@
                         "_annotations": [
                           {
                             "$type": 235,
-                            "_name": {
+                            "_path": {
                               "$text": "Anno",
                               "$type": 1
                             }
@@ -19913,7 +19913,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) arguments: (argument_list)))))))))",
+    "expectedReparseTree": "(class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) arguments: (argument_list)))))))))",
     "expectedSourceOut": "public class Anno { public void anno ( ) { this . ABCÃ¢ = new @ Anno Point ( ) ; } }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -20002,7 +20002,7 @@
                       "_annotations": [
                         {
                           "$type": 235,
-                          "_name": {
+                          "_path": {
                             "$text": "Anno",
                             "$type": 1
                           }
@@ -20046,7 +20046,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) arguments: (argument_list))))))))",
+    "expectedReparseTree": "(class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) arguments: (argument_list))))))))",
     "expectedSourceOut": "{ public void anno ( ) { this . ABCÃ¢ = new @ Anno Point ( ) ; } }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -20084,7 +20084,7 @@
                   "_annotations": [
                     {
                       "$type": 235,
-                      "_name": {
+                      "_path": {
                         "$text": "Anno",
                         "$type": 1
                       }
@@ -20126,7 +20126,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) arguments: (argument_list)))))))",
+    "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) arguments: (argument_list)))))))",
     "expectedSourceOut": "public void anno ( ) { this . ABCÃ¢ = new @ Anno Point ( ) ; }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -20183,7 +20183,7 @@
                 "_annotations": [
                   {
                     "$type": 235,
-                    "_name": {
+                    "_path": {
                       "$text": "Anno",
                       "$type": 1
                     }
@@ -20209,7 +20209,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) arguments: (argument_list))))))",
+    "expectedReparseTree": "(block statements: (expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) arguments: (argument_list))))))",
     "expectedSourceOut": "{ this . ABCÃ¢ = new @ Anno Point ( ) ; }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -20241,7 +20241,7 @@
             "_annotations": [
               {
                 "$type": 235,
-                "_name": {
+                "_path": {
                   "$text": "Anno",
                   "$type": 1
                 }
@@ -20265,7 +20265,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) arguments: (argument_list)))))",
+    "expectedReparseTree": "(expression_statement expression: (assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) arguments: (argument_list)))))",
     "expectedSourceOut": "this . ABCÃ¢ = new @ Anno Point ( ) ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -20295,7 +20295,7 @@
           "_annotations": [
             {
               "$type": 235,
-              "_name": {
+              "_path": {
                 "$text": "Anno",
                 "$type": 1
               }
@@ -20318,7 +20318,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) arguments: (argument_list))))",
+    "expectedReparseTree": "(assignment_expression left: (field_access object: (this) property: (identifier)) right: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) arguments: (argument_list))))",
     "expectedSourceOut": "this . ABCÃ¢ = new @ Anno Point ( )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -20363,7 +20363,7 @@
         "_annotations": [
           {
             "$type": 235,
-            "_name": {
+            "_path": {
               "$text": "Anno",
               "$type": 1
             }
@@ -20385,7 +20385,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) arguments: (argument_list)))",
+    "expectedReparseTree": "(object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) arguments: (argument_list)))",
     "expectedSourceOut": "new @ Anno Point ( )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -20402,7 +20402,7 @@
       "_annotations": [
         {
           "$type": 235,
-          "_name": {
+          "_path": {
             "$text": "Anno",
             "$type": 1
           }
@@ -20423,7 +20423,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(unqualified_object_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) arguments: (argument_list))",
+    "expectedReparseTree": "(unqualified_object_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) arguments: (argument_list))",
     "expectedSourceOut": "new @ Anno Point ( )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -20437,7 +20437,7 @@
     "grammar": "java",
     "input": {
       "$type": 235,
-      "_name": {
+      "_path": {
         "$text": "Anno",
         "$type": 1
       }
@@ -20448,7 +20448,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation name: (identifier))",
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
     "expectedSourceOut": "@ Anno",
     "grammar": "java",
     "kind": "roundtrip",
@@ -20625,7 +20625,7 @@
                           "_annotations": [
                             {
                               "$type": 235,
-                              "_name": {
+                              "_path": {
                                 "$text": "BH",
                                 "$type": 1
                               }
@@ -20651,7 +20651,7 @@
                                   "_annotations": [
                                     {
                                       "$type": 235,
-                                      "_name": {
+                                      "_path": {
                                         "$text": "BI",
                                         "$type": 1
                                       }
@@ -20673,7 +20673,7 @@
                                 "_annotations": [
                                   {
                                     "$type": 235,
-                                    "_name": {
+                                    "_path": {
                                       "$text": "BG",
                                       "$type": 1
                                     }
@@ -20727,7 +20727,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation name: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))))))))",
+    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))))))))",
     "expectedSourceOut": "\npublic class A { public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -20758,7 +20758,7 @@
                       "_annotations": [
                         {
                           "$type": 235,
-                          "_name": {
+                          "_path": {
                             "$text": "BH",
                             "$type": 1
                           }
@@ -20784,7 +20784,7 @@
                               "_annotations": [
                                 {
                                   "$type": 235,
-                                  "_name": {
+                                  "_path": {
                                     "$text": "BI",
                                     "$type": 1
                                   }
@@ -20806,7 +20806,7 @@
                             "_annotations": [
                               {
                                 "$type": 235,
-                                "_name": {
+                                "_path": {
                                   "$text": "BG",
                                   "$type": 1
                                 }
@@ -20858,7 +20858,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation name: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))))))))",
+    "expectedReparseTree": "(class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))))))))",
     "expectedSourceOut": "public class A { public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -20935,7 +20935,7 @@
                     "_annotations": [
                       {
                         "$type": 235,
-                        "_name": {
+                        "_path": {
                           "$text": "BH",
                           "$type": 1
                         }
@@ -20961,7 +20961,7 @@
                             "_annotations": [
                               {
                                 "$type": 235,
-                                "_name": {
+                                "_path": {
                                   "$text": "BI",
                                   "$type": 1
                                 }
@@ -20983,7 +20983,7 @@
                           "_annotations": [
                             {
                               "$type": 235,
-                              "_name": {
+                              "_path": {
                                 "$text": "BG",
                                 "$type": 1
                               }
@@ -21024,7 +21024,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation name: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))))))",
+    "expectedReparseTree": "(class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))))))",
     "expectedSourceOut": "{ public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21050,7 +21050,7 @@
                 "_annotations": [
                   {
                     "$type": 235,
-                    "_name": {
+                    "_path": {
                       "$text": "BH",
                       "$type": 1
                     }
@@ -21076,7 +21076,7 @@
                         "_annotations": [
                           {
                             "$type": 235,
-                            "_name": {
+                            "_path": {
                               "$text": "BI",
                               "$type": 1
                             }
@@ -21098,7 +21098,7 @@
                       "_annotations": [
                         {
                           "$type": 235,
-                          "_name": {
+                          "_path": {
                             "$text": "BG",
                             "$type": 1
                           }
@@ -21137,7 +21137,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation name: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))))))",
+    "expectedReparseTree": "(constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))))))",
     "expectedSourceOut": "public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21183,7 +21183,7 @@
               "_annotations": [
                 {
                   "$type": 235,
-                  "_name": {
+                  "_path": {
                     "$text": "BH",
                     "$type": 1
                   }
@@ -21209,7 +21209,7 @@
                       "_annotations": [
                         {
                           "$type": 235,
-                          "_name": {
+                          "_path": {
                             "$text": "BI",
                             "$type": 1
                           }
@@ -21231,7 +21231,7 @@
                     "_annotations": [
                       {
                         "$type": 235,
-                        "_name": {
+                        "_path": {
                           "$text": "BG",
                           "$type": 1
                         }
@@ -21255,7 +21255,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation name: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))))",
+    "expectedReparseTree": "(constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))))",
     "expectedSourceOut": "{ return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21276,7 +21276,7 @@
           "_annotations": [
             {
               "$type": 235,
-              "_name": {
+              "_path": {
                 "$text": "BH",
                 "$type": 1
               }
@@ -21302,7 +21302,7 @@
                   "_annotations": [
                     {
                       "$type": 235,
-                      "_name": {
+                      "_path": {
                         "$text": "BI",
                         "$type": 1
                       }
@@ -21324,7 +21324,7 @@
                 "_annotations": [
                   {
                     "$type": 235,
-                    "_name": {
+                    "_path": {
                       "$text": "BG",
                       "$type": 1
                     }
@@ -21346,7 +21346,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation name: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))))",
+    "expectedReparseTree": "(return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))))",
     "expectedSourceOut": "return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21365,7 +21365,7 @@
         "_annotations": [
           {
             "$type": 235,
-            "_name": {
+            "_path": {
               "$text": "BH",
               "$type": 1
             }
@@ -21391,7 +21391,7 @@
                 "_annotations": [
                   {
                     "$type": 235,
-                    "_name": {
+                    "_path": {
                       "$text": "BI",
                       "$type": 1
                     }
@@ -21413,7 +21413,7 @@
               "_annotations": [
                 {
                   "$type": 235,
-                  "_name": {
+                  "_path": {
                     "$text": "BG",
                     "$type": 1
                   }
@@ -21434,7 +21434,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation name: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))",
+    "expectedReparseTree": "(object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))",
     "expectedSourceOut": "new < @ BG Inner > @ BH Inner < @ BI Inner > ( null )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21451,7 +21451,7 @@
       "_annotations": [
         {
           "$type": 235,
-          "_name": {
+          "_path": {
             "$text": "BH",
             "$type": 1
           }
@@ -21477,7 +21477,7 @@
               "_annotations": [
                 {
                   "$type": 235,
-                  "_name": {
+                  "_path": {
                     "$text": "BI",
                     "$type": 1
                   }
@@ -21499,7 +21499,7 @@
             "_annotations": [
               {
                 "$type": 235,
-                "_name": {
+                "_path": {
                   "$text": "BG",
                   "$type": 1
                 }
@@ -21519,7 +21519,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation name: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))",
+    "expectedReparseTree": "(unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))",
     "expectedSourceOut": "new < @ BG Inner > @ BH Inner < @ BI Inner > ( null )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21539,7 +21539,7 @@
           "_annotations": [
             {
               "$type": 235,
-              "_name": {
+              "_path": {
                 "$text": "BG",
                 "$type": 1
               }
@@ -21558,7 +21558,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier)))",
+    "expectedReparseTree": "(type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))",
     "expectedSourceOut": "< @ BG Inner >",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21578,7 +21578,7 @@
           "_annotations": [
             {
               "$type": 235,
-              "_name": {
+              "_path": {
                 "$text": "BI",
                 "$type": 1
               }
@@ -21597,7 +21597,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier)))",
+    "expectedReparseTree": "(type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))",
     "expectedSourceOut": "< @ BI Inner >",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21614,7 +21614,7 @@
       "_annotations": [
         {
           "$type": 235,
-          "_name": {
+          "_path": {
             "$text": "BG",
             "$type": 1
           }
@@ -21631,7 +21631,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier))",
+    "expectedReparseTree": "(annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))",
     "expectedSourceOut": "@ BG Inner",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21648,7 +21648,7 @@
       "_annotations": [
         {
           "$type": 235,
-          "_name": {
+          "_path": {
             "$text": "BI",
             "$type": 1
           }
@@ -21665,7 +21665,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier))",
+    "expectedReparseTree": "(annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))",
     "expectedSourceOut": "@ BI Inner",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21679,7 +21679,7 @@
     "grammar": "java",
     "input": {
       "$type": 235,
-      "_name": {
+      "_path": {
         "$text": "BG",
         "$type": 1
       }
@@ -21690,7 +21690,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation name: (identifier))",
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
     "expectedSourceOut": "@ BG",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21704,7 +21704,7 @@
     "grammar": "java",
     "input": {
       "$type": 235,
-      "_name": {
+      "_path": {
         "$text": "BH",
         "$type": 1
       }
@@ -21715,7 +21715,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation name: (identifier))",
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
     "expectedSourceOut": "@ BH",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21729,7 +21729,7 @@
     "grammar": "java",
     "input": {
       "$type": 235,
-      "_name": {
+      "_path": {
         "$text": "BI",
         "$type": 1
       }
@@ -21740,7 +21740,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation name: (identifier))",
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
     "expectedSourceOut": "@ BI",
     "grammar": "java",
     "kind": "roundtrip",
@@ -21766,7 +21766,7 @@
             "_annotations": [
               {
                 "$type": 235,
-                "_name": {
+                "_path": {
                   "$text": "BI",
                   "$type": 1
                 }
@@ -21786,7 +21786,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation name: (identifier)) unannotated_type: (identifier))))",
+    "expectedReparseTree": "(generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))))",
     "expectedSourceOut": "Inner < @ BI Inner >",
     "grammar": "java",
     "kind": "roundtrip",
@@ -30504,7 +30504,7 @@
                   "_content": [
                     {
                       "$type": 238,
-                      "_key": {
+                      "_parameter": {
                         "$text": "value",
                         "$type": 1
                       },
@@ -30520,7 +30520,7 @@
                     }
                   ]
                 },
-                "_name": {
+                "_path": {
                   "$text": "SuppressWarnings",
                   "$type": 1
                 }
@@ -30532,7 +30532,7 @@
                   "_content": [
                     {
                       "$type": 238,
-                      "_key": {
+                      "_parameter": {
                         "$text": "module",
                         "$type": 1
                       },
@@ -30548,7 +30548,7 @@
                     },
                     {
                       "$type": 238,
-                      "_key": {
+                      "_parameter": {
                         "$text": "emulated",
                         "$type": 1
                       },
@@ -30556,7 +30556,7 @@
                     }
                   ]
                 },
-                "_name": {
+                "_path": {
                   "$text": "GwtCompatible",
                   "$type": 1
                 }
@@ -30576,7 +30576,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers elements: (annotation name: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))))) elements: (annotation name: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (true))))) name: (identifier) body: (class_body)))",
+    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers elements: (annotation path: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))))) elements: (annotation path: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (true))))) name: (identifier) body: (class_body)))",
     "expectedSourceOut": "\n@ SuppressWarnings ( value = \"unchecked\" ) @ GwtCompatible ( module = \"foo\" , emulated = true ) class Duck { }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -30604,7 +30604,7 @@
               "_content": [
                 {
                   "$type": 238,
-                  "_key": {
+                  "_parameter": {
                     "$text": "value",
                     "$type": 1
                   },
@@ -30620,7 +30620,7 @@
                 }
               ]
             },
-            "_name": {
+            "_path": {
               "$text": "SuppressWarnings",
               "$type": 1
             }
@@ -30632,7 +30632,7 @@
               "_content": [
                 {
                   "$type": 238,
-                  "_key": {
+                  "_parameter": {
                     "$text": "module",
                     "$type": 1
                   },
@@ -30648,7 +30648,7 @@
                 },
                 {
                   "$type": 238,
-                  "_key": {
+                  "_parameter": {
                     "$text": "emulated",
                     "$type": 1
                   },
@@ -30656,7 +30656,7 @@
                 }
               ]
             },
-            "_name": {
+            "_path": {
               "$text": "GwtCompatible",
               "$type": 1
             }
@@ -30674,7 +30674,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration modifiers: (modifiers elements: (annotation name: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))))) elements: (annotation name: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (true))))) name: (identifier) body: (class_body))",
+    "expectedReparseTree": "(class_declaration modifiers: (modifiers elements: (annotation path: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))))) elements: (annotation path: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (true))))) name: (identifier) body: (class_body))",
     "expectedSourceOut": "@ SuppressWarnings ( value = \"unchecked\" ) @ GwtCompatible ( module = \"foo\" , emulated = true ) class Duck { }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -30696,7 +30696,7 @@
             "_content": [
               {
                 "$type": 238,
-                "_key": {
+                "_parameter": {
                   "$text": "value",
                   "$type": 1
                 },
@@ -30712,7 +30712,7 @@
               }
             ]
           },
-          "_name": {
+          "_path": {
             "$text": "SuppressWarnings",
             "$type": 1
           }
@@ -30724,7 +30724,7 @@
             "_content": [
               {
                 "$type": 238,
-                "_key": {
+                "_parameter": {
                   "$text": "module",
                   "$type": 1
                 },
@@ -30740,7 +30740,7 @@
               },
               {
                 "$type": 238,
-                "_key": {
+                "_parameter": {
                   "$text": "emulated",
                   "$type": 1
                 },
@@ -30748,7 +30748,7 @@
               }
             ]
           },
-          "_name": {
+          "_path": {
             "$text": "GwtCompatible",
             "$type": 1
           }
@@ -30761,7 +30761,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(modifiers elements: (annotation name: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))))) elements: (annotation name: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (true)))))",
+    "expectedReparseTree": "(modifiers elements: (annotation path: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))))) elements: (annotation path: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (true)))))",
     "expectedSourceOut": "@ SuppressWarnings ( value = \"unchecked\" ) @ GwtCompatible ( module = \"foo\" , emulated = true )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -30780,7 +30780,7 @@
         "_content": [
           {
             "$type": 238,
-            "_key": {
+            "_parameter": {
               "$text": "value",
               "$type": 1
             },
@@ -30796,7 +30796,7 @@
           }
         ]
       },
-      "_name": {
+      "_path": {
         "$text": "SuppressWarnings",
         "$type": 1
       }
@@ -30807,7 +30807,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(annotation name: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment)))))",
+    "expectedReparseTree": "(annotation path: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment)))))",
     "expectedSourceOut": "@ SuppressWarnings ( value = \"unchecked\" )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -30826,7 +30826,7 @@
         "_content": [
           {
             "$type": 238,
-            "_key": {
+            "_parameter": {
               "$text": "module",
               "$type": 1
             },
@@ -30842,7 +30842,7 @@
           },
           {
             "$type": 238,
-            "_key": {
+            "_parameter": {
               "$text": "emulated",
               "$type": 1
             },
@@ -30850,7 +30850,7 @@
           }
         ]
       },
-      "_name": {
+      "_path": {
         "$text": "GwtCompatible",
         "$type": 1
       }
@@ -30861,7 +30861,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(annotation name: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (true))))",
+    "expectedReparseTree": "(annotation path: (identifier) arguments: (annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (true))))",
     "expectedSourceOut": "@ GwtCompatible ( module = \"foo\" , emulated = true )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -30878,7 +30878,7 @@
       "_content": [
         {
           "$type": 238,
-          "_key": {
+          "_parameter": {
             "$text": "value",
             "$type": 1
           },
@@ -30900,7 +30900,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))))",
+    "expectedReparseTree": "(annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))))",
     "expectedSourceOut": "( value = \"unchecked\" )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -30917,7 +30917,7 @@
       "_content": [
         {
           "$type": 238,
-          "_key": {
+          "_parameter": {
             "$text": "module",
             "$type": 1
           },
@@ -30933,7 +30933,7 @@
         },
         {
           "$type": 238,
-          "_key": {
+          "_parameter": {
             "$text": "emulated",
             "$type": 1
           },
@@ -30947,7 +30947,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(annotation_argument_list element_value_pair: (element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair key: (identifier) value: (true)))",
+    "expectedReparseTree": "(annotation_argument_list element_value_pair: (element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment))) element_value_pair: (element_value_pair parameter: (identifier) value: (true)))",
     "expectedSourceOut": "( module = \"foo\" , emulated = true )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -30961,7 +30961,7 @@
     "grammar": "java",
     "input": {
       "$type": 238,
-      "_key": {
+      "_parameter": {
         "$text": "value",
         "$type": 1
       },
@@ -30981,7 +30981,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment)))",
+    "expectedReparseTree": "(element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment)))",
     "expectedSourceOut": "value = \"unchecked\"",
     "grammar": "java",
     "kind": "roundtrip",
@@ -30995,7 +30995,7 @@
     "grammar": "java",
     "input": {
       "$type": 238,
-      "_key": {
+      "_parameter": {
         "$text": "module",
         "$type": 1
       },
@@ -31015,7 +31015,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(element_value_pair key: (identifier) value: (string_literal_line elements: (string_fragment)))",
+    "expectedReparseTree": "(element_value_pair parameter: (identifier) value: (string_literal_line elements: (string_fragment)))",
     "expectedSourceOut": "module = \"foo\"",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31029,7 +31029,7 @@
     "grammar": "java",
     "input": {
       "$type": 238,
-      "_key": {
+      "_parameter": {
         "$text": "emulated",
         "$type": 1
       },
@@ -31041,7 +31041,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(element_value_pair key: (identifier) value: (true))",
+    "expectedReparseTree": "(element_value_pair parameter: (identifier) value: (true))",
     "expectedSourceOut": "emulated = true",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31150,7 +31150,7 @@
                   "_elements": [
                     {
                       "$type": 235,
-                      "_name": {
+                      "_path": {
                         "$text": "bar",
                         "$type": 1
                       }
@@ -31175,7 +31175,7 @@
             "_elements": [
               {
                 "$type": 235,
-                "_name": {
+                "_path": {
                   "$text": "Override",
                   "$type": 1
                 }
@@ -31195,7 +31195,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers elements: (marker_annotation name: (identifier))) name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers elements: (marker_annotation name: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block)))))",
+    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers elements: (marker_annotation path: (identifier))) name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers elements: (marker_annotation path: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block)))))",
     "expectedSourceOut": "\n@ Override class Quack { @ bar public void foo ( ) { } }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31224,7 +31224,7 @@
               "_elements": [
                 {
                   "$type": 235,
-                  "_name": {
+                  "_path": {
                     "$text": "bar",
                     "$type": 1
                   }
@@ -31249,7 +31249,7 @@
         "_elements": [
           {
             "$type": 235,
-            "_name": {
+            "_path": {
               "$text": "Override",
               "$type": 1
             }
@@ -31267,7 +31267,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration modifiers: (modifiers elements: (marker_annotation name: (identifier))) name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers elements: (marker_annotation name: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block))))",
+    "expectedReparseTree": "(class_declaration modifiers: (modifiers elements: (marker_annotation path: (identifier))) name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers elements: (marker_annotation path: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block))))",
     "expectedSourceOut": "@ Override class Quack { @ bar public void foo ( ) { } }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31284,7 +31284,7 @@
       "_elements": [
         {
           "$type": 235,
-          "_name": {
+          "_path": {
             "$text": "Override",
             "$type": 1
           }
@@ -31297,7 +31297,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(modifiers elements: (marker_annotation name: (identifier)))",
+    "expectedReparseTree": "(modifiers elements: (marker_annotation path: (identifier)))",
     "expectedSourceOut": "@ Override",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31314,7 +31314,7 @@
       "_elements": [
         {
           "$type": 235,
-          "_name": {
+          "_path": {
             "$text": "bar",
             "$type": 1
           }
@@ -31328,7 +31328,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(modifiers elements: (marker_annotation name: (identifier)))",
+    "expectedReparseTree": "(modifiers elements: (marker_annotation path: (identifier)))",
     "expectedSourceOut": "@ bar public",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31342,7 +31342,7 @@
     "grammar": "java",
     "input": {
       "$type": 235,
-      "_name": {
+      "_path": {
         "$text": "Override",
         "$type": 1
       }
@@ -31353,7 +31353,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation name: (identifier))",
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
     "expectedSourceOut": "@ Override",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31367,7 +31367,7 @@
     "grammar": "java",
     "input": {
       "$type": 235,
-      "_name": {
+      "_path": {
         "$text": "bar",
         "$type": 1
       }
@@ -31378,7 +31378,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation name: (identifier))",
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
     "expectedSourceOut": "@ bar",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31405,7 +31405,7 @@
             "_elements": [
               {
                 "$type": 235,
-                "_name": {
+                "_path": {
                   "$text": "bar",
                   "$type": 1
                 }
@@ -31431,7 +31431,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body class_body_declarations: (method_declaration modifiers: (modifiers elements: (marker_annotation name: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block)))",
+    "expectedReparseTree": "(class_body class_body_declarations: (method_declaration modifiers: (modifiers elements: (marker_annotation path: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block)))",
     "expectedSourceOut": "{ @ bar public void foo ( ) { } }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31455,7 +31455,7 @@
         "_elements": [
           {
             "$type": 235,
-            "_name": {
+            "_path": {
               "$text": "bar",
               "$type": 1
             }
@@ -31479,7 +31479,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_declaration modifiers: (modifiers elements: (marker_annotation name: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block))",
+    "expectedReparseTree": "(method_declaration modifiers: (modifiers elements: (marker_annotation path: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block))",
     "expectedSourceOut": "@ bar public void foo ( ) { }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31566,7 +31566,7 @@
                     }
                   ]
                 },
-                "_name": {
+                "_path": {
                   "$text": "Duck",
                   "$type": 1
                 }
@@ -31587,7 +31587,7 @@
                     }
                   ]
                 },
-                "_name": {
+                "_path": {
                   "$text": "SuppressWarnings",
                   "$type": 1
                 }
@@ -31607,7 +31607,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers elements: (annotation name: (identifier) arguments: (annotation_argument_list (field_access object: (identifier) property: (identifier)))) elements: (annotation name: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment))))) name: (identifier) body: (class_body)))",
+    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers elements: (annotation path: (identifier) arguments: (annotation_argument_list (field_access object: (identifier) property: (identifier)))) elements: (annotation path: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment))))) name: (identifier) body: (class_body)))",
     "expectedSourceOut": "\n@ Duck ( waddle . swim ) @ SuppressWarnings ( \"unchecked\" ) class Quack { }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31646,7 +31646,7 @@
                 }
               ]
             },
-            "_name": {
+            "_path": {
               "$text": "Duck",
               "$type": 1
             }
@@ -31667,7 +31667,7 @@
                 }
               ]
             },
-            "_name": {
+            "_path": {
               "$text": "SuppressWarnings",
               "$type": 1
             }
@@ -31685,7 +31685,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration modifiers: (modifiers elements: (annotation name: (identifier) arguments: (annotation_argument_list (field_access object: (identifier) property: (identifier)))) elements: (annotation name: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment))))) name: (identifier) body: (class_body))",
+    "expectedReparseTree": "(class_declaration modifiers: (modifiers elements: (annotation path: (identifier) arguments: (annotation_argument_list (field_access object: (identifier) property: (identifier)))) elements: (annotation path: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment))))) name: (identifier) body: (class_body))",
     "expectedSourceOut": "@ Duck ( waddle . swim ) @ SuppressWarnings ( \"unchecked\" ) class Quack { }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31718,7 +31718,7 @@
               }
             ]
           },
-          "_name": {
+          "_path": {
             "$text": "Duck",
             "$type": 1
           }
@@ -31739,7 +31739,7 @@
               }
             ]
           },
-          "_name": {
+          "_path": {
             "$text": "SuppressWarnings",
             "$type": 1
           }
@@ -31752,7 +31752,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(modifiers elements: (annotation name: (identifier) arguments: (annotation_argument_list (field_access object: (identifier) property: (identifier)))) elements: (annotation name: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment)))))",
+    "expectedReparseTree": "(modifiers elements: (annotation path: (identifier) arguments: (annotation_argument_list (field_access object: (identifier) property: (identifier)))) elements: (annotation path: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment)))))",
     "expectedSourceOut": "@ Duck ( waddle . swim ) @ SuppressWarnings ( \"unchecked\" )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31782,7 +31782,7 @@
           }
         ]
       },
-      "_name": {
+      "_path": {
         "$text": "Duck",
         "$type": 1
       }
@@ -31793,7 +31793,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(annotation name: (identifier) arguments: (annotation_argument_list (field_access object: (identifier) property: (identifier))))",
+    "expectedReparseTree": "(annotation path: (identifier) arguments: (annotation_argument_list (field_access object: (identifier) property: (identifier))))",
     "expectedSourceOut": "@ Duck ( waddle . swim )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -31821,7 +31821,7 @@
           }
         ]
       },
-      "_name": {
+      "_path": {
         "$text": "SuppressWarnings",
         "$type": 1
       }
@@ -31832,7 +31832,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(annotation name: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment))))",
+    "expectedReparseTree": "(annotation path: (identifier) arguments: (annotation_argument_list (string_literal_line elements: (string_fragment))))",
     "expectedSourceOut": "@ SuppressWarnings ( \"unchecked\" )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -32006,7 +32006,7 @@
                 "_annotations": [
                   {
                     "$type": 235,
-                    "_name": {
+                    "_path": {
                       "$text": "Nullable",
                       "$type": 1
                     }
@@ -32052,7 +32052,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (local_variable_declaration type: (array_type element: (identifier) dimensions: (dimensions)) declarator: (variable_declarator name: (identifier) value: (array_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2)))))))",
+    "expectedReparseTree": "(program toplevel_statements: (local_variable_declaration type: (array_type element: (identifier) dimensions: (dimensions)) declarator: (variable_declarator name: (identifier) value: (array_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2)))))))",
     "expectedSourceOut": "\nString [ ] allMyStrings = new @ Nullable String [ 5 ] ;\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -32078,7 +32078,7 @@
             "_annotations": [
               {
                 "$type": 235,
-                "_name": {
+                "_path": {
                   "$text": "Nullable",
                   "$type": 1
                 }
@@ -32122,7 +32122,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_variable_declaration type: (array_type element: (identifier) dimensions: (dimensions)) declarator: (variable_declarator name: (identifier) value: (array_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2))))))",
+    "expectedReparseTree": "(local_variable_declaration type: (array_type element: (identifier) dimensions: (dimensions)) declarator: (variable_declarator name: (identifier) value: (array_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2))))))",
     "expectedSourceOut": "String [ ] allMyStrings = new @ Nullable String [ 5 ] ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -32196,7 +32196,7 @@
         "_annotations": [
           {
             "$type": 235,
-            "_name": {
+            "_path": {
               "$text": "Nullable",
               "$type": 1
             }
@@ -32227,7 +32227,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator name: (identifier) value: (array_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2)))))",
+    "expectedReparseTree": "(variable_declarator name: (identifier) value: (array_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2)))))",
     "expectedSourceOut": "allMyStrings = new @ Nullable String [ 5 ]",
     "grammar": "java",
     "kind": "roundtrip",
@@ -32244,7 +32244,7 @@
       "_annotations": [
         {
           "$type": 235,
-          "_name": {
+          "_path": {
             "$text": "Nullable",
             "$type": 1
           }
@@ -32274,7 +32274,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2))))",
+    "expectedReparseTree": "(array_creation_expression annotations: (marker_annotation path: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2))))",
     "expectedSourceOut": "new @ Nullable String [ 5 ]",
     "grammar": "java",
     "kind": "roundtrip",
@@ -32288,7 +32288,7 @@
     "grammar": "java",
     "input": {
       "$type": 235,
-      "_name": {
+      "_path": {
         "$text": "Nullable",
         "$type": 1
       }
@@ -32299,7 +32299,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation name: (identifier))",
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
     "expectedSourceOut": "@ Nullable",
     "grammar": "java",
     "kind": "roundtrip",
@@ -58000,7 +58000,7 @@
                 "$text": "bar",
                 "$type": 1
               },
-              "_name": {
+              "_method": {
                 "$text": "method",
                 "$type": 1
               }
@@ -58022,7 +58022,7 @@
                 "$type": 1
               }
             },
-            "_name": {
+            "_method": {
               "$text": "method",
               "$type": 1
             }
@@ -58043,7 +58043,7 @@
                 "$type": 1
               }
             },
-            "_name": 57
+            "_method": 57
           }
         },
         {
@@ -58066,7 +58066,7 @@
                 ]
               }
             },
-            "_name": {
+            "_method": {
               "$text": "apply",
               "$type": 1
             }
@@ -58077,7 +58077,7 @@
           "_expression": {
             "$type": 194,
             "_content": 116,
-            "_name": {
+            "_method": {
               "$text": "something",
               "$type": 1
             }
@@ -58091,7 +58091,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (expression_statement expression: (assignment_expression left: (identifier) right: (method_reference (identifier) name: (identifier)))) toplevel_statements: (expression_statement expression: (method_reference (field_access object: (identifier) property: (identifier)) name: (identifier))) toplevel_statements: (expression_statement expression: (method_reference (array_type element: (identifier) dimensions: (dimensions)))) toplevel_statements: (expression_statement expression: (method_reference (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) name: (identifier))) toplevel_statements: (expression_statement expression: (method_reference (super) name: (identifier))))",
+    "expectedReparseTree": "(program toplevel_statements: (expression_statement expression: (assignment_expression left: (identifier) right: (method_reference (identifier) method: (identifier)))) toplevel_statements: (expression_statement expression: (method_reference (field_access object: (identifier) property: (identifier)) method: (identifier))) toplevel_statements: (expression_statement expression: (method_reference (array_type element: (identifier) dimensions: (dimensions)))) toplevel_statements: (expression_statement expression: (method_reference (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) method: (identifier))) toplevel_statements: (expression_statement expression: (method_reference (super) method: (identifier))))",
     "expectedSourceOut": "\naction = bar :: method ; foo . bar :: method ; String [ ] :: new ; Foo < T > :: apply ; super :: something ;\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -58118,7 +58118,7 @@
             "$text": "bar",
             "$type": 1
           },
-          "_name": {
+          "_method": {
             "$text": "method",
             "$type": 1
           }
@@ -58131,7 +58131,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (assignment_expression left: (identifier) right: (method_reference (identifier) name: (identifier))))",
+    "expectedReparseTree": "(expression_statement expression: (assignment_expression left: (identifier) right: (method_reference (identifier) method: (identifier))))",
     "expectedSourceOut": "action = bar :: method ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -58158,7 +58158,7 @@
             "$type": 1
           }
         },
-        "_name": {
+        "_method": {
           "$text": "method",
           "$type": 1
         }
@@ -58170,7 +58170,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (method_reference (field_access object: (identifier) property: (identifier)) name: (identifier)))",
+    "expectedReparseTree": "(expression_statement expression: (method_reference (field_access object: (identifier) property: (identifier)) method: (identifier)))",
     "expectedSourceOut": "foo . bar :: method ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -58197,7 +58197,7 @@
             "$type": 1
           }
         },
-        "_name": 57
+        "_method": 57
       }
     },
     "kind": "render",
@@ -58238,7 +58238,7 @@
             ]
           }
         },
-        "_name": {
+        "_method": {
           "$text": "apply",
           "$type": 1
         }
@@ -58250,7 +58250,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (method_reference (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) name: (identifier)))",
+    "expectedReparseTree": "(expression_statement expression: (method_reference (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) method: (identifier)))",
     "expectedSourceOut": "Foo < T > :: apply ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -58267,7 +58267,7 @@
       "_expression": {
         "$type": 194,
         "_content": 116,
-        "_name": {
+        "_method": {
           "$text": "something",
           "$type": 1
         }
@@ -58279,7 +58279,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (method_reference (super) name: (identifier)))",
+    "expectedReparseTree": "(expression_statement expression: (method_reference (super) method: (identifier)))",
     "expectedSourceOut": "super :: something ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -58304,7 +58304,7 @@
           "$text": "bar",
           "$type": 1
         },
-        "_name": {
+        "_method": {
           "$text": "method",
           "$type": 1
         }
@@ -58316,7 +58316,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_expression left: (identifier) right: (method_reference (identifier) name: (identifier)))",
+    "expectedReparseTree": "(assignment_expression left: (identifier) right: (method_reference (identifier) method: (identifier)))",
     "expectedSourceOut": "action = bar :: method",
     "grammar": "java",
     "kind": "roundtrip",
@@ -58334,7 +58334,7 @@
         "$text": "bar",
         "$type": 1
       },
-      "_name": {
+      "_method": {
         "$text": "method",
         "$type": 1
       }
@@ -58345,7 +58345,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_reference (identifier) name: (identifier))",
+    "expectedReparseTree": "(method_reference (identifier) method: (identifier))",
     "expectedSourceOut": "bar :: method",
     "grammar": "java",
     "kind": "roundtrip",
@@ -58370,7 +58370,7 @@
           "$type": 1
         }
       },
-      "_name": {
+      "_method": {
         "$text": "method",
         "$type": 1
       }
@@ -58381,7 +58381,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_reference (field_access object: (identifier) property: (identifier)) name: (identifier))",
+    "expectedReparseTree": "(method_reference (field_access object: (identifier) property: (identifier)) method: (identifier))",
     "expectedSourceOut": "foo . bar :: method",
     "grammar": "java",
     "kind": "roundtrip",
@@ -58406,7 +58406,7 @@
           "$type": 1
         }
       },
-      "_name": 57
+      "_method": 57
     },
     "kind": "render",
     "pattern": "method_reference",
@@ -58444,7 +58444,7 @@
           ]
         }
       },
-      "_name": {
+      "_method": {
         "$text": "apply",
         "$type": 1
       }
@@ -58455,7 +58455,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_reference (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) name: (identifier))",
+    "expectedReparseTree": "(method_reference (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) method: (identifier))",
     "expectedSourceOut": "Foo < T > :: apply",
     "grammar": "java",
     "kind": "roundtrip",
@@ -58470,7 +58470,7 @@
     "input": {
       "$type": 194,
       "_content": 116,
-      "_name": {
+      "_method": {
         "$text": "something",
         "$type": 1
       }
@@ -58481,7 +58481,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_reference (super) name: (identifier))",
+    "expectedReparseTree": "(method_reference (super) method: (identifier))",
     "expectedSourceOut": "super :: something",
     "grammar": "java",
     "kind": "roundtrip",
@@ -65902,7 +65902,7 @@
                 "_annotations": [
                   {
                     "$type": 235,
-                    "_name": {
+                    "_path": {
                       "$text": "Foo",
                       "$type": 1
                     }
@@ -65929,7 +65929,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation name: (identifier)) variable_declarator: (variable_declarator name: (identifier)))) body: (block)))",
+    "expectedReparseTree": "(program toplevel_statements: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation path: (identifier)) variable_declarator: (variable_declarator name: (identifier)))) body: (block)))",
     "expectedSourceOut": "\nvoid foo ( int ... @ Foo x ) { }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -65960,7 +65960,7 @@
             "_annotations": [
               {
                 "$type": 235,
-                "_name": {
+                "_path": {
                   "$text": "Foo",
                   "$type": 1
                 }
@@ -65985,7 +65985,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation name: (identifier)) variable_declarator: (variable_declarator name: (identifier)))) body: (block))",
+    "expectedReparseTree": "(method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation path: (identifier)) variable_declarator: (variable_declarator name: (identifier)))) body: (block))",
     "expectedSourceOut": "void foo ( int ... @ Foo x ) { }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -66005,7 +66005,7 @@
           "_annotations": [
             {
               "$type": 235,
-              "_name": {
+              "_path": {
                 "$text": "Foo",
                 "$type": 1
               }
@@ -66028,7 +66028,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(formal_parameters_list element: (spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation name: (identifier)) variable_declarator: (variable_declarator name: (identifier))))",
+    "expectedReparseTree": "(formal_parameters_list element: (spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation path: (identifier)) variable_declarator: (variable_declarator name: (identifier))))",
     "expectedSourceOut": "( int ... @ Foo x )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -66045,7 +66045,7 @@
       "_annotations": [
         {
           "$type": 235,
-          "_name": {
+          "_path": {
             "$text": "Foo",
             "$type": 1
           }
@@ -66066,7 +66066,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation name: (identifier)) variable_declarator: (variable_declarator name: (identifier)))",
+    "expectedReparseTree": "(spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation path: (identifier)) variable_declarator: (variable_declarator name: (identifier)))",
     "expectedSourceOut": "int ... @ Foo x",
     "grammar": "java",
     "kind": "roundtrip",
@@ -66080,7 +66080,7 @@
     "grammar": "java",
     "input": {
       "$type": 235,
-      "_name": {
+      "_path": {
         "$text": "Foo",
         "$type": 1
       }
@@ -66091,7 +66091,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation name: (identifier))",
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
     "expectedSourceOut": "@ Foo",
     "grammar": "java",
     "kind": "roundtrip",

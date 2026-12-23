@@ -3,6 +3,7 @@ import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
 import { copyBaseOf, type CopyBase } from '../../dsl/automatic-variants.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { sourceChain } from '../../dsl/conflict-resolutions.ts';
+import type { WitnessFormItem } from '../../dsl/primitives/rule-cause.ts';
 
 export type FieldContents = Map<string, Set<string>>;
 
@@ -44,6 +45,7 @@ export interface FieldVerdict {
 	readonly renamed: readonly string[];
 	readonly dropped: readonly string[];
 	readonly unfielded: readonly string[];
+	readonly refused: readonly string[];
 }
 
 export interface FieldEditSite {
@@ -85,6 +87,17 @@ function leavesOf(contents: Iterable<string>): Set<string> {
 	return new Set([...keys].filter((key) => LEAF_TYPES.has((JSON.parse(key) as { readonly type: string }).type)));
 }
 
+const leafOf = (item: WitnessFormItem): string => (typeof item === 'string' ? `STRING ${item}` : `SYMBOL ${item.symbol}`);
+
+function shownBy(forms: readonly (readonly WitnessFormItem[])[], contents: ReadonlySet<string>): boolean {
+	if (forms.length === 0) return false;
+	const shown = new Set(forms.flatMap((form) => form.map(leafOf)));
+	return [...leavesOf(contents)].every((key) => {
+		const leaf = JSON.parse(key) as { readonly type: string; readonly value?: string; readonly name?: string };
+		return shown.has(`${leaf.type} ${leaf.type === 'STRING' ? leaf.value : leaf.name}`);
+	});
+}
+
 function holds(destination: ReadonlySet<string> | undefined, contents: ReadonlySet<string>, moved: boolean): boolean {
 	if (destination === undefined) return false;
 	if (!moved) return true;
@@ -97,11 +110,13 @@ export function judgeFields(
 	kept: FieldContents,
 	unfielded: ReadonlySet<string> = new Set(),
 	renames: ReadonlyMap<string, string> = new Map(),
-	moved: ReadonlySet<string> = new Set()
+	moved: ReadonlySet<string> = new Set(),
+	refusedForms: readonly (readonly WitnessFormItem[])[] = []
 ): FieldVerdict {
 	const renamed: string[] = [];
 	const dropped: string[] = [];
 	const accounted: string[] = [];
+	const refused: string[] = [];
 	for (const [name, contents] of upstream) {
 		if (kept.has(name)) continue;
 		const to = renames.get(name);
@@ -118,9 +133,10 @@ export function judgeFields(
 			([added, addedContents]) => !upstream.has(added) && [...contents].every((c) => addedContents.has(c))
 		);
 		if (replacement) renamed.push(`${name} -> ${replacement[0]}`);
+		else if (shownBy(refusedForms, contents)) refused.push(name);
 		else dropped.push(name);
 	}
-	return { renamed, dropped, unfielded: accounted };
+	return { renamed, dropped, unfielded: accounted, refused };
 }
 
 const symbolsOf = (rule: unknown, out = new Set<string>()): Set<string> => {
@@ -165,6 +181,11 @@ export function droppedFieldsOf(raw: Pick<RawGrammar, 'rules' | 'ruleCauses' | '
 			...declared
 		]);
 		const moved = new Set(declared.keys());
-		return judgeFields(fieldContentsOf(upstream[name]), kept, unfielded, renames, moved).dropped.map((field) => `${name}.${field}`);
+		const refusedForms = declaration.causes
+			.filter((declared) => declared.cause === 'accepts-invalid-syntax')
+			.flatMap((declared) => declared.witnesses ?? [])
+			.filter((witness) => witness.kind === name)
+			.map((witness) => witness.form);
+		return judgeFields(fieldContentsOf(upstream[name]), kept, unfielded, renames, moved, refusedForms).dropped.map((field) => `${name}.${field}`);
 	});
 }

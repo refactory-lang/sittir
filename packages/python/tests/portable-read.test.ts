@@ -79,7 +79,7 @@ describe('the portable read', () => {
 				{ $path: 'literal.string.escape', $value: '{{' },
 				{ $path: 'literal.string.text', $value: 'b' },
 				{ $path: 'literal.string.escape', $value: 'n' },
-				{ $path: 'expression.interpolation', expression: 'c', formatSpecifier: { $path: 'expression.interpolation.format', elements: ['>3'] } }
+				{ $path: 'expression.interpolation', expression: 'c', formatSpec: { $path: 'expression.interpolation.format', elements: ['>3'] } }
 			]
 		});
 		expect(roundTrip(source)).toBe(`${source}\n`);
@@ -112,21 +112,21 @@ describe('the portable read', () => {
 
 	it('reads a literal inside a pattern whose slot holds only containers as its path and text, and builds it back', () => {
 		const source = 'match x:\n    case 3j as b1:\n        pass\n';
-		expect(firstOf(source)).toMatchObject({ arms: [{ pattern: { $path: 'pattern.as', pattern: { $path: 'literal.number.integer.imaginary', $value: '3j' }, name: 'b1' } }] });
+		expect(firstOf(source)).toMatchObject({ arms: [{ pattern: { $path: 'pattern.declaration.variable', pattern: { $path: 'literal.number.integer.imaginary', $value: '3j' }, name: 'b1' } }] });
 		expect(roundTrip(source)).toBe(source);
 	});
 
 	it('reads a bare tuple\'s trailing comma as its flag where it holds two items or more, and builds it back from the flag', () => {
 		const tuple = (source: string) => (firstOf(source) as Read).value;
-		expect(tuple('x = 1, 2,')).toMatchObject({ $path: 'expression.collection.tuple.bare', $flags: ['trailingComma'] });
-		expect(tuple('x = 1, 2')).not.toHaveProperty('$flags');
-		expect(tuple('x = 1,')).not.toHaveProperty('$flags');
-		expect((firstOf('a, b, = c') as Read).name).toMatchObject({ $path: 'pattern.tuple.bare', $flags: ['trailingComma'] });
+		expect(tuple('x = 1, 2,')).toMatchObject({ $path: 'expression.collection.tuple.bare', $modifiers: ['trailingComma'] });
+		expect(tuple('x = 1, 2')).not.toHaveProperty('$modifiers');
+		expect(tuple('x = 1,')).not.toHaveProperty('$modifiers');
+		expect((firstOf('a, b, = c') as Read).name).toMatchObject({ $path: 'pattern.expression.collection.tuple.bare', $modifiers: ['trailingComma'] });
 		for (const source of ['x = 1, 2,\n', 'x = 1, 2\n', 'x = 1,\n', 'a, b, = c\n', 'for a, b, in c:\n    pass\n', 'match x:\n    case a, b,:\n        pass\n']) expect(roundTrip(source)).toBe(source);
 		const built = (flags: readonly string[]) =>
 			String(
 				runtime.engine.render(
-					runtime.build({ $path: 'declaration.variable', name: 'x', value: { $path: 'expression.collection.tuple.bare', $flags: flags, elements: ['a', 'b'] } } as never) as never
+					runtime.build({ $path: 'declaration.variable', name: 'x', value: { $path: 'expression.collection.tuple.bare', $modifiers: flags, elements: ['a', 'b'] } } as never) as never
 				)
 			);
 		expect(built(['trailingComma'])).toBe('x = a, b,');
@@ -158,9 +158,9 @@ describe('the portable read', () => {
 		const negative = { $path: 'literal.number.negative', value: { $path: 'literal.number.integer', $value: 1 } };
 		expect(firstOf('def f():\n    yield from x\n')).toMatchObject({ statements: [{ $path: 'expression.yield.delegate', expression: 'x' }] });
 		expect(firstOf('match x:\n    case -1:\n        pass\n')).toMatchObject({ arms: [{ pattern: negative }] });
-		expect(firstOf('match x:\n    case C(x=-1):\n        pass\n')).toMatchObject({ arms: [{ pattern: { fields: [{ $path: 'pattern.struct.field', pattern: negative }] } }] });
-		expect(firstOf('a, b,\n')).toEqual({ $path: 'expression.collection.tuple.bare', $flags: ['trailingComma'], elements: ['a', 'b'] });
-		expect(() => runtime.build(negative as never)).toThrow('portable build: literal.number.negative has no root build in python; it builds in a holder slot of _simple_pattern, keyword_pattern');
+		expect(firstOf('match x:\n    case C(x=-1):\n        pass\n')).toMatchObject({ arms: [{ pattern: { fields: [{ $path: 'pattern.element.struct.field', pattern: negative }] } }] });
+		expect(firstOf('a, b,\n')).toEqual({ $path: 'expression.collection.tuple.bare', $modifiers: ['trailingComma'], elements: ['a', 'b'] });
+		expect(() => runtime.build(negative as never)).toThrow('portable build: literal.number.negative has no root build in python; it builds in a holder slot of _simple_pattern, key_value_pattern, keyword_pattern, union_pattern');
 	});
 
 	it('reads a subscript or match subject list as the bare tuple by its comma, and builds its one item with the comma', () => {
@@ -168,7 +168,7 @@ describe('the portable read', () => {
 		const one = { $path: 'literal.number.integer', $value: 1 };
 		expect(expression('c[1]\n')).toMatchObject({ $path: 'expression.subscript', index: one });
 		expect(expression('c[1,]\n').index).toEqual({ $path: 'expression.collection.tuple.bare', elements: [one] });
-		expect(expression('c[1, 2,]\n').index).toMatchObject({ $flags: ['trailingComma'] });
+		expect(expression('c[1, 2,]\n').index).toMatchObject({ $modifiers: ['trailingComma'] });
 		expect((firstOf('match a:\n    case b:\n        pass\n') as Read).subject).toBe('a');
 		expect((firstOf('match a,:\n    case b:\n        pass\n') as Read).subject).toEqual({ $path: 'expression.collection.tuple.bare', elements: ['a'] });
 		const subscript = { $path: 'expression.subscript', object: 'c', index: { $path: 'expression.collection.tuple.bare', elements: ['b'] } };
@@ -213,23 +213,23 @@ describe('the portable read', () => {
 
 	it('reads Optional[X] as a nullable type of X, spells Optional back, and keeps another generic a generic', () => {
 		const typeOf = (source: string) => (firstOf(source) as Read).type;
-		expect(typeOf('x: Optional[int] = 1')).toEqual({ $path: 'type.nullable', type: 'int' });
+		expect(typeOf('x: Optional[int] = 1')).toEqual({ $path: 'type.expression.instantiation.nullable', type: 'int' });
 		expect(roundTrip('x: Optional[int] = 1')).toBe('x: Optional[int] = 1\n');
-		expect(String(runtime.engine.render(runtime.build({ $path: 'type.nullable', type: 'int' }) as never))).toBe('Optional[int]');
-		expect(typeOf('x: List[int] = 1')).toEqual({ $path: 'type.generic', name: 'List', typeArguments: ['int'] });
+		expect(String(runtime.engine.render(runtime.build({ $path: 'type.expression.instantiation.nullable', type: 'int' }) as never))).toBe('Optional[int]');
+		expect(typeOf('x: List[int] = 1')).toEqual({ $path: 'type.expression.instantiation', type: 'List', typeArguments: ['int'] });
 	});
 
 	it('reads an unpacked generic type argument as the rest type of the generic, and an unpacked name as the rest type of the name', () => {
 		const typeOf = (source: string) => (firstOf(source) as Read).type;
 		const unpacked = (type: unknown) => ({ $path: 'type.rest', type });
 		expect(typeOf('x: tuple[int, *tuple[str, ...]]')).toEqual({
-			$path: 'type.generic',
-			name: 'tuple',
-			typeArguments: ['int', unpacked({ $path: 'type.generic', name: 'tuple', typeArguments: ['str', { $path: 'literal.ellipsis' }] })]
+			$path: 'type.expression.instantiation',
+			type: 'tuple',
+			typeArguments: ['int', unpacked({ $path: 'type.expression.instantiation', type: 'tuple', typeArguments: ['str', { $path: 'literal.ellipsis' }] })]
 		});
-		expect(typeOf('x: tuple[str, *Ts]')).toEqual({ $path: 'type.generic', name: 'tuple', typeArguments: ['str', unpacked('Ts')] });
+		expect(typeOf('x: tuple[str, *Ts]')).toEqual({ $path: 'type.expression.instantiation', type: 'tuple', typeArguments: ['str', unpacked('Ts')] });
 		const parameter = (((firstOf('def f(*args: *tuple[int, ...]):\n    pass\n') as Read).parameters as readonly Read[])[0] as Read).type;
-		expect(parameter).toEqual(unpacked({ $path: 'type.generic', name: 'tuple', typeArguments: ['int', { $path: 'literal.ellipsis' }] }));
+		expect(parameter).toEqual(unpacked({ $path: 'type.expression.instantiation', type: 'tuple', typeArguments: ['int', { $path: 'literal.ellipsis' }] }));
 		for (const source of ['x: tuple[int, *tuple[str, ...]]\n', 'x: tuple[str, *Ts]\n', 'def f(*args: *tuple[int, ...]):\n    pass\n', 'def f(*args: *Ts):\n    pass\n'])
 			expect(roundTrip(source)).toBe(source);
 	});
@@ -241,10 +241,10 @@ describe('the portable read', () => {
 	])('reads the mangled name %s as privateName with its stem as the name, and spells __ back', (name, stem) => {
 		const method = `class C:\n    def ${name}(self):\n        pass\n`;
 		const member = `self.${name}\n`;
-		expect(((firstOf(method) as Read).members as readonly Read[])[0]).toMatchObject({ $path: 'declaration.member.method', $flags: ['privateName'], name: stem });
-		expect(firstOf(member)).toEqual({ $path: 'expression.member', $flags: ['privateName'], object: 'self', property: stem });
+		expect(((firstOf(method) as Read).members as readonly Read[])[0]).toMatchObject({ $path: 'declaration.member.method', $modifiers: ['privateName'], name: stem });
+		expect(firstOf(member)).toEqual({ $path: 'expression.member', $modifiers: ['privateName'], object: 'self', property: stem });
 		for (const source of [method, member]) expect(roundTrip(source)).toBe(source);
-		expect(String(runtime.engine.render(runtime.build({ $path: 'expression.member', $flags: ['privateName'], object: 'self', property: stem }) as never))).toBe(`self.${name}`);
+		expect(String(runtime.engine.render(runtime.build({ $path: 'expression.member', $modifiers: ['privateName'], object: 'self', property: stem }) as never))).toBe(`self.${name}`);
 	});
 
 	it.each(['__eq__', '__'])('reads %s as no private name', (name) => {
@@ -253,7 +253,7 @@ describe('the portable read', () => {
 	});
 
 	it('refuses a private name whose stem spells no mangled name, and a plain name that reads as private', () => {
-		expect(() => runtime.build({ $path: 'expression.member', $flags: ['privateName'], object: 'self', property: 'x__' })).toThrow(/does not match/);
+		expect(() => runtime.build({ $path: 'expression.member', $modifiers: ['privateName'], object: 'self', property: 'x__' })).toThrow(/does not match/);
 		expect(() => runtime.build({ $path: 'expression.member', object: 'self', property: '__x' })).toThrow(/reads as privateName/);
 	});
 
@@ -274,14 +274,14 @@ describe('the portable read', () => {
 	});
 
 	it('reads a print statement\'s destination and arguments, and its trailing comma as a flag', () => {
-		expect(firstOf('print a, b,')).toEqual({ $path: 'statement.print', arguments: ['a', 'b'], $flags: ['trailingComma'] });
+		expect(firstOf('print a, b,')).toEqual({ $path: 'statement.print', arguments: ['a', 'b'], $modifiers: ['suppressNewline'] });
 		expect(firstOf('print >> f')).toEqual({ $path: 'statement.print', destination: 'f', arguments: [] });
-		expect(firstOf('print >> f, a,')).toEqual({ $path: 'statement.print', destination: 'f', arguments: ['a'], $flags: ['trailingComma'] });
+		expect(firstOf('print >> f, a,')).toEqual({ $path: 'statement.print', destination: 'f', arguments: ['a'], $modifiers: ['suppressNewline'] });
 	});
 
 	it('refuses a print statement\'s trailing comma after no arguments', () => {
-		expect(() => runtime.build({ $path: 'statement.print', destination: 'f', arguments: [], $flags: ['trailingComma'] } as never)).toThrow(
-			/trailingComma is the trailing separator of the list at arguments, which holds nothing/
+		expect(() => runtime.build({ $path: 'statement.print', destination: 'f', arguments: [], $modifiers: ['suppressNewline'] } as never)).toThrow(
+			/suppressNewline is the trailing separator of the list at arguments, which holds nothing/
 		);
 	});
 
@@ -291,9 +291,9 @@ describe('the portable read', () => {
 
 	it('renders a print statement\'s trailing comma by its flag, whatever the render options say', () => {
 		const render = (flags: readonly string[], options?: object): string =>
-			String(runtime.engine.render(runtime.build({ $path: 'statement.print', arguments: ['a'], $flags: flags } as never) as never, options as never));
+			String(runtime.engine.render(runtime.build({ $path: 'statement.print', arguments: ['a'], $modifiers: flags } as never) as never, options as never));
 		expect(render([])).toBe('print a');
-		expect(render(['trailingComma'])).toBe('print a,');
-		expect(render(['trailingComma'], { printArguments: { item: { delimiter: Delimiter.None } } })).toBe('print a,');
+		expect(render(['suppressNewline'])).toBe('print a,');
+		expect(render(['suppressNewline'], { printArguments: { item: { delimiter: Delimiter.None } } })).toBe('print a,');
 	});
 });

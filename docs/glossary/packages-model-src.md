@@ -353,7 +353,7 @@ What a slot's value holds that the record writes: its multiplicity, the storage 
 
 ### `packages/model/src/node-model.ts::SlotShape`
 
-What a slot holds that the record writes: its name and property name, whether it is required, multiple or non-empty, its storage, registered fact, value source, blank arm and option default arm, its delimiter role, its values, its wrapper chain and its spellings. The slot class implements it.
+What a slot holds that the record writes: its name and property name, whether it is required, multiple or non-empty, the fewest items it takes, its storage, registered fact, value source, blank arm and option default arm, its delimiter role, its values, its wrapper chain and its spellings. The slot class implements it. The class always gives `minimum`; the record writes it only where it is two, since `multiple` and `nonEmpty` tell none from one.
 
 ### `packages/model/src/node-model.ts::NodeShape`
 
@@ -509,7 +509,7 @@ One step of a member's build path: a slot of an owning kind, narrowed to its fir
 
 ### `packages/model/src/node-model-portable.ts::ModelSlot`
 
-A slot as the bindings read it and the portable node model writes it: the record's slot members the bindings keep (name, property name, required, multiple, chain) and the facts only the bindings derive: its storage under the portable file's own name (`storage`, the record's `storageInfo`: the two files keep two names until a part may change `node-model-portable.json5`), its kinds and terminals, contextual keywords, fixed tokens, the registered and value-source flags, mounts, flattens and tuples.
+A slot as the bindings read it and the portable node model writes it: the record's slot members the bindings keep (name, property name, required, multiple, minimum, chain) and the facts only the bindings derive: its storage under the portable file's own name (`storage`, the record's `storageInfo`: the two files keep two names until a part may change `node-model-portable.json5`), its kinds and terminals, contextual keywords, fixed tokens, the registered and value-source flags, mounts, flattens and tuples.
 
 ### `packages/model/src/node-model-portable.ts::ModelSlot::mounts`
 
@@ -645,25 +645,33 @@ A slot's seats with its wrapper seats after them, for matching a built node: a k
 
 ### `packages/model/src/portable-seats.ts::setsOn`
 
-The flags a container sets on an element of `kind`: its `sets.flags`, unless its `sets.elements` names the kinds it sets them on and leaves `kind` out. The read lifts them onto the element it walks down to, and both builds place an element that states them in a seat whose containers set them: the interpreter through `seatSets`, the generated build through each seat's group of containers. The root takes its containers from `flagContainersOf`, which asks this same predicate.
+The modifiers a container sets on an element of `kind`: its `sets.modifiers`, unless its `sets.elements` names the kinds it sets them on and leaves `kind` out. The read lifts them onto the element it walks down to, and both builds place an element that states them in a seat whose containers set them: the interpreter through `seatSets`, the generated build through each seat's group of containers. The root takes its seats from `modifierSeatsOf`, which asks this same predicate.
 
-### `packages/model/src/portable-seats.ts::flagContainersOf`
+### `packages/model/src/portable-seats.ts::modifierSeatsOf`
 
-The containers that wrap a node of `kind` given on its own, so that it carries the flags its seats' containers set on it. For each seat that holds `kind`, the chain runs from the outermost container that sets a flag on `kind` (`setsOn`) inward, and each distinct chain is kept once. A chain whose outermost container is built only inside its holder is left out: one with no builder of its own, one mounted on the holder, or one flattened into it. A flag only such a chain sets is therefore refused at the root, never built as something other than a node. Both builds take their root choices from it, the interpreter's root seats (`portableBuilder`) and the generated build's root groups (`emitPortableModule`), so a structure whose flag the read lifted from a container builds back in that container whichever build runs it: rust's `a!();` reads `expression.call.macro` with `terminated` and builds back as the statement that holds the call. It and `setsOn` import nothing: each parameter is typed by the members the function reads, and the chains it returns are the caller's own containers. The pinned emitter types its table input from the checkout's build table while a model module it imports resolves `@sittir/types` to the pinned build, so a model function typed by `PortableContainer` would read the pin's older container there and hand the emitter containers of the wrong type.
+The seats that wrap a node of `kind` given on its own, so that it carries the modifiers its seats' containers set on it. For each seat that holds `kind`, the chain of containers runs from the outermost one that sets a modifier on `kind` (`setsOn`) inward, and each distinct chain (`containersKey`) is kept once, in the seat it was found in, narrowed to `kind`. The seat's own place (`at`) is kept because an arm may build its container itself (`mountHolderOf`). A chain whose outermost container is built only inside its holder is left out: one with no builder of its own, one mounted on the holder, or one flattened into it. A modifier only such a chain sets is therefore refused at the root, never built as something other than a node. Both builds take their root choices from it, the interpreter's root seats (`portableBuilder`) and the generated build's root placings (`emitPortableModule`), so a structure whose modifier the read lifted from a container builds back in that container whichever build runs it: rust's `a!();` reads `expression.call.macro` with `terminated` and builds back as the statement that holds the call. It and `setsOn` import nothing: each parameter is typed by the members the function reads, and the seats it returns are the caller's own. The pinned emitter types its table input from the checkout's build table while a model module it imports resolves `@sittir/types` to the pinned build, so a model function typed by `PortableSeat` would read the pin's older seat there and hand the emitter seats of the wrong type.
+
+### `packages/model/src/portable-seats.ts::mountHolderOf`
+
+Whether an arm that builds its holder through a mount (`PortableBuildArm::mounted`) builds what a seat puts around it. `'built'`: the seat's innermost container is that holder, so the arm's value is already wrapped in it and the container is left out. `'host'`: the seat is the holder's own slot, and the holder is being built around it. `undefined`: the arm has no mount, or the seat lies elsewhere. Typescript's `declare global {}` is the case with a modifier: its arm builds the ambient declaration, and that same declaration is the container that sets `ambient`. So the arm is built once with `ambient` stated, and both builds refuse it without, naming the modifier. The interpreter and the generated build ask it for list seats and for a structure built on its own.
+
+### `packages/model/src/portable-seats.ts::containersKey`
+
+A chain of containers as one key, for telling two chains apart by what a build writes. A container's `kind` is left out: it says which kind the read passes through there, and two chains that differ only in it build the same node.
 
 ### `packages/model/src/portable-seats.ts::holdsList`
 
-Whether a route holds a whole list in one place: the route is repeated (`multiple`), or one of its seats holds many nodes (`many`). A route of a list slot that holds none builds the list's only item (`buildsOnlyItem`). It, `buildsOnlyItem` and `reachApart` import nothing, for the reason `flagContainersOf` gives, so the table emitter, the interpreter and the pinned generated build's emitter share one test.
+Whether a route holds a whole list in one place: the route is repeated (`multiple`), or one of its seats holds many nodes (`many`). A route of a list slot that holds none builds the list's only item (`buildsOnlyItem`). It, `buildsOnlyItem` and `reachApart` import nothing, for the reason `modifierSeatsOf` gives, so the table emitter, the interpreter and the pinned generated build's emitter share one test.
 
 ### `packages/model/src/portable-seats.ts::buildsOnlyItem`
 
-Whether a route builds a list slot's only item: the slot's declared arity is a list (`list`) and the route's form holds one node. A one-item list builds through the route its item's kind takes. Beside a route that holds the list, such a route seats only the kinds its bindings capture names (an `else` holding one `if`), and any other value builds through the list form. Where no route of the slot holds the list, a list of any other length has no form and is refused: rust's `else` holds one block or one `if`, and typescript's `catch` and a type parameter's bound are one node each. Where the slot is required and no container on the way to it may be left out, the list always holds its one item, so codegen stamps the route `nonEmpty` and the interpreter refuses `[]` by the slot's name, as it does for a list the grammar requires non-empty: typescript's `case x:` labels, go's type parameter bounds and java's method parameters. The interpreter's owner choice, the build table's undecided-owner check and its `nonEmpty` stamp, and the generated build's emitter all read it here.
+Whether a route builds a list slot's only item: the slot's declared arity is a list (`list`) and the route's form holds one node. A one-item list builds through the route its item's kind takes. Beside a route that holds the list, such a route seats only the kinds its bindings capture names (an `else` holding one `if`), and any other value builds through the list form. Where no route of the slot holds the list, a list of any other length has no form and is refused: rust's `else` holds one block or one `if`, and typescript's `catch` and a type parameter's bound are one node each. Where the slot is required and no container on the way to it may be left out, the list always holds its one item, so codegen stamps the route with a `minimum` of one and the interpreter refuses `[]` by the slot's name, as it does for a list the grammar requires non-empty: typescript's `case x:` labels, go's type parameter bounds and java's method parameters. The interpreter's owner choice, the build table's undecided-owner check and its `minimum` stamp, and the generated build's emitter all read it here.
 
 ### `packages/model/src/portable-seats.ts::reachApart`
 
 Whether two routes reach different grammar slots: their steps part at some key, so neither runs through the other's slot. Two routes one of which runs through the other reach the same slot, one deeper, and the read keeps the deeper. The read joins a list slot's routes, and the build splits a list across them, only where they reach apart. The table emitter asks it too: a list slot whose two routes one owner builds together, reaching apart and seating a kind in common, is divided by the holder's count (`PortableSlotRoute::split`).
 
-### `packages/model/src/portable-forms.ts::flagFormOf`
+### `packages/model/src/portable-forms.ts::modifierFormOf`
 
 The flag that picks the form a route's steps build through, and the state the route needs it in. A flag's preset whose every step names a builder places that form, as rust's kind-tested `negative` places `impl_item_negative_clause` at an impl's `trait`. A route whose steps start at the same keys through the same builders needs the flag `set`; one whose steps reach those keys through another builder needs it unset, since one step holds one form. A preset with a step that names no builder places a keyword, not a form, and decides nothing. It imports nothing: each parameter is typed by the members it reads, so the interpreter and the table emitter pass their own steps. The interpreter's owner choice (`portableBuilder`) takes a route only where the structure's flags agree with it, and the table emitter does not report two owners as undecided when a flag tells them apart (`portable-owner-undecided`).
 
@@ -1999,6 +2007,10 @@ The fact that a narrow placed this string or alias at a site through a supertype
 ### `packages/model/src/rule.ts::RuleSeparator::finalKinds`
 
 The kinds only a list's last element takes. Link stamps it from the recognizer (`SeparatedListBodyInfo::finalKinds`) on a list whose element rule is its last position's; slot derivation reads it into the element slot's final seat (`finalSeatValuesOf`).
+
+### `packages/model/src/rule.ts::RuleSeparator::singleElementNeedsLeading`
+
+Set on a separator whose lead is optional, where one item always takes it: `| A` beside `A | B`. A fold's display alone has it, from kinds that divide so (`alias-envelopes.ts::withOptionalLead`), and slot derivation reads it into `AssembledNonterminal.singleElementNeedsLeading`.
 
 ### `packages/model/src/rule.ts::RuleSeparator::singleElementNoTrailingKinds`
 

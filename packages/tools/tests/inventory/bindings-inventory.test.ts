@@ -124,10 +124,10 @@ describe('deriveVocabulary', () => {
 		const fn = levelSlots(d, 'declaration.function');
 		expect(fn.get('name')?.optional).toBe(false);
 		expect(fn.get('parameters')?.optional).toBe(false);
+		expect(fn.get('decorators')?.optional).toBe(true);
 		const method = levelSlots(d, 'declaration.member.method');
 		expect(method.get('name')?.optional).toBe(false);
 		expect(method.get('parameters')?.optional).toBe(false);
-		expect(method.get('decorators')?.optional).toBe(true);
 	});
 	it('names a refinement literal by the slot that holds it', () => {
 		const equal = d.refinements.get('expression.binary.comparison.equal');
@@ -141,7 +141,7 @@ describe('deriveVocabulary', () => {
 	it('lands a container pattern capture only on the kinds its element slot names directly', () => {
 		expect(levelSlots(d, 'declaration.type.class').get('decorators')?.grammars.has('python')).toBe(true);
 		expect(levelSlots(d, 'declaration.function').get('decorators')?.grammars.has('python')).toBe(true);
-		expect(levelSlots(d, 'declaration.member.method').get('decorators')?.grammars.has('typescript')).toBe(true);
+		expect(levelSlots(d, 'declaration.member.method').get('attributes')?.grammars.has('typescript')).toBe(true);
 		for (const v of [
 			'declaration.member.enum_member',
 			'declaration.member.field',
@@ -178,15 +178,11 @@ describe('deriveVocabulary', () => {
 		expect(argument?.get('bounds')?.multiple).toBe(true);
 		expect(argument?.get('bounds')?.optional).toBe(true);
 		expect(argument?.get('argument')?.kinds.has('element.type_binding')).toBe(true);
-		expect(d.slots.get('type.generic.turbofish')?.get('typeArguments')?.kinds).toEqual(
+		expect(d.slots.get('type.expression.instantiation.turbofish')?.get('typeArguments')?.kinds).toEqual(
 			new Set(['element.type_argument'])
 		);
 	});
 	it('claims a container whose capture has no direct target as a vocabulary kind of its own', () => {
-		const ambient = d.slots.get('declaration.ambient');
-		expect([...(ambient?.keys() ?? [])]).toEqual(['body']);
-		expect(ambient?.get('body')?.kinds.has('statement.block')).toBe(true);
-		expect(levelSlots(d, 'declaration.ambient').get('body')?.optional).toBe(false);
 		expect([...(d.slots.get('statement.labeled')?.keys() ?? [])].sort()).toEqual(['body', 'label']);
 		for (const v of ['statement.expression', 'statement.return', 'statement.if'])
 			expect(d.slots.get(v)?.get('label')?.grammars.has('typescript') ?? false, v).toBe(false);
@@ -210,20 +206,20 @@ describe('deriveVocabulary', () => {
 		expect([...parameters].filter((k) => k.startsWith('<'))).toEqual([]);
 		const members = d.slots.get('expression.class')?.get('members');
 		expect([...(members?.kinds ?? [])].sort()).toEqual([
+			'declaration.member.accessor.getter',
+			'declaration.member.accessor.getter.signature',
+			'declaration.member.accessor.getter.signature.abstract',
+			'declaration.member.accessor.setter',
+			'declaration.member.accessor.setter.signature',
+			'declaration.member.accessor.setter.signature.abstract',
 			'declaration.member.constructor',
 			'declaration.member.field',
 			'declaration.member.method',
 			'declaration.member.method.signature',
 			'declaration.member.method.signature.abstract',
 			'declaration.member.property',
-			'declaration.member.property.getter',
-			'declaration.member.property.setter',
-			'declaration.member.property.signature.abstract.getter',
-			'declaration.member.property.signature.abstract.setter',
-			'declaration.member.property.signature.getter',
-			'declaration.member.property.signature.setter',
+			'declaration.member.property.definite',
 			'declaration.member.signature.index',
-			'declaration.member.signature.index.mapped',
 			'declaration.member.static_block'
 		]);
 		expect(members?.multiple).toBe(true);
@@ -265,15 +261,11 @@ describe('the authored vocabulary', () => {
 	it('reports a template hole its interface does not declare', async () => {
 		const d = await deriveVocabulary();
 		const vocabulary = await readVocabulary(VOCABULARY_DIR);
-		const [path, holes] = [...d.holes].find(([, h]) => h.size > 0) ?? [];
-		const [hole] = holes?.keys() ?? [];
-		expect(hole).toBeDefined();
-		if (path === undefined || hole === undefined) return;
-		const withoutHole = {
-			...vocabulary,
-			slots: (kind: string) => new Map([...vocabulary.slots(kind)].filter(([m]) => kind !== path || m !== hole))
-		};
-		expect(vocabularyDisagreements(d, withoutHole)).toContain(`${path}.${hole}: templated, but its interface does not declare it`);
+		const path = 'declaration.member.method.special';
+		expect(vocabulary.kinds.has(path)).toBe(true);
+		expect(vocabulary.slots(path).has('stem')).toBe(false);
+		const holes = new Map([...d.holes, [path, new Map([...(d.holes.get(path) ?? []), ['stem', 'string']])]]);
+		expect(vocabularyDisagreements({ ...d, holes }, vocabulary)).toContain(`${path}.stem: templated, but its interface does not declare it`);
 	}, 120_000);
 	it('needs no declaration for a refinement pinned slot: the read tells it, so it is no slot', async () => {
 		const d = await deriveVocabulary();
@@ -330,8 +322,8 @@ describe('readVocabulary', () => {
 
 	it('gives a kind its inherited slots, each marked optional or required', () => {
 		expect(Object.fromEntries(vocabulary.slots('declaration.function'))).toEqual({
-			body: { optional: true, flag: false },
-			name: { optional: false, flag: false }
+			body: { optional: true, modifier: false },
+			name: { optional: false, modifier: false }
 		});
 	});
 
@@ -385,9 +377,9 @@ describe('readVocabulary over feature folders', () => {
 
 	it('gives a kind the slots a feature adds to it, optional when any declaration of one is', () => {
 		expect(Object.fromEntries(vocabulary.slots('declaration.function.lambda'))).toEqual({
-			arrow: { optional: true, flag: true, features: ['Lambdas'] },
-			body: { optional: true, flag: false },
-			name: { optional: false, flag: false }
+			arrow: { optional: true, modifier: true, features: ['Lambdas'] },
+			body: { optional: true, modifier: false },
+			name: { optional: false, modifier: false }
 		});
 	});
 
@@ -462,8 +454,8 @@ describe('readVocabulary over an owner refined by a value', () => {
 
 	it("gives an owner's refinement the slots its value adds, beside the owner's", () => {
 		expect(Object.fromEntries(vocabulary.slots('declaration.public.restricted'))).toEqual({
-			name: { optional: false, flag: false },
-			scope: { optional: false, flag: false, features: ['Scoped'] }
+			name: { optional: false, modifier: false },
+			scope: { optional: false, modifier: false, features: ['Scoped'] }
 		});
 		expect(vocabularySlots(vocabulary.composedAs('ScopedFeatures')).get('declaration.public')).toEqual(new Set(['name']));
 	});

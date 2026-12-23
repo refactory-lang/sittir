@@ -282,7 +282,7 @@ What a supertype guard narrows its input to, given the supertype's member kind i
 
 Key-remapping removal of the keys `K` from `T`. It is the only form used to drop members: `Omit` does not distribute over a union and collapses it to its common keys, and a declared type built on it lost its keys and cascaded into thousands of errors. Remapping keeps each member's keys.
 
-### `packages/types/src/node-surface.ts::FlagsHintOf`
+### `packages/types/src/node-surface.ts::ModifiersHintOf`
 
 The vocabulary flags a node type's kind declares, read from its `__flags__`, which a bound grammar's `portable.ts` declares on the kind's node interface and the parsed surface carries (`SurfaceOf`); `never` for a kind with none.
 
@@ -384,7 +384,7 @@ A builder's own public overloads are generic, and a generic parameter gives no c
 
 ### `packages/types/src/vocabulary/utils.ts::Flag`
 
-The marker a vocabulary interface declares a yes/no fact with: `readonly static?: Flag`. `Flag` is a unique symbol, so no value satisfies the marker and a structure can only leave it out. A flag is a name carried in the node's `$flags`, tested by `is` and set by a builder step or a structure's `$flags`, never a member. A `boolean` member is data, as a python complex pattern's `sign` is. The inventory reads the marker, and the generator emits its guard and step.
+The marker a vocabulary interface declares a yes/no fact with: `readonly static?: Flag`. `Flag` is a unique symbol, so no value satisfies the marker and a structure can only leave it out. A flag is a name carried in the node's `$modifiers`, tested by `is` and set by a builder step or a structure's `$modifiers`, never a member. A `boolean` member is data, as a python complex pattern's `sign` is. The inventory reads the marker, and the generator emits its guard and step.
 
 ### `packages/types/src/keyword-presence.ts::BooleanKeyword`
 
@@ -402,7 +402,7 @@ Whether a type carries the `CountedKeyword` brand. It distributes over a union, 
 
 The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the node itself (`SelfText`), by its stamped kind: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a node the slot holds, narrowed by an anchor, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
 
-### `packages/types/src/node-surface.ts::SlotFlagsHintOf`
+### `packages/types/src/node-surface.ts::SlotModifiersHintOf`
 
 The vocabulary flags a slot test can read on each of a node type's slots, by slot accessor, read from its `__slotFlags__`, which a bound grammar's `portable.ts` declares on the node interface beside `__flags__` and the parsed surface carries (`SurfaceOf`); `never` for a type with none. It is what types a flag carried by a kind read as a kind-id leaf, which has no node interface of its own.
 
@@ -506,19 +506,19 @@ Checked as a config, each such value has its array keys refused as unknown.
 
 A key as a refusal spells it: a string key as it is, a numeric key as its numeral, and a symbol key as `[symbol]`, which a template literal cannot spell. A key intersected with `string` instead would be `never` for a numeric or symbol key, and a template literal over `never` is `never`, so the refusal would vanish and the key pass unchecked.
 
-### `packages/types/src/query.ts::SlotFlagOf`
+### `packages/types/src/query.ts::SlotModifierNameOf`
 
 The flags a slot's `is` takes: the slot's entry in its node type's `SlotFlagsHintOf`, or `never` when the slot has none. `SlotRefOf` passes it to `SlotRef`, per member of a union view, so the flags a union's slot takes are those every member's slot lists.
 
-### `packages/types/src/query.ts::FlagOf`
+### `packages/types/src/query.ts::ModifierNameOf`
 
 The flags a recorder's `is` takes for a view's element type: each member's `FlagsHintOf`, intersected over a union (`SharedFlags`, by contravariant inference), so only the flags every member declares; `never` for no element type, or a member with no flags. A flag that depends on the node's context is never declared, so it is a type error as well as a refusal.
 
-### `packages/types/src/query.ts::QueryFlags`
+### `packages/types/src/query.ts::QueryModifiers`
 
 Each kind's vocabulary flags by stamped kind id, each the plan that tests the flag on a node of the kind, or `null` when the flag depends on the node's context (its placement, or a test on its parent), which a node-local plan cannot express. Generated from the bindings (`flagPlansOf`); a grammar without bindings has none.
 
-### `packages/types/src/query.ts::QuerySlotFlags`
+### `packages/types/src/query.ts::QuerySlotModifiers`
 
 Each kind's slot flags by stamped kind id and slot accessor (`slotFlagsOf`): for each flag a kind the slot can hold declares, a `SlotFlagTest`, the types of the kinds that always carry it, which a slot's `is` tests by membership, and the ids of the kinds that carry it by their own slots, whose plans it runs on the node the slot holds; or a `SlotFlagRefusal` naming the kind that declares it through its context, which no plan of the slot's owner can read. A slot that holds a kind-id leaf, an enum member whose fixed text spells the flag, is how the flag is reached at all: the leaf is no node a view returns.
 
@@ -718,14 +718,6 @@ The async-await declaration of the vocabulary.
 
 The constructor of the async-await declaration.
 
-### `packages/types/src/vocabulary/features/decorators/declaration.ts::Declaration`
-
-The decorators declaration of the vocabulary.
-
-### `packages/types/src/vocabulary/features/decorators/declaration.ts::Declaration::Member::Constructor`
-
-The constructor of the decorators declaration.
-
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/declaration.ts::Declaration::Member::Constructor`
 
 The constructor of the parametric-polymorphism declaration.
@@ -774,9 +766,9 @@ The synonym that stands for the canonical `list` in this vocabulary: 'array' | '
 
 The synonym that stands for the canonical `map` in this vocabulary: 'dictionary' | 'dict'.
 
-### `packages/types/src/vocabulary/pattern.ts::PatternSynonyms::rest`
+### `packages/types/src/vocabulary/pattern.ts::PatternSynonyms::spread`
 
-The synonym that stands for the canonical `rest` in this vocabulary: 'splat' | 'unpack'.
+The synonym that stands for the canonical `spread` in this vocabulary: 'splat' | 'unpack'.
 
 ### `packages/types/src/vocabulary/pattern.ts::PatternSynonyms::struct`
 
@@ -789,10 +781,6 @@ The synonym that stands for the canonical `empty` in this vocabulary: 'pass'.
 ### `packages/types/src/vocabulary/statement.ts::StatementSynonyms::import`
 
 The synonym that stands for the canonical `import` in this vocabulary: 'use'.
-
-### `packages/types/src/vocabulary/statement.ts::StatementSynonyms::package`
-
-The synonym that stands for the canonical `package` in this vocabulary: 'crate'.
 
 ### `packages/types/src/vocabulary/statement.ts::StatementSynonyms::resource`
 
@@ -821,10 +809,6 @@ The synonym that stands for the canonical `int16` in this vocabulary: 'short'.
 ### `packages/types/src/vocabulary/type.ts::TypeSynonyms::int8`
 
 The synonym that stands for the canonical `int8` in this vocabulary: 'byte'.
-
-### `packages/types/src/vocabulary/type.ts::TypeSynonyms::nullable`
-
-The synonym that stands for the canonical `nullable` in this vocabulary: 'maybe'.
 
 ### `packages/types/src/vocabulary/type.ts::TypeSynonyms::reference`
 
@@ -894,6 +878,10 @@ The synonyms the `Identifier` vocabulary resolves: each canonical kind mapped to
 
 The synonyms the `Literal` vocabulary resolves: each canonical kind mapped to the spellings that stand for it.
 
+### `packages/types/src/vocabulary/macro.ts::Macro`
+
+The base vocabulary type of the macro namespace: a macro's own syntax, as rustc's macro parser holds it, beneath a root of its own rather than in the host's levels. Each feature adds its macro variants.
+
 ### `packages/types/src/vocabulary/modifier.ts::ModifierSynonyms`
 
 The synonyms the `Modifier` vocabulary resolves: each canonical kind mapped to the spellings that stand for it.
@@ -916,15 +904,15 @@ The shape of a value that holds trivia side entries.
 
 ### `packages/types/src/index.ts::WidenSlots`
 
-Widens the slot input types of a factory signature, keyed by slot name.
+Widens the slot input types of a factory signature, keyed by slot name. A slot named in `W` also takes that input whole; a list slot named in `E` takes it at every position of the list, so the list keeps its shape: a list that needs two items still refuses none and one, from whichever end its items are fixed.
 
-### `packages/types/src/vocabulary/features/attributes/clause.ts::Clause::Case`
+### `packages/types/src/vocabulary/features/rust-declarations/clause.ts::Clause::Case`
 
-The `Case` clause kind of the attributes feature.
+The match-arm clause of rust's declarations: an arm's `attributes`.
 
-### `packages/types/src/vocabulary/features/complex-numbers/pattern.ts::Pattern::Complex`
+### `packages/types/src/vocabulary/features/complex-numbers/pattern.ts::Pattern::Expression::Binary::Arithmetic`
 
-The complex-number pattern kind.
+The `pattern.expression.binary.arithmetic` node: python's complex-number pattern, `case 1+2j:`, which `ast` reads as a `MatchValue` holding a `BinOp`. It holds `real` and `imaginary`, and `negative` when the real part is negated; `.add` and `.subtract` name the operator.
 
 ### `packages/types/src/vocabulary/identifier.ts::Identifier::Qualified`
 
@@ -1108,7 +1096,7 @@ What a number, bigint or boolean builds at a slot: the slot's leaves whose scala
 
 ### `packages/types/src/node-surface.ts::AfterOptions`
 
-The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor a number or boolean, nor an array: the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names.
+The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor a number or boolean, nor an array, nor `undefined`: the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names.
 
 ### `packages/types/src/node-surface.ts::FoldSelf`
 
@@ -1117,6 +1105,8 @@ What a builder over one slot or one list hands back unchanged when it is given a
 ### `packages/types/src/node-surface.ts::FoldItems`
 
 The type-level side of how a generated list builder finds its items: after a leading options object (`AfterOptions`), in one array, or under the list's key in a lone config. It gives a config of the one slot instead of a read, so a list builder's result goes through the same `FoldBuilt` as every other fold builder's. A lone node with a `$type` is an item unless its kind is the fold's own, since the builder hands back a node of its own kind and never reads it as its items. `Keyed` is a parameter because a builder that takes options takes no config under its key.
+
+It spells the arguments by their parts (`readonly [Head, ...Rest]`, `readonly [Only]`) and not as `A`, because in the true branch of a condition TypeScript intersects a type parameter with what it was tested against. Where the head is a union, each member would then be crossed with the whole tuple, and the list would read as one of unknown length that no slot takes.
 
 ### `packages/types/src/node-surface.ts::FoldSpread`
 
@@ -1206,6 +1196,10 @@ Read by the strict config bag per key (`RefusingConfig`), by positional and list
 
 The words the setters of a node of the whole kind refuse: `RefusedWordsAt`'s, and on a fold every keyword any kind under it holds. Setting a slot on such a node gives the whole kind back, so no later position can tell that the text was a keyword of the grammar kind the node really is. It names the keywords by key and not by the slot's read, because a setter that reads its own node's slots makes the type of `$with` circular.
 
+### `packages/types/src/node-surface.ts::UntakenText`
+
+The value of a config's field without the texts that some form of the config takes there. A slot may hold a kind in two narrower forms, one that refuses a text and one that builds it: python's case tuple holds a rest as a target, whose `_` is refused, and as a case item, whose `_` is the wildcard. The refusal reads the declared field of every form at once, so without this one form's refusal would hold for all. It asks each form as a whole, since a single form's field also has string arms that carry no refused text. Only a config that names its kind is read this way: one that doesn't may be the config of any kind the place takes, and their fields say nothing about each other.
+
 ### `packages/types/src/node-surface.ts::ShadowsTexts`
 
 The texts a slot's enum arms spell where the slot also admits another arm that a bare text would build, carried by the slot's declared type under an optional key no value holds, as `RefusesWords` carries words, and read from the node's `__shadowedTexts__` table. A builder's parameter refuses a string literal equal to one of them, `'<text>' is a word this slot refuses: <path>`, and takes the member's kind id instead; a leaf node holding the text is not refused, and nor is a value typed `string`. It is a separate key from the words because a reserved word such as `this` stays buildable as text, while a member text does not build the member. `ShadowedTextsAt` reads the table by slot key; a coercer's declared input and the loose bag's string arms carry it. An object arm carries nothing, and `Configs` reads no primitive arm as a config shape, because `keyof string` holds `number` and would admit every numeric key.
@@ -1270,7 +1264,7 @@ A root that saves itself. `$save(path)` returns the pending write of the root th
 
 The arms of a kind's one required choice of arms, emitted from the arm stamps that also type the builder's `ArmRows` (`armRowsOf`). `checkArms` reads it on each built node in `'runtime'` mode, so the refusal and the types agree on which slots go together.
 
-### `packages/types/src/portable.ts::PortableRows::flags`
+### `packages/types/src/portable.ts::PortableRows::modifiers`
 
 The flag query for a portable row.
 
@@ -1436,15 +1430,15 @@ The text the preset builds, when it has one.
 
 The builder the preset uses.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep`
+### `packages/types/src/portable-build.ts::PortableModifierStep`
 
 A flag step: the presets it sets, and the presets it unsets.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep::presets`
+### `packages/types/src/portable-build.ts::PortableModifierStep::presets`
 
 The presets the step sets.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep::unset`
+### `packages/types/src/portable-build.ts::PortableModifierStep::unset`
 
 The presets the step unsets, when it unsets any.
 
@@ -1460,7 +1454,7 @@ The arm applies when the slot is absent.
 
 The arm applies when the slot is required.
 
-### `packages/types/src/portable-build.ts::PortablePickTest::flag`
+### `packages/types/src/portable-build.ts::PortablePickTest::modifier`
 
 The arm applies when the flag is set.
 
@@ -1564,7 +1558,7 @@ The member steps the arm takes.
 
 The presets the arm takes.
 
-### `packages/types/src/portable-build.ts::PortableBuildArm::flags`
+### `packages/types/src/portable-build.ts::PortableBuildArm::modifiers`
 
 The flag query the arm reads.
 
@@ -1596,7 +1590,7 @@ A portable structure: the path, flag and value entries a builder reads.
 
 The path entry of the structure.
 
-### `packages/types/src/portable-build.ts::PortableStructure::$flags`
+### `packages/types/src/portable-build.ts::PortableStructure::$modifiers`
 
 The flags entry of the structure.
 
@@ -1744,11 +1738,11 @@ By spelled facet, the canonical members that are read and never built.
 
 By spelled facet, each spelling that is not its own canonical member, mapped to that member.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep::delimiter`
+### `packages/types/src/portable-build.ts::PortableModifierStep::delimiter`
 
 The delimiter token kind a flag step reads through, when the flag sits on a delimiter.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep::list`
+### `packages/types/src/portable-build.ts::PortableModifierStep::list`
 
 The slot steps that reach the list a flag step tests, when the flag sits on a list.
 
@@ -1778,7 +1772,7 @@ Set on a keyword preset whose slot is a presence slot: the keyword alone in that
 
 ### `packages/types/src/portable-build.ts::PortableSlotRoute::emptyContainer`
 
-Set where the route reaches its list through a container that may be left out and the list may be empty there, or through a grammar slot with another form that holds no route of this list, so a missing container and an empty one are different values: typescript's `namespace M {}` and `declare module "m";`, `new Foo()` beside `new Foo`, and a lambda's `() => {}` beside `x => x + 1`. The read leaves the slot absent when the container is absent and reads `[]` when it is present and empty, instead of reading every absent list as `[]`; both builds make the empty container for `[]` and leave it out for an absent slot. Where the arm cannot leave the container out, both refuse an absent slot: typescript's `expression.call.construct` needs its `arguments`, and `new Foo` is the bare path. A list the grammar requires non-empty is never stamped, since a present container then always holds an element: it reads `[]` when absent and leaves the container out for `[]`, as every unstamped list does. Codegen stamps it in the walk that stamps `nonEmpty` (`build.ts::emitPortableBuild`).
+Set where the route reaches its list through a container that may be left out and the list may be empty there, or through a grammar slot with another form that holds no route of this list, so a missing container and an empty one are different values: typescript's `namespace M {}` and `declare module "m";`, `new Foo()` beside `new Foo`, and a lambda's `() => {}` beside `x => x + 1`. The read leaves the slot absent when the container is absent and reads `[]` when it is present and empty, instead of reading every absent list as `[]`; both builds make the empty container for `[]` and leave it out for an absent slot. Where the arm cannot leave the container out, both refuse an absent slot: typescript's `expression.call.construct` needs its `arguments`, and `new Foo` is the bare path. A list the grammar requires non-empty is never stamped, since a present container then always holds an element: it reads `[]` when absent and leaves the container out for `[]`, as every unstamped list does. Codegen stamps it in the walk that stamps `minimum` (`build.ts::emitPortableBuild`).
 
 ### `packages/types/src/portable-build.ts::PortableBuildArm::readOnly`
 
@@ -1796,7 +1790,7 @@ The builder of the form of a step's grammar slot that holds nothing (it reads no
 
 Stamped on an arm whose slot admits a value an earlier arm of the path also takes, spelled with different fixed text. A read of that arm keeps the parsed node, because a read may normalize a value's spelling but never the value.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep::carriesNode`
+### `packages/types/src/portable-build.ts::PortableModifierStep::carriesNode`
 
 Marks a flag whose presence makes the node's source text part of its value. Python's `f"{a+b=}"` prints `a+b=` followed by the result, so respacing the expression changes the string. A read keeps such a node instead of a structure, and a build from a structure still sets the flag, since a new node has no source text to preserve.
 
@@ -1842,7 +1836,7 @@ The legacy form of the inclusive range expression: a sub-kind of `Expression.Ran
 
 ### `packages/types/src/vocabulary/features/range-expressions/pattern.ts::Legacy`
 
-The legacy form of the inclusive range pattern: a sub-kind of `Pattern.Range.Inclusive`, with the `$kind` `pattern.range.inclusive.legacy`, claimed by the `r` pattern.
+The legacy form of the inclusive range pattern: a sub-kind of `Pattern.Expression.Range.Inclusive`, with the `$kind` `pattern.expression.range.inclusive.legacy`, claimed by the `r` pattern.
 
 ### `packages/types/src/vocabulary/features/c-strings/index.ts::CStrings`
 
@@ -1876,9 +1870,9 @@ The lambda member of the generic-lambda expression namespace.
 
 The `generic-lambdas` feature key of the generic-lambdas vocabulary.
 
-### `packages/types/src/vocabulary/features/attributes/declaration.ts::Declaration::Parameter`
+### `packages/types/src/vocabulary/features/attributes/field-attributes/declaration.ts::Declaration::Parameter`
 
-A parameter of a declaration in the vocabulary.
+A parameter's `attributes`, which typescript, rust and java hold.
 
 ### `packages/types/src/vocabulary/features/unicode-strings/index.ts::UnicodeStrings`
 
@@ -2008,13 +2002,97 @@ Asynchronous functions: a function suspends at `await` until the value it awaits
 
 Asynchronous programming: asynchronous functions and coroutines.
 
-### `packages/types/src/vocabulary/features/attributes/argument.ts::Argument`
+### `packages/types/src/vocabulary/features/rust-declarations/argument.ts::Argument`
 
-Argument variants of attributes: an argument with an `attributes` slot.
+Rust's argument holds `attributes`: an attribute on a closure's or function's argument.
 
 ### `packages/types/src/vocabulary/features/attributes/index.ts::Attributes`
 
 Attributes: annotations on a declaration that are not evaluated.
+
+### `packages/types/src/vocabulary/features/attributes/attribute.ts::Attribute`
+
+An attribute's `path`, its name. `@(g)` has none, so it is optional.
+
+### `packages/types/src/vocabulary/features/attributes/attribute-arguments/index.ts::AttributeArguments`
+
+The feature of an attribute's parsed argument list, `arguments`. Python, typescript and java hold it; rust's input is a token tree, which isn't parsed.
+
+### `packages/types/src/vocabulary/features/attributes/attribute-arguments/attribute.ts::Attribute`
+
+An attribute's `arguments`. An item may be an attribute itself, since a java element value may be an annotation (`@A(@B)`).
+
+### `packages/types/src/vocabulary/features/attributes/class-attributes/index.ts::ClassAttributes`
+
+The feature of `attributes` on a class, and on the constructor, methods and properties a class holds.
+
+### `packages/types/src/vocabulary/features/attributes/class-attributes/declaration.ts::Declaration`
+
+The declarations that hold `attributes` under the class attributes feature.
+
+### `packages/types/src/vocabulary/features/attributes/class-attributes/declaration.ts::Declaration::Type`
+
+The class declaration's `attributes`.
+
+### `packages/types/src/vocabulary/features/attributes/class-attributes/declaration.ts::Declaration::Member`
+
+The constructor's, method's and property's `attributes`.
+
+### `packages/types/src/vocabulary/features/attributes/field-attributes/index.ts::FieldAttributes`
+
+The feature of `attributes` on a field and on a parameter.
+
+### `packages/types/src/vocabulary/features/attributes/field-attributes/declaration.ts::Declaration`
+
+The declarations that hold `attributes` under the field attributes feature.
+
+### `packages/types/src/vocabulary/features/attributes/field-attributes/declaration.ts::Declaration::Member`
+
+The field's `attributes`.
+
+### `packages/types/src/vocabulary/features/attributes/enum-member-attributes/index.ts::EnumMemberAttributes`
+
+The feature of `attributes` on an enum's member and on a type parameter, which rust, java and C# hold and typescript doesn't.
+
+### `packages/types/src/vocabulary/features/attributes/enum-member-attributes/declaration.ts::Declaration`
+
+The declarations that hold `attributes` under the enum member attributes feature.
+
+### `packages/types/src/vocabulary/features/attributes/enum-member-attributes/declaration.ts::Declaration::Member`
+
+The enum member's `attributes`.
+
+### `packages/types/src/vocabulary/features/attributes/enum-member-attributes/declaration.ts::Declaration::TypeParameter`
+
+The type parameter's `attributes`.
+
+### `packages/types/src/vocabulary/features/decorators/index.ts::Decorators`
+
+The feature of an attribute whose content is an expression that is no name, which python and typescript hold: `@(a[0])`, `@buttons[0].clicked`.
+
+### `packages/types/src/vocabulary/features/decorators/attribute.ts::Attribute`
+
+An attribute's `expression`, held where the content is no name. A build writes typescript's parenthesized form.
+
+### `packages/types/src/vocabulary/features/typescript-types/index.ts::TypeScriptTypes`
+
+The area feature of typescript's types beside the shared ones: a decorator's call's type arguments.
+
+### `packages/types/src/vocabulary/features/typescript-types/attribute.ts::Attribute`
+
+An attribute's `typeArguments`, as `@f<T>(x)` holds them. C# spells a generic attribute's type arguments in its name instead.
+
+### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Member::Method::Class`
+
+A method called on its class, which receives the class (`declaration.member.method.class`): python's `@classmethod` with an untyped `cls` first. The path says the receiver, so `parameters` leaves `cls` out and a build writes it back with the decorator. A method that receives no class or instance is `declaration.member.method.static`.
+
+### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Function`
+
+Python's function declaration: its `decorators` until its attributes take the shared shape, and its `doc`.
+
+### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Type`
+
+Python's class declaration: its `decorators` until its attributes take the shared shape.
 
 ### `packages/types/src/vocabulary/features/block-comments/index.ts::BlockComments`
 
@@ -2092,33 +2170,37 @@ Bounded quantification: an interface extending `ParametricPolymorphism` with `'b
 
 The `type.constrained` arm under bounded quantification. It declares no slots of its own.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/clause.ts::Clause::Where`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::Predicate`
 
-The `clause.where` node: a where clause. Its `wherePredicates` slot lists the `Where.Predicate` nodes written after the signature. Each predicate has a `left` slot naming the constrained type and a `bounds` slot listing its constraints.
+The `element.predicate` node: one where predicate, rustc's `WherePredicate`, held in its declaration's `bounds`. Its `bounded` names what the predicate constrains, rustc's and syn's `bounded_ty`, its `bounds` list the constraints, and its `typeParameters` hold a `for<…>` binder's parameters. `fn f<T>() where T: Copy {}` reads `declaration.function{bounds: [element.predicate{bounded: T, bounds: [Copy]}]}`. No node stands for the where clause, as none stands for a bounds clause.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::Predicate::Lifetime`
+
+The `element.predicate.lifetime` node: a where predicate on a lifetime, `'a: 'b`, rustc's `WhereRegionPredicate`, whose `bounded` admits only a lifetime and whose `bounds` list the lifetimes it outlives. `fn f<'a, 'b>() where 'a: 'b {}` reads `element.predicate.lifetime{bounded: 'a, bounds: ['b]}`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Type::Enum`
 
-An enum declaration that carries a `whereClause` slot holding a `Clause.Where`.
+An enum declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Extension`
 
-An extension declaration that carries a `whereClause` slot holding a `Clause.Where`.
+An extension declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Function`
 
-A function declaration that carries a `whereClause` slot holding a `Clause.Where`.
+A function declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Member::Method`
 
-A method declaration that carries a `whereClause` slot holding a `Clause.Where`.
+A method declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Type::TypeAlias`
 
-A type alias declaration that carries a `whereClause` slot and a `trailingWhereClause` slot, each holding a `Clause.Where`. The trailing slot takes a where clause written after the aliased type.
+A type alias declaration whose where predicates sit in its `bounds`, from both of its places: before the `=` and after the aliased type. `split` counts those before the second place, as rustc_ast's `TyAliasWhereClauses` does; a read writes it when the trailing place holds a predicate. With no count a build writes every predicate at the leading place, the one place a free alias, an impl item and a trait item with a default all accept.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Type::Union`
 
-A union type declaration that carries a `whereClause` slot holding a `Clause.Where`.
+A union type declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::TypeArgument`
 
@@ -2126,7 +2208,7 @@ The `element.type_argument` node under where clauses: a type argument whose `bou
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/index.ts::WhereClauses`
 
-Where clauses: an interface extending `BoundedQuantification` with `'where-clauses': true`. It places bounds on type parameters after the signature, separately from the parameter list, through the `Clause.Where` node.
+Where clauses: an interface extending `BoundedQuantification` with `'where-clauses': true`. It places bounds on type parameters after the signature, separately from the parameter list: each where predicate is an `Element.Predicate` in its declaration's `bounds`, and no node stands for the clause.
 
 ### `packages/types/src/vocabulary/features/python-statements/clause.ts::Clause::Case::Match`
 
@@ -2188,11 +2270,11 @@ The async-blocks statement of the vocabulary.
 
 The block async-blocks adds beneath `statement.block`.
 
-### `packages/types/src/vocabulary/features/attributes/statement.ts::Statement`
+### `packages/types/src/vocabulary/features/rust-declarations/statement.ts::Statement`
 
-The attributes statement of the vocabulary.
+The statement aliases of rust's declarations.
 
-### `packages/types/src/vocabulary/features/attributes/statement.ts::Statement::Attribute`
+### `packages/types/src/vocabulary/features/rust-declarations/statement.ts::Statement::Attribute`
 
 The alias `statement.attribute`, of `attribute`: rust's inner attribute stands as a statement.
 
@@ -2252,9 +2334,9 @@ Coercive equality: an interface marked `'coercive-equality': true`. `==` and `!=
 
 The compile-time-evaluation pattern of the vocabulary.
 
-### `packages/types/src/vocabulary/features/compile-time-evaluation/pattern.ts::Pattern::Const`
+### `packages/types/src/vocabulary/features/compile-time-evaluation/pattern.ts::Pattern::Statement::Block::Const`
 
-The alias `pattern.const`, of `statement.block.const`: rust's const block is a pattern.
+The `pattern.statement.block.const` node: rust's const block in a pattern, `const { N } => …`, syn's `Pat::Const`. It holds the block's `statements` and `trailingExpression`, as the host's `statement.block.const` does.
 
 ### `packages/types/src/vocabulary/features/compile-time-evaluation/statement.ts::Statement`
 
@@ -2311,14 +2393,6 @@ The `Statement` namespace of counted loops. It groups the `Loop` namespace. The 
 ### `packages/types/src/vocabulary/features/counted-loops/statement.ts::Statement::Loop`
 
 The `Loop` namespace of counted loops. It groups the `Counted` arm, a loop with `initializer`, `condition`, optional `increment` and optional `statements` slots, claimed by the `t` claim tag. The namespace declares no slots of its own.
-
-### `packages/types/src/vocabulary/features/destructuring/python-destructuring/expression.ts::Expression`
-
-The python-destructuring expression of the vocabulary.
-
-### `packages/types/src/vocabulary/features/destructuring/python-destructuring/expression.ts::Expression::Rest`
-
-The alias `expression.rest`, of `pattern.rest`: python's `*x` stands where an expression does.
 
 ### `packages/types/src/vocabulary/features/error-propagation/statement.ts::Statement`
 
@@ -2416,33 +2490,53 @@ A union slots share: `Expression.Any`, `Element.Spread.Any` and `Element.Attribu
 
 The alias syntactic-metaprogramming adds beneath `declaration.member`: a macro call in a type body.
 
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro`
+
+The syntactic-metaprogramming macro of the vocabulary.
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::Clause`
+
+The `Clause` namespace of the macro namespace. It declares no kind of its own: `macro.clause.case.match`, a `macro_rules!` rule, sits beneath it, its `matcher` and its `transcriber` each a token tree (rustc's `MacroMatcher => MacroTranscriber`).
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::Group`
+
+The `macro.group` node: the delimited tokens a macro call's arguments and an attribute's input hold, rustc's `DelimArgs`. Its `tokens` take literals, identifiers and nested groups, never a metavariable or a repetition, so `m!(a, b)` reads `macro.group.paren{tokens: [a, ",", b]}`. The delimiter is the refinement: `.paren`, `.bracket` or `.brace`.
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::Identifier`
+
+The `Identifier` namespace of the macro namespace. It declares no kind of its own; it holds `macro.identifier.metavariable` and its refinements.
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::Identifier::Metavariable`
+
+The `macro.identifier.metavariable` node: a `$x` in a macro rule's transcriber, rustc's `MetaVar`. It is one name, so it reads and builds as that name's text, `{ $value: 'x' }`. Its refinements are a matcher's `$x:expr` declarations, rustc's `MetaVarDecl`, one path per fragment. Each holds the `$x` it declares in `name`, so it has no `$value`.
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::Repetition`
+
+The `macro.repetition` node: a macro rule's `$( … )` with its `separator` and `tokens`, rustc's `SequenceRepetition`. The kleene operator is the refinement: `.zero_or_more` (`*`), `.one_or_more` (`+`) or `.zero_or_one` (`?`). A matcher's repetition and a transcriber's sit on each path as two kinds, so a `tokens` slot takes either, and the build refuses the one its holder doesn't nest.
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::TokenTree`
+
+The `macro.token_tree` node: a macro rule's delimited tree, rustc's `Delimited`, the matcher's and the transcriber's alike. The delimiter is the refinement: `.paren`, `.bracket` or `.brace`. Each family nests only its own trees, so a nested tree goes into `tokens` as a structure only, and a built tree there is a type error.
+
 ### `packages/types/src/vocabulary/features/syntactic-metaprogramming/pattern.ts::Pattern`
 
 The syntactic-metaprogramming pattern of the vocabulary.
 
-### `packages/types/src/vocabulary/features/syntactic-metaprogramming/pattern.ts::Pattern::Macro`
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/pattern.ts::Pattern::Expression::Call::Macro`
 
-The alias `pattern.macro`, of `expression.call.macro`: a macro call stands as a pattern.
+The `pattern.expression.call.macro` node: a macro call in a pattern position, rustc's `PatKind::MacCall` and syn's `Pat::Macro`. It is the pattern sub-grammar's own kind, not an alias of the host's `expression.call.macro`.
 
 ### `packages/types/src/vocabulary/features/syntactic-metaprogramming/type.ts::Type`
 
 The syntactic-metaprogramming type of the vocabulary.
 
-### `packages/types/src/vocabulary/features/syntactic-metaprogramming/type.ts::Type::Macro`
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/type.ts::Type::Expression::Call::Macro`
 
-The alias `type.macro`, of `expression.call.macro`: a macro call stands as a type.
+The `type.expression.call.macro` node: a macro call in a type position, rustc's `TyKind::MacCall` and syn's `Type::Macro`. It is the type sub-grammar's own kind, not an alias of the host's `expression.call.macro`.
 
 ### `packages/types/src/vocabulary/features/type-aliases/associated-types/declaration.ts::Declaration::Member`
 
 The alias associated-types adds beneath `declaration.member`: an associated type in a trait or impl body.
-
-### `packages/types/src/vocabulary/features/type-annotations/nullable-types/non-null-assertions/pattern.ts::Pattern`
-
-The non-null-assertions pattern of the vocabulary.
-
-### `packages/types/src/vocabulary/features/type-annotations/nullable-types/non-null-assertions/pattern.ts::Pattern::NonNull`
-
-The alias `pattern.non_null`, of `expression.cast.non_null`: typescript's `a! = 1` assigns through one.
 
 ### `packages/types/src/vocabulary/features/type-annotations/python-type-forms/type.ts::Type::AnyWithExpression`
 
@@ -2518,23 +2612,31 @@ For a type `D` shaped `{ $path; $value: string }`, the text input of that path. 
 
 ### `packages/types/src/vocabulary/map.ts::Form`
 
-One build arm's form of a path, as a grammar map's `$forms` states it: `R` the members the arm requires present, `A` those it requires absent, `M` members it narrows to the types the arm admits, and `N` the list members it requires to hold at least one item. `Formed` applies a path's forms to its read and its input, so a member in `N` is a `NonEmptyArray` on both.
+One build arm's form of a path, as a grammar map's `$forms` states it: `R` the members the arm requires present, `A` those it requires absent, `M` members it narrows to the types the arm admits, `N` the list members it requires to hold at least one item, and `T` those it requires to hold at least two. `Formed` applies a path's forms to its read and its input, so on both a member in `N` is a `NonEmptyArray` and one in `T` a `TwoOrMoreArray`.
 
 ### `packages/types/src/vocabulary/map.ts::NonEmptyOf`
 
 A list type as a `NonEmptyArray` of its items; any other type unchanged. A union keeps its single-value arms, so a slot that holds one value or a list refuses only the empty list.
 
-### `packages/types/src/vocabulary/map.ts::NonEmptyMembers`
+### `packages/types/src/vocabulary/map.ts::TwoOrMoreOf`
 
-The members a form names in `N`, each required and typed `NonEmptyOf` its type: the form's own narrowed type where the form narrows the member in `M`, else the read's. A form with no `N` leaves its members as they are.
+A list type as a `TwoOrMoreArray` of its items; any other type unchanged, as `NonEmptyOf` leaves it.
+
+### `packages/types/src/vocabulary/map.ts::MemberOf`
+
+The type a form gives a member before its item count is applied: the form's own narrowed type where the form narrows the member in `M`, else the read's, without `undefined`.
+
+### `packages/types/src/vocabulary/map.ts::FilledMembers`
+
+The members a form names in `N` or `T`, each required and typed `NonEmptyOf` or `TwoOrMoreOf` its type (`MemberOf`). A form with neither leaves its members as they are.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/index.ts::ScopedVisibility`
 
-The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The scope itself lives in the `Restricted` modifier's `scope` slot, not on this marker.
+The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The path it is limited to lives in the `Restricted` modifier's `path` slot, not on this marker.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier`
 
-The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `scope` slot names the scope the visibility is limited to.
+The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `path` slot names the module the visibility is limited to.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier::Visibility`
 
@@ -2558,7 +2660,7 @@ The namespace of the module-visibility import statement. It nests `Import`, whos
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/statement.ts::Statement::Import`
 
-The import statement under module visibility. `Private` and `Public` refine the import with the shared visibility modifiers, and `Public` nests `Internal`, `Parent` and `Restricted`. `Package` nests its own `Private` and `Public` forms, with the same `Public` refinements.
+The import statement under module visibility. `Private` and `Public` refine the import with the shared visibility modifiers, and `Public` nests `Internal`, `Parent` and `Restricted`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration`
 
@@ -2648,14 +2750,6 @@ The alias `pattern.identifier`, of `identifier`: a binding or assignment target 
 
 The alias `pattern.literal`, of `literal`: rust's patterns and python's case patterns hold a literal, and a target slot narrows it.
 
-### `packages/types/src/vocabulary/pattern.ts::Pattern::Member`
-
-The alias `pattern.member`, of `expression.member`: typescript's and python's assignment targets hold one, and rust's map narrows it.
-
-### `packages/types/src/vocabulary/pattern.ts::Pattern::Subscript`
-
-The alias `pattern.subscript`, of `expression.subscript`: typescript's and python's assignment targets hold one, and rust's map narrows it.
-
 ### `packages/types/src/vocabulary/pattern.ts::Pattern::AnyWithExpression`
 
 A union slots share: `Pattern.Any` and `Expression.Any`. It is ungated, as a level is, and the assignment targets and the catch name, since rust's assignment target and python's catch name are expressions, name it.
@@ -2671,6 +2765,10 @@ The alias `statement.expression`, of `expression`: an expression statement reads
 ### `packages/types/src/vocabulary/type.ts::Type::Identifier`
 
 The alias `type.identifier`, of `identifier`: a type position may be a name.
+
+### `packages/types/src/vocabulary/type.ts::Type::Literal`
+
+The alias `type.literal`, of `literal`: a literal type is the literal itself, as tsc's `LiteralType` wraps an expression literal, so typescript's `literal_type` is a container a type slot reads as its literal (`let x: "a"` reads `literal.string`).
 
 ### `packages/types/src/vocabulary/utils.ts::Missing`
 
@@ -2886,7 +2984,15 @@ The declaration-patterns pattern of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/declaration-patterns/pattern.ts::Pattern::Declaration`
 
-The `Declaration` namespace of declaration patterns, beneath `pattern.declaration`. Its `Variable` kind is a type pattern (Java's `String s`), its `type` and `name`, as javac's `JCBindingPattern` holds a variable declaration.
+The `Declaration` namespace of declaration patterns, beneath `pattern.declaration`. It adds `type` to `pattern.declaration.variable`: a type pattern (Java's `String s`) declares a variable of the type it tests, as javac's `JCBindingPattern` holds a variable declaration.
+
+### `packages/types/src/vocabulary/features/match-expressions/pattern.ts::Pattern::Or`
+
+The alias `pattern.or`, of `pattern.expression.binary.logical.or`: an or-pattern, rust's `A | B` and python's `case A | B:`, is the pattern sub-grammar's logical or, as the host's `expression.binary.logical.or` is the expression's.
+
+### `packages/types/src/vocabulary/features/match-expressions/pattern.ts::Pattern::Declaration`
+
+The `Declaration` namespace of match expressions' patterns. Its `Variable`, `pattern.declaration.variable`, is a pattern that binds a `name`: rust's `mut x`, `ref x`, `ref mut x` and `x @ p` and python's `case p as x`, which rustc reads as one `PatKind::Binding` and syn as one `PatIdent`. Pattern matching adds the subpattern `pattern?`, rust's declarations add the binding's `mutable`, `byReference` and the borrow's `exclusive`, and declaration patterns add the `type` a type pattern tests.
 
 ### `packages/types/src/vocabulary/features/declarator-lists/declaration.ts::Declaration`
 
@@ -3008,7 +3114,7 @@ The go-declarations feature: what Go's declarations hold that the other language
 
 The go-declarations type of the vocabulary.
 
-### `packages/types/src/vocabulary/features/go-declarations/type.ts::Type::Function`
+### `packages/types/src/vocabulary/features/go-declarations/type.ts::Type::Expression::Function`
 
 The function type's member under Go's declarations: `results`, its result parameters, as a function declaration's.
 
@@ -3054,7 +3160,7 @@ The `Case` namespace of Go's statements. Its `Select` kind, `clause.case.select`
 
 ### `packages/types/src/vocabulary/features/go-statements/index.ts::GoStatements`
 
-The go-statements feature: what Go's statements hold that the other languages' don't. It gates the paths `statement.switch.type`, `statement.go`, `statement.select`, `clause.case.select` and `statement.send`, and adds a return's `values` and a range loop's `key`, `value` and `define`. Goroutines, channels and `select` are Go's alone: Swift's concurrency is actors and `async`, and C++'s is coroutines.
+The go-statements feature: what Go's statements hold that the other languages' don't. It gates the paths `statement.switch.type`, `statement.go`, `statement.select`, `clause.case.select` and `statement.send`, and the alias `declaration.type_switch`, and adds a return's `values` and a range loop's `key`, `value` and `define`. Goroutines, channels and `select` are Go's alone: Swift's concurrency is actors and `async`, and C++'s is coroutines.
 
 ### `packages/types/src/vocabulary/features/go-statements/statement.ts::Statement`
 
@@ -3200,6 +3306,10 @@ The map-types type of the vocabulary.
 
 The `Expression` namespace of map types, beneath `type.expression`. Its `Collection.Map` kind is a map type (Go's `map[K]V`), its `key` and `value` types, as go/ast's `MapType`.
 
+### `packages/types/src/vocabulary/features/methods/declaration.ts::Declaration::Member::Method::Static`
+
+A method that receives neither an instance nor its class (`declaration.member.method.static`): python's `@staticmethod`, typescript's `static` method, and rust's function with no receiver in an impl or a trait. Its `parameters` are every parameter it declares.
+
 ### `packages/types/src/vocabulary/features/methods/classes/final-classes/declaration.ts::Declaration`
 
 The final-classes declaration of the vocabulary.
@@ -3251,6 +3361,10 @@ The package-clauses feature: a source file names the package it belongs to. It a
 ### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Member`
 
 The `Member` namespace of python's declarations. Its `Constructor` member adds `doc` to `declaration.member.constructor`: the docstring a constructor's body opens with, as a function's `doc` holds it.
+
+### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Parameter::AnyWithPattern`
+
+The union a parameter list takes: a parameter, or, where the map composes python declarations, a pattern, since python's grammar reads a pattern where a parameter stands, as in the tuple parameter `def f((a, b)):`. Elsewhere the pattern arm is `Missing`, so the other languages' parameters stay parameters. Function, method, constructor, setter and lambda parameter lists take it.
 
 ### `packages/types/src/vocabulary/features/selection-initializers/index.ts::SelectionInitializers`
 
@@ -3330,7 +3444,7 @@ One resource of a `statement.resource`, held in its `resources` list: python's `
 
 ### `packages/types/src/vocabulary/features/struct-patterns/pattern.ts::Pattern::Expression::Call::Construct`
 
-A pattern that matches a value a constructor built and destructures it: rust's `S { a: p }` and `S(a, b)`, java's record pattern. `type` names the constructor, the positional subpatterns are `arguments` and the named ones `fields` (each a `pattern.struct.field`). Rust's braced and parenthesized forms are two kinds of this one path: the build takes the braced form for `fields` and the parenthesized one for `arguments`, so `m::S {}` (`fields: []`) and `m::S()` (`arguments: []`) each rebuild as themselves.
+A pattern that matches a value a constructor built and destructures it: rust's `S { a: p }` and `S(a, b)`, java's record pattern. `type` names the constructor, the positional subpatterns are `arguments` and the named ones `fields` (each a `pattern.element.struct.field`). Rust's braced and parenthesized forms are two kinds of this one path: the build takes the braced form for `fields` and the parenthesized one for `arguments`, so `m::S {}` (`fields: []`) and `m::S()` (`arguments: []`) each rebuild as themselves.
 
 ### `packages/types/src/vocabulary/features/switch-patterns/index.ts::SwitchPatterns`
 
@@ -3355,6 +3469,422 @@ The declarations disposable declarations add flags to: `Declaration.Variable`, w
 ### `packages/types/src/vocabulary/features/resource-management/disposable-declarations/declaration.ts::Declaration::Variable`
 
 The variable declaration's flags under disposable declarations. `disposable` marks a `using` binding and is set on every one; `async` marks `await using`, which is disposable too (tsc's `AwaitUsing = Const | Using`). Each flag sits on the token that says it, so `using x` reads `[disposable]` and `await using x` reads `[disposable, async]`, in a statement, a `for…of` head and a counted loop's initializer alike.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-signatures/type.ts::Type`
+
+The generic-signatures type namespace: the type kinds the generic-signatures feature adds slots to.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-signatures/type.ts::Type::Expression::Function`
+
+A function type's `typeParameters`: the type parameters and lifetimes a generic function type declares. The slot sits in generic-signatures rather than parametric-polymorphism, so a grammar that composes parametric polymorphism without generic signatures, as python does, holds no such slot.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/index.ts::PrimitiveTypes`
+
+The primitive-types vocabulary feature: the boolean type and the floating type built into a language, `type.primitive.boolean`, `type.primitive.floating` and `type.primitive.floating.float64`. It covers a type a keyword names, java's `double`, and one a predeclared name does in a type position, rust's `f64`, so a consumer reads both under one path. Typescript, java and rust compose it. The string and character types and the sized numbers are features of their own, since typescript has one number type of no stated size and java has no built-in string type. `type.primitive` itself and `type.primitive.never` belong to static types.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/index.ts::PrimitiveTypes::primitive-types`
+
+The `primitive-types` feature key of the primitive-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/type.ts::Type`
+
+The primitive-types type namespace: the text paths under `type.primitive` that every language composing the feature claims.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-string-types/index.ts::PrimitiveStringTypes`
+
+The primitive-string-types vocabulary feature: a string type built into the language, `type.primitive.string`. Typescript and rust compose it. Java doesn't: its `String` is a class of the library, so the name reads as `identifier`, though java has string literals. It extends type annotations and no other primitive feature, because a language can have a string type without the character type or the sized numbers.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-string-types/index.ts::PrimitiveStringTypes::primitive-string-types`
+
+The `primitive-string-types` feature key of the primitive-string-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-string-types/type.ts::Type`
+
+The primitive-string-types type namespace: the string type's text path.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-character-types/index.ts::PrimitiveCharacterTypes`
+
+The primitive-character-types vocabulary feature: a type of single characters built into the language, `type.primitive.character`. Java and rust compose it. It extends type annotations and no other primitive feature. Its literals are the characters feature's, since a language can have one and not the other.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-character-types/index.ts::PrimitiveCharacterTypes::primitive-character-types`
+
+The `primitive-character-types` feature key of the primitive-character-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-character-types/type.ts::Type`
+
+The primitive-character-types type namespace: the character type's text path.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/index.ts::PrimitiveSizedNumberTypes`
+
+The primitive-sized-number-types vocabulary feature: the numbers of a stated size built into a language, `type.primitive.floating.float32` and `type.primitive.integral` with its 8, 16, 32 and 64-bit refinements. An integer path takes the `unsigned` modifier, which rust's `u8` sets. It extends primitive types, whose `floating` the 32-bit type refines. Java and rust compose it. Typescript doesn't, since its one number type states no size.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/index.ts::PrimitiveSizedNumberTypes::primitive-sized-number-types`
+
+The `primitive-sized-number-types` feature key of the primitive-sized-number-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/type.ts::Type`
+
+The primitive-sized-number-types type namespace: the 32-bit floating type and the integers up to 64 bits.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-pointer-sized-integer-types/index.ts::PrimitivePointerSizedIntegerTypes`
+
+The primitive-pointer-sized-integer-types vocabulary feature: the integers as wide as a pointer built into a language, `type.primitive.integral.size`. It extends the sized number types, whose `integral` it refines. Rust composes it, for `isize` and `usize`. It is apart from the wide integers because a language can have one and not the other: C# has `nint` and no 128-bit keyword.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-pointer-sized-integer-types/index.ts::PrimitivePointerSizedIntegerTypes::primitive-pointer-sized-integer-types`
+
+The `primitive-pointer-sized-integer-types` feature key of the primitive-pointer-sized-integer-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-pointer-sized-integer-types/type.ts::Type`
+
+The primitive-pointer-sized-integer-types type namespace: the pointer-sized integer's text path.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-wide-integer-types/index.ts::PrimitiveWideIntegerTypes`
+
+The primitive-wide-integer-types vocabulary feature: the 128-bit integers built into a language, `type.primitive.integral.int128`. It extends the sized number types, whose `integral` it refines. Rust composes it, for `i128` and `u128`.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-wide-integer-types/index.ts::PrimitiveWideIntegerTypes::primitive-wide-integer-types`
+
+The `primitive-wide-integer-types` feature key of the primitive-wide-integer-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-wide-integer-types/type.ts::Type`
+
+The primitive-wide-integer-types type namespace: the 128-bit integer's text path.
+
+### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/index.ts::BareTraitObjects`
+
+The bare-trait-objects vocabulary feature: a trait object written without `dyn`, which rustc still parses (`TraitObjectSyntax::None`). It extends systems types, and only rust composes it.
+
+### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/index.ts::BareTraitObjects::bare-trait-objects`
+
+The `bare-trait-objects` feature key of the bare-trait-objects vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/type.ts::Type`
+
+The bare-trait-objects type namespace: the type kinds the bare-trait-objects feature defines.
+
+### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/type.ts::Type::Dynamic`
+
+The trait-object namespace under bare-trait-objects, which holds the bare refinement of `type.dynamic`.
+
+### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/type.ts::Type::Dynamic::Bare`
+
+The `type.dynamic.bare` node: a trait object written without `dyn`. It holds the same `bounds` as `type.dynamic`. Rust's `B + Send` reads it, and so does a `?Sized` alone in a type position, which rustc reads as a trait object of that one bound. It is a refinement, not a spelling, because the bare form is one the language offers and rustc's AST keeps the difference, as with turbofish.
+
+### `packages/types/src/vocabulary/features/destructuring/tuple-patterns/pattern.ts::Pattern::Expression::Parenthesized`
+
+The `pattern.expression.parenthesized` node: a pattern in parentheses, which binds as the pattern inside it does. It holds one `pattern`. Rust's `(p)` reads it, as rustc's `PatKind::Paren` holds it, and so does python's, in a case clause and on a target, while `(p,)` is a one-element `pattern.expression.collection.tuple`; the two bind differently, since with `t: (u8,)` the pattern `(a)` binds `a` to the whole tuple and `(b,)` binds `b` to its `u8`.
+
+### `packages/types/src/vocabulary/features/key-value-pairs/pattern.ts::Pattern::Element::Pair`
+
+The `pattern.element.pair` node: one entry of a pattern that matches by key, binding what it finds under `key` to the pattern in `value`. Typescript's `{ a: x }` in a destructuring pattern reads it, and so does python's `"a": x` in a mapping pattern, `case {"a": x}:`, which holds its pairs as a dict expression holds its own. It belongs to the key-value-pairs feature, which python composes, rather than to destructuring. Its key takes `V.Pattern.AnyWithExpression | string`, as its value does, so python's number keys, negative or complex, fit without a slot whose type spells kinds of two sub-grammars.
+
+### `packages/types/src/vocabulary/features/modules/javascript-modules/clause.ts::Clause::Import::Attributes::Legacy`
+
+The `clause.import.attributes.legacy` node: an import attribute clause written with `assert` where the current form writes `with`, as in `import j from './a.json' assert { type: 'json' };`. It holds the same `elements` as `clause.import.attributes`. tsc still parses the older keyword, keeps which one was written, and reports that `with` replaced it (TS2880), so a reread source keeps its keyword.
+
+### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Import::Alias`
+
+Typescript's `import x = …`, tsc's `ImportEqualsDeclaration`: it declares `name` in the file. `import x = A.B` holds what `A.B` reaches in `path`, a namespace, a class, an enum or a value, so its kind varies. `import x = require('m')` holds the module it loads in `module`, and may be type-only.
+
+### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Import::Clause`
+
+The `declaration.import.clause` node: what a typescript import statement declares, tsc's `ImportClause`. `name` is the default import's, as in `import x from 'm'`, and `specifiers` holds the named imports or the one namespace import beside it.
+
+### `packages/types/src/vocabulary/features/modules/declaration.ts::Declaration::Import`
+
+The `declaration.import` kind: a name an import declares in its file. Every form refines it (a specifier, a namespace, typescript's clause and alias, rust's `extern crate`), so one guard tells an imported name from any other declaration. It holds nothing of its own. A wildcard declares no name, so it is `clause.import.wildcard`, outside this kind.
+
+### `packages/types/src/vocabulary/features/modules/import-aliases/declaration.ts::Declaration::Import::Specifier`
+
+The `declaration.import.specifier` node: one export or one item, imported under `name`. The other side is absent where the source writes no rename, so `name` is then the name as written. It is named for what it reaches: `export` is another module's export, as in typescript's `{ a as b }` and python's `from m import a as b`, and `path` is an item a qualified path reaches, as in rust's `use a::b as c`. No language has both, so named imports hold the first and import trees the second.
+
+### `packages/types/src/vocabulary/features/modules/namespace-imports/declaration.ts::Declaration::Import::Namespace`
+
+The `declaration.import.namespace` node: a whole module bound to one name, as in typescript's `* as ns`, python's `import a.b as c` and go's `import f "fmt"`. `module` is the module where the binding itself names it, in a grammar that composes import lists; typescript's sits on the statement. `name` is absent where go writes none, since the package then declares its own name.
+
+### `packages/types/src/vocabulary/features/modules/namespace-imports/index.ts::NamespaceImports`
+
+The feature of a grammar that binds a whole module to one name, after tsc's `NamespaceImport`. Go, python and typescript compose it.
+
+### `packages/types/src/vocabulary/features/modules/import-aliases/named-imports/index.ts::NamedImports`
+
+The feature of a grammar that imports the exports of a module by name, each under its own name or another. Typescript and python compose it. Rust renames an import too, but what it renames is an item a path reaches, so it composes import aliases and import trees instead.
+
+### `packages/types/src/vocabulary/features/modules/import-aliases/named-imports/declaration.ts::Declaration::Import::Specifier`
+
+The specifier's `export` under named imports: the name of the module's export, set where the source renames it, as in typescript's `{ a as b }` and python's `from m import a as b`.
+
+### `packages/types/src/vocabulary/features/modules/import-aliases/named-imports/statement.ts::Statement::Import`
+
+The import statement's `module` under named imports: the module whose exports the statement names. It is restated by python's `statement.import.from`, so python shows it on a plain `import a` as well, where nothing fills it.
+
+### `packages/types/src/vocabulary/features/modules/namespace-imports/import-lists/index.ts::ImportLists`
+
+The feature of a grammar whose one import statement lists several modules, python's `import a, b as c` and go's `import ( … )`, so that each binding names its own module. Typescript has namespace imports without it, since its statement names the one module.
+
+### `packages/types/src/vocabulary/features/modules/namespace-imports/import-lists/declaration.ts::Declaration::Import::Namespace`
+
+The namespace binding's `module` under import lists: the module this binding loads, beside the other bindings of the same statement.
+
+### `packages/types/src/vocabulary/features/modules/import-trees/statement.ts::Statement::Import`
+
+The import statement's `argument` under import trees: the one tree a rust `use` declares, a path, a renamed item, a list or a wildcard.
+
+### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration::Import::Specifier`
+
+The specifier's `path` under import trees: the item a qualified path reaches, set where the source renames it, as in rust's `use a::b as c`.
+
+### `packages/types/src/vocabulary/features/modules/javascript-modules/statement.ts::Statement::Import`
+
+The import statement's slots under javascript modules: `importClause`, the names it declares, and `attributes`, the import attributes after its module.
+
+### `packages/types/src/vocabulary/features/modules/type-only-imports/declaration.ts::Declaration::Import::Alias`
+
+The `typeOnly` mark on typescript's `import type x = require('m')`. tsc refuses it on `import type x = A.B` (TS1392), and so does the grammar.
+
+### `packages/types/src/vocabulary/features/go-declarations/clause.ts::Clause::Import::Wildcard`
+
+The wildcard's `module` under go declarations: go's `import . "fmt"` names the module in the binding itself, where python's statement names it and rust's wildcard holds a `path`.
+
+### `packages/types/src/vocabulary/features/modules/type-only-imports/declaration.ts::Declaration::Import::Specifier`
+
+The `typeOnly` mark on an import specifier, typescript's `import { type A }`: the name is used only as a type, and is erased at run time.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Import::Alias`
+
+Import aliases under ambient declarations: the `ambient` flag says an alias was written after `declare`, as in `declare import A = N.B;`. Typescript's grammar parses that form, while tsc refuses it (TS1079, a `declare` modifier on an import declaration); the flag keeps what the source wrote so a reread source renders unchanged.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Module`
+
+Module declarations under ambient declarations: the `ambient` flag says a module was declared with `declare`, as typescript's `declare namespace N {}` is, stating its shape without emitting it. Its `Global` refinement is `declare global { … }`.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Module::Global`
+
+The `declaration.module.global` node: typescript's `declare global { … }`, which adds declarations to the global scope from inside a module. It holds the `statements` of its block, as a module does. It refines `declaration.module` because tsc reads it as a module declaration named `global` and flagged as a global augmentation.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Type::Class`
+
+Class declarations under ambient declarations: the `ambient` flag says a class was declared with `declare`, as in typescript's `declare class C {}`, which states its shape without emitting it.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Type::Enum`
+
+Enum declarations under ambient declarations: the `ambient` flag says an enum was declared with `declare`, as in typescript's `declare enum E { A }`, whose members exist at run time though no code for them is emitted.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Type::Interface`
+
+Interface declarations under ambient declarations: the `ambient` flag says an interface was written with `declare`, as in typescript's `declare interface I {}`. An interface emits nothing either way, so the flag records only what the source wrote.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Type::TypeAlias`
+
+Type alias declarations under ambient declarations: the `ambient` flag says an alias was written with `declare`, as in typescript's `declare type T = number;`. An alias emits nothing either way, so the flag records only what the source wrote.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Variable`
+
+Variable declarations under ambient declarations: the `ambient` flag says a variable was declared with `declare`, as in typescript's `declare const x: number;`, which states that it exists without giving it a value.
+
+### `packages/types/src/vocabulary/features/methods/accessors/auto-accessors/declaration.ts::Declaration::Member::Property`
+
+The `declaration.member.property` node: a property whose getter and setter the language writes over a field it keeps, typescript's `accessor x = 1`. It holds the `name` and the initial `value`; type annotations add its `type`, and access levels are kept in its path. A getter or a setter written out is an accessor (`declaration.member.accessor`), and a plain class field a `declaration.member.field`.
+
+### `packages/types/src/vocabulary/features/methods/accessors/auto-accessors/index.ts::AutoAccessors`
+
+The auto-accessors vocabulary feature: properties declared without writing their getter and setter. It defines `declaration.member.property`. It extends accessors, and accessor signatures extend it, since the property's signature forms are theirs. Python composes accessors and writes every one of them out, so it composes accessors alone.
+
+### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Member::Field::Definite`
+
+The `declaration.member.field.definite` node: a class field with a definite assignment assertion, `x!: number;`, which tells the checker the field is assigned before use though no initializer shows it. It holds what a field holds. A variable carries the same assertion as the `definite` flag instead.
+
+### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Member::Property::Definite`
+
+The `declaration.member.property.definite` node: a class's auto-accessor with a definite assignment assertion, `accessor x!: number;`, which tells the checker the property is assigned before use though no initializer shows it. It holds what a property holds.
+
+### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Variable`
+
+Variable declarations under non-null assertions: the `definite` flag says a variable carries a definite assignment assertion, `let x!: number;`, which tells the checker it is assigned before use. A class field carries the same assertion as the `Field.Definite` refinement instead, and an auto-accessor as `Property.Definite`.
+
+### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/expression.ts::Expression::Cast::NonNull`
+
+The `expression.cast.non_null` node: typescript's postfix `x!`, asserting that a value is neither null nor undefined. It holds the `expression` asserted. It is a cast because, like `as`, it changes only the value's static type and emits nothing.
+
+### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/index.ts::NonNullAssertions`
+
+The non-null-assertions vocabulary feature: asserting that a value, or a variable before its assignment, is not null. It defines the postfix `x!` (`expression.cast.non_null`), the definite field `x!: T` (`declaration.member.field.definite`), the definite auto-accessor `accessor x!: T` (`declaration.member.property.definite`) and the variable's `definite` flag. It extends type annotations, and of the grammars only typescript composes it.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Definite::Private`
+
+The `declaration.member.field.definite.private` node: a class field with a definite assignment assertion and an access level, `private x!: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Definite::Protected`
+
+The `declaration.member.field.definite.protected` node: a class field with a definite assignment assertion and an access level, `protected x!: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Definite::Public`
+
+The `declaration.member.field.definite.public` node: a class field with a definite assignment assertion and an access level, `public x!: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Private`
+
+The `declaration.member.field.optional.private` node: a class field with an optional mark and an access level, `private x?: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Protected`
+
+The `declaration.member.field.optional.protected` node: a class field with an optional mark and an access level, `protected x?: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Public`
+
+The `declaration.member.field.optional.public` node: a class field with an optional mark and an access level, `public x?: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Property::Definite::Private`
+
+The `declaration.member.property.definite.private` node: a class's auto-accessor with a definite assignment assertion and an access level, `private accessor x!: number;`. The mark comes before the level in the path. It holds what a property holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Property::Definite::Protected`
+
+The `declaration.member.property.definite.protected` node: a class's auto-accessor with a definite assignment assertion and an access level, `protected accessor x!: number;`. The mark comes before the level in the path. It holds what a property holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Property::Definite::Public`
+
+The `declaration.member.property.definite.public` node: a class's auto-accessor with a definite assignment assertion and an access level, `public accessor x!: number;`. The mark comes before the level in the path. It holds what a property holds.
+
+### `packages/types/src/vocabulary/features/type-annotations/optional-members/declaration.ts::Declaration::Member::Field::Optional`
+
+The `declaration.member.field.optional` node: a class field marked optional, `x?: number;`, whose value may be absent. It holds what a field holds. A signature in an interface or object type, and a method or parameter, carries optionality as the `optional` flag instead.
+
+### `packages/types/src/vocabulary/features/type-annotations/static-types/type.ts::Type::Expression::Parenthesized`
+
+The `type.expression.parenthesized` node: a type in parentheses, which means the type inside it. It holds one `type`. Typescript's `(A | B)[]` reads it, and so does rust's `(T)` in a type or a trait bound, while rust's `(T,)` is a one-element `type.expression.collection.tuple`.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Declaration::TypeParameter`
+
+The `type.declaration.type_parameter` node: the key a mapped type iterates, `K in T` in `{ [K in T]: V }`. It holds the `name` it binds and the `bounds` it ranges over. It is a declaration inside a type, as tsc's mapped type holds a type parameter declaration whose constraint is the keys' type.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Mutable`
+
+The `type.mapped.mutable` node: a mapped type whose members drop `readonly`, `{ -readonly [K in T]: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier, as it does for every mapped refinement. Its `Optional` and `Required` refinements also set the members' optionality. The two axes are the two modifiers tsc keeps on a mapped type, its readonly token and its question token.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Mutable::Optional`
+
+The `type.mapped.mutable.optional` node: a mapped type whose members drop `readonly` and become optional, `{ -readonly [K in T]?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Mutable::Required`
+
+The `type.mapped.mutable.required` node: a mapped type whose members drop both `readonly` and optionality, `{ -readonly [K in T]-?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Readonly`
+
+The `type.mapped.readonly` node: a mapped type whose members become readonly, `{ readonly [K in T]: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier. Its `Optional` and `Required` refinements also set the members' optionality.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Readonly::Optional`
+
+The `type.mapped.readonly.optional` node: a mapped type whose members become readonly and optional, `{ readonly [K in T]?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Readonly::Required`
+
+The `type.mapped.readonly.required` node: a mapped type whose members become readonly and drop optionality, `{ readonly [K in T]-?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Optional`
+
+The `type.mapped.optional` node: a mapped type whose members become optional, `{ [K in T]?: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Required`
+
+The `type.mapped.required` node: a mapped type whose members drop optionality, `{ [K in T]-?: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Unary::Keyof`
+
+The `type.expression.unary.keyof` node: `keyof T`, the union of a type's keys. It holds the operand `type`, which, unlike the optional operand of `type.expression.unary`, it requires.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Unary::Readonly`
+
+The `type.expression.unary.readonly` node: `readonly T[]` or `readonly [A, B]`, an array or tuple type whose elements cannot be assigned. It holds the operand `type`, which, unlike the optional operand of `type.expression.unary`, it requires.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Unary::Unique`
+
+The `type.expression.unary.unique` kind: `unique symbol`, the type of one particular symbol value. Typescript's grammar reads it as a predefined type, so the kind is its text, with no operand slot, though tsc reads it as the `unique` operator applied to `symbol`.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Primitive::Symbol`
+
+The `type.primitive.symbol` kind: typescript's `symbol` type, the type of every symbol value. The kind is its text. A predefined type whose text is `symbol` reads it, and one whose text starts with `unique` reads `type.expression.unary.unique` instead.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Intersection`
+
+The alias `type.intersection`, of `type.expression.binary.logical.and`: an intersection type, typescript's `A & B`, is the type sub-grammar's logical and. Typescript's list form and its leading-`&` form fold into one kind, `and_type_expression`.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Binary::Logical::And`
+
+The `type.expression.binary.logical.and` kind: an intersection type, typescript's `A & B`, the type sub-grammar's logical and, its members in one list, `types`. A lone `& B` reads a one-member intersection, as tsc's parser makes one. `type.intersection` is its alias.
+
+### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration`
+
+The import-trees declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration::Import`
+
+The `Import` namespace of import trees. It declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration::Import::Package`
+
+The `declaration.import.package` node: rust's `extern crate`, an item in rustc that binds a crate, the crate in `module` and the name it declares in `name` when renamed. `extern crate serde as s;` reads `{module: serde, name: s}`. Rust's bindings spell it `crate`, its synonym of `package`.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import`
+
+The `Import` namespace of module visibility: the visibility levels of an import that is a declaration.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package`
+
+The `Package` namespace of module visibility: `declaration.import.package` refined by each visibility level, so `pub extern crate serde;` reads `declaration.import.package.public`.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Private`
+
+The `declaration.import.package.private` node: an `extern crate` refined by the private visibility level, rust's `pub(self)`.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public`
+
+The `declaration.import.package.public` node: an `extern crate` refined by the public visibility level, rust's `pub`. Its namespace holds the narrower public levels.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public::Internal`
+
+The `declaration.import.package.public.internal` node: an `extern crate` visible in its compilation unit, rust's `pub(crate)`.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public::Parent`
+
+The `declaration.import.package.public.parent` node: an `extern crate` visible in its parent module, rust's `pub(super)`.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public::Restricted`
+
+The `declaration.import.package.public.restricted` node: an `extern crate` visible in the module its restriction names, rust's `pub(in a::b)`.
+
+### `packages/types/src/vocabulary/features/go-statements/declaration.ts::Declaration`
+
+The go-statements declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/go-statements/declaration.ts::Declaration::TypeSwitch`
+
+The alias `declaration.type_switch` of `statement.switch.type`: a type switch declares the name it binds (Go's `switch v := x.(type)`), so it joins the declaration namespace, under go/ast's `TypeSwitchStmt`. The alias takes its own name, since `declaration.type` is a namespace.
+
+### `packages/types/src/vocabulary/features/javascript-expressions/declaration.ts::Declaration`
+
+The javascript-expressions declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/javascript-expressions/declaration.ts::Declaration::FunctionExpression`
+
+The alias `declaration.function_expression` of `expression.function`: a named function expression declares its name, so it joins the declaration namespace, under tsc's `FunctionExpression`. The alias takes its own name, since `declaration.function` is a kind. It goes by kind, so go's function literal, which claims `expression.function`, reads as it too.
+
+### `packages/types/src/vocabulary/features/methods/classes/javascript-classes/declaration.ts::Declaration::ClassExpression`
+
+The alias `declaration.class_expression` of `expression.class`: a class expression declares its name, so it joins the declaration namespace, under tsc's `ClassExpression`.
+
+### `packages/types/src/vocabulary/declaration.ts::DeclarationSynonyms::package`
+
+The synonym that stands for the canonical `package` in this vocabulary: 'crate'.
+
+### `packages/types/src/vocabulary/features/type-annotations/union-types/type.ts::Type::Union`
+
+The alias `type.union`, of `type.expression.binary.logical.or`: a union type, typescript's `A | B` and python's `X | Y`, is the type sub-grammar's logical or, as the host's `expression.binary.logical.or` is the expression's. Typescript's list form and its leading-`|` form fold into one kind, `or_type_expression`.
+
+### `packages/types/src/vocabulary/features/type-annotations/union-types/type.ts::Type::Expression::Binary::Logical::Or`
+
+The `type.expression.binary.logical.or` kind: a union type, the type sub-grammar's logical or, its members in one list, `types`. Typescript's `A | B` and python's `X | Y` in an annotation read it, and so does typescript's lone `| B`, a one-member union as tsc's parser makes one. `type.union` is its alias.
 
 ### `packages/types/src/index.ts::LooseProjection`
 

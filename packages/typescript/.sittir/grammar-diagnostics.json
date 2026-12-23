@@ -148,6 +148,50 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between _import_type_qualifier, _import_type_nested_identifier on '.' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_import_type_qualifier",
+          "_import_type_nested_identifier"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_import_type_qualifier"
+        ],
+        [
+          "_import_type_nested_identifier",
+          "nested_identifier"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "expression",
+          "'as'",
+          "'import'",
+          "'('",
+          "string",
+          "')'",
+          "'.'",
+          "_identifier_name"
+        ],
+        "lookahead": "'.'",
+        "interpretations": [
+          "_import_type_nested_identifier",
+          "_import_type_qualifier"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between _lhs_expression, _for_header_arm2_for_declaration on 'of' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -377,44 +421,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between _lhs_expression, readonly_type on '?' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_lhs_expression",
-          "readonly_type"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_lhs_expression"
-        ],
-        [
-          "readonly_type"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'<'",
-          "'('",
-          "'readonly'"
-        ],
-        "lookahead": "'?'",
-        "interpretations": [
-          "_lhs_expression",
-          "readonly_type"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between _parameter_name, primary_type on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -444,6 +450,52 @@
         "interpretations": [
           "_parameter_name",
           "primary_type"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between _property_name, object_properties, object_pattern_properties on '}' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_property_name",
+          "object_properties",
+          "object_pattern_properties"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "_property_name"
+        ],
+        [
+          "object_properties",
+          "object"
+        ],
+        [
+          "object_pattern_properties",
+          "object_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'<'",
+          "'('",
+          "'{'",
+          "'declare'"
+        ],
+        "lookahead": "'}'",
+        "interpretations": [
+          "_property_name",
+          "object_properties",
+          "object_pattern_properties"
         ]
       }
     }
@@ -893,6 +945,52 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between import, import_type on '(' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "import",
+          "import_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "import"
+        ],
+        [
+          "import_type",
+          "primary_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'<'",
+          "'('",
+          "'import'"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "import",
+          "import_type",
+          "import_type",
+          "import_type",
+          "import_type",
+          "import_type",
+          "import_type",
+          "import_type",
+          "import_type"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between instantiation_expression, binary_expression_default, call_expression_call, update_expression_prefix on '<' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -1011,7 +1109,7 @@
       "conflict": {
         "symbolSequence": [
           "'{'",
-          "'type'"
+          "'export'"
         ],
         "lookahead": "':'",
         "interpretations": [
@@ -1051,56 +1149,12 @@
           "'as'",
           "identifier",
           "'.'",
-          "identifier"
+          "_identifier_name"
         ],
         "lookahead": "'.'",
         "interpretations": [
           "nested_identifier",
           "nested_type_identifier"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between object, object_pattern, _property_name on '}' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "object",
-          "object_pattern",
-          "_property_name"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "object"
-        ],
-        [
-          "object_pattern"
-        ],
-        [
-          "_property_name"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'<'",
-          "'('",
-          "'{'",
-          "'type'"
-        ],
-        "lookahead": "'}'",
-        "interpretations": [
-          "_property_name",
-          "object",
-          "object_pattern"
         ]
       }
     }
@@ -1155,7 +1209,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between object, object_pattern on '}' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between object, object_pattern on ',' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -1176,13 +1230,14 @@
       ],
       "conflict": {
         "symbolSequence": [
+          "'('",
           "'{'",
-          "','"
+          "'}'"
         ],
-        "lookahead": "'}'",
+        "lookahead": "','",
         "interpretations": [
-          "object_repeat1",
-          "object_pattern_repeat1"
+          "object",
+          "object_pattern"
         ]
       }
     }
@@ -1253,7 +1308,7 @@
       "conflict": {
         "symbolSequence": [
           "'{'",
-          "'type'"
+          "'declare'"
         ],
         "lookahead": "'='",
         "interpretations": [
@@ -1298,6 +1353,45 @@
         "interpretations": [
           "object_pattern",
           "object_type"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between object_properties, object_pattern_properties on '}' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "object_properties",
+          "object_pattern_properties"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "object_properties",
+          "object"
+        ],
+        [
+          "object_pattern_properties",
+          "object_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'{'",
+          "'declare'"
+        ],
+        "lookahead": "'}'",
+        "interpretations": [
+          "object_properties",
+          "object_pattern_properties"
         ]
       }
     }
@@ -1579,7 +1673,7 @@
       "conflict": {
         "symbolSequence": [
           "'('",
-          "'type'"
+          "'export'"
         ],
         "lookahead": "','",
         "interpretations": [
@@ -1738,7 +1832,7 @@
       "conflict": {
         "symbolSequence": [
           "'{'",
-          "'type'"
+          "'export'"
         ],
         "lookahead": "'('",
         "interpretations": [
@@ -2191,6 +2285,54 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between primary_expression, object_properties, object_pattern_properties on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "object_properties",
+          "object_pattern_properties"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "object_properties",
+          "object"
+        ],
+        [
+          "object_pattern_properties",
+          "object_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'{'",
+          "'declare'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "primary_expression",
+          "object_properties",
+          "object_properties",
+          "object_properties",
+          "object_pattern_properties",
+          "object_pattern_properties",
+          "object_pattern_properties"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between primary_expression, predefined_type on '[' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -2267,7 +2409,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between primary_type, type_parameter on ',' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between primary_type, type_parameter on 'extends' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -2291,10 +2433,175 @@
           "'<'",
           "identifier"
         ],
-        "lookahead": "','",
+        "lookahead": "'extends'",
         "interpretations": [
           "primary_type",
+          "type_parameter",
           "type_parameter"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between property_signature, index_signature, mapped_type_readonly_token, method_definition_plain, method_signature_plain on '[' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "property_signature",
+          "index_signature",
+          "mapped_type_readonly_token",
+          "method_definition_plain",
+          "method_signature_plain"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "property_signature"
+        ],
+        [
+          "index_signature"
+        ],
+        [
+          "mapped_type_readonly_token"
+        ],
+        [
+          "method_definition_plain",
+          "method_definition"
+        ],
+        [
+          "method_signature_plain",
+          "method_signature"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'<'",
+          "'('",
+          "'{'",
+          "'readonly'"
+        ],
+        "lookahead": "'['",
+        "interpretations": [
+          "property_signature",
+          "property_signature",
+          "property_signature",
+          "property_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "mapped_type_readonly_token",
+          "method_definition_plain",
+          "method_definition_plain",
+          "method_signature_plain",
+          "method_signature_plain"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between property_signature, index_signature, mapped_type_readonly_token, method_signature_plain on '[' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "property_signature",
+          "index_signature",
+          "mapped_type_readonly_token",
+          "method_signature_plain"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "property_signature"
+        ],
+        [
+          "index_signature"
+        ],
+        [
+          "mapped_type_readonly_token"
+        ],
+        [
+          "method_signature_plain",
+          "method_signature"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'<'",
+          "'{'",
+          "'readonly'"
+        ],
+        "lookahead": "'['",
+        "interpretations": [
+          "property_signature",
+          "property_signature",
+          "property_signature",
+          "property_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "index_signature",
+          "mapped_type_readonly_token",
+          "method_signature_plain",
+          "method_signature_plain"
         ]
       }
     }
@@ -2374,7 +2681,7 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'typeof'",
+          "'delete'",
           "expression"
         ],
         "lookahead": "'<'",
@@ -2460,6 +2767,97 @@
         "interpretations": [
           "_property_name",
           "_method_definition_plain_class_body_member_method"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between class, _parameter_name_set_accessor_signature on 'class' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "class",
+          "_parameter_name_set_accessor_signature"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "class"
+        ],
+        [
+          "_parameter_name_set_accessor_signature",
+          "_parameter_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'{'",
+          "'set'",
+          "_property_name",
+          "'('",
+          "decorator"
+        ],
+        "lookahead": "'class'",
+        "interpretations": [
+          "class_repeat1",
+          "class_body_member_method_repeat1"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between class_body_member_method, public_field_definition_plain, public_field_definition_accessor, public_field_definition_accessor_definite on 'export' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "class_body_member_method",
+          "public_field_definition_plain",
+          "public_field_definition_accessor",
+          "public_field_definition_accessor_definite"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "class_body_member_method",
+          "_class_body_member"
+        ],
+        [
+          "public_field_definition_plain",
+          "public_field_definition"
+        ],
+        [
+          "public_field_definition_accessor",
+          "public_field_definition"
+        ],
+        [
+          "public_field_definition_accessor_definite",
+          "public_field_definition"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'class'",
+          "'{'",
+          "decorator"
+        ],
+        "lookahead": "'export'",
+        "interpretations": [
+          "class_repeat1",
+          "class_body_member_method_repeat1"
         ]
       }
     }
@@ -2771,6 +3169,25 @@
   },
   {
     "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "typescript",
+    "ownerKind": "primary_type",
+    "message": "the authored 'primary_type' changes its dynamic precedence from [] upstream to [1]",
+    "canProceed": true,
+    "details": {
+      "rule": "primary_type",
+      "upstream": [],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "mapped_type"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
     "code": "unclassifiable-shape",
     "severity": "error",
     "grammar": "typescript",
@@ -2857,38 +3274,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.export.specifier.typeof: arm 195 fills one slot twice"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.import.names: default's step at content is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.import.specifier.name: literal.string is a path the slot's type admits that arm 419's seats don't place, though another arm of clause.import.specifier does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.import.specifier.typeof: arm 419 fills one slot twice"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.function: parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"
   },
   {
@@ -2905,7 +3290,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field: a seat at name with flag-built contents"
+    "message": "declaration.import.clause: name's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -2913,7 +3298,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.private: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -2921,7 +3306,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -2929,7 +3314,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.public: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -2937,7 +3322,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.signature: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -2945,7 +3330,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.signature.private: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter.signature: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -2953,7 +3338,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.signature.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter.signature.abstract: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -2961,7 +3346,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.signature.public: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter.signature.abstract.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -2969,7 +3354,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter.signature.abstract.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -2977,7 +3362,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter.signature.abstract.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -2985,7 +3370,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter.signature.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -2993,7 +3378,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter.signature.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3001,7 +3386,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.getter.signature.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3009,7 +3394,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3017,7 +3402,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.private: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3025,7 +3410,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3033,7 +3418,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.public: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3041,7 +3426,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter.signature: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3049,7 +3434,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter.signature.abstract: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3057,7 +3442,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter.signature.abstract.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3065,7 +3450,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter.signature.abstract.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3073,7 +3458,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.getter: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter.signature.abstract.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3081,7 +3466,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.getter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter.signature.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3089,7 +3474,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.getter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter.signature.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3097,7 +3482,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.getter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.accessor.setter.signature.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3105,7 +3490,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.private: a seat at name with flag-built contents"
+    "message": "declaration.member.field: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3113,7 +3498,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.field.definite: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3121,7 +3506,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.public: a seat at name with flag-built contents"
+    "message": "declaration.member.field.definite.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3129,7 +3514,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.setter: a seat at name with flag-built contents"
+    "message": "declaration.member.field.definite.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3137,7 +3522,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.setter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.field.definite.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3145,7 +3530,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.setter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.field.optional: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3153,7 +3538,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.setter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.field.optional.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3161,7 +3546,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract: a seat at name with flag-built contents"
+    "message": "declaration.member.field.optional.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3169,7 +3554,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.getter: a seat at name with flag-built contents"
+    "message": "declaration.member.field.optional.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3177,7 +3562,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.getter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.field.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3185,7 +3570,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.getter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.field.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3193,7 +3578,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.getter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.field.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3201,7 +3586,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.setter: a seat at name with flag-built contents"
+    "message": "declaration.member.field.signature: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3209,7 +3594,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.setter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.field.signature.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3217,7 +3602,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.setter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.field.signature.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3225,7 +3610,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.setter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.field.signature.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3233,7 +3618,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.getter: a seat at name with flag-built contents"
+    "message": "declaration.member.method: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3241,7 +3626,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.getter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.method.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3249,7 +3634,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.getter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.method.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3257,7 +3642,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.getter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.method.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3265,7 +3650,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.setter: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3273,7 +3658,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.setter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature.abstract: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3281,7 +3666,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.setter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature.abstract.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3289,7 +3674,175 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.setter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature.abstract.protected: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.abstract.public: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.private: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.protected: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.public: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.static: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.static.private: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.static.protected: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.static.public: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.private: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.protected: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.definite: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.definite.private: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.definite.protected: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.definite.public: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.private: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.protected: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.public: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.signature.abstract: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3313,7 +3866,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type.interface: arm 321 fills one slot twice"
+    "message": "declaration.type.interface: arm 316 fills one slot twice"
   },
   {
     "scope": "grammar",
@@ -3321,15 +3874,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.pair: flag computed's preset is not one keyword"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.member: a preset at function that is not one keyword or text"
+    "message": "expression.call.member: a preset at callee that is not one keyword or text"
   },
   {
     "scope": "grammar",
@@ -3353,7 +3898,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.lambda: arm 253 builds parameters through more than one form"
+    "message": "expression.lambda: arm 250 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -3361,7 +3906,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.member: a seat at property with flag-built contents"
+    "message": "expression.member: a seat at property with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -3377,7 +3922,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.object.pair: flag computed's preset is not one keyword"
+    "message": "pattern.element.pair: modifier computed's preset is not one keyword"
   },
   {
     "scope": "grammar",
@@ -3393,7 +3938,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.export.all: source's step at content is mounted, not a plain slot"
+    "message": "statement.export.all: module's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -3409,7 +3954,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import: source's step at fromClause is mounted, not a plain slot"
+    "message": "statement.import: module's step at moduleSpecifier is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -3417,7 +3962,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.typeof: arm 199 fills one slot twice"
+    "message": "type.expression.function: parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -3425,14 +3970,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.function: parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.function.constructor: parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"
+    "message": "type.expression.function.constructor: parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"
   }
 ]

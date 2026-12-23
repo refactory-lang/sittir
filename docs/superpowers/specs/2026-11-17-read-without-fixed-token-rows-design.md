@@ -187,8 +187,8 @@ Every reader takes a fixed token's offsets through navigation's `Kid`, which `Ru
   - No new form is added: no bit beside the run, and no new field in `SideSlot`.
 - **The leading flag is unchanged.** A parsed list's `DELIMITER` holds its source's flags, as today. A rebuilt list takes the trailing flag from its source and the leading flag from the options, as today.
   - No grammar declares a delimiter default with `LEADING`.
-  - Typescript's `object_type_content` allows `LEADING`, so a render option can set it.
-- **A trailing separator that carries meaning is the kind's rule**, not a stamp or an option. A list whose single element needs its trailing separator renders it at one element, built or parsed (`AssembledList::singleElementNeedsTrailing`, pinned by `packages/{rust,python}/tests/single-element-list.test.ts`). These lists are python's `tuple_elements`, `tuple_pattern_elements`, `expression_list`, `pattern_list` and `case_pattern_list`, and rust's `tuple_expression_elements`.
+  - Typescript's `object_type_content`, `or_type_expression` and `and_type_expression` allow `LEADING`, so a render option can set it.
+- **A separator that carries meaning is the kind's rule**, not a stamp or an option. Typescript's `| B`, a union of one member, always writes its leading separator (`AssembledList::singleElementNeedsLeading`). A list whose single element needs its trailing separator renders it at one element, built or parsed (`AssembledList::singleElementNeedsTrailing`, pinned by `packages/{rust,python}/tests/single-element-list.test.ts`). These lists are python's `tuple_elements`, `tuple_pattern_elements`, `expression_list`, `pattern_list` and `case_pattern_list`, and rust's `tuple_expression_elements`.
 - **What it costs.**
   - The delimiter costs nothing new. The trailing separators' rows go with the other fixed-token rows: the census counts 19,250 lists with a fixed separator that end with one on matter.js and 17,950 on next.js, each a 4-word row today.
   - The separator stamp costs one slot entry (`SideSlot`, 6 words) on each parsed `object_type_content` whose separator differs from the options' arm.

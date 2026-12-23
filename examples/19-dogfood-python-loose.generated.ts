@@ -9,7 +9,7 @@ export function rebuildPython4spaceLoose() {
 	}, {
 		quote: "\"\"\"",
 	}))), py.build.simpleStatements(py.build.importFromStatement({
-		moduleName: py.build.dottedName({
+		module: py.build.dottedName({
 			name: "typing",
 		}),
 		content: py.build.importList(py.build.dottedName({
@@ -63,7 +63,7 @@ export function rebuildPython4spaceLoose() {
 			type: "int",
 		})],
 		returnType: py.build.genericType({
-			name: "Optional",
+			type: "Optional",
 			typeParameter: "User",
 		}),
 		body: py.build.suiteBlock(py.build.forStatement({

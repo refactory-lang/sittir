@@ -34,7 +34,7 @@ describe.each(engines)("a fold's builder builds what its type reads ($nodeStorag
 	});
 
 	it('from a config of its own kind, and configs two deep', () => {
-		const own = build.restPattern({ $type: kinds.RestPattern, pattern: 'a' }).pattern();
+		const own = build.spreadPattern({ $type: kinds.SpreadPattern, pattern: 'a' }).pattern();
 		expectTypeOf(own).toEqualTypeOf<T.Identifier.Bound>();
 		expect(kindOf(own)).toBe(kinds.Identifier);
 		const { LambdaExpression: $type } = kinds;
@@ -60,9 +60,9 @@ describe.each(engines)("a fold's builder builds what its type reads ($nodeStorag
 	});
 
 	it('from the items of a list, a config among them', () => {
-		const [name, rest] = build.bareTuplePattern('a', { $type: kinds.RestPattern, pattern: 'b' }).elements();
+		const [name, rest] = build.bareTuplePattern('a', { $type: kinds.SpreadPattern, pattern: 'b' }).elements();
 		expectTypeOf(name).toEqualTypeOf<T.Identifier.Bound>();
 		expectTypeOf(rest.pattern()).toEqualTypeOf<T.Identifier.Bound>();
-		expect([kindOf(name), kindOf(rest), kindOf(rest.pattern())]).toEqual([kinds.Identifier, kinds.RestPattern, kinds.Identifier]);
+		expect([kindOf(name), kindOf(rest), kindOf(rest.pattern())]).toEqual([kinds.Identifier, kinds.SpreadPattern, kinds.Identifier]);
 	});
 });

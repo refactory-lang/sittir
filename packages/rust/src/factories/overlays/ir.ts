@@ -31,7 +31,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly functionItem: Builders['buildFunctionItem'];
 	readonly functionSignatureItem: Builders['buildFunctionSignatureItem'];
 	readonly whereClause: Builders['buildWhereClause'];
-	readonly wherePredicate: Builders['buildWherePredicate'];
+	readonly implItem: Overlay.Routes<Builders>['implItem'];
 	readonly traitItem: Builders['buildTraitItem'];
 	readonly associatedType: Builders['buildAssociatedType'];
 	readonly traitBounds: Builders['buildTraitBounds'];
@@ -54,21 +54,19 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly externModifier: Builders['buildExternModifier'];
 	readonly visibilityModifier: Overlay.Routes<Builders>['visibilityModifier'];
 	readonly bracketedType: Builders['buildBracketedType'];
-	readonly qualifiedType: Builders['buildQualifiedType'];
 	readonly lifetime: Builders['buildLifetime'];
 	readonly arrayType: Builders['buildArrayType'];
-	readonly forLifetimes: Builders['buildForLifetimes'];
 	readonly tupleType: Builders['buildTupleType'];
 	readonly genericFunction: Builders['buildGenericFunction'];
 	readonly genericType: Builders['buildGenericType'];
 	readonly genericTypeWithTurbofish: Builders['buildGenericTypeWithTurbofish'];
-	readonly boundedType: Builders['buildBoundedType'];
+	readonly boundedType: Overlay.Routes<Builders>['boundedType'];
 	readonly useBounds: Builders['buildUseBounds'];
 	readonly typeArguments: Overlay.Routes<Builders>['typeArguments'];
 	readonly typeBinding: Builders['buildTypeBinding'];
 	readonly referenceType: Builders['buildReferenceType'];
-	readonly abstractType: Builders['buildAbstractType'];
-	readonly dynamicType: Builders['buildDynamicType'];
+	readonly abstractType: Overlay.Routes<Builders>['abstractType'];
+	readonly dynamicType: Overlay.Routes<Builders>['dynamicType'];
 	readonly macroInvocation: Builders['buildMacroInvocation'];
 	readonly unaryExpression: Builders['buildUnaryExpression'];
 	readonly tryExpression: Builders['buildTryExpression'];
@@ -133,15 +131,19 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeParametersElements: Overlay.Routes<Builders>['typeParametersElements'];
 	readonly useClauses: Builders['buildUseClauses'];
 	readonly parametersElements: Overlay.Routes<Builders>['parametersElements'];
-	readonly lifetimes: Builders['buildLifetimes'];
-	readonly types: Builders['buildTypes'];
 	readonly useBoundsElements: Builders['buildUseBoundsElements'];
 	readonly typeArgumentsElements: Overlay.Routes<Builders>['typeArgumentsElements'];
 	readonly argumentsElements: Overlay.Routes<Builders>['argumentsElements'];
 	readonly fieldInitializerListElements: Builders['buildFieldInitializerListElements'];
-	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
 	readonly patterns: Builders['buildPatterns'];
 	readonly structPatternElements: Builders['buildStructPatternElements'];
+	readonly orPatternElements: Builders['buildOrPatternElements'];
+	readonly dynamicTypeElements: Overlay.Routes<Builders>['dynamicTypeElements'];
+	readonly abstractTypeElements: Overlay.Routes<Builders>['abstractTypeElements'];
+	readonly boundedTypeElements: Overlay.Routes<Builders>['boundedTypeElements'];
+	readonly parenthesizedType: Builders['buildParenthesizedType'];
+	readonly tupleTypeElements: Builders['buildTupleTypeElements'];
+	readonly sliceType: Builders['buildSliceType'];
 	readonly attributedElement: Builders['buildAttributedElement'];
 	readonly arrayExpressionListElements: Builders['buildArrayExpressionListElements'];
 	readonly tupleExpressionElements: Builders['buildTupleExpressionElements'];
@@ -160,14 +162,12 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly referenceExpressionRawMut: Builders['buildReferenceExpressionRawMut'];
 	readonly referenceExpressionMut: Builders['buildReferenceExpressionMut'];
 	readonly referenceExpressionBare: Builders['buildReferenceExpressionBare'];
-	readonly implItemBody: Overlay.Routes<Builders>['implItemBody'];
-	readonly implItemSemi: Overlay.Routes<Builders>['implItemSemi'];
 	readonly functionTypeTraitForm: Builders['buildFunctionTypeTraitForm'];
 	readonly functionTypeFnForm: Builders['buildFunctionTypeFnForm'];
+	readonly wherePredicateLifetime: Builders['buildWherePredicateLifetime'];
+	readonly wherePredicateTypeBound: Builders['buildWherePredicateTypeBound'];
 	readonly modItemExternal: Builders['buildModItemExternal'];
 	readonly modItemInline: Builders['buildModItemInline'];
-	readonly orPatternBinary: Builders['buildOrPatternBinary'];
-	readonly orPatternPrefix: Builders['buildOrPatternPrefix'];
 	readonly pointerTypeConst: Builders['buildPointerTypeConst'];
 	readonly pointerTypeMut: Builders['buildPointerTypeMut'];
 	readonly rangeExpressionBounded: Overlay.Routes<Builders>['rangeExpressionBounded'];
@@ -178,12 +178,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly foreignModItemBody: Builders['buildForeignModItemBody'];
 	readonly matchArmWithComma: Overlay.Routes<Builders>['matchArmWithComma'];
 	readonly matchArmBlockEnding: Overlay.Routes<Builders>['matchArmBlockEnding'];
-	readonly tokenTreePatternParen: Builders['buildTokenTreePatternParen'];
-	readonly tokenTreePatternBracket: Builders['buildTokenTreePatternBracket'];
-	readonly tokenTreePatternBrace: Builders['buildTokenTreePatternBrace'];
-	readonly tokenTreeParen: Builders['buildTokenTreeParen'];
-	readonly tokenTreeBracket: Builders['buildTokenTreeBracket'];
-	readonly tokenTreeBrace: Builders['buildTokenTreeBrace'];
 	readonly delimTokenTreeParen: Builders['buildDelimTokenTreeParen'];
 	readonly delimTokenTreeBracket: Builders['buildDelimTokenTreeBracket'];
 	readonly delimTokenTreeBrace: Builders['buildDelimTokenTreeBrace'];
@@ -198,13 +192,24 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly structItemBrace: Builders['buildStructItemBrace'];
 	readonly structItemTuple: Builders['buildStructItemTuple'];
 	readonly structItemUnit: Builders['buildStructItemUnit'];
-	readonly arrayExpressionSemi: Builders['buildArrayExpressionSemi'];
+	readonly parenthesizedTraitBound: Builders['buildParenthesizedTraitBound'];
+	readonly parenthesizedPattern: Builders['buildParenthesizedPattern'];
+	readonly orPatternList: Builders['buildOrPatternList'];
+	readonly orPatternPrefix: Builders['buildOrPatternPrefix'];
+	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
+	readonly arrayExpressionRepeat: Builders['buildArrayExpressionRepeat'];
 	readonly arrayExpressionList: Builders['buildArrayExpressionList'];
 	readonly traitInterfaceDeclarationBody: Builders['buildTraitInterfaceDeclarationBody'];
 	readonly extensionDeclarationBody: Builders['buildExtensionDeclarationBody'];
 	readonly receiverParameterDeclaration: Builders['buildReceiverParameterDeclaration'];
 	readonly parametersElementsReceiver: Overlay.Routes<Builders>['parametersElementsReceiver'];
+	readonly parenTokenTreeMacro: Builders['buildParenTokenTreeMacro'];
+	readonly bracketTokenTreeMacro: Builders['buildBracketTokenTreeMacro'];
+	readonly braceTokenTreeMacro: Builders['buildBraceTokenTreeMacro'];
 	readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
+	readonly macroType: Builders['buildMacroType'];
+	readonly constPattern: Builders['buildConstPattern'];
+	readonly macroPattern: Builders['buildMacroPattern'];
 	readonly methodDeclaration: Builders['buildMethodDeclaration'];
 	readonly signatureMethodDeclaration: Builders['buildSignatureMethodDeclaration'];
 	readonly macroDefinition: Overlay.Routes<Builders>['macroDefinition'];
@@ -213,7 +218,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly modItem: Overlay.Routes<Builders>['modItem'];
 	readonly foreignModItem: Overlay.Routes<Builders>['foreignModItem'];
 	readonly structItem: Overlay.Routes<Builders>['structItem'];
-	readonly implItem: Overlay.Routes<Builders>['implItem'];
+	readonly wherePredicate: Overlay.Routes<Builders>['wherePredicate'];
 	readonly functionType: Overlay.Routes<Builders>['functionType'];
 	readonly pointerType: Overlay.Routes<Builders>['pointerType'];
 	readonly delimTokenTree: Overlay.Routes<Builders>['delimTokenTree'];
@@ -341,6 +346,20 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const orderedFieldDeclarationList: Overlay.Routes<Builders>['orderedFieldDeclarationList'] = $at(
 		'orderedFieldDeclarationList$seated'
 	);
+	const implItem$positiveClause: Overlay.Routes<Builders>['implItem$positiveClause'] = K.implItem$positiveClause(
+		$at('buildImplItem'),
+		$at('buildImplItemPositiveClause')
+	);
+	const implItem$negativeClause: Overlay.Routes<Builders>['implItem$negativeClause'] = K.implItem$negativeClause(
+		$at('buildImplItem'),
+		$at('buildImplItemNegativeClause')
+	);
+	const implItem: Overlay.Routes<Builders>['implItem'] = Object.freeze(
+		Object.assign(delegate($at('buildImplItem')), {
+			positiveClause: implItem$positiveClause,
+			negativeClause: implItem$negativeClause
+		} as const)
+	);
 	const typeParametersElements: Overlay.Routes<Builders>['typeParametersElements'] = $at(
 		'typeParametersElements$seated'
 	);
@@ -348,8 +367,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const useWildcard: Overlay.Routes<Builders>['useWildcard'] = $at('useWildcard$seated');
 	const visibilityModifierPubScopeInPath$self: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$self'] =
 		K.visibilityModifierPubScopeInPath$self($at('buildVisibilityModifierPubScopeInPath'), TSKindId.SelfModule);
-	const visibilityModifierPubScopeInPath$metavariable: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$metavariable'] =
-		K.visibilityModifierPubScopeInPath$metavariable(F.buildVisibilityModifierPubScopeInPath, F.buildMetavariable);
 	const visibilityModifierPubScopeInPath$super: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$super'] =
 		K.visibilityModifierPubScopeInPath$super($at('buildVisibilityModifierPubScopeInPath'), TSKindId.Super);
 	const visibilityModifierPubScopeInPath$crate: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$crate'] =
@@ -363,7 +380,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		);
 	const visibilityModifierPubScopeInPath: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath'] = Object.freeze({
 		self: visibilityModifierPubScopeInPath$self,
-		metavariable: visibilityModifierPubScopeInPath$metavariable,
 		super: visibilityModifierPubScopeInPath$super,
 		crate: visibilityModifierPubScopeInPath$crate,
 		identifier: visibilityModifierPubScopeInPath$identifier,
@@ -382,11 +398,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		);
 	const visibilityModifierPubScope$inPath$self: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self'] =
 		K.visibilityModifierPubScope$inPath$self(F.buildVisibilityModifierPubScope, visibilityModifierPubScopeInPath.self);
-	const visibilityModifierPubScope$inPath$metavariable: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$metavariable'] =
-		K.visibilityModifierPubScope$inPath$metavariable(
-			F.buildVisibilityModifierPubScope,
-			visibilityModifierPubScopeInPath.metavariable
-		);
 	const visibilityModifierPubScope$inPath$super: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$super'] =
 		K.visibilityModifierPubScope$inPath$super(
 			F.buildVisibilityModifierPubScope,
@@ -414,7 +425,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		inPath: Object.freeze(
 			Object.assign(visibilityModifierPubScope$inPath, {
 				self: visibilityModifierPubScope$inPath$self,
-				metavariable: visibilityModifierPubScope$inPath$metavariable,
 				super: visibilityModifierPubScope$inPath$super,
 				crate: visibilityModifierPubScope$inPath$crate,
 				identifier: visibilityModifierPubScope$inPath$identifier,
@@ -434,11 +444,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.visibilityModifierPub$scope$inPath(F.buildVisibilityModifierPub, visibilityModifierPubScope.inPath);
 	const visibilityModifierPub$scope$inPath$self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'] =
 		K.visibilityModifierPub$scope$inPath$self(F.buildVisibilityModifierPub, visibilityModifierPubScope.inPath.self);
-	const visibilityModifierPub$scope$inPath$metavariable: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable'] =
-		K.visibilityModifierPub$scope$inPath$metavariable(
-			F.buildVisibilityModifierPub,
-			visibilityModifierPubScope.inPath.metavariable
-		);
 	const visibilityModifierPub$scope$inPath$super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'] =
 		K.visibilityModifierPub$scope$inPath$super(F.buildVisibilityModifierPub, visibilityModifierPubScope.inPath.super);
 	const visibilityModifierPub$scope$inPath$crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'] =
@@ -462,7 +467,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				inPath: Object.freeze(
 					Object.assign(visibilityModifierPub$scope$inPath, {
 						self: visibilityModifierPub$scope$inPath$self,
-						metavariable: visibilityModifierPub$scope$inPath$metavariable,
 						super: visibilityModifierPub$scope$inPath$super,
 						crate: visibilityModifierPub$scope$inPath$crate,
 						identifier: visibilityModifierPub$scope$inPath$identifier,
@@ -492,11 +496,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.visibilityModifier$pub$scope$inPath(F.buildVisibilityModifier, visibilityModifierPub.scope.inPath);
 	const visibilityModifier$pub$scope$inPath$self: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$self'] =
 		K.visibilityModifier$pub$scope$inPath$self(F.buildVisibilityModifier, visibilityModifierPub.scope.inPath.self);
-	const visibilityModifier$pub$scope$inPath$metavariable: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$metavariable'] =
-		K.visibilityModifier$pub$scope$inPath$metavariable(
-			F.buildVisibilityModifier,
-			visibilityModifierPub.scope.inPath.metavariable
-		);
 	const visibilityModifier$pub$scope$inPath$super: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$super'] =
 		K.visibilityModifier$pub$scope$inPath$super(F.buildVisibilityModifier, visibilityModifierPub.scope.inPath.super);
 	const visibilityModifier$pub$scope$inPath$crate: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$crate'] =
@@ -524,7 +523,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 							inPath: Object.freeze(
 								Object.assign(visibilityModifier$pub$scope$inPath, {
 									self: visibilityModifier$pub$scope$inPath$self,
-									metavariable: visibilityModifier$pub$scope$inPath$metavariable,
 									super: visibilityModifier$pub$scope$inPath$super,
 									crate: visibilityModifier$pub$scope$inPath$crate,
 									identifier: visibilityModifier$pub$scope$inPath$identifier,
@@ -537,6 +535,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			)
 		} as const)
 	);
+	const boundedTypeElements: Overlay.Routes<Builders>['boundedTypeElements'] = $at('boundedTypeElements$seated');
+	const boundedType: Overlay.Routes<Builders>['boundedType'] = $at('boundedType$seated');
+	const abstractTypeElements: Overlay.Routes<Builders>['abstractTypeElements'] = $at('abstractTypeElements$seated');
+	const abstractType: Overlay.Routes<Builders>['abstractType'] = $at('abstractType$seated');
+	const dynamicTypeElements: Overlay.Routes<Builders>['dynamicTypeElements'] = $at('dynamicTypeElements$seated');
+	const dynamicType: Overlay.Routes<Builders>['dynamicType'] = $at('dynamicType$seated');
 	const typeArgumentsElements: Overlay.Routes<Builders>['typeArgumentsElements'] = $at('typeArgumentsElements$seated');
 	const typeArguments: Overlay.Routes<Builders>['typeArguments'] = $at('typeArguments$seated');
 	const argumentsElements: Overlay.Routes<Builders>['argumentsElements'] = $at('argumentsElements$seated');
@@ -588,26 +592,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const parametersElements: Overlay.Routes<Builders>['parametersElements'] = $at('parametersElements$seated');
-	const implItemBody$positiveClause: Overlay.Routes<Builders>['implItemBody$positiveClause'] =
-		K.implItemBody$positiveClause($at('buildImplItemBody'), $at('buildImplItemPositiveClause'));
-	const implItemBody$negativeClause: Overlay.Routes<Builders>['implItemBody$negativeClause'] =
-		K.implItemBody$negativeClause($at('buildImplItemBody'), $at('buildImplItemNegativeClause'));
-	const implItemBody: Overlay.Routes<Builders>['implItemBody'] = Object.freeze(
-		Object.assign(delegate($at('buildImplItemBody')), {
-			positiveClause: implItemBody$positiveClause,
-			negativeClause: implItemBody$negativeClause
-		} as const)
-	);
-	const implItemSemi$positiveClause: Overlay.Routes<Builders>['implItemSemi$positiveClause'] =
-		K.implItemSemi$positiveClause($at('buildImplItemSemi'), $at('buildImplItemPositiveClause'));
-	const implItemSemi$negativeClause: Overlay.Routes<Builders>['implItemSemi$negativeClause'] =
-		K.implItemSemi$negativeClause($at('buildImplItemSemi'), $at('buildImplItemNegativeClause'));
-	const implItemSemi: Overlay.Routes<Builders>['implItemSemi'] = Object.freeze(
-		Object.assign(delegate($at('buildImplItemSemi')), {
-			positiveClause: implItemSemi$positiveClause,
-			negativeClause: implItemSemi$negativeClause
-		} as const)
-	);
 	const rangeExpressionBounded$exclusive: Overlay.Routes<Builders>['rangeExpressionBounded$exclusive'] =
 		K.rangeExpressionBounded$exclusive($at('buildRangeExpressionBounded'), TSKindId.RangeExpressionBounded, {
 			operator: TSKindId.DotDot
@@ -684,17 +668,17 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const tokenTreePattern: Overlay.Routes<Builders>['tokenTreePattern'] = Object.freeze(
-		Object.assign(delegate($at('buildTokenTreePatternParen')), {
-			paren: $at('buildTokenTreePatternParen'),
-			bracket: $at('buildTokenTreePatternBracket'),
-			brace: $at('buildTokenTreePatternBrace')
+		Object.assign(delegate($at('buildParenTokenTreeMacro')), {
+			paren: $at('buildParenTokenTreeMacro'),
+			bracket: $at('buildBracketTokenTreeMacro'),
+			brace: $at('buildBraceTokenTreeMacro')
 		} as const)
 	);
 	const tokenTree: Overlay.Routes<Builders>['tokenTree'] = Object.freeze(
-		Object.assign(delegate($at('buildTokenTreeParen')), {
-			paren: $at('buildTokenTreeParen'),
-			bracket: $at('buildTokenTreeBracket'),
-			brace: $at('buildTokenTreeBrace')
+		Object.assign(delegate($at('buildParenTokenTreeMacro')), {
+			paren: $at('buildParenTokenTreeMacro'),
+			bracket: $at('buildBracketTokenTreeMacro'),
+			brace: $at('buildBraceTokenTreeMacro')
 		} as const)
 	);
 	const modItem: Overlay.Routes<Builders>['modItem'] = Object.freeze({
@@ -710,10 +694,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		tuple: $at('buildStructItemTuple'),
 		unit: $at('buildStructItemUnit')
 	} as const);
-	const implItem: Overlay.Routes<Builders>['implItem'] = Object.freeze({
-		body: implItemBody,
-		semi: implItemSemi
-	} as const);
+	const wherePredicate: Overlay.Routes<Builders>['wherePredicate'] = Object.freeze(
+		Object.assign(delegate($at('buildWherePredicateTypeBound')), {
+			lifetime: $at('buildWherePredicateLifetime'),
+			typeBound: $at('buildWherePredicateTypeBound')
+		} as const)
+	);
 	const functionType: Overlay.Routes<Builders>['functionType'] = Object.freeze({
 		traitForm: $at('buildFunctionTypeTraitForm'),
 		fnForm: $at('buildFunctionTypeFnForm')
@@ -743,7 +729,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	} as const);
 	const arrayExpression: Overlay.Routes<Builders>['arrayExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildArrayExpressionList')), {
-			semi: $at('buildArrayExpressionSemi'),
+			repeat: $at('buildArrayExpressionRepeat'),
 			list: $at('buildArrayExpressionList')
 		} as const)
 	);
@@ -767,7 +753,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		upperBounded: rangePatternUpperBounded
 	} as const);
 	const orPattern: Overlay.Routes<Builders>['orPattern'] = Object.freeze({
-		binary: $at('buildOrPatternBinary'),
+		list: $at('buildOrPatternList'),
 		prefix: $at('buildOrPatternPrefix')
 	} as const);
 	const integerLiteral: Overlay.Routes<Builders>['integerLiteral'] = Object.freeze(
@@ -930,7 +916,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		functionItem: $at('buildFunctionItem'),
 		functionSignatureItem: $at('buildFunctionSignatureItem'),
 		whereClause: $at('buildWhereClause'),
-		wherePredicate: $at('buildWherePredicate'),
+		implItem: implItem,
 		traitItem: $at('buildTraitItem'),
 		associatedType: $at('buildAssociatedType'),
 		traitBounds: $at('buildTraitBounds'),
@@ -953,21 +939,19 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		externModifier: $at('buildExternModifier'),
 		visibilityModifier: visibilityModifier,
 		bracketedType: $at('buildBracketedType'),
-		qualifiedType: $at('buildQualifiedType'),
 		lifetime: $at('buildLifetime'),
 		arrayType: $at('buildArrayType'),
-		forLifetimes: $at('buildForLifetimes'),
 		tupleType: $at('buildTupleType'),
 		genericFunction: $at('buildGenericFunction'),
 		genericType: $at('buildGenericType'),
 		genericTypeWithTurbofish: $at('buildGenericTypeWithTurbofish'),
-		boundedType: $at('buildBoundedType'),
+		boundedType: boundedType,
 		useBounds: $at('buildUseBounds'),
 		typeArguments: typeArguments,
 		typeBinding: $at('buildTypeBinding'),
 		referenceType: $at('buildReferenceType'),
-		abstractType: $at('buildAbstractType'),
-		dynamicType: $at('buildDynamicType'),
+		abstractType: abstractType,
+		dynamicType: dynamicType,
 		macroInvocation: $at('buildMacroInvocation'),
 		unaryExpression: $at('buildUnaryExpression'),
 		tryExpression: $at('buildTryExpression'),
@@ -1032,15 +1016,19 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeParametersElements: typeParametersElements,
 		useClauses: $at('buildUseClauses'),
 		parametersElements: parametersElements,
-		lifetimes: $at('buildLifetimes'),
-		types: $at('buildTypes'),
 		useBoundsElements: $at('buildUseBoundsElements'),
 		typeArgumentsElements: typeArgumentsElements,
 		argumentsElements: argumentsElements,
 		fieldInitializerListElements: $at('buildFieldInitializerListElements'),
-		tuplePatternElements: $at('buildTuplePatternElements'),
 		patterns: $at('buildPatterns'),
 		structPatternElements: $at('buildStructPatternElements'),
+		orPatternElements: $at('buildOrPatternElements'),
+		dynamicTypeElements: dynamicTypeElements,
+		abstractTypeElements: abstractTypeElements,
+		boundedTypeElements: boundedTypeElements,
+		parenthesizedType: $at('buildParenthesizedType'),
+		tupleTypeElements: $at('buildTupleTypeElements'),
+		sliceType: $at('buildSliceType'),
 		attributedElement: $at('buildAttributedElement'),
 		arrayExpressionListElements: $at('buildArrayExpressionListElements'),
 		tupleExpressionElements: $at('buildTupleExpressionElements'),
@@ -1059,14 +1047,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		referenceExpressionRawMut: $at('buildReferenceExpressionRawMut'),
 		referenceExpressionMut: $at('buildReferenceExpressionMut'),
 		referenceExpressionBare: $at('buildReferenceExpressionBare'),
-		implItemBody: implItemBody,
-		implItemSemi: implItemSemi,
 		functionTypeTraitForm: $at('buildFunctionTypeTraitForm'),
 		functionTypeFnForm: $at('buildFunctionTypeFnForm'),
+		wherePredicateLifetime: $at('buildWherePredicateLifetime'),
+		wherePredicateTypeBound: $at('buildWherePredicateTypeBound'),
 		modItemExternal: $at('buildModItemExternal'),
 		modItemInline: $at('buildModItemInline'),
-		orPatternBinary: $at('buildOrPatternBinary'),
-		orPatternPrefix: $at('buildOrPatternPrefix'),
 		pointerTypeConst: $at('buildPointerTypeConst'),
 		pointerTypeMut: $at('buildPointerTypeMut'),
 		rangeExpressionBounded: rangeExpressionBounded,
@@ -1077,12 +1063,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		foreignModItemBody: $at('buildForeignModItemBody'),
 		matchArmWithComma: matchArmWithComma,
 		matchArmBlockEnding: matchArmBlockEnding,
-		tokenTreePatternParen: $at('buildTokenTreePatternParen'),
-		tokenTreePatternBracket: $at('buildTokenTreePatternBracket'),
-		tokenTreePatternBrace: $at('buildTokenTreePatternBrace'),
-		tokenTreeParen: $at('buildTokenTreeParen'),
-		tokenTreeBracket: $at('buildTokenTreeBracket'),
-		tokenTreeBrace: $at('buildTokenTreeBrace'),
 		delimTokenTreeParen: $at('buildDelimTokenTreeParen'),
 		delimTokenTreeBracket: $at('buildDelimTokenTreeBracket'),
 		delimTokenTreeBrace: $at('buildDelimTokenTreeBrace'),
@@ -1097,13 +1077,24 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		structItemBrace: $at('buildStructItemBrace'),
 		structItemTuple: $at('buildStructItemTuple'),
 		structItemUnit: $at('buildStructItemUnit'),
-		arrayExpressionSemi: $at('buildArrayExpressionSemi'),
+		parenthesizedTraitBound: $at('buildParenthesizedTraitBound'),
+		parenthesizedPattern: $at('buildParenthesizedPattern'),
+		orPatternList: $at('buildOrPatternList'),
+		orPatternPrefix: $at('buildOrPatternPrefix'),
+		tuplePatternElements: $at('buildTuplePatternElements'),
+		arrayExpressionRepeat: $at('buildArrayExpressionRepeat'),
 		arrayExpressionList: $at('buildArrayExpressionList'),
 		traitInterfaceDeclarationBody: $at('buildTraitInterfaceDeclarationBody'),
 		extensionDeclarationBody: $at('buildExtensionDeclarationBody'),
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),
 		parametersElementsReceiver: parametersElementsReceiver,
+		parenTokenTreeMacro: $at('buildParenTokenTreeMacro'),
+		bracketTokenTreeMacro: $at('buildBracketTokenTreeMacro'),
+		braceTokenTreeMacro: $at('buildBraceTokenTreeMacro'),
 		qualifiedIdentifier: $at('buildQualifiedIdentifier'),
+		macroType: $at('buildMacroType'),
+		constPattern: $at('buildConstPattern'),
+		macroPattern: $at('buildMacroPattern'),
 		methodDeclaration: $at('buildMethodDeclaration'),
 		signatureMethodDeclaration: $at('buildSignatureMethodDeclaration'),
 		macroDefinition: macroDefinition,
@@ -1112,7 +1103,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		modItem: modItem,
 		foreignModItem: foreignModItem,
 		structItem: structItem,
-		implItem: implItem,
+		wherePredicate: wherePredicate,
 		functionType: functionType,
 		pointerType: pointerType,
 		delimTokenTree: delimTokenTree,
@@ -1188,9 +1179,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			static: $at('buildStaticItem')
 		} as const),
 		type: Object.freeze({
-			abstract: $at('buildAbstractType'),
+			abstract: abstractType,
 			reference: $at('buildReferenceType'),
-			metavariable: F.buildMetavariable,
 			pointer: pointerType,
 			generic: $at('buildGenericType'),
 			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
@@ -1199,11 +1189,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			array: $at('buildArrayType'),
 			function: functionType,
 			identifier: F.buildIdentifier,
-			macroInvocation: $at('buildMacroInvocation'),
+			macro: $at('buildMacroType'),
 			never: F.buildNeverType,
-			dynamic: $at('buildDynamicType'),
-			bounded: $at('buildBoundedType'),
-			removedTraitBound: $at('buildRemovedTraitBound')
+			dynamic: dynamicType,
+			bounded: boundedType,
+			slice: $at('buildSliceType'),
+			parenthesized: $at('buildParenthesizedType')
 		} as const),
 		expression: Object.freeze({
 			unary: $at('buildUnaryExpression'),
@@ -1229,7 +1220,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			break: $at('buildBreakExpression'),
 			continue: $at('buildContinueExpression'),
 			index: $at('buildIndexExpression'),
-			metavariable: F.buildMetavariable,
 			closure: closureExpression,
 			parenthesized: $at('buildParenthesizedExpression'),
 			struct: $at('buildStructExpression'),

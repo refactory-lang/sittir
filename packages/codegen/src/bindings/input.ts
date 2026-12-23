@@ -17,7 +17,7 @@ import { type ModelMount } from '@sittir/model/node-model-portable';
 import { readBindings } from './read.ts';
 import { expandHeldSlots, projectLeadFacts } from './lead-facts.ts';
 import type { GrammarInput, LayoutSlot } from './routes.ts';
-import { canonicalFacts, compositionOf, type Vocabulary, readVocabulary, resolveFlags } from './vocabulary.ts';
+import { canonicalFacts, compositionOf, type Vocabulary, readVocabulary, resolveModifiers } from './vocabulary.ts';
 
 export type ResolvedModelNode = NodeModelNode & { readonly storageNode?: string };
 
@@ -130,6 +130,8 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 	const reserved = new Set(record.reservedWordsets[GLOBAL_WORDSET] ?? []);
 	const out = new Map<string, ModelNode>();
 	const copyBase = copyBaseOf(Object.fromEntries(nodesOf(record).flatMap((n) => (n.splitFrom === undefined ? [] : [[n.kind, n.splitFrom] as const]))));
+	const copiesIn = (n: ResolvedModelNode): readonly string[] => (n.foldedKinds ?? []).filter((kind) => copyBase(kind) !== kind && n.foldedKinds!.includes(copyBase(kind)));
+	const shownByFold = new Set(nodesOf(record).flatMap(copiesIn));
 	for (const n of nodesOf(record)) {
 		out.set(n.kind, {
 			kind: n.kind,
@@ -146,6 +148,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				propertyName: s.propertyName,
 				required: s.required,
 				multiple: isListStorage(s),
+				...(s.minimum === undefined ? {} : { minimum: s.minimum }),
 				storage: s.storageInfo ?? 'verbatim',
 				kinds: slotKindsOf(s),
 				terminals: valuesOf(s).flatMap((v) => (v.kind === 'terminal' && v.value !== undefined ? [v.value] : [])),
@@ -157,7 +160,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				...seatShapesOf(s),
 				...(s.chain === undefined ? {} : { chain: s.chain })
 			})),
-			subtypes: 'subtypes' in n ? n.subtypes : (n.foldedKinds?.filter((kind) => kind !== n.kind && (copyBase(kind) === kind || !n.foldedKinds!.includes(copyBase(kind)))) ?? []),
+			subtypes: 'subtypes' in n ? n.subtypes : (n.foldedKinds?.filter((kind) => kind !== n.kind && !copiesIn(n).includes(kind)) ?? []),
 			elementKinds: n.modelType === 'list' ? slotsOf(n).filter((s) => s.multiple).flatMap(slotKindsOf) : [],
 			enumMembers: 'members' in n ? n.members : [],
 			text: textOf(n),
@@ -167,7 +170,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			aliasStorage: n.storageNode ?? null,
 			interiorPart: 'interiorPart' in n ? (n.interiorPart ?? null) : null,
 			textLeavesThrough: n.textLeavesThrough ?? [],
-			shownAs: n.shownAs ?? [],
+			shownAs: [...new Set([...(n.shownAs ?? []), ...(shownByFold.has(n.kind) ? [n.splitFrom!] : [])])],
 			spells: spells(n.kind),
 			...('templateLayout' in n && n.templateLayout !== undefined ? { templateLayout: n.templateLayout } : {}),
 			...('spelledFields' in n && n.spelledFields !== undefined ? { spelledFields: n.spelledFields } : {}),
@@ -224,15 +227,15 @@ export async function grammarInput(
 	const facts = bindFacts(
 		await readBindings(readFileSync(scmPath, 'utf8')),
 		nameOf,
-		known.shortened,
+		known,
 		(owner, field) => fieldNameOf(storageOf(owner), field),
 		boundNameAt(nameOf, aliases, groupLiftNames(raw.rules ?? {}))
 	);
 	return {
 		grammar,
-		bindings: resolveFlags(
+		bindings: resolveModifiers(
 			canonicalFacts(
-				projectLeadFacts(expandHeldSlots(facts, model), leadEffectsOf(effects), model, known.shortened),
+				projectLeadFacts(expandHeldSlots(facts, model), leadEffectsOf(effects), model, known),
 				known,
 				model
 			),

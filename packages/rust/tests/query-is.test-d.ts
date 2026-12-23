@@ -7,7 +7,7 @@
  * Compile-time only: `pnpm --filter @sittir/rust type-check`.
  */
 
-import type { FlagOf, View } from '@sittir/types';
+import type { ModifierNameOf, View } from '@sittir/types';
 import type * as T from '../src/types.ts';
 import rust from '../src/index.ts';
 import { createEngine } from '@sittir/common';
@@ -20,9 +20,9 @@ const fns = engine.parse('async fn a() {}').$query().$descendants.ofType(engine.
 declare const items: View<T.FunctionItem.Parsed | T.TraitItem.Parsed>;
 
 export function flags(): unknown[] {
-	expectTrue<Equals<FlagOf<T.FunctionItem.Parsed>, 'async' | 'const' | 'unsafe' | 'default'>>();
-	expectTrue<Equals<FlagOf<T.FunctionItem.Parsed | T.TraitItem.Parsed>, 'unsafe'>>();
-	expectTrue<Equals<FlagOf<T.Block.Parsed>, never>>();
+	expectTrue<Equals<ModifierNameOf<T.FunctionItem.Parsed>, 'async' | 'const' | 'unsafe' | 'default'>>();
+	expectTrue<Equals<ModifierNameOf<T.FunctionItem.Parsed | T.TraitItem.Parsed>, 'unsafe'>>();
+	expectTrue<Equals<ModifierNameOf<T.Block.Parsed>, never>>();
 	return [
 		[...fns.where((c) => c.is('async'))],
 		[...fns.where((c) => c.is('const').and(c.name.eq('a')).not())],

@@ -98,9 +98,10 @@ describe('the reparsed node is found by grammar id', () => {
 		]);
 	}, 120_000);
 
-	it('typescript: a nested value name and a nested type name sharing the qualified identifier display each reparse where they parse', async () => {
+	it("typescript: a value name, a type name and an import alias's entity name sharing the qualified identifier display each reparse where they parse", async () => {
 		await expectStorageHosts('typescript', 'qualified_identifier', [
-			['import x = a.b;', 'nested_identifier'],
+			['@a.b\nclass C {}', 'nested_identifier'],
+			['import x = a.b;', '_import_alias_nested_identifier'],
 			['let x: a.B;', 'nested_type_identifier']
 		]);
 	}, 120_000);

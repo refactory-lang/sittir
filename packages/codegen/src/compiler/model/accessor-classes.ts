@@ -24,6 +24,8 @@ export function accessorValueClassOf(slot: AssembledNonterminal, nodeMap: NodeMa
 
 type LedLists = ReadonlyMap<string, string>;
 
+const holdsNodes = (slot: AssembledNonterminal, nodeMap: NodeMap): boolean => ['single', 'list'].includes(accessorValueClassOf(slot, nodeMap));
+
 function listItemsOf(kind: string, nodeMap: NodeMap, led: LedLists, seen: ReadonlySet<string> = new Set()): readonly string[] | undefined {
 	const node = nodeMap.nodes.get(kind);
 	const nodeStorage = storageNodeOf(node);
@@ -31,7 +33,7 @@ function listItemsOf(kind: string, nodeMap: NodeMap, led: LedLists, seen: Readon
 	const leadList = led.get(kind);
 	if (leadList !== undefined) return listItemsOf(leadList, nodeMap, led, new Set([...seen, kind]));
 	if (nodeStorage instanceof AssembledList) return nodeStorage.slots.filter(isMultiple).flatMap(valueParseKindsOf);
-	const [slot, ...rest] = nodeStorage.slots;
+	const [slot, ...rest] = nodeStorage.slots.filter((candidate) => holdsNodes(candidate, nodeMap));
 	if (slot === undefined || rest.length > 0) return undefined;
 	if (isMultiple(slot)) return valueParseKindsOf(slot);
 	const within = new Set([...seen, kind]);

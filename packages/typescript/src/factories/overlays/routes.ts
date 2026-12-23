@@ -11,7 +11,7 @@ import type {
 	ShadowedTextsAt
 } from '@sittir/types';
 import { formArgument, formConfig, isFormConfig } from '@sittir/common/utils';
-import type * as T from '../../types.js';
+import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
 import type * as StrictBuilders from '../strict.js';
@@ -25,13 +25,13 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly default: Overlay.Routes<Builders>['namespaceExport$default'];
 	};
 	readonly importStatement$clauseFrom: <
-		const V extends OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'fromClause'> &
+		const V extends OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'moduleSpecifier'> &
 			ConfigObject<ArgsOf<Builders['buildImportStatementClauseFrom']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'fromClause'> &
+				OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'moduleSpecifier'> &
 					ConfigObject<ArgsOf<Builders['buildImportStatementClauseFrom']>[0]>
 			>,
 		options?: OptionsArg<Builders['buildImportStatement']>
@@ -137,6 +137,28 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly namedImports: Overlay.Routes<Builders>['importClause$defaultImport$importClauseGroup$namedImports'];
 			};
 		};
+	};
+	readonly importAttribute$with: Seat<
+		FormArgs<
+			OmitEach<ArgsOf<Builders['buildImportAttribute']>[0], 'operator'>,
+			'elements',
+			ArgsOf<Builders['buildImportAttributeElements']>,
+			true
+		>,
+		ReturnType<Builders['buildImportAttribute']>
+	>;
+	readonly importAttribute$assert: Seat<
+		FormArgs<
+			OmitEach<ArgsOf<Builders['buildImportAttribute']>[0], 'operator'>,
+			'elements',
+			ArgsOf<Builders['buildImportAttributeElements']>,
+			true
+		>,
+		ReturnType<Builders['buildImportAttribute']>
+	>;
+	readonly importAttribute: Builders['buildImportAttribute'] & {
+		readonly with: Overlay.Routes<Builders>['importAttribute$with'];
+		readonly assert: Overlay.Routes<Builders>['importAttribute$assert'];
 	};
 	readonly catchClause: Builders['catchClause$seated'];
 	readonly classHeritage$extendsClause: Seat<
@@ -246,83 +268,13 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly identifier: Overlay.Routes<Builders>['restPattern$identifier'];
 		readonly nonNullExpression: Overlay.Routes<Builders>['restPattern$nonNullExpression'];
 	};
-	readonly ambientDeclaration$function: Seat<
-		ArgsOf<Builders['buildFunctionDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$generatorFunction: Seat<
-		ArgsOf<Builders['buildGeneratorFunctionDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$class: Seat<
-		ArgsOf<Builders['buildClassDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$lexical: Seat<
-		ArgsOf<Builders['buildLexicalDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$variable: Seat<
-		ArgsOf<Builders['buildVariableDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$using: Seat<
-		ArgsOf<Builders['buildUsingDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$functionSignature: Seat<
-		ArgsOf<Builders['buildFunctionSignature']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$abstractClass: Seat<
-		ArgsOf<Builders['buildAbstractClassDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$internalModule: Seat<
-		ArgsOf<Builders['buildInternalModule']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$typeAlias: Seat<
-		ArgsOf<Builders['buildTypeAliasDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$enum: Seat<
-		ArgsOf<Builders['buildEnumDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$interface: Seat<
-		ArgsOf<Builders['buildInterfaceDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$importAlias: Seat<
-		ArgsOf<Builders['buildImportAlias']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$ambient: Seat<
-		ArgsOf<Builders['buildAmbientDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$global: Seat<
-		ArgsOf<Builders['buildAmbientDeclarationGlobal']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration: Builders['buildAmbientDeclaration'] & {
-		readonly function: Overlay.Routes<Builders>['ambientDeclaration$function'];
-		readonly generatorFunction: Overlay.Routes<Builders>['ambientDeclaration$generatorFunction'];
-		readonly class: Overlay.Routes<Builders>['ambientDeclaration$class'];
-		readonly lexical: Overlay.Routes<Builders>['ambientDeclaration$lexical'];
-		readonly variable: Overlay.Routes<Builders>['ambientDeclaration$variable'];
-		readonly using: Overlay.Routes<Builders>['ambientDeclaration$using'];
-		readonly functionSignature: Overlay.Routes<Builders>['ambientDeclaration$functionSignature'];
-		readonly abstractClass: Overlay.Routes<Builders>['ambientDeclaration$abstractClass'];
-		readonly internalModule: Overlay.Routes<Builders>['ambientDeclaration$internalModule'];
-		readonly typeAlias: Overlay.Routes<Builders>['ambientDeclaration$typeAlias'];
-		readonly enum: Overlay.Routes<Builders>['ambientDeclaration$enum'];
-		readonly interface: Overlay.Routes<Builders>['ambientDeclaration$interface'];
-		readonly importAlias: Overlay.Routes<Builders>['ambientDeclaration$importAlias'];
-		readonly ambient: Overlay.Routes<Builders>['ambientDeclaration$ambient'];
-		readonly global: Overlay.Routes<Builders>['ambientDeclaration$global'];
-		readonly module: Builders['buildAmbientDeclarationModule'];
+	readonly asserts$typePredicate: Seat<ArgsOf<Builders['buildTypePredicate']>, ReturnType<typeof F.buildAsserts>>;
+	readonly asserts$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildAsserts>>;
+	readonly asserts$this: (options?: OptionsArg<Builders['buildAsserts']>) => ReturnType<Builders['buildAsserts']>;
+	readonly asserts: Builders['buildAsserts'] & {
+		readonly typePredicate: Overlay.Routes<Builders>['asserts$typePredicate'];
+		readonly identifier: Overlay.Routes<Builders>['asserts$identifier'];
+		readonly this: Overlay.Routes<Builders>['asserts$this'];
 	};
 	readonly typeQueryMemberExpression$dot: <
 		const V extends OmitEach<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0], 'operator'>
@@ -434,8 +386,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly getter: Overlay.Routes<Builders>['classBodyMemberMethodSig$getter'];
 		readonly setter: Overlay.Routes<Builders>['classBodyMemberMethodSig$setter'];
 	};
-	readonly importSpecifierAs$default: <const V extends OmitEach<ArgsOf<Builders['buildImportSpecifierAs']>[0], 'name'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildImportSpecifierAs']>[0], 'name'>>,
+	readonly importSpecifierAs$default: <
+		const V extends OmitEach<ArgsOf<Builders['buildImportSpecifierAs']>[0], 'export'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildImportSpecifierAs']>[0], 'export'>>,
 		options?: OptionsArg<Builders['buildImportSpecifierAs']>
 	) => ReturnType<Builders['buildImportSpecifierAs']>;
 	readonly importSpecifierAs: Builders['buildImportSpecifierAs'] & {
@@ -519,14 +473,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildClassDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$lexical: Seat<
-		ArgsOf<Builders['buildLexicalDeclaration']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$variable: Seat<
-		ArgsOf<Builders['buildVariableDeclaration']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$functionSignature: Seat<
 		ArgsOf<Builders['buildFunctionSignature']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
@@ -535,96 +481,12 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildAbstractClassDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$module: Seat<
-		ArgsOf<Builders['buildModule']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$internalModule: Seat<
-		ArgsOf<Builders['buildInternalModule']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$typeAlias: Seat<
-		ArgsOf<Builders['buildTypeAliasDeclaration']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$enum: Seat<
-		ArgsOf<Builders['buildEnumDeclaration']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$interface: Seat<
 		ArgsOf<Builders['buildInterfaceDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$importAlias: Seat<
-		ArgsOf<Builders['buildImportAlias']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient: Seat<
-		ArgsOf<Builders['buildAmbientDeclaration']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$value: Seat<
 		ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKwValue']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$function: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$function']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$generatorFunction']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$class: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$class']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$lexical: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$lexical']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$variable: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$variable']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$using: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$using']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$functionSignature']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$abstractClass']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$internalModule: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$internalModule']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$typeAlias']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$enum: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$enum']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$interface: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$interface']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$importAlias: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$importAlias']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$ambient: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$ambient']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$global: Seat<
-		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$global']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon: Seat<
@@ -639,1007 +501,29 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$function'];
 		readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$generatorFunction'];
 		readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$class'];
-		readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$lexical'];
-		readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$variable'];
 		readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$functionSignature'];
 		readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$abstractClass'];
-		readonly module: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$module'];
-		readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$internalModule'];
-		readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$typeAlias'];
-		readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$enum'];
 		readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$interface'];
-		readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$importAlias'];
-		readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient'] & {
-			readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$function'];
-			readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction'];
-			readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
-			readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
-			readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
-			readonly using: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
-			readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
-			readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
-			readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
-			readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias'];
-			readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$enum'];
-			readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$interface'];
-			readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias'];
-			readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient'];
-			readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$global'];
-		};
 		readonly value: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value'] & {
 			readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'];
 			readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
 		};
 	};
-	readonly exportStatementDefaultDeclaration$function: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildFunctionDeclaration']>[0]>
+	readonly publicFieldDefinitionPlain$qmark: <
+		const V extends OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>
 	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildFunctionDeclaration']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$generatorFunction: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildGeneratorFunctionDeclaration']>[0]>
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildPublicFieldDefinitionPlain']>
+	) => ReturnType<Builders['buildPublicFieldDefinitionPlain']>;
+	readonly publicFieldDefinitionPlain$bang: <
+		const V extends OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>
 	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildGeneratorFunctionDeclaration']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$class: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Builders['buildClassDeclaration']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildClassDeclaration']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$lexical: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildLexicalDeclaration']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildLexicalDeclaration']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$variable: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Builders['buildVariableDeclaration']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildVariableDeclaration']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$functionSignature: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildFunctionSignature']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildFunctionSignature']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$abstractClass: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Builders['buildAbstractClassDeclaration']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildAbstractClassDeclaration']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$module: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildModule']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildModule']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$internalModule: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildInternalModule']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildInternalModule']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$typeAlias: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildTypeAliasDeclaration']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildTypeAliasDeclaration']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$enum: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildEnumDeclaration']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildEnumDeclaration']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$interface: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildInterfaceDeclaration']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildInterfaceDeclaration']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$importAlias: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildImportAlias']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildImportAlias']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Builders['buildAmbientDeclaration']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildAmbientDeclaration']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKw']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKw']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$function: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$function']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$function']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$generatorFunction: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$generatorFunction']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$generatorFunction']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$class: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$class']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$class']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$lexical: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$lexical']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$lexical']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$variable: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$variable']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$variable']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$using: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$using']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$using']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$functionSignature: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$functionSignature']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$functionSignature']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$abstractClass: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$abstractClass']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$abstractClass']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$internalModule: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$internalModule']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$internalModule']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$typeAlias: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$typeAlias']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$typeAlias']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$enum: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$enum']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$enum']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$interface: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$interface']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$interface']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$importAlias: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$importAlias']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$importAlias']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$ambient: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$ambient']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$ambient']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$global: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$global']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$global']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$function: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$function']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$function']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$generatorFunction: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$generatorFunction']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$generatorFunction']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$class: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$class']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$class']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$lexical: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$lexical']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$lexical']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$variable: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$variable']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$variable']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$functionSignature: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$functionSignature']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$functionSignature']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$abstractClass: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$abstractClass']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$abstractClass']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$module: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$module']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$module']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$internalModule: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$internalModule']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$internalModule']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$typeAlias: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$typeAlias']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$typeAlias']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$enum: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$enum']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$enum']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$interface: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$interface']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$interface']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$importAlias: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$importAlias']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$importAlias']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<
-				Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient'] & {
-					readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$function'];
-					readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction'];
-					readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
-					readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
-					readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
-					readonly using: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
-					readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
-					readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
-					readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
-					readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias'];
-					readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$enum'];
-					readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$interface'];
-					readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias'];
-					readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient'];
-					readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$global'];
-				}
-			>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<
-						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient'] & {
-							readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$function'];
-							readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction'];
-							readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
-							readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
-							readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
-							readonly using: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
-							readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
-							readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
-							readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
-							readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias'];
-							readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$enum'];
-							readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$interface'];
-							readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias'];
-							readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient'];
-							readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$global'];
-						}
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$value: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<
-				Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value'] & {
-					readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'];
-					readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
-				}
-			>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<
-						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value'] & {
-							readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'];
-							readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
-						}
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$function: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$function']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$function']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$generatorFunction: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<
-						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction']
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$class: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$class']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$class']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$lexical: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$variable: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$variable']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$variable']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$using: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$using']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$using']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$functionSignature: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<
-						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature']
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$abstractClass: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$internalModule: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<
-						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule']
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$typeAlias: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$enum: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$enum']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$enum']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$interface: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$interface']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$interface']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$importAlias: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$ambient: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$global: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$global']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$global']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<
-						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon']
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$value$semi: <
-		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration: Builders['buildExportStatementDefaultDeclaration'] & {
-		readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$function'];
-		readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$generatorFunction'];
-		readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$class'];
-		readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$lexical'];
-		readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$variable'];
-		readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$functionSignature'];
-		readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$abstractClass'];
-		readonly module: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$module'];
-		readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$internalModule'];
-		readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$typeAlias'];
-		readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$enum'];
-		readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$interface'];
-		readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$importAlias'];
-		readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient'] & {
-			readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$function'];
-			readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$generatorFunction'];
-			readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$class'];
-			readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$lexical'];
-			readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$variable'];
-			readonly using: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$using'];
-			readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$functionSignature'];
-			readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$abstractClass'];
-			readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$internalModule'];
-			readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$typeAlias'];
-			readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$enum'];
-			readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$interface'];
-			readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$importAlias'];
-			readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$ambient'];
-			readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$global'];
-		};
-		readonly defaultKw: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw'] & {
-			readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$function'];
-			readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$generatorFunction'];
-			readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$class'];
-			readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$lexical'];
-			readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$variable'];
-			readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$functionSignature'];
-			readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$abstractClass'];
-			readonly module: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$module'];
-			readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$internalModule'];
-			readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$typeAlias'];
-			readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$enum'];
-			readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$interface'];
-			readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$importAlias'];
-			readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient'] & {
-				readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$function'];
-				readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$generatorFunction'];
-				readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$class'];
-				readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$lexical'];
-				readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$variable'];
-				readonly using: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$using'];
-				readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$functionSignature'];
-				readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$abstractClass'];
-				readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$internalModule'];
-				readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$typeAlias'];
-				readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$enum'];
-				readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$interface'];
-				readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$importAlias'];
-				readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$ambient'];
-				readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$global'];
-			};
-			readonly value: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$value'] & {
-				readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon'];
-				readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$value$semi'];
-			};
-		};
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildPublicFieldDefinitionPlain']>
+	) => ReturnType<Builders['buildPublicFieldDefinitionPlain']>;
+	readonly publicFieldDefinitionPlain: Builders['buildPublicFieldDefinitionPlain'] & {
+		readonly qmark: Overlay.Routes<Builders>['publicFieldDefinitionPlain$qmark'];
+		readonly bang: Overlay.Routes<Builders>['publicFieldDefinitionPlain$bang'];
 	};
 	readonly formalParametersElementsReceiver: Builders['formalParametersElementsReceiver$seated'];
 	readonly interfaceBody$curly: Seat<
@@ -1663,23 +547,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly interfaceBody: Builders['interfaceBody$seated'] & {
 		readonly curly: Overlay.Routes<Builders>['interfaceBody$curly'];
 		readonly flow: Overlay.Routes<Builders>['interfaceBody$flow'];
-	};
-	readonly declaration: {
-		readonly function: Builders['buildFunctionDeclaration'];
-		readonly generatorFunction: Builders['buildGeneratorFunctionDeclaration'];
-		readonly class: Builders['buildClassDeclaration'];
-		readonly lexical: Builders['buildLexicalDeclaration'];
-		readonly variable: Builders['buildVariableDeclaration'];
-		readonly using: Builders['buildUsingDeclaration'];
-		readonly functionSignature: Builders['buildFunctionSignature'];
-		readonly abstractClass: Builders['buildAbstractClassDeclaration'];
-		readonly module: Builders['buildModule'];
-		readonly internalModule: Builders['buildInternalModule'];
-		readonly typeAlias: Builders['buildTypeAliasDeclaration'];
-		readonly enum: Builders['buildEnumDeclaration'];
-		readonly interface: Builders['buildInterfaceDeclaration'];
-		readonly importAlias: Builders['buildImportAlias'];
-		readonly ambient: Overlay.Routes<Builders>['ambientDeclaration'];
 	};
 	readonly importSpecifier: {
 		readonly name: Builders['buildImportSpecifierName'];
@@ -1910,8 +777,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly setter: Builders['buildMethodDefinitionSetter'];
 	};
 	readonly publicFieldDefinition: {
-		readonly plain: Builders['buildPublicFieldDefinitionPlain'];
+		readonly plain: Overlay.Routes<Builders>['publicFieldDefinitionPlain'];
 		readonly accessor: Builders['buildPublicFieldDefinitionAccessor'];
+		readonly accessorDefinite: Builders['buildPublicFieldDefinitionAccessorDefinite'];
 	};
 	readonly methodSignature: {
 		readonly plain: Builders['buildMethodSignaturePlain'];
@@ -1923,9 +791,691 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly getter: Builders['buildAbstractMethodSignatureGetter'];
 		readonly setter: Builders['buildAbstractMethodSignatureSetter'];
 	};
-	readonly indexSignature: {
-		readonly colon: Builders['buildIndexSignatureColon'];
-		readonly mappedTypeClause: Builders['buildIndexSignatureMappedTypeClause'];
+	readonly importAlias: {
+		readonly entityName: Builders['buildImportAliasEntityName'];
+		readonly externalModuleReference: Builders['buildImportAliasExternalModuleReference'];
+	};
+	readonly ambientDeclaration$function: Seat<
+		ArgsOf<Builders['buildFunctionDeclaration']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$generatorFunction: Seat<
+		ArgsOf<Builders['buildGeneratorFunctionDeclaration']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$class: Seat<
+		ArgsOf<Builders['buildClassDeclaration']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$lexical: Seat<
+		ArgsOf<Builders['buildLexicalDeclaration']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$variable: Seat<
+		ArgsOf<Builders['buildVariableDeclaration']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$functionSignature: Seat<
+		ArgsOf<Builders['buildFunctionSignature']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$abstractClass: Seat<
+		ArgsOf<Builders['buildAbstractClassDeclaration']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$module: Seat<
+		ArgsOf<Builders['buildModule']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$internalModule: Seat<
+		ArgsOf<Builders['buildInternalModule']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$typeAlias: Seat<
+		ArgsOf<Builders['buildTypeAliasDeclaration']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$enum: Seat<
+		ArgsOf<Builders['buildEnumDeclaration']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$interface: Seat<
+		ArgsOf<Builders['buildInterfaceDeclaration']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$global: Seat<
+		ArgsOf<Builders['buildAmbientDeclarationGlobal']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$importAlias$entityName: Seat<
+		ArgsOf<Builders['buildImportAliasEntityName']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration$importAlias$externalModuleReference: Seat<
+		ArgsOf<Builders['buildImportAliasExternalModuleReference']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
+	readonly ambientDeclaration: Builders['buildAmbientDeclaration'] & {
+		readonly function: Overlay.Routes<Builders>['ambientDeclaration$function'];
+		readonly generatorFunction: Overlay.Routes<Builders>['ambientDeclaration$generatorFunction'];
+		readonly class: Overlay.Routes<Builders>['ambientDeclaration$class'];
+		readonly lexical: Overlay.Routes<Builders>['ambientDeclaration$lexical'];
+		readonly variable: Overlay.Routes<Builders>['ambientDeclaration$variable'];
+		readonly functionSignature: Overlay.Routes<Builders>['ambientDeclaration$functionSignature'];
+		readonly abstractClass: Overlay.Routes<Builders>['ambientDeclaration$abstractClass'];
+		readonly module: Overlay.Routes<Builders>['ambientDeclaration$module'];
+		readonly internalModule: Overlay.Routes<Builders>['ambientDeclaration$internalModule'];
+		readonly typeAlias: Overlay.Routes<Builders>['ambientDeclaration$typeAlias'];
+		readonly enum: Overlay.Routes<Builders>['ambientDeclaration$enum'];
+		readonly interface: Overlay.Routes<Builders>['ambientDeclaration$interface'];
+		readonly importAlias: {
+			readonly entityName: Overlay.Routes<Builders>['ambientDeclaration$importAlias$entityName'];
+			readonly externalModuleReference: Overlay.Routes<Builders>['ambientDeclaration$importAlias$externalModuleReference'];
+		};
+		readonly global: Overlay.Routes<Builders>['ambientDeclaration$global'];
+	};
+	readonly exportStatementDefaultDeclaration$function: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildFunctionDeclaration']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildFunctionDeclaration']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$generatorFunction: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildGeneratorFunctionDeclaration']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildGeneratorFunctionDeclaration']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$class: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildClassDeclaration']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildClassDeclaration']>[0];
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$lexical: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildLexicalDeclaration']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildLexicalDeclaration']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$variable: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildVariableDeclaration']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildVariableDeclaration']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$functionSignature: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildFunctionSignature']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildFunctionSignature']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$abstractClass: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildAbstractClassDeclaration']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildAbstractClassDeclaration']>[0];
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$module: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildModule']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildModule']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$internalModule: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildInternalModule']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildInternalModule']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$typeAlias: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildTypeAliasDeclaration']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildTypeAliasDeclaration']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$enum: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildEnumDeclaration']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildEnumDeclaration']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$interface: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildInterfaceDeclaration']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildInterfaceDeclaration']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildAmbientDeclaration']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildAmbientDeclaration']>[0];
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$defaultKw: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKw']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKw']>[0];
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$importAlias$entityName: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildImportAliasEntityName']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildImportAliasEntityName']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$importAlias$externalModuleReference: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildImportAliasExternalModuleReference']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildImportAliasExternalModuleReference']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$function: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$function']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$function']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$generatorFunction: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$generatorFunction']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$generatorFunction']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$class: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$class']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$class']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$lexical: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$lexical']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$lexical']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$variable: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$variable']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$variable']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$functionSignature: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$functionSignature']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$functionSignature']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$abstractClass: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$abstractClass']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$abstractClass']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$module: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$module']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$module']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$internalModule: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$internalModule']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$internalModule']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$typeAlias: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$typeAlias']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$typeAlias']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$enum: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$enum']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$enum']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$interface: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$interface']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$interface']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$global: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$global']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$global']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$importAlias$entityName: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$importAlias$entityName']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$importAlias$entityName']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$importAlias$externalModuleReference: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$importAlias$externalModuleReference']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$importAlias$externalModuleReference']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$defaultKw$function: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$function']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$function']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$defaultKw$generatorFunction: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$generatorFunction']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$generatorFunction']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$defaultKw$class: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$class']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$class']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$defaultKw$functionSignature: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$functionSignature']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$functionSignature']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$defaultKw$abstractClass: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$abstractClass']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$abstractClass']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$defaultKw$interface: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$interface']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$interface']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$defaultKw$value: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<
+				Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value'] & {
+					readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'];
+					readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
+				}
+			>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<
+						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value'] & {
+							readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'];
+							readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
+						}
+					>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<
+						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon']
+					>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$defaultKw$value$semi: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration: Builders['buildExportStatementDefaultDeclaration'] & {
+		readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$function'];
+		readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$generatorFunction'];
+		readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$class'];
+		readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$lexical'];
+		readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$variable'];
+		readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$functionSignature'];
+		readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$abstractClass'];
+		readonly module: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$module'];
+		readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$internalModule'];
+		readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$typeAlias'];
+		readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$enum'];
+		readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$interface'];
+		readonly importAlias: {
+			readonly entityName: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$importAlias$entityName'];
+			readonly externalModuleReference: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$importAlias$externalModuleReference'];
+		};
+		readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient'] & {
+			readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$function'];
+			readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$generatorFunction'];
+			readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$class'];
+			readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$lexical'];
+			readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$variable'];
+			readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$functionSignature'];
+			readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$abstractClass'];
+			readonly module: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$module'];
+			readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$internalModule'];
+			readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$typeAlias'];
+			readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$enum'];
+			readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$interface'];
+			readonly importAlias: {
+				readonly entityName: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$importAlias$entityName'];
+				readonly externalModuleReference: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$importAlias$externalModuleReference'];
+			};
+			readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$global'];
+		};
+		readonly defaultKw: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw'] & {
+			readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$function'];
+			readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$generatorFunction'];
+			readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$class'];
+			readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$functionSignature'];
+			readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$abstractClass'];
+			readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$interface'];
+			readonly value: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$value'] & {
+				readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon'];
+				readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$value$semi'];
+			};
+		};
 	};
 	readonly classBodyMember: {
 		readonly method: Overlay.Routes<Builders>['classBodyMemberMethod'];
@@ -2041,6 +1591,23 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly equalsExport: Builders['buildExportStatementEqualsExport'];
 		readonly namespaceExport: Builders['buildExportStatementNamespaceExport'];
 	};
+	readonly declaration: {
+		readonly function: Builders['buildFunctionDeclaration'];
+		readonly generatorFunction: Builders['buildGeneratorFunctionDeclaration'];
+		readonly class: Builders['buildClassDeclaration'];
+		readonly lexical: Builders['buildLexicalDeclaration'];
+		readonly variable: Builders['buildVariableDeclaration'];
+		readonly using: Builders['buildUsingDeclaration'];
+		readonly functionSignature: Builders['buildFunctionSignature'];
+		readonly abstractClass: Builders['buildAbstractClassDeclaration'];
+		readonly module: Builders['buildModule'];
+		readonly internalModule: Builders['buildInternalModule'];
+		readonly typeAlias: Builders['buildTypeAliasDeclaration'];
+		readonly enum: Builders['buildEnumDeclaration'];
+		readonly interface: Builders['buildInterfaceDeclaration'];
+		readonly importAlias: Overlay.Routes<Builders>['importAlias'];
+		readonly ambient: Overlay.Routes<Builders>['ambientDeclaration'];
+	};
 	readonly statement: {
 		readonly export: Overlay.Routes<Builders>['exportStatement'];
 		readonly import: Overlay.Routes<Builders>['importStatement'];
@@ -2103,7 +1670,7 @@ export const namespaceExport$default =
 export const importStatement$clauseFrom =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
-		config: OmitEach<ArgsOf<PF>[0], 'fromClause'> & ConfigObject<ArgsOf<CF>[0]>,
+		config: OmitEach<ArgsOf<PF>[0], 'moduleSpecifier'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> => {
 		const rest: Record<string, unknown> = {};
@@ -2112,7 +1679,7 @@ export const importStatement$clauseFrom =
 			if (key === 'importClause' || key === 'source') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, fromClause: _c(child)(inner) } as never, options as never);
+		return _s<ReturnType<PF>>(parent)({ ...rest, moduleSpecifier: _c(child)(inner) } as never, options as never);
 	};
 
 export const importClauseGroup$namespaceImport =
@@ -2184,6 +1751,38 @@ export const importClause$defaultImport$importClauseGroup$namedImports =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const importAttribute$with =
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+		parent: PF,
+		child: CF,
+		held: number,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { elements: formArgument(args, held, _c(child)), operator: pins.operator }
+		);
+
+export const importAttribute$assert =
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+		parent: PF,
+		child: CF,
+		held: number,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { elements: formArgument(args, held, _c(child)), operator: pins.operator }
+		);
 
 export const catchClause$flatten$catchClauseGroup =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -2296,80 +1895,20 @@ export const restPattern$nonNullExpression =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const ambientDeclaration$function =
+export const asserts$typePredicate =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const ambientDeclaration$generatorFunction =
+export const asserts$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const ambientDeclaration$class =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$lexical =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$variable =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$using =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$functionSignature =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$abstractClass =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$internalModule =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$typeAlias =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$enum =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$interface =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$importAlias =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$ambient =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$global =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const asserts$this =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
 export const typeQueryMemberExpression$dot =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
@@ -2541,7 +2080,7 @@ export const classBodyMemberMethodSig$setter =
 export const importSpecifierAs$default =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), name: pins.name }, options);
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), export: pins.export }, options);
 
 export const parenthesizedExpressionSequence$sequenceExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -2613,16 +2152,6 @@ export const exportStatementDefaultDeclarationDefaultKw$class =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const exportStatementDefaultDeclarationDefaultKw$lexical =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$variable =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
 export const exportStatementDefaultDeclarationDefaultKw$functionSignature =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -2633,117 +2162,12 @@ export const exportStatementDefaultDeclarationDefaultKw$abstractClass =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const exportStatementDefaultDeclarationDefaultKw$module =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$internalModule =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$typeAlias =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$enum =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
 export const exportStatementDefaultDeclarationDefaultKw$interface =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const exportStatementDefaultDeclarationDefaultKw$importAlias =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
 export const exportStatementDefaultDeclarationDefaultKw$value =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$function =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$class =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$lexical =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$variable =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$using =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$internalModule =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$enum =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$interface =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$importAlias =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$ambient =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const exportStatementDefaultDeclarationDefaultKw$ambient$global =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -2758,558 +2182,15 @@ export const exportStatementDefaultDeclarationDefaultKw$value$semi =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const exportStatementDefaultDeclaration$function =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (
-				key === 'async' ||
-				key === 'name' ||
-				key === 'typeParameters' ||
-				key === 'parameters' ||
-				key === 'returnType' ||
-				key === 'body' ||
-				key === 'terminator'
-			)
-				inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
+export const publicFieldDefinitionPlain$qmark =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
-export const exportStatementDefaultDeclaration$generatorFunction =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (
-				key === 'async' ||
-				key === 'name' ||
-				key === 'typeParameters' ||
-				key === 'parameters' ||
-				key === 'returnType' ||
-				key === 'body' ||
-				key === 'terminator'
-			)
-				inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$class =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$lexical =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'kind' || key === 'declarators' || key === 'terminator') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$variable =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$functionSignature =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (
-				key === 'async' ||
-				key === 'name' ||
-				key === 'typeParameters' ||
-				key === 'parameters' ||
-				key === 'returnType' ||
-				key === 'terminator'
-			)
-				inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$abstractClass =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$module =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'name' || key === 'body') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$internalModule =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'name' || key === 'body') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$typeAlias =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'name' || key === 'typeParameters' || key === 'value' || key === 'terminator') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$enum =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'const' || key === 'name' || key === 'body') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$interface =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'name' || key === 'typeParameters' || key === 'extendsTypeClause' || key === 'body')
-				inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$importAlias =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'name' || key === 'value' || key === 'terminator') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$function =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$generatorFunction =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$class =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$lexical =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$variable =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$using =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$functionSignature =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$abstractClass =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$internalModule =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$typeAlias =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$enum =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$interface =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$importAlias =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$ambient =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$ambient$global =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$function =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$generatorFunction =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$class =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$lexical =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$variable =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$functionSignature =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$abstractClass =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$module =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$internalModule =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$typeAlias =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$enum =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$interface =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$importAlias =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$value =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$function =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$generatorFunction =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$class =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$lexical =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$variable =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$using =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$functionSignature =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$abstractClass =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$internalModule =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$typeAlias =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$enum =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$interface =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$importAlias =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$ambient =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$ambient$global =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const exportStatementDefaultDeclaration$defaultKw$value$semi =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const publicFieldDefinitionPlain$bang =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const formalParametersElementsReceiver$formalParametersElementsReceiverGroup = <
 	PF extends (config: never) => unknown,
@@ -3541,6 +2422,472 @@ export const yieldExpression$delegate$update$prefix =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$function =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$generatorFunction =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$class =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$lexical =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$variable =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$functionSignature =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$abstractClass =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$module =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$internalModule =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$typeAlias =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$enum =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$interface =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$global =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$importAlias$entityName =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const ambientDeclaration$importAlias$externalModuleReference =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const exportStatementDefaultDeclaration$function =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (
+				key === 'async' ||
+				key === 'name' ||
+				key === 'typeParameters' ||
+				key === 'parameters' ||
+				key === 'returnType' ||
+				key === 'body' ||
+				key === 'terminator'
+			)
+				inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$generatorFunction =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (
+				key === 'async' ||
+				key === 'name' ||
+				key === 'typeParameters' ||
+				key === 'parameters' ||
+				key === 'returnType' ||
+				key === 'body' ||
+				key === 'terminator'
+			)
+				inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$class =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$lexical =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'kind' || key === 'declarators' || key === 'terminator') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$variable =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$functionSignature =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (
+				key === 'async' ||
+				key === 'name' ||
+				key === 'typeParameters' ||
+				key === 'parameters' ||
+				key === 'returnType' ||
+				key === 'terminator'
+			)
+				inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$abstractClass =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$module =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'name' || key === 'body') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$internalModule =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'name' || key === 'body') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$typeAlias =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'name' || key === 'typeParameters' || key === 'value' || key === 'terminator') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$enum =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'const' || key === 'name' || key === 'body') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$interface =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'name' || key === 'typeParameters' || key === 'extendsTypeClause' || key === 'body')
+				inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$defaultKw =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$importAlias$entityName =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$importAlias$externalModuleReference =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$function =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$generatorFunction =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$class =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$lexical =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$variable =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$functionSignature =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$abstractClass =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$module =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$internalModule =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$typeAlias =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$enum =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$interface =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$global =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$importAlias$entityName =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$ambient$importAlias$externalModuleReference =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$defaultKw$function =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$defaultKw$generatorFunction =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$defaultKw$class =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$defaultKw$functionSignature =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$defaultKw$abstractClass =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$defaultKw$interface =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$defaultKw$value =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const exportStatementDefaultDeclaration$defaultKw$value$semi =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
 
 export const literalType$negativeNumber =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

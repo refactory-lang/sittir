@@ -46,12 +46,7 @@ export namespace FExpression {
 }
 
 export type ListSplatPattern = {
-	readonly $type: TSKindId.RestPattern;
-	readonly pattern: () => Identifier | Subscript | Attribute;
-};
-
-export type DictionarySplatPattern = {
-	readonly $type: TSKindId.MapRestPattern;
+	readonly $type: TSKindId.SpreadPattern;
 	readonly pattern: () => Identifier | Subscript | Attribute;
 };
 
@@ -67,30 +62,63 @@ export type PatternList = {
 
 export type CasePatternList = {
 	readonly $type: TSKindId.BareTuplePattern;
-	readonly elements: () => NonEmptyArray<CasePattern>;
+	readonly elements: () => NonEmptyArray<CasePattern | SplatPatternList>;
 };
 
 export type SplatPatternList = {
-	readonly $type: TSKindId.RestPattern;
+	readonly $type: TSKindId.SpreadPattern;
 	readonly pattern: () => Identifier | TSKindId.Underscore;
 };
 
 export type SplatPatternDictionary = {
-	readonly $type: TSKindId.MapRestPattern;
-	readonly pattern: () => Identifier | TSKindId.Underscore;
+	readonly $type: TSKindId.MapSpreadPattern;
+	readonly pattern: () => Identifier;
 };
 
 export interface FoldFacts {
 	readonly nodes: BoundByKindId;
 	readonly scalars: LeafScalarMap;
 	readonly slots: {
+		readonly [TSKindId.DottedName]: {
+			readonly qualifier: {
+				readonly texts: {};
+				readonly leaf: never;
+			};
+			readonly name: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.SimplePattern]: {
+			readonly content: {
+				readonly texts: {
+					readonly True: TSKindId.True;
+					readonly False: TSKindId.False;
+					readonly None: TSKindId.None;
+					readonly _: TSKindId.WildcardPattern;
+				};
+				readonly leaf:
+					| IntegerDecimalImaginary
+					| IntegerDecimalPlain
+					| IntegerHexLong
+					| IntegerHexPlain
+					| IntegerOctalLong
+					| IntegerOctalPlain
+					| IntegerBinaryLong
+					| IntegerBinaryPlain
+					| IntegerDecimalLong
+					| FloatPoint
+					| FloatLeadingPoint
+					| FloatScientific;
+			};
+		};
 		readonly [TSKindId.BareTuplePattern]: {
 			readonly elements: {
 				readonly texts: {};
 				readonly leaf: Identifier;
 			};
 		};
-		readonly [TSKindId.RestPattern]: {
+		readonly [TSKindId.SpreadPattern]: {
 			readonly pattern: {
 				readonly texts: {
 					readonly _: TSKindId.Underscore;
@@ -98,11 +126,9 @@ export interface FoldFacts {
 				readonly leaf: Identifier;
 			};
 		};
-		readonly [TSKindId.MapRestPattern]: {
+		readonly [TSKindId.MapSpreadPattern]: {
 			readonly pattern: {
-				readonly texts: {
-					readonly _: TSKindId.Underscore;
-				};
+				readonly texts: {};
 				readonly leaf: Identifier;
 			};
 		};
@@ -161,7 +187,6 @@ export interface SubBuilderRowKind {
 	'escapeSequence.simple': TSKindId.EscapeSequenceSimple;
 	'escapeSequence.unicodeFixed': TSKindId.EscapeSequenceUnicodeFixed;
 	'escapeSequence.unicodeWide': TSKindId.EscapeSequenceUnicodeWide;
-	'expression.as': TSKindId.AsPattern;
 	'expression.boolean': TSKindId.BooleanOperator;
 	'expression.comparison': TSKindId.ComparisonOperator;
 	'expression.conditional': TSKindId.ConditionalExpression;
@@ -202,7 +227,6 @@ export interface SubBuilderRowKind {
 	'expression.primary.integer.octal.plain': TSKindId.IntegerOctalPlain;
 	'expression.primary.list': TSKindId.List;
 	'expression.primary.listComprehension': TSKindId.ListComprehension;
-	'expression.primary.listSplat': TSKindId.RestPattern;
 	'expression.primary.none': TSKindId.None;
 	'expression.primary.parenthesized': TSKindId.ParenthesizedExpression;
 	'expression.primary.set': TSKindId.Set;
@@ -252,10 +276,10 @@ export interface SubBuilderRowKind {
 	lineContinuation: TSKindId.LineContinuationNewline;
 	'lineContinuation.newline': TSKindId.LineContinuationNewline;
 	'parameter.default': TSKindId.DefaultParameter;
-	'parameter.dictionarySplat': TSKindId.MapRestPattern;
+	'parameter.dictionarySplat': TSKindId.MapSpreadPattern;
 	'parameter.identifier': TSKindId.Identifier;
 	'parameter.keywordSeparator': TSKindId.KeywordSeparator;
-	'parameter.listSplat': TSKindId.RestPattern;
+	'parameter.listSplat': TSKindId.SpreadPattern;
 	'parameter.positionalSeparator': TSKindId.PositionalSeparator;
 	'parameter.tuple': TSKindId.TuplePattern;
 	'parameter.typed': TSKindId.TypedParameter;
@@ -263,7 +287,8 @@ export interface SubBuilderRowKind {
 	'pattern.attribute': TSKindId.Attribute;
 	'pattern.identifier': TSKindId.Identifier;
 	'pattern.list': TSKindId.ListPattern;
-	'pattern.listSplat': TSKindId.RestPattern;
+	'pattern.listSplat': TSKindId.SpreadPattern;
+	'pattern.parenthesized': TSKindId.ParenthesizedPattern;
 	'pattern.subscript': TSKindId.Subscript;
 	'pattern.tuple': TSKindId.TuplePattern;
 	'primaryExpression.attribute': TSKindId.Attribute;
@@ -300,7 +325,6 @@ export interface SubBuilderRowKind {
 	'primaryExpression.integer.octal.plain': TSKindId.IntegerOctalPlain;
 	'primaryExpression.list': TSKindId.List;
 	'primaryExpression.listComprehension': TSKindId.ListComprehension;
-	'primaryExpression.listSplat': TSKindId.RestPattern;
 	'primaryExpression.none': TSKindId.None;
 	'primaryExpression.parenthesized': TSKindId.ParenthesizedExpression;
 	'primaryExpression.set': TSKindId.Set;
@@ -326,8 +350,8 @@ export interface SubBuilderRowKind {
 	'simpleStatement.raise': TSKindId.RaiseStatement;
 	'simpleStatement.return': TSKindId.ReturnStatement;
 	'simpleStatement.typeAlias': TSKindId.TypeAliasStatement;
-	'splatPattern.dictionary': TSKindId.MapRestPattern;
-	'splatPattern.list': TSKindId.RestPattern;
+	'splatPattern.dictionary': TSKindId.MapSpreadPattern;
+	'splatPattern.list': TSKindId.SpreadPattern;
 	suite: TSKindId.SuiteBlock;
 	'suite.block': TSKindId.SuiteBlock;
 	'suite.empty': TSKindId.SuiteEmpty;

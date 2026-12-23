@@ -14,6 +14,7 @@
 (constructor_declaration body: (suite_block (block statements: (_) @statements)))
 (constructor_declaration body: (suite_inline elements: (_) @statements))
 (constructor_declaration body: (_) @dropped)
+(constructor_declaration body: (suite_block (block . (simple_statements (simple_statements_elements . item: (expression_statement (string) @doc))))))
 (function_definition body: (suite_block (block . (simple_statements (simple_statements_elements . item: (expression_statement (string) @doc))))))
 (class_definition superclasses: (_)? @bases) @declaration.type.class
 (class_definition type_parameters: (type_params (_) @typeParameters))
@@ -21,21 +22,28 @@
 (class_definition body: (suite_inline elements: (_) @members))
 (class_definition body: (_) @dropped)
 (class_definition body: (suite_block (block . (simple_statements (simple_statements_elements . item: (expression_statement (string) @doc))))))
-(class_definition body: (suite_block (block (function_definition) @declaration.member.method)))
-(class_definition body: (suite_block (block (decorated_definition definition: (function_definition) @declaration.member.method))))
-((decorated_definition_class_declaration (decorator (identifier) @_fact) definition: (method_declaration parameters: (parameters (parameters_elements . (identifier) @_self .)) return_type: (_) @type) @declaration.member.property.getter) (#eq? @_fact "property") (#eq? @_self "self"))
-((decorated_definition_class_declaration (decorator (attribute object: (identifier) @_object attribute: (identifier) @_fact)) definition: (method_declaration name: (identifier) @name return_type: (_) @returnType) @declaration.member.property.setter) (#eq? @_object @name) (#eq? @_fact "setter"))
-((decorated_definition_class_declaration (decorator (identifier) @_fact) definition: (method_declaration) @declaration.member.method.static) (#eq? @_fact "staticmethod"))
+((class_definition body: (suite_block (block (function_definition parameters: (parameters (parameters_elements . (identifier) @_self (_)* @parameters))) @declaration.member.method))) (#eq? @_self "self"))
+(method_declaration) @declaration.function
+(constructor_declaration) @declaration.function
+(constructor_declaration name: _ @name)
+((class_definition body: (suite_block (block (decorated_definition definition: (function_definition parameters: (parameters (parameters_elements . (identifier) @_self (_)* @parameters))) @declaration.member.method)))) (#eq? @_self "self"))
+((decorated_definition_class_declaration (decorator (identifier) @_fact) definition: (method_declaration parameters: (parameters (parameters_elements . (identifier) @_self .)) return_type: (_) @type) @declaration.member.accessor.getter) (#eq? @_fact "property") (#eq? @_self "self"))
+((decorated_definition_class_declaration (decorator (attribute object: (identifier) @_object attribute: (identifier) @_fact)) definition: (method_declaration name: (identifier) @name parameters: (parameters (parameters_elements . (identifier) @_self . (_) @parameter .)) return_type: (_) @returnType) @declaration.member.accessor.setter) (#eq? @_object @name) (#eq? @_fact "setter") (#eq? @_self "self"))
+((decorated_definition_class_declaration (decorator (identifier) @_fact) definition: (method_declaration parameters: (parameters) @parameters) @declaration.member.method.static) (#eq? @_fact "staticmethod"))
+((decorated_definition_class_declaration (decorator (identifier) @_fact) definition: (method_declaration parameters: (parameters (parameters_elements . (identifier) @_cls (_)* @parameters))) @declaration.member.method.class) (#eq? @_fact "classmethod") (#eq? @_cls "cls"))
 ((decorated_definition_class_declaration (decorator (identifier) @_fact) definition: (method_declaration) @declaration.member.method.override) (#eq? @_fact "override"))
 ((decorated_definition_class_declaration (decorator (attribute object: (identifier) @_module attribute: (identifier) @_fact)) definition: (method_declaration) @declaration.member.method.override) (#eq? @_module "typing") (#eq? @_fact "override"))
 ((method_declaration name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "__init__"))
-(constructor_declaration) @declaration.member.constructor
-((method_declaration name: (identifier) @name) @declaration.member.method.special (#match? @name "^__(?<stem>.*)__$"))
+((constructor_declaration parameters: (parameters (parameters_elements . (identifier) @_self (_)* @parameters))) @declaration.member.constructor (#eq? @_self "self"))
+((method_declaration name: (identifier) @name parameters: (parameters (parameters_elements . (identifier) @_self (_)* @parameters))) @declaration.member.method.special (#match? @name "^__.*__$") (#eq? @_self "self"))
+((method_declaration name: (identifier) @name parameters: (parameters) @parameters) @declaration.member.method.special (#eq? @name "__new__"))
+((method_declaration name: (identifier) @name parameters: (parameters) @parameters) @declaration.member.method.special (#eq? @name "__init_subclass__"))
+((method_declaration name: (identifier) @name parameters: (parameters) @parameters) @declaration.member.method.special (#eq? @name "__class_getitem__"))
 ((method_declaration name: (identifier) @name) @declaration.member.method.privateName (#match? @name "^__(?<name>.*[^_]_?)$"))
 (decorated_definition (decorator)* @decorators definition: (_) @element)
-(typed_parameter) @declaration.parameter.typed
-(default_parameter value: (_)? @default) @declaration.parameter.defaulted
-(typed_default_parameter value: (_)? @default) @declaration.parameter.typed_default
+(typed_parameter) @declaration.parameter
+(default_parameter value: (_)? @default) @declaration.parameter
+(typed_default_parameter value: (_)? @default) @declaration.parameter
 (type_param_type_var) @declaration.type_parameter
 (type_param_type_var (type) @bounds)
 (type_param_type_var_tuple) @declaration.type_parameter.variadic
@@ -89,19 +97,17 @@
 (raise_statement (_)? @expression) @statement.raise
 (import_statement) @statement.import
 (import_from_statement) @statement.import.from
+(import_from_statement module_name: (_) @module)
 (import_from_statement [(wildcard_import) (import_list) (parenthesized_import_list)] @names)
-(match_statement (subjects) @subject) @statement.match
+(match_statement subject: (_) @subject) @statement.match
 (match_statement body: (match_block alternative: (_) @arms))
-(subjects ",") @expression.collection.tuple.bare
-(subjects subject: (_) @elements)
-(subjects "," @trailingComma .)
-((subjects (_) @element) (#set! reason "a subject list with a comma reads as a tuple; one subject without one reads as itself"))
 (with_statement) @statement.resource
 (with_statement body: (suite_block (block statements: (_) @statements)))
 (with_statement body: (suite_inline elements: (_) @statements))
 (with_statement body: (_) @dropped)
 (assert_statement) @statement.assert
 (delete_statement) @statement.delete
+(delete_statement (_) @targets)
 (pass_statement) @statement.pass
 (break_statement) @statement.break
 (continue_statement) @statement.continue
@@ -115,11 +121,11 @@
 (future_import_statement [(import_list) (parenthesized_import_list)] @names)
 (print_statement_plain) @statement.print
 (print_statement_plain (print_arguments) @arguments)
-(print_statement_plain (print_arguments "," @trailingComma .))
+(print_statement_plain (print_arguments "," @suppressNewline .))
 (print_statement_chevron) @statement.print
 (print_statement_chevron chevron: (chevron expression: (_) @destination))
 (print_statement_chevron (print_chevron_arguments) @arguments)
-(print_statement_chevron (print_chevron_arguments "," @trailingComma .))
+(print_statement_chevron (print_chevron_arguments "," @suppressNewline .))
 (exec_statement) @statement.exec
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
@@ -150,15 +156,19 @@
 (for_in_clause left: (_) @target right: (_) @iterables) @clause.comprehension.for
 (if_clause) @clause.comprehension.if
 (relative_import) @clause.import.relative
+(relative_import name: (_) @module)
 (relative_import level: (import_prefix "." @level))
-(aliased_import) @clause.import.alias
-(aliased_import alias: (_) @rename)
+(aliased_import) @declaration.import.specifier
+(aliased_import name: (_) @export)
+(aliased_import alias: (_) @name)
+(namespace_import_declaration) @declaration.import.namespace
 (wildcard_import) @clause.import.wildcard
 (comprehension_clauses content: (_) @element)
 (lambda_within_for_in_clause) @expression.lambda
 
 ; ── argument (pieces of a call that are not expressions) ───────────────────────
 (keyword_argument) @argument.keyword
+(keyword_argument name: (_) @parameter)
 
 ; ── element (pieces of a composite expression that are not expressions) ────────
 (pair) @element.pair
@@ -169,7 +179,8 @@
 
 ; ── expression ─────────────────────────────────────────────────────────────────
 (call) @expression.call
-(call function: (attribute) @function) @expression.call.attribute
+(call function: (_) @callee)
+(call function: (attribute) @callee) @expression.call.attribute
 (binary_operator) @expression.binary
 (binary_operator operator: "+") @expression.binary.arithmetic.add
 (binary_operator operator: "-") @expression.binary.arithmetic.subtract
@@ -250,6 +261,8 @@
 (yield_from_clause (_) @expression) @expression.yield.delegate
 (interpolation) @expression.interpolation
 (format_expression) @expression.interpolation
+(interpolation type_conversion: (_) @conversion)
+(interpolation format_specifier: (_) @formatSpec)
 (list_comprehension) @expression.comprehension.list
 (set_comprehension) @expression.comprehension.set
 (dictionary_comprehension) @expression.comprehension.dictionary
@@ -267,44 +280,52 @@
 (type_conversion) @expression.interpolation.conversion
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
-(tuple_pattern) @pattern.tuple
-(pattern_list) @pattern.tuple.bare
+(tuple_pattern) @pattern.expression.collection.tuple
+(parenthesized_pattern) @pattern.expression.parenthesized
+(pattern_list) @pattern.expression.collection.tuple.bare
 (pattern_list item: (_) @elements)
 (pattern_list "," @trailingComma .)
-(case_pattern_list) @pattern.tuple.bare
+(case_pattern_list) @pattern.expression.collection.tuple.bare
 (case_pattern_list item: (_) @elements)
 (case_pattern_list "," @trailingComma .)
-(list_pattern (patterns)? @elements) @pattern.list
-(list_splat_pattern) @pattern.splat
+(list_pattern (patterns)? @elements) @pattern.expression.collection.list
+(list_splat_pattern) @pattern.element.splat
 (list_splat_pattern target: (_) @pattern)
-(dictionary_splat_pattern) @pattern.splat.dictionary
+(dictionary_splat_pattern) @pattern.element.splat.dictionary
 (dictionary_splat_pattern target: (_) @pattern)
-(union_pattern) @pattern.or
-(dict_pattern) @pattern.dict
-(splat_pattern_list) @pattern.splat
+(union_pattern) @pattern.expression.binary.logical.or
+(union_pattern simple_pattern: (_) @patterns)
+(dict_pattern) @pattern.expression.collection.dict
+(key_value_pattern) @pattern.element.pair
+(key_value_pattern key: (_) @key value: (_) @value)
+(splat_pattern_list) @pattern.element.splat
 (splat_pattern_list name: (_) @pattern)
-(splat_pattern_dictionary) @pattern.splat.dictionary
+(splat_pattern_dictionary) @pattern.element.splat.dictionary
 (splat_pattern_dictionary name: (_) @pattern)
 (class_pattern name: (_) @type) @pattern.expression.call.construct
-(class_pattern arguments: (list_pattern_case_patterns item: (_) @arguments item: (case_pattern (keyword_pattern)) @fields))
-(keyword_pattern value: (_) @pattern) @pattern.struct.field
+(class_pattern arguments: (class_pattern_arguments item: (_) @arguments item: (case_pattern (keyword_pattern)) @fields))
+(keyword_pattern value: (_) @pattern) @pattern.element.struct.field
+(keyword_pattern name: (_) @member)
 (wildcard_pattern) @pattern.wildcard
-(complex_pattern) @pattern.complex
-(complex_pattern sign: _ @sign)
-(complex_pattern operator: "+") @pattern.complex.add
-(complex_pattern operator: "-") @pattern.complex.subtract
-(case_tuple_pattern) @pattern.tuple
-(case_list_pattern) @pattern.list
-(case_as_pattern) @pattern.as
+(complex_pattern) @pattern.expression.binary.arithmetic
+(complex_pattern negative: _ @negative)
+(complex_pattern operator: "+") @pattern.expression.binary.arithmetic.add
+(complex_pattern operator: "-") @pattern.expression.binary.arithmetic.subtract
+(case_tuple_pattern) @pattern.expression.collection.tuple
+(case_parenthesized_pattern) @pattern.expression.parenthesized
+(case_list_pattern) @pattern.expression.collection.list
+(case_as_pattern) @pattern.declaration.variable
 (case_as_pattern (case_pattern) @pattern)
 (case_as_pattern (identifier) @name)
 
 ; ── type ───────────────────────────────────────────────────────────────────────
 (type (_) @element)
-(generic_type) @type.generic
+(generic_type) @type.expression.instantiation
+(generic_type name: (_) @type)
 (generic_type (type_parameter (_) @typeArguments))
-((generic_type (identifier) @_n (type_parameter (types . (type) @type .))) @type.nullable (#eq? @_n "Optional"))
-(union_type) @type.union
+((generic_type (identifier) @_n (type_parameter (types . (type) @type .))) @type.expression.instantiation.nullable (#eq? @_n "Optional"))
+(union_type) @type.expression.binary.logical.or
+(union_type (_) @types)
 (constrained_type) @type.constrained
 (member_type) @identifier.qualified
 (member_type base_type: (_) @qualifier)

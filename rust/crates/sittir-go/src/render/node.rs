@@ -3780,37 +3780,37 @@ impl ::sittir_core::render::Render for ImportSpecNameNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = ImportSpecPathNodeSlotRecord)]
-pub enum ImportSpecPathNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = ImportSpecModuleNodeSlotRecord)]
+pub enum ImportSpecModuleNodeSlot {
     #[kind(kind::RAW_STRING_LITERAL)]
     RawStringLiteral(RawStringLiteralNode),
     #[kind(kind::INTERPRETED_STRING_LITERAL)]
     InterpretedStringLiteral(InterpretedStringLiteralNode),
 }
 
-impl ::sittir_core::prepare::Prepare for ImportSpecPathNodeSlot {
+impl ::sittir_core::prepare::Prepare for ImportSpecModuleNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            ImportSpecPathNodeSlot::RawStringLiteral(t) => t.prepare(ctx),
-            ImportSpecPathNodeSlot::InterpretedStringLiteral(t) => t.prepare(ctx),
+            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.prepare(ctx),
+            ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            ImportSpecPathNodeSlot::RawStringLiteral(t) => t.gap_edges(),
-            ImportSpecPathNodeSlot::InterpretedStringLiteral(t) => t.gap_edges(),
+            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.gap_edges(),
+            ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            ImportSpecPathNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            ImportSpecPathNodeSlot::InterpretedStringLiteral(t) => t.snapshot_edge(),
+            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
+            ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            ImportSpecPathNodeSlot::RawStringLiteral(t) => t.source_coordinate(),
-            ImportSpecPathNodeSlot::InterpretedStringLiteral(t) => t.source_coordinate(),
+            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.source_coordinate(),
+            ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -3821,7 +3821,7 @@ impl ::sittir_core::prepare::Prepare for ImportSpecPathNodeSlot {
     }
 }
 
-impl ::sittir_core::view::KindOf for ImportSpecPathNodeSlot {
+impl ::sittir_core::view::KindOf for ImportSpecModuleNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::RawStringLiteral(inner) => inner.kind_in(kinds),
@@ -3830,17 +3830,17 @@ impl ::sittir_core::view::KindOf for ImportSpecPathNodeSlot {
     }
 }
 
-impl ::sittir_core::render::Render for ImportSpecPathNodeSlot {
+impl ::sittir_core::render::Render for ImportSpecModuleNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ImportSpecPathNodeSlot::RawStringLiteral(inner) => inner.render(w),
-            ImportSpecPathNodeSlot::InterpretedStringLiteral(inner) => inner.render(w),
+            ImportSpecModuleNodeSlot::RawStringLiteral(inner) => inner.render(w),
+            ImportSpecModuleNodeSlot::InterpretedStringLiteral(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ImportSpecPathNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for ImportSpecModuleNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::RawStringLiteral(inner) => inner.kind_in(kinds),
@@ -3849,11 +3849,11 @@ impl ::sittir_core::view::KindOf for ImportSpecPathNodeSlotRecord<'_> {
     }
 }
 
-impl ::sittir_core::render::Render for ImportSpecPathNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for ImportSpecModuleNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ImportSpecPathNodeSlotRecord::RawStringLiteral(inner) => inner.render(w),
-            ImportSpecPathNodeSlotRecord::InterpretedStringLiteral(inner) => inner.render(w),
+            ImportSpecModuleNodeSlotRecord::RawStringLiteral(inner) => inner.render(w),
+            ImportSpecModuleNodeSlotRecord::InterpretedStringLiteral(inner) => inner.render(w),
         }
     }
 }
@@ -8227,7 +8227,7 @@ fn prepare_import_declaration<N: ImportDeclarationPrepare + ?Sized>(node: &mut N
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPORT_SPEC, words = 4, order = [name, path], edges = ([slot(name), slot(path)], [slot(path)]), fields = ImportSpecFields, prepare = ImportSpecPrepare, view = ImportSpecNodeRecord, prepare_fn = prepare_import_spec)]
+#[node(kind = kind::IMPORT_SPEC, words = 4, order = [name, module], edges = ([slot(name), slot(module)], [slot(module)]), fields = ImportSpecFields, prepare = ImportSpecPrepare, view = ImportSpecNodeRecord, prepare_fn = prepare_import_spec)]
 pub struct ImportSpecNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -8237,9 +8237,9 @@ pub struct ImportSpecNode {
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 2)]
     pub name: Option<::sittir_core::SlotValue<ImportSpecNameNodeSlot>>,
-    #[wire(key = "_path")]
-    #[slot(field = field::PATH, word = 3)]
-    pub path: ::sittir_core::SlotValue<ImportSpecPathNodeSlot>,
+    #[wire(key = "_module")]
+    #[slot(field = field::MODULE, word = 3)]
+    pub module: ::sittir_core::SlotValue<ImportSpecModuleNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for ImportSpecNode {
@@ -8301,7 +8301,7 @@ fn prepare_import_spec<N: ImportSpecPrepare + ?Sized>(node: &mut N, overlay: &mu
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(135), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.path, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.module, overlay, ctx)?;
     Ok(())
 }
 
@@ -10538,7 +10538,7 @@ pub struct FieldDeclarationNode {
     pub field_declaration_arm: Option<::sittir_core::SlotValue<FieldDeclarationArmNode>>,
     #[wire(key = "_tag")]
     #[slot(field = field::TAG, word = 5)]
-    pub tag: Option<::sittir_core::SlotValue<ImportSpecPathNodeSlot>>,
+    pub tag: Option<::sittir_core::SlotValue<ImportSpecModuleNodeSlot>>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_FIELD_DECLARATION_NAME_SEPARATOR_SPACE_BEFORE)]
     pub name_separator_space_before: Option<KindId>,
@@ -24084,7 +24084,7 @@ impl ::sittir_core::prepare::SeatTarget for ImportDeclarationContentNodeSlot {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for ImportSpecPathNodeSlot {
+impl ::sittir_core::prepare::SeatTarget for ImportSpecModuleNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
@@ -24446,7 +24446,7 @@ fn render_source_file<N: SourceFileFields + ?Sized>(node: &N, w: &mut dyn ::sitt
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_SOURCE_FILE_ELEMENTS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_SOURCE_FILE_ELEMENTS_START),
         tail: Some(options::SITE_SOURCE_FILE_ELEMENTS_END),
@@ -24488,12 +24488,12 @@ fn render_import_declaration<N: ImportDeclarationFields + ?Sized>(node: &N, w: &
 }
 
 fn render_import_spec<N: ImportSpecFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let module = node.module();
     let name = View::new(node.name(), "{}");
-    let path = node.path();
     w.edge(::sittir_core::types::KindId(135), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     if name.kind_in(&*w, &[::sittir_core::types::KindId(5), ::sittir_core::types::KindId(136)]) { w.site_at(options::SITE_IMPORT_SPEC_DOT_PUNCTUATION_AFTER); }
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_path", ::sittir_core::types::ItemIndex(0), w, |w| path.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_module", ::sittir_core::types::ItemIndex(0), w, |w| module.render(w))?;
     w.edge(::sittir_core::types::KindId(135), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
@@ -24529,7 +24529,7 @@ fn render_const_spec<N: ConstSpecFields + ?Sized>(node: &N, w: &mut dyn ::sittir
         token: ",",
         before: SeparatorSpacing { stamped: node.name_separator_space_before(), site: Some(options::SITE_CONST_SPEC_NAME_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.name_separator_space_after(), site: Some(options::SITE_CONST_SPEC_NAME_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_CONST_SPEC_NAME_START),
         tail: Some(options::SITE_CONST_SPEC_NAME_END),
@@ -24561,7 +24561,7 @@ fn render_var_spec<N: VarSpecFields + ?Sized>(node: &N, w: &mut dyn ::sittir_cor
         token: ",",
         before: SeparatorSpacing { stamped: node.name_separator_space_before(), site: Some(options::SITE_VAR_SPEC_NAME_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.name_separator_space_after(), site: Some(options::SITE_VAR_SPEC_NAME_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_VAR_SPEC_NAME_START),
         tail: Some(options::SITE_VAR_SPEC_NAME_END),
@@ -24588,7 +24588,7 @@ fn render_var_spec_list<N: VarSpecListFields + ?Sized>(node: &N, w: &mut dyn ::s
         token: node.separator_kind().map_or("\n", var_spec_separator),
         before: SeparatorSpacing { stamped: node.var_spec_separator_space_before(), site: Some(options::SITE_VAR_SPEC_LIST_VAR_SPEC_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.var_spec_separator_space_after(), site: Some(options::SITE_VAR_SPEC_LIST_VAR_SPEC_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::Always,
         head: Some(options::SITE_VAR_SPEC_LIST_VAR_SPEC_START),
         tail: Some(options::SITE_VAR_SPEC_LIST_VAR_SPEC_END),
@@ -24662,7 +24662,7 @@ fn render_type_parameter_declaration<N: TypeParameterDeclarationFields + ?Sized>
         token: ",",
         before: SeparatorSpacing { stamped: node.name_separator_space_before(), site: Some(options::SITE_TYPE_PARAMETER_DECLARATION_NAME_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.name_separator_space_after(), site: Some(options::SITE_TYPE_PARAMETER_DECLARATION_NAME_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TYPE_PARAMETER_DECLARATION_NAME_START),
         tail: Some(options::SITE_TYPE_PARAMETER_DECLARATION_NAME_END),
@@ -24696,7 +24696,7 @@ fn render_parameter_declaration<N: ParameterDeclarationFields + ?Sized>(node: &N
         token: ",",
         before: SeparatorSpacing { stamped: node.name_separator_space_before(), site: Some(options::SITE_PARAMETER_DECLARATION_NAME_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.name_separator_space_after(), site: Some(options::SITE_PARAMETER_DECLARATION_NAME_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_PARAMETER_DECLARATION_NAME_START),
         tail: Some(options::SITE_PARAMETER_DECLARATION_NAME_END),
@@ -24768,7 +24768,7 @@ fn render_expression_list<N: ExpressionListFields + ?Sized>(node: &N, w: &mut dy
         token: ",",
         before: SeparatorSpacing { stamped: node.expression_separator_space_before(), site: Some(options::SITE_EXPRESSION_LIST_EXPRESSION_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.expression_separator_space_after(), site: Some(options::SITE_EXPRESSION_LIST_EXPRESSION_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_EXPRESSION_LIST_EXPRESSION_START),
         tail: Some(options::SITE_EXPRESSION_LIST_EXPRESSION_END),
@@ -24910,7 +24910,7 @@ fn render_field_declaration<N: FieldDeclarationFields + ?Sized>(node: &N, w: &mu
         token: ",",
         before: SeparatorSpacing { stamped: node.name_separator_space_before(), site: Some(options::SITE_FIELD_DECLARATION_NAME_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.name_separator_space_after(), site: Some(options::SITE_FIELD_DECLARATION_NAME_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_FIELD_DECLARATION_NAME_START),
         tail: Some(options::SITE_FIELD_DECLARATION_NAME_END),
@@ -24965,7 +24965,7 @@ fn render_type_elem<N: TypeElemFields + ?Sized>(node: &N, w: &mut dyn ::sittir_c
         token: "|",
         before: SeparatorSpacing { stamped: node.type_separator_space_before(), site: Some(options::SITE_TYPE_ELEM_TYPE_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.type_separator_space_after(), site: Some(options::SITE_TYPE_ELEM_TYPE_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TYPE_ELEM_TYPE_START),
         tail: Some(options::SITE_TYPE_ELEM_TYPE_END),
@@ -25263,7 +25263,7 @@ fn render_expression_switch_statement<N: ExpressionSwitchStatementFields + ?Size
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_EXPRESSION_SWITCH_STATEMENT_ELEMENTS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_EXPRESSION_SWITCH_STATEMENT_ELEMENTS_START),
         tail: Some(options::SITE_EXPRESSION_SWITCH_STATEMENT_ELEMENTS_END),
@@ -25329,7 +25329,7 @@ fn render_type_switch_statement<N: TypeSwitchStatementFields + ?Sized>(node: &N,
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_TYPE_SWITCH_STATEMENT_ELEMENTS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TYPE_SWITCH_STATEMENT_ELEMENTS_START),
         tail: Some(options::SITE_TYPE_SWITCH_STATEMENT_ELEMENTS_END),
@@ -25384,7 +25384,7 @@ fn render_type_case<N: TypeCaseFields + ?Sized>(node: &N, w: &mut dyn ::sittir_c
         token: ",",
         before: SeparatorSpacing { stamped: node.type_separator_space_before(), site: Some(options::SITE_TYPE_CASE_TYPE_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.type_separator_space_after(), site: Some(options::SITE_TYPE_CASE_TYPE_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TYPE_CASE_TYPE_START),
         tail: Some(options::SITE_TYPE_CASE_TYPE_END),
@@ -25410,7 +25410,7 @@ fn render_select_statement<N: SelectStatementFields + ?Sized>(node: &N, w: &mut 
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_SELECT_STATEMENT_ELEMENTS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_SELECT_STATEMENT_ELEMENTS_START),
         tail: Some(options::SITE_SELECT_STATEMENT_ELEMENTS_END),
@@ -25737,7 +25737,7 @@ fn render_interpreted_string_literal<N: InterpretedStringLiteralFields + ?Sized>
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: None, site: None },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: None,
         tail: None,
@@ -26013,7 +26013,7 @@ fn render_import_specs<N: ImportSpecsFields + ?Sized>(node: &N, w: &mut dyn ::si
         token: node.separator_kind().map_or("\n", item_separator),
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_IMPORT_SPECS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_IMPORT_SPECS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_IMPORT_SPECS_ITEM_START),
         tail: Some(options::SITE_IMPORT_SPECS_ITEM_END),
@@ -26033,7 +26033,7 @@ fn render_type_parameter_declarations<N: TypeParameterDeclarationsFields + ?Size
         token: ",",
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_TYPE_PARAMETER_DECLARATIONS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_TYPE_PARAMETER_DECLARATIONS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::of(node.delimiter()),
         head: Some(options::SITE_TYPE_PARAMETER_DECLARATIONS_ITEM_START),
         tail: Some(options::SITE_TYPE_PARAMETER_DECLARATIONS_ITEM_END),
@@ -26053,7 +26053,7 @@ fn render_parameter_list_elements<N: ParameterListElementsFields + ?Sized>(node:
         token: ",",
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_PARAMETER_LIST_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_PARAMETER_LIST_ELEMENTS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::of(node.delimiter()),
         head: Some(options::SITE_PARAMETER_LIST_ELEMENTS_ITEM_START),
         tail: Some(options::SITE_PARAMETER_LIST_ELEMENTS_ITEM_END),
@@ -26074,7 +26074,7 @@ fn render_type_declaration_elements<N: TypeDeclarationElementsFields + ?Sized>(n
         token: node.separator_kind().map_or("\n", item_separator),
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_TYPE_DECLARATION_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_TYPE_DECLARATION_ELEMENTS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TYPE_DECLARATION_ELEMENTS_ITEM_START),
         tail: Some(options::SITE_TYPE_DECLARATION_ELEMENTS_ITEM_END),
@@ -26094,7 +26094,7 @@ fn render_type_elems<N: TypeElemsFields + ?Sized>(node: &N, w: &mut dyn ::sittir
         token: ",",
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_TYPE_ELEMS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_TYPE_ELEMS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::of(node.delimiter()),
         head: Some(options::SITE_TYPE_ELEMS_ITEM_START),
         tail: Some(options::SITE_TYPE_ELEMS_ITEM_END),
@@ -26115,7 +26115,7 @@ fn render_field_declarations<N: FieldDeclarationsFields + ?Sized>(node: &N, w: &
         token: node.separator_kind().map_or("\n", item_separator),
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_FIELD_DECLARATIONS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_FIELD_DECLARATIONS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_FIELD_DECLARATIONS_ITEM_START),
         tail: Some(options::SITE_FIELD_DECLARATIONS_ITEM_END),
@@ -26136,7 +26136,7 @@ fn render_interface_elems<N: InterfaceElemsFields + ?Sized>(node: &N, w: &mut dy
         token: node.separator_kind().map_or("\n", item_separator),
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_INTERFACE_ELEMS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_INTERFACE_ELEMS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_INTERFACE_ELEMS_ITEM_START),
         tail: Some(options::SITE_INTERFACE_ELEMS_ITEM_END),
@@ -26157,7 +26157,7 @@ fn render_statements<N: StatementsFields + ?Sized>(node: &N, w: &mut dyn ::sitti
         token: node.separator_kind().map_or("\n", item_separator),
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_STATEMENTS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_STATEMENTS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_STATEMENTS_ITEM_START),
         tail: Some(options::SITE_STATEMENTS_ITEM_END),
@@ -26199,7 +26199,7 @@ fn render_argument_list_elements<N: ArgumentListElementsFields + ?Sized>(node: &
         token: ",",
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_ARGUMENT_LIST_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_ARGUMENT_LIST_ELEMENTS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::of(node.delimiter()),
         head: Some(options::SITE_ARGUMENT_LIST_ELEMENTS_ITEM_START),
         tail: Some(options::SITE_ARGUMENT_LIST_ELEMENTS_ITEM_END),
@@ -26219,7 +26219,7 @@ fn render_types<N: TypesFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::re
         token: ",",
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_TYPES_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_TYPES_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::of(node.delimiter()),
         head: Some(options::SITE_TYPES_ITEM_START),
         tail: Some(options::SITE_TYPES_ITEM_END),
@@ -26239,7 +26239,7 @@ fn render_literal_value_elements<N: LiteralValueElementsFields + ?Sized>(node: &
         token: ",",
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_LITERAL_VALUE_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_LITERAL_VALUE_ELEMENTS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::of(node.delimiter()),
         head: Some(options::SITE_LITERAL_VALUE_ELEMENTS_ITEM_START),
         tail: Some(options::SITE_LITERAL_VALUE_ELEMENTS_ITEM_END),
@@ -26275,7 +26275,7 @@ fn render_const_declaration_arm<N: ConstDeclarationArmFields + ?Sized>(node: &N,
         token: node.separator_kind().map_or("\n", const_spec_separator),
         before: SeparatorSpacing { stamped: node.const_spec_separator_space_before(), site: Some(options::SITE_CONST_DECLARATION_ARM_CONST_SPEC_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.const_spec_separator_space_after(), site: Some(options::SITE_CONST_DECLARATION_ARM_CONST_SPEC_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::Always,
         head: Some(options::SITE_CONST_DECLARATION_ARM_CONST_SPEC_START),
         tail: Some(options::SITE_CONST_DECLARATION_ARM_CONST_SPEC_END),
@@ -26413,7 +26413,7 @@ fn render_special_argument_list_group<N: SpecialArgumentListGroupFields + ?Sized
         token: ",",
         before: SeparatorSpacing { stamped: node.expression_separator_space_before(), site: Some(options::SITE_SPECIAL_ARGUMENT_LIST_GROUP_EXPRESSION_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.expression_separator_space_after(), site: Some(options::SITE_SPECIAL_ARGUMENT_LIST_GROUP_EXPRESSION_SEPARATOR_SPACE_AFTER) },
-        leading: true,
+        leading: ::sittir_core::view::Leading::Written,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_SPECIAL_ARGUMENT_LIST_GROUP_EXPRESSION_START),
         tail: Some(options::SITE_SPECIAL_ARGUMENT_LIST_GROUP_EXPRESSION_END),
@@ -28613,7 +28613,7 @@ const _: () = assert!(::core::mem::size_of::<VarSpecNode>() > 256, "VarSpecNode 
 const _: () = assert!(::core::mem::size_of::<VariadicArgumentNode>() <= 256, "VariadicArgumentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<VariadicParameterDeclarationNode>() <= 256, "VariadicParameterDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, TypeNode, SimpleTypeNode, ChannelTypeNode, StatementNode, SimpleStatementNode, ExpressionNode, IntLiteralNode, FloatLiteralNode, ImaginaryLiteralNode, RuneLiteralNode, FloatLiteralArm4Node, ImaginaryLiteralArm9Node, RuneLiteralEscapedNode, SourceFileElementsNodeSlot, SourceFileTopLevelDeclarationNodeSlot, ImportDeclarationContentNodeSlot, ImportSpecNameNodeSlot, ImportSpecPathNodeSlot, ConstDeclarationContentNodeSlot, VarDeclarationContentNodeSlot, VarSpecContentNodeSlot, FunctionDeclarationReturnTypeNodeSlot, TypeDeclarationContentNodeSlot, GenericTypeTypeNodeSlot, StatementListContentNodeSlot, AssignmentStatementOperatorNodeSlot, IfStatementAlternativeNodeSlot, ForStatementContentNodeSlot, ExpressionSwitchStatementElementsNodeSlot, TypeSwitchStatementElementsNodeSlot, SelectStatementElementsNodeSlot, CommunicationCaseCommunicationNodeSlot, CallExpressionContentNodeSlot, TypeConversionExpressionTrailingCommaNodeSlot, CompositeLiteralTypeNodeSlot, LiteralElementContentNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InterpretedStringLiteralElementsNodeSlot, SourceFileArm1TerminatorNodeSlot, ParameterListElementsItemNodeSlot, TypeDeclarationElementsItemNodeSlot, InterfaceElemsItemNodeSlot, ArgumentListElementsItemNodeSlot, LiteralValueElementsItemNodeSlot, FieldDeclarationArmTypeNodeSlot, ReceiveStatementGroupOperatorNodeSlot, SourceFileNode, SourceFileTextNode, PackageClauseNode, ImportDeclarationNode, ImportSpecNode, DotNode, BlankIdentifierNode, ImportSpecListNode, ConstDeclarationNode, ConstSpecNode, VarDeclarationNode, VarSpecNode, VarSpecListNode, FunctionDeclarationNode, MethodDeclarationNode, TypeParameterListNode, TypeParameterDeclarationNode, ParameterListNode, ParameterDeclarationNode, VariadicParameterDeclarationNode, TypeAliasNode, TypeDeclarationNode, TypeSpecNode, ExpressionListNode, ParenthesizedTypeNode, GenericTypeNode, TypeArgumentsNode, PointerTypeNode, ArrayTypeNode, ImplicitLengthArrayTypeNode, SliceTypeNode, StructTypeNode, NegatedTypeNode, FieldDeclarationListNode, FieldDeclarationNode, InterfaceTypeNode, MethodElemNode, TypeElemNode, MapTypeNode, FunctionTypeNode, BlockNode, StatementListNode, EmptyStatementNode, ExpressionStatementNode, SendStatementNode, ReceiveStatementNode, IncStatementNode, DecStatementNode, AssignmentStatementNode, ShortVarDeclarationNode, LabeledStatementNode, EmptyLabeledStatementNode, FallthroughStatementNode, BreakStatementNode, ContinueStatementNode, GotoStatementNode, ReturnStatementNode, GoStatementNode, DeferStatementNode, IfStatementNode, ForStatementNode, ForClauseNode, RangeClauseNode, ExpressionSwitchStatementNode, ExpressionCaseNode, DefaultCaseNode, TypeSwitchStatementNode, TypeCaseNode, SelectStatementNode, CommunicationCaseNode, ParenthesizedExpressionNode, CallExpressionNode, VariadicArgumentNode, SpecialArgumentListNode, ArgumentListNode, SelectorExpressionNode, IndexExpressionNode, SliceExpressionNode, TypeAssertionExpressionNode, TypeConversionExpressionNode, TypeInstantiationExpressionNode, CompositeLiteralNode, LiteralValueNode, LiteralElementNode, KeyedElementNode, FuncLiteralNode, UnaryExpressionNode, BinaryExpressionNode, QualifiedTypeNode, IdentifierNode, RawStringLiteralNode, InterpretedStringLiteralNode, NilNode, TrueNode, FalseNode, IotaNode, RawStringLiteralContentNode, InterpretedStringLiteralContentNode, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, IntLiteralArm1Node, IntLiteralArm2Node, IntLiteralArm3Node, IntLiteralArm4Node, IntLiteralArm5Node, FloatLiteralArm1Node, FloatLiteralArm2Node, FloatLiteralArm3Node, FloatLiteralArm4Arm1Node, FloatLiteralArm4Arm2Node, FloatLiteralArm4Arm3Node, ImaginaryLiteralArm1Node, ImaginaryLiteralArm2Node, ImaginaryLiteralArm3Node, ImaginaryLiteralArm4Node, ImaginaryLiteralArm5Node, ImaginaryLiteralArm6Node, ImaginaryLiteralArm7Node, ImaginaryLiteralArm8Node, ImaginaryLiteralArm9Arm1Node, ImaginaryLiteralArm9Arm2Node, ImaginaryLiteralArm9Arm3Node, CommentArm1Node, CommentArm2Node, SourceFileArm1Node, SourceFileArm2Node, ImportSpecsNode, TypeParameterDeclarationsNode, ParameterListElementsNode, TypeDeclarationElementsNode, TypeElemsNode, FieldDeclarationsNode, InterfaceElemsNode, StatementsNode, CallExpressionArm1Node, CallExpressionArm2Node, ArgumentListElementsNode, TypesNode, LiteralValueElementsNode, ImportSpecListArmNode, ImportSpecListGroupNode, ConstDeclarationArmNode, ConstSpecGroupNode, VarSpecArmNode, TypeDeclarationGroupNode, TypeDeclarationArmNode, FieldDeclarationListGroupNode, FieldDeclarationArmNode, InterfaceTypeGroupNode, StatementListGroupNode, StatementListArmNode, ReceiveStatementGroupNode, SpecialArgumentListGroupNode, ChannelTypeBidirectionalNode, ChannelTypeSendOnlyNode, ChannelTypeReceiveOnlyNode, RuneLiteralPlainNode, RuneLiteralEscapedHexByteNode, RuneLiteralEscapedOctalByteNode, RuneLiteralEscapedLittleUNode, RuneLiteralEscapedBigUNode, RuneLiteralEscapedCharNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, PackageKeywordNode, ImportKeywordNode, DotPunctuationNode, LparenNode, RparenNode, ConstKeywordNode, VarKeywordNode, EqNode, FuncKeywordNode, LbrackNode, RbrackNode, DotDotDotNode, TypeKeywordNode, StarNode, StructKeywordNode, TildeNode, LbraceNode, RbraceNode, InterfaceKeywordNode, MapKeywordNode, SemiNode, LtDashNode, PlusPlusNode, DashDashNode, StarEqNode, SlashEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, AmpEqNode, AmpCaretEqNode, PlusEqNode, DashEqNode, PipeEqNode, CaretEqNode, ColonEqNode, ColonNode, FallthroughKeywordNode, BreakKeywordNode, ContinueKeywordNode, GotoKeywordNode, ReturnKeywordNode, GoKeywordNode, DeferKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, RangeKeywordNode, SwitchKeywordNode, CaseKeywordNode, DefaultKeywordNode, SelectKeywordNode, CommaNode, PlusNode, DashNode, BangNode, CaretNode, AmpNode, SlashNode, PercentNode, LtLtNode, GtGtNode, AmpCaretNode, PipeNode, EqEqNode, BangEqNode, LtNode, LtEqNode, GtNode, GtEqNode, AmpAmpNode, PipePipeNode, BquoteNode, DquoteNode, NullNode, ChanKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, TypeNode, SimpleTypeNode, ChannelTypeNode, StatementNode, SimpleStatementNode, ExpressionNode, IntLiteralNode, FloatLiteralNode, ImaginaryLiteralNode, RuneLiteralNode, FloatLiteralArm4Node, ImaginaryLiteralArm9Node, RuneLiteralEscapedNode, SourceFileElementsNodeSlot, SourceFileTopLevelDeclarationNodeSlot, ImportDeclarationContentNodeSlot, ImportSpecNameNodeSlot, ImportSpecModuleNodeSlot, ConstDeclarationContentNodeSlot, VarDeclarationContentNodeSlot, VarSpecContentNodeSlot, FunctionDeclarationReturnTypeNodeSlot, TypeDeclarationContentNodeSlot, GenericTypeTypeNodeSlot, StatementListContentNodeSlot, AssignmentStatementOperatorNodeSlot, IfStatementAlternativeNodeSlot, ForStatementContentNodeSlot, ExpressionSwitchStatementElementsNodeSlot, TypeSwitchStatementElementsNodeSlot, SelectStatementElementsNodeSlot, CommunicationCaseCommunicationNodeSlot, CallExpressionContentNodeSlot, TypeConversionExpressionTrailingCommaNodeSlot, CompositeLiteralTypeNodeSlot, LiteralElementContentNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InterpretedStringLiteralElementsNodeSlot, SourceFileArm1TerminatorNodeSlot, ParameterListElementsItemNodeSlot, TypeDeclarationElementsItemNodeSlot, InterfaceElemsItemNodeSlot, ArgumentListElementsItemNodeSlot, LiteralValueElementsItemNodeSlot, FieldDeclarationArmTypeNodeSlot, ReceiveStatementGroupOperatorNodeSlot, SourceFileNode, SourceFileTextNode, PackageClauseNode, ImportDeclarationNode, ImportSpecNode, DotNode, BlankIdentifierNode, ImportSpecListNode, ConstDeclarationNode, ConstSpecNode, VarDeclarationNode, VarSpecNode, VarSpecListNode, FunctionDeclarationNode, MethodDeclarationNode, TypeParameterListNode, TypeParameterDeclarationNode, ParameterListNode, ParameterDeclarationNode, VariadicParameterDeclarationNode, TypeAliasNode, TypeDeclarationNode, TypeSpecNode, ExpressionListNode, ParenthesizedTypeNode, GenericTypeNode, TypeArgumentsNode, PointerTypeNode, ArrayTypeNode, ImplicitLengthArrayTypeNode, SliceTypeNode, StructTypeNode, NegatedTypeNode, FieldDeclarationListNode, FieldDeclarationNode, InterfaceTypeNode, MethodElemNode, TypeElemNode, MapTypeNode, FunctionTypeNode, BlockNode, StatementListNode, EmptyStatementNode, ExpressionStatementNode, SendStatementNode, ReceiveStatementNode, IncStatementNode, DecStatementNode, AssignmentStatementNode, ShortVarDeclarationNode, LabeledStatementNode, EmptyLabeledStatementNode, FallthroughStatementNode, BreakStatementNode, ContinueStatementNode, GotoStatementNode, ReturnStatementNode, GoStatementNode, DeferStatementNode, IfStatementNode, ForStatementNode, ForClauseNode, RangeClauseNode, ExpressionSwitchStatementNode, ExpressionCaseNode, DefaultCaseNode, TypeSwitchStatementNode, TypeCaseNode, SelectStatementNode, CommunicationCaseNode, ParenthesizedExpressionNode, CallExpressionNode, VariadicArgumentNode, SpecialArgumentListNode, ArgumentListNode, SelectorExpressionNode, IndexExpressionNode, SliceExpressionNode, TypeAssertionExpressionNode, TypeConversionExpressionNode, TypeInstantiationExpressionNode, CompositeLiteralNode, LiteralValueNode, LiteralElementNode, KeyedElementNode, FuncLiteralNode, UnaryExpressionNode, BinaryExpressionNode, QualifiedTypeNode, IdentifierNode, RawStringLiteralNode, InterpretedStringLiteralNode, NilNode, TrueNode, FalseNode, IotaNode, RawStringLiteralContentNode, InterpretedStringLiteralContentNode, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, IntLiteralArm1Node, IntLiteralArm2Node, IntLiteralArm3Node, IntLiteralArm4Node, IntLiteralArm5Node, FloatLiteralArm1Node, FloatLiteralArm2Node, FloatLiteralArm3Node, FloatLiteralArm4Arm1Node, FloatLiteralArm4Arm2Node, FloatLiteralArm4Arm3Node, ImaginaryLiteralArm1Node, ImaginaryLiteralArm2Node, ImaginaryLiteralArm3Node, ImaginaryLiteralArm4Node, ImaginaryLiteralArm5Node, ImaginaryLiteralArm6Node, ImaginaryLiteralArm7Node, ImaginaryLiteralArm8Node, ImaginaryLiteralArm9Arm1Node, ImaginaryLiteralArm9Arm2Node, ImaginaryLiteralArm9Arm3Node, CommentArm1Node, CommentArm2Node, SourceFileArm1Node, SourceFileArm2Node, ImportSpecsNode, TypeParameterDeclarationsNode, ParameterListElementsNode, TypeDeclarationElementsNode, TypeElemsNode, FieldDeclarationsNode, InterfaceElemsNode, StatementsNode, CallExpressionArm1Node, CallExpressionArm2Node, ArgumentListElementsNode, TypesNode, LiteralValueElementsNode, ImportSpecListArmNode, ImportSpecListGroupNode, ConstDeclarationArmNode, ConstSpecGroupNode, VarSpecArmNode, TypeDeclarationGroupNode, TypeDeclarationArmNode, FieldDeclarationListGroupNode, FieldDeclarationArmNode, InterfaceTypeGroupNode, StatementListGroupNode, StatementListArmNode, ReceiveStatementGroupNode, SpecialArgumentListGroupNode, ChannelTypeBidirectionalNode, ChannelTypeSendOnlyNode, ChannelTypeReceiveOnlyNode, RuneLiteralPlainNode, RuneLiteralEscapedHexByteNode, RuneLiteralEscapedOctalByteNode, RuneLiteralEscapedLittleUNode, RuneLiteralEscapedBigUNode, RuneLiteralEscapedCharNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, PackageKeywordNode, ImportKeywordNode, DotPunctuationNode, LparenNode, RparenNode, ConstKeywordNode, VarKeywordNode, EqNode, FuncKeywordNode, LbrackNode, RbrackNode, DotDotDotNode, TypeKeywordNode, StarNode, StructKeywordNode, TildeNode, LbraceNode, RbraceNode, InterfaceKeywordNode, MapKeywordNode, SemiNode, LtDashNode, PlusPlusNode, DashDashNode, StarEqNode, SlashEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, AmpEqNode, AmpCaretEqNode, PlusEqNode, DashEqNode, PipeEqNode, CaretEqNode, ColonEqNode, ColonNode, FallthroughKeywordNode, BreakKeywordNode, ContinueKeywordNode, GotoKeywordNode, ReturnKeywordNode, GoKeywordNode, DeferKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, RangeKeywordNode, SwitchKeywordNode, CaseKeywordNode, DefaultKeywordNode, SelectKeywordNode, CommaNode, PlusNode, DashNode, BangNode, CaretNode, AmpNode, SlashNode, PercentNode, LtLtNode, GtGtNode, AmpCaretNode, PipeNode, EqEqNode, BangEqNode, LtNode, LtEqNode, GtNode, GtEqNode, AmpAmpNode, PipePipeNode, BquoteNode, DquoteNode, NullNode, ChanKeywordNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AmpAmpNode>() == 0, "AmpAmpNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -28897,11 +28897,11 @@ const _: () = assert!(::core::mem::size_of::<ImportSpecListGroupNode>() == 104, 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportSpecListNode>() == 120, "ImportSpecListNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ImportSpecModuleNodeSlot>() == 56, "ImportSpecModuleNodeSlot is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportSpecNameNodeSlot>() == 40, "ImportSpecNameNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportSpecNode>() == 120, "ImportSpecNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImportSpecPathNodeSlot>() == 56, "ImportSpecPathNodeSlot is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportSpecsNode>() == 48, "ImportSpecsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

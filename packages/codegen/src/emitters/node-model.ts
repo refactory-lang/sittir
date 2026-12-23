@@ -87,6 +87,7 @@ const WRITERS: Readonly<Record<string, Writer>> = {
 		if (unresolved.length > 0) throw new Error(`node model: enum '${node.kind}' has values no member resolves: ${unresolved.join(', ')}`);
 		return members.map(({ kind, text }) => ({ kind, text }));
 	}) as Writer,
+	minimum: ((minimum: 0 | 1 | 2) => (minimum === 2 ? minimum : undefined)) as Writer,
 	storageInfo: ((info: { readonly kind: string }) => info.kind) as Writer,
 	parseKind: ((ref: { readonly name: string }) => ref.name) as Writer,
 	canonical: ((canonical: string, value: { readonly value?: string }) => (canonical === value.value ? undefined : canonical)) as Writer,

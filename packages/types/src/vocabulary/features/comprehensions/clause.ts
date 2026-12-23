@@ -20,7 +20,7 @@ export namespace Clause {
 				| V.Literal.Any<G>
 				| V.Pattern.Any<G>
 			>[];
-			readonly target: Slot<G, K, 'target', V.Pattern.Any<G>>;
+			readonly target: Slot<G, K, 'target', V.Pattern.AnyWithExpression<G>>;
 		}
 		export interface If<G extends GrammarMap, K extends Under<'clause.comprehension.if'> = 'clause.comprehension.if'> extends SubKindOf<V.Clause.Comprehension<G, K>> {
 			// claimed by p

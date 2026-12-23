@@ -5,7 +5,7 @@ import { createEngine } from '@sittir/common';
 const py = await createEngine(python);
 const pyStrict = await createEngine(python, { api: 'strict' });
 const strict = pyStrict.build;
-const call = (name: string) => strict.call({ function: strict.identifier(name), arguments: strict.argumentList() });
+const call = (name: string) => strict.call({ callee: strict.identifier(name), arguments: strict.argumentList() });
 const statement = (expression: object) => strict.module(strict.simpleStatements(strict.expressionStatement(expression as never)));
 
 describe('a line continuation trailing an expression', () => {

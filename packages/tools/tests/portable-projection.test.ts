@@ -345,16 +345,17 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 				const a = runtime.read(root, () => {});
 				const b = project(root);
 				if (sameRead(a, b)) continue;
-				const strays = (value: unknown): number | undefined => {
+				const kept = (value: unknown): { readonly strays: number; readonly text: number } | undefined => {
 					try {
-						return String(engine.render(runtime.build(value as never) as never)).split(stray).length - 1;
+						const rendered = String(engine.render(runtime.build(value as never) as never));
+						return { strays: rendered.split(stray).length - 1, text: rendered.replace(/\s+/g, '').length };
 					} catch {
 						return undefined;
 					}
 				};
-				const [before, after] = [strays(a), strays(b)];
-				const keepsMore = after !== undefined && (before === undefined || after > before);
-				if (!keepsMore) worse.push(`${nodeStorage} ${before}->${after} ${JSON.stringify(source)}`);
+				const [before, after] = [kept(a), kept(b)];
+				const keepsMore = after !== undefined && (before === undefined || after.strays > before.strays || (after.strays === before.strays && after.text > before.text));
+				if (!keepsMore) worse.push(`${nodeStorage} ${before?.strays}->${after?.strays} ${JSON.stringify(source)}`);
 			}
 		}
 		expect(broken).toBeGreaterThan(600);

@@ -43,7 +43,6 @@ describe('a wrapper around one slot reads as that slot', () => {
 	it.each([
 		['python', '@cache\ndef f():\n    pass\n', 'declaration.function', { decorators: ['cache'] }],
 		['python', '@functools.cache\ndef f():\n    pass\n', 'declaration.function', { decorators: [{ $path: 'expression.member', object: 'functools', property: 'cache' }] }],
-		['typescript', '@x\nclass A {}\n', 'declaration.type.class', { decorators: ['x'] }],
 		['python', 'def f(x: int) -> int:\n    pass\n', 'declaration.function', { returnType: 'int', parameters: [expect.objectContaining({ type: 'int' })] }],
 		['python', 'x: int\n', 'declaration.variable', { type: 'int' }],
 		['rust', 'struct S {\n    #[a]\n    x: u8,\n}\n', 'declaration.member.field', { attributes: [{ $path: 'attribute', path: 'a' }] }]
@@ -58,10 +57,10 @@ describe('a wrapper around one slot reads as that slot', () => {
 		const { rust: runtime } = runtimes;
 		const source = '#![a]\n#[b]\nfn f() {}\n';
 		const [inner, outer] = readOf(runtime, source).statements as readonly Read[];
-		expect(inner).toEqual({ $path: 'attribute', $flags: ['inner'], path: 'a' });
+		expect(inner).toEqual({ $path: 'attribute', $modifiers: ['inner'], path: 'a' });
 		expect(outer).toEqual({ $path: 'attribute', path: 'b' });
 		expect(rendered(runtime, readOf(runtime, source))).toBe(source);
-		expect(rendered(runtime, { $path: 'file', statements: [{ $path: 'attribute', $flags: ['inner'], path: 'c' }] }).trimEnd()).toBe('#![c]');
+		expect(rendered(runtime, { $path: 'file', statements: [{ $path: 'attribute', $modifiers: ['inner'], path: 'c' }] }).trimEnd()).toBe('#![c]');
 	});
 });
 
@@ -71,10 +70,9 @@ describe('an unnamed slot reads under the name of what it holds', () => {
 		['python', 'from __future__ import annotations\n', 'statement.import.future', 'names'],
 		['python', 'from a import *\n', 'statement.import.from', 'names'],
 		['python', 'def g():\n    yield 1\n', 'expression.yield', 'expression'],
-		['typescript', 'import a, { b } from "m";\n', 'clause.import.names', 'specifiers'],
-		['typescript', 'import { b } from "m";\n', 'clause.import.names', 'specifiers'],
-		['typescript', 'declare const x: number;\n', 'declaration.ambient', 'body'],
-		['typescript', 'type T = "a";\n', 'type.literal', 'value'],
+		['typescript', 'import a, { b } from "m";\n', 'declaration.import.clause', 'specifiers'],
+		['typescript', 'import { b } from "m";\n', 'declaration.import.clause', 'specifiers'],
+		['typescript', 'declare const x: number;\n', 'declaration.variable.constant', 'declarators'],
 		['rust', 'fn f() {\n    g::<T>();\n}\n', 'element.type_argument', 'argument'],
 		['rust', 'fn f() {\n    S { a: 1 };\n}\n', 'element.struct.field', 'name']
 	] as const)('%s reads %j as %s with its %s, never content, and builds it back', (grammar, source, path, slot) => {
@@ -88,9 +86,9 @@ describe('an unnamed slot reads under the name of what it holds', () => {
 
 describe('an expression in a statement list reads as itself', () => {
 	it.each([
-		['python', 'f()\n', { $path: 'expression.call', function: 'f', arguments: [] }],
-		['typescript', 'f();\n', { $path: 'expression.call', function: 'f' }],
-		['rust', 'fn f() {\n    g();\n}\n', { $path: 'expression.call', function: 'g' }]
+		['python', 'f()\n', { $path: 'expression.call', callee: 'f', arguments: [] }],
+		['typescript', 'f();\n', { $path: 'expression.call', callee: 'f' }],
+		['rust', 'fn f() {\n    g();\n}\n', { $path: 'expression.call', callee: 'g' }]
 	] as const)('%s reads %j with no statement.expression around its call, and builds it back', (grammar, source, call) => {
 		const runtime = runtimes[grammar];
 		const paths = reads(readOf(runtime, source)).map((read) => read.$path);

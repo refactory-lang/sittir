@@ -69,8 +69,9 @@ vocabulary kind (`GrammarRoutes.vocabOf`): a form its own claim names by another
 members there, so the supertype's path gets none of them. Fold pinned claims into refinements, each pin
 named by the kind's converged member (a capture on the field renames it)
 rather than by the grammar's field; assign container captures to
-the kinds the element slot names directly; collapse a namespace's leaves when
-the namespace itself is admitted; and report inclusion cycles, the containers
+the kinds the element slot names directly; collapse the leaves of a host
+namespace or a sub-grammar (`HOST_NAMESPACES`, `SUB_GRAMMARS`) when the
+namespace itself is admitted; and report inclusion cycles, the containers
 whose captures have no direct target, the container slots no capture names,
 and the unmapped placeholders.
 
@@ -312,13 +313,13 @@ Whether a path relative to the vocabulary directory is a source the reader reads
 
 Every vocabulary source (`isVocabularySource`), as posix paths relative to the directory, in codepoint order. The reader, the bindings hash and the generated-output manifest all take the vocabulary from this one list, so the staleness stamp covers exactly what the reader reads.
 
-### `packages/codegen/src/bindings/vocabulary.ts::flagSegment`
+### `packages/codegen/src/bindings/vocabulary.ts::modifierSegment`
 
 Reads a claim path whose last segment is a flag of the path before it as that parent path and the flag: `declaration.member.method.static` claims `declaration.member.method` with its flag `static`. The segment is matched in snake case against the camel-case member name. A path whose last segment is a kind, a member that is data, or nothing the parent declares is no flag. A path that names a vocabulary kind and is also a flag of its parent is refused: one name names one thing.
 
-### `packages/codegen/src/bindings/vocabulary.ts::resolveFlags`
+### `packages/codegen/src/bindings/vocabulary.ts::resolveModifiers`
 
-The facts with their flags resolved against the vocabulary. Each flag claim (`flagSegment`) claims the parent path with its flag (`ClaimFact.flag`). Each named member whose name is a flag at a path its owner's claims carry, a claim on the owner or on a kind whose forms include it (`routes.ts::formsOf`), is marked a flag (`SlotFact.flag`): a rename capture is then routed as a fact rather than as the slot it captures (`routes.ts::flagRouteOf`), and every flag's route carries the mark (`SlotRoute.flag`), which the query flag table reads. A capture that is a flag at one of those paths and data at another is refused: one name names one thing. It also stamps `BindingFacts.flagsByPath`: a slot read under its own member name, with no capture, is a flag too when that name is a flag at a path the kind is read under, and its slot route carries the mark (`routes.ts::slotsOf`).
+The facts with their flags resolved against the vocabulary. Each flag claim (`modifierSegment`) claims the parent path with its flag (`ClaimFact.modifier`). Each named member whose name is a flag at a path its owner's claims carry, a claim on the owner or on a kind whose forms include it (`routes.ts::formsOf`), is marked a flag (`SlotFact.flag`): a rename capture is then routed as a fact rather than as the slot it captures (`routes.ts::flagRouteOf`), and every flag's route carries the mark (`SlotRoute.flag`), which the query flag table reads. A capture that is a flag at one of those paths and data at another is refused: one name names one thing. It also stamps `BindingFacts.flagsByPath`: a slot read under its own member name, with no capture, is a flag too when that name is a flag at a path the kind is read under, and its slot route carries the mark (`routes.ts::slotsOf`).
 
 ### `packages/codegen/src/bindings/pinned-vocabulary.ts::vocabularyDeclaredInProcess`
 
@@ -446,19 +447,15 @@ What the derivation realized and left: the claim and member totals, the aliases,
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::GrammarBindingsInput`
 
-The derivation's inputs: the `bindings.scm` path its diagnostics name (`file`), its binding facts in base names, its grammar evaluated without its grammar bindings (`base`, canonical), the rules of that layer as it evaluates them, before canonicalization (`layerRules`: the coordinates the patches are written in), each vocabulary path's members, the ones its interface declares and the ones it inherits (a member an interface inherits is its member), the namespaces the vocabulary shortens (`shortened`, which every bound name the derivation gives leaves out), the grammar's routes as `resolveRoutes` gives them over the model of the grammar compiled without its grammar bindings (`routes`: each claimed kind's member routes and each kind's vocabulary path, `vocabOf`), and that model (`model`), whose forms the claims refine through (`refineClaims`).
+The derivation's inputs: the `bindings.scm` path its diagnostics name (`file`), its binding facts in base names, its grammar evaluated without its grammar bindings (`base`, canonical), the rules of that layer as it evaluates them, before canonicalization (`layerRules`: the coordinates the patches are written in), each vocabulary path's members, the ones its interface declares and the ones it inherits (a member an interface inherits is its member), what every bound name the derivation gives reads (`naming`, a `BoundNaming`: the namespaces the vocabulary shortens and the sub-grammars' sub-namespaces), the grammar's routes as `resolveRoutes` gives them over the model of the grammar compiled without its grammar bindings (`routes`: each claimed kind's member routes and each kind's vocabulary path, `vocabOf`), and that model (`model`), whose forms the claims refine through (`refineClaims`).
 
 ### `packages/codegen/src/bindings/names.ts::boundKindName`
 
-The bound name of a vocabulary path: its segments reversed, subkind first, keeping hiddenness, with each segment whose path is one of the namespaces the vocabulary shortens left out (`Vocabulary::shortened`, `vocabularyShortened`). So `declaration.function` is `function_declaration`, a hidden kind's is `_function_declaration`, `declaration.member.method` is `method_declaration` since `declaration.member` is no kind and every name beneath it is unique within `declaration`, `expression.binary.shift.left` keeps `shift` since `left` is a slot of `expression.binary`, and `statement.loop.counted` keeps `loop`, a kind that `counted` refines. The last segment always stays. The one place the naming lives. Callers pass the base rule name's hiddenness by tree-sitter's own convention (`rule-patterns.ts::isParserHiddenName`): a bound name keeps the rule's hiddenness, so the rename never flips it. Parse-tree visibility is a different fact: the catalog stamps every supertype hidden, visible rule name or not.
+The bound name of a vocabulary path: its segments reversed, subkind first, keeping hiddenness, with each segment whose path is one of the namespaces the vocabulary shortens left out (`Vocabulary::shortened`, `vocabularyShortened`). So `declaration.function` is `function_declaration`, a hidden kind's is `_function_declaration`, `declaration.member.method` is `method_declaration` since `declaration.member` is no kind and every name beneath it is unique within `declaration`, `expression.binary.shift.left` keeps `shift` since `left` is a slot of `expression.binary`, and `statement.loop.counted` keeps `loop`, a kind that `counted` refines. The last segment always stays. A name that keeps a sub-grammar's sub-namespace (`Vocabulary::subNamespaces`, `vocabularySubNamespaces`) puts the sub-grammar before it, so the name ends `<sub-grammar>_<sub-namespace>`: `type.expression.binary.logical.or` is `or_type_expression`, and `type.expression` itself is `type_expression`. A name that keeps none ends in its namespace as any other does: `type.literal` is `literal_type`, since it holds no kind, `type.mapped.optional` is `optional_mapped_type`, since no top-level namespace is named `mapped`, and `pattern.expression.collection.tuple` is `tuple_pattern`, since `pattern.expression` is shortened. The one place the naming lives; what it reads from the vocabulary is a `BoundNaming`. Callers pass the base rule name's hiddenness by tree-sitter's own convention (`rule-patterns.ts::isParserHiddenName`): a bound name keeps the rule's hiddenness, so the rename never flips it. Parse-tree visibility is a different fact: the catalog stamps every supertype hidden, visible rule name or not.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::slotFieldName`
 
 A vocabulary member's field name: its camelCase name in snake case, so every slot a member reaches is named by the member.
-
-### `packages/codegen/src/bindings/grammar-bindings.ts::FieldRequest`
-
-A field edit the derivation asks bind for: a rename of an existing field or a wrap of an unfielded child.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::SINGLE`
 
@@ -529,11 +526,11 @@ batch narrows until it agrees with itself.
 Everything not turned into a grammar change is residue, with its cause.
 ```
 
-Leads: `deriveLeads` derives them from the same facts against the same grammar, and its `lead-refused` records come back beside the bindings as `diagnostics`, which the writer gates on. So does a `bound-name-collision` for each kind of the vocabulary whose bound name another kind has too (`boundNameCollisions` over the paths of `vocabSlots` and the input's `shortened`), which names both kinds and stops generation.
+Leads: `deriveLeads` derives them from the same facts against the same grammar, and its `lead-refused` records come back beside the bindings as `diagnostics`, which the writer gates on. So does a `bound-name-collision` for each kind of the vocabulary whose bound name another kind has too (`boundNameCollisions` over the paths of `vocabSlots` and the input's `naming`), which names both kinds and stops generation.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::sameShapeAs`
 
-The kinds one path names that the grammar bindings may merge under the path's name: the path's first kind and every further kind that supplies the same member names and has the same terminal/nonterminal class in the canonical predicted symbol catalog, where neither is read as a kind (a flag's kind). A terminal and a nonterminal cannot share a parser display union even when neither supplies portable members (Python's `escape_interpolation` and `escape_sequence`). A kind's members are its routed members (`GrammarBindingsInput.routedMembers`): its captures, renamed, and every other non-layout slot by its property name, so a slot no claim captures still tells two kinds apart (python's `assignment_typed` carries a `type` that `assignment_eq` lacks). A slot a kind's claims drop is still a slot the kind holds and counts by its property name: java's `method_invocation_arm` drops its `type_arguments`, which its call reads, and stays apart from `field_access`, which holds none. A member the form spells as one word (a `spelled` kind route that is no flag) supplies that word, not an open slot, so it counts with its kind: java's `qualified_super` spells `property` as `super` and stays apart from `field_access`, whose `property` is a slot, though both supply `object` and `property`. A form restricted to a context is a legitimate merge: python's `lambda_within_for_in_clause` supplies `lambda`'s `parameters` and `body`, and differs only in what its body admits. It is the other face of injectivity: two kinds share a vocabulary leaf only where a holder's flag or a member's absence tells them apart, and a kind told apart that way keeps its own grammar kind so the reader and the builder can tell it. Containment is no distinction: a container member admitting both kinds does not keep them apart.
+The kinds one path names that the grammar bindings may merge under the path's name: the path's first kind and every further kind that supplies the same member names and has the same terminal/nonterminal class in the canonical predicted symbol catalog, where neither is read as a kind (a flag's kind), and, when it is given the names the bound grammar gives the slots (the merge grouping; the grouping by name alone passes none), that agrees in shape with every kind already taken (`foldsInShape`), each in the path's order. A terminal and a nonterminal cannot share a parser display union even when neither supplies portable members (Python's `escape_interpolation` and `escape_sequence`). A kind's members are its routed members (`GrammarBindingsInput.routedMembers`): its captures, renamed, and every other non-layout slot by its property name, so a slot no claim captures still tells two kinds apart (python's `assignment_typed` carries a `type` that `assignment_eq` lacks). A slot a kind's claims drop is still a slot the kind holds and counts by its property name: java's `method_invocation_arm` drops its `type_arguments`, which its call reads, and stays apart from `field_access`, which holds none. A member the form spells as one word (a `spelled` kind route that is no flag) supplies that word, not an open slot, so it counts with its kind: java's `qualified_super` spells `property` as `super` and stays apart from `field_access`, whose `property` is a slot, though both supply `object` and `property`. A form restricted to a context is a legitimate merge: python's `lambda_within_for_in_clause` supplies `lambda`'s `parameters` and `body`, and differs only in what its body admits. It is the other face of injectivity: two kinds share a vocabulary leaf only where a holder's flag or a member's absence tells them apart, and a kind told apart that way keeps its own grammar kind so the reader and the builder can tell it. Containment is no distinction: a container member admitting both kinds does not keep them apart.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::grammarBindingsPatches`
 
@@ -577,9 +574,9 @@ The choices where a relaxed literal's display joins: for each rule, each choice 
 
 Whether a rule can produce a node shown as `display`: a symbol of that name, a named alias to it over content that admits the word, or a choice with an arm that does. It reads through precedence, through an optional in either form (`optionalContentOf`), since an optional produces what its content does, and through hidden rules, each entered once.
 
-### `packages/codegen/src/bindings/grammar-bindings.ts::differsInShape`
+### `packages/codegen/src/bindings/grammar-bindings.ts::foldsInShape`
 
-Whether two kinds differ in the shape `mergeDifference` checks, over each kind's `mergeShapeOf` read from the model of the grammar compiled without its bindings: each slot's requiredness and multiplicity, then the template layout, slot names erased in both. A kind with no merge shape (the model holds no template layout for it, as for a supertype, a leaf or a kind with no record) differs from every kind, because the compile's fold check sees such a kind with the grammar's bindings applied, where it can be a compound whose template the unbound model never shows (java's `decimal_floating_point_literal` and `hex_floating_point_literal` are supertypes unbound and compounds with different arms bound). `sameShapeAs` asks it when it groups kinds by shape, so the kinds it proposes to merge are ones the compile-time merge check accepts.
+Whether every pair of the given kinds agrees in the shape `foldDifference` checks, over each kind's `mergeShapeOf` read from the model of the grammar compiled without its bindings: each slot's name, requiredness and multiplicity, then the template layout, every slot under the name the bound grammar gives it, with the kinds each slot holds. A kind with no merge shape (the model holds no template layout for it, as for a supertype, a leaf or a kind with no record, or the derivation's edits split one of its slots) folds with no kind, because the compile's fold check sees such a kind with the grammar's bindings applied, where it can be a compound whose template the unbound model never shows (java's `decimal_floating_point_literal` and `hex_floating_point_literal` are supertypes unbound and compounds with different arms bound). `sameShapeAs` asks it of its group with each further kind added, so the kinds it proposes to merge agree pair by pair, as the compile-time merge check (`linkFold`) requires.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::mergesOf`
 
@@ -591,7 +588,27 @@ The family of a literal split: the contextual keywords of the slot the claim nam
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::mergeShapeOf`
 
-A kind's merge shape as the derivation compares it (`MergeShape`): its slots' requiredness and multiplicity with names erased, and its template layout with slot names erased (`withoutSlotNames`), both from the model record. Undefined when the record holds no template layout, so only compounds fold by shape. `differsInShape` compares two of them, and the residue for a path whose kinds stay apart says which reason holds.
+A kind's merge shape as the derivation compares it (`MergeShape`), from the model record: its slots' names, requiredness and multiplicity and its template layout, each slot under the name the bound grammar gives it (`boundName`: the field one of the derivation's own edits adds or renames it to, else its grammar field name; `withSlotNames` renames the layout), and the kinds each slot of the layout holds (`slotKindsInLayout`), its kinds as concrete kinds (`routes.ts::concreteKinds`) and its fixed tokens by quoted text. So two kinds whose lists sit in swapped slots differ, as the compile sees them, while python's `list_splat_pattern` and `splat_pattern_list`, holding `target` and `name` unbound, both compare as `pattern`, the field the derivation renames each to, and fold. The held kinds let the derivation agree with the compiler's fold check on a list one kind leads with its separator. Undefined when the record holds no template layout, so only compounds fold by shape, and when the derivation's edits split a slot (`splitSlotsOf`), whose bound fields no projection of names shows. `foldsInShape` compares a group of them, and the residue for a path whose kinds stay apart says which reason holds.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::fieldRequestsOf`
+
+The field edits the derivation makes from a grammar's named slot facts: the renames of grammar fields to their captures' names (`FieldRename`), the fields it adds over a child or token no field holds (`FieldWrap`), and the rows each slot or implicit route realizes, refusing through `left` every request that conflicts or cannot be applied (one child feeding several slots, two fields routing to one slot, an edit the grammar's rules refuse). It reads only the grammar's facts, model, routes and rules, nothing of the merges, so `deriveGrammarBindings` runs it before it groups kinds and compares their shapes under the names these edits give (`slotNamesOf`), and appends its residue where the edits are reported, after the kinds' rows.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::slotOfRequest`
+
+The model slot a field edit names: for a rename, the slot of the field it renames; for an added field, the first slot holding its token or child kind (`slotsHolding`); else the slot already carrying the edit's field name. Undefined when the owner's record holds none of them. An added field may change more than this one slot, which `splitSlotsOf` reads from every slot holding its child.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::slotNamesOf`
+
+Each model slot a set of field edits names (`slotOfRequest`), with the field name the edit gives it. Over the candidate edits it gives the accessor every slot would take, which keeps a flag's layer name where another storage already holds that accessor; over the edits `fieldRequestsOf` applies it gives the name the bound grammar gives each slot, under which `mergeShapeOf` compares kinds for a merge. A slot no edit names keeps its grammar field name.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::splitSlotsOf`
+
+The model slots the given field edits split: a slot two edits name, and, for an added field, every slot holding its child or token when more than one does, or the one that does when it holds more than that child or token. An added field wraps every unfielded occurrence of its child in the owner's rule, so a child standing alone in one slot and in a choice in another changes both (an implicit route wraps each member of a choice). The bound grammar holds such a slot as several fields, which no single name says, so `mergeShapeOf` gives its kind no merge shape and the derivation keeps that kind apart.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::slotsHolding`
+
+The owner's model slots that hold a field edit's target: by the slot's terminals for a token, by its kinds for a child kind, in record order.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::shownCopiesByKind`
 
@@ -1175,7 +1192,7 @@ The order read entries are tried in: a claim both placed (made below enclosing k
 
 ### `packages/codegen/src/bindings/routes.ts::testCount`
 
-The tests a read entry's claim states: its field literals, held tokens, child facts, predicates and placement steps. Among entries of one `specificity`, more tests go first, so a read classifies to the deepest kind: a claim whose tests include another's (a refinement that adds a child test, as `declaration.member.property.getter.public` adds the accessibility modifier to `declaration.member.property.getter`) has strictly more of them, and the count never puts it after the claim it refines. The count is a total order, where including is only partial: a comparator that asked "includes?" and otherwise fell back to file order would not be transitive. Inclusion never crosses classes, since an including claim keeps the other's placement and predicates. The count reads the claim's own facts, not the entry's derived pins and child tests, because a derived test the model guarantees drops out and would break the strict count. Two claims no node matches together (a single comparison against a chain, a method in a class body against one under a decorator) may swap by the count; neither order changes a read.
+The tests a read entry's claim states: its field literals, held tokens, child facts, predicates and placement steps. Among entries of one `specificity`, more tests go first, so a read classifies to the deepest kind: a claim whose tests include another's (a refinement that adds a child test, as `declaration.member.accessor.getter.public` adds the accessibility modifier to `declaration.member.accessor.getter`) has strictly more of them, and the count never puts it after the claim it refines. The count is a total order, where including is only partial: a comparator that asked "includes?" and otherwise fell back to file order would not be transitive. Inclusion never crosses classes, since an including claim keeps the other's placement and predicates. The count reads the claim's own facts, not the entry's derived pins and child tests, because a derived test the model guarantees drops out and would break the strict count. Two claims no node matches together (a single comparison against a chain, a method in a class body against one under a decorator) may swap by the count; neither order changes a read.
 
 ### `packages/codegen/src/bindings/routes.ts::guaranteedBy`
 
@@ -1229,7 +1246,7 @@ Resolves one grammar's routes. A claim on a kind reaches the kind and each of it
 
 ### `packages/codegen/src/bindings/routes.ts::refinedParent`
 
-The vocabulary kind of a kind whose top-level claims all refine: the parent path they share, so each refining claim sits under its own path's parent and none is promoted to name the kind. Claims under different parents, or a single-segment path with no parent, are refused with a diagnostic naming the paths, since nothing then says which vocabulary kind the kind reads as.
+The vocabulary kind of a kind whose top-level claims all refine: the parent path they share, so each refining claim sits under its own path's parent and none is promoted to name the kind. A claim that refines another of them doesn't count towards the parent: a metavariable's `.expression` and `.expression.edition_2021` sit at two depths under the one path `.type` shares with the first. Where every other claim refines one of them, that claim's path names the kind: each claim holds its own form, and none reads the others' form. Claims under different parents, or a single-segment path with no parent, are refused with a diagnostic naming the paths, since nothing then says which vocabulary kind the kind reads as.
 
 ### `packages/codegen/src/bindings/input.ts::module`
 
@@ -1251,6 +1268,10 @@ The kinds the typed reader produces for a node of `kind`: the kind, or its membe
 
 A kind `readKinds` produces for a claim, and whether the member's fixed text decided the claim's tests of its own text (`spelled`).
 
+### `packages/codegen/src/bindings/routes.ts::comparedText`
+
+The one text an `eq` predicate compares its capture with, or undefined for a predicate that compares two captures, takes several texts or uses another operator. A capture so compared always holds that text on the claim's nodes: `guaranteedBy` pins it where the capture is private (`_self`), and the typed portable module types a captured slot as it.
+
 ### `packages/codegen/src/bindings/routes.ts::comparesOwnText`
 
 Whether a predicate compares the claimed node's own text: an `eq` or `match` whose subject is the claimed node itself (`up` 0, no step down) and that compares it with one text. `readKinds` decides such a predicate on an enum member's fixed text, and the read test leaves it out where it did (`read-tests.ts::readTestOf`).
@@ -1261,7 +1282,7 @@ Whether a claim's tests of the node's own text admit `text`: each token equals i
 
 ### `packages/codegen/src/bindings/input.ts::slotModelOf`
 
-The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`, not hidden, not a clone), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than itself and the copies of a kind the fold has too, which the fold shows under its display as forms of that kind (`routes.ts::formsOf`), so a copy fold's source stays a concrete kind and a merge lists only the kinds it merges, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
+The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`, not hidden, not a clone), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than itself and the copies of a kind the fold has too, which the fold shows under its display as forms of that kind (`routes.ts::formsOf`), so such a copy's `shownAs` names its source though a merge gives both the merge's name, and a copy fold's source stays a concrete kind and a merge lists only the kinds it merges, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
 
 ### `packages/codegen/src/bindings/input.ts::renamedFromOf`
 
@@ -1407,7 +1428,7 @@ Every wildcard claim that lands on a list kind or a declared container, one line
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact`
 
-A vocabulary capture on a node: its path, its grammar kind (`_` for a wildcard), the field it sits under in its enclosing node (`null` for none), its predicates, whether it is top-level, the kinds enclosing it nearest first (`within`), the field literals and tokens it pins, the conditions its pattern states on the nodes below the claimed node (`children`, `ChildFact`), the flag of its path it sets when its last segment is one (`flag`, `vocabulary.ts::flagSegment`), and, when its pattern restricts the claimed node in a way `match` can say, that restriction as a match tree (`match`, `pinned-reader.ts::matchOf`): the fact the lead derivation joins a narrowed kind to, to name its variant. A wildcard claim's kinds are read from its enclosing kind and field (`routes.ts::admittedKinds`).
+A vocabulary capture on a node: its path, its grammar kind (`_` for a wildcard), the field it sits under in its enclosing node (`null` for none), its predicates, whether it is top-level, the kinds enclosing it nearest first (`within`), the field literals and tokens it pins, the conditions its pattern states on the nodes below the claimed node (`children`, `ChildFact`), the flag of its path it sets when its last segment is one (`modifier`, `vocabulary.ts::modifierSegment`), and, when its pattern restricts the claimed node in a way `match` can say, that restriction as a match tree (`match`, `pinned-reader.ts::matchOf`): the fact the lead derivation joins a narrowed kind to, to name its variant. A wildcard claim's kinds are read from its enclosing kind and field (`routes.ts::admittedKinds`).
 
 ### `packages/codegen/src/bindings/facts.ts::ChildFact`
 
@@ -1900,7 +1921,7 @@ A table mapping each synonym to its canonical name.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::Vocabulary`
 
-The vocabulary the bindings read claims against. Its `namespaces` (`vocabularyNamespaces` of its kind paths) and the ones a bound name leaves out (`shortened`, `vocabularyShortened` of its kind paths and their members) are computed once when it is read and are the same in every composition's view, since a kind's bound name never depends on a language's composition.
+The vocabulary the bindings read claims against. Its `namespaces` (`vocabularyNamespaces` of its kind paths), the ones a bound name leaves out (`shortened`, `vocabularyShortened` of its kind paths and their members) and the sub-grammars' sub-namespaces a bound name puts after its sub-grammar (`subNamespaces`, `vocabularySubNamespaces` of its kind paths) are computed once when it is read and are the same in every composition's view, since a kind's bound name never depends on a language's composition.
 
 `aliases` lists the aliases of the view: all of them in the whole vocabulary, and in a composition's view the base's and those its features own.
 
@@ -1932,7 +1953,7 @@ The synonyms the vocabulary source declares.
 
 Whether a vocabulary path carries a text-valued `$value`: the path is a kind that is not itself a text kind, and its `$value` member is marked text. Callers share this one test for text-valued paths.
 
-### `packages/codegen/src/bindings/vocabulary.ts::declaredFlags`
+### `packages/codegen/src/bindings/vocabulary.ts::declaredModifiers`
 
 The flags a path declares in the vocabulary: its slots typed as a flag, or none when the vocabulary has no such kind. It is the one derivation of a path's declared flags: the flag paths, the portable emitter's input, the build table's `PortableBuildPath.flags` and the feature guard all read it. The build table carries it whether or not an arm builds the flag, so a refused key can say it is a flag of the path.
 
@@ -1950,7 +1971,7 @@ Two vocabulary kinds that bind to one name: the `name`, the `kind` the refusal i
 
 ### `packages/codegen/src/bindings/vocabulary.ts::boundNameCollisions`
 
-The kinds of the whole vocabulary whose bound name another kind has too, by the names `boundKindName` gives with the namespaces the vocabulary shortens (`vocabularyShortened`). A kind's name must never depend on a language's composition, so the check spans every kind, not one grammar's. A collision is on a kind whose name was shortened: a shortened name may not take one another kind already has, and the other kind keeps it. Where no kind sharing a name was shortened, each one after the first by code point is refused. `deriveGrammarBindings` turns each into a `bound-name-collision` diagnostic that stops generation.
+The kinds of the whole vocabulary whose bound name another kind has too, by the names `boundKindName` gives with what the vocabulary's names read (`BoundNaming`). A kind's name must never depend on a language's composition, so the check spans every kind, not one grammar's. A collision is on a kind whose name was shortened: a shortened name may not take one another kind already has, and the other kind keeps it. Where no kind sharing a name was shortened, each one after the first by code point is refused. `deriveGrammarBindings` turns each into a `bound-name-collision` diagnostic that stops generation.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::vocabularyNamespaces`
 
@@ -1984,7 +2005,7 @@ One capture of a container: the capture, its camel-cased name, the slot it reads
 
 The container capture the member was made from.
 
-### `packages/codegen/src/bindings/routes.ts::ContainerSlot::flag`
+### `packages/codegen/src/bindings/routes.ts::ContainerSlot::modifier`
 
 Whether the member is a flag: the capture has a token, or its name is a flag at every target that carries it.
 
@@ -2072,7 +2093,7 @@ The routes a read entry offers: its member routes, followed by its value route w
 
 The field name `$value` under which a read entry keeps its own value, beside its members. `entryRoutes` appends the value route under this name after the member routes.
 
-### `packages/codegen/src/bindings/vocabulary-paths.ts::vocabularyFlagPaths`
+### `packages/codegen/src/bindings/vocabulary-paths.ts::vocabularyModifierPaths`
 
 The flag paths of a vocabulary: each path with its segment and flag.
 
@@ -2222,7 +2243,7 @@ What `heldStepsDown` gives for a site it holds: `held`, one list of held steps p
 
 ### `packages/codegen/src/bindings/routes.ts::ReadGuards`
 
-The tests a read entry holds because it inherits another claim's route: a route to the items after a tested first item is only sound where that item's test holds. They are kept beside the entry's own claim, which flag planning reads without them.
+The tests a read entry holds because it inherits another claim's route: a route to the items after a tested first item is only sound where that item's test holds. They are kept beside the entry's own claim, and a modifier is tested without them, whether its own node or its container spells it: `@staticmethod @override def f()` sets `override` though its first parameter is no `self`.
 
 ### `packages/codegen/src/bindings/routes.ts::guardedOf`
 
@@ -2311,6 +2332,22 @@ What the aliases at or beneath a path reach: their targets and, through those, t
 ### `packages/codegen/src/bindings/vocabulary.ts::ANY_WITH`
 
 The prefix of a shared union's name (`V.Expression.AnyWithLet`). The vocabulary reader marks a type alias so named as `shared`, and the augmentation exports a feature's beside its namespace's `Any`.
+
+### `packages/codegen/src/bindings/vocabulary.ts::BoundNaming`
+
+What a bound name reads from the vocabulary (`boundKindName`): the namespaces it leaves out (`Vocabulary::shortened`) and the sub-grammars' sub-namespaces it puts after their sub-grammar (`Vocabulary::subNamespaces`). Both are the whole vocabulary's, stamped once when it is read, so a caller holding the vocabulary passes it as is; the derivation's steps carry only the pair (`GrammarBindingsInput::naming`, `deriveLeads`, `readsByKind`, `bindFacts`, `projectLeadFacts`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::vocabularySubNamespaces`
+
+The sub-namespaces among a set of kind paths: each two-segment prefix whose root is a sub-grammar (`SUB_GRAMMARS`) and whose second segment is a top-level namespace of the set, when a kind lies beneath it. So `type.expression` is one, since the vocabulary has an `expression` namespace and kinds beneath `type.expression`; `type.literal` is none, since it holds no kind, and `type.mapped` is none, since no top-level namespace is named `mapped`. The test reads the kinds and nothing else, with no list of levels. `readVocabulary` stamps the set once over every kind (`Vocabulary::subNamespaces`), so a bound name never depends on a language's composition; `boundKindName` puts the sub-grammar before a sub-namespace the name keeps.
+
+### `packages/codegen/src/bindings/vocabulary.ts::SUB_GRAMMARS`
+
+The vocabulary's sub-grammars, `type`, `pattern` and `macro`: the top-level namespaces whose kinds form a language of their own inside the host's, with namespaces that mirror the host's. A bound name beneath one puts it before the sub-namespace the name keeps (`vocabularySubNamespaces`, `boundKindName`). The vocabulary check reads a path's level from its root, and lets an alias end in another word than its target when both sit beneath one sub-grammar (`plan.ts::levelOf`, `plan.ts::aliasIssues`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::HOST_NAMESPACES`
+
+The host language's top-level namespaces, `declaration`, `expression` and `statement`: the value language the sub-grammars (`SUB_GRAMMARS`) sit inside. The derivation collapses a slot's kinds beneath one of these or a sub-grammar when the namespace itself is admitted (`derive.ts::derive`), and the vocabulary check reads a path rooted at one as the host's level (`plan.ts::levelOf`).
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitCode`
 

@@ -20,9 +20,9 @@ const typeAt = (map: string, path: string, slot: string): string => {
 const armsAt = (map: string, path: string, slot: string): readonly string[] => typeAt(map, path, slot).split(' | ');
 
 const flagsAt = (map: string, path: string): string => {
-	const block = map.slice(map.indexOf('\treadonly flags: {\n'));
+	const block = map.slice(map.indexOf('\treadonly modifiers: {\n'));
 	const line = block.split('\n').find((candidate) => candidate.startsWith(`\t\treadonly "${path}": `));
-	if (line === undefined) throw new Error(`no flags at ${path}`);
+	if (line === undefined) throw new Error(`no modifiers at ${path}`);
 	return line.slice(`\t\treadonly "${path}": `.length, -1);
 };
 
@@ -34,11 +34,11 @@ describe('emitGrammarMap, rust', () => {
 		({ map, fits } = await typedOf('rust'));
 	}, SHARED_HOOK_MS);
 
-	it("types a flag a container's own token sets on what it holds: an inner attribute item sets inner on its attribute", () => {
+	it("types a modifier a container's own token sets on what it holds: an inner attribute item sets inner on its attribute", () => {
 		expect(flagsAt(map, 'attribute')).toBe('"inner"');
 	});
 
-	it('types a flag a container sets only on the element kind its line names: an expression statement terminates a macro call, not a call', () => {
+	it('types a modifier a container sets only on the element kind its line names: an expression statement terminates a macro call, not a call', () => {
 		expect(flagsAt(map, 'expression.call.macro')).toBe('"terminated"');
 		expect(flagsAt(map, 'expression.call')).toBe('never');
 	});
@@ -67,9 +67,9 @@ describe('emitGrammarMap, rust', () => {
 	});
 
 	it('overrides a slot holding a supertype with the paths its subtypes read as, never the supertype path no node reads as', () => {
-		const input = armsAt(map, 'attribute', 'input');
-		expect(input).toContain('V.Read<RustMap, "element.macro.token_tree.delimited.paren">');
-		expect(input).not.toContain('V.Read<RustMap, "element.macro.token_tree.delimited">');
+		const tokens = armsAt(map, 'attribute', 'tokens');
+		expect(tokens).toContain('V.Read<RustMap, "macro.group.paren">');
+		expect(tokens).not.toContain('V.Read<RustMap, "macro.group">');
 	});
 
 	it('overrides only a path the grammar reads, and holds a family by the slots it holds', () => {
@@ -79,21 +79,6 @@ describe('emitGrammarMap, rust', () => {
 		expect(elements.some((arm) => arm.includes('"literal.string.bytes'))).toBe(false);
 	});
 
-	it('registers the unclaimed kinds a read seat holds as their low-level nodes, and admits them by name', () => {
-		expect(armsAt(map, 'declaration.extension', 'traitClause')).toEqual([
-			'V.Unmapped<"rust:impl_item_negative_clause">',
-			'V.Unmapped<"rust:impl_item_positive_clause">'
-		]);
-		const registry = map.slice(map.indexOf('declare module "@sittir/types/vocabulary" {'));
-		expect(registry.trimEnd().split('\n')).toEqual([
-			'declare module "@sittir/types/vocabulary" {',
-			'\tinterface UnmappedKinds {',
-			'\t\treadonly "rust:impl_item_negative_clause": T.ImplItemNegativeClause.Parsed;',
-			'\t\treadonly "rust:impl_item_positive_clause": T.ImplItemPositiveClause.Parsed;',
-			'\t}',
-			'}'
-		]);
-	});
 });
 
 describe('emitGrammarMap, python', () => {
@@ -121,7 +106,7 @@ describe('emitGrammarMap, python', () => {
 	});
 
 	it('overrides a slot the grammar never reads at a path as never', () => {
-		expect(armsAt(map, 'expression.interpolation.conversion', 'formatSpecifier')).toEqual(['never']);
+		expect(armsAt(map, 'expression.interpolation.conversion', 'formatSpec')).toEqual(['never']);
 	});
 
 	it('reads a capture by the kind its pattern pins, not by the whole slot it sits in', () => {
@@ -148,7 +133,7 @@ describe('emitGrammarMap, python', () => {
 	it('narrows a slot a form tests by kind to the reads of those kinds', () => {
 		const forms = typeAt(map, 'identifier.qualified', '$forms');
 		expect(forms).toContain('V.Form<"name", never, { readonly qualifier?: V.Read<PythonMap, "identifier.qualified"> }>');
-		expect(forms).toMatch(/V\.Form<"name", never, \{ readonly qualifier: V\.Read<PythonMap, "expression\./);
+		expect(forms).toContain('V.Form<"name", never, { readonly qualifier: V.Read<PythonMap, "identifier.qualified"> | V.Read<PythonMap, "type.expression.instantiation"> |');
 		expect(forms).not.toContain('V.Read<PythonMap, "type">');
 	});
 
@@ -156,17 +141,19 @@ describe('emitGrammarMap, python', () => {
 		expect(entryOf(map, 'statement.block') ?? '').not.toContain('$forms');
 	});
 
-	it("names each path's nodes by the kinds that read as that path, never a subpath's, and its flags from what its build arms set", () => {
+	it("names each path's nodes by the kinds that read as that path, never a subpath's, and its modifiers from what its build arms set", () => {
 		const nodes = map.slice(map.indexOf('\treadonly nodes: V.NodesOf<{\n'), map.indexOf('\n\t}, T.BoundByKindId, T.ParsedByKindId>;\n'));
 		expect(nodes).toContain('\t\treadonly "identifier": TSKindId.Identifier;');
 		expect(nodes).toContain('\t\treadonly "identifier.qualified": TSKindId.DottedName | TSKindId.MemberType;');
-		const flags = map.slice(map.indexOf('\treadonly flags: {\n'), map.indexOf('\n\t};\n}', map.indexOf('\treadonly flags: {\n')));
-		expect(flags).toContain('\t\treadonly "declaration.member.property.getter": "async" | "override";');
+		const flags = map.slice(map.indexOf('\treadonly modifiers: {\n'), map.indexOf('\n\t};\n}', map.indexOf('\treadonly modifiers: {\n')));
+		expect(flags).toContain('\t\treadonly "declaration.member.accessor.getter": "async" | "override";');
 		expect(flags).toContain('\t\treadonly "declaration.constant": never;');
 	});
 
-	it("types a slot no claim's level declares by what its routes read: a constant's value admits the node no path claims", () => {
-		expect(armsAt(map, 'declaration.constant', 'value')).toContain('V.Unmapped<"python:as_pattern">');
+	it("types a slot no claim's level declares by what its routes read: a constant's value admits the reads of its routes, and no node outside a path", () => {
+		const value = armsAt(map, 'declaration.constant', 'value');
+		expect(value).toContain('V.Read<PythonMap, "declaration.variable">');
+		expect(value.filter((arm) => arm.startsWith('V.Unmapped'))).toEqual([]);
 		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier">']);
 	});
 
@@ -183,6 +170,19 @@ describe('emitGrammarMap, typescript', () => {
 	beforeAll(async () => {
 		map = await mapOf('typescript');
 	}, SHARED_HOOK_MS);
+
+	it('registers the unclaimed kinds a read seat holds as their low-level nodes, and admits them by name', () => {
+		expect(armsAt(map, 'clause.extends', 'types')).toEqual(['V.Unmapped<"typescript:extends_clause_single">']);
+		const registry = map.slice(map.indexOf('declare module "@sittir/types/vocabulary" {'));
+		expect(registry.trimEnd().split('\n')).toEqual([
+			'declare module "@sittir/types/vocabulary" {',
+			'\tinterface UnmappedKinds {',
+			'\t\treadonly "typescript:extends_clause_single": T.ExtendsClauseSingle.Parsed;',
+			'\t\treadonly "typescript:type_query_subscript_expression": T.TypeQuerySubscriptExpression.Parsed;',
+			'\t}',
+			'}'
+		]);
+	});
 
 	it('overrides no slot of a path the vocabulary declares as text', () => {
 		expect(entryOf(map, 'expression.call.import')?.split('\n').slice(1)).toEqual(['\t\t\treadonly $text: PortableTexts["expression.call.import"];']);

@@ -79,8 +79,9 @@ export function errorNodesOf(root: TS.Node): readonly TS.Node[] {
 	const errors: TS.Node[] = [];
 	const pending = [root];
 	for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
-		if (node.isError || node.isMissing) errors.push(node);
-		if (node.hasError) for (const child of node.children) if (child !== null) pending.push(child);
+		const within = node.hasError ? node.children.filter((child) => child !== null && (child.hasError || child.isMissing)) : [];
+		if (node.isError || node.isMissing || (node.hasError && within.length === 0)) errors.push(node);
+		pending.push(...within);
 	}
 	return errors;
 }

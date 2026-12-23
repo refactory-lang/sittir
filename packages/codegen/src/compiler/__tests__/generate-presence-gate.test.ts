@@ -10,7 +10,7 @@ const withoutFlag = (input: GrammarInput): GrammarInput => ({
 	...input,
 	bindings: {
 		...input.bindings,
-		flagsByPath: new Map([...(input.bindings.flagsByPath ?? new Map<string, ReadonlySet<string>>())].map(([path, flags]) => [path, new Set([...flags].filter((flag) => flag !== UNFLAGGED))]))
+		modifiersByPath: new Map([...(input.bindings.modifiersByPath ?? new Map<string, ReadonlySet<string>>())].map(([path, flags]) => [path, new Set([...flags].filter((flag) => flag !== UNFLAGGED))]))
 	}
 });
 
@@ -31,7 +31,7 @@ const failureOf = (allowDiagnostics?: ReadonlySet<string>): Promise<unknown> =>
 		(error: unknown) => error
 	);
 
-describe('generate on a presence slot routed as a slot, not a flag', () => {
+describe('generate on a presence slot routed as a slot, not a modifier', () => {
 	it('halts, naming the slot', async () => {
 		const failure = await failureOf();
 		expect(failure).toBeInstanceOf(GrammarDiagnosticError);
