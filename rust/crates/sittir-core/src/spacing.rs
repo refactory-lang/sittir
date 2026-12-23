@@ -885,22 +885,28 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// dedent between the newline and a closing delimiter puts the delimiter
     /// at the outer depth and blank lines carry no trailing spaces. While a
     /// trailing run defers, the indentation is written into the run as text,
-    /// which the writer writes later (`write_deferred`). A template's tight
-    /// gap takes no indentation, and neither does text that takes no layout
-    /// before it (`leaf_edges`): the newline before it is content, as in a
-    /// string over several lines.
+    /// which the writer writes later (`write_deferred`). Text joined to the
+    /// text before it (`joins_text`) pays none.
     fn pay_indent(&mut self, first: char) {
         if first == '\n' {
             return;
         }
-        let refused = self.leaf_lexed || self.flushed_template == Some(LayoutKinds::TIGHT);
-        if !std::mem::take(&mut self.indent_pending) || refused {
+        if !std::mem::take(&mut self.indent_pending) || self.joins_text() {
             return;
         }
         self.line_depth = self.levels();
         if let Some(last) = self.emit_indent(self.line_depth) {
             self.last = Some(last);
         }
+    }
+
+    /// Whether the text about to be written is joined to the text before it:
+    /// a template's tight gap lies between the two, or the text takes no
+    /// layout before it (`leaf_edges`). A line break before such a text is
+    /// content, and so is one it ends in: neither starts an indented line, as
+    /// in a string over several lines.
+    fn joins_text(&self) -> bool {
+        self.leaf_lexed || self.flushed_template == Some(LayoutKinds::TIGHT)
     }
 
     /// The last character of the current line's indentation: its unit's,
@@ -1133,13 +1139,6 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         matches!(self.last, None | Some('\n'))
     }
 
-    /// Whether a gap of `pick` asks for nothing but the line break the output
-    /// already ended with. A gap that asks for more is held whole, since
-    /// `flush_seam` counts that break toward it, once.
-    fn line_already_ended(&self, pick: LayoutKinds) -> bool {
-        self.at_line_start() && pick.breaks() && pick.without_first_break().is_empty()
-    }
-
     /// Where written text goes: the output, or the buffer of a deferred run.
     fn emit(&mut self, s: &[u8]) {
         match self.deferring.as_mut() {
@@ -1268,7 +1267,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             return;
         }
         if let Some(DeferredRun { end: Some((strength, payload, entry)), line_end, .. }) = last {
-            if payload.pick != LayoutKinds::NONE && payload.pick != LayoutKinds::TIGHT && !self.line_already_ended(payload.pick) {
+            if payload.pick != LayoutKinds::NONE && payload.pick != LayoutKinds::TIGHT {
                 if self.merge_payload(payload, strength, false) && entry {
                     self.seam_token = Some(SeamToken::Whitespace);
                 }
@@ -1731,13 +1730,11 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         if std::mem::take(&mut self.indent_lazy) && seam_held {
             self.indent_pending = true;
         }
-        let armed_before = self.indent_pending;
         self.join_at = join;
         self.write_text(s);
         self.join_at = crate::render::JoinArm::NONE;
-        if self.leaf_lexed {
-            self.indent_lazy = self.indent_pending && s.last() == Some(&b'\n');
-            self.indent_pending = armed_before && s.first() == Some(&b'\n');
+        if self.joins_text() {
+            self.indent_lazy = std::mem::take(&mut self.indent_pending) && s.last() == Some(&b'\n');
         }
         self.leaf_leading = None;
         self.flushed_template = None;
@@ -2233,12 +2230,6 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     fn hold_line_end(&mut self, hold: crate::render::LineHold) {
-        if self.at_line_start() {
-            if self.seam.is_some() && self.line_already_ended(self.seam_pick) {
-                self.clear_payload();
-            }
-            return;
-        }
         if !self.held_breaks() {
             self.merge_seam_with(LayoutKinds::NEWLINE, SeamStrength::Trivia);
         }
@@ -2286,9 +2277,6 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     fn restore_seam(&mut self, held: crate::render::HeldSeam) {
-        if self.line_already_ended(held.pick) {
-            return;
-        }
         let held_breaks = held.pick.breaks();
         if crate::render::RenderSink::pending_break(self) && held_breaks {
             let rank = held.pick.rank();
@@ -2868,6 +2856,109 @@ mod sink_tests {
             "{\n  a\n  c\nb\n}",
             "nor after a line break its template requires"
         );
+    }
+
+    /// A way a comment's line end reaches the writer, by its name.
+    type Way<'w> = (&'w str, &'w dyn Fn(&mut SpacingWriter<'_>));
+
+    #[test]
+    fn what_follows_a_comment_that_ended_its_line_is_indented_across_a_tight_gap() {
+        use crate::layout_kinds::LayoutKinds as K;
+        use crate::render::RenderSink;
+        let block = |comment: &dyn Fn(&mut SpacingWriter<'_>)| {
+            run(|w| {
+                w.text("{").unwrap();
+                w.indent();
+                w.seam(K::NEWLINE);
+                w.text("a").unwrap();
+                comment(w);
+                w.seam(K::TIGHT);
+                w.text("b").unwrap();
+                w.dedent(K::NEWLINE);
+                w.text("}").unwrap();
+            })
+        };
+        let held = crate::render::LineHold::Terminated;
+        let ways: [Way<'_>; 5] = [
+            ("its line end alone", &|w| {
+                w.text(" /// c\n").unwrap();
+                w.hold_line_end(held);
+            }),
+            ("a line break its edge asked for", &|w| {
+                w.text(" /// c\n").unwrap();
+                w.seam(K::NEWLINE);
+                w.hold_line_end(held);
+            }),
+            ("a gap set aside and put back", &|w| {
+                w.text(" /// c\n").unwrap();
+                w.trivia_seam(K::NEWLINE);
+                let gap = w.take_seam().unwrap();
+                w.restore_seam(gap);
+            }),
+            ("a trailing run's line end", &|w| {
+                w.defer_trailing(&mut |w| {
+                    w.text("/// c\n")?;
+                    w.hold_line_end(held);
+                    Ok(())
+                })
+                .unwrap();
+                w.seat_trailing().unwrap();
+            }),
+            ("a trailing run's gap", &|w| {
+                w.defer_trailing(&mut |w| {
+                    w.text("/// c\n")?;
+                    w.trivia_seam(K::NEWLINE);
+                    Ok(())
+                })
+                .unwrap();
+                w.seat_trailing().unwrap();
+            }),
+        ];
+        let written = ways.map(|(way, comment)| (way, block(comment)));
+        assert_eq!(written, ways.map(|(way, _)| (way, "{\n  a /// c\n  b\n}".to_owned())));
+    }
+
+    #[test]
+    fn a_line_break_a_joined_text_ends_in_starts_an_indented_line_only_when_its_gap_asks() {
+        use crate::layout_kinds::LayoutKinds as K;
+        let after_an_escape = |gap: Option<K>| {
+            run(|w| {
+                w.text("{").unwrap();
+                w.indent();
+                w.seam(K::NEWLINE);
+                w.text("\"\\").unwrap();
+                w.seam(K::TIGHT);
+                w.text("\n").unwrap();
+                if let Some(gap) = gap {
+                    w.seam(gap);
+                }
+                w.text("b").unwrap();
+                w.dedent(K::NEWLINE);
+                w.text("}").unwrap();
+            })
+        };
+        assert_eq!(after_an_escape(None), "{\n  \"\\\nb\n}");
+        assert_eq!(after_an_escape(Some(K::TIGHT)), "{\n  \"\\\nb\n}");
+        assert_eq!(after_an_escape(Some(K::NEWLINE)), "{\n  \"\\\n  b\n}");
+        assert_eq!(after_an_escape(Some(K::BLANKLINE)), "{\n  \"\\\n\n  b\n}");
+    }
+
+    #[test]
+    fn a_joined_text_that_opens_with_a_line_break_leaves_no_indentation_to_pay() {
+        use crate::layout_kinds::LayoutKinds as K;
+        let opened = |first: &str| {
+            run(|w| {
+                w.indent();
+                w.text("(").unwrap();
+                w.seam(K::NEWLINE);
+                w.leaf_edges(K::TIGHT, K::ALL);
+                w.text(first).unwrap();
+                w.text(")").unwrap();
+                w.dedent(K::NONE);
+            })
+        };
+        assert_eq!(opened("\n"), "(\n\n)");
+        assert_eq!(opened("\na"), "(\n\na)");
     }
 
     #[test]

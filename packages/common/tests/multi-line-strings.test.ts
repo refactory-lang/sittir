@@ -22,8 +22,8 @@ interface Language {
 interface StringCase extends Language {
 	kind: string;
 	slot: string;
-	/** The list slot of a piece that has pieces of its own; they are set again too. */
-	inner?: string;
+	/** The slots inside a piece whose contents are set again too, outermost first: a piece built this way is written part by part. */
+	inside?: string[];
 	/** The literals, each with a line break at the end of one of its pieces. */
 	literals: string[];
 }
@@ -61,25 +61,35 @@ const JAVA: Language = {
 
 const STRINGS: Record<string, StringCase> = {
 	'a python string': { ...PYTHON, kind: 'String', slot: 'contents', literals: ['"""\na\n"""', '"a \\\nb"', '"""a\\\n\\x41"""', 'f"""a\n{x}\nb"""', 'f"""{x}\n{y}"""', 'f"""\n{x}\n"""', 'f"""a\n{{b}}\n"""'] },
-	'a python string, its content set again too': { ...PYTHON, kind: 'String', slot: 'contents', inner: 'elements', literals: ['"a \\\nb"', '"""a\\\n\\x41"""', '"""\na\n"""', 'f"""a\n{{b}}\n"""'] },
+	'a python string, its content set again too': { ...PYTHON, kind: 'String', slot: 'contents', inside: ['elements'], literals: ['"a \\\nb"', '"""a\\\n\\x41"""', '"""\na\n"""', 'f"""a\n{{b}}\n"""'] },
+	'a python string, its escapes set again too': { ...PYTHON, kind: 'String', slot: 'contents', inside: ['elements', 'content'], literals: ['"a \\\nb"', '"a\\\n"', '"\\\n\\\n"'] },
 	'a typescript string in double quotes': { ...TYPESCRIPT, kind: 'StringDouble', slot: 'elements', literals: ['"a \\\nb"', '"a\\\n\\n"', '"a\\\n"'] },
+	'a typescript string, its escapes set again too': { ...TYPESCRIPT, kind: 'StringDouble', slot: 'elements', inside: ['content'], literals: ['"a \\\nb"', '"a\\\n"', '"\\\n\\\n"'] },
 	'a typescript string in single quotes': { ...TYPESCRIPT, kind: 'StringSingle', slot: 'elements', literals: ["'a \\\n\\\nb'"] },
 	'a typescript template': { ...TYPESCRIPT, kind: 'TemplateString', slot: 'elements', literals: ['`a\n${x}\nb`', '`a\\\nb`', '`a\\\n${x}`', '`${x}\n`'] },
 	'a rust string': { ...RUST, kind: 'StringLiteral', slot: 'elements', literals: ['"a\n"', '"a \\\n   b"', '"a\n\\n"', '"a \\\n\\n"', '"\\\n"'] },
+	'a rust string, its escapes set again too': { ...RUST, kind: 'StringLiteral', slot: 'elements', inside: ['content'], literals: ['"a \\\n\\n"', '"\\\n"'] },
 	'a c# verbatim string': { ...CSHARP, kind: 'VerbatimStringLiteral', slot: 'content', literals: ['@"a\n"', '@"\n"'] },
 	'a c# interpolated verbatim string': { ...CSHARP, kind: 'InterpolatedStringExpression', slot: 'interpolatedVerbatimStringContents', literals: ['$@"a\n{x}\nb"', '$@"{x}\n{y}"', '$@"a\n"'] },
 	'a c# interpolated raw string': { ...CSHARP, kind: 'InterpolatedStringExpression', slot: 'interpolatedRawStringContents', literals: ['$"""\n   a\n   {x}\n   """'] },
-	'a java text block': { ...JAVA, kind: 'StringLiteralTextBlock', slot: 'elements', literals: ['"""\n   a\n   """', '"""\n\\n\n"""', '"""\n   a \\\n   b"""'] }
+	'a java text block': { ...JAVA, kind: 'StringLiteralTextBlock', slot: 'elements', literals: ['"""\n   a\n   """', '"""\n\\n\n"""', '"""\n\n"""', '"""\n\n   a"""', '"""\n   a \\\n   b"""'] },
+	'a java text block, its escapes set again too': { ...JAVA, kind: 'StringLiteralTextBlock', slot: 'elements', inside: ['content'], literals: ['"""\n   a \\\n   b"""', '"""\n   a\\\n"""'] }
 };
+
+/** `value` with the contents of its slot `slots[0]` set again, each of them treated the same way with the slots after it. */
+function setAgain(value: any, slots: string[]): any {
+	const [slot, ...rest] = slots;
+	if (slot === undefined || typeof value?.[slot] !== 'function') return value;
+	const held = value[slot]();
+	return value.$with[slot](Array.isArray(held) ? held.map((item) => setAgain(item, rest)) : setAgain(held, rest));
+}
 
 describe('a string over several lines, set to its own pieces in an indented block, keeps its text', () => {
 	for (const nodeStorage of ['object', 'arena'] as const)
-		for (const [name, { language, render, kind, slot, inner, literals, source, block, before }] of Object.entries(STRINGS))
+		for (const [name, { language, render, kind, slot, inside = [], literals, source, block, before }] of Object.entries(STRINGS))
 			it.each(literals)(`${name}, ${nodeStorage}: %j`, async (text) => {
 				using engine = (await createEngine(language as never, { nodeStorage, render } as never)) as any;
 				const [literal] = engine.parse(source(text)).$query().$descendants.ofType(engine.kinds[kind]);
-				const own = literal[slot]();
-				const pieces = Array.isArray(own) ? own.map((piece) => (inner !== undefined && piece[inner] !== undefined ? piece.$with[inner]([...piece[inner]()]) : piece)) : own;
-				expect(String(block(engine.build, literal.$with[slot](pieces)))).toContain(before + text);
+				expect(String(block(engine.build, setAgain(literal, [slot, ...inside])))).toContain(before + text);
 			});
 });

@@ -223,15 +223,6 @@ impl<L: SlotItems> Render for Quoted<'_, L> {
     }
 }
 
-/// A line continuation, its backslash and its line break written apart.
-struct Continuation;
-impl Render for Continuation {
-    fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
-        w.text("\\")?;
-        w.text("\n")
-    }
-}
-
 #[test]
 fn items_with_no_gap_between_them_keep_their_line_breaks_as_content() {
     let none = SeparatorSpacing { stamped: None, site: None };
@@ -243,9 +234,34 @@ fn items_with_no_gap_between_them_keep_their_line_breaks_as_content() {
     assert_eq!(quoted(tight, &[node("\n"), node("b\n")], none), "{\n    \"\nb\n\"\n}", "an item that is only a line break, and one before the closing quote");
     assert_eq!(quoted(LayoutKinds::NEWLINE, &[node("a"), node("b")], none), "{\n    \"\nab\"\n}", "a line break the opening quote requires");
     assert_eq!(quoted(tight, &[node("a\n"), node("b")], stamped(NEWLINE)), "{\n    \"a\n    b\"\n}", "with a gap of its own, the next item starts an indented line");
-    let continued: [SlotValue<Continuation>; 2] = [SlotValue::Node(Continuation), SlotValue::Node(Continuation)];
-    let list = ListView { template: "{}", before: none, token: "", after: none, trailing: sittir_core::view::Trailing::No, ..spelled_list(&continued) };
-    assert_eq!(rt(&Quoted(tight, list)), "{\n    \"\\\n\\\n\"\n}", "items that write their line break apart");
+}
+
+/// A list its parent opens with a quote on an indented line and ends without
+/// one: a gap and a word follow it.
+struct Followed<'a>(&'a [SlotValue<Word>], LayoutKinds);
+impl Render for Followed<'_> {
+    fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
+        let none = SeparatorSpacing { stamped: None, site: None };
+        w.text("{")?;
+        w.indent();
+        w.seam(LayoutKinds::NEWLINE);
+        w.text("\"")?;
+        w.seam(LayoutKinds::TIGHT);
+        ListView { before: none, after: none, ..list(self.0, TIGHT, "", TIGHT, false, false) }.render(w)?;
+        w.seam(self.1);
+        w.text("then")?;
+        w.dedent(LayoutKinds::NEWLINE);
+        w.text("}")
+    }
+}
+
+#[test]
+fn a_list_with_no_gap_between_its_items_leaves_the_gap_after_it_to_its_parent() {
+    let followed = |items: &[SlotValue<Word>], gap: LayoutKinds| rt(&Followed(items, gap));
+    assert_eq!(followed(&[node("a"), node("b")], LayoutKinds::SPACE), "{\n    \"ab then\n}");
+    assert_eq!(followed(&[node("a"), node("b")], LayoutKinds::NEWLINE), "{\n    \"ab\n    then\n}");
+    assert_eq!(followed(&[node("a"), node("b\n")], LayoutKinds::NEWLINE), "{\n    \"ab\n    then\n}", "a last item that ends the line itself");
+    assert_eq!(followed(&[node("a"), node("")], LayoutKinds::NEWLINE), "{\n    \"a\n    then\n}", "a last item that writes nothing");
 }
 
 #[test]

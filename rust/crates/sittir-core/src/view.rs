@@ -463,10 +463,10 @@ impl<L: SlotItems> Render for ListView<'_, L> {
                 None => item.write_slot("", "", w)?,
             }
         }
-        w.take_blank_seam();
         if no_gap {
-            w.seam(LayoutKinds::TIGHT);
+            w.leaf_edges(LayoutKinds::ALL, LayoutKinds::ALL);
         }
+        w.take_blank_seam();
         match self.trailing {
             Trailing::Always => {
                 self.before.write(w);
