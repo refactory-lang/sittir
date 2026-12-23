@@ -710,6 +710,22 @@ describe('deriveGrammarBindings', () => {
 			]);
 		});
 
+		it('mints the copy at a place a tested claim alone names, since the test only picks which entry reads it', () => {
+			const tested = (within: readonly string[]) =>
+				claim('declaration.method', 'meth_plain', { toplevel: false, within, predicates: [{ operator: 'match', capture: '_first', arguments: [{ text: '^self$' }], subject: { up: 0, down: [] } }] });
+			const { bindings, diagnostics, report } = derive([tested(['member_m', 'class_m'])]);
+			expect(diagnostics).toEqual([]);
+			expect(report.residue).toEqual([]);
+			expect(bindings.splits.map((split) => [split.owner, split.as])).toEqual([['class_m', 'method_declaration']]);
+		});
+
+		it('leaves a tested claim a refinement where an untested claim already mints its place', () => {
+			const plain = claim('declaration.method', 'meth_plain', { toplevel: false, within: ['member_m', 'class_m'] });
+			const tested = claim('declaration.method.static', 'meth_plain', { toplevel: false, within: ['member_m', 'class_m'], predicates: [{ operator: 'match', capture: '_first', arguments: [{ text: '^s' }], subject: { up: 0, down: [] } }] });
+			const { bindings } = derive([plain, tested]);
+			expect(bindings.splits.map((split) => [split.owner, split.as])).toEqual([['class_m', 'method_declaration']]);
+		});
+
 		it('splits a kind the placed claims mint at each site they mint it, checked against the rule it is minted from', () => {
 			const grammar = literalGrammar();
 			const rules = { ...grammar.rules, trait_m: { type: 'SEQ', members: [{ type: 'STRING', value: 'trait' }, { type: 'FIELD', name: 'body', content: { type: 'REPEAT', content: symbol('member_m') } }] } };

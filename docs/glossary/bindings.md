@@ -593,6 +593,10 @@ The family of a literal split: the contextual keywords of the slot the claim nam
 
 A kind's merge shape as the derivation compares it (`MergeShape`): its slots' requiredness and multiplicity with names erased, and its template layout with slot names erased (`withoutSlotNames`), both from the model record. Undefined when the record holds no template layout, so only compounds fold by shape. `differsInShape` compares two of them, and the residue for a path whose kinds stay apart says which reason holds.
 
+### `packages/codegen/src/bindings/grammar-bindings.ts::shownCopiesByKind`
+
+The copies each kind has that are shown under its name, by the kind. A field rename or a wrap the derivation writes for a kind is written for these too, in the same row, since a copy whose fields keep their upstream names no longer has its source's slots and is refused as a fold.
+
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 
 Where `bindings-inventory --write` writes a grammar's generated layer: `grammars.ts::BINDINGS_MODULE` in the grammar's package, beside its `grammar.sittir.ts`.
@@ -1249,7 +1253,7 @@ Whether a claim's tests of the node's own text admit `text`: each token equals i
 
 ### `packages/codegen/src/bindings/input.ts::slotModelOf`
 
-The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`, not hidden, not a clone), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than its own forms (itself and the copies split from it, which the fold shows under its display, so `routes.ts::formsOf` takes them as its forms), so a copy fold's source stays a concrete kind, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
+The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`, not hidden, not a clone), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than itself and the copies of a kind the fold has too, which the fold shows under its display as forms of that kind (`routes.ts::formsOf`), so a copy fold's source stays a concrete kind and a merge lists only the kinds it merges, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
 
 ### `packages/codegen/src/bindings/input.ts::renamedFromOf`
 
@@ -2207,6 +2211,14 @@ The walk down a capture site's selectors from `holder`: for each selector the st
 ### `packages/codegen/src/bindings/routes.ts::HeldDown`
 
 What `heldStepsDown` gives for a site it holds: `held`, one list of held steps per selector (two steps where the holder is an envelope), and `kind`, the kind the last selector names, absent when it names none.
+
+### `packages/codegen/src/bindings/routes.ts::ReadGuards`
+
+The tests a read entry holds because it inherits another claim's route: a route to the items after a tested first item is only sound where that item's test holds. They are kept beside the entry's own claim, which flag planning reads without them.
+
+### `packages/codegen/src/bindings/routes.ts::guardedOf`
+
+The entry with its guards merged into its claim's predicates and child tests, which is what a test of the entry has to hold.
 
 ### `packages/codegen/src/bindings/routes.ts::testedFactsOf`
 

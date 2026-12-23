@@ -61,10 +61,80 @@ describe('a field text mints a hidden keyword rule; the rule name follows how ma
 		expect(rules._kw_k).toMatchObject({ type: 'STRING', value: 'get' });
 	}, 60_000);
 
-	it('f: two texts whose spellings collide throw, naming the rule that already holds another body', async () => {
-		await expect(
-			run("rules: { k1: ($) => seq(field('k', '-x'), $.word), k2: ($) => seq(field('k', 'dashx'), $.word) }")
-		).rejects.toThrow(/already holds another body/);
+	it('f: two texts whose spellings collide are rule-name-taken, and the first text keeps the rule', async () => {
+		const raw = await run("rules: { k1: ($) => seq(field('k', '-x'), $.word), k2: ($) => seq(field('k', 'dashx'), $.word) }");
+		expect(taken(raw)).toEqual([expect.objectContaining({ ownerKind: 'k2', details: expect.objectContaining({ rule: '_kw_k_dashx', field: 'k', text: 'dashx' }) })]);
+	}, 60_000);
+});
+
+const taken = (raw: Awaited<ReturnType<typeof run>>) => (raw.layerDiagnostics ?? []).filter((diagnostic) => diagnostic.code === 'rule-name-taken');
+
+describe('a field text whose keyword rule the grammar already names', () => {
+	const BASE = "k1: ($) => seq('get', $.word), use: ($) => seq('u', $.word)";
+	const ENTRY = "edits: { k1: { 0: field('k') } }";
+	const INLINE = "k1: ($) => seq(field('k', 'get'), $.word)";
+	const USE = 'use: ($) => seq($._kw_k_get, $.word)';
+	const own = (rules: string, edits = '') => evaluateTempGrammar({ extras: '', rules: BASE }, `rules: { ${rules}, ${USE} }${edits === '' ? '' : `, ${edits}`}`);
+	const refusal = (details: Record<string, unknown> = {}) => expect.objectContaining({ ownerKind: 'k1', details: expect.objectContaining({ rule: '_kw_k_get', field: 'k', text: 'get', ...details }) });
+
+	it.each([
+		['an entry', () => own("_kw_k_get: ($) => 'other'", ENTRY), { path: '0' }],
+		['an inline field, the authored rule first', () => own(`_kw_k_get: ($) => 'other', ${INLINE}`), {}],
+		['an inline field, the authored rule last', () => own(`${INLINE}, _kw_k_get: ($) => 'other'`), {}]
+	])('is rule-name-taken from %s where the layer authors another body, which stays', async (_case, evaluated, details) => {
+		const raw = await evaluated();
+		const rules = raw.rules as Rules;
+		expect(taken(raw)).toEqual([refusal(details)]);
+		expect(rules._kw_k_get).toMatchObject({ type: 'STRING', value: 'other' });
+		expect(JSON.stringify(rules.k1)).toContain('"get"');
+		expect(JSON.stringify(rules.k1)).not.toContain('_kw_k');
+	}, 60_000);
+
+	it.each([
+		['another text', "'other'"],
+		['a blank', 'blank()']
+	])('is rule-name-taken where the base holds %s', async (_case, body) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `k1: ($) => seq('get', $.word), use: ($) => seq('u', optional($._kw_k_get)), _kw_k_get: ($) => ${body}` }, ENTRY);
+		expect(taken(raw)).toEqual([refusal({ path: '0' })]);
+		expect(JSON.stringify((raw.rules as Rules).k1)).toContain('"get"');
+	}, 60_000);
+
+	it.each([
+		['an entry', () => own("_kw_k_get: ($) => 'get'", ENTRY)],
+		['an inline field', () => own(`_kw_k_get: ($) => 'get', ${INLINE}`)]
+	])('shares the rule from %s where the layer authors the same text', async (_case, evaluated) => {
+		const raw = await evaluated();
+		const rules = raw.rules as Rules;
+		expect(taken(raw)).toEqual([]);
+		expect(rules[siteName(rules, 'k1')]).toMatchObject({ type: 'STRING', value: 'get' });
+	}, 60_000);
+});
+
+describe('a keyword rule keeps the name the grammar gives it', () => {
+	const BASE = "k1: ($) => $.word, use: ($) => seq('u', $.word)";
+	const own = (rules: string, bindings?: string) => evaluateTempGrammar({ extras: '', rules: BASE }, `rules: { k1: ($) => seq(field('k', 'get'), $.word), ${rules} }`, bindings === undefined ? {} : { bindings });
+
+	it('under its spelled name, which a layer above can still address', async () => {
+		const raw = await own("_kw_k_get: () => 'get', use: ($) => seq('u', $._kw_k_get)", "edits: { _kw_k_get: { '.': 'post' } }");
+		const rules = raw.rules as Rules;
+		expect((raw.layerDiagnostics ?? []).filter((diagnostic) => diagnostic.code === 'edit-site-missing')).toEqual([]);
+		expect(rules).not.toHaveProperty('_kw_k');
+		expect(rules._kw_k_get).toMatchObject({ type: 'STRING', value: 'post' });
+	}, 60_000);
+
+	it('under the bare name, where a copy holds it, though it copies the same text', async () => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `${BASE}, _seed: () => 'get'` }, "rules: { k1: ($) => seq(field('k', 'get'), $.word), _kw_k: () => copy('_seed', { name: '_kw_k' }), use: ($) => seq('u', $._kw_k) }", { bindings: "edits: { _kw_k: { '.': 'post' } }" });
+		const rules = raw.rules as Rules;
+		expect(siteName(rules, 'k1')).toBe('_kw_k_get');
+		expect(rules._kw_k_get).toMatchObject({ type: 'STRING', value: 'get' });
+		expect(rules._kw_k).toMatchObject({ type: 'STRING', value: 'post' });
+	}, 60_000);
+
+	it('under the bare name, where the layer authors a blank there', async () => {
+		const rules = (await own("_kw_k: () => blank(), use: ($) => seq('u', optional($._kw_k))")).rules as Rules;
+		expect(siteName(rules, 'k1')).toBe('_kw_k_get');
+		expect(rules._kw_k_get).toMatchObject({ type: 'STRING', value: 'get' });
+		expect(rules._kw_k).not.toMatchObject({ value: 'get' });
 	}, 60_000);
 });
 

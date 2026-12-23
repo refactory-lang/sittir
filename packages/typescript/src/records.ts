@@ -325,8 +325,6 @@ export const records = {
 	ImportClauseGroupNode: { words: 3, content: { word: 2 } },
 	CatchClauseGroupNode: { words: 4, parameter: { word: 2 }, type_: { word: 3 } },
 	GetAccessorSignatureNode: { words: 3, type_: { word: 2 } },
-	AmbientDeclarationGlobalNode: { words: 3, body: { word: 2 } },
-	AmbientDeclarationModuleNode: { words: 5, name: { word: 2 }, type_: { word: 3 }, terminator: { word: 4 } },
 	ForBindingNode: { words: 3, name: { word: 2 } },
 	ObjectTypeContentNode: { words: 3, item: { word: 2, run: true } },
 	CommentLineNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
@@ -376,6 +374,8 @@ export const records = {
 	},
 	ClassBodyMemberMethodSigNode: { words: 4, method_signature: { word: 2 }, terminator: { word: 3 } },
 	ClassBodyMemberDeclarationNode: { words: 4, member: { word: 2 }, terminator: { word: 3 } },
+	AmbientDeclarationGlobalNode: { words: 3, body: { word: 2 } },
+	AmbientDeclarationModuleNode: { words: 5, name: { word: 2 }, type_: { word: 3 }, terminator: { word: 4 } },
 	IndexSignatureColonNode: {
 		words: 7,
 		sign: { word: 3 },

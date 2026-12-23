@@ -128,6 +128,22 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		expect(text).toMatch(/export const project = \(node: any, carried\?: /);
 	}, 300_000);
 
+	it('reads a node through the arm its text pick chooses, and every other node through the rest', async () => {
+		const path = 'declaration.member.method';
+		const input = await projectionInputOf('python', join(REPO_ROOT, 'packages/python/src'), join(REPO_ROOT, 'packages/python/.sittir'), join(REPO_ROOT, 'packages/python/src/wrap.ts'), (table) => {
+			const [method] = table.paths[path]!.arms;
+			const picked = { ...method!, when: [{ slot: 'name', texts: ['pick'] }, ...method!.when] };
+			const rest = { ...method!, slots: method!.slots.filter((slot) => slot.name !== 'returnType') };
+			return { ...table, paths: { ...table.paths, [path]: { ...table.paths[path]!, arms: [picked, rest] } } };
+		});
+		const { project } = (await import(emitted('python-text-pick', input))) as { project: (node: unknown) => unknown };
+		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		const file = project(engine.parse('class C:\n    def pick(self) -> int:\n        pass\n    def other(self) -> int:\n        pass\n')) as { statements: { members: unknown[] }[] };
+		const [first, second] = file.statements[0]!.members;
+		expect(first).toMatchObject({ $path: path, name: 'pick', returnType: expect.anything() });
+		expect(second).not.toMatchObject({ $path: path, returnType: expect.anything() });
+	}, 120_000);
+
 	it('refuses a grammar whose root kind has no file arm', async () => {
 		const input = await inputFor('python');
 		expect(emitThroughPin('src/portable/project.ts', input).diagnostics).toEqual([]);

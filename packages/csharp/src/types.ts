@@ -3930,26 +3930,7 @@ export interface ClassDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -4058,26 +4039,7 @@ export interface StructDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -4264,26 +4226,7 @@ export interface InterfaceDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -4408,26 +4351,7 @@ export interface DelegateDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -4603,26 +4527,7 @@ export interface RecordDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -4942,26 +4847,7 @@ export interface OperatorDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -5206,26 +5092,7 @@ export interface ConversionOperatorDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -5412,26 +5279,7 @@ export interface FieldDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -5528,26 +5376,7 @@ export interface ConstructorDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -5713,26 +5542,7 @@ export interface MethodDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -5914,26 +5724,7 @@ export interface EventDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -6093,26 +5884,7 @@ export interface EventFieldDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -6223,26 +5995,7 @@ export interface AccessorDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -6362,26 +6115,7 @@ export interface IndexerDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -6572,26 +6306,7 @@ export interface PropertyDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -9057,26 +8772,7 @@ export interface LocalDeclarationStatement {
 		readonly await?: BaseBooleanKeyword<'await'>;
 		readonly using?: BaseBooleanKeyword<'using'>;
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -9179,26 +8875,7 @@ export interface LocalFunctionStatement {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -15104,26 +14781,7 @@ export interface EnumDeclarationWithBody {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -15235,26 +14893,7 @@ export interface EnumDeclarationWithoutBody {
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
-			| 'abstract'
-			| 'async'
-			| 'const'
-			| 'extern'
-			| 'file'
-			| 'fixed'
-			| 'internal'
-			| 'new'
-			| 'override'
-			| 'partial'
-			| 'private'
-			| 'protected'
-			| 'public'
-			| 'readonly'
-			| 'required'
-			| 'sealed'
-			| 'static'
-			| 'unsafe'
-			| 'virtual'
-			| 'volatile',
+			never,
 			| TSKindId.AbstractKeyword
 			| TSKindId.AsyncKeyword
 			| TSKindId.ConstKeyword
@@ -16735,13 +16374,10 @@ export interface OptionsHintMap {
 	recordBaseNames: RecordBaseNames.Hints;
 	recordBasePrimaryConstructor: RecordBasePrimaryConstructor.Hints;
 	usingDirectiveAlias: UsingDirectiveAlias.Hints;
-	attributeTargetSpecifier: AttributeTargetSpecifier.Hints;
 	constructorConstraint: ConstructorConstraint.Hints;
 	breakStatement: BreakStatement.Hints;
 	continueStatement: ContinueStatement.Hints;
-	interpolationFormatClause: InterpolationFormatClause.Hints;
 	refReadonly: RefReadonly.Hints;
-	typeParameterConstraintClass: TypeParameterConstraintClass.Hints;
 }
 
 export namespace CompilationUnit {
@@ -22609,40 +22245,6 @@ export namespace UsingDirectiveAlias {
 	}
 }
 
-export namespace AttributeTargetSpecifier {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly colon?: {
-				readonly before?: LayoutKindId;
-			};
-			readonly eventKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-			readonly fieldKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-			readonly methodKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-			readonly paramKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-			readonly propertyKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-			readonly returnKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-			readonly typeKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-			readonly typevarKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-		};
-	}
-}
-
 export namespace ConstructorConstraint {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -22686,16 +22288,6 @@ export namespace ContinueStatement {
 	}
 }
 
-export namespace InterpolationFormatClause {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly colon?: {
-				readonly after?: LayoutKindId;
-			};
-		};
-	}
-}
-
 export namespace RefReadonly {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -22703,16 +22295,6 @@ export namespace RefReadonly {
 				readonly before?: LayoutKindId;
 			};
 			readonly refKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-		};
-	}
-}
-
-export namespace TypeParameterConstraintClass {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly classKeyword?: {
 				readonly after?: LayoutKindId;
 			};
 		};

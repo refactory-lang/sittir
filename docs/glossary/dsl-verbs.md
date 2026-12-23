@@ -225,7 +225,7 @@ A layer's renames as one map, each source to the name it ends as. A rename of a 
 
 ### `packages/codegen/src/dsl/verbs/copy.ts::VerbRefusalCode`
 
-The blocking codes a verb refuses with: `edit-site-missing` (an entry names no rule), `edit-entry-invalid` (the entry cannot apply to what it names), `narrow-invalid` (a narrowing cannot divide its site as asked), `rename-invalid` (a rename cannot apply, `rename.ts::applyRename`), `edit-site-conflict` (two edits disagree about one rule), `rule-name-taken` (a copy's name is already another rule's, or an alias or variant would mint a rule the layer already holds as a deposit), and `alias-target-invalid` (in a layer above the first, an alias would mint a rule the base already has, `wire/wire.ts::wireRegisterMintedRule`).
+The blocking codes a verb refuses with: `edit-site-missing` (an entry names no rule), `edit-entry-invalid` (the entry cannot apply to what it names), `narrow-invalid` (a narrowing cannot divide its site as asked), `rename-invalid` (a rename cannot apply, `rename.ts::applyRename`), `edit-site-conflict` (two edits disagree about one rule), `rule-name-taken` (a copy's name is already another rule's, or an alias, a variant, a field's text or a `groups:` entry would mint a rule whose name already holds another body), and `alias-target-invalid` (in a layer above the first, an alias would mint a rule the base already has, `wire/wire.ts::wireRegisterMintedRule`).
 
 ### `packages/codegen/src/dsl/verbs/copy.ts::VerbRefusal`
 
@@ -444,11 +444,11 @@ A queued `merge`: the display `name` and its `kinds`.
 
 ### `packages/codegen/src/dsl/verbs/merge.ts::applyMerges`
 
-Applies each queued merge, a refusal of one leaving the grammar as it was and filing its diagnostic.
+Applies each queued merge, a refusal of one leaving the grammar as it was and filing its diagnostic. `splitFrom` maps each copy to its source over the layers below and this one, so a copy the grammar layer declared follows its source when the bindings layer merges it.
 
 ### `packages/codegen/src/dsl/verbs/merge.ts::applyMerge`
 
-Shows every reference to a listed kind, in every rule of the layer, as the display: a reference an alias already shows stays as it is. It logs one `AliasEffect` per reference, scoped to the rule it sits in when that rule is shown (not hidden and not a base supertype), then the `MergeEffect`. It refuses fewer than two kinds, a kind that is no rule, and a display the grammar already names. It does not compare the kinds: the compiler holds them to the same slots and template structure (`mergeDifference`).
+Shows every reference to a listed kind, in every rule of the layer, as the display: a reference an alias already shows stays as it is, unless the alias shows a copy as the listed kind it was split from (`splitFrom`), which then shows the display as its source does. It logs one `AliasEffect` per reference, scoped to the rule it sits in when that rule is shown (not hidden and not a base supertype), then the `MergeEffect`. It refuses fewer than two kinds, a kind that is no rule, and a display the grammar already names. It does not compare the kinds: the compiler holds them to the same slots and template structure (`mergeDifference`).
 
 ### `packages/codegen/src/dsl/verbs/rename.ts::RenameEntry`
 

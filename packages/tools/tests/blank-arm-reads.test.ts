@@ -38,7 +38,6 @@ const CHOSE_NONE: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 	python: { 'ForInClause.trailing_comma': '[x for x in a, b]\n' },
 	rust: { 'LastMatchArm.trailing_comma': 'fn f() { match x { a => 1, b => 2 } }\n' },
 	typescript: {
-		'AmbientDeclarationModule.terminator': 'declare module.x: T x',
 		'ClassBodyMemberMethod.terminator': 'class C { m() {} n() {} }',
 		'ClassDeclaration.terminator': 'class C {} x',
 		'ClassStaticBlock.terminator': 'class C { static {} }',

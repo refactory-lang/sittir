@@ -40,6 +40,23 @@ describe('layoutOf', () => {
 		expect(layoutOf(separated('var_spec'))).not.toEqual(layoutOf(separated('const_spec')));
 	});
 
+	it('lays out a choice whose arms each write one slot alone as that slot, holding what any arm holds', () => {
+		const arm = (fieldName: string, multiplicity?: string, value = ';') => ({ type: 'SYMBOL', name: 'x', fieldName, ...(multiplicity === undefined ? {} : { multiplicity, separator: { value: { type: 'STRING', value } } }) });
+		const choice = (...members: unknown[]) => layoutOf({ type: 'CHOICE', members } as unknown as RenderRule);
+		const list = { slot: 'items', multiplicity: 'nonEmptyArray', separator: { STRING: ';' } };
+		expect(choice(arm('items', 'nonEmptyArray'), arm('items'))).toEqual(list);
+		expect(choice(arm('items'), arm('items', 'array'))).toEqual({ ...list, multiplicity: 'array' });
+		expect(choice(arm('items'), arm('items'))).toEqual({ slot: 'items', multiplicity: 'one' });
+		expect(choice(arm('items', 'nonEmptyArray'), arm('items', 'nonEmptyArray', ','))).toEqual({ CHOICE: [list, { ...list, separator: { STRING: ',' } }] });
+		expect(choice(arm('items', 'nonEmptyArray'), arm('others'))).toEqual({ CHOICE: [list, { slot: 'others', multiplicity: 'one' }] });
+	});
+
+	it('says how a separator stands at the edges of a list, since that changes what a lone item is written with', () => {
+		const flanked = (flank: object) => layoutOf({ type: 'SYMBOL', name: 'x', fieldName: 'items', multiplicity: 'array', separator: { value: { type: 'STRING', value: ',' }, ...flank } } as unknown as RenderRule);
+		expect(flanked({ trailing: 'optional', terminated: true })).toEqual({ slot: 'items', multiplicity: 'array', separator: { STRING: ',' }, trailing: 'optional', terminated: true });
+		expect(flanked({ leading: 'mandatory' })).not.toEqual(flanked({}));
+	});
+
 	it('lays out a separated field by its slot name and multiplicity, with its separator', () => {
 		expect(layoutOf(separated('var_spec', 'specs'))).toEqual({ slot: 'specs', multiplicity: 'array', separator: { STRING: ';' } });
 	});

@@ -688,6 +688,10 @@ A builder's storage for a list slot: a new array of the input's items, each stor
 
 A strict builder's storage for one kind-enum or mixed value: absent stays absent and a kind id stays itself (a list slot maps its items through it with `listStorage`). It reads no text: a string passes through unchanged and the slot's refusal (`rejectBareText`, naming a kind id or the built node the slot holds) rejects it. The loose coercers keep `coerceKindEnumStorage` and `coerceMixedEnumStorage`, whose tables map text.
 
+### `packages/common/src/runtime.ts::memberStorage`
+
+A loose builder's storage for a slot that holds only enum members: `kindIdStorage`, after refusing a string. The refusal names the slot (`where`, the owner and property) and quotes the spelling, so a caller who wrote `fragment: 'expr'` is told the member is given by its kind id; the check runs before any build, so the object and arena storages refuse alike. A list slot maps its items through it with `listStorage`.
+
 ### `packages/common/src/utils.ts::storedElements`
 
 The elements a list stores: its array, or the one element it holds, or none. The reader stores a lone element as a single node, which counts as one.
@@ -1771,6 +1775,26 @@ The value a read states for a member an arm's `spelled` test names: the test's w
 
 Whether a structure states a member as an arm's `spelled` test spells it: the word itself, or, for a test stamped `list`, a list holding that word and nothing else. Both builds pick a spelled arm with it, the interpreter's pick test and the generated build's, so `labels: ['default']` builds typescript's `default:` while `'default'`, `[]` and `['default', 'default']` take no spelled arm.
 
+### `packages/common/src/portable/facts.ts::textIsOneOf`
+
+Whether the text a slot's value states is one of `texts`. The value is a string, a structure stating `$value`, or a built node stating `$text`, so a name given in any of the three forms picks the same arm. Both builds and both reads call it.
+
+### `packages/common/src/portable/facts.ts::TextPick`
+
+The pick test that chooses an arm by the text of one of its slots, `{ slot, texts }`.
+
+### `packages/common/src/portable/facts.ts::textPickOf`
+
+An arm's text pick, or `undefined` for an arm chosen without one.
+
+### `packages/common/src/portable/facts.ts::armsHeld`
+
+The arms of one kind on one path that a node is read through, when some are picked by a slot's text and others are not: the picked arms whose test holds, and otherwise the rest. Arms that disagree on a slot's route or preset must not be read together; a combined `__len__` would take the whole parameter list beside the arm that writes `self` itself. Where no arm is picked, or every one is and no test holds, all of them are returned.
+
+### `packages/common/src/portable/facts.ts::respelledFlags`
+
+The flags that only respell a slot's text, one entry per kind and flag, as python's `privateName` writes `__m` for the name `m`. A path that declares such a flag reads the text without the spelling and sets the flag. A path that does not declare it reads the text whole, which loses nothing, so the node is not carried for it.
+
 ### `packages/common/src/portable/facts.ts::seatHolds`
 
 Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.
@@ -2063,7 +2087,7 @@ The run-time half of a fold position: why a node of the fold `[fold, held]` name
 
 ### `packages/common/src/verify-structure.ts::readMisfit`
 
-Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, an empty list is refused where it does, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds. A read that names folds of its own (its fourth element, a list of `[fold, held]`) also places each node of them it holds (`placementMisfit`), so a narrowing whose slot holds another narrowing of a fold is checked at every depth.
+Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, an empty list is refused where it does, a list of more items than the read's fifth element gives is refused, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds. A read that names folds of its own (its fourth element, a list of `[fold, held]`) also places each node of them it holds (`placementMisfit`), so a narrowing whose slot holds another narrowing of a fold is checked at every depth.
 
 ### `packages/common/src/verify-structure.ts::checkArms`
 
