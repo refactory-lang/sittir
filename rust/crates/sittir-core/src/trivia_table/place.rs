@@ -29,9 +29,8 @@
 //! stays under the lock.
 
 use super::{owner, Assigned, Owner, Place, Sibling, SurfaceKinds, TriviaSide};
-use crate::read::Presence;
+use crate::read::{Presence, Route, Routed};
 use crate::nodes::{Kid, Nodes};
-use crate::read::Routed;
 use crate::heap::{btree_allocation, CountedMap, HeapBytes, IndexState, ARC_COUNTS};
 use crate::types::{narrow, NodeIndex, Span};
 use std::collections::{BTreeMap, HashMap};
@@ -1130,17 +1129,26 @@ impl<'t> Placer<'t, '_, '_> {
 
     /// The segments of `shape` as `owner` reads them, its children routed
     /// once: a placement of the node asks once however many entries its
-    /// gaps hold.
+    /// gaps hold. A separator is stored nowhere (`Route::Separator`), so one
+    /// the parse gives as a node (go's line breaks) holds no side either.
     fn siblings(&mut self, shape: &Shape) -> Siblings {
-        let mut kept: Vec<(NodeIndex, Option<Presence>)> = (self.routes)(&mut *self.nodes, &shape.node).map_or_else(Vec::new, |routed| {
-            routed.children.iter().zip(&routed.routes).filter(|(_, route)| route.keeps_as_fixed_token_or_presence(routed.presences)).map(|(kid, route)| (kid.index, route.presence(routed.presences))).collect()
-        });
+        let (mut kept, mut separators): (Vec<(NodeIndex, Option<Presence>)>, Vec<NodeIndex>) = (Vec::new(), Vec::new());
+        if let Some(routed) = (self.routes)(&mut *self.nodes, &shape.node) {
+            for (kid, route) in routed.children.iter().zip(&routed.routes) {
+                if route.keeps_as_fixed_token_or_presence(routed.presences) {
+                    kept.push((kid.index, route.presence(routed.presences)));
+                } else if matches!(route, Route::Separator { .. }) && kid.holder() {
+                    separators.push(kid.index);
+                }
+            }
+        }
         kept.sort_unstable_by_key(|&(index, _)| index);
+        separators.sort_unstable();
         let kept_as = |kid: usize| kept.binary_search_by_key(&shape.kids[kid].index, |&(index, _)| index).ok().map(|at| kept[at].1);
         let flag = |segment: &Segment| segment.kid.filter(|&kid| matches!(kept_as(kid), Some(Some(Presence::Flag { .. })))).map(|kid| shape.kids[kid].index);
         let sibling = |segment: &Segment, edge: fn(&Kid, &Segment) -> bool| Sibling {
             span: Span { start: segment.first.start, end: segment.last.end },
-            holder: flag(segment).is_some() || segment.kid.is_some_and(|kid| shape.kids[kid].holder() && edge(&shape.kids[kid], segment)),
+            holder: flag(segment).is_some() || segment.kid.is_some_and(|kid| shape.kids[kid].holder() && edge(&shape.kids[kid], segment) && separators.binary_search(&shape.kids[kid].index).is_err()),
             entry: false,
             count: segment.kid.and_then(kept_as) == Some(Some(Presence::Count)),
             fixed: segment.kid.and_then(kept_as) == Some(None),

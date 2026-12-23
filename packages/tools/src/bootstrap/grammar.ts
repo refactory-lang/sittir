@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { REPO_ROOT, grammarDisplayName, grammarPackageDir, nativeCrateDir } from '@sittir/codegen/grammars';
+import { BOOTSTRAP_COMMAND, bootstrapDir, isBootstrapped } from '@sittir/codegen/bootstrap';
 import { BOOTSTRAP_INDENT_UNIT, GRAMMAR_ENTRY, GRAMMAR_SHAPE_EMIT_SCRIPT, languageApiName, upstreamPackage } from '@sittir/model/grammars';
 import { fetchUpstreamCorpus } from '../corpus/fetch.ts';
 import { grammarPackageFiles, type GrammarTemplateVars, type TemplateFile } from './templates.ts';
@@ -117,6 +118,11 @@ export function installCommands(name: string): readonly (readonly [string, reado
 	];
 }
 
+export function assertShapesCanBeEmitted(opts: Pick<BootstrapGrammarOptions, 'install' | 'dryRun'>, dir: string = bootstrapDir()): void {
+	if (opts.dryRun === true || opts.install === false || isBootstrapped(dir)) return;
+	throw new Error(`bootstrap-grammar: the grammar shape is written through the pinned build, which is not built at ${dir}; build it with \`${BOOTSTRAP_COMMAND}\`, then run this again`);
+}
+
 export async function bootstrapGrammar(opts: BootstrapGrammarOptions): Promise<number> {
 	if (!GRAMMAR_NAME.test(opts.name)) {
 		throw new Error(`bootstrap-grammar: '${opts.name}' is not a valid grammar name (${GRAMMAR_NAME})`);
@@ -127,6 +133,7 @@ export async function bootstrapGrammar(opts: BootstrapGrammarOptions): Promise<n
 		if (existsSync(dir)) throw new Error(`bootstrap-grammar: ${dir} already exists`);
 	}
 
+	assertShapesCanBeEmitted(opts);
 	const vars = templateVars(opts);
 	const dryRun = opts.dryRun === true;
 	const written = [

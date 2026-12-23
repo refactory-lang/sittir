@@ -158,7 +158,6 @@ export default grammar(enrich(base), wire({
 		role($._newline, 'newline');
 		return prev ?? [];
 	},
-	inline: ($, previous) => [...(previous ?? []), $._except_clause_exception_as_optional1],
 
 	// See docs/python-grammar-sittir-glossary.md::renderAs
 	renderAs: ($) => ({
@@ -623,10 +622,6 @@ export default grammar(enrich(base), wire({
 		),
 		// See docs/python-grammar-sittir-glossary.md::list_splat_pattern
 		list_splat_pattern: reauthored('alias-shape', ($, original) => prec.dynamic(-1, original)),
-		except_clause_exception_as: vocabulary(($) =>
-			seq(field('value', $.expression), optional($._except_clause_exception_as_optional1))
-		),
-		_except_clause_exception_as_optional1: vocabulary(($) => seq('as', field('alias', $.expression))),
 
 		// See docs/python-grammar-sittir-glossary.md::string_content
 		string_content: reauthored('alias-shape', ($) =>

@@ -17,7 +17,7 @@
 
 **Base:** master after the grammar rule library merges. That puts rust's `clause.import.wildcard` row, and the preset guard that names a preset's mounted step, on the base. The implementer is named then.
 
-**Status:** Written 2026-12-02 by sittir-design; the mounted case was folded in the same day. Amended 2026-12-05: rust's 24 kind presets through the `scope` mount chain join the mounted case. Not started.
+**Status:** Written 2026-12-02 by sittir-design; the mounted case was folded in the same day. Amended 2026-12-05: rust's 24 kind presets through the `scope` mount chain join the mounted case. One case is built ahead of the tasks (2026-12-22): a seat's `within` container with a `child` mount, where the holder is the form's own builder and the route is the form's only one. Typescript's `declaration.ambient` has it, `body` seated through `ambientDeclaration.global` beside plain seats. `holderRoute` in `pinned/portable-build.ts` gives each plain seat the holder's builder as its outermost container and leaves the mounted seat the mount's, so the slot function returns the built holder and the form adds no call. It takes no steps yet, and a mount it doesn't take still refuses at `checkContainer`. The tasks are not started.
 
 **What is known (read-only census; master `ea2c15a81`, rule library `f3c3a07df`; rechecked 2026-12-05 at rule library `e559e1920` with engine-api's preset guard, which added the presets row):**
 
@@ -42,6 +42,13 @@
   - `declaration.member.enum_member.struct`'s presets refuse earlier, at "a container at fieldDeclaration with no builder of its own". Its `.public.restricted` row is one of the 9 above.
   - The 7 `….public` rows (`pub` alone) refuse with "a preset at visibilityModifier.content that is not one keyword or text", before the preset loop reads a step.
 - Go, java and csharp have no row of these classes.
+- **Ten typescript rows came after this census** (found 2026-12-22 on master, not traced). Task 1 classifies them, and the row counts and ceilings below don't include them:
+  - "parameters's step at formalParametersElementsReceiverGroup is seated": `declaration.function`, `declaration.function.signature`, `declaration.member.signature.call`, `expression.function`, `type.function` and `type.function.constructor`;
+  - "extends's step at content is mounted": `declaration.type.class` and `expression.class`;
+  - "default's step at content is mounted": `clause.import.names`;
+  - "exportClause's step at content is mounted": `statement.export`.
+
+  `packages/typescript/tests/ambient-declaration-portable.test.ts` holds `declare function f(): void;` and `declare class C {}` as expected failures of the generated build, which clear with their rows.
 
 ## Global Constraints
 
@@ -91,7 +98,7 @@ Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) th
   - **`keyed`:** the holder's config with the child's config under `mounted.key`. Steps i..j−1 are dropped. Step j is kept with key `mounted.key` and no builder, since its config fills the key as is.
   - **`keyedArgs`:** the same as `keyed`, with the child's argument list in the shape `seats` names.
   - `holder` and `none` don't arise: neither leaves a route a slot below the mount.
-- **A seat's `within` container with `mounted`** follows the same rule as a mounted step. The census has none, so a seat that has one is checked in Task 1 Step 2.
+- **A seat's `within` container with `mounted`** follows the same rule as a mounted step. The census has none. The one case found since is in § Status; any other is checked in Task 1 Step 2.
 - **A preset's steps** are rewritten as a route's are. For a `child` run, the preset's last key, holding the keyword's kind id, becomes a key of the mount's config. The holders above the run wrap the mount's call as they wrap a text leaf today.
 - **At i = 0** the mount replaces the builder `formBuilt` builds that form with. `armBody` passes `formBuilt` the builder per form (`arm.owners`), so the mount is decided per `formBuilt` call, from the routes and presets it is given (stop 9).
 - `armBody`'s refusal of a mounted arm whose call isn't `child` stays. It is about the arm itself being mounted into its holder, not about a route through a mount.

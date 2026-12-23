@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
+import go from '../src/index.ts';
+
+type Loose = Record<string, (...args: unknown[]) => object>;
+
+const engines = await Promise.all(
+	(['object', 'arena'] as const)
+		.flatMap((nodeStorage) => (['compileTimeOnly', 'runtime'] as const).map((verifyStructure) => ({ nodeStorage, verifyStructure })))
+		.map(async (options) => ({ ...options, engine: await sharedEngine(() => createEngine(go, { ...options })) }))
+);
+
+const tokens = (node: object): string => String(node).replace(/\s+/g, '');
+
+describe.each(engines)('a config for an embedded pointer ($nodeStorage storage, $verifyStructure)', ({ engine, verifyStructure }) => {
+	const untyped = engine.build as unknown as Loose;
+	const { PointerType: $type, QualifiedType, SliceType } = engine.kinds;
+
+	it('builds the pointer a node of it does', () => {
+		expect(tokens(engine.build.fieldDeclaration({ fieldDeclarationArm: { $type, type: 'T' } }))).toBe('*T');
+		expect(tokens(engine.build.fieldDeclarationArm({ $type, type: { $type: QualifiedType, package: 'p', name: 'T' } }))).toBe('*p.T');
+	});
+
+	it.runIf(verifyStructure === 'runtime')('is refused where the types refuse it: a pointer to a slice', () => {
+		expect(() => untyped.fieldDeclaration!({ fieldDeclarationArm: { $type, type: { $type: SliceType, element: 'T' } } })).toThrow(/field_declaration_arm\.type: holds a pointer_type whose type is .* which this pointer_type is not: its type holds slice_type/);
+	});
+});

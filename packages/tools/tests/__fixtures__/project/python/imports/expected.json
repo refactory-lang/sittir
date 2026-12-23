@@ -1,0 +1,19 @@
+{
+	"roots": [
+		{
+			"label": "import",
+			"file": "import.py",
+			"sites": [
+				{ "label": "math, imported", "text": "math", "at": [7, 11], "declares": "math" }
+			]
+		},
+		{
+			"label": "use",
+			"file": "use.py",
+			"sites": [
+				{ "label": "result, assigned", "text": "result", "at": [0, 6], "declares": "result", "uses": "result", "reads": false, "writes": true },
+				{ "label": "math, read", "text": "math", "at": [9, 13], "uses": "math" }
+			]
+		}
+	]
+}

@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 in part: `src/kinds.ts` is on the pinned builders, and `src/types.ts` and `src/types-internal.ts` are on them with their later sections still verbatim: the leaf maps, the kind-id lookups, the kind enums, the aliases, the supertype namespaces and unions, and every interface with its hints are built from declarations; the namespaces, the sugar types and `src/types-internal.ts` remain. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
 
 ## Global Constraints
 
@@ -29,7 +29,7 @@
 **Emit inputs**
 - Emit inputs are plain data: strings, numbers, booleans, arrays and plain objects.
 - They never hold the source text of a construct: a type, an expression or a statement.
-- Their modules import nothing from `@sittir/*` but `@sittir/model`, which the pinned type check reads from the workspace, as it reads codegen's own files (model package spec, "The end state"). Other shared types come in by relative path, as `bindings/portable-emit-input.ts` does today.
+- Their modules take shared types from `@sittir/model` and from the files `EMITTER_INPUTS` lists (`packages/codegen/src/bootstrap/pinned-types.ts`), such as `@sittir/types/portable-build`. The pinned type check reads those from the workspace, as it reads codegen's own files (model package spec, "The end state"). It reads every other `@sittir/*` type from the pinned build, so an input takes one only for a value the emitter writes out as it comes, as it does a `StructureRow`.
 
 **Gaps**
 - A construct the pinned builders can't express is `emit-pinned-gap`. It halts generation. A layout of today's text that no render option of the pinned renderer reproduces is a layout gap, which the census finds (Task 4).
@@ -402,7 +402,7 @@ The portable build emitter moves in as its first module. `portable/build.ts` sta
   - `emitModule<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<EmitOutput>`, which is `runPinned('emit', request)` with the memo slot of the grammar and the module.
 - Produces, in `packages/codegen/src/bindings/pinned-memo.ts`:
   - `PinnedMemo.read<T>(mode: string, input: string, run: () => Promise<T>, slot?: string): Promise<T>`. With a slot, the entry is `<mode>/<sha256(slot)>.json` and holds `{ reader, input: sha256(input), value }`. A hit needs both to match; a miss overwrites the entry.
-- Produces, in `packages/codegen/src/generate.ts`:
+- Produces, in `packages/codegen/src/emit-generated.ts`:
   - `emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted>`, with `interface Emitted { readonly text: string; readonly diagnostics: readonly EmitDiagnostic[] }`.
   - It throws `GrammarDiagnosticError` with `emit-pinned-gap` (`severity: 'error'`, `canProceed: false`) when `text` is absent or any diagnostic has that code.
   - It returns the other diagnostics, which `generate()` reports as it reports the portable module's today.
@@ -459,15 +459,17 @@ The recipe, for `src/is.ts` (`emitters/is.ts`, `emitters/membership.ts`).
 
 The recipe, for `src/types.ts`, `src/types-internal.ts` and `src/kinds.ts` (`emitters/types.ts::emitTypesModules`, `emitters/kind-discriminant.ts`).
 
-**Status:** `src/kinds.ts` is done, in its own PR: its emit input is the enum's members and the `ERROR` member's name, and the generated text changes in layout only. `src/types.ts` and `src/types-internal.ts` are built together by one 1700-line pass whose output is assembled as lines, so they move in four PRs (A to D) that each turn sections into declarations built from a shared plain-data type expression model; the sections not yet moved are verbatim items the pinned emitter reads into nodes, and the last PR deletes that item kind. A is done: the leaf maps, the kind-id lookups, the scoped kind enums, the leaf and token aliases and the supertype namespaces. B is done: the interfaces with all their members, the slot and field hints, and the supertype unions are declarations built from the type expression model, with a verbatim type left only at the three factory-sourced fields. C is done: the namespaces and their surface interfaces. The remaining parts:
+**Status:** `src/kinds.ts` is done, in its own PR: its emit input is the enum's members and the `ERROR` member's name, and the generated text changes in layout only. `src/types.ts` and `src/types-internal.ts` are built together by one 1700-line pass whose output is assembled as lines, so they move in four PRs (A to D) that each turn sections into declarations built from a shared plain-data type expression model; the sections not yet moved are verbatim items the pinned emitter reads into nodes, and the last PR deletes that item kind. A is done: the leaf maps, the kind-id lookups, the scoped kind enums, the leaf and token aliases and the supertype namespaces. B is done: the interfaces with all their members, the slot and field hints, and the supertype unions are declarations built from the type expression model, with a verbatim type left only at the three factory-sourced fields. C is done: the namespaces and their surface interfaces. D is done: the imports and header come from the model and the verbatim item kind is gone. The remaining parts:
 
 - **B (done):** the interfaces with all their members, slot and field hints included since a hint is a member of its interface, plus the supertype unions. B carries a transitional `verbatimType` leaf, gone from the interface, hint and union path when B merges, except the three factory-sourced fields D names. One may exist only transiently, inside a printer called with text, or in the types module's emit input until B and C convert its producers; no other emitter's input ever stores one.
 - **C (done):** the namespace interfaces and the `Config`, `Bound`, `Loose` and `BuildArgs` sugar, the `*Ns` and surface interfaces, the namespace map and its key tables, the option hints and layout aliases, the per-kind `For` aliases and the grammar type map. An interface item names the types it extends and may be unexported; a namespace item holds aliases, interfaces and nested namespaces; an alias takes type parameters with constraints; a member may carry a doc comment. The surface interfaces read `BuiltTypeSurface` in `factories.ts`, which the factory and wrap emitters also read, so the text it writes stays text until Task 14 converts it: the surface's main type (`mainType`), its member lines (`members`, carried as an interface item's `verbatimMembers` and read by the pinned renderer as an interface body), its `buildArgs` and `looseArgs`, and the member types of a kind's `Options`, which `constructionFieldElementType` writes.
-- **D:** `src/types-internal.ts`, the imports derived from the model, and deleting the verbatim section kind. D proves that no emit input holds a verbatim section or a `verbatimType`, except the types module's input at exactly these named fields, which carry the text `factories.ts` writes: `SlotSetter.input`, the separated list surface's `elemType` and the list view's `element`; `BuiltTypeSurface`'s `mainType`, `buildArgs` and `looseArgs`, as the main type at the `$type`, `$snapshot` and shapes sites and in the surface interfaces' extends clauses, and as the `BuildArgs` and `LooseArgs` aliases; the member types of a kind's `Options`; and, as `verbatimMembers`, `BuiltTypeSurface`'s `members`. The none-remains test asserts it over every module's emit input and names those fields, site by site, so a `verbatimType` or member text anywhere else fails it. The leaf itself stays while `factories.ts` and `wrap.ts` pass element text to the shared printers (`arrayTypeOf`, `slotListTypeOf`), and Task 15 deletes it.
+- **D (done):** `src/types-internal.ts`, the imports derived from the model, and deleting the verbatim section kind. D proves that no emit input holds a verbatim section or a `verbatimType`, except the types module's input at exactly these named fields, which carry the text `factories.ts` writes: `SlotSetter.input`, the separated list surface's `elemType` and the list view's `element`; `BuiltTypeSurface`'s `mainType`, `buildArgs` and `looseArgs`, as the main type at the `$type`, `$snapshot` and shapes sites and in the surface interfaces' extends clauses, and as the `BuildArgs` and `LooseArgs` aliases; the member types of a kind's `Options`; and, as `verbatimMembers`, `BuiltTypeSurface`'s `members`. The none-remains test asserts it over every module's emit input and names those fields, site by site, so a `verbatimType` or member text anywhere else fails it. The leaf itself stays while `factories.ts` and `wrap.ts` pass element text to the shared printers (`arrayTypeOf`, `slotListTypeOf`), and Task 15 deletes it.
 
 ### Task 11: Client utils
 
 The recipe, for `src/utils.ts` (`emitters/client-utils.ts`).
+
+**Status:** done.
 
 ### Task 12: The builder namespace and the builder modules
 
@@ -520,7 +522,18 @@ The recipe, on `@sittir/rust`'s pinned builders, for:
 - `src/render/mod.rs` (`render-module.ts::libRsContents`);
 - `build.rs` and `src/lib.rs` (`emitters/native-crate.ts::nativeCrateFiles`, whose `Cargo.toml` and `package.json` stay strings as data files).
 
-Each spelling test compares exact bytes, comments and inner attributes included.
+Each spelling test compares tokens, comments, inner attributes and blank lines. Line breaks follow the renderer's defaults (Task 4, Layout), so the `.rs` files may change, and this task's gate then includes the regeneration and the native builds.
+
+**Waits for the pin bump that takes the first vocabulary PR, and Tasks 19 and 20 with it** (brainstorm, 2026-12-23). A bump before that PR would follow the renames twice. At the pin `7a088b492` the builders refuse nothing in the five files, and 3,549 of 3,637 items come back equal. The other 88 are the same 11 in each grammar, checked again on `master`'s builders the same day:
+
+| items | file | difference | closes with |
+|---|---|---|---|
+| 3 | `field_ids.rs`, `kind_ids.rs` | no space before a leading `::` (`use::sittir_core`) | the bump: `master` writes the space (Task 4, Step 3) |
+| 1 | `src/lib.rs` | `#![recursion_limit= "256"]` | rust's attribute, still wrong on `master`, `#[a = "x"]` as well once edited. The `=` leads a choice arm, and such a token has no address before it to declare a space on, so the way seams are placed changes first (an issue of its own) |
+| 1 | `kind_ids.rs` | the comment after `1 => "identifier",` | nothing: the builders write it, and the census attaches no comments |
+| 1 | `build.rs` | a blank line | nothing, for the same reason |
+| 4 | `build.rs`, `src/lib.rs` | line breaks in a parameter list, `unsafe { … }`, a method chain and `napi_engine!(…)` | layout, which may differ |
+| 1 | `src/lib.rs` | the body of `records_codec!{…}` on one line | Task 4, Step 4 |
 
 The first Rust emitter adds rust's red case in `emitters/pinned/__tests__/rust-builders.test-d.ts`: a misspelled slot in an `@sittir/rust` builder call is a type error under `pnpm run type-check:pinned-types`.
 
@@ -541,7 +554,9 @@ The recipe, for `src/render/node.rs`, then `src/render/hash.rs`, `packages/<g>/s
 
 ### Task 21: Grammar shapes
 
-The recipe, for `packages/codegen/src/grammar-shapes/grammar-shape.<g>.ts` (`grammar-shapes/emit-grammar-shape.ts`). Module key: `grammar-shape.ts`. The gate is the shapes regenerated byte-identical, in place of the grammar regeneration.
+The recipe, for `packages/codegen/src/grammar-shapes/grammar-shape.<g>.ts` (`grammar-shapes/emit-grammar-shape.ts`). Module key: `grammar-shape.ts`. The gate is the shapes regenerated with the same tokens and comments, in place of the grammar regeneration. Their layout may change (Task 4, Layout): eight object literals the string emitter breaks are written on one line where they fit.
+
+Done. The eight shapes hold the same tokens as before; the render writes a short object on one line. `emitGenerated` and `Emitted` moved from `generate.ts` to `emit-generated.ts`, so the shape script and generation share them without a cycle; that module and `emit-grammar-shape.ts` are outside the compiler type-check project.
 
 ### Task 22: The vocabulary generator
 
@@ -552,18 +567,20 @@ The recipe, for `packages/codegen/src/grammar-shapes/grammar-shape.<g>.ts` (`gra
 The recipe, for `packages/<g>/grammar.bindings.ts` in go, java, python, rust and typescript (`packages/tools/src/inventory/index.ts::bindingsModule`, run by `sittir tool bindings-inventory --write`). Module key: `grammar.bindings.ts`. The tool calls `emitModule`, which this task exports from `packages/codegen/src/bindings/index.ts` (`@sittir/codegen/bindings`).
 - tree-sitter's CLI runs the file through `.sittir/grammar.js`, with Node stripping its types, so it keeps to erasable syntax. Byte-identical output already holds it there.
 - The gate is `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write` leaving the five files byte-identical, then the recipe's step 8.
+- **Waits for the pin bump with Tasks 18 to 20** (brainstorm, 2026-12-23). The files are written unformatted, and on today's pin `renames` and the default export come out on one line, about forty entries long in go. The new pin's width option breaks them; what still differs then is ruled with the task.
 
 ### Task 23: Factory-source rebuilds
 
-The recipe, for `examples/*.generated.ts` (`packages/tools/src/emit/factory-source.ts`). Module key: `examples/rebuild.ts`. The emit input is the rebuild's calls and configs as data. The gate is `pnpm run gen:examples` byte-identical, then `pnpm run type-check:generated-examples`.
+The recipe, for `examples/*.generated.ts` (`packages/tools/src/emit/factory-source.ts`). Module key: `examples/rebuild.ts`. The emit input is the rebuild's calls and configs as data. The gate is `pnpm run gen:examples` with the same tokens and comments, then `pnpm run type-check:generated-examples`. Layout may change here too. The examples are written unformatted today, and the renderer writes an object literal on one line, so their text first goes through the formatter call the other generated TypeScript goes through. That call exists twice (`run-codegen.ts::formatSource`, `emit-grammar-shape.ts::formattedSource`) and becomes one function that throws on an error.
 
 ### Task 24: Only emitted text reaches a `.ts` or `.rs` file
 
 **Files:**
 - Modify: `packages/codegen/src/run-codegen.ts` (`writeModule`, `writeData`)
-- Modify: `packages/codegen/src/generate.ts` (`Emitted.text` is `EmittedText`)
+- Modify: `packages/codegen/src/emit-generated.ts` (`Emitted.text` is `EmittedText`)
 - Modify: the tools generators' writes, all but the vocabulary generator's, which stays as it is (Task 22)
 - Delete: the string helpers no caller is left with. Find them with infigraph's `detect_dead_code`.
+- Modify: `packages/tools/src/probe/stages.ts`, which reads a kind's interface out of `emitTypes`'s text with a regex; it reads the declaration from the types module's emit input and `emitTypes` and the text printer of the type items are then deleted.
 - Test: `packages/codegen/src/__tests__/emitted-text.test-d.ts`
 
 **Interfaces:**

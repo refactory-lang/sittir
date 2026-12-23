@@ -13,6 +13,7 @@ export interface KindEntryLike {
 	readonly aliasedNonTerminal?: boolean;
 	readonly parseId?: number;
 	readonly parseName?: string;
+	readonly copyOf?: readonly string[];
 }
 
 export function findEntryForKindName<T extends KindEntryLike>(entries: readonly T[], name: string): T | undefined {
@@ -29,21 +30,21 @@ export function treeNameOf(entry: KindEntryLike): string {
 	return entry.symbolName ?? entry.kind;
 }
 
-const visibleTreeNameCounts = new WeakMap<readonly KindEntryLike[], ReadonlyMap<string, number>>();
+const visibleTreeNameRows = new WeakMap<readonly KindEntryLike[], ReadonlyMap<string, readonly KindEntryLike[]>>();
 
-function visibleTreeNameCount(entries: readonly KindEntryLike[], name: string): number {
-	let counts = visibleTreeNameCounts.get(entries);
-	if (counts === undefined) {
-		const tally = new Map<string, number>();
+function visibleRowsNamed(entries: readonly KindEntryLike[], name: string): readonly KindEntryLike[] {
+	let rows = visibleTreeNameRows.get(entries);
+	if (rows === undefined) {
+		const named = new Map<string, KindEntryLike[]>();
 		for (const entry of entries) {
 			if (entry.anon === true || entry.hidden === true) continue;
 			const treeName = treeNameOf(entry);
-			tally.set(treeName, (tally.get(treeName) ?? 0) + 1);
+			(named.get(treeName) ?? named.set(treeName, []).get(treeName)!).push(entry);
 		}
-		counts = tally;
-		visibleTreeNameCounts.set(entries, counts);
+		rows = named;
+		visibleTreeNameRows.set(entries, rows);
 	}
-	return counts.get(name) ?? 0;
+	return rows.get(name) ?? [];
 }
 
 export function isRenamedEntry(entry: KindEntryLike, entries: readonly KindEntryLike[]): boolean {
@@ -56,7 +57,7 @@ export function isRenamedEntry(entry: KindEntryLike, entries: readonly KindEntry
 		entry.parseId === undefined &&
 		entry.symbolName !== undefined &&
 		entry.symbolName !== entry.kind &&
-		visibleTreeNameCount(entries, entry.symbolName) === 1
+		visibleRowsNamed(entries, entry.symbolName).every((row) => row === entry || row.copyOf?.includes(entry.kind) === true)
 	);
 }
 

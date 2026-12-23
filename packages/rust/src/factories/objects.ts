@@ -9,9 +9,11 @@ import type {
 	ListItems,
 	ListOptions,
 	NonEmptyArgs,
+	ConfigOf,
 	NonEmptyArray,
 	NumericConfig,
 	NumericLiteral,
+	OmitEach,
 	RefuseUndeclared,
 	RefusingConfig,
 	SupertypeSurface,
@@ -31,6 +33,8 @@ import {
 	listElementsHop,
 	wrapHoisted,
 	wrapHoistedEach,
+	isNodeOfKind,
+	wholeOr,
 	listSlotWith,
 	LIST_METHODS,
 	listIterator,
@@ -61,6 +65,8 @@ import {
 	objectSlots,
 	objectHop,
 	applySetter,
+	fillsSlot,
+	refuseLostArm,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -1304,7 +1310,9 @@ export function buildUnionItem(config: T.UnionItem.Config): T.UnionItem.Bound {
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -1316,7 +1324,9 @@ export function buildUnionItem(config: T.UnionItem.Config): T.UnionItem.Bound {
 				v.length === 0
 					? buildFieldDeclarationList()
 					: buildFieldDeclarationList(
-							(buildFieldDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.FieldDeclarationListElements)
+								? (v as never)
+								: (buildFieldDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.FieldDeclarationList
 		),
@@ -1432,8 +1442,10 @@ function buildUnionItem$with(node: Held, setter: string, args: readonly unknown[
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -1482,8 +1494,10 @@ function buildUnionItem$with(node: Held, setter: string, args: readonly unknown[
 						v.length === 0
 							? buildFieldDeclarationList()
 							: buildFieldDeclarationList(
-									(buildFieldDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.FieldDeclarationListElements)
+										? (v as never)
+										: (buildFieldDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.FieldDeclarationListElements]))
 				],
 				TSKindId.FieldDeclarationList
 			);
@@ -1556,7 +1570,9 @@ export function buildEnumItem(config: T.EnumItem.Config): T.EnumItem.Bound {
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -1568,7 +1584,9 @@ export function buildEnumItem(config: T.EnumItem.Config): T.EnumItem.Bound {
 				v.length === 0
 					? buildEnumVariantList()
 					: buildEnumVariantList(
-							(buildEnumVariantListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.EnumVariantListElements)
+								? (v as never)
+								: (buildEnumVariantListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.EnumVariantList
 		),
@@ -1684,8 +1702,10 @@ function buildEnumItem$with(node: Held, setter: string, args: readonly unknown[]
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -1734,8 +1754,10 @@ function buildEnumItem$with(node: Held, setter: string, args: readonly unknown[]
 						v.length === 0
 							? buildEnumVariantList()
 							: buildEnumVariantList(
-									(buildEnumVariantListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.EnumVariantListElements)
+										? (v as never)
+										: (buildEnumVariantListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.EnumVariantListElements]))
 				],
 				TSKindId.EnumVariantList
 			);
@@ -2942,7 +2964,9 @@ export function buildTypeItem(config: T.TypeItem.Config): T.TypeItem.Bound {
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -3063,8 +3087,10 @@ function buildTypeItem$with(node: Held, setter: string, args: readonly unknown[]
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -3177,7 +3203,9 @@ export function buildFunctionItem(config: T.FunctionItem.Config): T.FunctionItem
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -3346,8 +3374,10 @@ function buildFunctionItem$with(node: Held, setter: string, args: readonly unkno
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -3529,7 +3559,9 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -3693,8 +3725,10 @@ function buildFunctionSignatureItem$with(node: Held, setter: string, args: reado
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -4110,7 +4144,9 @@ export function buildTraitItem(config: T.TraitItem.Config): T.TraitItem.Bound {
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -4254,8 +4290,10 @@ function buildTraitItem$with(node: Held, setter: string, args: readonly unknown[
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -4404,7 +4442,9 @@ export function buildAssociatedType(config: T.AssociatedType.Config): T.Associat
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -4502,8 +4542,10 @@ function buildAssociatedType$with(node: Held, setter: string, args: readonly unk
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -4639,7 +4681,11 @@ export function buildHigherRankedTraitBound(config: T.HigherRankedTraitBound.Con
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
-			buildTypeParameters((buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
+			buildTypeParameters(
+				isNodeOfKind(v, TSKindId.TypeParametersElements)
+					? (v as never)
+					: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+			),
 		TSKindId.TypeParameters
 	);
 	const _type = kindIdStorage<NonNullable<T.HigherRankedTraitBound['_type']>>(config.type);
@@ -4713,8 +4759,10 @@ function buildHigherRankedTraitBound$with(node: Held, setter: string, args: read
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						buildTypeParameters(
-							(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-						))(args)
+							isNodeOfKind(v, TSKindId.TypeParametersElements)
+								? (v as never)
+								: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -5491,7 +5539,11 @@ export function buildScopedUseList(config: Partial<T.ScopedUseList.Config> = {})
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildUseList()
-					: buildUseList((buildUseClauses as unknown as (...items: never[]) => never)(...(v as never[]))),
+					: buildUseList(
+							isNodeOfKind(v, TSKindId.UseClauses)
+								? (v as never)
+								: (buildUseClauses as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.UseList
 		),
 		() => buildUseList()
@@ -5557,7 +5609,11 @@ function buildScopedUseList$with(node: Held, setter: string, args: readonly unkn
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildUseList()
-							: buildUseList((buildUseClauses as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
+							: buildUseList(
+									isNodeOfKind(v, TSKindId.UseClauses)
+										? (v as never)
+										: (buildUseClauses as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.UseClauses]))
 				],
 				TSKindId.UseList
 			);
@@ -6880,7 +6936,11 @@ export function buildGenericFunction(config: T.GenericFunction.Config): T.Generi
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
-			buildTypeArguments((buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))),
+			buildTypeArguments(
+				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+					? (v as never)
+					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+			),
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
@@ -6957,8 +7017,10 @@ function buildGenericFunction$with(node: Held, setter: string, args: readonly un
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						buildTypeArguments(
-							(buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-						))(args)
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -6991,7 +7053,11 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
-			buildTypeArguments((buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))),
+			buildTypeArguments(
+				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+					? (v as never)
+					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+			),
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
@@ -7067,8 +7133,10 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						buildTypeArguments(
-							(buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-						))(args)
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -7103,7 +7171,11 @@ export function buildGenericTypeWithTurbofish(
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
-			buildTypeArguments((buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))),
+			buildTypeArguments(
+				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+					? (v as never)
+					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+			),
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
@@ -7180,8 +7252,10 @@ function buildGenericTypeWithTurbofish$with(node: Held, setter: string, args: re
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						buildTypeArguments(
-							(buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-						))(args)
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -7589,7 +7663,9 @@ export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bo
 			v.length === 0
 				? undefined
 				: buildTypeArguments(
-						(buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+							? (v as never)
+							: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeArguments
 	);
@@ -7673,8 +7749,10 @@ function buildTypeBinding$with(node: Held, setter: string, args: readonly unknow
 						v.length === 0
 							? undefined
 							: buildTypeArguments(
-									(buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+										? (v as never)
+										: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -7803,7 +7881,9 @@ export function buildAbstractType(config: T.AbstractType.Config): T.AbstractType
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -7879,8 +7959,10 @@ function buildAbstractType$with(node: Held, setter: string, args: readonly unkno
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -8576,7 +8658,11 @@ export function buildCallExpression(config: T.CallExpression.Config): T.CallExpr
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildArguments()
-					: buildArguments((buildArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))),
+					: buildArguments(
+							isNodeOfKind(v, TSKindId.ArgumentsElements)
+								? (v as never)
+								: (buildArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.Arguments
 		),
 		() => buildArguments()
@@ -8655,9 +8741,11 @@ function buildCallExpression$with(node: Held, setter: string, args: readonly unk
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildArguments()
-							: buildArguments((buildArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: buildArguments(
+									isNodeOfKind(v, TSKindId.ArgumentsElements)
+										? (v as never)
+										: (buildArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ArgumentsElements]))
 				],
 				TSKindId.Arguments
 			);
@@ -9048,7 +9136,9 @@ export function buildStructExpression(config: T.StructExpression.Config): T.Stru
 				v.length === 0
 					? buildFieldInitializerList()
 					: buildFieldInitializerList(
-							(buildFieldInitializerListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.FieldInitializerListElements)
+								? (v as never)
+								: (buildFieldInitializerListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.FieldInitializerList
 		),
@@ -9118,8 +9208,10 @@ function buildStructExpression$with(node: Held, setter: string, args: readonly u
 						v.length === 0
 							? buildFieldInitializerList()
 							: buildFieldInitializerList(
-									(buildFieldInitializerListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.FieldInitializerListElements)
+										? (v as never)
+										: (buildFieldInitializerListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.FieldInitializerListElements]))
 				],
 				TSKindId.FieldInitializerList
 			);
@@ -9849,7 +9941,11 @@ export function buildMatchExpression(config: T.MatchExpression.Config): T.MatchE
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildMatchBlock()
-					: buildMatchBlock((buildMatchBlockArms as unknown as (...items: never[]) => never)(...(v as never[]))),
+					: buildMatchBlock(
+							isNodeOfKind(v, TSKindId.MatchBlockArms)
+								? (v as never)
+								: (buildMatchBlockArms as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.MatchBlock
 		),
 		() => buildMatchBlock()
@@ -10618,7 +10714,7 @@ export function buildClosureParameters(...args: unknown[]): T.ClosureParameters.
 			[
 				[
 					331, 332, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 329, 1, 262, 314, 315, 317, 318,
-					323, 316, 324, 325, 320, 321, 299, 258, 434, 420, 421, 419, 386, 387
+					323, 316, 324, 325, 320, 321, 299, 258, 434, 420, 421, 419, 385, 386
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -11400,7 +11496,11 @@ export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericP
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
-			buildTypeArguments((buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))),
+			buildTypeArguments(
+				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+					? (v as never)
+					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+			),
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
@@ -11476,8 +11576,10 @@ function buildGenericPattern$with(node: Held, setter: string, args: readonly unk
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						buildTypeArguments(
-							(buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-						))(args)
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.TypeArgumentsElements]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -16933,17 +17035,17 @@ function buildAttributeInput$with(node: Held, setter: string, args: readonly unk
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.AttributeInput.Config>['value']>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildAttributeInput({ ...config, value: value })
-						: buildAttributeInput({ ...config, arguments: undefined, value: value })
+					fillsSlot(value)
+						? buildAttributeInput({ ...config, arguments: undefined, value: value })
+						: (refuseLostArm(node, handle, '_value', false), buildAttributeInput({ ...config, value: value }))
 				)
 			);
 		case 'arguments':
 			return applySetter(args, (value: Admit<T.DelimTokenTree>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildAttributeInput({ ...config, arguments: value })
-						: buildAttributeInput({ ...config, value: undefined, arguments: value })
+					fillsSlot(value)
+						? buildAttributeInput({ ...config, value: undefined, arguments: value })
+						: (refuseLostArm(node, handle, '_arguments', false), buildAttributeInput({ ...config, arguments: value }))
 				)
 			);
 	}
@@ -17602,7 +17704,9 @@ export function buildImplItemBody(config: T.ImplItemBody.Config): T.ImplItemBody
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -17715,8 +17819,10 @@ function buildImplItemBody$with(node: Held, setter: string, args: readonly unkno
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -17834,7 +17940,9 @@ export function buildImplItemSemi(config: T.ImplItemSemi.Config): T.ImplItemSemi
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -17932,8 +18040,10 @@ function buildImplItemSemi$with(node: Held, setter: string, args: readonly unkno
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -18234,7 +18344,11 @@ export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Confi
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildForLifetimes(
+						isNodeOfKind(v, TSKindId.Lifetimes)
+							? (v as never)
+							: (buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.ForLifetimes
 	);
 	const _trait = config.trait;
@@ -18316,7 +18430,11 @@ function buildFunctionTypeTraitForm$with(node: Held, setter: string, args: reado
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
+							: buildForLifetimes(
+									isNodeOfKind(v, TSKindId.Lifetimes)
+										? (v as never)
+										: (buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Lifetimes]))
 				],
 				TSKindId.ForLifetimes
 			);
@@ -18416,7 +18534,11 @@ export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Con
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildForLifetimes(
+						isNodeOfKind(v, TSKindId.Lifetimes)
+							? (v as never)
+							: (buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.ForLifetimes
 	);
 	const _unsafe = strictBooleanStorage(config.unsafe);
@@ -18503,7 +18625,11 @@ function buildFunctionTypeFnForm$with(node: Held, setter: string, args: readonly
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
+							: buildForLifetimes(
+									isNodeOfKind(v, TSKindId.Lifetimes)
+										? (v as never)
+										: (buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Lifetimes]))
 				],
 				TSKindId.ForLifetimes
 			);
@@ -19030,15 +19156,27 @@ export function objectPointerTypeMut$with$type(this: WithMembers, ...args: unkno
 }
 
 export function buildRangeExpressionBounded<
-	StartSlot extends T.RangeExpressionBounded.Config['start'],
-	EndSlot extends T.RangeExpressionBounded.Config['end']
+	StartSlot extends ConfigOf<T.RangeExpressionBounded>['start'],
+	EndSlot extends ConfigOf<T.RangeExpressionBounded>['end']
 >(
-	config: RefusingConfig<T.RangeExpressionBounded.Config, { start: StartSlot; end: EndSlot }>
+	config: RefusingConfig<
+		| (OmitEach<ConfigOf<T.RangeExpressionBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangeExpressionBounded>,
+		{ start: StartSlot; end: EndSlot }
+	>
 ): T.RangeExpressionBounded.Bound;
-export function buildRangeExpressionBounded(config: T.RangeExpressionBounded.Config): T.RangeExpressionBounded.Bound {
+export function buildRangeExpressionBounded(
+	config:
+		| (OmitEach<ConfigOf<T.RangeExpressionBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangeExpressionBounded>
+): T.RangeExpressionBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangeExpressionBounded, [config]);
+	const _pinned: Partial<ConfigOf<T.RangeExpressionBounded>> = config;
 	const _start = kindIdStorage<NonNullable<T.RangeExpressionBounded['_start']>>(config.start);
-	const _operator = kindIdStorage<NonNullable<T.RangeExpressionBounded['_operator']>>(config.operator);
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangeExpressionBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangeExpressionBounded['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -19067,7 +19205,6 @@ export function buildRangeExpressionBounded(config: T.RangeExpressionBounded.Con
 	};
 	node.$with = {
 		start: objectRangeExpressionBounded$with$start,
-		operator: objectRangeExpressionBounded$with$operator,
 		end: objectRangeExpressionBounded$with$end,
 		[RECEIVER]: node
 	};
@@ -19077,18 +19214,14 @@ export function buildRangeExpressionBounded(config: T.RangeExpressionBounded.Con
 
 function buildRangeExpressionBounded$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.RangeExpressionBounded.Config;
+	const config = node[INPUT] as ConfigOf<T.RangeExpressionBounded>;
 	switch (setter) {
 		case 'start':
-			return applySetter(args, (value: Admit<NonNullable<T.RangeExpressionBounded.Config>['start']>) =>
+			return applySetter(args, (value: Admit<NonNullable<ConfigOf<T.RangeExpressionBounded>>['start']>) =>
 				rebuilt(node, handle, () => buildRangeExpressionBounded({ ...config, start: value }))
 			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.RangeExpressionBounded.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildRangeExpressionBounded({ ...config, operator: value }))
-			);
 		case 'end':
-			return applySetter(args, (value: Admit<NonNullable<T.RangeExpressionBounded.Config>['end']>) =>
+			return applySetter(args, (value: Admit<NonNullable<ConfigOf<T.RangeExpressionBounded>>['end']>) =>
 				rebuilt(node, handle, () => buildRangeExpressionBounded({ ...config, end: value }))
 			);
 	}
@@ -19105,9 +19238,6 @@ export function objectRangeExpressionBounded$end(this: Held & Readonly<Record<st
 }
 export function objectRangeExpressionBounded$with$start(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'start', args);
-}
-export function objectRangeExpressionBounded$with$operator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'operator', args);
 }
 export function objectRangeExpressionBounded$with$end(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'end', args);
@@ -21107,14 +21237,25 @@ export function objectMacroDefinitionBrace$with$macroRules(this: WithMembers, ..
 	return callSetter(this, 'macroRules', args);
 }
 
-export function buildRangePatternUpperBounded<EndSlot extends T.RangePatternUpperBounded.Config['end']>(
-	config: RefusingConfig<T.RangePatternUpperBounded.Config, { end: EndSlot }, T.RangePatternUpperBounded>
+export function buildRangePatternUpperBounded<EndSlot extends ConfigOf<T.RangePatternUpperBounded>['end']>(
+	config: RefusingConfig<
+		| (OmitEach<ConfigOf<T.RangePatternUpperBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternUpperBounded>,
+		{ end: EndSlot },
+		T.RangePatternUpperBounded
+	>
 ): T.RangePatternUpperBounded.Bound;
 export function buildRangePatternUpperBounded(
-	config: T.RangePatternUpperBounded.Config
+	config:
+		| (OmitEach<ConfigOf<T.RangePatternUpperBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternUpperBounded>
 ): T.RangePatternUpperBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangePatternUpperBounded, [config]);
-	const _operator = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_operator']>>(config.operator);
+	const _pinned: Partial<ConfigOf<T.RangePatternUpperBounded>> = config;
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangePatternUpperBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'range_pattern_upper_bounded', { operator: _operator, end: _end });
@@ -21138,25 +21279,17 @@ export function buildRangePatternUpperBounded(
 		[WITH]: buildRangePatternUpperBounded$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		operator: objectRangePatternUpperBounded$with$operator,
-		end: objectRangePatternUpperBounded$with$end,
-		[RECEIVER]: node
-	};
+	node.$with = { end: objectRangePatternUpperBounded$with$end, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RangePatternUpperBounded.Bound;
 }
 
 function buildRangePatternUpperBounded$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.RangePatternUpperBounded.Config;
+	const config = node[INPUT] as ConfigOf<T.RangePatternUpperBounded>;
 	switch (setter) {
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.RangePatternUpperBounded.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildRangePatternUpperBounded({ ...config, operator: value }))
-			);
 		case 'end':
-			return applySetter(args, (value: Admit<NonNullable<T.RangePatternUpperBounded.Config>['end']>) =>
+			return applySetter(args, (value: Admit<NonNullable<ConfigOf<T.RangePatternUpperBounded>>['end']>) =>
 				rebuilt(node, handle, () => buildRangePatternUpperBounded({ ...config, end: value }))
 			);
 	}
@@ -21168,23 +21301,33 @@ export function objectRangePatternUpperBounded$operator(this: Held & Readonly<Re
 export function objectRangePatternUpperBounded$end(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_end');
 }
-export function objectRangePatternUpperBounded$with$operator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'operator', args);
-}
 export function objectRangePatternUpperBounded$with$end(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'end', args);
 }
 
 export function buildRangePatternBounded<
-	StartSlot extends T.RangePatternBounded.Config['start'],
-	EndSlot extends T.RangePatternBounded.Config['end']
+	StartSlot extends ConfigOf<T.RangePatternBounded>['start'],
+	EndSlot extends ConfigOf<T.RangePatternBounded>['end']
 >(
-	config: RefusingConfig<T.RangePatternBounded.Config, { start: StartSlot; end: EndSlot }, T.RangePatternBounded>
+	config: RefusingConfig<
+		| (OmitEach<ConfigOf<T.RangePatternBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternBounded>,
+		{ start: StartSlot; end: EndSlot },
+		T.RangePatternBounded
+	>
 ): T.RangePatternBounded.Bound;
-export function buildRangePatternBounded(config: T.RangePatternBounded.Config): T.RangePatternBounded.Bound {
+export function buildRangePatternBounded(
+	config:
+		| (OmitEach<ConfigOf<T.RangePatternBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternBounded>
+): T.RangePatternBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangePatternBounded, [config]);
+	const _pinned: Partial<ConfigOf<T.RangePatternBounded>> = config;
 	const _start = kindIdStorage<NonNullable<T.RangePatternBounded['_start']>>(config.start);
-	const _operator = kindIdStorage<NonNullable<T.RangePatternBounded['_operator']>>(config.operator);
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangePatternBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangePatternBounded['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -21213,7 +21356,6 @@ export function buildRangePatternBounded(config: T.RangePatternBounded.Config): 
 	};
 	node.$with = {
 		start: objectRangePatternBounded$with$start,
-		operator: objectRangePatternBounded$with$operator,
 		end: objectRangePatternBounded$with$end,
 		[RECEIVER]: node
 	};
@@ -21223,18 +21365,14 @@ export function buildRangePatternBounded(config: T.RangePatternBounded.Config): 
 
 function buildRangePatternBounded$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.RangePatternBounded.Config;
+	const config = node[INPUT] as ConfigOf<T.RangePatternBounded>;
 	switch (setter) {
 		case 'start':
-			return applySetter(args, (value: Admit<NonNullable<T.RangePatternBounded.Config>['start']>) =>
+			return applySetter(args, (value: Admit<NonNullable<ConfigOf<T.RangePatternBounded>>['start']>) =>
 				rebuilt(node, handle, () => buildRangePatternBounded({ ...config, start: value }))
 			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.RangePatternBounded.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildRangePatternBounded({ ...config, operator: value }))
-			);
 		case 'end':
-			return applySetter(args, (value: Admit<NonNullable<T.RangePatternBounded.Config>['end']>) =>
+			return applySetter(args, (value: Admit<NonNullable<ConfigOf<T.RangePatternBounded>>['end']>) =>
 				rebuilt(node, handle, () => buildRangePatternBounded({ ...config, end: value }))
 			);
 	}
@@ -21251,9 +21389,6 @@ export function objectRangePatternBounded$end(this: Held & Readonly<Record<strin
 }
 export function objectRangePatternBounded$with$start(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'start', args);
-}
-export function objectRangePatternBounded$with$operator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'operator', args);
 }
 export function objectRangePatternBounded$with$end(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'end', args);
@@ -21370,7 +21505,9 @@ export function buildStructItemBrace(config: T.StructItemBrace.Config): T.Struct
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -21382,7 +21519,9 @@ export function buildStructItemBrace(config: T.StructItemBrace.Config): T.Struct
 				v.length === 0
 					? buildFieldDeclarationList()
 					: buildFieldDeclarationList(
-							(buildFieldDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.FieldDeclarationListElements)
+								? (v as never)
+								: (buildFieldDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.FieldDeclarationList
 		),
@@ -21498,8 +21637,10 @@ function buildStructItemBrace$with(node: Held, setter: string, args: readonly un
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -21549,8 +21690,10 @@ function buildStructItemBrace$with(node: Held, setter: string, args: readonly un
 						v.length === 0
 							? buildFieldDeclarationList()
 							: buildFieldDeclarationList(
-									(buildFieldDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.FieldDeclarationListElements)
+										? (v as never)
+										: (buildFieldDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.FieldDeclarationListElements]))
 				],
 				TSKindId.FieldDeclarationList
 			);
@@ -21623,7 +21766,9 @@ export function buildStructItemTuple(config: T.StructItemTuple.Config): T.Struct
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -21634,7 +21779,11 @@ export function buildStructItemTuple(config: T.StructItemTuple.Config): T.Struct
 				v.length === 0
 					? buildOrderedFieldDeclarationList()
 					: buildOrderedFieldDeclarationList(
-							(buildOrderedFieldDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.OrderedFieldDeclarationListElements)
+								? (v as never)
+								: (buildOrderedFieldDeclarationListElements as unknown as (...items: never[]) => never)(
+										...(v as never[])
+									)
 						),
 			TSKindId.OrderedFieldDeclarationList
 		),
@@ -21751,8 +21900,10 @@ function buildStructItemTuple$with(node: Held, setter: string, args: readonly un
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -21792,10 +21943,12 @@ function buildStructItemTuple$with(node: Held, setter: string, args: readonly un
 						v.length === 0
 							? buildOrderedFieldDeclarationList()
 							: buildOrderedFieldDeclarationList(
-									(buildOrderedFieldDeclarationListElements as unknown as (...items: never[]) => never)(
-										...(v as never[])
-									)
-								))(args)
+									isNodeOfKind(v, TSKindId.OrderedFieldDeclarationListElements)
+										? (v as never)
+										: (buildOrderedFieldDeclarationListElements as unknown as (...items: never[]) => never)(
+												...(v as never[])
+											)
+								))(wholeOr(args, [TSKindId.OrderedFieldDeclarationListElements]))
 				],
 				TSKindId.OrderedFieldDeclarationList
 			);
@@ -21870,7 +22023,9 @@ export function buildStructItemUnit(config: T.StructItemUnit.Config): T.StructIt
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -21976,8 +22131,10 @@ function buildStructItemUnit$with(node: Held, setter: string, args: readonly unk
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -24207,7 +24364,9 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -24376,8 +24535,10 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -24561,7 +24722,9 @@ export function buildSignatureMethodDeclaration(
 			v.length === 0
 				? undefined
 				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameters
 	);
@@ -24725,8 +24888,10 @@ function buildSignatureMethodDeclaration$with(node: Held, setter: string, args: 
 						v.length === 0
 							? undefined
 							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);

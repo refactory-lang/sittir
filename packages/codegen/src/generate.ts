@@ -19,8 +19,8 @@ import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
-import { emitModule } from './bindings/read.ts';
-import type { EmitDiagnostic, EmitInputs, EmitModule, EmitRequest } from './emitters/inputs/index.ts';
+import { emitGenerated, emitMessage } from './emit-generated.ts';
+import type { EmitInputs, EmitModule } from './emitters/inputs/index.ts';
 import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
 import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
@@ -94,24 +94,6 @@ export interface GenerateConfig {
 	compilation?: Compilation;
 	allowDiagnostics?: ReadonlySet<string>;
 	rederiveJoinSeams?: boolean;
-}
-
-export interface Emitted {
-	readonly text: string;
-	readonly diagnostics: readonly EmitDiagnostic[];
-}
-
-const emitMessage = ({ module, path, slot, message }: EmitDiagnostic): string => `${path === undefined ? module : `${path}${slot === undefined ? '' : `.${slot}`}`}: ${message}`;
-
-export async function emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted> {
-	const { text, diagnostics } = await emitModule(grammar, request);
-	const gaps = diagnostics.filter(({ code }) => code === 'emit-pinned-gap');
-	if (gaps.length > 0) {
-		const blocked = gaps.map((gap): GrammarDiagnostic => ({ scope: 'grammar', grammar, code: gap.code, severity: 'error', canProceed: false, message: emitMessage(gap) }));
-		throw new GrammarDiagnosticError(blocked, blocked);
-	}
-	if (text === undefined) throw new Error(`the emitter of ${request.module} returned no text and reported no pinned gap`);
-	return { text, diagnostics };
 }
 
 export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
@@ -252,6 +234,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 									? `${path}.${slot}: each of its kinds holds ${kinds[0]} under a different narrowing, so ${kinds.length === 1 ? 'no node of it fits every one, and it goes in as a structure only' : `it takes only what every one admits: ${kinds.slice(1).join(' | ')}`}`
 								: code === 'portable-presence-unflagged'
 									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a flag builds a presence slot, so claim it as a flag`
+								: code === 'portable-wrapper-seats-differ'
+									? `${path}.${slot}: a built ${kinds[0]} has no one place, since its seats leave two chains once it is dropped, or an arm admits it though it can hold a kind the arm refuses`
 								: code === 'portable-preset-stepless'
 									? `${path}: the claim on ${kinds[0]} tests its own ${text === undefined ? 'kind' : `text "${text}"`}, so its preset takes no step and no read or build can apply it; test a slot ${kinds[0]} holds, or claim the kind as one path`
 								: `${path}: nothing picks among ${kinds.join(', ')}${holder === undefined ? ', and no holder slot admits them' : ` in ${holder}'s slot ${slot}`}`
@@ -273,7 +257,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			);
 		}
 
-		const [renderEngine, api, backend, consts, options, kinds, types, typesInternal, is] = await Promise.all([
+		const [renderEngine, api, backend, consts, options, kinds, types, typesInternal, is, utils] = await Promise.all([
 			moduleText('src/render-engine.ts', 'render-engine.ts', renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
 			moduleText(
 				'src/api.ts',
@@ -294,7 +278,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			moduleText('src/kinds.ts', 'kinds.ts', emitted.kinds),
 			moduleText('src/types.ts', 'types.ts', emitted.types),
 			moduleText('src/types-internal.ts', 'types-internal.ts', emitted.typesInternal),
-			moduleText('src/is.ts', 'is.ts', emitted.is)
+			moduleText('src/is.ts', 'is.ts', emitted.is),
+			moduleText('src/utils.ts', 'utils.ts', emitted.utils)
 		]);
 
 		const result: GeneratedFiles = {
@@ -311,7 +296,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			factoriesDispatch: emitted.factoriesDispatch,
 			builderNamespaceFiles: emitted.builderNamespaceFiles,
 			wrap: emitted.wrap,
-			utils: emitted.utils,
+			utils,
 			reparseHosts,
 			from: emitted.from,
 			consts,

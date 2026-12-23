@@ -49,6 +49,7 @@ export type Member = { readonly key: string; readonly ref: Ref } | { readonly sp
 export const BUILDERS_PARAM = '$builders';
 export const BUILDERS_TYPE = 'Builders';
 export const BUILDERS_ACCESS = '$at';
+export const LOOSE_PARAM = '$loose';
 export const OVERLAY_NAMESPACE = 'Overlay';
 export const ROUTES_TYPE = 'Routes';
 export const GROUP_TYPE = 'Group';

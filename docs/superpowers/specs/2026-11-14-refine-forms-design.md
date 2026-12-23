@@ -73,7 +73,7 @@ export namespace MemberExpression {
 }
 ```
 
-The bare builder takes `T.MemberExpression.Config`. Each form's builder returns `T.MemberExpression.Bound`, the same node type a read gives.
+The bare builder takes `T.MemberExpression.Config` and returns `T.MemberExpression.Bound`. Each form's builder returns the form's own `Bound`: the kind's `Bound` with each slot the form sets narrowed to what it sets, so `memberExpression.optional(…)` returns `T.MemberExpression.Optional.Bound`, whose `operator()` is `TSKindId.OptionalChain` (the user, 2026-12-23: "Yes, per form"). It fits wherever the kind is expected. No setter narrows with it, since a slot a form sets has none (the user, 2026-11-15: "Remove the setters altogether - the form 'defines'"). A form has no `Parsed`, `BuildArgs` or `LooseArgs` of its own: a read gives the kind's `Parsed`, and `Parameters<typeof build.memberExpression.optional>` names the arguments.
 
 Every form's config, and the bare builder's, is built from the kind's emitted `Config` (`ConfigFor<…>`), never from the structural `ConfigOf<T.X>`. A preference slot such as `using_declaration`'s `automaticSemicolon` stays in `options`, so `coerceToUsingDeclaration` and the strict builder module's `BuildArgs` row still match the builder.
 
@@ -96,12 +96,12 @@ Every form's config, and the bare builder's, is built from the kind's emitted `C
 **The bare builder.** Let F be the fields the default's selections pin.
 - Its config is the full config with the fields in F omitted together or given together: `Omit<Full, F> | Full`. For one field, that's the full config with the field optional.
 - When every field in F is omitted, the builder pins them as the default form does. When they're given, it uses them as given. A loose call that gives only part of F is refused, naming the form's fields.
-- The loose (`build`) and strict (`ir`) surfaces behave the same way.
+- The loose (`build`) and strict (`ir`) surfaces behave the same way, except where the default leaves one slot. There the builder takes that slot's value too, and the strict one takes the config only with the fields in F given ([a form that leaves one slot](#a-form-that-leaves-one-slot)).
 
 **`T.X.Config`.** Today it's `<first form>.Config` with the doc "Default form: '<name>' (first-declared)", while the bare builder actually takes the full config. After:
 - With a declared default, `T.X.Config` is the bare builder's config, `Omit<Full, F> | Full`, and the doc names the default.
 - Without one, it's the full config, and the doc says there's no default form.
-- `object_type`'s refine (curly and flow) declares `default: 'curly'`, its first form, so `ir.objectType({ members })` builds `{ … }`. `T.ObjectType.Config` and `T.InterfaceBody.Config` become `Omit<Full, 'opening' | 'closing'> | Full`. `Curly.Config` stays assignable to them.
+- `object_type`'s refine (curly and flow) declares `default: 'curly'`, its first form, so `ir.objectType(member, member)` builds `{ … }`. `T.ObjectType.Config` and `T.InterfaceBody.Config` become `Omit<Full, 'opening' | 'closing'> | Full`. `Curly.Config` stays assignable to them.
 
 ## Forms keep the kind's routes
 
@@ -120,7 +120,8 @@ A form that leaves one slot takes that slot's value directly, as a kind with one
 | typescript `ir.objectType` and `ir.interfaceBody`, with their `.curly` and `.flow` | `curly({ members })` | `curly(members)` |
 
 - **The argument's shape** follows the classification a one-slot kind uses, so an optional slot's argument may be left out and a list slot takes its items.
-- **A bare builder with a declared default** follows it too. When the default leaves one slot, the builder takes that slot's value, or the full config with the pinned field: `ir.rangePattern.upperBounded(b)`, or `ir.rangePattern.upperBounded({ operator, end })`.
+- **The loose surface takes the config too,** as its one-slot kinds do: `build.prefixUnaryExpression.bang({ expression: 'x' })`. The strict surface takes the value only. Its types refuse the config, so a strict form doesn't look for one: what it's given goes to the kind's builder as the value, and that builder's own check refuses a config under `verifyStructure: 'runtime'`.
+- **A bare builder with a declared default** follows it too. When the default leaves one slot, the builder takes that slot's value, or the full config with the pinned field, on both surfaces: `ir.rangePattern.upperBounded(b)`, or `ir.rangePattern.upperBounded({ operator, end })`. The loose one also takes the config without the pinned field.
 
 ## One name per form
 
@@ -172,7 +173,7 @@ The variant hoist of `_for_header` mints `for_header_using_kind`. Naming it in `
 | typescript bare builders | `operator` / `kind` required | optional on `memberExpression`, `usingDeclaration`, `forHeaderUsingKind`; `opening`/`closing` optional together on `objectType`, `interfaceBody` |
 | `T.MemberExpression`, `T.UsingDeclaration`, `T.ForHeaderUsingKind` | — | gain `Dot`/`Optional` and `Plain`/`Await` namespaces; `Config` as above |
 | `T.ObjectType.Config`, `T.InterfaceBody.Config` | `Curly.Config` | `Omit<Full, 'opening' \| 'closing'> \| Full` |
-| every form that leaves one slot | takes a config with that slot | takes the slot's value |
+| every form that leaves one slot | takes a config with that slot | takes the slot's value; the loose surface still takes the config too |
 | rust `ir.rangeExpression.bounded`, `ir.rangePattern.bounded` | `operator` required; patterns have `.dotDot`, `.dotDotEq`, `.dotDotDot` | `operator` optional; both have `.exclusive`, `.inclusive`, `.legacy` |
 | rust `ir.rangePattern.upperBounded` | `{ operator, end }`; `.dotDot`, `.dotDotEq` | the end, or `{ operator, end }`; `.exclusive`, `.inclusive` |
 | rust `ir.rangeExpression.upperBounded` | the end | the end, or `{ operator, end }`; `.exclusive`, `.inclusive`, once the grammar has `..=b` |

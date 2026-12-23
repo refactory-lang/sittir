@@ -2,6 +2,8 @@
 
 Status: approved by the maintainer (2026-11-10). Plan: `docs/superpowers/plans/2026-11-10-native-file-io-and-format-batch.md`.
 
+**Query amendment approved 2026-12-22.** The [query design](2026-10-08-one-query-evaluator.md) governs evaluation. The [native query plan](../plans/2026-12-22-native-queries.md) owns the query changes below, including guard updates. File I/O can ship independently.
+
 ## Why
 
 - **Text crosses the JavaScript–native boundary where no caller asked for it.**
@@ -28,6 +30,7 @@ Status: approved by the maintainer (2026-11-10). Plan: `docs/superpowers/plans/2
   - The thread count is a `createEngine` option, `threads`.
 - **`write` and `create` admit what `render` admits** (2026-11-12): `write(path, root: Renderable<root kind>)` and `create(path, fn: (build) => Renderable<root kind>)`, the same admission `render`, builder slots and `$with` setters use, so an edited root is accepted. This replaces the earlier `API['root'] | API['rootBound']` pick, which refused an edited root, and `LanguageAPI.rootBound` is removed.
 - **"Remove the build hook only"** (2026-11-12). The build interceptor hook goes. The `parse`, `render` and `file` hooks stay.
+- **A `parse` interceptor calls `source()` for the text** (2026-12-22), as a `file` interceptor calls `diff()`. The method replaces the `source` property for `parse` and `read` alike, so nothing is loaded for an interceptor that doesn't ask, and no getter is needed.
 
 Earlier rulings this design keeps:
 - optimizations may be arena-only;
@@ -65,7 +68,7 @@ Earlier rulings this design keeps:
 
 - **`engine.read(path)`** reads and parses the file natively, so the source never enters JavaScript. It returns the root, as `parse` does.
   - A file that can't be read or isn't valid UTF-8 rejects, naming the path and the cause.
-  - When a `parse` interceptor is registered, the interceptor's `call.source` needs the text. In that case only, `read` loads the source into JavaScript for it.
+  - A `parse` interceptor receives `{ source() }`. The file's text enters JavaScript only when the interceptor calls `source()`, before or after `next()`, and it is the text that was parsed even if the file has changed since.
 - **`engine.write(path, root)`** returns a `Pending`.
   - Committing renders the root natively and writes it through the one native writer.
   - Commit semantics are unchanged: awaiting it commits once, `await using` commits at the end of the scope, and one that is neither awaited nor disposed writes nothing.
@@ -95,21 +98,24 @@ Earlier rulings this design keeps:
 | Today | End state |
 |---|---|
 | `parse` returns a JSON string, which JavaScript parses | `parse` returns a plain object: the tree id, the tree's options layer, and the error regions |
-| `descendants` takes its start and its plan as JSON strings on every batch | a plan is compiled once natively per engine and named by a handle; the start is numbers |
-| `planHolds` takes its addresses and its plan as JSON strings | addresses as a typed array, and the plan by handle |
+| `descendants` and `planHolds` take JSON strings | one typed `QueryPlan` with numeric operations and addresses, compiled once while resident in a bounded per-engine cache |
 | arena `save` brings the text into JavaScript | the native writer |
 | `read`, `write` and `create` are unbuilt | native, as above |
 
+On live arena roots, including those from `read(path)`, native code evaluates the declarative query up to the first opaque JavaScript callback. Only the routes needed by the consumer (including original slot and list positions), direct slot values or terminal results cross. Candidates rejected by that prefix and source buffers stay native. An explicit callback can ask for a node's text under the usual rules. An evicted handle cannot alias a new plan, and disposal releases the cache.
+
 ### A guard against new crossings
 
-A test lists every napi function that takes or returns a string, a JSON string, or a bulk buffer, each with its reason. A reason is one of:
-- text the caller asked for (`render`, `text(span)`);
-- input the caller handed in: a source (`parse(source)`), a query's patterns, a file path, or text a render interceptor produced;
-- a built node's buffers, which JavaScript owns by design;
-- a parsed tree's record words lent to JavaScript (`chunk`), which are records, not source bytes;
-- an error message.
+A test lists every napi function that takes or returns a string, JSON string or bulk buffer. Each entry needs a reason.
 
-A string crossing with no listed reason fails. A listed one that no longer exists fails too, asking for its entry to be removed. The list only shrinks.
+- Text the caller requested (`render`, `text(span)`)
+- Caller inputs including `parse(source)`, query operands and patterns, a file path or text a render interceptor produced
+- Requested query results including numeric routes, direct slot values and terminal results
+- A built node's buffers, which JavaScript owns by design
+- A parsed tree's record words lent to JavaScript (`chunk`), distinct from source bytes
+- An error message
+
+An unlisted crossing fails. An entry that no longer exists fails too. The list only shrinks except when replacing the legacy query JSON calls with tested query inputs and results. Track each surviving legacy call by name until its replacement lands.
 
 ### What still crosses, by design
 
@@ -118,6 +124,7 @@ A string crossing with no listed reason fails. A listed one that no longer exist
 - `$snapshot()`, which returns plain data. It is refused in arena storage until the snapshot rule is unified.
 - Trivia sides read and written through `$trivia`.
 - The source handed to `parse(source)`.
+- Query inputs and requested results as described above.
 - Whatever an interceptor asks for.
 
 ### The format batch
@@ -164,8 +171,6 @@ What it guarantees:
 
 - The asynchronous napi mechanism and the thread pool's implementation.
 - Tuning the chunk sizes, within the probe's finding.
-- The plan handle's shape, and its lifetime: it lives as long as its engine.
-- The typed array used for addresses.
 - The wording of refusals, as long as each names its cause.
 
 ## Calls I made, for the maintainer to check
@@ -174,7 +179,7 @@ What it guarantees:
 2. The batch refuses object storage and engines with interceptors.
 3. A refused file is a result, not a failure of the whole batch.
 4. `Interceptor.file` receives `{ path, verb, diff() }`.
-5. `read(path)` loads the source into JavaScript only when a `parse` interceptor is registered.
+5. `read(path)` loads the source into JavaScript only when a `parse` interceptor calls `source()`.
 6. `$save` exists only on nodes of the grammar's root kind.
 7. `parse` returns an object, query plans go by handle, and a guard lists every remaining crossing.
 8. `Project` is out of scope.

@@ -207,14 +207,28 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'escape_interpolation'
 ]);
 
+function _refuseMember(
+	v: unknown,
+	members: (() => readonly (readonly [string, number])[]) | undefined,
+	where: string | undefined
+): void {
+	const member = members?.().find(([text]) => text === v);
+	if (member !== undefined)
+		throw new Error(`${where}: '${member[0]}' is an enum member, given by its kind id: kinds.${TSKindId[member[1]]}`);
+}
+
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
 	refused: ReadonlyMap<string, string>,
-	where: string | undefined
+	where: string | undefined,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number {
 	const reason = refused.get(v);
-	if (reason !== undefined) throw new Error(`${where}: '${v}' ${reason}`);
+	if (reason !== undefined) {
+		_refuseMember(v, members, where);
+		throw new Error(`${where}: '${v}' ${reason}`);
+	}
 	return word(v);
 }
 
@@ -222,13 +236,17 @@ function _buildGuardedText(
 	v: string,
 	kind: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number {
 	const entry = _leafRegistry[kind]!;
 	if (entry.values !== undefined && !entry.values.includes(v)) {
+		_refuseMember(v, members, where);
 		throw new Error(`${JSON.stringify(v)} is not the text of ${kind}: expected one of ${JSON.stringify(entry.values)}`);
 	}
-	return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);
+	return refused === undefined || entry.word === undefined
+		? entry.factory(v)
+		: _wordAt(v, entry.word, refused, where, members);
 }
 
 const _TEXT_KINDS_BY_RANK: readonly string[] = [
@@ -282,7 +300,8 @@ function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number | undefined {
 	for (const kind of _TEXT_KINDS_BY_RANK) {
 		const direct = kinds.includes(kind);
@@ -295,7 +314,7 @@ function _resolveBareText(
 		if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);
 		return refused === undefined || entry.word === undefined
 			? entry.factory(v)
-			: _wordAt(v, entry.word, refused, where);
+			: _wordAt(v, entry.word, refused, where, members);
 	}
 	return undefined;
 }
@@ -456,14 +475,14 @@ const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33,
 	34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62,
 	63, 64, 67, 68, 69, 70, 71, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 112, 113, 114, 115, 116,
-	117, 118, 119, 120, 121, 122, 123, 128, 129, 130, 131, 132, 143, 153, 154, 155, 216, 217, 258, 263, 264, 290
+	117, 118, 119, 120, 121, 122, 123, 128, 129, 130, 131, 132, 143, 153, 154, 155, 216, 217, 258, 263, 264, 289
 ]);
 const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	_simple_statements: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 206, 208, 212, 213, 214, 215,
 		218, 219, 222, 225, 226, 227, 229, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 251, 252, 253, 262, 265,
-		273, 282, 286, 288, 289, 300, 303, 304, 305, 306, 313, 360
+		273, 282, 285, 287, 288, 300, 303, 304, 305, 306, 313, 360
 	]),
 	import_statement: new Set([142, 187, 360]),
 	future_import_statement: new Set([141, 142, 187, 300]),
@@ -471,7 +490,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	print_statement: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 206, 208,
 		212, 213, 214, 215, 218, 219, 225, 226, 227, 229, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 251, 252,
-		253, 262, 273, 282, 286, 288, 289, 313
+		253, 262, 273, 282, 285, 287, 288, 313
 	]),
 	chevron: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 206, 208,
@@ -497,13 +516,13 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 121, 136, 139, 140, 141, 142, 144,
 		146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 185, 186, 187, 206, 208, 212, 213,
 		214, 215, 218, 219, 222, 225, 226, 227, 229, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 251, 252, 253,
-		262, 265, 273, 282, 286, 288, 289, 300, 303, 304, 305, 306, 309, 310, 311, 313, 360
+		262, 265, 273, 282, 285, 287, 288, 300, 303, 304, 305, 306, 309, 310, 311, 313, 360
 	]),
 	finally_clause: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 121, 136, 139, 140, 141, 142, 144,
 		146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 185, 186, 187, 206, 208, 212, 213,
 		214, 215, 218, 219, 222, 225, 226, 227, 229, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 251, 252, 253,
-		262, 265, 273, 282, 286, 288, 289, 300, 303, 304, 305, 306, 309, 310, 311, 313, 360
+		262, 265, 273, 282, 285, 287, 288, 300, 303, 304, 305, 306, 309, 310, 311, 313, 360
 	]),
 	with_item: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 206, 208,
@@ -549,11 +568,11 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	]),
 	case_pattern: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		196, 197, 206, 207, 226, 227, 252, 253, 270, 271, 284, 285, 290, 297
+		196, 197, 206, 207, 226, 227, 252, 253, 270, 271, 283, 284, 289, 296
 	]),
 	_simple_pattern: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		196, 197, 206, 207, 226, 227, 252, 253, 270, 271, 284, 285, 290, 297
+		196, 197, 206, 207, 226, 227, 252, 253, 270, 271, 283, 284, 289, 296
 	]),
 	dict_pattern: new Set([1, 193, 206, 207, 226, 227, 271]),
 	parameters_elements: new Set([1, 199, 202, 203, 204, 205, 206, 207, 226, 227, 230, 263, 264, 280]),
@@ -620,7 +639,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 206, 208, 212, 213, 214, 215,
 		218, 219, 222, 225, 226, 227, 229, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 251, 252, 253, 262, 273,
-		282, 286, 288, 289, 300, 303, 304, 305, 306, 313, 360
+		282, 285, 287, 288, 300, 303, 304, 305, 306, 313, 360
 	]),
 	subjects: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 206, 208,
@@ -644,7 +663,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	]),
 	list_pattern_case_patterns: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		196, 197, 206, 207, 226, 227, 252, 253, 270, 271, 284, 285, 290, 297
+		196, 197, 206, 207, 226, 227, 252, 253, 270, 271, 283, 284, 289, 296
 	]),
 	dict_pattern_elements: new Set([1, 193, 206, 207, 226, 227]),
 	subscripts: new Set([
@@ -672,11 +691,11 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	]),
 	case_tuple_pattern: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		196, 197, 206, 207, 226, 227, 252, 253, 270, 271, 284, 285, 290, 297
+		196, 197, 206, 207, 226, 227, 252, 253, 270, 271, 283, 284, 289, 296
 	]),
 	case_list_pattern: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		196, 197, 206, 207, 226, 227, 252, 253, 270, 271, 284, 285, 290, 297
+		196, 197, 206, 207, 226, 227, 252, 253, 270, 271, 283, 284, 289, 296
 	]),
 	print_arguments: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 206, 208,
@@ -691,10 +710,10 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	print_statement_plain: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 206, 208,
 		212, 213, 214, 215, 218, 219, 225, 226, 227, 229, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 251, 252,
-		253, 262, 273, 282, 286, 313
+		253, 262, 273, 282, 285, 313
 	]),
 	simple_pattern_negative: new Set([90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103]),
-	except_clause_exception: new Set([283, 298]),
+	except_clause_exception: new Set([297, 298]),
 	parenthesized_import_list: new Set([141, 142, 187]),
 	expression_statement_tuple: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 206, 208,
@@ -715,7 +734,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 206, 208, 212, 213, 214, 215,
 		218, 219, 222, 225, 226, 227, 229, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 251, 252, 253, 262, 265,
-		273, 282, 286, 288, 289, 300, 303, 304, 305, 306, 313, 360
+		273, 282, 285, 287, 288, 300, 303, 304, 305, 306, 313, 360
 	]),
 	suite_block: new Set([185]),
 	suite_empty: new Set([121]),
@@ -730,7 +749,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	names: new Set([142, 187]),
 	bare_tuple_pattern: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		196, 197, 199, 202, 203, 206, 207, 226, 227, 252, 253, 270, 271, 280, 284, 285, 290, 297
+		196, 197, 199, 202, 203, 206, 207, 226, 227, 252, 253, 270, 271, 280, 283, 284, 289, 296
 	]),
 	rest_pattern: new Set([1, 226, 227]),
 	map_rest_pattern: new Set([1, 226, 227]),
@@ -748,7 +767,8 @@ function _resolveOne<T>(
 	branchKinds: readonly string[],
 	defaultArm?: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
@@ -776,10 +796,12 @@ function _resolveOne<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string') {
-		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
+		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where, members);
 		if (leaf !== undefined) return leaf as Admit<T>;
-		if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);
+		if (branchKinds.length === 0 && leafKinds.length === 1)
+			return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where, members);
 		if (branchKinds.length === 0 && leafKinds.length > 1 && leafKinds.every((k) => _AFFIXED_KINDS.has(k))) {
+			_refuseMember(v, members, where);
 			throw new Error(
 				`_resolveOne: a bare string never picks among affixed leaves [${leafKinds.join(', ')}]; build one with its own factory`
 			);
@@ -821,6 +843,7 @@ function _resolveOne<T>(
 		}
 		if (target !== undefined && _isFromKind(target)) return _resolveByKind(target, v) as Admit<T>;
 		if (typeof v === 'string' && candidates.length > 0) {
+			_refuseMember(v, members, where);
 			throw new Error(
 				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (defaultArm()) or name it explicitly`
 			);
@@ -837,6 +860,7 @@ function _resolveOne<T>(
 	}
 	if (typeof v === 'string' && leafKinds.length + branchKinds.length > 0) {
 		const texts = _TEXT_KINDS_BY_RANK.filter((kind) => leafKinds.includes(kind) || branchKinds.includes(kind));
+		_refuseMember(v, members, where);
 		throw new Error(
 			`_resolveOne: ${JSON.stringify(v)} matches none of [${(texts.length > 0 ? texts : [...leafKinds, ...branchKinds]).join(', ')}]`
 		);
@@ -850,11 +874,12 @@ function _resolveMany<T>(
 	branchKinds: readonly string[],
 	defaultArm?: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));
+	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members));
 }
 
 function _listElements(
@@ -890,7 +915,8 @@ function _resolveOneLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	if (isNodeValue(v)) return v as Admit<T>;
@@ -899,7 +925,7 @@ function _resolveOneLeaf<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string' && _leafRegistry[kind] !== undefined)
-		return _buildGuardedText(v, kind, refused, where) as Admit<T>;
+		return _buildGuardedText(v, kind, refused, where, members) as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined)
 		return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, undefined, refused, where) as Admit<T>;
@@ -1371,11 +1397,12 @@ function _resolveManyLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOneLeaf<T>(e, kind, refused, where));
+	return arr.map((e) => _resolveOneLeaf<T>(e, kind, refused, where, members));
 }
 
 function _resolveManyBranch<T>(
@@ -6651,43 +6678,6 @@ export function coerceToTupleElements(...input: T.TupleElements.LooseArgs): Retu
 	);
 }
 
-export function resolveExceptClauseExceptionAs_value(
-	value: T.ExceptClauseExceptionAs.LooseConfig['value']
-): Admit<T.ExceptClauseExceptionAs['_value']> {
-	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(value, _K7, _K8, undefined, _S0, 'ExceptClauseExceptionAs.value')
-		),
-		[]
-	);
-}
-
-export function resolveExceptClauseExceptionAs_alias(
-	value: T.ExceptClauseExceptionAs.LooseConfig['alias']
-): Admit<T.ExceptClauseExceptionAs['_alias']> {
-	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(value, _K7, _K8, undefined, _S0, 'ExceptClauseExceptionAs.alias')
-		),
-		[]
-	);
-}
-
-export function coerceToExceptClauseExceptionAs<const I extends T.ExceptClauseExceptionAs.Loose>(
-	input: RefusingInput<I, T.ExceptClauseExceptionAs.Loose>
-): ReturnType<typeof F.buildExceptClauseExceptionAs>;
-export function coerceToExceptClauseExceptionAs(
-	input: T.ExceptClauseExceptionAs.Loose
-): ReturnType<typeof F.buildExceptClauseExceptionAs> {
-	if (!_isLooseConfig<T.ExceptClauseExceptionAs.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildExceptClauseExceptionAs>;
-	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [input]);
-	return F.buildExceptClauseExceptionAs({
-		value: resolveExceptClauseExceptionAs_value(input.value),
-		alias: resolveExceptClauseExceptionAs_alias(input.alias)
-	});
-}
-
 export function resolveCaseTuplePattern_elements(
 	value: T.CaseTuplePattern.LooseConfig['elements']
 ): T.CaseTuplePattern.Config['elements'] {
@@ -8356,6 +8346,43 @@ export function coerceToSimplePatternNegative(
 	);
 }
 
+export function resolveExceptClauseExceptionAs_value(
+	value: T.ExceptClauseExceptionAs.LooseConfig['value']
+): Admit<T.ExceptClauseExceptionAs['_value']> {
+	return coerceMixedEnumStorage(
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<T.Expression>(value, _K7, _K8, undefined, _S0, 'ExceptClauseExceptionAs.value')
+		),
+		[]
+	);
+}
+
+export function resolveExceptClauseExceptionAs_alias(
+	value: T.ExceptClauseExceptionAs.LooseConfig['alias']
+): Admit<T.ExceptClauseExceptionAs['_alias']> {
+	return coerceMixedEnumStorage(
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<T.Expression>(value, _K7, _K8, undefined, _S0, 'ExceptClauseExceptionAs.alias')
+		),
+		[]
+	);
+}
+
+export function coerceToExceptClauseExceptionAs<const I extends T.ExceptClauseExceptionAs.Loose>(
+	input: RefusingInput<I, T.ExceptClauseExceptionAs.Loose>
+): ReturnType<typeof F.buildExceptClauseExceptionAs>;
+export function coerceToExceptClauseExceptionAs(
+	input: T.ExceptClauseExceptionAs.Loose
+): ReturnType<typeof F.buildExceptClauseExceptionAs> {
+	if (!_isLooseConfig<T.ExceptClauseExceptionAs.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildExceptClauseExceptionAs>;
+	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [input]);
+	return F.buildExceptClauseExceptionAs({
+		value: resolveExceptClauseExceptionAs_value(input.value),
+		alias: resolveExceptClauseExceptionAs_alias(input.alias)
+	});
+}
+
 export function coerceToExceptClauseExceptionList<const A extends T.ExceptClauseExceptionList.LooseArgs>(
 	...args: RefusingInput<A, T.ExceptClauseExceptionList.LooseArgs>
 ): ReturnType<typeof F.buildExceptClauseExceptionList>;
@@ -9733,7 +9760,6 @@ export interface _FromMap {
 	readonly type_params_items: typeof coerceToTypeParamsItems;
 	readonly tuple_pattern_elements: typeof coerceToTuplePatternElements;
 	readonly tuple_elements: typeof coerceToTupleElements;
-	readonly except_clause_exception_as: typeof coerceToExceptClauseExceptionAs;
 	readonly case_tuple_pattern: typeof coerceToCaseTuplePattern;
 	readonly case_list_pattern: typeof coerceToCaseListPattern;
 	readonly print_arguments: typeof coerceToPrintArguments;
@@ -9765,6 +9791,7 @@ export interface _FromMap {
 	readonly escape_sequence_named: typeof coerceToEscapeSequenceNamed;
 	readonly line_continuation_newline: typeof coerceToLineContinuationNewline;
 	readonly simple_pattern_negative: typeof coerceToSimplePatternNegative;
+	readonly except_clause_exception_as: typeof coerceToExceptClauseExceptionAs;
 	readonly except_clause_exception_list: typeof coerceToExceptClauseExceptionList;
 	readonly except_clause_exception: typeof coerceToExceptClauseException;
 	readonly parenthesized_import_list: typeof coerceToParenthesizedImportList;
@@ -9938,7 +9965,6 @@ export const _fromMap: _FromMap = {
 	type_params_items: coerceToTypeParamsItems,
 	tuple_pattern_elements: coerceToTuplePatternElements,
 	tuple_elements: coerceToTupleElements,
-	except_clause_exception_as: coerceToExceptClauseExceptionAs,
 	case_tuple_pattern: coerceToCaseTuplePattern,
 	case_list_pattern: coerceToCaseListPattern,
 	print_arguments: coerceToPrintArguments,
@@ -9970,6 +9996,7 @@ export const _fromMap: _FromMap = {
 	escape_sequence_named: coerceToEscapeSequenceNamed,
 	line_continuation_newline: coerceToLineContinuationNewline,
 	simple_pattern_negative: coerceToSimplePatternNegative,
+	except_clause_exception_as: coerceToExceptClauseExceptionAs,
 	except_clause_exception_list: coerceToExceptClauseExceptionList,
 	except_clause_exception: coerceToExceptClauseException,
 	parenthesized_import_list: coerceToParenthesizedImportList,
@@ -10189,7 +10216,6 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		type_params_items: ['items'],
 		tuple_pattern_elements: ['items'],
 		tuple_elements: ['items'],
-		except_clause_exception_as: ['value', 'alias'],
 		case_tuple_pattern: ['elements'],
 		case_list_pattern: ['elements'],
 		print_arguments: ['items'],
@@ -10217,6 +10243,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		escape_sequence_simple: ['content'],
 		escape_sequence_named: ['content'],
 		simple_pattern_negative: ['value'],
+		except_clause_exception_as: ['value', 'alias'],
 		except_clause_exception_list: ['values'],
 		except_clause_exception: ['content'],
 		parenthesized_import_list: ['importList'],

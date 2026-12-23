@@ -18,6 +18,8 @@ import {
 	hoistedWith,
 	listElementsHop,
 	wrapHoisted,
+	isNodeOfKind,
+	wholeOr,
 	elementsWith,
 	seatWith,
 	groupField,
@@ -2236,8 +2238,10 @@ function wrapFunctionDefinition$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParams(
-									(RAW.buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParamsItems)
+										? (v as never)
+										: (RAW.buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParamsItems]))
 				],
 				TSKindId.TypeParams
 			);
@@ -2271,8 +2275,10 @@ function wrapFunctionDefinition$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? RAW.buildParameters()
 							: RAW.buildParameters(
-									(RAW.buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParametersElements)
+										? (v as never)
+										: (RAW.buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParametersElements]))
 				],
 				TSKindId.Parameters
 			);
@@ -2874,8 +2880,10 @@ function wrapTypeAliasStatement$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParams(
-									(RAW.buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParamsItems)
+										? (v as never)
+										: (RAW.buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParamsItems]))
 				],
 				TSKindId.TypeParams
 			);
@@ -2996,8 +3004,10 @@ function wrapClassDefinition$with(node: Held, setter: string, args: readonly unk
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParams(
-									(RAW.buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParamsItems)
+										? (v as never)
+										: (RAW.buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParamsItems]))
 				],
 				TSKindId.TypeParams
 			);
@@ -5846,10 +5856,12 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						RAW.buildTypeParameter(
-							(RAW.buildTypes as unknown as (...items: never[]) => never)(
-								...(v.map((item) => wrapHoisted(item, RAW.buildType, TSKindId.Type)) as never[])
-							)
-						))(args)
+							isNodeOfKind(v, TSKindId.Types)
+								? (v as never)
+								: (RAW.buildTypes as unknown as (...items: never[]) => never)(
+										...(v.map((item) => wrapHoisted(item, RAW.buildType, TSKindId.Type)) as never[])
+									)
+						))(wholeOr(args, [TSKindId.Types]))
 				],
 				TSKindId.TypeParameter
 			);
@@ -9338,68 +9350,6 @@ function wrapTupleElements$with(node: Held, setter: string, args: readonly unkno
 	throw new Error(`tuple_elements has no $with.${setter}`);
 }
 
-export function wrapExceptClauseExceptionAs(
-	data: T.ExceptClauseExceptionAs,
-	tree: TreeHandle
-): T.ExceptClauseExceptionAs.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ExceptClauseExceptionAs as const,
-		$with: undefined as unknown as object,
-		value: O.objectExceptClauseExceptionAs$value,
-		alias: O.objectExceptClauseExceptionAs$alias,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapExceptClauseExceptionAs$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		value: O.objectExceptClauseExceptionAs$with$value,
-		alias: O.objectExceptClauseExceptionAs$with$alias,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExceptClauseExceptionAs.Parsed;
-}
-function wrapExceptClauseExceptionAs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ExceptClauseExceptionAs;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'value':
-			return applySetter(args, (v: NonNullable<T.ExceptClauseExceptionAs['_value']>) =>
-				rebuilt(node, handle, () =>
-					wrapExceptClauseExceptionAs(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ExceptClauseExceptionAs, 'value', v) },
-						tree
-					)
-				)
-			);
-		case 'alias':
-			return applySetter(args, (v: NonNullable<T.ExceptClauseExceptionAs['_alias']>) =>
-				rebuilt(node, handle, () =>
-					wrapExceptClauseExceptionAs(
-						{ ...$edited(data), _alias: admitSlot(handle, TSKindId.ExceptClauseExceptionAs, 'alias', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`except_clause_exception_as has no $with.${setter}`);
-}
-
 function wrapCaseTuplePattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), undefined);
 }
@@ -11368,6 +11318,68 @@ function wrapSimplePatternNegative$with(node: Held, setter: string, args: readon
 	throw new Error(`simple_pattern_negative has no $with.${setter}`);
 }
 
+export function wrapExceptClauseExceptionAs(
+	data: T.ExceptClauseExceptionAs,
+	tree: TreeHandle
+): T.ExceptClauseExceptionAs.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ExceptClauseExceptionAs as const,
+		$with: undefined as unknown as object,
+		value: O.objectExceptClauseExceptionAs$value,
+		alias: O.objectExceptClauseExceptionAs$alias,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapExceptClauseExceptionAs$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		value: O.objectExceptClauseExceptionAs$with$value,
+		alias: O.objectExceptClauseExceptionAs$with$alias,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExceptClauseExceptionAs.Parsed;
+}
+function wrapExceptClauseExceptionAs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ExceptClauseExceptionAs;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'value':
+			return applySetter(args, (v: NonNullable<T.ExceptClauseExceptionAs['_value']>) =>
+				rebuilt(node, handle, () =>
+					wrapExceptClauseExceptionAs(
+						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ExceptClauseExceptionAs, 'value', v) },
+						tree
+					)
+				)
+			);
+		case 'alias':
+			return applySetter(args, (v: NonNullable<T.ExceptClauseExceptionAs['_alias']>) =>
+				rebuilt(node, handle, () =>
+					wrapExceptClauseExceptionAs(
+						{ ...$edited(data), _alias: admitSlot(handle, TSKindId.ExceptClauseExceptionAs, 'alias', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`except_clause_exception_as has no $with.${setter}`);
+}
+
 export function wrapExceptClauseExceptionList(
 	data: T.ExceptClauseExceptionList,
 	tree: TreeHandle
@@ -12863,8 +12875,10 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParams(
-									(RAW.buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParamsItems)
+										? (v as never)
+										: (RAW.buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParamsItems]))
 				],
 				TSKindId.TypeParams
 			);
@@ -12901,8 +12915,10 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 						v.length === 0
 							? RAW.buildParameters()
 							: RAW.buildParameters(
-									(RAW.buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParametersElements)
+										? (v as never)
+										: (RAW.buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParametersElements]))
 				],
 				TSKindId.Parameters
 			);
@@ -13608,8 +13624,10 @@ function wrapLambdaExpression$with(node: Held, setter: string, args: readonly un
 						v.length === 0
 							? undefined
 							: RAW.buildLambdaParameters(
-									(RAW.buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParametersElements)
+										? (v as never)
+										: (RAW.buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParametersElements]))
 				],
 				TSKindId.LambdaParameters
 			);
@@ -13816,8 +13834,10 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParams(
-									(RAW.buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParamsItems)
+										? (v as never)
+										: (RAW.buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParamsItems]))
 				],
 				TSKindId.TypeParams
 			);
@@ -13851,8 +13871,10 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 						v.length === 0
 							? RAW.buildParameters()
 							: RAW.buildParameters(
-									(RAW.buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParametersElements)
+										? (v as never)
+										: (RAW.buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParametersElements]))
 				],
 				TSKindId.Parameters
 			);
@@ -19376,38 +19398,6 @@ function viewTupleElements(data: RecordPosition, tree: TreeHandle): T.TupleEleme
 	return node as unknown as T.TupleElements.Parsed;
 }
 
-function viewExceptClauseExceptionAs$value(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
-}
-function viewExceptClauseExceptionAs$alias(this: RecordHandle) {
-	return viewSlot<T.Expression | undefined>(this, 3);
-}
-function viewExceptClauseExceptionAs(data: RecordPosition, tree: TreeHandle): T.ExceptClauseExceptionAs.Parsed {
-	const node = {
-		$type: TSKindId.ExceptClauseExceptionAs as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		value: viewExceptClauseExceptionAs$value,
-		alias: viewExceptClauseExceptionAs$alias,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { value: $with$value, alias: $with$alias, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ExceptClauseExceptionAs.Parsed;
-}
-
 function viewCaseTuplePattern$elements(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ListPatternCasePatterns | undefined>(this, 2),
@@ -20567,6 +20557,38 @@ function viewSimplePatternNegative(data: RecordPosition, tree: TreeHandle): T.Si
 	node.$with = { value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SimplePatternNegative.Parsed;
+}
+
+function viewExceptClauseExceptionAs$value(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 2);
+}
+function viewExceptClauseExceptionAs$alias(this: RecordHandle) {
+	return viewSlot<T.Expression | undefined>(this, 3);
+}
+function viewExceptClauseExceptionAs(data: RecordPosition, tree: TreeHandle): T.ExceptClauseExceptionAs.Parsed {
+	const node = {
+		$type: TSKindId.ExceptClauseExceptionAs as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		value: viewExceptClauseExceptionAs$value,
+		alias: viewExceptClauseExceptionAs$alias,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { value: $with$value, alias: $with$alias, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ExceptClauseExceptionAs.Parsed;
 }
 
 function viewExceptClauseExceptionList$values(this: RecordHandle) {
@@ -22546,8 +22568,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeParamsItems]: (d, t) => wrapTypeParamsItems(d as unknown as T.TypeParamsItems, t),
 	[TSKindId.TuplePatternElements]: (d, t) => wrapTuplePatternElements(d as unknown as T.TuplePatternElements, t),
 	[TSKindId.TupleElements]: (d, t) => wrapTupleElements(d as unknown as T.TupleElements, t),
-	[TSKindId.ExceptClauseExceptionAs]: (d, t) =>
-		wrapExceptClauseExceptionAs(d as unknown as T.ExceptClauseExceptionAs, t),
 	[TSKindId.CaseTuplePattern]: (d, t) => wrapCaseTuplePattern(d as unknown as T.CaseTuplePattern, t),
 	[TSKindId.CaseListPattern]: (d, t) => wrapCaseListPattern(d as unknown as T.CaseListPattern, t),
 	[TSKindId.PrintArguments]: (d, t) => wrapPrintArguments(d as unknown as T.PrintArguments, t),
@@ -22579,6 +22599,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.EscapeSequenceSimple]: (d, t) => wrapEscapeSequenceSimple(d as unknown as T.EscapeSequenceSimple, t),
 	[TSKindId.EscapeSequenceNamed]: (d, t) => wrapEscapeSequenceNamed(d as unknown as T.EscapeSequenceNamed, t),
 	[TSKindId.SimplePatternNegative]: (d, t) => wrapSimplePatternNegative(d as unknown as T.SimplePatternNegative, t),
+	[TSKindId.ExceptClauseExceptionAs]: (d, t) =>
+		wrapExceptClauseExceptionAs(d as unknown as T.ExceptClauseExceptionAs, t),
 	[TSKindId.ExceptClauseExceptionList]: (d, t) =>
 		wrapExceptClauseExceptionList(d as unknown as T.ExceptClauseExceptionList, t),
 	[TSKindId.ExceptClauseException]: (d, t) => wrapExceptClauseException(d as unknown as T.ExceptClauseException, t),
@@ -22752,7 +22774,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TypeParamsItems]: viewTypeParamsItems,
 	[TSKindId.TuplePatternElements]: viewTuplePatternElements,
 	[TSKindId.TupleElements]: viewTupleElements,
-	[TSKindId.ExceptClauseExceptionAs]: viewExceptClauseExceptionAs,
 	[TSKindId.CaseTuplePattern]: viewCaseTuplePattern,
 	[TSKindId.CaseListPattern]: viewCaseListPattern,
 	[TSKindId.PrintArguments]: viewPrintArguments,
@@ -22780,6 +22801,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.EscapeSequenceSimple]: viewEscapeSequenceSimple,
 	[TSKindId.EscapeSequenceNamed]: viewEscapeSequenceNamed,
 	[TSKindId.SimplePatternNegative]: viewSimplePatternNegative,
+	[TSKindId.ExceptClauseExceptionAs]: viewExceptClauseExceptionAs,
 	[TSKindId.ExceptClauseExceptionList]: viewExceptClauseExceptionList,
 	[TSKindId.ExceptClauseException]: viewExceptClauseException,
 	[TSKindId.ParenthesizedImportList]: viewParenthesizedImportList,

@@ -1,0 +1,22 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.rs",
+			"sites": [
+				{ "label": "consume, declared", "text": "consume", "at": [3, 10], "declares": "consume" },
+				{ "label": "value, declared", "text": "value", "at": [11, 16], "declares": "value" },
+				{ "label": "main, declared", "text": "main", "at": [30, 34], "declares": "main" },
+				{ "label": "x, declared by the first let", "text": "x", "at": [47, 48], "declares": "x, first" },
+				{ "label": "x, declared by the second let", "text": "x", "at": [62, 63], "declares": "x, second" },
+				{ "label": "x, read by the second let", "text": "x", "at": [66, 67], "uses": "x, first" },
+				{ "label": "x, declared in the block", "text": "x", "at": [91, 92], "declares": "x, in the block" },
+				{ "label": "x, read by the let in the block", "text": "x", "at": [95, 96], "uses": "x, second" },
+				{ "label": "consume, called in the block", "text": "consume", "at": [110, 117], "uses": "consume" },
+				{ "label": "x, passed in the block", "text": "x", "at": [118, 119], "uses": "x, in the block" },
+				{ "label": "consume, called after the block", "text": "consume", "at": [132, 139], "uses": "consume" },
+				{ "label": "x, passed after the block", "text": "x", "at": [140, 141], "uses": "x, second" }
+			]
+		}
+	]
+}

@@ -615,6 +615,72 @@ Tallies a cargo test log. Each binary's totals come from its `test result:` line
 
 Tallies the cargo test log and prints the per-binary and total passed, failed and ignored counts, labelled with the storage, as text or JSON. Returns 0 when the log was tallied. Returns 1, printing the reason to stderr, when the log cannot be read, has no result line, or its totals do not match its per-test lines.
 
+### `packages/tools/src/scripts/project-oracle.ts::projectCases`
+
+Reads every labeled case under a directory, by grammar and then by case. A case is a folder with its sources and an `expected.json`, which lists the case's roots. A root has a label, its file and its sites. A site is one name in the source: a label no other site in the case has, the text it spells, its interval in UTF-8 bytes (`at`), and what is expected there:
+
+- **`declares`, `uses`:** the target the name declares or uses, so a target's declarations and usages are read off its sites and written nowhere else. A name that does both, such as python's `total = 0`, gives the same target twice.
+- **`reads`, `writes`:** what a usage does. It reads unless the case says otherwise.
+- **`namespaces`:** the sides of its target the site has, where a target has several, as a typescript constant and type of one name do. A site without it has every side.
+- **`unresolved`:** the reason the name has no target.
+
+`supplied` lists the targets the language itself supplies, such as python's `print`, which nothing in the case declares. The expectations come from the language's rules, checked with its compiler, never from a resolver or a language server.
+
+### `packages/tools/src/scripts/project-oracle.ts::projectCase`
+
+Checks one case and returns it. Throws when an interval doesn't hold exactly the bytes of the site's text, when two sites share a label or a place, when two roots share a label, when a site has neither a target nor a reason, or both, or two targets, when a reason isn't one of the resolver's, when a site that is no usage reads or writes, when a usage does neither, and when no site declares a usage's target on the side it uses, unless the language supplies it.
+
+### `packages/tools/src/scripts/project-oracle.ts::ProjectCase`
+
+A checked case: its name (`<grammar>/<case>`), the text of each root by label, and its sites in the order they are written.
+
+### `packages/tools/src/scripts/project-oracle.ts::Site`
+
+A place a name stands: its root's label and its byte span there. Two sites are the same when both match.
+
+### `packages/tools/src/scripts/project-oracle.ts::LabeledSite`
+
+A site of a case, with its label and what is expected there: its target, the sides of it the site has, whether it declares the target and how it uses it, or the reason it has no target.
+
+### `packages/tools/src/scripts/project-oracle.ts::UNRESOLVED_REASONS`
+
+The reasons a name can have no target, as the project's calls give them. `member` is a name that needs a type to resolve, such as `length` in `x.length`, so its count is the number of names outside the resolver's scope. No case has `retired-target`, which needs an edit, or `unclassified`, which is a gap in a grammar's bindings and never the right answer.
+
+### `packages/tools/src/scripts/project-oracle.ts::ResolvedSite`
+
+A resolver's answer for one site: its target's address, declaration sites and usages, or the reason it has no target. The type takes one or the other whole, so an answer can't leave out its usages.
+
+### `packages/tools/src/scripts/project-oracle.ts::UsageSite`
+
+A site that uses its target, and whether it reads it, writes it or does both.
+
+### `packages/tools/src/scripts/project-oracle.ts::ServedSite`
+
+A language server's answer for one site: the places it gave as definitions, none when it found nothing, or `undefined` when the site is outside what is measured and the server wasn't asked. The caller states which, so a lost answer can't pass for a site left out. A place outside the project has a root the case doesn't name, such as the file's address.
+
+### `packages/tools/src/scripts/project-oracle.ts::compareResolver`
+
+Compares a resolver's answers with a case and returns what is wrong, one line for each, naming the case and the site. An empty list means every site was answered once with exactly its declarations and usages, or exactly its reason. A reason beside a target is wrong. A declaration or usage too many counts as much as one too few, because a matching location alone doesn't show that the others are right, and a usage is matched with what it does, so a write given as a read is wrong. The sites of one target must have one address, by `===`, and no other target's site may have it. A site with no answer, a site with several, and an answer at a place the case doesn't label are wrong too.
+
+### `packages/tools/src/scripts/project-oracle.ts::compareServer`
+
+Compares a language server's definitions with a case. A server can say less than a resolver without being wrong, so each kind of answer is counted apart, and every site is counted once:
+
+- **`agreements`:** a site with a target and exactly its declarations, or a name the server places outside the project that is `missing-context` in the case or that the language supplies.
+- **`unresolved`:** by reason, a site the case leaves unresolved where the server found nothing either.
+- **`excluded`:** a site stated as not asked about.
+- **`unanswered`:** a site with a target where the server found nothing.
+- **`partial`:** some of a target's declarations and nothing else. For a call of an overload, TypeScript's server names only the signature the call matches.
+- **`disagreements`:** everything else, with both answers, including a site with no answer or several. An answer at a place the case doesn't label is added here.
+
+### `packages/tools/src/scripts/project-oracle.ts::PositionEncoding`
+
+The unit a language server counts a character's position in, as the client and the server agree at startup. rust-analyzer can use UTF-8; TypeScript's server names none, which means UTF-16.
+
+### `packages/tools/src/scripts/project-oracle.ts::serverSpans`
+
+Turns a language server's ranges in one source into byte spans. A line ends at a line feed, at a carriage return, or at both together, as the protocol says, and a position past its line's end stands at that end. Throws for a line past the source's last one, a character that is negative, fractional or infinite, a position inside a character, and a range that ends before it starts, since each shows that the server read another text or another encoding.
+
 ### `packages/tools/src/built.ts::runsBuilt`
 
 Whether this module runs from built output (`dist`), not its TypeScript source.
@@ -647,3 +713,6 @@ The export subpaths of `pkg` that the sources under `sourceDir` name (`moduleSpe
 
 One gap for each published subpath that nothing forwards.
 
+### `packages/tools/src/read-stdin.ts::readStdin`
+
+All of standard input, or of the stream given, read to its end as UTF-8 text. It takes a stream that hands over bytes and one that already decodes them.

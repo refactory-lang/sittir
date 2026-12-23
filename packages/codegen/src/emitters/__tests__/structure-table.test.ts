@@ -4,7 +4,8 @@ import { compileGrammar } from '../../compiler/compile.ts';
 import { AssembledList, type AssembledNode } from '../../compiler/model/node-map.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { grammarPackage } from '../../grammars.ts';
-import { emitClientUtils } from '../client-utils.ts';
+import { utilsEmitInput } from '../client-utils.ts';
+import type { StructureRow } from '@sittir/types';
 import { compoundStructureRow, listStructureRow } from '../factories.ts';
 import { collectKindEntries, type KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
@@ -46,7 +47,11 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		expect(compoundStructureRow(node('for_in_clause') as never, nodeMap, kindEntries)).toEqual({
 			kind: 'for_in_clause',
 			required: [['_target', 'target']],
-			single: [['_target', 'ForInClause.target']],
+			single: [
+				['_async', 'ForInClause.async'],
+				['_target', 'ForInClause.target'],
+				['_trailing_comma', 'ForInClause.trailingComma']
+			],
 			nonEmpty: [['_iterables', 'for_in_clause.iterables']],
 			nodeOnly: [
 				['_target', 'ForInClause.target', 'a built Pattern / BareTuplePattern', ids('pattern', 'bare_tuple_pattern')],
@@ -71,7 +76,10 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			kind: 'integer_hex_plain',
 			config: ['radixPrefix', 'content'],
 			required: [['_content', 'content']],
-			single: [['_content', 'IntegerHexPlain.content']],
+			single: [
+				['_radix_prefix', 'IntegerHexPlain.radixPrefix'],
+				['_content', 'IntegerHexPlain.content']
+			],
 			texts: [['_radix_prefix', 'IntegerHexPlain.radixPrefix', ['0x', '0X']]],
 			options: ['radixPrefix']
 		});
@@ -79,7 +87,11 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			kind: 'integer_hex_long',
 			config: ['radixPrefix', 'content', 'marker'],
 			required: [['_content', 'content']],
-			single: [['_content', 'IntegerHexLong.content']],
+			single: [
+				['_radix_prefix', 'IntegerHexLong.radixPrefix'],
+				['_content', 'IntegerHexLong.content'],
+				['_marker', 'IntegerHexLong.marker']
+			],
 			texts: [
 				['_radix_prefix', 'IntegerHexLong.radixPrefix', ['0x', '0X']],
 				['_marker', 'IntegerHexLong.marker', ['L', 'l']]
@@ -103,8 +115,8 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		});
 	});
 
-	it('prints the table into the language utils by kind id', () => {
-		const utils = emitClientUtils({ grammar: 'python', nodeMap, structure: new Map([[7, { kind: 'probe', nonEmpty: [['_items', 'probe.items']] }]]) });
-		expect(utils).toContain('export const structure: StructureTable = Object.freeze({\n    7: {"kind":"probe","nonEmpty":[["_items","probe.items"]]}\n});');
+	it('carries the table into the language utils input by kind id', () => {
+		const row = { kind: 'probe', nonEmpty: [['_items', 'probe.items']] } satisfies StructureRow;
+		expect(utilsEmitInput({ grammar: 'python', nodeMap, structure: new Map([[7, row]]) }).structure).toEqual([[7, row]]);
 	});
 });

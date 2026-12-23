@@ -6,7 +6,8 @@ const enum K {
 	Params = 2,
 	Param = 3,
 	Kw = 4,
-	Items = 5
+	Items = 5,
+	Lone = 6
 }
 type ParamRow =
 	| [...items: Admit<Param>[]]
@@ -49,6 +50,15 @@ interface Fn {
 		$listSlots: { params: ListSlotHint<ParamRow> };
 	};
 }
+interface Lone {
+	readonly $type: K.Lone;
+	readonly _items: Items;
+	items(): Items;
+	readonly __slotHints__?: {
+		items: SlotHint<{ readonly $type: K.Items; readonly element: () => readonly [Param] }>;
+		$listSlots: { items: ListSlotHint<[...items: [Admit<Param>]] | [items: ListItems<[Admit<Param>]>]> };
+	};
+}
 declare namespace Param {
 	interface Bound extends BoundOf<Param, ByB>, Pick<NodeMethods, '$render'>, HoldsSource {
 		readonly $with: WithNode<this, ByB>;
@@ -81,7 +91,13 @@ declare namespace Fn {
 		readonly $with: WithNode<this, ByB>;
 	}
 }
+declare namespace Lone {
+	interface Bound extends BoundOf<Lone, ByB>, Pick<NodeMethods, '$render'>, HoldsSource {
+		readonly $with: WithNode<this, ByB>;
+	}
+}
 interface ByB {
+	[K.Lone]: Lone.Bound;
 	[K.Fn]: Fn.Bound;
 	[K.Params]: Params.Bound;
 	[K.Param]: Param.Bound;
@@ -102,6 +118,7 @@ declare const bound: Fn.Bound;
 declare const param: Param.Bound;
 declare const storageParam: Param;
 declare const owner: Params.Parsed;
+declare const lone: Lone.Bound;
 
 describe('BoundOf / ParsedOf', () => {
 	it('children resolve to their own Parsed', () => {
@@ -180,5 +197,22 @@ describe('FoldRead', () => {
 	});
 	it('reads a left-out list as left out', () => {
 		expectTypeOf<FoldRead<Param[] | undefined, {}, never>>().toEqualTypeOf<readonly Param[] | undefined>();
+	});
+});
+
+describe('a setter over a list held to one item', () => {
+	it('takes that item, spread or as one array', () => {
+		expectTypeOf(lone.$with.items(param)).toHaveProperty('items');
+		expectTypeOf(lone.$with.items([param])).toHaveProperty('items');
+	});
+	it('refuses two items, none, and a list that may hold more', () => {
+		// @ts-expect-error the list holds one item
+		lone.$with.items(param, param);
+		// @ts-expect-error the list holds one item
+		lone.$with.items([param, param]);
+		// @ts-expect-error the list holds one item
+		lone.$with.items();
+		// @ts-expect-error a list of any length is not a list of one
+		lone.$with.items(items);
 	});
 });
