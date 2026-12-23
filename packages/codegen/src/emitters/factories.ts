@@ -50,7 +50,7 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, type TypeParameter, typeParameterListText, withTrailingParam, type RefusingParams, spelledReadImports, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
+import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, quoteKey, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, type TypeParameter, typeParameterListText, withTrailingParam, type RefusingParams, spelledReadImports, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
@@ -1403,8 +1403,8 @@ function refusingWhole(param: FactoryParam, node: AssembledNode, slot: Assembled
 	return { ...param, generic: refusingParam(param.label, strictParamType(param), { optional: param.optional, rest: param.rest, ...refusedWordsAt(node, slot, nodeMap, kindEntries) }) };
 }
 
-function refusedWordsAt(node: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): { readonly declared?: string } {
-	return wordSiteOf(slot, nodeMap, kindEntries) === undefined ? {} : { declared: `RefusedWordsAt<T.${node.typeName}, ${asciiJson(slot.propertyName)}>` };
+function refusedWordsAt(node: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): { readonly declared?: TypeExpression } {
+	return wordSiteOf(slot, nodeMap, kindEntries) === undefined ? {} : { declared: genericType('RefusedWordsAt', qualifiedIdentifier('T', node.typeName), literalType(slot.propertyName)) };
 }
 
 function slotTypeParam(slot: AssembledNonterminal): string {
@@ -1772,7 +1772,7 @@ function resolveConfigFactorySurface(
 		configParam,
 		`T.${node.typeName}`,
 		configType,
-		numericSlots === undefined ? undefined : { typeParam: { name: 'C', const: true, constraint: strictType }, type: `C & NumericConfig<C, ${numericSlots}> & ${refuseUndeclared('C', strictType)}` },
+		numericSlots === undefined ? undefined : { typeParam: { name: 'C', const: true, constraint: strictType }, type: `C & NumericConfig<C, ${typeText(numericSlots)}> & ${typeText(refuseUndeclared('C', strictType))}` },
 		refusedConfigSlots(nodeStorage, nodeMap),
 		nodeStorage.foldedKinds !== undefined,
 		nodeMap,

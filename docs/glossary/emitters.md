@@ -3934,7 +3934,11 @@ The public overload of a numeric text builder: `<const N extends string | <numbe
 
 ### `packages/codegen/src/emitters/interior.ts::numericConfigSlots`
 
-The numeric text slots of a node as a type-level record from config key to whether the slot is an integer (a float's digit slots are integers), or `undefined` when it has none. The one source of the `W` argument of `NumericConfig` and `NumericInput`.
+The numeric text slots of a node as an object type from config key to whether the slot is an integer (a float's digit slots are integers), or `undefined` when it has none. The one source of the `W` argument of `NumericConfig` and `NumericInput`.
+
+### `packages/codegen/src/emitters/interior.ts::NumericArguments`
+
+The type arguments a numeric refusal takes after its signed flag or input: the bare number's integer flag (`undefined` where the kind takes none), then `numericConfigSlots` where the kind has any.
 
 ### `packages/codegen/src/emitters/interior.ts::numericInputRefusal`
 
@@ -12786,9 +12790,13 @@ Says why an emitter skipped a kind `classifyParserSymbolEmission` found no parse
 
 Whether a key can be written bare, as an object key or after a dot. `quoteKey` and the coercers' storage reads (`emitSingularChildrenFrom`) share it.
 
+### `packages/codegen/src/emitters/shared.ts::typeExpressionOf`
+
+A `TypeText` as a type expression: an expression is itself, and text a helper wrote is a `verbatimType` leaf.
+
 ### `packages/codegen/src/emitters/shared.ts::refuseUndeclared`
 
-`RefuseUndeclared<typeParam>`, with the declared input as its second argument when the caller passes one: a loose builder does, and a strict builder whose whole config is generic (`refusingSlots`), so the value's keys are checked against that input and a value typed as all of it is admitted unwalked.
+The type `RefuseUndeclared<typeParam>`, with the declared input as its second argument when the caller passes one: a loose builder does, and a strict builder whose whole config is generic (`refusingSlots`), so the value's keys are checked against that input and a value typed as all of it is admitted unwalked.
 
 ### `packages/codegen/src/emitters/shared.ts::TypeParameter`
 

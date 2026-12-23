@@ -31,7 +31,7 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, emptyOverloads, declaredOverload, signatureText, parameterTypeText, isParameterTuple, type Parameter, type TypeText, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt, LIST_ROW_TYPES } from './shared.ts';
+import { finalSeatOf, emptyOverloads, declaredOverload, signatureText, parameterTypeText, isParameterTuple, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt, typeExpressionOf, typeText, LIST_ROW_TYPES } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -365,18 +365,17 @@ function internedKindTables(tables: InternedKindTables): ConstantItem[] {
 type CoercerBlock = string | FunctionItem;
 
 function signatureInput({ typeParams, params, returnType }: Signature): SignatureInput {
-	const asType = (type: TypeText): TypeExpression => (typeof type === 'string' ? verbatimType(type) : type);
 	const typeOfParameter = (parameter: Parameter): TypeExpression => {
 		if (isParameterTuple(parameter.type)) return verbatimType(parameterTypeText(parameter));
-		const typed = asType(parameter.type);
-		return parameter.refusal === undefined ? typed : intersectionType(typed, verbatimType(parameter.refusal));
+		const typed = typeExpressionOf(parameter.type);
+		return parameter.refusal === undefined ? typed : intersectionType(typed, parameter.refusal);
 	};
 	return {
 		typeParameters: typeParams.map((parameter) => ({
 			name: parameter.name,
 			...(parameter.const ? { const: true } : {}),
-			constraint: asType(parameter.constraint),
-			...(parameter.default === undefined ? {} : { default: asType(parameter.default) })
+			constraint: typeExpressionOf(parameter.constraint),
+			...(parameter.default === undefined ? {} : { default: typeExpressionOf(parameter.default) })
 		})),
 		parameters: params.map((parameter) => ({
 			name: parameter.label,
@@ -384,7 +383,7 @@ function signatureInput({ typeParams, params, returnType }: Signature): Signatur
 			...(parameter.rest ? { rest: true } : {}),
 			type: typeOfParameter(parameter)
 		})),
-		returnType: asType(returnType)
+		returnType: typeExpressionOf(returnType)
 	};
 }
 
@@ -648,13 +647,13 @@ function emitBranchFrom(
 	const spreadShadow = spreadTarget === null ? undefined : coercerShadow(nodeMap.nodes.get(spreadTarget)!, nodeMap, kindEntries, false);
 	const shadowed = coercerShadow(node, nodeMap, kindEntries, true);
 	const shadowOnly = coercerShadow(node, nodeMap, kindEntries, false);
-	const declaredInput = shadowOnly === undefined ? inputType : `${inputType} | ${shadowOnly}`;
+	const declaredInput = shadowOnly === undefined ? inputType : `${inputType} | ${typeText(shadowOnly)}`;
 	const inputParams = (input: string, options: string): string =>
-		opt === '?' ? `...input: [input?: ${input}${options}] & ${refuseUndeclared('I', declaredInput, loose)}` : `input: ${input} & ${refuseUndeclared('I', declaredInput, loose)}${options}`;
+		opt === '?' ? `...input: [input?: ${input}${options}] & ${typeText(refuseUndeclared('I', declaredInput, loose))}` : `input: ${input} & ${typeText(refuseUndeclared('I', declaredInput, loose))}${options}`;
 	const spelledInput = refused(numericRefusal);
 	const spelledOverload = (generic: string, options: string, required: boolean, type: string): string =>
 		`export function ${fn}<const I extends ${inputType}, ${generic}>(${
-			opt === '?' && required ? `...input: [input: ${spelledInput} | undefined${options}] & ${refuseUndeclared('I', declaredInput, loose)}` : inputParams(spelledInput, options)
+			opt === '?' && required ? `...input: [input: ${spelledInput} | undefined${options}] & ${typeText(refuseUndeclared('I', declaredInput, loose))}` : inputParams(spelledInput, options)
 		}): ${type};`;
 	const foldBuilt = spelledType === undefined ? looseFoldBuiltType(node, { shape: canDirectFactoryCall ? 'value' : 'config', storage: nodeStorage }, 'I', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap)) : undefined;
 	const omittedType = spelledTypeWith('undefined');
@@ -896,7 +895,7 @@ function emitRestParamFromResolver(
 			? functionItem('rest param', seatFunction(ctx, kind, fn, [refusing], { params: [{ label: 'input', rest: true, type: looseArgs }], returnType: factoryReturnType(factory), body }))
 			: [
 					...emptyOverloads(ctx, kind).map((empty) => signatureText(`export function ${fn}`, empty)),
-					`export function ${fn}<const A extends ${inputType}>(...input: A & ${refuseUndeclared('A', inputType, looseRefusal(nodeMap))}): ${foldBuilt};`,
+					`export function ${fn}<const A extends ${inputType}>(...input: A & ${typeText(refuseUndeclared('A', inputType, looseRefusal(nodeMap)))}): ${foldBuilt};`,
 					`export function ${fn}(...input: ${inputType}): ${returnType} {`,
 					...body,
 					'}'

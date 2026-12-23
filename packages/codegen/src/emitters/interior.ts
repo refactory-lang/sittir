@@ -1,6 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
-import { predefinedType, printTypeExpression, unionType } from './type-expression.ts';
+import { genericType, literalType, objectType, predefinedType, printTypeExpression, stringPropertyName, typeIdentifier, unionType } from './type-expression.ts';
  // @rule-type-consts
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import {
@@ -208,12 +208,12 @@ export function numericLiteralSignature(fn: string, shape: NumberShape, param: s
 	return `export function ${fn}<const N extends string | ${numberInputType(shape)}>(${param}: N & NumericLiteral<N, ${float ? 'false' : 'true'}>): ${returns};`;
 }
 
-export function numericConfigSlots(node: AssembledNode): string | undefined {
+export function numericConfigSlots(node: AssembledNode): TypeExpression | undefined {
 	const slots = storageNodeOf(node).slots.flatMap((slot) => {
 		const shape = numericSlotShape(slot);
-		return shape === undefined ? [] : [`${asciiJson(slot.propertyName)}: ${shape.base === 'float' ? 'false' : 'true'}`];
+		return shape === undefined ? [] : [{ name: stringPropertyName(slot.propertyName), type: literalType(shape.base !== 'float') }];
 	});
-	return slots.length === 0 ? undefined : `{ ${slots.join('; ')} }`;
+	return slots.length === 0 ? undefined : objectType(slots);
 }
 
 export function bareNumberShape(node: AssembledNode, nodeMap: NodeMap): NumberShape | undefined {
@@ -221,18 +221,21 @@ export function bareNumberShape(node: AssembledNode, nodeMap: NodeMap): NumberSh
 	return bareInteriorText(node.kind, node)?.number ?? (sole === undefined ? undefined : numericSlotShape(sole));
 }
 
-function numericRefusalArguments(node: AssembledNode, bare: NumberShape | undefined): string | undefined {
+export type NumericArguments = readonly TypeExpression[];
+
+function numericRefusalArguments(node: AssembledNode, bare: NumberShape | undefined): NumericArguments | undefined {
 	const slots = numericConfigSlots(node);
 	if (bare === undefined && slots === undefined) return undefined;
-	return `${bare === undefined ? 'undefined' : bare.base === 'float' ? 'false' : 'true'}${slots === undefined ? '' : `, ${slots}`}`;
+	const bareInteger = bare === undefined ? predefinedType('undefined') : literalType(bare.base !== 'float');
+	return slots === undefined ? [bareInteger] : [bareInteger, slots];
 }
 
 export function numericInputRefusal(node: AssembledNode, bare: NumberShape | undefined): string | undefined {
 	const refusal = numericRefusalArguments(node, bare);
-	return refusal === undefined ? undefined : `NumericInput<I, ${refusal}>`;
+	return refusal === undefined ? undefined : printTypeExpression(genericType('NumericInput', typeIdentifier('I'), ...refusal));
 }
 
-export function numericSeatRefusal(node: AssembledNode, nodeMap: NodeMap, surface: 'strict' | 'loose'): string | undefined {
+export function numericSeatRefusal(node: AssembledNode, nodeMap: NodeMap, surface: 'strict' | 'loose'): NumericArguments | undefined {
 	return numericRefusalArguments(node, surface === 'loose' ? bareNumberShape(node, nodeMap) : undefined);
 }
 

@@ -95,7 +95,8 @@ export function listDelimitersOf(slot: AssembledNonterminal | undefined, node: S
 }
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
-import { arrayType, genericType, literalType, parenthesizedType, predefinedType, printTypeExpression, qualifiedIdentifier, readonlyType, restType, tupleType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import type { NumericArguments } from './interior.ts';
+import { arrayType, genericType, literalType, objectType, parenthesizedType, predefinedType, printTypeExpression, qualifiedIdentifier, readonlyType, restType, tupleType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
 import { kindIdType, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -349,13 +350,14 @@ export function shadowedSlotTexts(holder: string, field: AssembledNonterminal, n
 	return shadowedTextsOf(holder, field, nodeMap, kindEntries, new Set());
 }
 
-export function shadowedWordsAt(holder: { readonly kind: string; readonly typeName: string }, slot: AssembledNonterminal | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): string | undefined {
+export function shadowedWordsAt(holder: { readonly kind: string; readonly typeName: string }, slot: AssembledNonterminal | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): TypeExpression | undefined {
 	if (slot === undefined || shadowedSlotTexts(holder.kind, slot, nodeMap, kindEntries).length === 0) return undefined;
-	const key = asciiJson(slot.propertyName);
-	return `${withRefused ? `RefusedWordsAt<T.${holder.typeName}, ${key}> | ` : ''}ShadowedTextsAt<T.${holder.typeName}, ${key}>`;
+	const wordsAt = (name: string): TypeExpression => genericType(name, qualifiedIdentifier('T', holder.typeName), literalType(slot.propertyName));
+	const shadowed = wordsAt('ShadowedTextsAt');
+	return withRefused ? unionType([wordsAt('RefusedWordsAt'), shadowed]) : shadowed;
 }
 
-export function coercerShadow(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): string | undefined {
+export function coercerShadow(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): TypeExpression | undefined {
 	const storage = storageNodeOf(node);
 	if (storage instanceof AssembledList) return storage.slots.length === 1 ? shadowedWordsAt(node, storage.slots[0], nodeMap, kindEntries, false) : undefined;
 	const bare = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
@@ -949,9 +951,11 @@ export interface LooseRefusal {
 	readonly signed: boolean;
 }
 
-export function refuseUndeclared(typeParam: string, declared?: string, loose?: LooseRefusal): string {
-	if (declared === undefined) return `RefuseUndeclared<${typeParam}>`;
-	return `RefuseUndeclared<${typeParam}, ${declared}${loose?.signed ? ', true' : ''}>`;
+export const typeExpressionOf = (type: TypeText): TypeExpression => (typeof type === 'string' ? verbatimType(type) : type);
+
+export function refuseUndeclared(typeParam: string, declared?: TypeText, loose?: LooseRefusal): TypeExpression {
+	const signed = declared !== undefined && loose?.signed ? [literalType(true)] : [];
+	return genericType('RefuseUndeclared', typeIdentifier(typeParam), ...(declared === undefined ? [] : [typeExpressionOf(declared)]), ...signed);
 }
 
 export type SeatGeneric = 'Seat' | 'ConfigSeat' | 'OptionalConfigSeat';
@@ -974,7 +978,7 @@ export interface RefusingParams {
 	readonly params: readonly Parameter[];
 	readonly optionsParam?: true;
 	readonly valueForm?: true;
-	readonly seat?: { readonly generic: SeatGeneric; readonly declared: TypeText; readonly signed: boolean; readonly numeric?: string; readonly branch?: string; readonly words?: string };
+	readonly seat?: { readonly generic: SeatGeneric; readonly declared: TypeText; readonly signed: boolean; readonly numeric?: NumericArguments; readonly branch?: string; readonly words?: TypeExpression };
 }
 
 export function plainParams(params: readonly Parameter[]): RefusingParams {
@@ -988,11 +992,11 @@ export function refusingTypeParam(rest: boolean): string {
 export function refusingParam(
 	label: string,
 	type: TypeText,
-	shape: { readonly optional?: boolean; readonly rest?: boolean; readonly loose?: LooseRefusal; readonly numeric?: string; readonly declared?: string; readonly words?: string } = {}
+	shape: { readonly optional?: boolean; readonly rest?: boolean; readonly loose?: LooseRefusal; readonly numeric?: NumericArguments; readonly declared?: TypeText; readonly words?: TypeExpression } = {}
 ): RefusingParams {
 	const typeParam = refusingTypeParam(shape.rest === true);
 	const typed = typeIdentifier(typeParam);
-	const refusal = refuseUndeclared(typeParam, shape.loose === undefined ? shape.declared : typeText(type), shape.loose);
+	const refusal = refuseUndeclared(typeParam, shape.loose === undefined ? shape.declared : type, shape.loose);
 	const generic: SeatGeneric = shape.rest ? 'Seat' : shape.optional ? 'OptionalConfigSeat' : 'ConfigSeat';
 	return {
 		typeParams: [{ name: typeParam, ...(shape.loose === undefined ? {} : { const: true }), constraint: type }],
@@ -1012,7 +1016,7 @@ export interface Parameter {
 	readonly optional?: boolean;
 	readonly rest?: boolean;
 	readonly type: TypeText | readonly Parameter[];
-	readonly refusal?: string;
+	readonly refusal?: TypeExpression;
 	readonly initializer?: string;
 }
 
@@ -1020,7 +1024,7 @@ export const isParameterTuple = (type: Parameter['type']): type is readonly Para
 
 export function parameterTypeText({ type, refusal }: Parameter): string {
 	const typed = isParameterTuple(type) ? `[${parameterListText(type)}]` : typeText(type);
-	return `${typed}${refusal === undefined ? '' : ` & ${refusal}`}`;
+	return `${typed}${refusal === undefined ? '' : ` & ${typeText(refusal)}`}`;
 }
 
 function parameterText(parameter: Parameter): string {
@@ -1070,11 +1074,13 @@ export function optionalRefusing(refusing: RefusingParams): RefusingParams {
 
 type ParamSeat = NonNullable<RefusingParams['seat']>;
 
-function seatRefusalArgs(seat: ParamSeat, padded: boolean): string {
-	if (seat.numeric !== undefined) return `, ${seat.signed}, ${seat.numeric}`;
-	if (padded) return `, ${seat.signed}, undefined, {}`;
-	return seat.signed ? ', true' : '';
+function seatRefusalArgs(seat: ParamSeat, padded: boolean): readonly TypeExpression[] {
+	if (seat.numeric !== undefined) return [literalType(seat.signed), ...seat.numeric];
+	if (padded) return [literalType(seat.signed), predefinedType('undefined'), objectType([])];
+	return seat.signed ? [literalType(true)] : [];
 }
+
+const argumentList = (args: readonly TypeExpression[]): string => args.map((arg) => `, ${typeText(arg)}`).join('');
 
 export type TypeText = string | TypeExpression;
 
@@ -1091,12 +1097,14 @@ export function signatureText(head: string, { typeParams, params, returnType }: 
 }
 
 function seatOverloads(seat: ParamSeat, returnType: TypeText): Signature[] {
-	const input = (typeParam: string): string => `RefusingInput<${typeParam}, ${typeText(seat.declared)}${seat.words === undefined ? '' : ` | ${seat.words}`}${seatRefusalArgs(seat, false)}>`;
+	const declared = typeExpressionOf(seat.declared);
+	const admitted = seat.words === undefined ? declared : unionType([declared, seat.words]);
+	const input = (typeParam: string): TypeExpression => genericType('RefusingInput', typeIdentifier(typeParam), admitted, ...seatRefusalArgs(seat, false));
 	const taking = (typeParams: readonly TypeParameter[], parameter: Parameter): Signature => ({ typeParams, params: [parameter], returnType });
 	const bound = (name: string, constraint: TypeText): TypeParameter[] => [{ name, const: true, constraint }];
 	if (seat.generic === 'Seat') return [taking(bound('A', seat.declared), { label: 'args', rest: true, type: input('A') })];
 	if (seat.generic === 'ConfigSeat') return [taking(bound('I', seat.declared), { label: 'input', type: input('I') })];
-	const omittable = typeof seat.declared === 'string' ? `${seat.declared} | undefined` : unionType([seat.declared, predefinedType('undefined')]);
+	const omittable = unionType([declared, predefinedType('undefined')]);
 	return [taking(bound('I', omittable), { label: 'input', type: input('I') }), taking([], { label: 'input', optional: true, type: predefinedType('undefined') })];
 }
 
@@ -1109,10 +1117,10 @@ export function functionTypeOf(refusing: RefusingParams, returnType: string, bra
 	const seat = refusing.seat;
 	if (seat.words !== undefined) {
 		return seat.generic === 'Seat'
-			? `Seat<${typeText(seat.declared)}, ${returnType}, ${seat.signed}, ${seat.numeric ?? 'undefined'}, {}, ${branch ?? 'never'}, ${seat.words}>`
-			: `${seat.generic}<${typeText(seat.declared)}, ${returnType}, ${seat.signed}, ${seat.words}>`;
+			? `Seat<${typeText(seat.declared)}, ${returnType}, ${seat.signed}, ${seat.numeric?.map(typeText).join(', ') ?? 'undefined'}, {}, ${branch ?? 'never'}, ${typeText(seat.words)}>`
+			: `${seat.generic}<${typeText(seat.declared)}, ${returnType}, ${seat.signed}, ${typeText(seat.words)}>`;
 	}
-	return `${seat.generic}<${typeText(seat.declared)}, ${returnType}${seatRefusalArgs(seat, branch !== undefined)}${branch === undefined ? '' : `, ${branch}`}>`;
+	return `${seat.generic}<${typeText(seat.declared)}, ${returnType}${argumentList(seatRefusalArgs(seat, branch !== undefined))}${branch === undefined ? '' : `, ${branch}`}>`;
 }
 
 export function emptyOverloads(ctx: InnerSideCtx, kind: string, general?: Signature): Signature[] {

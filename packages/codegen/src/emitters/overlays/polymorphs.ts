@@ -313,7 +313,7 @@ function seatedDeclarationOf(
 	const { nodeMap } = ctx;
 	const branch = coOptionalBranchOfNode(node);
 	const shadow = coercerShadow(node, nodeMap, kindEntries, false);
-	const seatWords = (surface: 'strict' | 'loose'): { readonly words?: string } => (surface === 'loose' && shadow !== undefined ? { words: shadow } : {});
+	const seatWords = (surface: 'strict' | 'loose'): { readonly words?: TypeExpression } => (surface === 'loose' && shadow !== undefined ? { words: shadow } : {});
 	return (surface, argsType, returnType, expr) =>
 		seatDeclaration(
 			ctx,
@@ -491,7 +491,7 @@ function spreadValueShape(m: string, k: string, leading: LeadingOptions, loose: 
 	};
 }
 
-function childShadow(sub: SubFactory, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+function childShadow(sub: SubFactory, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression | undefined {
 	return sub.arm.via === 'node' ? coercerShadow(sub.arm.child, nodeMap, kindEntries, false) : undefined;
 }
 
@@ -504,7 +504,7 @@ function shape(
 	m: string,
 	call: PortableMountCall,
 	loose: LooseRefusal,
-	words: string | undefined
+	words: TypeExpression | undefined
 ): WireShape {
 	const registered = sub.slot.registeredOption !== undefined;
 	if (sub.arm.via === 'value') {
