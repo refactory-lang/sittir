@@ -201,7 +201,14 @@ are not enum members, an operator slot for instance, keeps taking the token's
 spelling (the user, 2026-12-22: "Enum members only", and for operators "Keep both
 forms": the text or the kind id). In a slot that holds enum members beside a
 node, run time refuses the texts the slot's type refuses, naming the slot; it
-never turns one into an identifier. Numbering below is kept
+never turns one into an identifier. A text that is a member of an enum and
+also a keyword the slot holds in its own right (rust's `bool`, typescript's
+`any`) is that keyword, so its spelling stays accepted. A kind id a slot does
+not hold is refused by name too where the slot's members explain it: an enum's
+own kind id, which names no member, and the other kind id of a member's text
+(python's `Underscore` beside `WildcardPattern`). Any other number is a number
+to run time, which looks no kind id up; only the types can refuse
+`TSKindId.Plus` where a slot takes a number. Numbering below is kept
 stable for the open rows that cite rules 3/4/5/7 by number.
 
 The loose surface never chooses a kind by looking at a value's shape. The
