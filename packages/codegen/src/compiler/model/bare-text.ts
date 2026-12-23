@@ -241,10 +241,14 @@ function takesFrom(kind: string, nodeMap: NodeMap): boolean {
 	return nodeMap.nodes.get(kind)?.fromFunctionName !== undefined;
 }
 
+function takesTextThrough(kind: string, nodeMap: NodeMap): boolean {
+	return (nodeMap.nodes.get(kind)?.textLeavesThrough.length ?? 0) > 0 && takesFrom(kind, nodeMap);
+}
+
 function viaKindsAt(leafKinds: readonly string[], branchKinds: readonly string[], ctx: RouteCtx): readonly string[] {
 	const kinds = [...leafKinds, ...branchKinds];
 	if (kinds.length === 1) return branchKinds.length === 1 && takesFrom(branchKinds[0]!, ctx.nodeMap) ? branchKinds : [];
-	const envelopes = kinds.filter((kind) => (ctx.nodeMap.nodes.get(kind)?.textLeavesThrough.length ?? 0) > 0 && takesFrom(kind, ctx.nodeMap));
+	const envelopes = kinds.filter((kind) => takesTextThrough(kind, ctx.nodeMap));
 	return [...new Set([...envelopes, ...branchKinds.filter((kind) => ctx.stringCapable.has(kind))])];
 }
 
@@ -301,9 +305,8 @@ export interface SlotTextKinds {
 export function slotTextKinds(slot: AssembledNonterminal, textKinds: ReadonlySet<string>, nodeMap: NodeMap): SlotTextKinds {
 	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
 	const { keywordBranches, stringCapable } = bareTextTables(nodeMap);
-	const through = branchKinds.filter((kind) => takesFrom(kind, nodeMap)).flatMap((kind) => nodeMap.nodes.get(kind)!.textLeavesThrough);
 	return {
-		leaves: [...new Set([...leafKinds, ...branchKinds.filter((kind) => textKinds.has(kind)), ...through])],
+		leaves: [...leafKinds, ...branchKinds.filter((kind) => textKinds.has(kind) || takesTextThrough(kind, nodeMap))],
 		keywords: keywordBranches.filter(({ kind, text }) => branchKinds.includes(kind) && slot.reservedWords?.includes(text) !== true),
 		arm: textArmOf(branchKinds, defaultArmKindOf(slot, nodeMap), new Set(stringCapable), nodeMap)
 	};

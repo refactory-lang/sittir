@@ -1060,7 +1060,7 @@ The read of a built or parsed node at a slot: the node's own type when it fits t
 
 ### `packages/types/src/node-surface.ts::FoldText`
 
-What text builds at a slot, from the slot's row in the grammar's table: a text in `texts` is that kind, any other text is `leaf`. A slot whose other text goes to a compound kind's coercer has `never` as its leaf, since what the coercer builds depends on the text, and then reads as `Otherwise`. So does a `string` whose text is not known, where `texts` can't be looked up.
+What text builds at a slot, from the slot's row in the grammar's table: a text in `texts` is that kind, any other text is `leaf`. A slot whose other text goes to a compound kind's coercer has `never` as its leaf, since what the coercer builds depends on the text, and then reads as `Otherwise`. Text known only at run time (`string`) reads as `leaf` too, though it may spell a keyword: most names a caller holds are such strings, and a type can't refuse them without refusing every one.
 
 ### `packages/types/src/node-surface.ts::FoldScalar`
 

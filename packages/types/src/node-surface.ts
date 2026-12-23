@@ -231,7 +231,8 @@ type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
  * A node reads as itself where it fits the slot, a config as the node it builds, with the slots of a fold read the same
  * way, and text and scalars as the kinds they build. What the types can't tell reads as the slot does on any node of the
  * fold, `Read`: a node or config the slot reads through its wrapper, or a config with no kind. A fold's config more than
- * four configs down reads as the slot holds that kind.
+ * four configs down reads as the slot holds that kind. Text known only at run time reads as the leaf text builds, though it
+ * may spell a keyword.
  *
  * @typeParam V - the value given.
  * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds.

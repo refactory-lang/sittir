@@ -8415,7 +8415,7 @@ The slot a bare value fills in a kind: the slot its bare input names, else the c
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::SlotTextKinds`
 
-The kinds a bare text may build at a slot: the leaves it reaches directly or through a transparent wrapper, the keyword branches that claim their own text, and the string-capable compound that takes what no leaf does (`arm`).
+The kinds a bare text may build at a slot: the leaves it reaches and the transparent wrappers that take their leaves' text, each as the wrapper itself since that is the node the resolver builds (`leaves`), the keyword branches that claim their own text, and the string-capable compound that takes what no leaf does (`arm`).
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::slotTextKinds`
 

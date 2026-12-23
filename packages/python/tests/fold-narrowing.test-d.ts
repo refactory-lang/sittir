@@ -273,6 +273,14 @@ export function anItemGivenAsAConfigFitsWhereItsNodeDoes(): void {
 	void [names, wildcard];
 }
 
+export function aNameKnownOnlyAtRunTimeFitsWhereANameDoes(name: string): void {
+	const { build: ir, kinds } = py;
+	type Target = T.ForStatement.LooseConfig['target'];
+	const given: Target = ir.bareTuplePattern('a', ir.restPattern(name));
+	const nested: Target = ir.bareTuplePattern('a', { $type: kinds.RestPattern, pattern: name });
+	void [given, nested];
+}
+
 export function aStrictBuilderReadsTheNodesItIsGiven(): void {
 	const { build: ir, kinds } = pyStrict;
 	const [a, b] = [ir.identifier('a'), ir.identifier('b')];

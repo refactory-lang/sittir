@@ -8776,7 +8776,7 @@ The text → discriminant rows behind `kindEnumTextMapExpr`, each flagged `keywo
 
 ### `packages/codegen/src/emitters/shared.ts::storedLeafTextEntries`
 
-The text → discriminant rows of one leaf kind stored as a kind id: its one text when it is fixed, or an enum's member texts, by the rows `kindEnumTextEntries` gives a slot that holds the enum. A wrapper's text leaf is no arm of the slot that holds the wrapper, so its texts are not among that slot's own rows.
+The text → discriminant rows of one leaf kind stored as a kind id: its one text when it is fixed, or an enum's member texts, by the rows `kindEnumTextEntries` gives a slot that holds the enum. A leaf a slot reaches through a supertype is no arm of its own, so its texts are not among that slot's rows.
 
 ### `packages/codegen/src/emitters/shared.ts::kindEnumSpelledEntries`
 
