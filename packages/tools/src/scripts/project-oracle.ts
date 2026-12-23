@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
-import { byteLength, sourceSpans, type ByteSpan, type IndexRange } from '@sittir/common';
+import { byteLength, sourceSpans, type ByteSpan } from '@sittir/common';
 
 export const UNRESOLVED_REASONS = [
 	'dynamic',
@@ -260,20 +260,20 @@ const UNITS: Readonly<Record<PositionEncoding, (character: string) => number>> =
 
 export function serverSpans(source: string, encoding: PositionEncoding): (range: ServerRange) => ByteSpan {
 	const spans = sourceSpans(source);
-	const lines: IndexRange[] = [];
+	const lines: { readonly from: number; readonly text: string }[] = [];
 	let next = 0;
 	for (const { index, 0: ending } of source.matchAll(/\r\n?|\n|$/g)) {
-		lines.push({ start: next, end: index });
+		lines.push({ from: next, text: source.slice(next, index) });
 		next = index + ending.length;
 	}
 	const indexOf = ({ line, character }: ServerPosition): number => {
-		const range = lines[line];
-		if (range === undefined) throw new Error(`line ${line} is past the last line, ${lines.length - 1}`);
+		const written = lines[line];
+		if (written === undefined) throw new Error(`line ${line} is past the last line, ${lines.length - 1}`);
 		if (!Number.isInteger(character) || character < 0)
 			throw new Error(`character ${character} of line ${line} is not a position`);
-		let index = range.start;
+		let index = written.from;
 		let left = character;
-		for (const held of source.slice(range.start, range.end)) {
+		for (const held of written.text) {
 			if (left === 0) break;
 			left -= UNITS[encoding](held);
 			if (left < 0) throw new Error(`character ${character} of line ${line} is inside "${held}"`);
