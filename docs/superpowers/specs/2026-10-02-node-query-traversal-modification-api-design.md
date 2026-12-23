@@ -162,7 +162,8 @@ Two more inputs give the same curve. python `json/decoder.py` (2,481 nodes): 3.1
 
 - **A stub costs about 0.5–0.6 µs in a large batch** (0.2–0.3 native, 0.3 parse), against 9–15 µs for a node read. The native walk costs 0.06–0.09 µs per node visited: a kind filter over all of `argparse.py` costs 1.1 ms natively, while hydrating every node to filter in JavaScript costs about 180 ms.
 - **A fixed large batch hurts the first result.** With the limit at 64 or more, a `find` for an early match walks the rest of the tree to fill the batch (1.0–1.1 ms). A limit of 1 returns it in 2.7 µs.
-- **Decision: batch limits grow geometrically: 1, 4, 16, 64, then 256 per batch.** The first result arrives after one minimal call. A full walk reaches 256-stub batches after four calls and pays within 10% of an unbounded walk per stub. A terminal that stops early leaves at most one batch's worth of stubs unused, and stubs are never hydrated in advance.
+- **Decision: batch limits grow four times at each call: 1, 4, 16, 64, 256 and on to 65,536.** The first result arrives after one minimal call. A full walk reaches 256-stub batches after four calls and pays within 10% of an unbounded walk per stub. A terminal that stops early leaves at most one batch's worth of stubs unused, about three times what it used, and stubs are never hydrated in advance.
+- **The batches keep growing for the sake of long lists.** Each call lists the children on its resume path again. Under one list of n items, batches that stop at 256 list n children n/256 times, which is quadratic. 65,536 bounds the text a batch crosses as, about 6 MB, and what is held at once.
 
 A late first match costs the walk to reach it, whatever the limit (0.9–1.1 ms here). That is the walk, not batching.
 
@@ -337,7 +338,7 @@ Ruled by the maintainer on 2026-10-13:
 2. `x.$query().slot.filter(p).find(q)` and `x.$query().$descendants.find(q)` return before hydrating the rest of the source.
 3. Type-guard `filter` and `ofType` narrow; `where` keeps the narrowed type.
 4. Slot views and traversal views share every verb, `where` included.
-5. `$descendants.ofType(k)` hydrates only nodes of kind `k`; the batch limits follow 1, 4, 16, 64, 256.
+5. `$descendants.ofType(k)` hydrates only nodes of kind `k`; the batch limits follow 1, 4, 16, 64, 256 and on to 65,536.
 6. Every stub a batch returns hydrates to the kind and span it reported.
 7. `where`'s recorder refuses an unknown slot, a call, a plain predicate and a flagged pattern; `filter` refuses a condition.
 8. A native `where` and its JavaScript oracle select the same nodes across the three grammars.

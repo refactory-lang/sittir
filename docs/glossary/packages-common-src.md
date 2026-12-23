@@ -210,9 +210,13 @@ The two native query calls a tree handle carries: a batch of a descendant walk, 
 
 The routes from a walk's start to the nodes of one batch, as the native walk writes them (`query::BatchRoutes`), so a hit carries the same route its accessors would give it. `prefixes` holds `PREFIX_LENGTH` numbers for each step, first the entry of the step before it, -1 for the walk's start. In arena storage a step leads to a record: its address, and the word and item of the cell naming it in its holder. In object storage it leads to any node a slot stores: the holder's kind, the slot's number, and the item, -1 in a slot that holds one value. `routes` holds one entry for each item of the batch: its own step, or for an arena's leaf the one of the record that holds it. -2 (`NO_ROUTE`) stands for an item no route leads to: a unit, or a node no slot stores. Every holder is there, those an accessor flattens too.
 
-### `packages/common/src/query.ts::BATCH_LIMITS`
+### `packages/common/src/query.ts::BATCH_GROWTH`
 
-The limits a walk's successive batches take: 1, 4, 16, 64, then 256 for every batch after. The first result costs one minimal call, a full walk reaches large batches after four calls, and a terminal that stops early leaves at most one batch unused.
+How many times as many nodes each call of a walk asks for as the call before it, the first asking for one. The first result costs one minimal call, and a terminal that stops early leaves unused at most about three times what it used. Each call lists the children of every node on its resume path again, so under one very long list the calls must be few, and they are only while the batches keep growing.
+
+### `packages/common/src/query.ts::LARGEST_BATCH`
+
+The most nodes one call of a walk asks for. A batch crosses as one string and is held whole until its last node is handed out, so its size needs a bound. Under a list of a million items the calls it leaves still cost less than the items do.
 
 ### `packages/common/src/query.ts::splitPlan`
 
@@ -266,7 +270,7 @@ The leading run of `ofKinds` and `where` steps that can go into the native walk.
 
 ### `packages/common/src/query.ts::batches`
 
-Calls the native walk repeatedly, with batch sizes growing along `BATCH_LIMITS`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`. In arena storage a call is refused once the tree the query began in was changed (`refuseExpiredLink`), before any record of it is read; in object storage the walk goes on over the tree as it was, whose nodes no `$update` takes.
+Calls the native walk repeatedly, for one node and then for `BATCH_GROWTH` times as many at each call up to `LARGEST_BATCH`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`. In arena storage a call is refused once the tree the query began in was changed (`refuseExpiredLink`), before any record of it is read; in object storage the walk goes on over the tree as it was, whose nodes no `$update` takes.
 
 ### `packages/common/src/query.ts::entriesOf`
 

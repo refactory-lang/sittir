@@ -73,7 +73,8 @@ export interface QueryHooks {
 	readonly wrap: (data: unknown, tree: unknown) => unknown;
 }
 
-export const BATCH_LIMITS: readonly number[] = [1, 4, 16, 64, 256];
+const BATCH_GROWTH = 4;
+const LARGEST_BATCH = 65_536;
 
 const NO_TREE =
 	'query: this node holds no parsed tree (it was built, changed after it was parsed, or copied without its tree): parse its text and query the root that gives, engine.parse(String(node)).$query()';
@@ -408,8 +409,7 @@ function* batches(
 	const { query, start } = context;
 	let from = source.from;
 	let resume: readonly number[] | undefined;
-	for (let call = 0; ; call++) {
-		const limit = BATCH_LIMITS[Math.min(call, BATCH_LIMITS.length - 1)]!;
+	for (let limit = 1; ; limit = Math.min(limit * BATCH_GROWTH, LARGEST_BATCH)) {
 		if (start.arena !== undefined) refuseExpiredLink(start.link);
 		const batch = query.descendants(
 			{
