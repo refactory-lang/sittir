@@ -125,6 +125,10 @@ describe('emitPortableTyped, python', () => {
 		expect(type).not.toContain('readonly');
 	});
 
+	it("types a slot whose text its claim's #eq? fixes as that text: python's __new__ names its method", () => {
+		expect(python.source).toMatch(/function MethodDeclarationAsDeclarationMemberMethodSpecial\d*\$name\(this: Held<T\.MethodDeclaration\.Parsed>\) \{\n\treturn "__new__" as const;\n\}/);
+	});
+
 	it('types a leaf no claim names as its text, as the reader gives it: a format specifier holds text beside its interpolations', () => {
 		expect(python.source).toContain('type VK_FormatSpecifierText = string;');
 	});

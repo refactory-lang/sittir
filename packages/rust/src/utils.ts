@@ -63,7 +63,7 @@ export const triviaFacts = Object.freeze({
 		[450, ['_declarations']],
 		[451, ['_declarations']]
 	]),
-	namedUnits: new Set<number>([59, 128, 129, 130, 163, 164, 178, 241, 251, 278, 318, 335, 336, 439, 491, 496]),
+	namedUnits: new Set<number>([60, 128, 129, 130, 163, 164, 178, 241, 251, 278, 318, 335, 336, 439, 491, 496]),
 	whitespace: Object.freeze({
 		run: /^(?:(?:(?:[\x09-\x0D\x20]))+)$/u,
 		kindIdByText: Object.freeze({ '': 168, ' ': 169, '\t': 170, '\n': 171, '\n\n': 172, '\n\n\n': 173 })
@@ -191,7 +191,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	206: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
 		['byReference', 1, 'ref', '_by_reference', 132],
-		['mutable', 2, 'mut', '_mutable', 59],
+		['mutable', 2, 'mut', '_mutable', 60],
 		['name', 3, undefined, '_name'],
 		['type', 4, undefined, '_type'],
 		['value', 5, undefined, '_value']
@@ -206,10 +206,10 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	208: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
-		['defaultness', 1, 'default', '_defaultness', 53],
-		['const', 2, 'const', '_const', 36],
+		['defaultness', 1, 'default', '_defaultness', 54],
+		['const', 2, 'const', '_const', 37],
 		['async', 3, 'async', '_async', 114],
-		['unsafe', 4, 'unsafe', '_unsafe', 113],
+		['unsafe', 4, 'unsafe', '_unsafe', 31],
 		['extern', 5, undefined, '_extern'],
 		['name', 6, undefined, '_name'],
 		['typeParameters', 7, undefined, '_type_parameters'],
@@ -220,10 +220,10 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	209: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
-		['defaultness', 1, 'default', '_defaultness', 53],
-		['const', 2, 'const', '_const', 36],
+		['defaultness', 1, 'default', '_defaultness', 54],
+		['const', 2, 'const', '_const', 37],
 		['async', 3, 'async', '_async', 114],
-		['unsafe', 4, 'unsafe', '_unsafe', 113],
+		['unsafe', 4, 'unsafe', '_unsafe', 31],
 		['extern', 5, undefined, '_extern'],
 		['name', 6, undefined, '_name'],
 		['typeParameters', 7, undefined, '_type_parameters'],
@@ -233,7 +233,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	210: [['wherePredicates', 0, undefined, '_where_predicates']],
 	212: [
-		['unsafe', 0, 'unsafe', '_unsafe', 113],
+		['unsafe', 0, 'unsafe', '_unsafe', 31],
 		['typeParameters', 1, undefined, '_type_parameters'],
 		['trait', 2, undefined, '_trait'],
 		['type', 3, undefined, '_type'],
@@ -242,7 +242,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	213: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
-		['unsafe', 1, 'unsafe', '_unsafe', 113],
+		['unsafe', 1, 'unsafe', '_unsafe', 31],
 		['name', 2, undefined, '_name'],
 		['typeParameters', 3, undefined, '_type_parameters'],
 		['bounds', 4, undefined, '_bounds'],
@@ -277,7 +277,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['bounds', 1, undefined, '_bounds']
 	],
 	222: [
-		['mutable', 0, 'mut', '_mutable', 59],
+		['mutable', 0, 'mut', '_mutable', 60],
 		['name', 1, undefined, '_name'],
 		['type', 2, undefined, '_type'],
 		['value', 3, undefined, '_value'],
@@ -299,16 +299,16 @@ export const querySlots: QuerySlots = Object.freeze({
 	228: [['useWildcardGroup', 0, undefined, '_use_wildcard_group']],
 	229: [['elements', 0, undefined, '_elements']],
 	230: [
-		['reference', 0, '&', '_reference', 57],
+		['reference', 0, '&', '_reference', 58],
 		['lifetime', 1, undefined, '_lifetime'],
-		['mutable', 2, 'mut', '_mutable', 59]
+		['mutable', 2, 'mut', '_mutable', 60]
 	],
 	231: [
-		['mutable', 0, 'mut', '_mutable', 59],
+		['mutable', 0, 'mut', '_mutable', 60],
 		['pattern', 1, undefined, '_pattern']
 	],
 	232: [
-		['mutable', 0, 'mut', '_mutable', 59],
+		['mutable', 0, 'mut', '_mutable', 60],
 		['name', 1, undefined, '_name'],
 		['type', 2, undefined, '_type']
 	],
@@ -342,7 +342,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	249: [
 		['lifetime', 0, undefined, '_lifetime'],
-		['exclusive', 1, 'mut', '_exclusive', 59],
+		['exclusive', 1, 'mut', '_exclusive', 60],
 		['type', 2, undefined, '_type']
 	],
 	252: [['elements', 0, undefined, '_elements']],
@@ -505,7 +505,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['pattern', 1, undefined, '_pattern']
 	],
 	321: [
-		['exclusive', 0, 'mut', '_exclusive', 59],
+		['exclusive', 0, 'mut', '_exclusive', 60],
 		['name', 1, undefined, '_name'],
 		['pattern', 2, undefined, '_pattern']
 	],
@@ -514,7 +514,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['pattern', 1, undefined, '_pattern']
 	],
 	323: [
-		['exclusive', 0, 'mut', '_exclusive', 59],
+		['exclusive', 0, 'mut', '_exclusive', 60],
 		['pattern', 1, undefined, '_pattern']
 	],
 	327: [['value', 0, undefined, '_value']],
@@ -561,7 +561,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['arguments', 1, undefined, '_arguments']
 	],
 	374: [
-		['static', 0, 'static', '_static', 52],
+		['static', 0, 'static', '_static', 53],
 		['async', 1, 'async', '_async', 114],
 		['move', 2, 'move', '_move', 133],
 		['parameters', 3, undefined, '_parameters'],
@@ -569,7 +569,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['body', 5, undefined, '_body']
 	],
 	375: [
-		['static', 0, 'static', '_static', 52],
+		['static', 0, 'static', '_static', 53],
 		['async', 1, 'async', '_async', 114],
 		['move', 2, 'move', '_move', 133],
 		['parameters', 3, undefined, '_parameters'],
@@ -591,7 +591,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	386: [
 		['typeParameters', 0, undefined, '_type_parameters'],
-		['unsafe', 1, 'unsafe', '_unsafe', 113],
+		['unsafe', 1, 'unsafe', '_unsafe', 31],
 		['extern', 2, undefined, '_extern'],
 		['parameters', 3, undefined, '_parameters'],
 		['returnType', 4, undefined, '_return_type']
@@ -625,11 +625,11 @@ export const querySlots: QuerySlots = Object.freeze({
 	396: [['end', 0, undefined, '_end']],
 	398: [['expression', 0, undefined, '_expression']],
 	399: [
-		['unsafe', 0, 'unsafe', '_unsafe', 113],
+		['unsafe', 0, 'unsafe', '_unsafe', 31],
 		['externModifier', 1, undefined, '_extern_modifier']
 	],
 	400: [
-		['unsafe', 0, 'unsafe', '_unsafe', 113],
+		['unsafe', 0, 'unsafe', '_unsafe', 31],
 		['externModifier', 1, undefined, '_extern_modifier'],
 		['body', 2, undefined, '_body']
 	],
@@ -658,12 +658,12 @@ export const querySlots: QuerySlots = Object.freeze({
 	417: [['tokens', 0, undefined, '_tokens']],
 	418: [
 		['byReference', 0, 'ref', '_by_reference', 132],
-		['mutable', 1, 'mut', '_mutable', 59],
+		['mutable', 1, 'mut', '_mutable', 60],
 		['member', 2, undefined, '_member']
 	],
 	419: [
 		['byReference', 0, 'ref', '_by_reference', 132],
-		['mutable', 1, 'mut', '_mutable', 59],
+		['mutable', 1, 'mut', '_mutable', 60],
 		['member', 2, undefined, '_member'],
 		['pattern', 3, undefined, '_pattern']
 	],
@@ -759,7 +759,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	450: [['declarations', 0, undefined, '_declarations']],
 	451: [['declarations', 0, undefined, '_declarations']],
 	452: [
-		['mutable', 0, 'mut', '_mutable', 59],
+		['mutable', 0, 'mut', '_mutable', 60],
 		['type', 1, undefined, '_type']
 	],
 	453: [
@@ -783,10 +783,10 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	495: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
-		['defaultness', 1, 'default', '_defaultness', 53],
-		['const', 2, 'const', '_const', 36],
+		['defaultness', 1, 'default', '_defaultness', 54],
+		['const', 2, 'const', '_const', 37],
 		['async', 3, 'async', '_async', 114],
-		['unsafe', 4, 'unsafe', '_unsafe', 113],
+		['unsafe', 4, 'unsafe', '_unsafe', 31],
 		['extern', 5, undefined, '_extern'],
 		['name', 6, undefined, '_name'],
 		['typeParameters', 7, undefined, '_type_parameters'],
@@ -797,10 +797,10 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	497: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
-		['defaultness', 1, 'default', '_defaultness', 53],
-		['const', 2, 'const', '_const', 36],
+		['defaultness', 1, 'default', '_defaultness', 54],
+		['const', 2, 'const', '_const', 37],
 		['async', 3, 'async', '_async', 114],
-		['unsafe', 4, 'unsafe', '_unsafe', 113],
+		['unsafe', 4, 'unsafe', '_unsafe', 31],
 		['extern', 5, undefined, '_extern'],
 		['name', 6, undefined, '_name'],
 		['typeParameters', 7, undefined, '_type_parameters'],
@@ -1052,7 +1052,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_content', 'content']],
 		single: [['_content', 'NonSpecialToken.content']],
 		nodeOnly: [
-			['_content', 'NonSpecialToken.content', 'buildIdentifier(\u2026)', [1, 59, 128, 129, 130, 325, 366, 367]]
+			['_content', 'NonSpecialToken.content', 'buildIdentifier(\u2026)', [1, 60, 128, 129, 130, 325, 366, 367]]
 		],
 		config: ['content']
 	},
@@ -2049,7 +2049,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [['_argument', 'UnaryExpression.argument']],
 		nodeOnly: [['_argument', 'UnaryExpression.argument', 'a built Expression', [255]]],
-		kindIds: [['_operator', 'UnaryExpression.operator', [9, 30, 77]]],
+		kindIds: [['_operator', 'UnaryExpression.operator', [9, 30, 78]]],
 		folds: [['_argument', 'unary_expression.argument', 260, ['scoped_identifier']]],
 		config: ['operator', 'argument']
 	},
@@ -2077,7 +2077,7 @@ export const structure: StructureTable = Object.freeze({
 			['_right', 'BinaryExpression.right', 'a built Expression', [255]]
 		],
 		kindIds: [
-			['_operator', 'BinaryExpression.operator', [8, 9, 44, 45, 57, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89]]
+			['_operator', 'BinaryExpression.operator', [8, 9, 45, 46, 58, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90]]
 		],
 		folds: [
 			['_left', 'binary_expression.left', 260, ['scoped_identifier']],
@@ -2120,7 +2120,7 @@ export const structure: StructureTable = Object.freeze({
 			['_left', 'CompoundAssignmentExpr.left', 'a built Expression', [255]],
 			['_right', 'CompoundAssignmentExpr.right', 'a built Expression', [255]]
 		],
-		kindIds: [['_operator', 'CompoundAssignmentExpr.operator', [90, 91, 92, 93, 94, 95, 96, 97, 98, 99]]],
+		kindIds: [['_operator', 'CompoundAssignmentExpr.operator', [91, 92, 93, 94, 95, 96, 97, 98, 99, 100]]],
 		folds: [
 			['_left', 'compound_assignment_expr.left', 260, ['scoped_identifier']],
 			['_right', 'compound_assignment_expr.right', 260, ['scoped_identifier']]
@@ -3289,7 +3289,7 @@ export const structure: StructureTable = Object.freeze({
 			['_start', 'RangeExpressionBounded.start', 'a built Expression', [255]],
 			['_end', 'RangeExpressionBounded.end', 'a built Expression', [255]]
 		],
-		kindIds: [['_operator', 'RangeExpressionBounded.operator', [50, 102, 137]]],
+		kindIds: [['_operator', 'RangeExpressionBounded.operator', [51, 103, 137]]],
 		folds: [
 			['_start', 'range_expression_bounded.start', 260, ['scoped_identifier']],
 			['_end', 'range_expression_bounded.end', 260, ['scoped_identifier']]
@@ -3644,7 +3644,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [['_end', 'RangePatternUpperBounded.end']],
 		nodeOnly: [['_end', 'RangePatternUpperBounded.end', 'buildIdentifier(\u2026)', [1, 129, 130, 260, 326, 496]]],
-		kindIds: [['_operator', 'RangePatternUpperBounded.operator', [102, 137]]],
+		kindIds: [['_operator', 'RangePatternUpperBounded.operator', [103, 137]]],
 		folds: [['_end', 'range_pattern_upper_bounded.end', 260, ['scoped_identifier']]],
 		config: ['operator', 'end']
 	},
@@ -3663,7 +3663,7 @@ export const structure: StructureTable = Object.freeze({
 			['_start', 'RangePatternBounded.start', 'buildIdentifier(\u2026)', [1, 129, 130, 260, 326, 496]],
 			['_end', 'RangePatternBounded.end', 'buildIdentifier(\u2026)', [1, 129, 130, 260, 326, 496]]
 		],
-		kindIds: [['_operator', 'RangePatternBounded.operator', [50, 102, 137]]],
+		kindIds: [['_operator', 'RangePatternBounded.operator', [51, 103, 137]]],
 		folds: [
 			['_start', 'range_pattern_bounded.start', 260, ['scoped_identifier']],
 			['_end', 'range_pattern_bounded.end', 260, ['scoped_identifier']]
@@ -3916,7 +3916,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_elements', 'elements']],
 		single: [['_elements', 'OrPatternList.elements']],
 		nodeOnly: [['_elements', 'OrPatternList.elements', 'a built OrPatternElements', [354]]],
-		kindIds: [['_leading_vert', 'OrPatternList.leadingVert', [0, 80]]],
+		kindIds: [['_leading_vert', 'OrPatternList.leadingVert', [0, 81]]],
 		hoisted: [['elements', 'OrPatternList.elements', 'a built OrPatternElements', [354, 355]]],
 		config: ['leadingVert', 'elements'],
 		options: ['leadingVert']

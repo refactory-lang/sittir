@@ -25,6 +25,7 @@ import type * as asyncLambdas from './features/async-await/async-lambdas/index.t
 import type * as attributeArguments from './features/attributes/attribute-arguments/index.ts';
 import type * as attributedTypes from './features/attributed-types/index.ts';
 import type * as attributes from './features/attributes/index.ts';
+import type * as autoAccessors from './features/methods/accessors/auto-accessors/index.ts';
 import type * as bareTraitObjects from './features/type-annotations/systems-types/bare-trait-objects/index.ts';
 import type * as bareTuples from './features/tuples/bare-tuples/index.ts';
 import type * as bigIntegerRadixes from './features/arbitrary-precision-integers/big-integer-radixes/index.ts';
@@ -1787,6 +1788,10 @@ declare module './declaration.ts' {
 				readonly unsafe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Member.Method<G, K>['unsafe']>;
 			}
 			namespace Method {
+				interface Class<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.method.class'> = 'declaration.member.method.class'
+				> extends pythonDeclarations.Declaration.Member.Method.Class<G, K> {}
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.method.private'> = 'declaration.member.method.private'
@@ -2079,6 +2084,7 @@ declare module './declaration.ts' {
 				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Method<G>
+					| V.Declaration.Member.Method.Class<G>
 					| V.Declaration.Member.Method.Private<G>
 					| V.Declaration.Member.Method.Protected<G>
 					| V.Declaration.Member.Method.Public<G>
@@ -2115,7 +2121,7 @@ declare module './declaration.ts' {
 			interface Property<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.member.property'> = 'declaration.member.property'
-			> extends accessors.Declaration.Member.Property<G, K> {
+			> extends autoAccessors.Declaration.Member.Property<G, K> {
 				readonly attributes?: gate.In<
 					G,
 					features.ClassAttributes,
@@ -2125,11 +2131,6 @@ declare module './declaration.ts' {
 					G,
 					features.ComputedKeys,
 					computedKeys.Declaration.Member.Property<G, K>['computed']
-				>;
-				readonly decorators?: gate.In<
-					G,
-					features.PythonDeclarations,
-					pythonDeclarations.Declaration.Member.Property<G, K>['decorators']
 				>;
 				readonly override?: gate.In<
 					G,
@@ -2339,6 +2340,7 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Field.Signature.Public<G>
 				| V.Declaration.Member.Macro<G>
 				| V.Declaration.Member.Method<G>
+				| V.Declaration.Member.Method.Class<G>
 				| V.Declaration.Member.Method.Private<G>
 				| V.Declaration.Member.Method.Protected<G>
 				| V.Declaration.Member.Method.Public<G>
@@ -3364,6 +3366,7 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Field.Signature.Public<G>
 			| V.Declaration.Member.Macro<G>
 			| V.Declaration.Member.Method<G>
+			| V.Declaration.Member.Method.Class<G>
 			| V.Declaration.Member.Method.Private<G>
 			| V.Declaration.Member.Method.Protected<G>
 			| V.Declaration.Member.Method.Public<G>
@@ -6917,6 +6920,11 @@ declare module './map.ts' {
 			V.Declaration.Member.Field.Signature.Public<G>
 		>;
 		readonly 'declaration.member.method': gate.In<G, features.Methods, V.Declaration.Member.Method<G>>;
+		readonly 'declaration.member.method.class': gate.In<
+			G,
+			features.PythonDeclarations,
+			V.Declaration.Member.Method.Class<G>
+		>;
 		readonly 'declaration.member.method.private': gate.In<
 			G,
 			features.Visibility,
@@ -7069,7 +7077,7 @@ declare module './map.ts' {
 			features.ModuleVisibility,
 			V.Declaration.Member.Method.Static.Public.Restricted<G>
 		>;
-		readonly 'declaration.member.property': gate.In<G, features.Accessors, V.Declaration.Member.Property<G>>;
+		readonly 'declaration.member.property': gate.In<G, features.AutoAccessors, V.Declaration.Member.Property<G>>;
 		readonly 'declaration.member.property.definite': gate.In<
 			G,
 			features.NonNullAssertions,
@@ -8790,6 +8798,21 @@ declare module './utils.ts' {
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.method': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.class': {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;

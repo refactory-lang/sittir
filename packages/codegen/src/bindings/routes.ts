@@ -925,17 +925,17 @@ export function guaranteedBy(
 	};
 	const spelled = (entry.claim?.predicates ?? []).flatMap((predicate) => {
 		const [step, ...deeper] = predicate.subject?.down ?? [];
-		const [argument, ...more] = predicate.arguments;
-		if (predicate.operator !== 'eq' || predicate.capture?.startsWith('_') !== true || predicate.subject?.up !== 0 || step === undefined || deeper.length > 0 || argument === undefined || more.length > 0 || !('text' in argument)) return [];
+		const text = comparedText(predicate);
+		if (text === undefined || predicate.capture?.startsWith('_') !== true || predicate.subject?.up !== 0 || step === undefined || deeper.length > 0) return [];
 		const held = heldSteps(model, entry.kind, step);
-		return held === undefined ? [] : [[pathKey(heldPath(held, null)), argument.text] as const];
+		return held === undefined ? [] : [[pathKey(heldPath(held, null)), text] as const];
 	});
 	const pinned = new Map([...(entry.pins ?? []).flatMap((pin) => heldSlot(pin.slot).map(([key]) => [key, pin.text] as const)), ...spelled]);
 	for (const predicate of entry.claim?.predicates ?? []) {
-		const [argument, ...more] = predicate.arguments;
+		const text = comparedText(predicate);
 		const down = predicate.subject?.down ?? [];
-		if (predicate.operator !== 'eq' || predicate.capture?.startsWith('_') !== true || predicate.subject?.up !== 0 || down.length < 2 || argument === undefined || more.length > 0 || !('text' in argument)) continue;
-		reach(down, entry.kind, [], 0, (key, _, final) => void (final && pinned.set(key, argument.text)));
+		if (text === undefined || predicate.capture?.startsWith('_') !== true || predicate.subject?.up !== 0 || down.length < 2) continue;
+		reach(down, entry.kind, [], 0, (key, _, final) => void (final && pinned.set(key, text)));
 	}
 	const absent = new Set((entry.absent ?? []).flatMap((slot) => heldSlot(slot).map(([key]) => key)));
 	for (const [key, slot] of (entry.present ?? []).flatMap(heldSlot)) if (!one.has(key)) one.set(key, new Set(slot.kinds));
@@ -1520,6 +1520,11 @@ function claimFormsOf(model: SlotModel, owner: string, claim: ClaimFact, naming:
 	const placed = admitted === undefined ? forms : forms.filter((form) => form === owner || shownKinds(model, form).some((kind) => admitted.has(kind)));
 	const holding = placed.filter((form) => form === owner || decidedOn(model, claim, form, naming) || holdsChildTests(model, form, claim));
 	return holding.some(parsedForm(model)) ? holding : placed;
+}
+
+export function comparedText(predicate: PredicateFact): string | undefined {
+	const [argument, ...rest] = predicate.arguments;
+	return predicate.operator === 'eq' && argument !== undefined && 'text' in argument && rest.length === 0 ? argument.text : undefined;
 }
 
 export function comparesOwnText(predicate: PredicateFact): boolean {

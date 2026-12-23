@@ -345,13 +345,15 @@ export function portableReader({ language, table, kindName, classify, factsOf, m
 		}
 		const readArms = scalar === undefined ? arms : [scalar.arm];
 		const readable = new Set(readArms.flatMap(readableModifiers));
-		const spelled = placed.flatMap(({ fact }) => fact.modifier ?? []);
+		const fromContainer = new Set((held.get(node) ?? []).map(({ slot }) => slot.name));
+		const stated = placed.filter(({ fact }) => fact.modifier === undefined || readable.has(fact.modifier) || !fromContainer.has(fact.slot));
+		const spelled = stated.flatMap(({ fact }) => fact.modifier ?? []);
 		const unreadable = [...new Set([...flagsOf(kind).filter((flag) => flagHolds(node, flag)), ...spelled])].filter((flag) => !readable.has(flag) && !respelled.has(`${kind} ${flag}`));
 		if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
 		const flags = [...new Set([...[...readable].filter((flag) => flagHolds(node, flag) || spelled.includes(flag)), ...(containerSet.get(node) ?? [])])];
 		Object.assign(touch(node), { path, flags });
-		const at = Object.fromEntries(placed.map(({ fact, index, spelling }) => [fact.name, spelling === undefined ? { index } : { index, spelling }]));
-		const structure: Record<string, unknown> = { $path: path, ...(flags.length === 0 ? {} : { $modifiers: flags }), ...(placed.length === 0 ? {} : { $at: at }), ...(scalar === undefined ? {} : { $value: scalar.value }) };
+		const at = Object.fromEntries(stated.map(({ fact, index, spelling }) => [fact.name, spelling === undefined ? { index } : { index, spelling }]));
+		const structure: Record<string, unknown> = { $path: path, ...(flags.length === 0 ? {} : { $modifiers: flags }), ...(stated.length === 0 ? {} : { $at: at }), ...(scalar === undefined ? {} : { $value: scalar.value }) };
 		type Chosen = { readonly value: unknown; readonly route: PortableSlotRoute; readonly fitted: boolean; readonly stated: number; readonly extra?: string };
 		const candidates = new Map<string, Chosen[]>();
 		const collect = (arm: PortableBuildArm): void => {
@@ -403,7 +405,7 @@ export function portableReader({ language, table, kindName, classify, factsOf, m
 			if (counted !== -1) structure[parts[counted]!.route.split!] = items.slice(0, counted).reduce<number>((count, part) => count + (Array.isArray(part) ? part.length : 1), 0);
 		}
 		const taken = (slot: PortableSlotRoute, items: unknown): unknown => {
-			const indices = new Set(placed.flatMap(({ fact, index }) => (fact.slot === slot.name ? [index] : [])));
+			const indices = new Set(stated.flatMap(({ fact, index }) => (fact.slot === slot.name ? [index] : [])));
 			return indices.size === 0 || !Array.isArray(items) ? items : items.filter((_, i) => !indices.has(i));
 		};
 		for (const { slot: route, value } of held.get(node) ?? []) if (!(route.name in structure)) structure[route.name] = read(taken(route, value), carried, route.seats);

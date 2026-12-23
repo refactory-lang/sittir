@@ -364,6 +364,7 @@ export interface PortableIds {
 	'element.tuple.member': TSKindId.OptionalTupleParameter | TSKindId.TupleParameter;
 	'element.tuple.member.optional': TSKindId.OptionalTupleParameter;
 	expression:
+		| 468
 		| TSKindId.TemplateChars
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
@@ -511,6 +512,7 @@ export interface PortableIds {
 	'expression.conditional': TSKindId.TernaryExpression;
 	'expression.function': TSKindId.FunctionExpression | TSKindId.GeneratorFunction;
 	'expression.identifier':
+		| 468
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -570,6 +572,7 @@ export interface PortableIds {
 	'expression.yield.delegate': TSKindId.YieldExpression;
 	file: TSKindId.Program;
 	identifier:
+		| 468
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -579,6 +582,7 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
 	'identifier.qualified':
+		| 468
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.TypeQueryMemberExpression;
@@ -679,6 +683,7 @@ export interface PortableIds {
 	'modifier.visibility.protected': TSKindId.ProtectedKeyword;
 	'modifier.visibility.public': TSKindId.PublicKeyword;
 	pattern:
+		| 468
 		| TSKindId.TemplateChars
 		| TSKindId.ArrayPattern
 		| TSKindId.AssignmentPattern
@@ -733,6 +738,7 @@ export interface PortableIds {
 	'pattern.expression.collection.list': TSKindId.ArrayPattern;
 	'pattern.expression.collection.object': TSKindId.ObjectPattern;
 	'pattern.identifier':
+		| 468
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -770,6 +776,7 @@ export interface PortableIds {
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
 	statement:
+		| 468
 		| TSKindId.TemplateChars
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
@@ -986,6 +993,7 @@ export interface PortableIds {
 	'statement.export.all': TSKindId.ExportStatementDefaultFrom;
 	'statement.export.default': TSKindId.ExportStatementDefaultDeclaration;
 	'statement.expression':
+		| 468
 		| TSKindId.TemplateChars
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
@@ -1071,6 +1079,7 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
+		| 468
 		| TSKindId.TemplateChars
 		| TSKindId.AnyKeyword
 		| TSKindId.ArrayType
@@ -1193,6 +1202,7 @@ export interface PortableIds {
 	'type.expression.unary.typeof': TSKindId.TypeQuery;
 	'type.expression.unary.unique': TSKindId.Unique;
 	'type.identifier':
+		| 468
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -5567,6 +5577,7 @@ const table: PortableTable = {
 		'element.tuple.member.optional': { ids: [TSKindId.OptionalTupleParameter], exact: true },
 		expression: {
 			ids: [
+				468,
 				TSKindId.TemplateChars,
 				TSKindId.Array,
 				TSKindId.ArrowFunction,
@@ -5731,6 +5742,7 @@ const table: PortableTable = {
 		'expression.function': { ids: [TSKindId.FunctionExpression, TSKindId.GeneratorFunction], exact: true },
 		'expression.identifier': {
 			ids: [
+				468,
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
 				TSKindId.QualifiedIdentifier,
@@ -5812,6 +5824,7 @@ const table: PortableTable = {
 		file: { ids: [TSKindId.Program], exact: true },
 		identifier: {
 			ids: [
+				468,
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
 				TSKindId.QualifiedIdentifier,
@@ -5824,7 +5837,7 @@ const table: PortableTable = {
 			exact: false
 		},
 		'identifier.qualified': {
-			ids: [TSKindId.QualifiedIdentifier, TSKindId.NestedTypeIdentifier, TSKindId.TypeQueryMemberExpression],
+			ids: [468, TSKindId.QualifiedIdentifier, TSKindId.NestedTypeIdentifier, TSKindId.TypeQueryMemberExpression],
 			exact: false
 		},
 		'identifier.receiver': { ids: [TSKindId.This], exact: true },
@@ -5954,6 +5967,7 @@ const table: PortableTable = {
 		'modifier.visibility.public': { ids: [TSKindId.PublicKeyword], exact: true },
 		pattern: {
 			ids: [
+				468,
 				TSKindId.TemplateChars,
 				TSKindId.ArrayPattern,
 				TSKindId.AssignmentPattern,
@@ -6020,6 +6034,7 @@ const table: PortableTable = {
 		'pattern.expression.collection.object': { ids: [TSKindId.ObjectPattern], exact: true },
 		'pattern.identifier': {
 			ids: [
+				468,
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
 				TSKindId.QualifiedIdentifier,
@@ -6067,6 +6082,7 @@ const table: PortableTable = {
 		},
 		statement: {
 			ids: [
+				468,
 				TSKindId.TemplateChars,
 				TSKindId.AbstractClassDeclaration,
 				TSKindId.AbstractMethodSignatureGetter,
@@ -6297,6 +6313,7 @@ const table: PortableTable = {
 		'statement.export.default': { ids: [TSKindId.ExportStatementDefaultDeclaration], exact: false },
 		'statement.expression': {
 			ids: [
+				468,
 				TSKindId.TemplateChars,
 				TSKindId.Array,
 				TSKindId.ArrowFunction,
@@ -6390,6 +6407,7 @@ const table: PortableTable = {
 		'statement.try': { ids: [TSKindId.TryStatement], exact: true },
 		type: {
 			ids: [
+				468,
 				TSKindId.TemplateChars,
 				TSKindId.AnyKeyword,
 				TSKindId.ArrayType,
@@ -6535,6 +6553,7 @@ const table: PortableTable = {
 		'type.expression.unary.unique': { ids: [TSKindId.Unique], exact: true },
 		'type.identifier': {
 			ids: [
+				468,
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
 				TSKindId.QualifiedIdentifier,
@@ -6631,6 +6650,7 @@ const table: PortableTable = {
 		}
 	},
 	entries: {
+		[468]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[466]: [{ path: 'element.pair', within: [], test: [] }],
 		[TSKindId.TemplateChars]: [{ path: 'literal.string.text', within: [], test: [] }],
 		[TSKindId.AbstractClassDeclaration]: [{ path: 'declaration.type.class', within: [], test: [] }],

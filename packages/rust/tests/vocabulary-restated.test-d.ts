@@ -60,6 +60,14 @@ export declare namespace Declaration.Member.Method.Signature {
 	}
 }
 
+export declare namespace Declaration.Member.Method.Static {
+	type Child = V.Declaration.Member.Method.Static<RustMap>;
+	type Parent = V.Declaration.Member.Method<RustMap, 'declaration.member.method.static'>;
+	interface Restated {
+		readonly name: Fit<Child['name'], Parent['name']>;
+	}
+}
+
 export declare namespace Declaration.Parameter.Receiver {
 	type Child = V.Declaration.Parameter.Receiver<RustMap>;
 	type Parent = V.Declaration.Parameter<RustMap, 'declaration.parameter.receiver'>;

@@ -1970,6 +1970,10 @@ The area feature of typescript's types beside the shared ones: a decorator's cal
 
 An attribute's `typeArguments`, as `@f<T>(x)` holds them. C# spells a generic attribute's type arguments in its name instead.
 
+### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Member::Method::Class`
+
+A method called on its class, which receives the class (`declaration.member.method.class`): python's `@classmethod` with an untyped `cls` first. The path says the receiver, so `parameters` leaves `cls` out and a build writes it back with the decorator. A method that receives no class or instance is `declaration.member.method.static`.
+
 ### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Function`
 
 Python's function declaration: its `decorators` until its attributes take the shared shape, and its `doc`.
@@ -3198,6 +3202,10 @@ The map-types type of the vocabulary.
 
 The `Expression` namespace of map types, beneath `type.expression`. Its `Collection.Map` kind is a map type (Go's `map[K]V`), its `key` and `value` types, as go/ast's `MapType`.
 
+### `packages/types/src/vocabulary/features/methods/declaration.ts::Declaration::Member::Method::Static`
+
+A method that receives neither an instance nor its class (`declaration.member.method.static`): python's `@staticmethod`, typescript's `static` method, and rust's function with no receiver in an impl or a trait. Its `parameters` are every parameter it declares.
+
 ### `packages/types/src/vocabulary/features/methods/classes/final-classes/declaration.ts::Declaration`
 
 The final-classes declaration of the vocabulary.
@@ -3569,6 +3577,14 @@ Type alias declarations under ambient declarations: the `ambient` flag says an a
 ### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Variable`
 
 Variable declarations under ambient declarations: the `ambient` flag says a variable was declared with `declare`, as in typescript's `declare const x: number;`, which states that it exists without giving it a value.
+
+### `packages/types/src/vocabulary/features/methods/accessors/auto-accessors/declaration.ts::Declaration::Member::Property`
+
+The `declaration.member.property` node: a property whose getter and setter the language writes over a field it keeps, typescript's `accessor x = 1`. It holds the `name` and the initial `value`; type annotations add its `type`, and access levels are kept in its path. A getter or a setter written out is an accessor (`declaration.member.accessor`), and a plain class field a `declaration.member.field`.
+
+### `packages/types/src/vocabulary/features/methods/accessors/auto-accessors/index.ts::AutoAccessors`
+
+The auto-accessors vocabulary feature: properties declared without writing their getter and setter. It defines `declaration.member.property`. It extends accessors, and accessor signatures extend it, since the property's signature forms are theirs. Python composes accessors and writes every one of them out, so it composes accessors alone.
 
 ### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Member::Field::Definite`
 

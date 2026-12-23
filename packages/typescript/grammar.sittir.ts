@@ -1127,18 +1127,21 @@ export default grammar(enrich(base), wire({
 		mapped_type_readonly_token: vocabulary(() => seq(optional(field('sign', choice('-', '+'))), field('readonly', 'readonly'))),
 		mapped_type_question_token: vocabulary(() => seq(optional(field('sign', choice('-', '+'))), '?')),
 		mapped_type: vocabulary(($) =>
-			seq(
-				'{',
-				optional(field('readonly_token', $.mapped_type_readonly_token)),
-				'[',
-				field('type_parameter', $.mapped_type_type_parameter),
-				optional($._mapped_type_name_type),
-				']',
-				optional(field('question_token', $.mapped_type_question_token)),
-				optional(field('type', $.type_annotation)),
-				field('terminator', $._semicolon),
-				optional(field('members', $.object_type_content)),
-				'}'
+			prec.dynamic(
+				1,
+				seq(
+					'{',
+					optional(field('readonly_token', $.mapped_type_readonly_token)),
+					'[',
+					field('type_parameter', $.mapped_type_type_parameter),
+					optional($._mapped_type_name_type),
+					']',
+					optional(field('question_token', $.mapped_type_question_token)),
+					optional(field('type', $.type_annotation)),
+					field('terminator', $._semicolon),
+					optional(field('members', $.object_type_content)),
+					'}'
+				)
 			)
 		),
 		type_query: reauthored('accepts-invalid-syntax', TYPE_QUERY_CALL_WITNESSES, ($, original) => replace(original, '1/2', $.import_type)),

@@ -5,7 +5,7 @@ import { tsname } from '../../../bindings/names.ts';
 import { textValued } from '../../../bindings/vocabulary.ts';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { PORTABLE_MAP_FILE, PORTABLE_TYPE_TESTS } from '@sittir/model/grammars';
-import { capturedKinds, concreteKinds, exceptOf, guaranteedBy, modelNode, portableClaims, readsList, spelledMemberText, type GrammarInput, type GrammarRoutes, type Guaranteed, type SlotRoute, type ReadEntry } from '../../../bindings/routes.ts';
+import { capturedKinds, comparedText, concreteKinds, exceptOf, guaranteedBy, modelNode, portableClaims, readsList, spelledMemberText, type GrammarInput, type GrammarRoutes, type Guaranteed, type SlotRoute, type ReadEntry } from '../../../bindings/routes.ts';
 import { type ContainerUnwrap } from '@sittir/model/node-model-portable';
 import { type SlotStep } from '@sittir/model/node-model-portable';
 import type { PortableBuildTable, PortableCondition } from '@sittir/types';
@@ -434,7 +434,11 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 			const declared = vocabulary.slots(entry.vocab);
 			const fields: string[] = [];
 			const written = new Set<string>();
-			const pins = new Map(entry.pins.map((pin) => [pin.name, pin.text]));
+			const compared = entry.claim.predicates.flatMap((predicate) => {
+				const text = comparedText(predicate);
+				return text === undefined || predicate.capture === null ? [] : [[predicate.capture, text] as const];
+			});
+			const pins = new Map([...compared, ...entry.pins.map((pin) => [pin.name, pin.text] as const)]);
 			const readsByName = new Map<string, RouteRead[]>();
 			const sure = guaranteedBy(model, entry);
 			const closed = new Set(freeTextClosedBy.get(entry) ?? []);
@@ -442,7 +446,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 			for (const route of token(kind) ? [] : entry.slots) {
 				if (route.modifier === true) continue;
 				const pin = pins.get(route.name);
-				const read = pin !== undefined ? { body: q(pin), list: false, optional: false, present: [] } : readOf(kind, route, sure, closed, refined);
+				const read = pin !== undefined ? { body: `${q(pin)} as const`, list: false, optional: false, present: [] } : readOf(kind, route, sure, closed, refined);
 				if (read === null) continue;
 				if ('reason' in read) {
 					unemitted.push({ kind, vocab: entry.vocab, slot: route.name, reason: read.reason });

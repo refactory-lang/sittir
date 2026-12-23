@@ -130,6 +130,8 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 	const reserved = new Set(record.reservedWordsets[GLOBAL_WORDSET] ?? []);
 	const out = new Map<string, ModelNode>();
 	const copyBase = copyBaseOf(Object.fromEntries(nodesOf(record).flatMap((n) => (n.splitFrom === undefined ? [] : [[n.kind, n.splitFrom] as const]))));
+	const copiesIn = (n: ResolvedModelNode): readonly string[] => (n.foldedKinds ?? []).filter((kind) => copyBase(kind) !== kind && n.foldedKinds!.includes(copyBase(kind)));
+	const shownByFold = new Set(nodesOf(record).flatMap(copiesIn));
 	for (const n of nodesOf(record)) {
 		out.set(n.kind, {
 			kind: n.kind,
@@ -158,7 +160,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				...seatShapesOf(s),
 				...(s.chain === undefined ? {} : { chain: s.chain })
 			})),
-			subtypes: 'subtypes' in n ? n.subtypes : (n.foldedKinds?.filter((kind) => kind !== n.kind && (copyBase(kind) === kind || !n.foldedKinds!.includes(copyBase(kind)))) ?? []),
+			subtypes: 'subtypes' in n ? n.subtypes : (n.foldedKinds?.filter((kind) => kind !== n.kind && !copiesIn(n).includes(kind)) ?? []),
 			elementKinds: n.modelType === 'list' ? slotsOf(n).filter((s) => s.multiple).flatMap(slotKindsOf) : [],
 			enumMembers: 'members' in n ? n.members : [],
 			text: textOf(n),
@@ -168,7 +170,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			aliasStorage: n.storageNode ?? null,
 			interiorPart: 'interiorPart' in n ? (n.interiorPart ?? null) : null,
 			textLeavesThrough: n.textLeavesThrough ?? [],
-			shownAs: n.shownAs ?? [],
+			shownAs: [...new Set([...(n.shownAs ?? []), ...(shownByFold.has(n.kind) ? [n.splitFrom!] : [])])],
 			spells: spells(n.kind),
 			...('templateLayout' in n && n.templateLayout !== undefined ? { templateLayout: n.templateLayout } : {}),
 			...('spelledFields' in n && n.spelledFields !== undefined ? { spelledFields: n.spelledFields } : {}),

@@ -52,7 +52,7 @@ export interface PortableIds {
 		| TSKindId.TypedDefaultParameter
 		| TSKindId.TypedParameter;
 	'declaration.constant': TSKindId.AssignmentEq | TSKindId.AssignmentType | TSKindId.AssignmentTyped;
-	'declaration.function': TSKindId.FunctionDefinition;
+	'declaration.function': TSKindId.ConstructorDeclaration | TSKindId.FunctionDefinition | TSKindId.MethodDeclaration;
 	'declaration.import': TSKindId.AliasedImport | TSKindId.NamespaceImportDeclaration;
 	'declaration.import.namespace': TSKindId.NamespaceImportDeclaration;
 	'declaration.import.specifier': TSKindId.AliasedImport;
@@ -66,9 +66,11 @@ export interface PortableIds {
 		| TSKindId.TypeAliasStatement;
 	'declaration.member.accessor': TSKindId.MethodDeclaration;
 	'declaration.member.accessor.getter': TSKindId.MethodDeclaration;
+	'declaration.member.accessor.setter': TSKindId.MethodDeclaration;
 	'declaration.member.constant': TSKindId.AssignmentEq | TSKindId.AssignmentType | TSKindId.AssignmentTyped;
 	'declaration.member.constructor': TSKindId.ConstructorDeclaration | TSKindId.MethodDeclaration;
 	'declaration.member.method': TSKindId.MethodDeclaration;
+	'declaration.member.method.class': TSKindId.MethodDeclaration;
 	'declaration.member.method.special': TSKindId.MethodDeclaration;
 	'declaration.member.method.static': TSKindId.MethodDeclaration;
 	'declaration.member.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
@@ -952,9 +954,11 @@ export interface PortableTexts {
 	'declaration.member': never;
 	'declaration.member.accessor': never;
 	'declaration.member.accessor.getter': never;
+	'declaration.member.accessor.setter': never;
 	'declaration.member.constant': never;
 	'declaration.member.constructor': never;
 	'declaration.member.method': never;
+	'declaration.member.method.class': never;
 	'declaration.member.method.special': never;
 	'declaration.member.method.static': never;
 	'declaration.member.type': never;
@@ -1243,15 +1247,19 @@ export interface PortableKindsAt {
 	'declaration.member.accessor': {
 		readonly $namespace: 'declaration.member.accessor';
 		readonly getter: PortableKindsAt['declaration.member.accessor.getter'];
+		readonly setter: PortableKindsAt['declaration.member.accessor.setter'];
 	};
 	'declaration.member.accessor.getter': { readonly $path: 'declaration.member.accessor.getter' };
+	'declaration.member.accessor.setter': { readonly $path: 'declaration.member.accessor.setter' };
 	'declaration.member.constant': { readonly $namespace: 'declaration.member.constant' };
 	'declaration.member.constructor': { readonly $path: 'declaration.member.constructor' };
 	'declaration.member.method': {
 		readonly $path: 'declaration.member.method';
+		readonly class: PortableKindsAt['declaration.member.method.class'];
 		readonly special: PortableKindsAt['declaration.member.method.special'];
 		readonly static: PortableKindsAt['declaration.member.method.static'];
 	};
+	'declaration.member.method.class': { readonly $path: 'declaration.member.method.class' };
 	'declaration.member.method.special': { readonly $path: 'declaration.member.method.special' };
 	'declaration.member.method.static': { readonly $path: 'declaration.member.method.static' };
 	'declaration.member.type': { readonly $namespace: 'declaration.member.type' };
@@ -1945,12 +1953,21 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.member.accessor']
-	> & { readonly getter: PortableIsAt['declaration.member.accessor.getter'] };
+	> & {
+		readonly getter: PortableIsAt['declaration.member.accessor.getter'];
+		readonly setter: PortableIsAt['declaration.member.accessor.setter'];
+	};
 	'declaration.member.accessor.getter': PortableGuard<
 		PortableIds['declaration.member.accessor.getter'],
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.member.accessor.getter']
+	> & {};
+	'declaration.member.accessor.setter': PortableGuard<
+		PortableIds['declaration.member.accessor.setter'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter']
 	> & {};
 	'declaration.member.constant': PortableGuard<
 		PortableIds['declaration.member.constant'],
@@ -1970,9 +1987,16 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member.method']
 	> & {
+		readonly class: PortableIsAt['declaration.member.method.class'];
 		readonly special: PortableIsAt['declaration.member.method.special'];
 		readonly static: PortableIsAt['declaration.member.method.static'];
 	};
+	'declaration.member.method.class': PortableGuard<
+		PortableIds['declaration.member.method.class'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.class']
+	> & {};
 	'declaration.member.method.special': PortableGuard<
 		PortableIds['declaration.member.method.special'],
 		PythonNode,
@@ -3580,7 +3604,10 @@ const table: PortableTable = {
 			ids: [TSKindId.AssignmentEq, TSKindId.AssignmentType, TSKindId.AssignmentTyped],
 			exact: false
 		},
-		'declaration.function': { ids: [TSKindId.FunctionDefinition], exact: true },
+		'declaration.function': {
+			ids: [TSKindId.ConstructorDeclaration, TSKindId.FunctionDefinition, TSKindId.MethodDeclaration],
+			exact: false
+		},
 		'declaration.import': { ids: [TSKindId.AliasedImport, TSKindId.NamespaceImportDeclaration], exact: true },
 		'declaration.import.namespace': { ids: [TSKindId.NamespaceImportDeclaration], exact: true },
 		'declaration.import.specifier': { ids: [TSKindId.AliasedImport], exact: true },
@@ -3599,6 +3626,7 @@ const table: PortableTable = {
 		},
 		'declaration.member.accessor': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.accessor.getter': { ids: [TSKindId.MethodDeclaration], exact: false },
+		'declaration.member.accessor.setter': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.constant': {
 			ids: [TSKindId.AssignmentEq, TSKindId.AssignmentType, TSKindId.AssignmentTyped],
 			exact: false,
@@ -3609,6 +3637,7 @@ const table: PortableTable = {
 			exact: false
 		},
 		'declaration.member.method': { ids: [TSKindId.MethodDeclaration], exact: false },
+		'declaration.member.method.class': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.method.special': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.method.static': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.type': {
@@ -5082,7 +5111,27 @@ const table: PortableTable = {
 		[TSKindId.ConcatenatedString]: [{ path: 'literal.string.concatenated', within: [], test: [] }],
 		[TSKindId.ConditionalExpression]: [{ path: 'expression.conditional', within: [], test: [] }],
 		[TSKindId.ConstrainedType]: [{ path: 'type.constrained', within: [], test: [] }],
-		[TSKindId.ConstructorDeclaration]: [{ path: 'declaration.member.constructor', within: [], test: [] }],
+		[TSKindId.ConstructorDeclaration]: [
+			{
+				path: 'declaration.member.constructor',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '327': 2 } }, { slots: { '171': 0 } }, { slots: { '197': 0 }, anchor: 'first' }],
+						plan: { op: 'eq', text: 'self', self: true }
+					},
+					{ up: 0, via: [{ slots: { '327': 2 } }], plan: { op: 'is', types: [197], slots: { '171': 0 } } },
+					{
+						up: 0,
+						via: [{ slots: { '327': 2 } }, { slots: { '171': 0 } }, { slots: { '197': 0 }, anchor: 'first' }],
+						plan: { op: 'is', types: [1], self: true }
+					}
+				],
+				refines: ['declaration.function']
+			},
+			{ path: 'declaration.function', within: [], test: [] }
+		],
 		[TSKindId.ContinueStatement]: [{ path: 'statement.continue', within: [], test: [] }],
 		[TSKindId.DefaultParameter]: [{ path: 'declaration.parameter', within: [], test: [] }],
 		[TSKindId.DeleteStatement]: [{ path: 'statement.delete', within: [], test: [] }],
@@ -5185,21 +5234,78 @@ const table: PortableTable = {
 			{
 				path: 'declaration.member.method',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__(?<name>.*[^_]_?)$', slots: { '373': 1 } } }]
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '373': 3 } }, { slots: { '171': 0 } }, { slots: { '197': 0 }, anchor: 'first' }],
+						plan: { op: 'eq', text: 'self', self: true }
+					},
+					{ up: 0, via: [{ slots: { '373': 3 } }], plan: { op: 'is', types: [197], slots: { '171': 0 } } },
+					{
+						up: 0,
+						via: [{ slots: { '373': 3 } }, { slots: { '171': 0 } }, { slots: { '197': 0 }, anchor: 'first' }],
+						plan: { op: 'is', types: [1], self: true }
+					}
+				],
+				refines: ['declaration.function']
+			},
+			{
+				path: 'declaration.member.method',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'match', pattern: '^__(?<name>.*[^_]_?)$', slots: { '373': 1 } } },
+					{
+						up: 0,
+						via: [{ slots: { '373': 3 } }, { slots: { '171': 0 } }, { slots: { '197': 0 }, anchor: 'first' }],
+						plan: { op: 'eq', text: 'self', self: true }
+					}
+				],
+				refines: ['declaration.function']
+			},
+			{
+				path: 'declaration.member.method.special',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'match', pattern: '^__.*__$', slots: { '373': 1 } } },
+					{
+						up: 0,
+						via: [{ slots: { '373': 3 } }, { slots: { '171': 0 } }, { slots: { '197': 0 }, anchor: 'first' }],
+						plan: { op: 'eq', text: 'self', self: true }
+					},
+					{ up: 0, via: [{ slots: { '373': 3 } }], plan: { op: 'is', types: [197], slots: { '171': 0 } } },
+					{
+						up: 0,
+						via: [{ slots: { '373': 3 } }, { slots: { '171': 0 } }, { slots: { '197': 0 }, anchor: 'first' }],
+						plan: { op: 'is', types: [1], self: true }
+					}
+				],
+				refines: ['declaration.member.method', 'declaration.function']
+			},
+			{
+				path: 'declaration.member.method.special',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '__new__', slots: { '373': 1 } } }],
+				refines: ['declaration.member.method', 'declaration.function']
+			},
+			{
+				path: 'declaration.member.method.special',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '__init_subclass__', slots: { '373': 1 } } }],
+				refines: ['declaration.member.method', 'declaration.function']
+			},
+			{
+				path: 'declaration.member.method.special',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '__class_getitem__', slots: { '373': 1 } } }],
+				refines: ['declaration.member.method', 'declaration.function']
 			},
 			{
 				path: 'declaration.member.constructor',
 				within: [],
 				test: [{ up: 0, via: [], plan: { op: 'eq', text: '__init__', slots: { '373': 1 } } }],
-				refines: ['declaration.member.method']
+				refines: ['declaration.function']
 			},
-			{
-				path: 'declaration.member.method.special',
-				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__.*__$', slots: { '373': 1 } } }],
-				refines: ['declaration.member.method']
-			},
-			{ path: 'declaration.member.method', within: [], test: [] }
+			{ path: 'declaration.function', within: [], test: [] }
 		],
 		[TSKindId.Module]: [{ path: 'file', within: [], test: [] }],
 		[TSKindId.NamedExpression]: [{ path: 'expression.assignment', within: [], test: [] }],
@@ -5525,11 +5631,102 @@ const table: PortableTable = {
 			},
 			{
 				container: TSKindId.DecoratedDefinitionClassDeclaration,
+				name: 'setter',
+				path: 'declaration.member.accessor.setter',
+				slot: 'decorators',
+				items: { slots: { '331': 0 } },
+				test: { op: 'child', slots: { '184': 0 }, of: { op: 'eq', text: 'setter', slots: { '225': 1 } } },
+				own: {
+					op: 'and',
+					of: [
+						{
+							op: 'child',
+							slots: { '373': 3 },
+							of: {
+								op: 'child',
+								slots: { '171': 0 },
+								of: {
+									op: 'and',
+									of: [
+										{ op: 'count', min: 2, slots: { '197': 0 } },
+										{ op: 'not', of: { op: 'count', min: 3, slots: { '197': 0 } } }
+									]
+								}
+							}
+						},
+						{
+							op: 'child',
+							slots: { '373': 3 },
+							of: {
+								op: 'child',
+								slots: { '171': 0 },
+								of: { op: 'child', slots: { '197': 0 }, anchor: 'first', of: { op: 'eq', text: 'self', self: true } }
+							}
+						},
+						{ op: 'child', slots: { '373': 3 }, of: { op: 'is', types: [197], slots: { '171': 0 } } },
+						{
+							op: 'child',
+							slots: { '373': 3 },
+							of: {
+								op: 'child',
+								slots: { '171': 0 },
+								of: { op: 'not', of: { op: 'is', types: [263, 262], slots: { '197': 0 } } }
+							}
+						},
+						{
+							op: 'child',
+							slots: { '373': 3 },
+							of: {
+								op: 'child',
+								slots: { '171': 0 },
+								of: { op: 'child', slots: { '197': 0 }, anchor: 'first', of: { op: 'is', types: [1], self: true } }
+							}
+						}
+					]
+				},
+				spelled: { slots: { '184': 0 } },
+				same: { item: [{ slots: { '184': 0 } }, { slots: { '225': 0 } }], node: [{ slots: { '373': 1 } }] }
+			},
+			{
+				container: TSKindId.DecoratedDefinitionClassDeclaration,
 				name: 'static',
 				path: 'declaration.member.method.static',
 				slot: 'decorators',
 				items: { slots: { '331': 0 } },
 				test: { op: 'eq', text: 'staticmethod', slots: { '184': 0 } },
+				spelled: { slots: { '184': 0 } }
+			},
+			{
+				container: TSKindId.DecoratedDefinitionClassDeclaration,
+				name: 'class',
+				path: 'declaration.member.method.class',
+				slot: 'decorators',
+				items: { slots: { '331': 0 } },
+				test: { op: 'eq', text: 'classmethod', slots: { '184': 0 } },
+				own: {
+					op: 'and',
+					of: [
+						{
+							op: 'child',
+							slots: { '373': 3 },
+							of: {
+								op: 'child',
+								slots: { '171': 0 },
+								of: { op: 'child', slots: { '197': 0 }, anchor: 'first', of: { op: 'eq', text: 'cls', self: true } }
+							}
+						},
+						{ op: 'child', slots: { '373': 3 }, of: { op: 'is', types: [197], slots: { '171': 0 } } },
+						{
+							op: 'child',
+							slots: { '373': 3 },
+							of: {
+								op: 'child',
+								slots: { '171': 0 },
+								of: { op: 'child', slots: { '197': 0 }, anchor: 'first', of: { op: 'is', types: [1], self: true } }
+							}
+						}
+					]
+				},
 				spelled: { slots: { '184': 0 } }
 			},
 			{

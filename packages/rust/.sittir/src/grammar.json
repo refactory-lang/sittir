@@ -1013,8 +1013,22 @@
           "type": "FIELD",
           "name": "path",
           "content": {
-            "type": "SYMBOL",
-            "name": "_path"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_path"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "unsafe"
+                },
+                "named": true,
+                "value": "identifier"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "override"
@@ -10267,43 +10281,47 @@
       "value": "const"
     },
     "_or_pattern_elements": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "item",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_pattern_no_top_alt"
+      "type": "PREC_LEFT",
+      "value": -2,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "item",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_pattern_no_top_alt"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
           },
-          "annotations": {
-            "fieldSource": "override"
-          }
-        },
-        {
-          "type": "REPEAT1",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "|"
-              },
-              {
-                "type": "FIELD",
-                "name": "item",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_pattern_no_top_alt"
+          {
+            "type": "REPEAT1",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "|"
                 },
-                "annotations": {
-                  "fieldSource": "override"
+                {
+                  "type": "FIELD",
+                  "name": "item",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_pattern_no_top_alt"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
                 }
-              }
-            ]
+              ]
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     "_pattern_no_top_alt": {
       "type": "CHOICE",
@@ -10369,104 +10387,108 @@
       ]
     },
     "_trait_object_bound": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "lifetime",
-          "annotations": {
-            "variant": "lifetime",
-            "variantOf": "_trait_object_bound",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "use_bounds",
-          "annotations": {
-            "variant": "use_bounds",
-            "variantOf": "_trait_object_bound",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "higher_ranked_trait_bound",
-          "annotations": {
-            "variant": "higher_ranked",
-            "variantOf": "_trait_object_bound",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "removed_trait_bound",
-          "annotations": {
-            "variant": "removed",
-            "variantOf": "_trait_object_bound",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_type_identifier",
-          "annotations": {
-            "variant": "type_identifier",
-            "variantOf": "_trait_object_bound",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
+      "type": "PREC",
+      "value": -1,
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
             "type": "SYMBOL",
-            "name": "scoped_type_identifier",
+            "name": "lifetime",
             "annotations": {
-              "variant": "qualified_identifier",
+              "variant": "lifetime",
               "variantOf": "_trait_object_bound",
               "definedBy": "enrich"
             }
           },
-          "named": true,
-          "value": "qualified_identifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "generic_type",
-          "annotations": {
-            "variant": "generic",
-            "variantOf": "_trait_object_bound",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "PREC_DYNAMIC",
-          "value": 1,
-          "content": {
+          {
+            "type": "SYMBOL",
+            "name": "use_bounds",
+            "annotations": {
+              "variant": "use_bounds",
+              "variantOf": "_trait_object_bound",
+              "definedBy": "enrich"
+            }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "higher_ranked_trait_bound",
+            "annotations": {
+              "variant": "higher_ranked_trait_bound",
+              "variantOf": "_trait_object_bound",
+              "definedBy": "enrich"
+            }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "removed_trait_bound",
+            "annotations": {
+              "variant": "removed_trait_bound",
+              "variantOf": "_trait_object_bound",
+              "definedBy": "enrich"
+            }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_type_identifier",
+            "annotations": {
+              "variant": "type_identifier",
+              "variantOf": "_trait_object_bound",
+              "definedBy": "enrich"
+            }
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "scoped_type_identifier",
+              "annotations": {
+                "variant": "qualified_identifier",
+                "variantOf": "_trait_object_bound",
+                "definedBy": "enrich"
+              }
+            },
+            "named": true,
+            "value": "qualified_identifier"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "generic_type",
+            "annotations": {
+              "variant": "generic_type",
+              "variantOf": "_trait_object_bound",
+              "definedBy": "enrich"
+            }
+          },
+          {
             "type": "SYMBOL",
             "name": "function_type_trait_form",
             "annotations": {
-              "variant": "function_type_form",
-              "variantOf": "_trait_object_bound",
-              "definedBy": "enrich"
-            }
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_parenthesized_type_trait_object_bound",
-            "annotations": {
-              "variant": "parenthesized",
+              "variant": "function_type_trait_form",
               "variantOf": "_trait_object_bound",
               "definedBy": "enrich"
             }
           },
-          "named": true,
-          "value": "parenthesized_trait_bound"
-        }
-      ]
+          {
+            "type": "PREC_DYNAMIC",
+            "value": -1,
+            "content": {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_parenthesized_type_trait_object_bound",
+                "annotations": {
+                  "variant": "parenthesized_trait_bound",
+                  "variantOf": "_trait_object_bound",
+                  "definedBy": "enrich"
+                }
+              },
+              "named": true,
+              "value": "parenthesized_trait_bound"
+            }
+          }
+        ]
+      }
     },
     "_dynamic_type_elements": {
       "type": "SEQ",
@@ -10547,78 +10569,82 @@
       ]
     },
     "_bounded_type_elements": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "item",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_trait_object_bound"
+      "type": "PREC_LEFT",
+      "value": -1,
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "item",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_trait_object_bound"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               },
-              "annotations": {
-                "fieldSource": "override"
-              }
-            },
-            {
-              "type": "REPEAT1",
-              "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "+"
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "item",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "_trait_object_bound"
+              {
+                "type": "REPEAT1",
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "+"
                     },
-                    "annotations": {
-                      "fieldSource": "override"
+                    {
+                      "type": "FIELD",
+                      "name": "item",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_trait_object_bound"
+                      },
+                      "annotations": {
+                        "fieldSource": "override"
+                      }
                     }
-                  }
-                ]
+                  ]
+                }
               }
+            ],
+            "annotations": {
+              "variantOf": "_bounded_type_elements",
+              "definedBy": "enrich"
             }
-          ],
-          "annotations": {
-            "variantOf": "_bounded_type_elements",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "FIELD",
-          "name": "item",
-          "content": {
-            "type": "SYMBOL",
-            "name": "removed_trait_bound"
           },
-          "annotations": {
-            "fieldSource": "override",
-            "variantOf": "_bounded_type_elements",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "FIELD",
-          "name": "item",
-          "content": {
-            "type": "SYMBOL",
-            "name": "higher_ranked_trait_bound"
+          {
+            "type": "FIELD",
+            "name": "item",
+            "content": {
+              "type": "SYMBOL",
+              "name": "removed_trait_bound"
+            },
+            "annotations": {
+              "fieldSource": "override",
+              "variantOf": "_bounded_type_elements",
+              "definedBy": "enrich"
+            }
           },
-          "annotations": {
-            "fieldSource": "override",
-            "variantOf": "_bounded_type_elements",
-            "definedBy": "enrich"
+          {
+            "type": "FIELD",
+            "name": "item",
+            "content": {
+              "type": "SYMBOL",
+              "name": "higher_ranked_trait_bound"
+            },
+            "annotations": {
+              "fieldSource": "override",
+              "variantOf": "_bounded_type_elements",
+              "definedBy": "enrich"
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     "parenthesized_type": {
       "type": "SEQ",
@@ -17436,17 +17462,7 @@
       "_wildcard_pattern"
     ],
     [
-      "_bounded_type_elements"
-    ],
-    [
       "_dynamic_type_elements"
-    ],
-    [
-      "_or_pattern_elements"
-    ],
-    [
-      "_pattern",
-      "_or_pattern_elements"
     ],
     [
       "_pattern_without_rest",
@@ -17483,10 +17499,6 @@
     ],
     [
       "_type",
-      "_trait_object_bound"
-    ],
-    [
-      "_type",
       "mut_pattern",
       "_pattern_without_range"
     ],
@@ -17497,10 +17509,6 @@
     [
       "function_type",
       "_parenthesized_type_trait_object_bound"
-    ],
-    [
-      "function_type",
-      "_trait_object_bound"
     ],
     [
       "function_type_fn_form"

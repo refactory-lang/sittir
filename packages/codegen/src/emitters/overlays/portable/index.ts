@@ -39,8 +39,9 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	const typeOf = (kind: string) => findKindEntry(kindEntries, kind)?.id;
 	const readTest = (entry: ReadEntry) => readTestOf(entry, input.model, slotSubjectOf(nodeMap), presenceKeywordOf(nodeMap), typeOf);
 	const kindIdOf = (kind: string) => kindDiscriminantExpr(kind, nodeMap, kindEntries);
+	const modifierTest = (entry: ReadEntry) => readTest({ ...entry, guards: undefined });
 	const factOf = (entry: ReadEntry) =>
-		portableFactOf(entry, readTest(entry), input.model, slotSubjectOf(nodeMap), (container, slot) => routes.containers.get(container)?.slots?.find((candidate) => candidate.slot.name === slot)?.name);
+		portableFactOf(entry, entry.claim.modifier === undefined ? readTest(entry) : modifierTest(entry), input.model, slotSubjectOf(nodeMap), (container, slot) => routes.containers.get(container)?.slots?.find((candidate) => candidate.slot.name === slot)?.name);
 	const typesOf = (kind: string): readonly number[] => [...new Set(membershipKindsOf([kind], nodeMap).flatMap((member) => typeOf(member) ?? []))];
 	const flags = new Map<string, ReadonlyMap<string, QueryPlan | null>>();
 	const plansByKind = new Map<string, ReadonlyMap<string, QueryPlan | null>>();
@@ -51,7 +52,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			kind,
 			slots: routes.slots.get(kind) ?? [],
 			claimModifiers: (routes.readEntries.get(kind) ?? []).flatMap((entry) =>
-				entry.claim.modifier === undefined ? [] : [{ modifier: entry.claim.modifier, test: readTest({ ...entry, guards: undefined }), placed: entry.claim.within.length > 0 }]
+				entry.claim.modifier === undefined ? [] : [{ modifier: entry.claim.modifier, test: modifierTest(entry), placed: entry.claim.within.length > 0 }]
 			),
 			subjectOf: slotSubjectOf(nodeMap),
 			presenceOf: presenceKeywordOf(nodeMap),

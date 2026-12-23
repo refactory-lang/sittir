@@ -129,41 +129,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _bounded_type_elements on '+' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_bounded_type_elements"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_bounded_type_elements"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "_expression",
-          "'as'",
-          "_trait_object_bound",
-          "_dynamic_type_elements_repeat1"
-        ],
-        "lookahead": "'+'",
-        "interpretations": [
-          "_dynamic_type_elements_repeat1",
-          "_bounded_type_elements"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
     "message": "conflict between _dynamic_type_elements on '+' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -190,77 +155,6 @@
         "interpretations": [
           "_dynamic_type_elements",
           "_dynamic_type_elements"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
-    "message": "conflict between _or_pattern_elements on '|' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_or_pattern_elements"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_or_pattern_elements"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'|'",
-          "_pattern_no_top_alt",
-          "_or_pattern_elements_repeat1"
-        ],
-        "lookahead": "'|'",
-        "interpretations": [
-          "_or_pattern_elements_repeat1",
-          "_or_pattern_elements"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
-    "message": "conflict between _pattern, _or_pattern_elements on '|' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_pattern",
-          "_or_pattern_elements"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_pattern"
-        ],
-        [
-          "_or_pattern_elements"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'|'",
-          "_pattern_no_top_alt"
-        ],
-        "lookahead": "'|'",
-        "interpretations": [
-          "_pattern",
-          "_or_pattern_elements"
         ]
       }
     }
@@ -609,44 +503,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _type, _trait_object_bound on '+' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_type",
-          "_trait_object_bound"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_type"
-        ],
-        [
-          "_trait_object_bound"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "_expression",
-          "'as'",
-          "identifier"
-        ],
-        "lookahead": "'+'",
-        "interpretations": [
-          "_type",
-          "_trait_object_bound"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
     "message": "conflict between _type, mut_pattern, _pattern_without_range on ')' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -766,44 +622,6 @@
         "interpretations": [
           "function_type",
           "_parenthesized_type_trait_object_bound"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
-    "message": "conflict between function_type, _trait_object_bound on '+' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "function_type",
-          "_trait_object_bound"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "function_type"
-        ],
-        [
-          "_trait_object_bound"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "_expression",
-          "'as'",
-          "function_type_trait_form"
-        ],
-        "lookahead": "'+'",
-        "interpretations": [
-          "function_type",
-          "_trait_object_bound"
         ]
       }
     }
@@ -1097,13 +915,13 @@
     "severity": "info",
     "grammar": "rust",
     "ownerKind": "_trait_object_bound",
-    "message": "the authored '_trait_object_bound' changes its dynamic precedence from [] upstream to [1]",
+    "message": "the authored '_trait_object_bound' changes its dynamic precedence from [] upstream to [-1]",
     "canProceed": true,
     "details": {
       "rule": "_trait_object_bound",
       "upstream": [],
       "landed": [
-        1
+        -1
       ],
       "landedIn": [
         "_trait_object_bound"

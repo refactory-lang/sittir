@@ -3,12 +3,6 @@ import type { SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Declaration {
 	export namespace Member {
-		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> extends SubKindOf<V.Declaration<G, K>> {
-			// claimed by pt
-			readonly $path: K;
-			readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
-			readonly value?: Slot<G, K, 'value', V.Expression.Any<G>>;
-		}
 		export namespace Accessor {
 			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> extends SubKindOf<V.Declaration<G, K>> {
 				// claimed by pt

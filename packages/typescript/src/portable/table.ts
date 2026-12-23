@@ -43351,6 +43351,70 @@ export const build: PortableBuildTable = {
 					]
 				},
 				{
+					kind: 468,
+					builder: 'qualifiedIdentifier',
+					slots: [
+						{
+							name: 'qualifier',
+							steps: [
+								{
+									key: 'qualifier'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [468, 'qualifier'],
+									kinds: [1, 468],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [468, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'qualifier']
+						}
+					],
+					holders: [
+						[468, 'qualifier'],
+						[475, 'path']
+					]
+				},
+				{
 					kind: 315,
 					builder: 'qualifiedIdentifier',
 					slots: [
@@ -53023,6 +53087,7 @@ export const build: PortableBuildTable = {
 		'Asynchronous',
 		'AttributeArguments',
 		'Attributes',
+		'AutoAccessors',
 		'BigIntegerRadixes',
 		'BlockComments',
 		'BoundedQuantification',

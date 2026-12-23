@@ -3211,6 +3211,25 @@
   },
   {
     "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "typescript",
+    "ownerKind": "primary_type",
+    "message": "the authored 'primary_type' changes its dynamic precedence from [] upstream to [1]",
+    "canProceed": true,
+    "details": {
+      "rule": "primary_type",
+      "upstream": [],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "mapped_type"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
     "code": "unclassifiable-shape",
     "severity": "error",
     "grammar": "typescript",

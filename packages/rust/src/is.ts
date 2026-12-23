@@ -6801,8 +6801,8 @@ const _supertype_foreignModItem_ids = new Set<number>([399, 400]);
 const _supertype_structItem_ids = new Set<number>([426, 427, 428]);
 const _supertype_wherePredicate_ids = new Set<number>([387, 388]);
 const _supertype_type_ids = new Set<number>([
-	260, 494, 252, 249, 391, 392, 243, 240, 241, 444, 445, 385, 386, 1, 251, 253, 245, 60, 61, 62, 63, 64, 65, 66, 67, 68,
-	69, 70, 71, 72, 73, 74, 75, 76, 362
+	260, 494, 252, 249, 391, 392, 243, 240, 241, 444, 445, 385, 386, 1, 251, 253, 245, 61, 62, 63, 64, 65, 66, 67, 68, 69,
+	70, 71, 72, 73, 74, 75, 76, 77, 362
 ]);
 const _supertype_arrayType_ids = new Set<number>([444, 445]);
 const _supertype_functionType_ids = new Set<number>([385, 386]);
@@ -6841,8 +6841,8 @@ const _supertype_patternNoTopAlt_ids = new Set<number>([
 ]);
 const _supertype_charLiteralEscaped_ids = new Set<number>([147, 148, 149, 150]);
 const _supertype_437_ids = new Set<number>([
-	260, 494, 252, 249, 391, 392, 243, 240, 241, 444, 445, 385, 1, 251, 253, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
-	71, 72, 73, 74, 75, 76, 362
+	260, 494, 252, 249, 391, 392, 243, 240, 241, 444, 445, 385, 1, 251, 253, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+	72, 73, 74, 75, 76, 77, 362
 ]);
 const _supertype_438_ids = new Set<number>([
 	260, 490, 493, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
@@ -6889,19 +6889,19 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[441, _supertype_441_ids],
 	[TSKindId.FragmentSpecifier, new Set<number>([12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26])],
 	[TSKindId.BooleanLiteral, new Set<number>([118, 119])],
-	[TSKindId.PrimitiveType, new Set<number>([60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76])],
+	[TSKindId.PrimitiveType, new Set<number>([61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77])],
 	[
 		TSKindId.TokenTreePunctuation,
 		new Set<number>([
-			8, 77, 9, 88, 89, 81, 30, 57, 80, 78, 79, 86, 87, 90, 91, 92, 93, 94, 97, 95, 96, 98, 99, 38, 82, 83, 45, 44, 85,
-			84, 116, 136, 111, 102, 50, 137, 134, 2, 4, 48, 135, 3, 27, 10
+			8, 78, 9, 89, 90, 82, 30, 58, 81, 79, 80, 87, 88, 91, 92, 93, 94, 95, 98, 96, 97, 99, 100, 39, 83, 84, 46, 45, 86,
+			85, 116, 136, 112, 103, 51, 137, 134, 2, 4, 49, 135, 3, 27, 10
 		])
 	],
 	[
 		TSKindId.TokenKeywords,
 		new Set<number>([
-			51, 49, 114, 112, 109, 36, 110, 53, 34, 39, 43, 54, 103, 41, 46, 107, 105, 138, 139, 100, 52, 140, 42, 37, 33,
-			113, 47, 40, 106
+			52, 50, 114, 113, 110, 37, 111, 54, 35, 40, 44, 55, 104, 42, 47, 108, 106, 138, 139, 101, 53, 140, 43, 38, 34, 31,
+			48, 41, 107
 		])
 	]
 ]);

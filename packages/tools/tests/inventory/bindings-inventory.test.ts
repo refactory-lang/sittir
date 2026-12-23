@@ -124,10 +124,10 @@ describe('deriveVocabulary', () => {
 		const fn = levelSlots(d, 'declaration.function');
 		expect(fn.get('name')?.optional).toBe(false);
 		expect(fn.get('parameters')?.optional).toBe(false);
+		expect(fn.get('decorators')?.optional).toBe(true);
 		const method = levelSlots(d, 'declaration.member.method');
 		expect(method.get('name')?.optional).toBe(false);
 		expect(method.get('parameters')?.optional).toBe(false);
-		expect(method.get('decorators')?.optional).toBe(true);
 	});
 	it('names a refinement literal by the slot that holds it', () => {
 		const equal = d.refinements.get('expression.binary.comparison.equal');

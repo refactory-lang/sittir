@@ -6716,7 +6716,9 @@ type declaration_import_alias$475_path$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
-	| Unmapped<'typescript:_import_alias_nested_identifier'>;
+	| PathInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified'];
 const declaration_import_alias$475_path = (value: declaration_import_alias$475_path$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -6737,6 +6739,10 @@ const declaration_import_alias$475_path = (value: declaration_import_alias$475_p
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
+		case undefined:
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$468(value);
 		default:
 			return unbuilt('declaration.import.alias.path', value);
 	}
@@ -131352,6 +131358,72 @@ const identifier_qualified$345_qualifier = (value: identifier_qualified$345_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
+type identifier_qualified$468_name$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
+const identifier_qualified$468_name = (value: identifier_qualified$468_name$Item) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('identifier.qualified.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('identifier.qualified.name', value);
+	}
+};
+type identifier_qualified$468_qualifier$Item =
+	| 'this'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'identifier.receiver'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| PathInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| Unmapped<'typescript:type_query_subscript_expression'>;
+const identifier_qualified$468_qualifier = (value: identifier_qualified$468_qualifier$Item) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 468])) return value;
+		return unseated('identifier.qualified.qualifier', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case undefined:
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$468(value);
+		default:
+			return unbuilt('identifier.qualified.qualifier', value);
+	}
+};
 type literal_number_negative$400$351_value$Item =
 	| Text<TypeScriptMap, 'literal.number.integer'>
 	| bigint
@@ -174687,6 +174759,19 @@ const identifier_qualified$345 = (
 				: identifier_qualified$345_qualifier(input.qualifier),
 		property: identifier_qualified$345_name(input.name),
 		operator: 79
+	});
+};
+const identifier_qualified$468 = (
+	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+): Built$QualifiedIdentifier.Bound => {
+	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
+	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
+	return b.qualifiedIdentifier({
+		qualifier:
+			input.qualifier === undefined
+				? missing('identifier.qualified.qualifier')
+				: identifier_qualified$468_qualifier(input.qualifier),
+		name: identifier_qualified$468_name(input.name)
 	});
 };
 const identifier_receiver$277 = (input: PathInput<TypeScriptMap, 'identifier.receiver', 'receiver'>) => {

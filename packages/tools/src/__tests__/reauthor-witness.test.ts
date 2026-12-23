@@ -121,8 +121,9 @@ async function rejectionFacts(grammar: string, text: string, kind: string) {
 	using upstreamTree = upstreamParser.parse(text);
 	using ourParser = treeParser(ours);
 	using ourTree = ourParser.parse(text);
-	const subtypes = subtypesOf(ours, kind);
-	const claimed = nodesOf(ourTree.root).filter(({ type }) => type === kind || subtypes.has(type));
+	const shown = await shownNamesOf(grammar, kind);
+	const subtypes = new Set([...shown].flatMap((name) => [...subtypesOf(ours, name)]));
+	const claimed = nodesOf(ourTree.root).filter(({ type }) => shown.has(type) || subtypes.has(type));
 	const errors = errorNodesOf(upstreamTree.root);
 	const end = (node: TSNode): number => Math.max(node.endIndex, node.startIndex + 1);
 	const onClaimed = claimed.some((node) => errors.some((error) => error.startIndex < end(node) && node.startIndex < end(error)));

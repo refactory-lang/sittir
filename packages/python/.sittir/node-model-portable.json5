@@ -3117,10 +3117,91 @@
       ]
     },
     "constructor_declaration": {
-      "vocab": "declaration.member.constructor",
+      "vocab": "declaration.function",
       "read": [
         {
           "vocab": "declaration.member.constructor",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "327": 2
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "327": 2
+                  }
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  197
+                ],
+                "slots": {
+                  "171": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "327": 2
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.function",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3172,6 +3253,13 @@
               "slot": "return_type"
             }
           ]
+        },
+        {
+          "name": "name",
+          "route": "kind",
+          "kind": "__init___keyword",
+          "path": null,
+          "spelled": true
         },
         {
           "name": "statements",
@@ -3297,6 +3385,42 @@
             {
               "owner": "expression_statement",
               "slot": "content"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "parameters",
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "constructor_declaration",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item",
+              "anchor": "rest"
             }
           ]
         }
@@ -6189,7 +6313,7 @@
       ]
     },
     "method_declaration": {
-      "vocab": "declaration.member.method",
+      "vocab": "declaration.function",
       "read": [
         {
           "vocab": "declaration.member.method",
@@ -6242,6 +6366,32 @@
                   "225": 1
                 }
               }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
             }
           ]
         },
@@ -6268,6 +6418,202 @@
                 "slots": {
                   "184": 0
                 }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.accessor.setter",
+          "toplevel": false,
+          "within": [
+            "decorated_definition_class_declaration"
+          ],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "and",
+                "of": [
+                  {
+                    "op": "count",
+                    "min": 2,
+                    "slots": {
+                      "197": 0
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "of": {
+                      "op": "count",
+                      "min": 3,
+                      "slots": {
+                        "197": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "up": 1,
+              "via": [
+                {
+                  "slots": {
+                    "331": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "184": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "setter",
+                "slots": {
+                  "225": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  197
+                ],
+                "slots": {
+                  "171": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "not",
+                "of": {
+                  "op": "is",
+                  "types": [
+                    263,
+                    262
+                  ],
+                  "slots": {
+                    "197": 0
+                  }
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "self": true
               }
             }
           ]
@@ -6373,6 +6719,106 @@
           ]
         },
         {
+          "vocab": "declaration.member.method.class",
+          "toplevel": false,
+          "within": [
+            "decorated_definition_class_declaration"
+          ],
+          "pins": [],
+          "test": [
+            {
+              "up": 1,
+              "via": [
+                {
+                  "slots": {
+                    "331": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "classmethod",
+                "slots": {
+                  "184": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "cls",
+                "self": true
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  197
+                ],
+                "slots": {
+                  "171": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "self": true
+              }
+            }
+          ]
+        },
+        {
           "vocab": "declaration.member.method.static",
           "toplevel": false,
           "within": [
@@ -6407,6 +6853,87 @@
           "test": [
             {
               "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  197
+                ],
+                "slots": {
+                  "171": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
               "via": [],
               "plan": {
                 "op": "match",
@@ -6414,6 +6941,32 @@
                 "slots": {
                   "373": 1
                 }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
               }
             }
           ],
@@ -6424,6 +6977,155 @@
               "name"
             ]
           }
+        },
+        {
+          "vocab": "declaration.member.method.special",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^__.*__$",
+                "slots": {
+                  "373": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  197
+                ],
+                "slots": {
+                  "171": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.special",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "__new__",
+                "slots": {
+                  "373": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.special",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "__init_subclass__",
+                "slots": {
+                  "373": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.special",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "__class_getitem__",
+                "slots": {
+                  "373": 1
+                }
+              }
+            }
+          ]
         },
         {
           "vocab": "declaration.member.constructor",
@@ -6445,26 +7147,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.method.special",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "match",
-                "pattern": "^__.*__$",
-                "slots": {
-                  "373": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "declaration.member.method",
+          "vocab": "declaration.function",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6686,6 +7369,78 @@
             {
               "owner": "expression_statement",
               "slot": "content"
+            }
+          ]
+        },
+        {
+          "name": "parameter",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "parameters",
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item",
+              "anchor": "rest"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "parameters",
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item",
+              "anchor": "rest"
             }
           ]
         }
@@ -9662,7 +10417,7 @@
       {
         "depth": 2,
         "paths": 64,
-        "kinds": 62,
+        "kinds": 64,
         "refinements": 1
       },
       {
@@ -9673,9 +10428,9 @@
       },
       {
         "depth": 4,
-        "paths": 75,
+        "paths": 77,
         "kinds": 30,
-        "refinements": 33
+        "refinements": 34
       },
       {
         "depth": 5,

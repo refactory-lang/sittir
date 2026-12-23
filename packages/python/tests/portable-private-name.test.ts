@@ -21,7 +21,7 @@ describe.each(['arena', 'object'] as const)('a python name read for its text, ho
 		['built node', (text: string): unknown => interpreted({ $path: 'identifier', $value: text })]
 	] as const;
 	const cases = [
-		['declaration.member.method', 'name', generated.declaration.member.method, { statements: ['pass'] }, (name: string) => `def ${name}():\n    pass\n`],
+		['declaration.member.method', 'name', generated.declaration.member.method, { statements: ['pass'] }, (name: string) => `def ${name}(self):\n    pass\n`],
 		['expression.member', 'property', generated.expression.member, { object: 'self' }, (name: string) => `self.${name}`]
 	] as const;
 	const rendered = (node: unknown): string => String(engine.render(node as never));

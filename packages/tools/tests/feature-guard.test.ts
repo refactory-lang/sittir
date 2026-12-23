@@ -42,6 +42,13 @@ describe('feature guard', () => {
 		expect(pathsMissing('writable')).toEqual(['type.expression.reference.raw']);
 	});
 
+	it("asks no claim for a slot on a path the grammar does not compose: python's accessor annotations type a getter, and it has no auto-accessor", () => {
+		const rows = guardRows(p, vocabulary, python, { paths: new Set(), slots: new Set() });
+		const annotated = rows.filter((row) => row.feature === 'AccessorAnnotations' && row.slot === 'type').map(({ path }) => path);
+		expect(annotated).toContain('declaration.member.accessor.getter');
+		expect(annotated).not.toContain('declaration.member.property');
+	});
+
 	it("holds the split count a path's reads divide a list by, and not where no read counts one", async () => {
 		const splits = async (grammar: 'python' | 'rust') => [...(await heldBy(grammar)).slots].filter((key) => key.endsWith('.split')).sort();
 		expect(await splits('rust')).toContain('declaration.type.type_alias.split');

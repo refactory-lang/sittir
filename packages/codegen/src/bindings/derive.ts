@@ -3,7 +3,7 @@ import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { camel, snake } from './names.ts';
 import { HOST_NAMESPACES, SUB_GRAMMARS, type Vocabulary } from './vocabulary.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { type GrammarInput, type GrammarRoutes, capturedKinds, concreteKinds, containerCaptureSlot, containerSlots, declaredContainerKinds, formsOf, guaranteedBy, holdsContainer, isLayout, modelNode, readsList, resolveRoutes, slotFor, unenteredForms } from './routes.ts';
+import { type GrammarInput, type GrammarRoutes, capturedKinds, concreteKinds, containerCaptureSlot, containerSlots, declaredContainerKinds, formsOf, guaranteedBy, holdsContainer, isLayout, modelNode, readsList, resolveRoutes, slotFor, spelledMemberText, unenteredForms } from './routes.ts';
 
 interface Resolution {
 	readonly tokens: readonly string[];
@@ -375,8 +375,9 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 						continue;
 					}
 					if (route.route === 'kind') {
-						f.kinds.add('boolean');
-						f.optional = true;
+						const spelled = spelledMemberText(input.model, route);
+						f.kinds.add(spelled === undefined ? 'boolean' : `text:${spelled}`);
+						f.optional ||= spelled === undefined;
 						f.scalar = true;
 						f.grammars.add(input.grammar);
 						continue;

@@ -1223,7 +1223,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Unmapped<'typescript:_import_alias_nested_identifier'>;
+				| V.Read<TypeScriptMap, 'identifier.qualified'>;
 			readonly $forms: V.Form<'name' | 'path', 'module'> | V.Form<'module' | 'name', 'path'>;
 		};
 		readonly 'declaration.import.clause': {
@@ -41138,7 +41138,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly receiver: 'declaration.parameter.receiver';
 			readonly typeParameters: 'declaration.type_parameter';
 		};
-		readonly 'declaration.import.alias': { readonly module: 'literal.string' };
+		readonly 'declaration.import.alias': { readonly module: 'literal.string'; readonly path: 'identifier.qualified' };
 		readonly 'declaration.import.specifier': { readonly export: 'literal.string' };
 		readonly 'declaration.member.accessor.getter': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.accessor.getter.private': { readonly attributes: 'attribute' };
@@ -42337,6 +42337,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.template': 'template';
 			};
 		};
+		readonly 'declaration.import.alias': { readonly path: { readonly 'identifier.qualified': 'qualified' } };
 		readonly 'declaration.import.clause': {
 			readonly specifiers: {
 				readonly 'declaration.import.namespace': 'namespace';
@@ -75694,7 +75695,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 
 declare module '@sittir/types/vocabulary' {
 	interface UnmappedKinds {
-		readonly 'typescript:_import_alias_nested_identifier': T.QualifiedIdentifier.Parsed;
 		readonly 'typescript:extends_clause_single': T.ExtendsClauseSingle.Parsed;
 		readonly 'typescript:type_query_subscript_expression': T.TypeQuerySubscriptExpression.Parsed;
 	}

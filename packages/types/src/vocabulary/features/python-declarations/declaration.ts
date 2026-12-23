@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { Under } from '../../utils.ts';
+import type { SubKindOf, Under } from '../../utils.ts';
 import type * as gate from '../../utils.ts';
 import type * as features from '../index.ts';
 import type * as V from '../../index.ts';
@@ -17,6 +17,12 @@ export namespace Declaration {
 	export namespace Member {
 		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
 			readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
+		}
+		export namespace Method {
+			export interface Class<G extends GrammarMap, K extends Under<'declaration.member.method.class'> = 'declaration.member.method.class'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'> {
+				readonly $path: K;
+				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
+			}
 		}
 		export namespace Accessor {
 			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> {
@@ -37,9 +43,6 @@ export namespace Declaration {
 				>;
 				readonly typeParameters?: Slot<G, K, 'typeParameters', V.Declaration.TypeParameter.Any<G>>[];
 			}
-		}
-		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> {
-			readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
 		}
 		export interface Constructor<G extends GrammarMap, K extends Under<'declaration.member.constructor'> = 'declaration.member.constructor'> {
 			readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];

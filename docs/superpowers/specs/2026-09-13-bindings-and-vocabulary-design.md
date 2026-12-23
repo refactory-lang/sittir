@@ -516,7 +516,8 @@ Nothing in the vocabulary is language-specific; it is feature-specific. A langua
 | operator-overloading | user-defined operators | † | | † | ✓ | | ✓ | ✓ |
 | parametric-polymorphism | type parameters, type arguments | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | bounded-quantification | bounds, constraints, concepts, where | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| accessors | the accessors (`declaration.member.accessor`): the getter and the setter; and the property, with typescript's auto-accessor | † | ✓ | | ✓ | | | ✓ |
+| accessors | the accessors (`declaration.member.accessor`): the getter and the setter | † | ✓ | | ✓ | | | ✓ |
+| auto-accessors | the property (`declaration.member.property`): typescript's auto-accessor `accessor x` and C#'s auto-property, whose getter and setter the language writes; extends `accessors` (the user, 2026-12-23) | | ✓ | | ✓ | | | |
 | visibility | an access level, kept in the path of each kind that has one (values below) | † | ✓ | ✓ | ✓ | † | ✓ | ✓ |
 | scoped-visibility | a level restricted to a module the declaration names, `pub(in path)`; extends `visibility` | | | ✓ | | | | |
 | encapsulation | the `private_name` access level, and a member access's `privateName` modifier: a member hidden from code outside its class, enforced at run time (`#x`) | | ✓ | | | | | |

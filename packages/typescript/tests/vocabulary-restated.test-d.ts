@@ -93,6 +93,14 @@ export declare namespace Declaration.Member.Method.Signature.Abstract {
 	}
 }
 
+export declare namespace Declaration.Member.Method.Static {
+	type Child = V.Declaration.Member.Method.Static<TypeScriptMap>;
+	type Parent = V.Declaration.Member.Method<TypeScriptMap, 'declaration.member.method.static'>;
+	interface Restated {
+		readonly name: Fit<Child['name'], Parent['name']>;
+	}
+}
+
 export declare namespace Declaration.Module.External {
 	type Child = V.Declaration.Module.External<TypeScriptMap>;
 	type Parent = V.Declaration.Module<TypeScriptMap, 'declaration.module.external'>;

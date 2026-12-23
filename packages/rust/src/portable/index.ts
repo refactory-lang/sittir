@@ -10814,21 +10814,21 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		unsafe: { op: 'present', slots: { '495': 4 } }
 	},
 	[TSKindId.MutPattern]: { mutable: { op: 'and', of: [] } },
-	[TSKindId.Parameter]: { mutable: { op: 'is', types: [59], slots: { '232': 0 } } },
+	[TSKindId.Parameter]: { mutable: { op: 'is', types: [60], slots: { '232': 0 } } },
 	[TSKindId.PointerTypeMut]: { writable: { op: 'and', of: [] } },
-	[TSKindId.ReceiverParameterDeclaration]: { mutable: { op: 'is', types: [59], slots: { '452': 0 } } },
+	[TSKindId.ReceiverParameterDeclaration]: { mutable: { op: 'is', types: [60], slots: { '452': 0 } } },
 	[TSKindId.RefPattern]: {
-		exclusive: { op: 'is', types: [59], slots: { '321': 0 } },
+		exclusive: { op: 'is', types: [60], slots: { '321': 0 } },
 		byReference: { op: 'and', of: [] }
 	},
 	[TSKindId.ReferenceExpressionMut]: { exclusive: { op: 'and', of: [] } },
 	[TSKindId.ReferenceExpressionRawConst]: { raw: { op: 'and', of: [] } },
 	[TSKindId.ReferenceExpressionRawMut]: { writable: { op: 'and', of: [] }, raw: { op: 'and', of: [] } },
-	[TSKindId.ReferencePattern]: { exclusive: { op: 'is', types: [59], slots: { '323': 0 } } },
-	[TSKindId.ReferenceType]: { exclusive: { op: 'is', types: [59], slots: { '249': 1 } } },
+	[TSKindId.ReferencePattern]: { exclusive: { op: 'is', types: [60], slots: { '323': 0 } } },
+	[TSKindId.ReferenceType]: { exclusive: { op: 'is', types: [60], slots: { '249': 1 } } },
 	[TSKindId.SelfParameter]: {
 		reference: { op: 'present', slots: { '230': 0 } },
-		mutable: { op: 'is', types: [59], slots: { '230': 2 } }
+		mutable: { op: 'is', types: [60], slots: { '230': 2 } }
 	},
 	[TSKindId.SignatureMethodDeclaration]: {
 		default: { op: 'present', slots: { '497': 1 } },
@@ -10895,7 +10895,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -10903,7 +10903,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
 		value: {
@@ -10920,7 +10920,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
 		value: {
@@ -10937,7 +10937,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		value: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -10945,7 +10945,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -10953,7 +10953,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -10961,21 +10961,21 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
 	215: {
 		bounds: {
 			exclusive: { types: [], kinds: [249] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
 	217: {
 		type: {
 			exclusive: { types: [], kinds: [249] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -10983,7 +10983,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
 		default: { byte: { types: [], kinds: [145, 147, 148, 149, 150] } }
@@ -10992,7 +10992,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		default: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11006,7 +11006,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
 		value: {
@@ -11037,7 +11037,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11045,12 +11045,12 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
 		trait: {
 			exclusive: { types: [], kinds: [249] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11058,7 +11058,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11066,7 +11066,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11165,7 +11165,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11478,7 +11478,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11486,7 +11486,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		items: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11538,7 +11538,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11601,7 +11601,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11609,7 +11609,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11617,7 +11617,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		bounded: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11625,7 +11625,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11633,7 +11633,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11721,7 +11721,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			exclusive: { types: [], kinds: [249] },
 			mutable: { types: [], kinds: [231, 232] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11740,7 +11740,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11749,7 +11749,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11773,7 +11773,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		element: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
 		length: {
@@ -11790,7 +11790,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		element: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11850,7 +11850,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11867,7 +11867,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11875,7 +11875,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			unsigned: { types: [61, 63, 65, 67, 69, 72], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	}

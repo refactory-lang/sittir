@@ -398,7 +398,10 @@ const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 const traitPaths = ($: Readonly<Record<string, SymbolRule<string>>>, sugar: (form: SymbolRule<string>) => any = (form) => form) =>
 	[$._type_identifier, alias($.scoped_type_identifier, $.qualified_identifier), $.generic_type, sugar($.function_type_trait_form)] as const;
 
-const staticLifetime = ($: Readonly<Record<string, SymbolRule<string>>>, member: any): any => choice(member, alias('static', $.identifier));
+const orKeyword =
+	(word: (typeof STRICT_KEYWORDS)[number]) =>
+	($: Readonly<Record<string, SymbolRule<string>>>, member: any): any =>
+		choice(member, alias(word, $.identifier));
 
 const traitObjectBounds = ($: Readonly<Record<string, SymbolRule<string>>>, more: (rule: AuthoringRule) => AuthoringRule = repeat) => {
 	const item = field('item', $._trait_object_bound);
@@ -709,7 +712,7 @@ export default grammar(enrich(base), wire({
 		},
 
 
-		attribute: [{ 0: field('path') }, { '1/0': variant('input') }, { 1: field('input') }],
+		attribute: [{ 0: field('path') }, { 'path:': orKeyword('unsafe') }, { '1/0': variant('input') }, { 1: field('input') }],
 
 		block: {
 			3: field('trailing_expression')
@@ -863,7 +866,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		extern_modifier: { '1/0': field('abi') },
-		lifetime: [{ 1: field('name') }, { 'name:': staticLifetime }],
+		lifetime: [{ 1: field('name') }, { 'name:': orKeyword('static') }],
 		label: { 1: field('name') },
 		captured_pattern: { 0: field('name') },
 		base_field_initializer: { 1: field('value') },
@@ -954,7 +957,7 @@ export default grammar(enrich(base), wire({
 
 		_or_pattern_elements: vocabulary(($) => {
 			const item = field('item', $._pattern_no_top_alt);
-			return seq(item, repeat1(seq('|', item)));
+			return prec.left(-2, seq(item, repeat1(seq('|', item))));
 		}),
 		or_pattern: reauthored('semantic-gap', OR_PATTERN_CASES_GAP, ($) =>
 			prec.left(
@@ -983,19 +986,22 @@ export default grammar(enrich(base), wire({
 
 		// rustc reads a `+` after Fn-sugar's return as the next bound, never inside the return type.
 		_trait_object_bound: vocabulary(($) =>
-			choice(
-				$.lifetime,
-				$.use_bounds,
-				$.higher_ranked_trait_bound,
-				$.removed_trait_bound,
-				...traitPaths($, (form) => prec.dynamic(1, form)),
-				alias(edit(copy('parenthesized_type'), { 'type:': choice(...traitPaths($), $.bounded_type) }), $.parenthesized_trait_bound)
+			prec(
+				-1,
+				choice(
+					$.lifetime,
+					$.use_bounds,
+					$.higher_ranked_trait_bound,
+					$.removed_trait_bound,
+					...traitPaths($),
+					prec.dynamic(-1, alias(edit(copy('parenthesized_type'), { 'type:': choice(...traitPaths($), $.bounded_type) }), $.parenthesized_trait_bound))
+				)
 			)
 		),
 		_dynamic_type_elements: vocabulary(($) => traitObjectBounds($)),
 		_abstract_type_elements: vocabulary(($) => traitObjectBounds($)),
 		_bounded_type_elements: vocabulary(($) =>
-			choice(traitObjectBounds($, repeat1), field('item', $.removed_trait_bound), field('item', $.higher_ranked_trait_bound))
+			prec.left(-1, choice(traitObjectBounds($, repeat1), field('item', $.removed_trait_bound), field('item', $.higher_ranked_trait_bound)))
 		),
 		bounded_type: reauthored(
 			[

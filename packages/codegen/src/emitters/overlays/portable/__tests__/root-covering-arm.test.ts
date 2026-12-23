@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
+import { ALIAS, CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
 import { assemblePredicted } from '../../../../__tests__/helpers/linked.ts';
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
 import { evaluateTempGrammar } from '../../../../__tests__/helpers/temp-grammar.ts';
@@ -33,8 +33,9 @@ const rulesWith = (binding: unknown) =>
 const HOLDERS = ['lets', 'vars', 'fors', 'loops'].flatMap((holder) => [`(${holder}) @statement.${holder}`, `(${holder} items: (_) @declarators)`]);
 const DECLARATOR = ['(declarator) @declaration.variable', '(declarator name: (_) @name)', '(declarator value: (_) @value)'];
 
-const pathOf = async (binding: unknown, claims: readonly string[]) => {
-	const rules = rulesWith(binding);
+const pathOf = (binding: unknown, claims: readonly string[]) => pathIn(rulesWith(binding), claims);
+
+const pathIn = async (rules: never, claims: readonly string[]) => {
 	const { nodeMap, generatedIdTables } = buildNodeMap(rules);
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules, supertypes: [] });
@@ -66,6 +67,32 @@ describe('a path whose arms no pick test tells apart, each taken by several seat
 			'(binding name: (_) @name)',
 			'(binding mark: (_) @mark)'
 		]);
+		expect(root).toBe(false);
+		expect(declarator?.holders?.length).toBe(2);
+		expect(binding?.holders?.length).toBe(2);
+	});
+});
+
+describe('a path two of whose arms state the same slots, each taken by several seats', () => {
+	const NAME_AND_VALUE = seq(str('@'), field('name', sym('identifier')), optional(seq(str(':'), field('value', sym('identifier')))));
+	const SLOTS = ['(binding) @declaration.variable', '(binding name: (_) @name)', '(binding value: (_) @value)'];
+
+	it("builds at the root through the kind itself, when the other shows that kind under another name", async () => {
+		const shown = { type: ALIAS, content: sym('declarator'), named: true, value: 'binding' };
+		const rules = {
+			...(rulesWith(NAME_AND_VALUE) as Record<string, unknown>),
+			fors: seq(str('for'), field('items', shown)),
+			loops: seq(str('loop'), field('items', shown))
+		};
+		delete (rules as { binding?: unknown }).binding;
+		const { root, declarator, binding } = await pathIn(rules as never, SLOTS);
+		expect(root).toBe(true);
+		expect(declarator?.holders).toBeUndefined();
+		expect(binding?.holders?.length).toBe(2);
+	});
+
+	it('has no root build when they are two kinds', async () => {
+		const { root, declarator, binding } = await pathOf(NAME_AND_VALUE, SLOTS);
 		expect(root).toBe(false);
 		expect(declarator?.holders?.length).toBe(2);
 		expect(binding?.holders?.length).toBe(2);

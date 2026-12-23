@@ -46,11 +46,11 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 	});
 
 	it.each([
-		[classOf('@property', 'def x(a):', '    return 1'), ['a']],
-		[classOf('@property', 'def x(self, b):', '    return 1'), ['self', 'b']]
-	])('reads %j, whose parameters are not a lone self, as a method that keeps them and its decorator', (source, parameters) => {
+		[classOf('@property', 'def x(a):', '    return 1'), 'declaration.function', ['a']],
+		[classOf('@property', 'def x(self, b):', '    return 1'), 'declaration.member.method', ['b']]
+	])('reads %j, whose parameters are not a lone self, as a %s that keeps them and its decorator', (source, path, parameters) => {
 		const member = memberOf(source);
-		expect(member).toMatchObject({ $path: 'declaration.member.method', parameters, decorators: ['property'] });
+		expect(member).toMatchObject({ $path: path, parameters, decorators: ['property'] });
 		expect(String(runtime.engine.render(runtime.build(runtime.read(runtime.engine.parse(source)) as never) as never))).toBe(source);
 	});
 
@@ -100,13 +100,13 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 	});
 
 	it('spells a fact as the spelling its $at names, the first spelling when it names none, and refuses a spelling the grammar has none of', () => {
-		const method = { $path: 'declaration.member.method', $modifiers: ['override'], name: 'f', parameters: ['self'], statements: ['pass'] };
+		const method = { $path: 'declaration.member.method', $modifiers: ['override'], name: 'f', parameters: [], statements: ['pass'] };
 		expect(inClass({ ...method, $at: { override: { index: 0, spelling: 'typing.override' } } })).toBe(classOf('@typing.override', 'def f(self):', '    pass'));
 		expect(inClass({ ...method, $at: { override: { index: 0 } } })).toBe(classOf('@override', 'def f(self):', '    pass'));
 		expect(() => inClass({ ...method, $at: { override: { index: 0, spelling: 'typing_extensions.override' } } })).toThrow(
 			/declaration\.member\.method's override has no python spelling "typing_extensions\.override"/
 		);
-		expect(() => inClass({ $path: 'declaration.member.method', name: 'f', parameters: ['self'], statements: ['pass'], $at: { override: { index: 0 } } })).toThrow(
+		expect(() => inClass({ $path: 'declaration.member.method', name: 'f', parameters: [], statements: ['pass'], $at: { override: { index: 0 } } })).toThrow(
 			/declaration\.member\.method: \$at names override, which it does not set/
 		);
 	});

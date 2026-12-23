@@ -1828,7 +1828,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const ownKinds = new Set(live.map((arm) => arm.arm.kind));
 		const standsAlone = (arm: Arm): boolean => admittedAt(arm).some(([holder]) => !ownKinds.has(holder));
 		const shared = live.filter((arm) => arm.site === undefined && arm.spelled.length === 0 && admittedAt(arm).length > 1 && standsAlone(arm));
-		const covering = shared.filter((arm) => shared.every((other) => slotNames(other).every((name) => slotNames(arm).includes(name))));
+		const covers = shared.filter((arm) => shared.every((other) => slotNames(other).every((name) => slotNames(arm).includes(name))));
+		const covering = covers.length === 1 ? covers : covers.filter((arm) => !covers.some((other) => modelNode(model, arm.kind)?.aliasStorage === other.kind));
 		const onlyWordsBeside = live.every((arm) => arm === covering[0] || arm.text !== undefined);
 		if (covering.length === 1 && (!root || onlyWordsBeside) && live.every((arm) => holders.has(arm))) {
 			holders.delete(covering[0]!);

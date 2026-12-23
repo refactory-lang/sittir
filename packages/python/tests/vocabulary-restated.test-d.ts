@@ -12,9 +12,25 @@ export declare namespace Argument.Named {
 	}
 }
 
+export declare namespace Declaration.Member.Method.Class {
+	type Child = V.Declaration.Member.Method.Class<PythonMap>;
+	type Parent = V.Declaration.Member.Method<PythonMap, 'declaration.member.method.class'>;
+	interface Restated {
+		readonly name: Fit<Child['name'], Parent['name']>;
+	}
+}
+
 export declare namespace Declaration.Member.Method.Special {
 	type Child = V.Declaration.Member.Method.Special<PythonMap>;
 	type Parent = V.Declaration.Member.Method<PythonMap, 'declaration.member.method.special'>;
+	interface Restated {
+		readonly name: Fit<Child['name'], Parent['name']>;
+	}
+}
+
+export declare namespace Declaration.Member.Method.Static {
+	type Child = V.Declaration.Member.Method.Static<PythonMap>;
+	type Parent = V.Declaration.Member.Method<PythonMap, 'declaration.member.method.static'>;
 	interface Restated {
 		readonly name: Fit<Child['name'], Parent['name']>;
 	}

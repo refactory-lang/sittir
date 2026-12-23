@@ -52,13 +52,17 @@ export function guardRows(p: Plan, vocabulary: Pick<Vocabulary, 'slots'>, compos
 		const feature = ownerOf(path, slot);
 		if (feature !== undefined && !composed.has(feature)) rows.push({ feature, path, slot, side: 'claimed-not-composed' });
 	}
+	const reached = (path: string): boolean => {
+		const feature = p.kinds.get(path)?.feature?.name;
+		return feature === undefined || composed.has(feature);
+	};
 	for (const feature of [...composed].sort(byCodepoint)) {
 		for (const kind of p.kinds.values())
 			if (kind.feature?.name === feature && !holdsPath(held, kind.path)) rows.push({ feature, path: kind.path, side: 'composed-not-claimed' });
 		for (const alias of p.aliases) if (alias.feature === feature && !holdsPath(held, alias.target)) rows.push({ feature, path: alias.path, side: 'composed-not-claimed' });
 		for (const [path, slots] of p.owned)
 			for (const [slot, o] of slots)
-				if (o.feature.name === feature && vocabulary.slots(path).has(slot) && !UNHELD_SLOTS.includes(slotKey(path, slot)) && !holdsSlot(held, path, slot))
+				if (o.feature.name === feature && reached(path) && vocabulary.slots(path).has(slot) && !UNHELD_SLOTS.includes(slotKey(path, slot)) && !holdsSlot(held, path, slot))
 					rows.push({ feature, path, slot, side: 'composed-not-claimed' });
 	}
 	return rows;

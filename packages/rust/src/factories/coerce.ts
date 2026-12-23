@@ -441,7 +441,7 @@ const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set([
 ]);
 const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
-	34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 58, 59, 60, 61, 62, 63,
+	34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59, 60, 61, 62, 63,
 	64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
 	93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 118,
 	119, 120, 125, 126, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 156, 158, 163, 164, 168, 169, 170,
@@ -454,9 +454,9 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 398, 447, 448
 	]),
 	non_special_token: new Set([
-		1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-		57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103,
-		105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141,
+		1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+		55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 103,
+		104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141,
 		142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 329, 330
 	]),
 	attribute_item: new Set([192]),
@@ -464,32 +464,32 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	enum_variant_list: new Set([200, 340, 430]),
 	field_declaration_list: new Set([202, 341, 429]),
 	ordered_field_declaration_list: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
 		342, 359, 360, 361, 362, 363, 385, 386, 391, 392, 433, 444, 445, 494
 	]),
 	where_clause: new Set([343, 387, 388]),
 	removed_trait_bound: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
 		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
 	]),
 	type_parameters: new Set([219, 220, 221, 344, 449]),
 	use_list: new Set([1, 129, 130, 225, 226, 227, 228, 260, 345, 353, 496]),
 	use_wildcard: new Set([1, 129, 130, 260, 353, 496]),
 	parameters: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 231, 232, 240, 241, 243, 245, 249, 251, 252,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 231, 232, 240, 241, 243, 245, 249, 251, 252,
 		253, 260, 346, 359, 360, 361, 362, 363, 385, 386, 391, 392, 431, 444, 445, 454, 494
 	]),
 	extern_modifier: new Set([329]),
 	visibility_modifier: new Set([129, 130, 382, 383, 384, 491, 496]),
 	lifetime: new Set([1]),
 	tuple_type: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
 		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
 	]),
 	bounded_type: new Set([361]),
 	use_bounds: new Set([1, 237, 347]),
 	type_arguments: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 118, 119, 141, 142, 143, 144, 145, 146, 147,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 118, 119, 141, 142, 143, 144, 145, 146, 147,
 		148, 149, 150, 162, 237, 240, 241, 243, 245, 248, 249, 251, 252, 253, 260, 310, 329, 330, 348, 359, 360, 361, 362,
 		363, 385, 386, 391, 392, 434, 444, 445, 494
 	]),
@@ -562,19 +562,19 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	enum_variant_list_elements: new Set([200, 430]),
 	field_declaration_list_elements: new Set([202, 429]),
 	ordered_field_declaration_list_elements: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
 		359, 360, 361, 362, 363, 385, 386, 391, 392, 433, 444, 445, 494
 	]),
 	where_predicates: new Set([387, 388]),
 	type_parameters_elements: new Set([219, 220, 221, 449]),
 	use_clauses: new Set([1, 129, 130, 225, 226, 227, 228, 260, 345, 353, 496]),
 	parameters_elements: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 231, 232, 240, 241, 243, 245, 249, 251, 252,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 231, 232, 240, 241, 243, 245, 249, 251, 252,
 		253, 260, 359, 360, 361, 362, 363, 385, 386, 391, 392, 431, 444, 445, 494
 	]),
 	use_bounds_elements: new Set([1, 237]),
 	type_arguments_elements: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 118, 119, 141, 142, 143, 144, 145, 146, 147,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 118, 119, 141, 142, 143, 144, 145, 146, 147,
 		148, 149, 150, 162, 237, 240, 241, 243, 245, 248, 249, 251, 252, 253, 260, 310, 329, 330, 359, 360, 361, 362, 363,
 		385, 386, 391, 392, 434, 444, 445, 494
 	]),
@@ -595,11 +595,11 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	struct_pattern_elements: new Set([318, 418, 419]),
 	use_wildcard_group: new Set([1, 129, 130, 260, 496]),
 	parenthesized_type: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
 		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
 	]),
 	tuple_type_elements: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
 		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
 	]),
 	array_expression_list_elements: new Set([
@@ -638,11 +638,11 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	visibility_modifier_pub_scope: new Set([129, 130, 382, 496]),
 	visibility_modifier_pub: new Set([129, 130, 382, 383, 496]),
 	pointer_type_const: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
 		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
 	]),
 	pointer_type_mut: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
 		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
 	]),
 	range_expression_lower_bounded: new Set([
@@ -678,7 +678,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
 	]),
 	array_type_list: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
 		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
 	]),
 	tuple_pattern_elements: new Set([
@@ -691,7 +691,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
 	]),
 	parameters_elements_receiver_group: new Set([
-		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 231, 232, 240, 241, 243, 245, 249, 251, 252,
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 231, 232, 240, 241, 243, 245, 249, 251, 252,
 		253, 260, 346, 359, 360, 361, 362, 363, 385, 386, 391, 392, 431, 444, 445, 494
 	]),
 	closure_parameter: new Set([
@@ -724,29 +724,29 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	26: ['fragment_specifier'],
 	27: ['token_tree_punctuation'],
 	30: ['token_tree_punctuation'],
-	33: ['_token_keywords'],
+	31: ['_token_keywords'],
 	34: ['_token_keywords'],
-	36: ['_token_keywords'],
+	35: ['_token_keywords'],
 	37: ['_token_keywords'],
-	38: ['token_tree_punctuation'],
-	39: ['_token_keywords'],
+	38: ['_token_keywords'],
+	39: ['token_tree_punctuation'],
 	40: ['_token_keywords'],
 	41: ['_token_keywords'],
 	42: ['_token_keywords'],
 	43: ['_token_keywords'],
-	44: ['token_tree_punctuation'],
+	44: ['_token_keywords'],
 	45: ['token_tree_punctuation'],
-	46: ['_token_keywords'],
+	46: ['token_tree_punctuation'],
 	47: ['_token_keywords'],
-	48: ['token_tree_punctuation'],
-	49: ['_token_keywords'],
-	50: ['token_tree_punctuation'],
-	51: ['_token_keywords'],
+	48: ['_token_keywords'],
+	49: ['token_tree_punctuation'],
+	50: ['_token_keywords'],
+	51: ['token_tree_punctuation'],
 	52: ['_token_keywords'],
 	53: ['_token_keywords'],
 	54: ['_token_keywords'],
-	57: ['token_tree_punctuation'],
-	60: ['primitive_type'],
+	55: ['_token_keywords'],
+	58: ['token_tree_punctuation'],
 	61: ['primitive_type'],
 	62: ['primitive_type'],
 	63: ['primitive_type'],
@@ -763,7 +763,7 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	74: ['primitive_type'],
 	75: ['primitive_type'],
 	76: ['primitive_type'],
-	77: ['token_tree_punctuation'],
+	77: ['primitive_type'],
 	78: ['token_tree_punctuation'],
 	79: ['token_tree_punctuation'],
 	80: ['token_tree_punctuation'],
@@ -786,16 +786,16 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	97: ['token_tree_punctuation'],
 	98: ['token_tree_punctuation'],
 	99: ['token_tree_punctuation'],
-	100: ['_token_keywords'],
-	102: ['token_tree_punctuation'],
-	103: ['_token_keywords'],
-	105: ['_token_keywords'],
+	100: ['token_tree_punctuation'],
+	101: ['_token_keywords'],
+	103: ['token_tree_punctuation'],
+	104: ['_token_keywords'],
 	106: ['_token_keywords'],
 	107: ['_token_keywords'],
-	109: ['_token_keywords'],
+	108: ['_token_keywords'],
 	110: ['_token_keywords'],
-	111: ['token_tree_punctuation'],
-	112: ['_token_keywords'],
+	111: ['_token_keywords'],
+	112: ['token_tree_punctuation'],
 	113: ['_token_keywords'],
 	114: ['_token_keywords'],
 	116: ['token_tree_punctuation'],
@@ -2591,7 +2591,6 @@ const _S1: ReadonlyMap<string, string> = new Map([
 	['trait', 'is a reserved word'],
 	['true', 'is a reserved word'],
 	['type', 'is a reserved word'],
-	['unsafe', 'is a reserved word'],
 	['use', 'is a reserved word'],
 	['where', 'is a reserved word'],
 	['while', 'is a reserved word'],
@@ -2676,6 +2675,43 @@ const _S4: ReadonlyMap<string, string> = new Map([
 	['break', 'is a reserved word'],
 	['const', 'is a reserved word'],
 	['continue', 'is a reserved word'],
+	['crate', "is this slot's keyword"],
+	['else', 'is a reserved word'],
+	['enum', 'is a reserved word'],
+	['extern', 'is a reserved word'],
+	['false', 'is a reserved word'],
+	['fn', 'is a reserved word'],
+	['for', 'is a reserved word'],
+	['if', 'is a reserved word'],
+	['impl', 'is a reserved word'],
+	['in', 'is a reserved word'],
+	['let', 'is a reserved word'],
+	['loop', 'is a reserved word'],
+	['match', 'is a reserved word'],
+	['mod', 'is a reserved word'],
+	['move', 'is a reserved word'],
+	['mut', 'is a reserved word'],
+	['pub', 'is a reserved word'],
+	['ref', 'is a reserved word'],
+	['return', 'is a reserved word'],
+	['self', "is this slot's keyword"],
+	['static', 'is a reserved word'],
+	['struct', 'is a reserved word'],
+	['super', "is this slot's keyword"],
+	['trait', 'is a reserved word'],
+	['true', 'is a reserved word'],
+	['type', 'is a reserved word'],
+	['unsafe', 'is a reserved word'],
+	['use', 'is a reserved word'],
+	['where', 'is a reserved word'],
+	['while', 'is a reserved word'],
+	['yield', 'is a reserved word']
+]);
+const _S5: ReadonlyMap<string, string> = new Map([
+	['as', 'is a reserved word'],
+	['break', 'is a reserved word'],
+	['const', 'is a reserved word'],
+	['continue', 'is a reserved word'],
 	['crate', 'is a reserved word'],
 	['else', 'is a reserved word'],
 	['enum', 'is a reserved word'],
@@ -2707,7 +2743,7 @@ const _S4: ReadonlyMap<string, string> = new Map([
 	['while', 'is a reserved word'],
 	['yield', 'is a reserved word']
 ]);
-const _S5: ReadonlyMap<string, string> = new Map([
+const _S6: ReadonlyMap<string, string> = new Map([
 	['as', 'is a reserved word'],
 	['break', 'is a reserved word'],
 	['const', 'is a reserved word'],
@@ -2761,7 +2797,7 @@ const _S5: ReadonlyMap<string, string> = new Map([
 	['str', "is this slot's keyword"],
 	['char', "is this slot's keyword"]
 ]);
-const _S6: ReadonlyMap<string, string> = new Map([
+const _S7: ReadonlyMap<string, string> = new Map([
 	['as', 'is a reserved word'],
 	['break', 'is a reserved word'],
 	['const', 'is a reserved word'],
@@ -5131,7 +5167,7 @@ export function resolveUseDeclaration_argument(
 						| T.UseList
 						| T.ScopedUseList
 						| T.UseWildcard
-					>(value, _K8, _K26, undefined, _S1, 'UseDeclaration.argument')
+					>(value, _K8, _K26, undefined, _S4, 'UseDeclaration.argument')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -5163,7 +5199,7 @@ export function resolveScopedUseList_path(value: T.ScopedUseList.LooseConfig['pa
 						_K8,
 						_K9,
 						undefined,
-						_S1,
+						_S4,
 						'ScopedUseList.path'
 					)
 				),
@@ -5240,7 +5276,7 @@ export function resolveUseAsClause_path(value: T.UseAsClause.LooseConfig['path']
 						_K8,
 						_K9,
 						undefined,
-						_S1,
+						_S4,
 						'UseAsClause.path'
 					)
 				),
@@ -5523,7 +5559,7 @@ export function coerceToBracketedType(input: T.BracketedType.Loose): ReturnType<
 }
 
 export function resolveLifetime_name(value: T.Lifetime.LooseConfig['name']): Admit<T.Lifetime['_name']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S4, 'Lifetime.name');
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S5, 'Lifetime.name');
 }
 
 export function coerceToLifetime<const I extends T.Lifetime.Loose>(
@@ -5542,7 +5578,7 @@ export function coerceToLifetime(input: T.Lifetime.Loose): ReturnType<typeof F.b
 				TSKindId.Lifetime
 			),
 			'identifier',
-			_S4,
+			_S5,
 			'Lifetime.name'
 		)
 	);
@@ -8441,7 +8477,7 @@ export function coerceToUseClauses(...input: T.UseClauses.LooseArgs): ReturnType
 									| T.UseList
 									| T.ScopedUseList
 									| T.UseWildcard
-								>(_e, _K8, _K26, 'use_list', _S1, 'UseClauses.items')
+								>(_e, _K8, _K26, 'use_list', _S4, 'UseClauses.items')
 							),
 							[
 								['self', TSKindId.SelfModule] as const,
@@ -9030,7 +9066,7 @@ export function resolveUseWildcardGroup_path(
 						_K8,
 						_K9,
 						undefined,
-						_S1,
+						_S4,
 						'UseWildcardGroup.path'
 					)
 				),
@@ -9063,7 +9099,7 @@ export function coerceToUseWildcardGroup(input?: T.UseWildcardGroup.Loose): Retu
 								_K8,
 								_K9,
 								undefined,
-								_S1,
+								_S4,
 								'UseWildcardGroup.path'
 							)
 					),
@@ -10358,7 +10394,7 @@ export function resolveVisibilityModifierPubScopeInPath_path(
 						_K8,
 						_K9,
 						undefined,
-						_S1,
+						_S4,
 						'VisibilityModifierPubScopeInPath.path'
 					)
 				),
@@ -10392,7 +10428,7 @@ export function coerceToVisibilityModifierPubScopeInPath(
 								_K8,
 								_K9,
 								undefined,
-								_S1,
+								_S4,
 								'VisibilityModifierPubScopeInPath.path'
 							)
 					),
@@ -10732,7 +10768,7 @@ export function resolveWherePredicateTypeBound_bounded(
 							| TSKindId.BoolKeyword
 							| TSKindId.StrKeyword
 							| TSKindId.CharKeyword
-						>(value, _K60, _K61, undefined, _S5, 'WherePredicateTypeBound.bounded')
+						>(value, _K60, _K61, undefined, _S6, 'WherePredicateTypeBound.bounded')
 				),
 				[
 					['u8', TSKindId.U8Keyword] as const,
@@ -11684,7 +11720,7 @@ export function resolveRangePatternUpperBounded_end(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
 						T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
-					>(value, _K64, _K65, undefined, _S1, 'RangePatternUpperBounded.end')
+					>(value, _K64, _K65, undefined, _S4, 'RangePatternUpperBounded.end')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11717,7 +11753,7 @@ export function resolveRangePatternBounded_start(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
 						T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
-					>(value, _K64, _K65, undefined, _S1, 'RangePatternBounded.start')
+					>(value, _K64, _K65, undefined, _S4, 'RangePatternBounded.start')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11744,7 +11780,7 @@ export function resolveRangePatternBounded_end(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
 						T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
-					>(value, _K64, _K65, undefined, _S1, 'RangePatternBounded.end')
+					>(value, _K64, _K65, undefined, _S4, 'RangePatternBounded.end')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11778,7 +11814,7 @@ export function resolveRangePatternLowerBounded_start(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
 						T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
-					>(value, _K64, _K65, undefined, _S1, 'RangePatternLowerBounded.start')
+					>(value, _K64, _K65, undefined, _S4, 'RangePatternLowerBounded.start')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11822,7 +11858,7 @@ export function coerceToRangePatternLowerBounded(
 								_K64,
 								_K65,
 								undefined,
-								_S1,
+								_S4,
 								'RangePatternLowerBounded.start'
 							)
 					),
@@ -13075,7 +13111,7 @@ export function resolveQualifiedIdentifier_qualifier(
 						| T.BracketedType
 						| T.GenericTypeWithTurbofish
 						| T.GenericType
-					>(value, _K8, _K75, undefined, _S1, 'QualifiedIdentifier.qualifier')
+					>(value, _K8, _K75, undefined, _S4, 'QualifiedIdentifier.qualifier')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -13088,7 +13124,7 @@ export function resolveQualifiedIdentifier_name(
 	return _keywordOr(value, [['super', TSKindId.Super] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Super], () =>
-				_resolveOne<T.Identifier | TSKindId.Super>(value, _K76, _K2, undefined, _S6, 'QualifiedIdentifier.name')
+				_resolveOne<T.Identifier | TSKindId.Super>(value, _K76, _K2, undefined, _S7, 'QualifiedIdentifier.name')
 			),
 			[['super', TSKindId.Super] as const]
 		)

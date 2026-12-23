@@ -670,39 +670,39 @@ const clause_bounds_removed$217_type = (value: clause_bounds_removed$Slots['type
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -716,7 +716,7 @@ const clause_bounds_removed$217_type = (value: clause_bounds_removed$Slots['type
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 238, 240, 241, 243, 249, 250, 251, 252,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 240, 241, 243, 249, 250, 251, 252,
 					253, 262, 338, 362, 385, 391, 392, 444, 445, 494
 				]
 			)
@@ -3498,39 +3498,39 @@ const declaration_constant$205_type = (value: declaration_constant$Slots['type']
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -3544,7 +3544,7 @@ const declaration_constant$205_type = (value: declaration_constant$Slots['type']
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -6770,39 +6770,39 @@ const declaration_parameter_receiver$452_type = (value: declaration_parameter_re
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -6816,7 +6816,7 @@ const declaration_parameter_receiver$452_type = (value: declaration_parameter_re
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -7265,39 +7265,39 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -7311,7 +7311,7 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 216, 217, 237, 238, 240, 241, 243, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 216, 217, 237, 238, 240, 241, 243, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 391, 392, 444, 445, 494
 				]
 			)
@@ -7465,39 +7465,39 @@ const declaration_type_parameter$220_default = (value: declaration_type_paramete
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -7511,7 +7511,7 @@ const declaration_type_parameter$220_default = (value: declaration_type_paramete
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -7690,39 +7690,39 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -7736,7 +7736,7 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 216, 217, 237, 238, 240, 241, 243, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 216, 217, 237, 238, 240, 241, 243, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 391, 392, 444, 445, 494
 				]
 			)
@@ -8102,39 +8102,39 @@ const declaration_type_parameter_value$219_type = (value: declaration_type_param
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -8148,7 +8148,7 @@ const declaration_type_parameter_value$219_type = (value: declaration_type_param
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -8365,39 +8365,39 @@ const declaration_variable$206_type = (value: declaration_variable$Slots['type']
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -8411,7 +8411,7 @@ const declaration_variable$206_type = (value: declaration_variable$Slots['type']
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -9592,39 +9592,39 @@ const declaration_variable$222_type = (value: declaration_variable$Slots['type']
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -9638,7 +9638,7 @@ const declaration_variable$222_type = (value: declaration_variable$Slots['type']
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -11242,39 +11242,39 @@ const element_predicate_lifetime$387_bounds$item = (value: element_predicate_lif
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -11288,7 +11288,7 @@ const element_predicate_lifetime$387_bounds$item = (value: element_predicate_lif
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 216, 217, 237, 238, 240, 241, 243, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 216, 217, 237, 238, 240, 241, 243, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 391, 392, 444, 445, 494
 				]
 			)
@@ -13012,39 +13012,39 @@ const element_type_binding$248_type = (value: element_type_binding$Slots['type']
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -13058,7 +13058,7 @@ const element_type_binding$248_type = (value: element_type_binding$Slots['type']
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -55935,39 +55935,39 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$S
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -55981,7 +55981,7 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$S
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -59164,39 +59164,39 @@ const expression_lambda$374_returnType = (value: expression_lambda$Slots['return
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -59210,7 +59210,7 @@ const expression_lambda$374_returnType = (value: expression_lambda$Slots['return
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -82642,157 +82642,157 @@ const macro_group$415_tokens = (value: macro_group$415_tokens$Item) => {
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -82817,9 +82817,9 @@ const macro_group$415_tokens = (value: macro_group$415_tokens$Item) => {
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -83067,157 +83067,157 @@ const macro_group$416_tokens = (value: macro_group$416_tokens$Item) => {
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -83242,9 +83242,9 @@ const macro_group$416_tokens = (value: macro_group$416_tokens$Item) => {
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -83492,157 +83492,157 @@ const macro_group$417_tokens = (value: macro_group$417_tokens$Item) => {
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -83667,9 +83667,9 @@ const macro_group$417_tokens = (value: macro_group$417_tokens$Item) => {
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -83917,157 +83917,157 @@ const macro_group_brace$417_tokens = (value: macro_group_brace$417_tokens$Item) 
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -84092,9 +84092,9 @@ const macro_group_brace$417_tokens = (value: macro_group_brace$417_tokens$Item) 
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -84342,157 +84342,157 @@ const macro_group_bracket$416_tokens = (value: macro_group_bracket$416_tokens$It
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -84517,9 +84517,9 @@ const macro_group_bracket$416_tokens = (value: macro_group_bracket$416_tokens$It
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -84767,157 +84767,157 @@ const macro_group_paren$415_tokens = (value: macro_group_paren$415_tokens$Item) 
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -84942,9 +84942,9 @@ const macro_group_paren$415_tokens = (value: macro_group_paren$415_tokens$Item) 
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -85613,157 +85613,157 @@ const macro_repetition_one_or_more$185_tokens = (value: macro_repetition_one_or_
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -85788,9 +85788,9 @@ const macro_repetition_one_or_more$185_tokens = (value: macro_repetition_one_or_
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -86122,157 +86122,157 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -86297,9 +86297,9 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -86628,157 +86628,157 @@ const macro_repetition_zero_or_more$185_tokens = (value: macro_repetition_zero_o
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -86803,9 +86803,9 @@ const macro_repetition_zero_or_more$185_tokens = (value: macro_repetition_zero_o
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -87137,157 +87137,157 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -87312,9 +87312,9 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -87643,157 +87643,157 @@ const macro_repetition_zero_or_one$185_tokens = (value: macro_repetition_zero_or
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -87818,9 +87818,9 @@ const macro_repetition_zero_or_one$185_tokens = (value: macro_repetition_zero_or
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -88152,157 +88152,157 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -88327,9 +88327,9 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -88643,157 +88643,157 @@ const macro_token_tree_brace$411_tokens = (value: macro_token_tree_brace$411_tok
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -88818,9 +88818,9 @@ const macro_token_tree_brace$411_tokens = (value: macro_token_tree_brace$411_tok
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -89137,157 +89137,157 @@ const macro_token_tree_brace$414_tokens = (value: macro_token_tree_brace$414$Slo
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -89312,9 +89312,9 @@ const macro_token_tree_brace$414_tokens = (value: macro_token_tree_brace$414$Slo
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -89628,157 +89628,157 @@ const macro_token_tree_bracket$410_tokens = (value: macro_token_tree_bracket$410
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -89803,9 +89803,9 @@ const macro_token_tree_bracket$410_tokens = (value: macro_token_tree_bracket$410
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -90122,157 +90122,157 @@ const macro_token_tree_bracket$413_tokens = (value: macro_token_tree_bracket$413
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -90297,9 +90297,9 @@ const macro_token_tree_bracket$413_tokens = (value: macro_token_tree_bracket$413
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -90613,157 +90613,157 @@ const macro_token_tree_paren$409_tokens = (value: macro_token_tree_paren$409_tok
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -90788,9 +90788,9 @@ const macro_token_tree_paren$409_tokens = (value: macro_token_tree_paren$409_tok
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -91107,157 +91107,157 @@ const macro_token_tree_paren$412_tokens = (value: macro_token_tree_paren$412$Slo
 			case '!':
 				return b.nonSpecialToken(30);
 			case '!=':
-				return b.nonSpecialToken(83);
+				return b.nonSpecialToken(84);
 			case '#':
 				return b.nonSpecialToken(27);
 			case '%':
-				return b.nonSpecialToken(89);
+				return b.nonSpecialToken(90);
 			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
 				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(52);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
-				return b.nonSpecialToken(92);
+				return b.nonSpecialToken(93);
 			case '+':
 				return b.nonSpecialToken(8);
 			case '+=':
-				return b.nonSpecialToken(90);
+				return b.nonSpecialToken(91);
 			case ',':
 				return b.nonSpecialToken(134);
 			case '-':
-				return b.nonSpecialToken(77);
+				return b.nonSpecialToken(78);
 			case '-=':
-				return b.nonSpecialToken(91);
+				return b.nonSpecialToken(92);
 			case '->':
 				return b.nonSpecialToken(135);
 			case '.':
-				return b.nonSpecialToken(111);
+				return b.nonSpecialToken(112);
 			case '..':
-				return b.nonSpecialToken(102);
+				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(51);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
-				return b.nonSpecialToken(88);
+				return b.nonSpecialToken(89);
 			case '/=':
-				return b.nonSpecialToken(93);
+				return b.nonSpecialToken(94);
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(49);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(45);
 			case '<<':
-				return b.nonSpecialToken(86);
+				return b.nonSpecialToken(87);
 			case '<<=':
-				return b.nonSpecialToken(98);
+				return b.nonSpecialToken(99);
 			case '<=':
-				return b.nonSpecialToken(84);
+				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(38);
+				return b.nonSpecialToken(39);
 			case '==':
-				return b.nonSpecialToken(82);
+				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(46);
 			case '>=':
-				return b.nonSpecialToken(85);
+				return b.nonSpecialToken(86);
 			case '>>':
-				return b.nonSpecialToken(87);
+				return b.nonSpecialToken(88);
 			case '>>=':
-				return b.nonSpecialToken(99);
+				return b.nonSpecialToken(100);
 			case '?':
 				return b.nonSpecialToken(10);
 			case '@':
 				return b.nonSpecialToken(116);
 			case '^':
-				return b.nonSpecialToken(81);
+				return b.nonSpecialToken(82);
 			case '^=':
-				return b.nonSpecialToken(97);
+				return b.nonSpecialToken(98);
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(50);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
-				return b.nonSpecialToken(112);
+				return b.nonSpecialToken(113);
 			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
 				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
 				return b.nonSpecialToken(54);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(40);
+			case 'for':
+				return b.nonSpecialToken(44);
+			case 'gen':
+				return b.nonSpecialToken(55);
 			case 'if':
-				return b.nonSpecialToken(103);
+				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(42);
 			case 'let':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(47);
 			case 'loop':
-				return b.nonSpecialToken(107);
+				return b.nonSpecialToken(108);
 			case 'match':
-				return b.nonSpecialToken(105);
+				return b.nonSpecialToken(106);
 			case 'mod':
 				return b.nonSpecialToken(138);
 			case 'mut':
-				return b.nonSpecialToken(59);
+				return b.nonSpecialToken(60);
 			case 'pub':
 				return b.nonSpecialToken(139);
 			case 'return':
-				return b.nonSpecialToken(100);
+				return b.nonSpecialToken(101);
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(53);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(43);
 			case 'type':
-				return b.nonSpecialToken(37);
+				return b.nonSpecialToken(38);
 			case 'union':
-				return b.nonSpecialToken(33);
+				return b.nonSpecialToken(34);
 			case 'unsafe':
-				return b.nonSpecialToken(113);
+				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(48);
 			case 'where':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(41);
 			case 'while':
-				return b.nonSpecialToken(106);
+				return b.nonSpecialToken(107);
 			case '|':
-				return b.nonSpecialToken(80);
+				return b.nonSpecialToken(81);
 			case '|=':
-				return b.nonSpecialToken(96);
+				return b.nonSpecialToken(97);
 			case '||':
-				return b.nonSpecialToken(79);
+				return b.nonSpecialToken(80);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 					return b.nonSpecialToken(b.identifier(value));
@@ -91282,9 +91282,9 @@ const macro_token_tree_paren$412_tokens = (value: macro_token_tree_paren$412$Slo
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					101, 103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
 					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 366, 367, 372
 				]
 			)
@@ -123161,39 +123161,39 @@ const type_expression_collection_list$445_element = (value: type_expression_coll
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -123207,7 +123207,7 @@ const type_expression_collection_list$445_element = (value: type_expression_coll
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -123357,39 +123357,39 @@ const type_expression_collection_list_repeat$444_element = (
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -123406,7 +123406,7 @@ const type_expression_collection_list_repeat$444_element = (
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -124268,39 +124268,39 @@ const type_expression_collection_tuple$240_elements$item = (
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -124314,7 +124314,7 @@ const type_expression_collection_tuple$240_elements$item = (
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -124566,39 +124566,39 @@ const type_expression_parenthesized$362_type = (value: type_expression_parenthes
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -124612,7 +124612,7 @@ const type_expression_parenthesized$362_type = (value: type_expression_parenthes
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -124855,39 +124855,39 @@ const type_expression_reference$249_type = (value: type_expression_reference$Slo
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -124901,7 +124901,7 @@ const type_expression_reference$249_type = (value: type_expression_reference$Slo
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -125049,39 +125049,39 @@ const type_expression_reference_raw$391_type = (value: type_expression_reference
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -125095,7 +125095,7 @@ const type_expression_reference_raw$391_type = (value: type_expression_reference
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -125243,39 +125243,39 @@ const type_expression_reference_raw$392_type = (value: type_expression_reference
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -125289,7 +125289,7 @@ const type_expression_reference_raw$392_type = (value: type_expression_reference
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -125434,39 +125434,39 @@ const type_qualified$236_trait = (value: type_qualified$Slots['trait']) => {
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -125480,7 +125480,7 @@ const type_qualified$236_trait = (value: type_qualified$Slots['trait']) => {
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 238, 240, 241, 243, 249, 250, 251, 252,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 240, 241, 243, 249, 250, 251, 252,
 					253, 262, 338, 362, 385, 391, 392, 444, 445, 494
 				]
 			)
@@ -125625,39 +125625,39 @@ const type_qualified$236_type = (value: type_qualified$Slots['type']) => {
 			case '()':
 				return 241;
 			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
 				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
 				return 64;
-			case 'u64':
+			case 'i32':
 				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
 				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -125671,7 +125671,7 @@ const type_qualified$236_type = (value: type_qualified$Slots['type']) => {
 			seated(
 				value,
 				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243, 245, 249,
 					250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 				]
 			)
@@ -126246,7 +126246,7 @@ const expression_assignment_compound_add$269 = (
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_add$269_left(input.left),
 		right: expression_assignment_compound_add$269_right(input.right),
-		operator: 90
+		operator: 91
 	});
 };
 const expression_assignment_compound_bitwise_and$269 = (
@@ -126260,7 +126260,7 @@ const expression_assignment_compound_bitwise_and$269 = (
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_bitwise_and$269_left(input.left),
 		right: expression_assignment_compound_bitwise_and$269_right(input.right),
-		operator: 95
+		operator: 96
 	});
 };
 const expression_assignment_compound_bitwise_or$269 = (
@@ -126274,7 +126274,7 @@ const expression_assignment_compound_bitwise_or$269 = (
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_bitwise_or$269_left(input.left),
 		right: expression_assignment_compound_bitwise_or$269_right(input.right),
-		operator: 96
+		operator: 97
 	});
 };
 const expression_assignment_compound_bitwise_xor$269 = (
@@ -126288,7 +126288,7 @@ const expression_assignment_compound_bitwise_xor$269 = (
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_bitwise_xor$269_left(input.left),
 		right: expression_assignment_compound_bitwise_xor$269_right(input.right),
-		operator: 97
+		operator: 98
 	});
 };
 const expression_assignment_compound_divide$269 = (
@@ -126302,7 +126302,7 @@ const expression_assignment_compound_divide$269 = (
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_divide$269_left(input.left),
 		right: expression_assignment_compound_divide$269_right(input.right),
-		operator: 93
+		operator: 94
 	});
 };
 const expression_assignment_compound_modulo$269 = (
@@ -126316,7 +126316,7 @@ const expression_assignment_compound_modulo$269 = (
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_modulo$269_left(input.left),
 		right: expression_assignment_compound_modulo$269_right(input.right),
-		operator: 94
+		operator: 95
 	});
 };
 const expression_assignment_compound_multiply$269 = (
@@ -126330,7 +126330,7 @@ const expression_assignment_compound_multiply$269 = (
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_multiply$269_left(input.left),
 		right: expression_assignment_compound_multiply$269_right(input.right),
-		operator: 92
+		operator: 93
 	});
 };
 const expression_assignment_compound_shift_left$269 = (
@@ -126344,7 +126344,7 @@ const expression_assignment_compound_shift_left$269 = (
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_shift_left$269_left(input.left),
 		right: expression_assignment_compound_shift_left$269_right(input.right),
-		operator: 98
+		operator: 99
 	});
 };
 const expression_assignment_compound_shift_right$269 = (
@@ -126358,7 +126358,7 @@ const expression_assignment_compound_shift_right$269 = (
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_shift_right$269_left(input.left),
 		right: expression_assignment_compound_shift_right$269_right(input.right),
-		operator: 99
+		operator: 100
 	});
 };
 const expression_assignment_compound_subtract$269 = (
@@ -126372,7 +126372,7 @@ const expression_assignment_compound_subtract$269 = (
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_subtract$269_left(input.left),
 		right: expression_assignment_compound_subtract$269_right(input.right),
-		operator: 91
+		operator: 92
 	});
 };
 const expression_await$304 = (
@@ -126419,7 +126419,7 @@ const expression_binary_arithmetic_divide$267 = (
 			input.right === undefined
 				? missing('expression.binary.arithmetic.divide.right')
 				: expression_binary_arithmetic_divide$267_right(input.right),
-		operator: 88
+		operator: 89
 	});
 };
 const expression_binary_arithmetic_modulo$267 = (
@@ -126439,7 +126439,7 @@ const expression_binary_arithmetic_modulo$267 = (
 			input.right === undefined
 				? missing('expression.binary.arithmetic.modulo.right')
 				: expression_binary_arithmetic_modulo$267_right(input.right),
-		operator: 89
+		operator: 90
 	});
 };
 const expression_binary_arithmetic_multiply$267 = (
@@ -126479,7 +126479,7 @@ const expression_binary_arithmetic_subtract$267 = (
 			input.right === undefined
 				? missing('expression.binary.arithmetic.subtract.right')
 				: expression_binary_arithmetic_subtract$267_right(input.right),
-		operator: 77
+		operator: 78
 	});
 };
 const expression_binary_bitwise_and$267 = (
@@ -126499,7 +126499,7 @@ const expression_binary_bitwise_and$267 = (
 			input.right === undefined
 				? missing('expression.binary.bitwise.and.right')
 				: expression_binary_bitwise_and$267_right(input.right),
-		operator: 57
+		operator: 58
 	});
 };
 const expression_binary_bitwise_or$267 = (
@@ -126516,7 +126516,7 @@ const expression_binary_bitwise_or$267 = (
 			input.right === undefined
 				? missing('expression.binary.bitwise.or.right')
 				: expression_binary_bitwise_or$267_right(input.right),
-		operator: 80
+		operator: 81
 	});
 };
 const expression_binary_bitwise_xor$267 = (
@@ -126533,7 +126533,7 @@ const expression_binary_bitwise_xor$267 = (
 			input.right === undefined
 				? missing('expression.binary.bitwise.xor.right')
 				: expression_binary_bitwise_xor$267_right(input.right),
-		operator: 81
+		operator: 82
 	});
 };
 const expression_binary_comparison_equal$267 = (
@@ -126553,7 +126553,7 @@ const expression_binary_comparison_equal$267 = (
 			input.right === undefined
 				? missing('expression.binary.comparison.equal.right')
 				: expression_binary_comparison_equal$267_right(input.right),
-		operator: 82
+		operator: 83
 	});
 };
 const expression_binary_comparison_greater$267 = (
@@ -126573,7 +126573,7 @@ const expression_binary_comparison_greater$267 = (
 			input.right === undefined
 				? missing('expression.binary.comparison.greater.right')
 				: expression_binary_comparison_greater$267_right(input.right),
-		operator: 45
+		operator: 46
 	});
 };
 const expression_binary_comparison_greater_equal$267 = (
@@ -126593,7 +126593,7 @@ const expression_binary_comparison_greater_equal$267 = (
 			input.right === undefined
 				? missing('expression.binary.comparison.greater_equal.right')
 				: expression_binary_comparison_greater_equal$267_right(input.right),
-		operator: 85
+		operator: 86
 	});
 };
 const expression_binary_comparison_less$267 = (
@@ -126613,7 +126613,7 @@ const expression_binary_comparison_less$267 = (
 			input.right === undefined
 				? missing('expression.binary.comparison.less.right')
 				: expression_binary_comparison_less$267_right(input.right),
-		operator: 44
+		operator: 45
 	});
 };
 const expression_binary_comparison_less_equal$267 = (
@@ -126633,7 +126633,7 @@ const expression_binary_comparison_less_equal$267 = (
 			input.right === undefined
 				? missing('expression.binary.comparison.less_equal.right')
 				: expression_binary_comparison_less_equal$267_right(input.right),
-		operator: 84
+		operator: 85
 	});
 };
 const expression_binary_comparison_not_equal$267 = (
@@ -126653,7 +126653,7 @@ const expression_binary_comparison_not_equal$267 = (
 			input.right === undefined
 				? missing('expression.binary.comparison.not_equal.right')
 				: expression_binary_comparison_not_equal$267_right(input.right),
-		operator: 83
+		operator: 84
 	});
 };
 const expression_binary_logical_and$267 = (
@@ -126673,7 +126673,7 @@ const expression_binary_logical_and$267 = (
 			input.right === undefined
 				? missing('expression.binary.logical.and.right')
 				: expression_binary_logical_and$267_right(input.right),
-		operator: 78
+		operator: 79
 	});
 };
 const expression_binary_logical_or$267 = (
@@ -126690,7 +126690,7 @@ const expression_binary_logical_or$267 = (
 			input.right === undefined
 				? missing('expression.binary.logical.or.right')
 				: expression_binary_logical_or$267_right(input.right),
-		operator: 79
+		operator: 80
 	});
 };
 const expression_binary_shift_left$267 = (
@@ -126707,7 +126707,7 @@ const expression_binary_shift_left$267 = (
 			input.count === undefined
 				? missing('expression.binary.shift.left.count')
 				: expression_binary_shift_left$267_count(input.count),
-		operator: 86
+		operator: 87
 	});
 };
 const expression_binary_shift_right$267 = (
@@ -126724,7 +126724,7 @@ const expression_binary_shift_right$267 = (
 			input.count === undefined
 				? missing('expression.binary.shift.right.count')
 				: expression_binary_shift_right$267_count(input.count),
-		operator: 87
+		operator: 88
 	});
 };
 const expression_call_macro$256 = (
@@ -126979,7 +126979,7 @@ const expression_range_exclusive$394 = (
 			input.end === undefined
 				? missing('expression.range.exclusive.end')
 				: expression_range_exclusive$394_end(input.end),
-		operator: 102
+		operator: 103
 	});
 };
 const expression_range_exclusive$395 = (
@@ -127043,7 +127043,7 @@ const expression_range_inclusive_legacy$394 = (
 			input.end === undefined
 				? missing('expression.range.inclusive.legacy.end')
 				: expression_range_inclusive_legacy$394_end(input.end),
-		operator: 50
+		operator: 51
 	});
 };
 const expression_reference$376 = (
@@ -127105,7 +127105,7 @@ const expression_unary_negation$264 = (
 ): ReturnType<typeof b.unaryExpression> => {
 	const unroutedSlot = unroutedIn(input, ['argument']);
 	if (unroutedSlot !== undefined) return unrouted('expression.unary.negation', unroutedSlot);
-	return b.unaryExpression({ argument: expression_unary_negation$264_argument(input.argument), operator: 77 });
+	return b.unaryExpression({ argument: expression_unary_negation$264_argument(input.argument), operator: 78 });
 };
 const expression_unary_not$264 = (
 	input: ArmInput<PathInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
@@ -127956,7 +127956,7 @@ const pattern_expression_range_exclusive$423 = (
 			input.end === undefined
 				? missing('pattern.expression.range.exclusive.end')
 				: pattern_expression_range_exclusive$423_end(input.end),
-		operator: 102
+		operator: 103
 	});
 };
 const pattern_expression_range_exclusive$424 = (
@@ -127976,7 +127976,7 @@ const pattern_expression_range_exclusive$424 = (
 			input.end === undefined
 				? missing('pattern.expression.range.exclusive.end')
 				: pattern_expression_range_exclusive$424_end(input.end),
-		operator: 102
+		operator: 103
 	});
 };
 const pattern_expression_range_exclusive$425 = (
@@ -128046,7 +128046,7 @@ const pattern_expression_range_inclusive_legacy$424 = (
 			input.end === undefined
 				? missing('pattern.expression.range.inclusive.legacy.end')
 				: pattern_expression_range_inclusive_legacy$424_end(input.end),
-		operator: 50
+		operator: 51
 	});
 };
 const pattern_expression_reference$323 = (
@@ -128478,11 +128478,6 @@ const type_expression_unit$241 = (input: PathInput<RustMap, 'type.expression.uni
 	if (unroutedSlot !== undefined) return unrouted('type.expression.unit', unroutedSlot);
 	return 241;
 };
-const type_primitive$60 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
-	return 60;
-};
 const type_primitive$61 = (input: PathInput<RustMap, 'type.primitive'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
@@ -128563,55 +128558,55 @@ const type_primitive$76 = (input: PathInput<RustMap, 'type.primitive'>) => {
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 76;
 };
-const type_primitive_boolean$74 = (input: PathInput<RustMap, 'type.primitive.boolean', 'boolean'>) => {
+const type_primitive$77 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 77;
+};
+const type_primitive_boolean$75 = (input: PathInput<RustMap, 'type.primitive.boolean', 'boolean'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.boolean', unroutedSlot);
-	return 74;
+	return 75;
 };
-const type_primitive_character$76 = (
+const type_primitive_character$77 = (
 	input: PathInput<RustMap, 'type.primitive.character', 'character' | 'primitive.character'>
 ) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.character', unroutedSlot);
-	return 76;
+	return 77;
 };
-const type_primitive_floating_float32$72 = (
+const type_primitive_floating_float32$73 = (
 	input: PathInput<RustMap, 'type.primitive.floating.float32', 'float32'>
 ) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float32', unroutedSlot);
-	return 72;
+	return 73;
 };
-const type_primitive_floating_float64$73 = (
+const type_primitive_floating_float64$74 = (
 	input: PathInput<RustMap, 'type.primitive.floating.float64', 'float64'>
 ) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float64', unroutedSlot);
-	return 73;
-};
-const type_primitive_integral_int128$68 = (input: PathInput<RustMap, 'type.primitive.integral.int128', 'int128'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int128', unroutedSlot);
-	return 68;
+	return 74;
 };
 const type_primitive_integral_int128$69 = (input: PathInput<RustMap, 'type.primitive.integral.int128', 'int128'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int128', unroutedSlot);
 	return 69;
 };
-const type_primitive_integral_int16$62 = (input: PathInput<RustMap, 'type.primitive.integral.int16', 'int16'>) => {
+const type_primitive_integral_int128$70 = (input: PathInput<RustMap, 'type.primitive.integral.int128', 'int128'>) => {
 	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int16', unroutedSlot);
-	return 62;
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int128', unroutedSlot);
+	return 70;
 };
 const type_primitive_integral_int16$63 = (input: PathInput<RustMap, 'type.primitive.integral.int16', 'int16'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int16', unroutedSlot);
 	return 63;
 };
-const type_primitive_integral_int32$64 = (input: PathInput<RustMap, 'type.primitive.integral.int32', 'int32'>) => {
+const type_primitive_integral_int16$64 = (input: PathInput<RustMap, 'type.primitive.integral.int16', 'int16'>) => {
 	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int32', unroutedSlot);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int16', unroutedSlot);
 	return 64;
 };
 const type_primitive_integral_int32$65 = (input: PathInput<RustMap, 'type.primitive.integral.int32', 'int32'>) => {
@@ -128619,9 +128614,9 @@ const type_primitive_integral_int32$65 = (input: PathInput<RustMap, 'type.primit
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int32', unroutedSlot);
 	return 65;
 };
-const type_primitive_integral_int64$66 = (input: PathInput<RustMap, 'type.primitive.integral.int64', 'int64'>) => {
+const type_primitive_integral_int32$66 = (input: PathInput<RustMap, 'type.primitive.integral.int32', 'int32'>) => {
 	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int64', unroutedSlot);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int32', unroutedSlot);
 	return 66;
 };
 const type_primitive_integral_int64$67 = (input: PathInput<RustMap, 'type.primitive.integral.int64', 'int64'>) => {
@@ -128629,37 +128624,42 @@ const type_primitive_integral_int64$67 = (input: PathInput<RustMap, 'type.primit
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int64', unroutedSlot);
 	return 67;
 };
-const type_primitive_integral_int8$60 = (input: PathInput<RustMap, 'type.primitive.integral.int8', 'int8'>) => {
+const type_primitive_integral_int64$68 = (input: PathInput<RustMap, 'type.primitive.integral.int64', 'int64'>) => {
 	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int8', unroutedSlot);
-	return 60;
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int64', unroutedSlot);
+	return 68;
 };
 const type_primitive_integral_int8$61 = (input: PathInput<RustMap, 'type.primitive.integral.int8', 'int8'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int8', unroutedSlot);
 	return 61;
 };
-const type_primitive_integral_size$70 = (input: PathInput<RustMap, 'type.primitive.integral.size', 'size'>) => {
+const type_primitive_integral_int8$62 = (input: PathInput<RustMap, 'type.primitive.integral.int8', 'int8'>) => {
 	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.size', unroutedSlot);
-	return 70;
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int8', unroutedSlot);
+	return 62;
 };
 const type_primitive_integral_size$71 = (input: PathInput<RustMap, 'type.primitive.integral.size', 'size'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.size', unroutedSlot);
 	return 71;
 };
+const type_primitive_integral_size$72 = (input: PathInput<RustMap, 'type.primitive.integral.size', 'size'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.size', unroutedSlot);
+	return 72;
+};
 const type_primitive_never$251 = (input: PathInput<RustMap, 'type.primitive.never', 'never'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.never', unroutedSlot);
 	return 251;
 };
-const type_primitive_string$75 = (
+const type_primitive_string$76 = (
 	input: PathInput<RustMap, 'type.primitive.string', 'primitive.string' | 'string'>
 ) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.string', unroutedSlot);
-	return 75;
+	return 76;
 };
 const type_qualified$236 = (
 	input: ArmInput<PathInput<RustMap, 'type.qualified'>, type_qualified$Slots>
@@ -129727,72 +129727,72 @@ const type_expression_unit = (input: PathInput<RustMap, 'type.expression.unit'>)
 	return type_expression_unit$241(input);
 };
 const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {
-	if (input === 'u8') return type_primitive$60(input);
-	if (input === 'i8') return type_primitive$61(input);
-	if (input === 'u16') return type_primitive$62(input);
-	if (input === 'i16') return type_primitive$63(input);
-	if (input === 'u32') return type_primitive$64(input);
-	if (input === 'i32') return type_primitive$65(input);
-	if (input === 'u64') return type_primitive$66(input);
-	if (input === 'i64') return type_primitive$67(input);
-	if (input === 'u128') return type_primitive$68(input);
-	if (input === 'i128') return type_primitive$69(input);
-	if (input === 'isize') return type_primitive$70(input);
-	if (input === 'usize') return type_primitive$71(input);
-	if (input === 'f32') return type_primitive$72(input);
-	if (input === 'f64') return type_primitive$73(input);
-	if (input === 'bool') return type_primitive$74(input);
-	if (input === 'str') return type_primitive$75(input);
-	if (input === 'char') return type_primitive$76(input);
+	if (input === 'u8') return type_primitive$61(input);
+	if (input === 'i8') return type_primitive$62(input);
+	if (input === 'u16') return type_primitive$63(input);
+	if (input === 'i16') return type_primitive$64(input);
+	if (input === 'u32') return type_primitive$65(input);
+	if (input === 'i32') return type_primitive$66(input);
+	if (input === 'u64') return type_primitive$67(input);
+	if (input === 'i64') return type_primitive$68(input);
+	if (input === 'u128') return type_primitive$69(input);
+	if (input === 'i128') return type_primitive$70(input);
+	if (input === 'isize') return type_primitive$71(input);
+	if (input === 'usize') return type_primitive$72(input);
+	if (input === 'f32') return type_primitive$73(input);
+	if (input === 'f64') return type_primitive$74(input);
+	if (input === 'bool') return type_primitive$75(input);
+	if (input === 'str') return type_primitive$76(input);
+	if (input === 'char') return type_primitive$77(input);
 	throw noFormBuildsError('rust', 'type.primitive', input, []);
 };
 const type_primitive_boolean = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
-	return type_primitive_boolean$74(input);
+	return type_primitive_boolean$75(input);
 };
 const type_primitive_character = (input: PathInput<RustMap, 'type.primitive.character'>) => {
-	return type_primitive_character$76(input);
+	return type_primitive_character$77(input);
 };
 const type_primitive_floating_float32 = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
-	return type_primitive_floating_float32$72(input);
+	return type_primitive_floating_float32$73(input);
 };
 const type_primitive_floating_float64 = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
-	return type_primitive_floating_float64$73(input);
+	return type_primitive_floating_float64$74(input);
 };
 const type_primitive_integral_int128 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
-	if (input === 'u128') return type_primitive_integral_int128$68(input);
-	if (input === 'i128') return type_primitive_integral_int128$69(input);
+	if (input === 'u128') return type_primitive_integral_int128$69(input);
+	if (input === 'i128') return type_primitive_integral_int128$70(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int128', input, []);
 };
 const type_primitive_integral_int16 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
-	if (input === 'u16') return type_primitive_integral_int16$62(input);
-	if (input === 'i16') return type_primitive_integral_int16$63(input);
+	if (input === 'u16') return type_primitive_integral_int16$63(input);
+	if (input === 'i16') return type_primitive_integral_int16$64(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int16', input, []);
 };
 const type_primitive_integral_int32 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
-	if (input === 'u32') return type_primitive_integral_int32$64(input);
-	if (input === 'i32') return type_primitive_integral_int32$65(input);
+	if (input === 'u32') return type_primitive_integral_int32$65(input);
+	if (input === 'i32') return type_primitive_integral_int32$66(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int32', input, []);
 };
 const type_primitive_integral_int64 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
-	if (input === 'u64') return type_primitive_integral_int64$66(input);
-	if (input === 'i64') return type_primitive_integral_int64$67(input);
+	if (input === 'u64') return type_primitive_integral_int64$67(input);
+	if (input === 'i64') return type_primitive_integral_int64$68(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int64', input, []);
 };
 const type_primitive_integral_int8 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
-	if (input === 'u8') return type_primitive_integral_int8$60(input);
-	if (input === 'i8') return type_primitive_integral_int8$61(input);
+	if (input === 'u8') return type_primitive_integral_int8$61(input);
+	if (input === 'i8') return type_primitive_integral_int8$62(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int8', input, []);
 };
 const type_primitive_integral_size = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
-	if (input === 'isize') return type_primitive_integral_size$70(input);
-	if (input === 'usize') return type_primitive_integral_size$71(input);
+	if (input === 'isize') return type_primitive_integral_size$71(input);
+	if (input === 'usize') return type_primitive_integral_size$72(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.size', input, []);
 };
 const type_primitive_never = (input: PathInput<RustMap, 'type.primitive.never'>) => {
 	return type_primitive_never$251(input);
 };
 const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'>) => {
-	return type_primitive_string$75(input);
+	return type_primitive_string$76(input);
 };
 const type_qualified = (input: ArmInput<PathInput<RustMap, 'type.qualified'>, type_qualified$Slots>) => {
 	return type_qualified$236(input);

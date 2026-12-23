@@ -2564,6 +2564,11 @@ describe('a selector no form of its owner holds', () => {
 			expect(routes.slots.get('qualified_x')?.find((r) => r.name === 'property')).toEqual({ route: 'kind', name: 'property', kind: 'super_x', path: undefined, spelled: true, list: false });
 		});
 
+		it('derives the member as a required slot that holds the word, never as a flag', async () => {
+			const input = await spelling('(qualified_x) @expression.member\n(qualified_x field: (super_x) @property)');
+			expect(derive([input]).slots.get('expression.member')?.get('property')).toMatchObject({ kinds: new Set(['text:super']), optional: false, multiple: false, scalar: true });
+		});
+
 		it('routes nothing for it where the path the kind reads as does not declare the member', async () => {
 			const routes = resolveRoutes(await spelling('(qualified_x) @expression.member\n(qualified_x field: (super_x) @property)', { 'expression.member': { object: false } }));
 			expect(routes.slots.get('qualified_x')?.find((r) => r.name === 'property')).toBeUndefined();

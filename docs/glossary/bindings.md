@@ -1260,6 +1260,10 @@ The kinds the typed reader produces for a node of `kind`: the kind, or its membe
 
 A kind `readKinds` produces for a claim, and whether the member's fixed text decided the claim's tests of its own text (`spelled`).
 
+### `packages/codegen/src/bindings/routes.ts::comparedText`
+
+The one text an `eq` predicate compares its capture with, or undefined for a predicate that compares two captures, takes several texts or uses another operator. A capture so compared always holds that text on the claim's nodes: `guaranteedBy` pins it where the capture is private (`_self`), and the typed portable module types a captured slot as it.
+
 ### `packages/codegen/src/bindings/routes.ts::comparesOwnText`
 
 Whether a predicate compares the claimed node's own text: an `eq` or `match` whose subject is the claimed node itself (`up` 0, no step down) and that compares it with one text. `readKinds` decides such a predicate on an enum member's fixed text, and the read test leaves it out where it did (`read-tests.ts::readTestOf`).
@@ -1270,7 +1274,7 @@ Whether a claim's tests of the node's own text admit `text`: each token equals i
 
 ### `packages/codegen/src/bindings/input.ts::slotModelOf`
 
-The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`, not hidden, not a clone), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than itself and the copies of a kind the fold has too, which the fold shows under its display as forms of that kind (`routes.ts::formsOf`), so a copy fold's source stays a concrete kind and a merge lists only the kinds it merges, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
+The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`, not hidden, not a clone), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than itself and the copies of a kind the fold has too, which the fold shows under its display as forms of that kind (`routes.ts::formsOf`), so such a copy's `shownAs` names its source though a merge gives both the merge's name, and a copy fold's source stays a concrete kind and a merge lists only the kinds it merges, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
 
 ### `packages/codegen/src/bindings/input.ts::renamedFromOf`
 
@@ -2231,7 +2235,7 @@ What `heldStepsDown` gives for a site it holds: `held`, one list of held steps p
 
 ### `packages/codegen/src/bindings/routes.ts::ReadGuards`
 
-The tests a read entry holds because it inherits another claim's route: a route to the items after a tested first item is only sound where that item's test holds. They are kept beside the entry's own claim, which flag planning reads without them.
+The tests a read entry holds because it inherits another claim's route: a route to the items after a tested first item is only sound where that item's test holds. They are kept beside the entry's own claim, and a modifier is tested without them, whether its own node or its container spells it: `@staticmethod @override def f()` sets `override` though its first parameter is no `self`.
 
 ### `packages/codegen/src/bindings/routes.ts::guardedOf`
 

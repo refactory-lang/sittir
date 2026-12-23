@@ -33,7 +33,7 @@ describe.each(storages)('a word is checked where its text becomes a leaf (%s sto
 		expect(() => ts.build.importSpecifierName({ name: 'class' } as never)).toThrow("ImportSpecifierName.name: 'class' is a reserved word");
 		expect(() => ts.build.importSpecifierName({ name: { $type: ts.kinds.Identifier, text: 'class' } } as never)).toThrow("ImportSpecifierName.name: 'class' is a reserved word");
 		expect(() => ts.build.throwStatement('for' as never)).toThrow("ThrowStatement.expression: 'for' is a reserved word");
-		expect(() => ts.build.qualifiedIdentifier({ qualifier: 'a', name: 'for' } as never)).toThrow("QualifiedIdentifier.name: 'for' is a reserved word");
+		expect(() => ts.build.qualifiedIdentifier({ qualifier: 'for', name: 'a' } as never)).toThrow("QualifiedIdentifier.qualifier: 'for' is a reserved word");
 		expect(() => ts.build.variableDeclaratorPlain({ name: 'for' } as never)).toThrow("VariableDeclaratorPlain.name: 'for' is a reserved word");
 	});
 
@@ -55,6 +55,7 @@ describe.each(storages)('a word is checked where its text becomes a leaf (%s sto
 		expect(ts.build.exportSpecifier({ name: 'class', alias: 'enum' }).$render!()).toBe('class as enum');
 		expect(ts.build.exportSpecifiers('a', 'class').$render!()).toBe('a, class');
 		expect(ts.build.memberExpression({ object: 'a', operator: '.', property: 'class' } as never).$render!()).toBe('a.class');
+		expect(ts.build.qualifiedIdentifier({ qualifier: 'a', name: 'for' } as never).$render!()).toBe('a.for');
 		expect(ts.build.throwStatement(true as never).$render!()).toBe('throw true;');
 	});
 });

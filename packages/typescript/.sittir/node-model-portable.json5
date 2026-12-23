@@ -1,6 +1,42 @@
 {
   "grammar": "typescript",
   "kinds": {
+    "_import_alias_nested_identifier": {
+      "vocab": "identifier.qualified",
+      "read": [
+        {
+          "vocab": "identifier.qualified",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "qualifier",
+          "route": "slot",
+          "slot": "qualifier",
+          "path": [
+            {
+              "owner": "_import_alias_nested_identifier",
+              "slot": "qualifier"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "_import_alias_nested_identifier",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
+    },
     "_lhs_expression": {
       "container": {
         "slot": "content",
@@ -16912,7 +16948,7 @@
       {
         "depth": 2,
         "paths": 76,
-        "kinds": 110,
+        "kinds": 111,
         "refinements": 3
       },
       {

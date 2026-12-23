@@ -24,6 +24,7 @@ export type { Asynchronous } from './asynchronous/index.ts';
 export type { AttributeArguments } from './attributes/attribute-arguments/index.ts';
 export type { AttributedTypes } from './attributed-types/index.ts';
 export type { Attributes } from './attributes/index.ts';
+export type { AutoAccessors } from './methods/accessors/auto-accessors/index.ts';
 export type { BareTraitObjects } from './type-annotations/systems-types/bare-trait-objects/index.ts';
 export type { BareTuples } from './tuples/bare-tuples/index.ts';
 export type { BigIntegerRadixes } from './arbitrary-precision-integers/big-integer-radixes/index.ts';
