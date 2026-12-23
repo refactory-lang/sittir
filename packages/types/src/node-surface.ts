@@ -623,8 +623,14 @@ type KeyRefusals<V, Shapes, Path extends string> = [Shapes] extends [never]
 type KeyText<K> = K extends string | number ? `${K}` : '[symbol]';
 
 type FieldRefusals<V, Shapes, Signed extends boolean, Depth extends readonly 0[], Path extends string> = {
-	[K in keyof V]-?: K extends '$type' ? never : Refusals<V[K], FieldOf<Shapes, K>, Signed, Depth, Step<Path, KeyText<K>>>;
+	[K in keyof V]-?: K extends '$type' ? never : Refusals<V extends { readonly $type: unknown } ? UntakenText<V[K], Shapes, K> : V[K], FieldOf<Shapes, K>, Signed, Depth, Step<Path, KeyText<K>>>;
 }[keyof V];
+
+type UntakenText<V, Shapes, K> = V extends string
+	? true extends (Shapes extends unknown ? (K extends keyof Shapes ? (V extends ShadowedAt<Shapes[K]> ? false : true) : false) : never)
+		? never
+		: V
+	: V;
 
 type FieldOf<C, K> = C extends unknown ? (K extends keyof C ? Exclude<C[K], undefined> : never) : never;
 

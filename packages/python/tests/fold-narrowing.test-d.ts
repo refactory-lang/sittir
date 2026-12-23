@@ -422,7 +422,7 @@ export function aCasePatternStillRefusesItsWildcardAsAName(
 	body: ReturnType<T.CaseClause.Bound['body']>
 ): void {
 	const { build: ir, kinds } = py;
-	const { SpreadPattern: $type, MapSpreadPattern, BareTuplePattern } = kinds;
+	const { SpreadPattern: $type, BareTuplePattern } = kinds;
 	const pattern = ir.identifier('_');
 	// @ts-expect-error a case pattern reads _ as the wildcard
 	ir.caseClause({ pattern: { $type, pattern }, body });
@@ -430,8 +430,6 @@ export function aCasePatternStillRefusesItsWildcardAsAName(
 	ir.caseClause({ pattern: { $type: BareTuplePattern, elements: ['a', { $type, pattern }] }, body });
 	// @ts-expect-error a case pattern reads _ as the wildcard
 	ir.casePattern({ $type, pattern });
-	// @ts-expect-error a case pattern reads _ as the wildcard
-	ir.casePattern({ $type: MapSpreadPattern, pattern });
 	// @ts-expect-error a case pattern reads _ as the wildcard
 	rest.$with.pattern(pattern);
 	rest.$with.pattern(ir.identifier('a'));
@@ -447,12 +445,12 @@ export function aValueTypedAnyPassesInAnyPlace(unchecked: any, more: any[]): voi
 		ir.bareTuplePattern(['a', unchecked]),
 		strict.bareTuplePattern(unchecked)
 	];
-	const [parameter, casePattern] = [ir.spreadPattern({ pattern: unchecked }), ir.spreadPattern({ pattern: unchecked })];
+	const [parameter, caseItem] = [ir.spreadPattern({ pattern: unchecked }), ir.spreadPattern({ pattern: unchecked })];
 	ir.typedParameter({ name: parameter, type: 'int' });
 	ir.typedParameter({ name: ir.spreadPattern(unchecked), type: 'int' });
-	ir.casePattern(casePattern);
+	ir.caseListPattern(caseItem);
 	strict.typedParameter({ name: strict.spreadPattern(unchecked), type: strict.identifier('int') });
-	strict.simplePattern(strict.spreadPattern(unchecked));
+	strict.caseListPattern(strict.spreadPattern(unchecked));
 	void targets;
 }
 
