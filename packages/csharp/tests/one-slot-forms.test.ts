@@ -23,11 +23,11 @@ describe.each(engines)('a form that leaves one slot takes its value ($nodeStorag
 	const untyped = build as unknown as Record<string, Builder>;
 
 	it('takes the operand of an operator form', () => {
-		expect(text(build.prefixUnaryExpression.bang('x'))).toBe('! x');
-		expect(text(build.prefixUnaryExpression.bang(build.identifier('x')))).toBe('! x');
-		expect(text(build.postfixUnaryExpression.plusPlus('x'))).toBe('x ++');
-		expect(text(build.checkedExpression.checked('x'))).toBe('checked ( x )');
-		expect(text(strict.build.prefixUnaryExpression.bang(strict.build.identifier('x')))).toBe('! x');
+		expect(text(build.prefixUnaryExpression.bang('x'))).toBe('!x');
+		expect(text(build.prefixUnaryExpression.bang(build.identifier('x')))).toBe('!x');
+		expect(text(build.postfixUnaryExpression.plusPlus('x'))).toBe('x++');
+		expect(text(build.checkedExpression.checked('x'))).toBe('checked(x)');
+		expect(text(strict.build.prefixUnaryExpression.bang(strict.build.identifier('x')))).toBe('!x');
 	});
 
 	it('takes the operand of a declared form, as text too', () => {
@@ -37,19 +37,19 @@ describe.each(engines)('a form that leaves one slot takes its value ($nodeStorag
 	});
 
 	it('still takes the config where the builders take loose input, as a kind with one slot does', () => {
-		expect(text(build.prefixUnaryExpression.bang({ expression: 'x' }))).toBe('! x');
+		expect(text(build.prefixUnaryExpression.bang({ expression: 'x' }))).toBe('!x');
 		expect(text(build.ordering.ascending({ expression: 'x' }))).toBe('x ascending');
 		expect(text(build.awaitExpression({ expression: 'x' }))).toBe('await x');
 	});
 
 	it('reads a tagged config as the value, of the form\'s own kind too', () => {
-		expect(text(build.prefixUnaryExpression.bang({ $type: kinds.PrefixUnaryExpression, operator: '-', expression: 'x' }))).toBe('! - x');
+		expect(text(build.prefixUnaryExpression.bang({ $type: kinds.PrefixUnaryExpression, operator: '-', expression: 'x' }))).toBe('!-x');
 		expect(text(build.ordering.ascending({ $type: kinds.AwaitExpression, expression: 'x' }))).toBe('await x ascending');
 	});
 
 	it('leaves out an optional slot', () => {
-		expect(text(build.gotoStatement.default())).toBe('goto default ;');
-		expect(text(build.gotoStatement.case('x'))).toBe('goto case x ;');
+		expect(text(build.gotoStatement.default())).toBe('goto default;');
+		expect(text(build.gotoStatement.case('x'))).toBe('goto case x;');
 	});
 
 	it('takes the items of a list slot, one array of them, or none', () => {
@@ -81,23 +81,23 @@ describe.each(engines)('a form that leaves one slot takes its value ($nodeStorag
 		const node = strict.build.block(statement);
 		expect(text(strict.build.checkedStatement.checked(node))).toBe('checked { break; }');
 		expect(text(strict.build.checkedStatement.checked(statement, statement))).toBe('checked { break; break; }');
-		expect(text(strict.build.checkedStatement.checked())).toBe('checked { }');
+		expect(text(strict.build.checkedStatement.checked())).toBe('checked {}');
 	});
 
 	it('takes the arguments of a constructor initializer', () => {
 		const [a, b] = [build.argument({ content: 'a' }), build.argument({ content: 'b' })];
-		expect(text(build.constructorInitializer.base(a, b))).toBe(': base ( a , b )');
-		expect(text(build.constructorInitializer.this())).toBe(': this ( )');
+		expect(text(build.constructorInitializer.base(a, b))).toBe(': base (a, b)');
+		expect(text(build.constructorInitializer.this())).toBe(': this ()');
 	});
 
 	it('takes the value through a parent that seats the form', () => {
-		expect(text(build.constantPattern.prefixUnaryExpression.dash('1'))).toBe('- 1');
+		expect(text(build.constantPattern.prefixUnaryExpression.dash('1'))).toBe('-1');
 		expect(text(build.globalStatement.checked.checked(kinds.BreakStatement))).toBe('checked { break; }');
 	});
 
 	it('writes the form again through a setter', () => {
 		expect(text(build.ordering.ascending('x').$with.expression(build.identifier('y')))).toBe('y ascending');
-		expect(text(build.prefixUnaryExpression.bang('x').$with.expression(build.identifier('y')))).toBe('! y');
+		expect(text(build.prefixUnaryExpression.bang('x').$with.expression(build.identifier('y')))).toBe('!y');
 	});
 
 	it.runIf(verifyStructure === 'runtime')('refuses on a strict engine the config its types refuse, as a kind with one slot does', () => {
