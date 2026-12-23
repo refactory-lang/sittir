@@ -16,6 +16,8 @@
 
 ## API rows for review
 
+The Phase 1 rows are worked out, with examples, in [the calls, by example](../specs/2026-12-22-project-phase1-calls.md). Where that page differs from the table, the page is the newer proposal.
+
 | Phase | Proposed calls | Contract to exercise |
 | --- | --- | --- |
 | 1 | `engine.openProject({ directory? })` | One disposable project in the engine. The directory is optional. Keep `engine.project(node)` for projection. |
