@@ -468,7 +468,10 @@ export const structure: StructureTable = Object.freeze({
 			['_prefix', 'prefix'],
 			['_content', 'content']
 		],
-		single: [['_content', 'FloatLiteralArm4Arm1.content']],
+		single: [
+			['_prefix', 'FloatLiteralArm4Arm1.prefix'],
+			['_content', 'FloatLiteralArm4Arm1.content']
+		],
 		texts: [['_prefix', 'FloatLiteralArm4Arm1.prefix', ['x', 'X']]],
 		config: ['prefix', 'content']
 	},
@@ -478,7 +481,10 @@ export const structure: StructureTable = Object.freeze({
 			['_prefix', 'prefix'],
 			['_content', 'content']
 		],
-		single: [['_content', 'FloatLiteralArm4Arm2.content']],
+		single: [
+			['_prefix', 'FloatLiteralArm4Arm2.prefix'],
+			['_content', 'FloatLiteralArm4Arm2.content']
+		],
 		texts: [['_prefix', 'FloatLiteralArm4Arm2.prefix', ['x', 'X']]],
 		config: ['prefix', 'content']
 	},
@@ -488,7 +494,10 @@ export const structure: StructureTable = Object.freeze({
 			['_prefix', 'prefix'],
 			['_content', 'content']
 		],
-		single: [['_content', 'FloatLiteralArm4Arm3.content']],
+		single: [
+			['_prefix', 'FloatLiteralArm4Arm3.prefix'],
+			['_content', 'FloatLiteralArm4Arm3.content']
+		],
 		texts: [['_prefix', 'FloatLiteralArm4Arm3.prefix', ['x', 'X']]],
 		config: ['prefix', 'content']
 	},
@@ -603,6 +612,7 @@ export const structure: StructureTable = Object.freeze({
 	123: {
 		kind: 'rune_literal_escaped_char',
 		required: [['_content', 'content']],
+		single: [['_content', 'RuneLiteralEscapedChar.content']],
 		texts: [['_content', 'RuneLiteralEscapedChar.content', ['a', 'b', 'f', 'n', 'r', 't', 'v', '\\', "'", '"']]],
 		config: ['content']
 	},
@@ -1209,6 +1219,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_left', 'AssignmentStatement.left'],
+			['_operator', 'AssignmentStatement.operator'],
 			['_right', 'AssignmentStatement.right']
 		],
 		nodeOnly: [
@@ -1709,7 +1720,10 @@ export const structure: StructureTable = Object.freeze({
 			['_operator', 'operator'],
 			['_operand', 'operand']
 		],
-		single: [['_operand', 'UnaryExpression.operand']],
+		single: [
+			['_operator', 'UnaryExpression.operator'],
+			['_operand', 'UnaryExpression.operand']
+		],
 		nodeOnly: [['_operand', 'UnaryExpression.operand', 'a built Expression', [206]]],
 		kindIds: [['_operator', 'UnaryExpression.operator', [20, 28, 49, 50, 51, 52, 53]]],
 		config: ['operator', 'operand']
@@ -1723,6 +1737,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_left', 'BinaryExpression.left'],
+			['_operator', 'BinaryExpression.operator'],
 			['_right', 'BinaryExpression.right']
 		],
 		nodeOnly: [
@@ -2087,7 +2102,10 @@ export const structure: StructureTable = Object.freeze({
 			['_left', 'left'],
 			['_operator', 'operator']
 		],
-		single: [['_left', 'ReceiveStatementGroup.left']],
+		single: [
+			['_left', 'ReceiveStatementGroup.left'],
+			['_operator', 'ReceiveStatementGroup.operator']
+		],
 		nodeOnly: [['_left', 'ReceiveStatementGroup.left', 'a built ExpressionList', [154]]],
 		kindIds: [['_operator', 'ReceiveStatementGroup.operator', [12, 31]]],
 		hoisted: [['left', 'ReceiveStatementGroup.left', 'a built ExpressionList', [154, 206]]],

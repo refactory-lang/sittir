@@ -20,6 +20,7 @@ const PAIR = 14;
 const HOLDER = 15;
 const TREE = 16;
 const ROOT = 17;
+const MODIFIED = 18;
 
 const membership: KindMembership = { isMember: (kind, type) => kind === type, membersOf: (kind) => [kind] };
 
@@ -45,6 +46,12 @@ const table: StructureTable = {
 	[TREE]: { kind: 'tree', narrowings: [['_tree_root', [['items', [PAIR, DOTTED, WORD], true, [[PAIR, ['_pair_inner']], [DOTTED, ['_dotted_name_key']]]]]]] },
 	[ROOT]: { kind: 'root', folds: [['_tree', 'Root.tree', TREE, ['_tree_root']]] },
 	[SLICE]: { kind: 'slice', arms: [[[['_start', 'start'], ['_end', 'end']], []], [[['_start', 'start'], ['_end', 'end'], ['_capacity', 'capacity']], ['_end', '_capacity']]] },
+	[MODIFIED]: {
+		kind: 'modified',
+		booleans: [['_flags', 'Modified.flags']],
+		kindIds: [['_modifiers', 'Modified.modifiers', [SEMI, NEWLINE]]],
+		texts: [['_prefixes', 'Modified.prefixes', ['0x', '0X']]]
+	},
 	[LITERAL]: {
 		kind: 'literal',
 		booleans: [['_signed', 'Literal.signed']],
@@ -200,6 +207,15 @@ describe('verifyStructure', () => {
 		expect(() => verify(built(LITERAL, { _prefix: '0X' }))).not.toThrow();
 		expect(() => verify(built(LITERAL, { _prefix: '0b' }))).toThrow("Literal.prefix: takes one of '0x' / '0X', not the string '0b'");
 		expect(() => verify(built(LITERAL, { _prefix: () => '0x' }))).toThrow("Literal.prefix: takes one of '0x' / '0X', not a function");
+	});
+
+	it('holds each item of a list in a scalar slot to the slot, and names the one that does not', () => {
+		expect(() => verify(built(MODIFIED, { _modifiers: [SEMI, NEWLINE], _prefixes: ['0x', '0X'], _flags: [true, false] }))).not.toThrow();
+		expect(() => verify(built(MODIFIED, { _modifiers: [], _prefixes: [undefined] }))).not.toThrow();
+		expect(() => verify(built(MODIFIED, { _modifiers: [SEMI, OTHER] }))).toThrow('Modified.modifiers: takes a kind id of 6 / 7, not kind id 4 at index 1');
+		expect(() => verify(built(MODIFIED, { _prefixes: ['0b'] }))).toThrow("Modified.prefixes: takes one of '0x' / '0X', not the string '0b' at index 0");
+		expect(() => verify(built(MODIFIED, { _flags: [true, 1] }))).toThrow('Modified.flags: takes a boolean, not kind id 1 at index 1');
+		expect(() => verify(built(MODIFIED, { _modifiers: [';'] }))).toThrow('Modified.modifiers: a strict factory takes a built node, not a string');
 	});
 
 	it('checks the built nodes a node holds, at any depth', () => {

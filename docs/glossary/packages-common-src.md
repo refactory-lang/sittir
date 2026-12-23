@@ -1565,7 +1565,7 @@ A render handle whose text and save are the wrapped render's, written through `w
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
-One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
+One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`, which holds each item of a list to the slot and names the index of one that fails; a single-valued one has a `single` row too, so a list there is refused as a list), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
 
 ### `packages/common/src/engine-scope.ts::dispatched`
 

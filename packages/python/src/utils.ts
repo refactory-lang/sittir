@@ -665,6 +665,7 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_integer', 'FloatPoint.integer'],
 			['_fraction', 'FloatPoint.fraction'],
+			['_exponent_sign', 'FloatPoint.exponentSign'],
 			['_exponent', 'FloatPoint.exponent'],
 			['_imaginary', 'FloatPoint.imaginary']
 		],
@@ -681,6 +682,7 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_integer', 'FloatLeadingPoint.integer'],
 			['_fraction', 'FloatLeadingPoint.fraction'],
+			['_exponent_sign', 'FloatLeadingPoint.exponentSign'],
 			['_exponent', 'FloatLeadingPoint.exponent'],
 			['_imaginary', 'FloatLeadingPoint.imaginary']
 		],
@@ -699,6 +701,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_integer', 'FloatScientific.integer'],
+			['_exponent_sign', 'FloatScientific.exponentSign'],
 			['_exponent', 'FloatScientific.exponent'],
 			['_imaginary', 'FloatScientific.imaginary']
 		],
@@ -753,6 +756,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	124: {
 		kind: 'string_start',
+		single: [['_prefix', 'StringStart.prefix']],
 		texts: [
 			[
 				'_prefix',
@@ -1117,6 +1121,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'body']
 		],
 		single: [
+			['_async', 'ForStatement.async'],
 			['_target', 'ForStatement.target'],
 			['_iterable', 'ForStatement.iterable'],
 			['_body', 'ForStatement.body'],
@@ -1180,6 +1185,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'except_clause',
 		required: [['_body', 'body']],
 		single: [
+			['_group', 'ExceptClause.group'],
 			['_exception', 'ExceptClause.exception'],
 			['_body', 'ExceptClause.body']
 		],
@@ -1205,6 +1211,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'body']
 		],
 		single: [
+			['_async', 'WithStatement.async'],
 			['_resources', 'WithStatement.resources'],
 			['_body', 'WithStatement.body']
 		],
@@ -1234,6 +1241,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'body']
 		],
 		single: [
+			['_async', 'FunctionDefinition.async'],
 			['_name', 'FunctionDefinition.name'],
 			['_type_parameters', 'FunctionDefinition.typeParameters'],
 			['_parameters', 'FunctionDefinition.parameters'],
@@ -1599,7 +1607,9 @@ export const structure: StructureTable = Object.freeze({
 			['_imaginary', 'imaginary']
 		],
 		single: [
+			['_sign', 'ComplexPattern.sign'],
 			['_real', 'ComplexPattern.real'],
+			['_operator', 'ComplexPattern.operator'],
 			['_imaginary', 'ComplexPattern.imaginary']
 		],
 		nodeOnly: [
@@ -1747,6 +1757,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_left', 'BooleanOperator.left'],
+			['_operator', 'BooleanOperator.operator'],
 			['_right', 'BooleanOperator.right']
 		],
 		nodeOnly: [
@@ -1771,6 +1782,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_left', 'BinaryOperator.left'],
+			['_operator', 'BinaryOperator.operator'],
 			['_right', 'BinaryOperator.right']
 		],
 		nodeOnly: [
@@ -1790,7 +1802,10 @@ export const structure: StructureTable = Object.freeze({
 			['_operator', 'operator'],
 			['_argument', 'argument']
 		],
-		single: [['_argument', 'UnaryOperator.argument']],
+		single: [
+			['_operator', 'UnaryOperator.operator'],
+			['_argument', 'UnaryOperator.argument']
+		],
 		nodeOnly: [['_argument', 'UnaryOperator.argument', 'a built PrimaryExpression', [211]]],
 		kindIds: [['_operator', 'UnaryOperator.operator', [48, 49, 59]]],
 		folds: [['_argument', 'unary_operator.argument', 206, ['list_splat_pattern']]],
@@ -1834,6 +1849,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_left', 'AugmentedAssignment.left'],
+			['_operator', 'AugmentedAssignment.operator'],
 			['_right', 'AugmentedAssignment.right']
 		],
 		nodeOnly: [
@@ -2257,7 +2273,10 @@ export const structure: StructureTable = Object.freeze({
 	249: {
 		kind: 'for_in_clause',
 		required: [['_target', 'target']],
-		single: [['_target', 'ForInClause.target']],
+		single: [
+			['_async', 'ForInClause.async'],
+			['_target', 'ForInClause.target']
+		],
 		nonEmpty: [['_iterables', 'for_in_clause.iterables']],
 		nodeOnly: [
 			['_target', 'ForInClause.target', 'a built Pattern / BareTuplePattern', [201, 223]],
@@ -2354,6 +2373,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_expression', 'expression']],
 		single: [
 			['_expression', 'Interpolation.expression'],
+			['_debug', 'Interpolation.debug'],
 			['_type_conversion', 'Interpolation.typeConversion'],
 			['_format_specifier', 'Interpolation.formatSpecifier']
 		],
@@ -2766,6 +2786,7 @@ export const structure: StructureTable = Object.freeze({
 	311: {
 		kind: 'suite_empty',
 		required: [['_newline', 'newline']],
+		single: [['_newline', 'SuiteEmpty.newline']],
 		kindIds: [['_newline', 'SuiteEmpty.newline', [121]]],
 		config: ['newline']
 	},
@@ -2775,7 +2796,10 @@ export const structure: StructureTable = Object.freeze({
 			['_operators', 'operators'],
 			['_primary_expression', 'primaryExpression']
 		],
-		single: [['_primary_expression', 'ComparisonOperatorComparator.primaryExpression']],
+		single: [
+			['_operators', 'ComparisonOperatorComparator.operators'],
+			['_primary_expression', 'ComparisonOperatorComparator.primaryExpression']
+		],
 		nodeOnly: [
 			['_primary_expression', 'ComparisonOperatorComparator.primaryExpression', 'a built PrimaryExpression', [211]]
 		],
@@ -2831,6 +2855,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'body']
 		],
 		single: [
+			['_async', 'ConstructorDeclaration.async'],
 			['_type_parameters', 'ConstructorDeclaration.typeParameters'],
 			['_parameters', 'ConstructorDeclaration.parameters'],
 			['_return_type', 'ConstructorDeclaration.returnType'],
@@ -2918,6 +2943,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_expression', 'expression']],
 		single: [
 			['_expression', 'FormatExpression.expression'],
+			['_debug', 'FormatExpression.debug'],
 			['_type_conversion', 'FormatExpression.typeConversion'],
 			['_format_specifier', 'FormatExpression.formatSpecifier']
 		],
@@ -2947,6 +2973,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'body']
 		],
 		single: [
+			['_async', 'MethodDeclaration.async'],
 			['_name', 'MethodDeclaration.name'],
 			['_type_parameters', 'MethodDeclaration.typeParameters'],
 			['_parameters', 'MethodDeclaration.parameters'],

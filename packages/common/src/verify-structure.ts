@@ -213,7 +213,10 @@ function rejectNonNode(value: unknown, label: string, expected: string): unknown
 }
 
 function requireScalar(value: unknown, label: string, expected: string, holds: (value: unknown) => boolean): void {
-	if (value !== undefined && value !== null && !holds(value)) throw new Error(`${label}: takes ${expected}, not ${describeValue(value)}`);
+	const listed = Array.isArray(value);
+	(listed ? (value as readonly unknown[]) : [value]).forEach((item, i) => {
+		if (item !== undefined && item !== null && !holds(item)) throw new Error(`${label}: takes ${expected}, not ${describeValue(item)}${listed ? ` at index ${i}` : ''}`);
+	});
 }
 
 function describeValue(value: unknown): string {
