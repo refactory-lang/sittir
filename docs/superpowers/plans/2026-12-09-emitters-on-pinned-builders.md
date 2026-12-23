@@ -524,14 +524,14 @@ The recipe, on `@sittir/rust`'s pinned builders, for:
 
 Each spelling test compares tokens, comments, inner attributes and blank lines. Line breaks follow the renderer's defaults (Task 4, Layout), so the `.rs` files may change, and this task's gate then includes the regeneration and the native builds.
 
-**Waits for the pin bump that takes the first vocabulary PR, and Tasks 19 and 20 with it** (brainstorm, 2026-12-23). A bump before that PR would follow the renames twice. At the pin `7a088b492` the builders refuse nothing in the five files, and 3,549 of 3,637 items come back equal. The other 88 are the same 11 in each grammar:
+**Waits for the pin bump that takes the first vocabulary PR, and Tasks 19 and 20 with it** (brainstorm, 2026-12-23). A bump before that PR would follow the renames twice. At the pin `7a088b492` the builders refuse nothing in the five files, and 3,549 of 3,637 items come back equal. The other 88 are the same 11 in each grammar, checked again on `master`'s builders the same day:
 
 | items | file | difference | closes with |
 |---|---|---|---|
-| 3 | `field_ids.rs`, `kind_ids.rs` | no space before a leading `::` (`use::sittir_core`) | the bump (Task 4, Step 3) |
-| 1 | `src/lib.rs` | `#![recursion_limit= "256"]` | rust's default for an attribute's `=`, if `master` still writes it so |
-| 1 | `kind_ids.rs` | the comment after `1 => "identifier",` | not known: the census attaches no comments |
-| 1 | `build.rs` | a blank line | not known, for the same reason |
+| 3 | `field_ids.rs`, `kind_ids.rs` | no space before a leading `::` (`use::sittir_core`) | the bump: `master` writes the space (Task 4, Step 3) |
+| 1 | `src/lib.rs` | `#![recursion_limit= "256"]` | rust's default for an attribute's `=`, still wrong on `master`: an API row in the PR of Tasks 21, 22b, 23 and 16 |
+| 1 | `kind_ids.rs` | the comment after `1 => "identifier",` | nothing: the builders write it, and the census attaches no comments |
+| 1 | `build.rs` | a blank line | nothing, for the same reason |
 | 4 | `build.rs`, `src/lib.rs` | line breaks in a parameter list, `unsafe { … }`, a method chain and `napi_engine!(…)` | layout, which may differ |
 | 1 | `src/lib.rs` | the body of `records_codec!{…}` on one line | Task 4, Step 4 |
 
