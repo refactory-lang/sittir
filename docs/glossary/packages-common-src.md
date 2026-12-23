@@ -671,7 +671,7 @@ What a slot item is the same item by across a rebuild: a unit by its kind id, a 
 
 ### `packages/common/src/node-data.ts::alignedItems`
 
-The new position of each unit a slot keeps, in time and memory linear in the two slots. It takes the two lists as identities: a unit's is its kind id, or `true` for a flag, a node's is any other value that names it, and `undefined` is an item nothing pairs with. Object storage names a node by its handle or itself (`itemIdentity`), arena storage by the address its cell holds (`Arena`'s `#identitiesAt`), so both storages move a unit's comments by one rule. The nodes both slots hold anchor the units: a unit is the unit of its kind at the same count in the run of units after its anchor (the last kept node before it, at that node's new place, or the slot's start). A node a slot holds more than once pairs with its places in order. A unit no run places pairs, in order, with a unit of its kind nothing placed, so two different units that swapped places both keep their sides. A node needs no alignment, since it frames itself with its own sides.
+The new position of each item a slot keeps, in time and memory linear in the two slots. It takes the two lists as identities: a unit's is its kind id, or `true` for a flag, a node's is any other value that names it, and `undefined` is an item nothing pairs with. Object storage names a node by its handle or itself (`itemIdentity`), arena storage by the address its cell holds (`Arena`'s `#identitiesAt`), so both storages move a unit's comments by one rule. The nodes both slots hold anchor the units: a unit is the unit of its kind at the same count in the run of units after its anchor (the last kept node before it, at that node's new place, or the slot's start). A node a slot holds more than once pairs with its places in order. A unit no run places pairs, in order, with a unit of its kind nothing placed, so two different units that swapped places both keep their sides. A kept node's new place is in the answer too: a caller that moves only units' comments leaves it out, since a node frames itself with its own sides, and `inOwnWrappers` puts the node back in its wrapper by it.
 
 Identical units align by order within a run: nothing tells two units of one kind apart, so removing or reordering identical units among themselves keeps their sides by position, not by the unit the caller meant. Removing the first of two commented `;` units keeps the first unit's comment on the `;` that remains. A draft knows which unit it moved and has no such limit (`KnownItems`).
 
@@ -810,11 +810,13 @@ The `Symbol.iterator` member of a list node: the iterator of the items it holds 
 
 ### `packages/common/src/utils.ts::listSlotWith`
 
-A list slot's `$with` setter. With no arguments it clears an optional slot or builds the empty list; one argument that is the list itself, a node of a kind the slot admits, a number that is the id of a stored kind the slot admits (`units`; such a kind has no node to hold, so its id is the value, while the id of a kind that needs a node is no complete value), or `undefined` is set as it is; anything else is the list's items and builds the list, each element built as `toElement` builds it.
+A list slot's `$with` setter. With no arguments it clears an optional slot or builds the empty list; one argument that is the list itself, a node of a kind the slot admits, a number that is the id of a stored kind the slot admits (`units`; such a kind has no node to hold, so its id is the value, while the id of a kind that needs a node is no complete value), or `undefined` is set as it is. Anything else is the list's items. The list the slot holds takes them through its own setter (`items` names it), so its comments, its delimiter and its unchanged items' wrappers stay, as they do in a draft; where the slot holds none, or another kind, the items build a list, each element built as `toElement` builds it.
+
+A list can hold one of its own kind: a block's only statement may be a block. Where the grammar admits that (`nests`, which the generator works out), one node of the list's kind is an item when the list the slot holds gives it (`nodeIdentity`) and the whole list otherwise.
 
 ### `packages/common/src/utils.ts::elementsWith`
 
-An elements slot's `$with` setter. Its elements are its arguments, or the one array in their place (`restItems`). An array among the elements is refused with a message naming both forms, since no element is an array. Each element is built as `toElement` builds it (a config group into its element, and bare content into the wrapper a list's items are) before the slot is set.
+An elements slot's `$with` setter. Its elements are its arguments, or the one array in their place (`restItems`). An array among the elements is refused with a message naming both forms, since no element is an array. In a list whose items are a wrapper, an element the list gave goes back in the wrapper it came out of (`inOwnWrappers`), so the comments beside it stay. Each other element is built as `toElement` builds it (a config group into its element, and bare content into a new wrapper) before the slot is set.
 
 ### `packages/common/src/utils.ts::seatWith`
 
@@ -1999,6 +2001,34 @@ The reads node data names records of, as native `render` and `renderToFile` take
 
 Native crosses the data when the render handle is first asked for text, which can be after the nodes' owner was released and its addresses handed out again, so this runs at that call and refuses each released node by its own view first. That check is what covers a node of a route with no read (`NO_READ_ROUTES`).
 
+### `packages/common/src/node-data.ts::nodeIdentity`
+
+What says that two values are the same item of one holder, whichever view each came through: a unit's kind id (or `true` for a flag), and for a node its place. In object storage that is the handle a read node names, which holds the number of its tree; in arena storage it is the address of the record or of the leaf's cell, and only in `arena`, since two engines' arenas give out the same addresses. A node of another arena, a node a builder just returned and a raw node are each only themselves. An edited node is not the node it came from, which sets it apart from `itemIdentity`: that one follows a node through a rebuild. `undefined` stands for a value that is no item, such as text.
+
+### `packages/common/src/node-data.ts::inOwnWrappers`
+
+The items a list is given, with each one the list gave put back in the wrapper it came out of. A list whose items stand in wrappers (`argument`, `type`, `decorator`) reads as their contents, while the comments and blank lines beside an item are on its wrapper, so a list built from the bare contents would lose them. `contents` is what the list reads as and `wrappers` what it holds, item by item; `read` gives both and is called only where one of the given items could be the list's own (`couldHold`).
+
+An item is the list's own when it is the same node (`nodeIdentity`), so one that only reads the same is new, and so is an edited one. Units have no identity and pair by `alignedItems`' rule: by their order among equals, beside the nodes around them. An item given twice takes its wrapper once. A wrapper given whole keeps its place, and its content given beside it is new.
+
+Most edits change, add or drop one item, so the two lists are first compared from both ends, view by view, and only a list put in another order, or items read through another view, has its identities worked out. Both ways give the same answer; where a unit was dropped the second way decides, since the first cannot tell which of two equal units went.
+
+### `packages/common/src/node-data.ts::couldHold`
+
+Whether `item` could be one of those `holder` gives, told without reading anything `holder` holds. A read node gives only nodes of its own span, so an item of a span outside it, or of none, is not one of its own. A built holder can give any node that is somewhere in a tree: one that was read, or one whose view has a holder. A node a builder just returned is in no tree. A unit always could be, and so could a node that says neither (a raw one, which knows no engine). A setter asks this first, so new items and a body taken from another function cost no read of what they replace.
+
+### `packages/common/src/node-data.ts::WrappedItems`
+
+A list as `inOwnWrappers` compares it: the wrappers it holds and, position by position, the content each reads as. An item the list holds bare is its own wrapper.
+
+### `packages/common/src/node-data.ts::arenaOf`
+
+The arena a node is in, built or read: a record's or a held leaf's from its own tree handle, a read leaf's from the tree its token names. `undefined` for a node in object storage and for one no arena holds.
+
+### `packages/common/src/node-data.ts::isSameItem`
+
+Whether two values are one item of a holder in `arena`, through whichever views they came (`nodeIdentity`). Two equal units are one item, since nothing tells them apart; two texts, and two values that are no item, are not.
+
 ### `packages/common/src/record-cell.ts::unpackedSite`
 
 The slot word and item a packed site holds, by mask and shift: the inverse of `packedSite`, for a site `keyName` splits off a key, a read's list of replaced ranges names, or a side record gives its record's own node (`decodeSideAtSite`).
@@ -2347,7 +2377,11 @@ The kind a refusal message names: a name as given, or an id resolved through the
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
-The `$with` setter of a hoisted slot. A whole wrapper (a value of the wrapper kind) replaces what the slot holds through `place`. Any other value sets through the existing wrapper's own slot, so the wrapper's facts stay, and builds the chain only when the holder has none. The structure table admits each value first, and a refusal rethrows naming the three things the setter takes: the slot's items, its list node, or a wrapper on its chain.
+The `$with` setter of a hoisted slot. A whole wrapper (a value of the wrapper kind) replaces what the slot holds through `place`. The content the existing wrapper has (`isSameItem`) puts that wrapper back as it is, with its comments and its text. Any other value sets through the existing wrapper's own slot, so the wrapper's facts stay, and builds the chain only when the holder has none. A slot that holds a list of wrappers is given their contents, and each one it gave goes back in its own wrapper (`inOwnWrappers`). The structure table admits each value first, and a refusal rethrows naming the three things the setter takes: the slot's items, its list node, or a wrapper on its chain.
+
+A wrapper can hold one of its own kind: java's `if ((x))` has parentheses in parentheses, and a block's only statement may be a block. For the few slots where that can be (`nests`, which the generator works out), a node of the wrapper's kind is an item when the existing wrapper gives it, and a whole wrapper otherwise. A node outside the span of the slot's holder is not one of its items, so a body taken from another function is placed without a look at the old one (`couldHold`).
+
+A list the wrapper holds in a slot that takes other kinds as well (`list.forms`) is set through that list, because the wrapper's own setter takes only a whole value there.
 
 ### `packages/common/src/utils.ts::listElementsHop`
 
@@ -3126,7 +3160,7 @@ Reads a public name: through its wrappers to the content, as the ordinary access
 
 ### `packages/common/src/with-draft.ts::DraftEdit::set`
 
-Assigns a public name. The value is checked for its engine and shape at once. Wrappers the slot needs and does not have are made, and filling a slot clears the arms it excludes. An array sets the items of a list, in place of whatever other form the slot held. A list of the draft does the same, unless the slot takes that kind of list, which it then holds whole. A slot that never reads as a list refuses an array. `undefined` clears the outermost wrapper that may be absent, and is refused when none may.
+Assigns a public name. The value is checked for its engine and shape at once. Wrappers the slot needs and does not have are made, and filling a slot clears the arms it excludes. An array sets the items of a list, in place of whatever other form the slot held. A list of the draft does the same, unless the slot takes that kind of list, which it then holds whole. Items the list gave go back in the wrappers they came out of, by the rule of the setters (`inOwnWrappers`), and a wrapper assigned the content it has stays as it is, its text included, while the node around it still counts as changed. A slot that never reads as a list refuses an array. `undefined` clears the outermost wrapper that may be absent, and is refused when none may.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::side`
 

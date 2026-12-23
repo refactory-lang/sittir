@@ -2011,7 +2011,7 @@ export class Arena {
 		const aligned = alignedItems(this.#identitiesAt(from, place), this.#identitiesAt(to, place));
 		return sites.flatMap(([key, cell]) => {
 			const { word, item, side } = siteOfKey(key, this.format);
-			const at = aligned.get(item);
+			const at = this.#holdsUnit(from, place, item) ? aligned.get(item) : undefined;
 			return at === undefined ? [] : [[siteKey(word, at, side, this.format)!, cell] as const];
 		});
 	}

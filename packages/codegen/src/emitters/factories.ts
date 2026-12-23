@@ -1,5 +1,5 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
-import { isListKind, listViewTarget } from '../compiler/model/bare-text.ts';
+import { isListKind, itemsSlotOf, listViewTarget } from '../compiler/model/bare-text.ts';
 import type { StructureRow } from '@sittir/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
@@ -61,7 +61,7 @@ import { DraftKindTable } from './draft-kinds.ts';
 import { defaultFormOf, formDefinedProperties, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
 import { omittableWithDefault } from './refine-emit.ts';
 import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
-import { membershipKindsOf } from './membership.ts';
+import { listNests, membershipKindsOf } from './membership.ts';
 import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
 import { chainReadsAsList, chainWrapExpr, readThroughSlots, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
 import { splicedEnvelopeOf } from '../compiler/model/spliced-envelopes.ts';
@@ -2447,7 +2447,7 @@ function draftKindFacts(node: AssembledNode, table: DraftKindTable, spec: string
 		...(branch === undefined ? [] : [`branch: { slots: ${asciiJson([...branch.keys, ...branch.options])}, required: ${asciiJson(branch.required)} }`]),
 		...(settings.length === 0 ? [] : [`settings: ${asciiJson(settings)}`]),
 		...(properties.length === 0 ? [] : [`properties: { ${properties.join(', ')} }`]),
-		...(view === undefined ? [] : [`list: { items: ${asciiJson(view.owner?.accessor ?? view.elements)}${view.wrapper === undefined || view.owner !== undefined ? '' : `, wrapper: ${view.wrapper}`}${lone ? ', singleElementNeedsTrailing: true' : ''} }`]),
+		...(view === undefined ? [] : [`list: { items: ${asciiJson(itemsNameOf(node, nodeMap))}${view.wrapper === undefined || view.owner !== undefined ? '' : `, wrapper: ${view.wrapper}`}${lone ? ', singleElementNeedsTrailing: true' : ''} }`]),
 		...(name === undefined ? [] : [name]),
 		...(check === undefined ? [] : [`check: (node, handle) => ${check}`])
 	];
@@ -3259,9 +3259,8 @@ export function itemsOptionsOf(kind: AssembledNode, nodeMap: NodeMap, kindEntrie
 }
 
 export function itemsElementConfigOf(kind: AssembledNode, nodeMap: NodeMap): ElementConfigFact | undefined {
-	const list = listViewTarget(kind, nodeMap)?.list;
-	const items = list === undefined ? soleSlotFacts(kind, nodeMap)?.slot.propertyName : canonicalSeparatedListField(storageNodeOf(list)).propertyName;
-	return elementConfigsOf(list ?? kind, nodeMap).find((fact) => fact.slot === items);
+	const items = itemsSlotOf(kind, nodeMap);
+	return items === undefined ? undefined : elementConfigsOf(items.holder, nodeMap).find((fact) => fact.slot === items.slot.propertyName);
 }
 
 function elementSeatSpecs(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope: string): readonly { readonly slot: string; readonly spec: string }[] {
@@ -3453,6 +3452,10 @@ function formsSpecOf({ holder, forms = [] }: Pick<HeldList, 'holder' | 'forms'>,
 	return `${held.length === 0 ? '' : `, forms: [${exprs(held)}]`}${units.length === 0 ? '' : `, units: [${units.join(', ')}]`}`;
 }
 
+function itemsNameOf(kind: AssembledNode, nodeMap: NodeMap): string {
+	return (listViewTarget(kind, nodeMap)?.owner ?? itemsSlotOf(kind, nodeMap)!.slot).propertyName;
+}
+
 function listSlotSpecs(
 	node: AssembledNode,
 	nodeMap: NodeMap,
@@ -3461,7 +3464,7 @@ function listSlotSpecs(
 ): readonly { readonly slot: string; readonly spec: string; readonly wrap?: string }[] {
 	return listSlotTargets(node, nodeMap).map(({ slot, kind, holder, wrappers, forms }) => ({
 		slot: slot.propertyName,
-		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, optional: ${!isRequired(slot)}, make: ${factoryScope}${kind.rawFactoryName}${elementSpecOf(kind, nodeMap, kindEntries, factoryScope)}${formsSpecOf({ holder, forms }, nodeMap, kindEntries)}`,
+		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, items: ${asciiJson(itemsNameOf(kind, nodeMap))},${listNests(kind.kind, forms?.map((form) => form.kind) ?? [], nodeMap) ? ' nests: true,' : ''} optional: ${!isRequired(slot)}, make: ${factoryScope}${kind.rawFactoryName}${elementSpecOf(kind, nodeMap, kindEntries, factoryScope)}${formsSpecOf({ holder, forms }, nodeMap, kindEntries)}`,
 		...(wrappers.length === 0 ? {} : { wrap: wrappers.reduceRight((inner, wrapper) => `${factoryScope}${wrapper.rawFactoryName}(${inner})`, 'list') })
 	}));
 }

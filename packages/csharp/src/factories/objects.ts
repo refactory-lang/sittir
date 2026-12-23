@@ -547,9 +547,12 @@ function buildGlobalAttribute$with(node: Held, setter: string, args: readonly un
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'attributes',
 									kind: TSKindId.Attributes as const,
+									items: 'items',
 									optional: false,
 									make: buildAttributes,
 									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } }
@@ -644,8 +647,15 @@ function buildAttribute$with(node: Held, setter: string, args: readonly unknown[
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.AttributeArgumentList as const, optional: true, make: buildAttributeArgumentList },
+						{
+							slot: 'attributeArgumentList',
+							kind: TSKindId.AttributeArgumentList as const,
+							items: 'attributeArguments',
+							optional: true,
+							make: buildAttributeArgumentList
+						},
 						(value?: Admit<T.AttributeArgumentList>) => buildAttribute({ ...config, attributeArgumentList: value })
 					)
 				)
@@ -875,9 +885,12 @@ function buildAttributeList$with(node: Held, setter: string, args: readonly unkn
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'attributes',
 									kind: TSKindId.Attributes as const,
+									items: 'items',
 									optional: false,
 									make: buildAttributes,
 									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } }
@@ -1010,8 +1023,15 @@ function buildNamespaceDeclaration$with(node: Held, setter: string, args: readon
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.DeclarationList as const, optional: false, make: buildDeclarationList },
+								{
+									slot: 'body',
+									kind: TSKindId.DeclarationList as const,
+									items: 'declarations',
+									optional: false,
+									make: buildDeclarationList
+								},
 								(value: Admit<NonNullable<T.NamespaceDeclaration.Config>['body']>) =>
 									buildNamespaceDeclaration({ ...config, body: value })
 							)
@@ -1566,9 +1586,12 @@ function buildEnumMemberDeclarationList$with(node: Held, setter: string, args: r
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'elements',
 									kind: TSKindId.EnumMemberDeclarationListElements as const,
+									items: 'items',
 									optional: true,
 									make: buildEnumMemberDeclarationListElements
 								},
@@ -1814,8 +1837,15 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameterList as const, optional: true, make: buildTypeParameterList },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameters',
+									optional: true,
+									make: buildTypeParameterList
+								},
 								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['typeParameters']>) =>
 									buildInterfaceDeclaration({ ...config, typeParameters: value })
 							)
@@ -2029,8 +2059,15 @@ function buildDelegateDeclaration$with(node: Held, setter: string, args: readonl
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameterList as const, optional: true, make: buildTypeParameterList },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameters',
+									optional: true,
+									make: buildTypeParameterList
+								},
 								(value?: Admit<NonNullable<T.DelegateDeclaration.Config>['typeParameters']>) =>
 									buildDelegateDeclaration({ ...config, typeParameters: value })
 							)
@@ -2059,8 +2096,15 @@ function buildDelegateDeclaration$with(node: Held, setter: string, args: readonl
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.DelegateDeclaration.Config>['parameters']>) =>
 									buildDelegateDeclaration({ ...config, parameters: value })
 							)
@@ -2403,8 +2447,15 @@ function buildPrimaryConstructorBaseType$with(node: Held, setter: string, args: 
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'argumentList',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.PrimaryConstructorBaseType.Config>['argumentList']>) =>
 									buildPrimaryConstructorBaseType({ ...config, argumentList: value })
 							)
@@ -2904,8 +2955,15 @@ function buildOperatorDeclaration$with(node: Held, setter: string, args: readonl
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.OperatorDeclaration.Config>['parameters']>) =>
 									buildOperatorDeclaration({ ...config, parameters: value })
 							)
@@ -3131,8 +3189,15 @@ function buildConversionOperatorDeclaration$with(node: Held, setter: string, arg
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.ConversionOperatorDeclaration.Config>['parameters']>) =>
 									buildConversionOperatorDeclaration({ ...config, parameters: value })
 							)
@@ -3474,8 +3539,15 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
 									buildConstructorDeclaration({ ...config, parameters: value })
 							)
@@ -3642,8 +3714,15 @@ function buildDestructorDeclaration$with(node: Held, setter: string, args: reado
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.DestructorDeclaration.Config>['parameters']>) =>
 									buildDestructorDeclaration({ ...config, parameters: value })
 							)
@@ -3866,8 +3945,15 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameterList as const, optional: true, make: buildTypeParameterList },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameters',
+									optional: true,
+									make: buildTypeParameterList
+								},
 								(value?: Admit<NonNullable<T.MethodDeclaration.Config>['typeParameters']>) =>
 									buildMethodDeclaration({ ...config, typeParameters: value })
 							)
@@ -3896,8 +3982,15 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.MethodDeclaration.Config>['parameters']>) =>
 									buildMethodDeclaration({ ...config, parameters: value })
 							)
@@ -4128,8 +4221,15 @@ function buildEventDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.AccessorList as const, optional: true, make: buildAccessorList },
+						{
+							slot: 'accessors',
+							kind: TSKindId.AccessorList as const,
+							items: 'accessorDeclarations',
+							optional: true,
+							make: buildAccessorList
+						},
 						(value?: Admit<T.AccessorList>) => buildEventDeclaration({ ...config, accessors: value })
 					)
 				)
@@ -4592,8 +4692,15 @@ function buildIndexerDeclaration$with(node: Held, setter: string, args: readonly
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.BracketedParameterList as const, optional: false, make: buildBracketedParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.BracketedParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildBracketedParameterList
+								},
 								(value: Admit<NonNullable<T.IndexerDeclaration.Config>['parameters']>) =>
 									buildIndexerDeclaration({ ...config, parameters: value })
 							)
@@ -4612,8 +4719,15 @@ function buildIndexerDeclaration$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.AccessorList as const, optional: true, make: buildAccessorList },
+						{
+							slot: 'accessors',
+							kind: TSKindId.AccessorList as const,
+							items: 'accessorDeclarations',
+							optional: true,
+							make: buildAccessorList
+						},
 						(value: Admit<T.AccessorList>) =>
 							fillsSlot(value)
 								? buildIndexerDeclaration({ ...config, value: undefined, accessors: value })
@@ -5351,8 +5465,15 @@ function buildConstructorInitializer$with(node: Held, setter: string, args: read
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'argumentList',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.ConstructorInitializer.Config>['argumentList']>) =>
 									buildConstructorInitializer({ ...config, argumentList: value })
 							)
@@ -5921,9 +6042,12 @@ function buildVariableDeclarator$with(node: Held, setter: string, args: readonly
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'bracketedArgumentList',
 									kind: TSKindId.BracketedArgumentList as const,
+									items: 'arguments',
 									optional: true,
 									make: buildBracketedArgumentList,
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
@@ -6189,9 +6313,12 @@ function buildBracketedArgumentList$with(node: Held, setter: string, args: reado
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'arguments',
 									kind: TSKindId.Arguments as const,
+									items: 'items',
 									optional: false,
 									make: buildArguments,
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
@@ -6494,8 +6621,15 @@ function buildArrayType$with(node: Held, setter: string, args: readonly unknown[
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArrayRankSpecifier as const, optional: false, make: buildArrayRankSpecifier },
+								{
+									slot: 'rank',
+									kind: TSKindId.ArrayRankSpecifier as const,
+									items: 'expressions',
+									optional: false,
+									make: buildArrayRankSpecifier
+								},
 								(value: Admit<NonNullable<T.ArrayType.Config>['rank']>) => buildArrayType({ ...config, rank: value })
 							)
 						)
@@ -6996,9 +7130,12 @@ function buildCallingConvention$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
 						{
+							slot: 'callingConventionArm',
 							kind: TSKindId.CallingConventionArm as const,
+							items: 'elements',
 							optional: false,
 							make: buildCallingConventionArm,
 							units: [TSKindId.ManagedKeyword]
@@ -7390,8 +7527,16 @@ function buildCheckedStatement$with(node: Held, setter: string, args: readonly u
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'block',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.CheckedStatement.Config>['block']>) =>
 									buildCheckedStatement({ ...config, block: value })
 							)
@@ -7404,7 +7549,9 @@ function buildCheckedStatement$with(node: Held, setter: string, args: readonly u
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`checked_statement has no $with.${setter}`);
@@ -7738,9 +7885,12 @@ function buildForStatement$with(node: Held, setter: string, args: readonly unkno
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'initializer',
 									kind: TSKindId.ForStatementConditionsInitializer as const,
+									items: 'contents',
 									optional: true,
 									make: buildForStatementConditionsInitializer
 								},
@@ -8239,8 +8389,16 @@ function buildTryStatement$with(node: Held, setter: string, args: readonly unkno
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.TryStatement.Config>['body']>) =>
 									buildTryStatement({ ...config, body: value })
 							)
@@ -8253,7 +8411,9 @@ function buildTryStatement$with(node: Held, setter: string, args: readonly unkno
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 		case 'catchClauses':
 			return applySetter(args, (...values: Admit<T.CatchClause[]>) =>
@@ -8347,8 +8507,16 @@ function buildCatchClause$with(node: Held, setter: string, args: readonly unknow
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.CatchClause.Config>['body']>) =>
 									buildCatchClause({ ...config, body: value })
 							)
@@ -8361,7 +8529,9 @@ function buildCatchClause$with(node: Held, setter: string, args: readonly unknow
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`catch_clause has no $with.${setter}`);
@@ -8582,8 +8752,16 @@ function buildFinallyClause$with(node: Held, setter: string, args: readonly unkn
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'block',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.Block>>) => _buildFinallyClause(value)
 							)
 						)
@@ -8595,7 +8773,9 @@ function buildFinallyClause$with(node: Held, setter: string, args: readonly unkn
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`finally_clause has no $with.${setter}`);
@@ -8694,8 +8874,16 @@ function buildUnsafeStatement$with(node: Held, setter: string, args: readonly un
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'block',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.Block>>) => _buildUnsafeStatement(value)
 							)
 						)
@@ -8707,7 +8895,9 @@ function buildUnsafeStatement$with(node: Held, setter: string, args: readonly un
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`unsafe_statement has no $with.${setter}`);
@@ -9473,8 +9663,15 @@ function buildLocalFunctionStatement$with(node: Held, setter: string, args: read
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameterList as const, optional: true, make: buildTypeParameterList },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameters',
+									optional: true,
+									make: buildTypeParameterList
+								},
 								(value?: Admit<NonNullable<T.LocalFunctionStatement.Config>['typeParameters']>) =>
 									buildLocalFunctionStatement({ ...config, typeParameters: value })
 							)
@@ -9503,8 +9700,15 @@ function buildLocalFunctionStatement$with(node: Held, setter: string, args: read
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.LocalFunctionStatement.Config>['parameters']>) =>
 									buildLocalFunctionStatement({ ...config, parameters: value })
 							)
@@ -9862,8 +10066,15 @@ function buildNameInvocationPattern$with(node: Held, setter: string, args: reado
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'arguments',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.NameInvocationPattern.Config>['arguments']>) =>
 									buildNameInvocationPattern({ ...config, arguments: value })
 							)
@@ -9973,8 +10184,15 @@ function buildComplexInvocationExpression$with(node: Held, setter: string, args:
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'arguments',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.ComplexInvocationExpression.Config>['arguments']>) =>
 									buildComplexInvocationExpression({ ...config, arguments: value })
 							)
@@ -10222,8 +10440,15 @@ function buildListPattern$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ListPatternElements as const, optional: true, make: buildListPatternElements },
+						{
+							slot: 'elements',
+							kind: TSKindId.ListPatternElements as const,
+							items: 'items',
+							optional: true,
+							make: buildListPatternElements
+						},
 						(value?: Admit<T.ListPatternElements>) => buildListPattern({ ...config, elements: value })
 					)
 				)
@@ -10237,6 +10462,8 @@ function buildListPattern$with(node: Held, setter: string, args: readonly unknow
 				true,
 				{
 					kind: TSKindId.ParenthesizedVariableDesignation as const,
+					items: 'variableDesignations',
+					nests: true,
 					optional: true,
 					make: buildParenthesizedVariableDesignation,
 					forms: [TSKindId.Discard, TSKindId.Identifier],
@@ -10369,8 +10596,15 @@ function buildRecursivePattern$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.PositionalPatternClause as const, optional: true, make: buildPositionalPatternClause },
+						{
+							slot: 'positionalPatternClause',
+							kind: TSKindId.PositionalPatternClause as const,
+							items: 'subpatterns',
+							optional: true,
+							make: buildPositionalPatternClause
+						},
 						(value?: Admit<T.PositionalPatternClause>) => (
 							fillsSlot(value) || refuseLostArm(node, handle, '_positional_pattern_clause', false),
 							buildRecursivePattern({ ...config, positionalPatternClause: value })
@@ -10382,9 +10616,12 @@ function buildRecursivePattern$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
 						{
+							slot: 'propertyPatternClause',
 							kind: TSKindId.PropertyPatternClause as const,
+							items: 'subpatterns',
 							optional: true,
 							make: buildPropertyPatternClause,
 							element: { make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } }
@@ -10612,9 +10849,12 @@ function buildPropertyPatternClause$with(node: Held, setter: string, args: reado
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'subpatterns',
 									kind: TSKindId.Subpatterns as const,
+									items: 'items',
 									optional: true,
 									make: buildSubpatterns,
 									element: { make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } }
@@ -11623,6 +11863,7 @@ function buildQueryExpression$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{
 							slot: 'queryBodyGroups',
@@ -12831,8 +13072,15 @@ function buildInvocationExpression$with(node: Held, setter: string, args: readon
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'arguments',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.InvocationExpression.Config>['arguments']>) =>
 									buildInvocationExpression({ ...config, arguments: value })
 							)
@@ -12937,8 +13185,15 @@ function buildSwitchExpression$with(node: Held, setter: string, args: readonly u
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.SwitchExpressionArms as const, optional: true, make: buildSwitchExpressionArms },
+								{
+									slot: 'switchExpressionArms',
+									kind: TSKindId.SwitchExpressionArms as const,
+									items: 'items',
+									optional: true,
+									make: buildSwitchExpressionArms
+								},
 								(value?: Admit<NonNullable<T.SwitchExpression.Config>['switchExpressionArms']>) =>
 									buildSwitchExpression({ ...config, switchExpressionArms: value })
 							)
@@ -13303,9 +13558,12 @@ function buildElementAccessExpression$with(node: Held, setter: string, args: rea
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'subscript',
 									kind: TSKindId.BracketedArgumentList as const,
+									items: 'arguments',
 									optional: false,
 									make: buildBracketedArgumentList,
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
@@ -14138,8 +14396,15 @@ function buildObjectCreationExpression$with(node: Held, setter: string, args: re
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ArgumentList as const, optional: true, make: buildArgumentList },
+						{
+							slot: 'arguments',
+							kind: TSKindId.ArgumentList as const,
+							items: 'arguments',
+							optional: true,
+							make: buildArgumentList
+						},
 						(value?: Admit<T.ArgumentList>) => buildObjectCreationExpression({ ...config, arguments: value })
 					)
 				)
@@ -14148,8 +14413,16 @@ function buildObjectCreationExpression$with(node: Held, setter: string, args: re
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.InitializerExpression as const, optional: true, make: buildInitializerExpression },
+						{
+							slot: 'initializer',
+							kind: TSKindId.InitializerExpression as const,
+							items: 'expressions',
+							nests: true,
+							optional: true,
+							make: buildInitializerExpression
+						},
 						(value?: Admit<T.InitializerExpression>) => buildObjectCreationExpression({ ...config, initializer: value })
 					)
 				)
@@ -14483,8 +14756,16 @@ function buildArrayCreationExpression$with(node: Held, setter: string, args: rea
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.InitializerExpression as const, optional: true, make: buildInitializerExpression },
+						{
+							slot: 'initializerExpression',
+							kind: TSKindId.InitializerExpression as const,
+							items: 'expressions',
+							nests: true,
+							optional: true,
+							make: buildInitializerExpression
+						},
 						(value?: Admit<T.InitializerExpression>) =>
 							buildArrayCreationExpression({ ...config, initializerExpression: value })
 					)
@@ -14584,8 +14865,15 @@ function buildAnonymousMethodExpression$with(node: Held, setter: string, args: r
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ParameterList as const, optional: true, make: buildParameterList },
+						{
+							slot: 'parameters',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							make: buildParameterList
+						},
 						(value?: Admit<T.ParameterList>) => buildAnonymousMethodExpression({ ...config, parameters: value })
 					)
 				)
@@ -14604,8 +14892,16 @@ function buildAnonymousMethodExpression$with(node: Held, setter: string, args: r
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'block',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.AnonymousMethodExpression.Config>['block']>) =>
 									buildAnonymousMethodExpression({ ...config, block: value })
 							)
@@ -14618,7 +14914,9 @@ function buildAnonymousMethodExpression$with(node: Held, setter: string, args: r
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`anonymous_method_expression has no $with.${setter}`);
@@ -14796,9 +15094,12 @@ function buildAnonymousObjectCreationExpression$with(node: Held, setter: string,
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'anonymousObjectMemberDeclarators',
 									kind: TSKindId.AnonymousObjectMemberDeclarators as const,
+									items: 'items',
 									optional: true,
 									make: buildAnonymousObjectMemberDeclarators,
 									element: { keys: ['name', 'value'], make: buildAnonymousObjectMemberDeclaratorArm }
@@ -14918,8 +15219,16 @@ function buildImplicitArrayCreationExpression$with(node: Held, setter: string, a
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.InitializerExpression as const, optional: false, make: buildInitializerExpression },
+								{
+									slot: 'initializerExpression',
+									kind: TSKindId.InitializerExpression as const,
+									items: 'expressions',
+									nests: true,
+									optional: false,
+									make: buildInitializerExpression
+								},
 								(value: Admit<NonNullable<T.ImplicitArrayCreationExpression.Config>['initializerExpression']>) =>
 									buildImplicitArrayCreationExpression({ ...config, initializerExpression: value })
 							)
@@ -14936,7 +15245,9 @@ function buildImplicitArrayCreationExpression$with(node: Held, setter: string, a
 										: (buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
 								))(wholeOr(args, [TSKindId.Expressions]))
 				],
-				TSKindId.InitializerExpression
+				TSKindId.InitializerExpression,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`implicit_array_creation_expression has no $with.${setter}`);
@@ -15039,8 +15350,15 @@ function buildImplicitObjectCreationExpression$with(node: Held, setter: string, 
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'argumentList',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.ImplicitObjectCreationExpression.Config>['argumentList']>) =>
 									buildImplicitObjectCreationExpression({ ...config, argumentList: value })
 							)
@@ -15059,8 +15377,16 @@ function buildImplicitObjectCreationExpression$with(node: Held, setter: string, 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.InitializerExpression as const, optional: true, make: buildInitializerExpression },
+						{
+							slot: 'initializerExpression',
+							kind: TSKindId.InitializerExpression as const,
+							items: 'expressions',
+							nests: true,
+							optional: true,
+							make: buildInitializerExpression
+						},
 						(value?: Admit<T.InitializerExpression>) =>
 							buildImplicitObjectCreationExpression({ ...config, initializerExpression: value })
 					)
@@ -15204,8 +15530,16 @@ function buildImplicitStackallocExpression$with(node: Held, setter: string, args
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.InitializerExpression as const, optional: false, make: buildInitializerExpression },
+								{
+									slot: 'initializerExpression',
+									kind: TSKindId.InitializerExpression as const,
+									items: 'expressions',
+									nests: true,
+									optional: false,
+									make: buildInitializerExpression
+								},
 								(value: Admit<NonNullable<T.InitializerExpression>>) => _buildImplicitStackallocExpression(value)
 							)
 						)
@@ -15221,7 +15555,9 @@ function buildImplicitStackallocExpression$with(node: Held, setter: string, args
 										: (buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
 								))(wholeOr(args, [TSKindId.Expressions]))
 				],
-				TSKindId.InitializerExpression
+				TSKindId.InitializerExpression,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`implicit_stackalloc_expression has no $with.${setter}`);
@@ -15672,8 +16008,15 @@ function buildInitializerExpression$with(node: Held, setter: string, args: reado
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Expressions as const, optional: true, make: buildExpressions },
+								{
+									slot: 'expressions',
+									kind: TSKindId.Expressions as const,
+									items: 'items',
+									optional: true,
+									make: buildExpressions
+								},
 								(value?: Admit<NonNullable<T.Expressions>>) => _buildInitializerExpression(value)
 							)
 						)
@@ -15888,8 +16231,15 @@ function buildWithExpression$with(node: Held, setter: string, args: readonly unk
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.WithInitializers as const, optional: true, make: buildWithInitializers },
+								{
+									slot: 'withInitializers',
+									kind: TSKindId.WithInitializers as const,
+									items: 'items',
+									optional: true,
+									make: buildWithInitializers
+								},
 								(value?: Admit<NonNullable<T.WithExpression.Config>['withInitializers']>) =>
 									buildWithExpression({ ...config, withInitializers: value })
 							)
@@ -16372,8 +16722,16 @@ function buildStackallocExpression$with(node: Held, setter: string, args: readon
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.InitializerExpression as const, optional: true, make: buildInitializerExpression },
+						{
+							slot: 'initializerExpression',
+							kind: TSKindId.InitializerExpression as const,
+							items: 'expressions',
+							nests: true,
+							optional: true,
+							make: buildInitializerExpression
+						},
 						(value?: Admit<T.InitializerExpression>) =>
 							buildStackallocExpression({ ...config, initializerExpression: value })
 					)
@@ -20636,6 +20994,7 @@ function buildAttributes$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'items', make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } },
 						(
@@ -20939,6 +21298,7 @@ function buildArguments$with(node: Held, setter: string, args: readonly unknown[
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'items', make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
 						(...vs: NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>) =>
@@ -21420,6 +21780,7 @@ function buildSubpatterns$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'items', make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } },
 						(...vs: NonEmptyArray<Admit<T.Subpattern | T.Pattern>>) =>
@@ -21713,6 +22074,7 @@ function buildAnonymousObjectMemberDeclarators$with(node: Held, setter: string, 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'items', keys: ['name', 'value'], make: buildAnonymousObjectMemberDeclaratorArm },
 						(...vs: NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>) =>
@@ -22683,8 +23045,15 @@ function buildPropertyDeclarationArm$with(node: Held, setter: string, args: read
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.AccessorList as const, optional: false, make: buildAccessorList },
+								{
+									slot: 'accessors',
+									kind: TSKindId.AccessorList as const,
+									items: 'accessorDeclarations',
+									optional: false,
+									make: buildAccessorList
+								},
 								(value: Admit<NonNullable<T.PropertyDeclarationArm.Config>['accessors']>) =>
 									buildPropertyDeclarationArm({ ...config, accessors: value })
 							)
@@ -23280,8 +23649,15 @@ function buildSwitchStatementParenthesized$with(node: Held, setter: string, args
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.SwitchBody as const, optional: false, make: buildSwitchBody },
+								{
+									slot: 'body',
+									kind: TSKindId.SwitchBody as const,
+									items: 'switchSections',
+									optional: false,
+									make: buildSwitchBody
+								},
 								(value: Admit<NonNullable<T.SwitchStatementParenthesized.Config>['body']>) =>
 									buildSwitchStatementParenthesized({ ...config, body: value })
 							)
@@ -23376,8 +23752,16 @@ function buildSwitchStatementTuple$with(node: Held, setter: string, args: readon
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TupleExpression as const, optional: false, make: buildTupleExpression },
+								{
+									slot: 'value',
+									kind: TSKindId.TupleExpression as const,
+									items: 'arguments',
+									nests: true,
+									optional: false,
+									make: buildTupleExpression
+								},
 								(value: Admit<NonNullable<T.SwitchStatementTuple.Config>['value']>) =>
 									buildSwitchStatementTuple({ ...config, value: value })
 							)
@@ -23404,8 +23788,15 @@ function buildSwitchStatementTuple$with(node: Held, setter: string, args: readon
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.SwitchBody as const, optional: false, make: buildSwitchBody },
+								{
+									slot: 'body',
+									kind: TSKindId.SwitchBody as const,
+									items: 'switchSections',
+									optional: false,
+									make: buildSwitchBody
+								},
 								(value: Admit<NonNullable<T.SwitchStatementTuple.Config>['body']>) =>
 									buildSwitchStatementTuple({ ...config, body: value })
 							)
@@ -23651,9 +24042,12 @@ function buildEnumDeclarationWithBody$with(node: Held, setter: string, args: rea
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'body',
 									kind: TSKindId.EnumMemberDeclarationList as const,
+									items: 'elements',
 									optional: false,
 									make: buildEnumMemberDeclarationList
 								},
@@ -23924,8 +24318,15 @@ function buildDeclarationListBodyWithBody$with(node: Held, setter: string, args:
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.DeclarationList as const, optional: false, make: buildDeclarationList },
+								{
+									slot: 'body',
+									kind: TSKindId.DeclarationList as const,
+									items: 'declarations',
+									optional: false,
+									make: buildDeclarationList
+								},
 								(value: Admit<NonNullable<T.DeclarationList>>) => _buildDeclarationListBodyWithBody(value)
 							)
 						)
@@ -24761,9 +25162,12 @@ function buildElementBindingExpression$with(node: Held, setter: string, args: re
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'arguments',
 									kind: TSKindId.Arguments as const,
+									items: 'items',
 									optional: false,
 									make: buildArguments,
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }

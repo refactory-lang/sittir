@@ -3,10 +3,10 @@ import { packedSite, type CellSite, type NodeIdFormat } from './record-cell.ts';
 import { decodeIndex, isCoordinate, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { assertHoldsTree, carryTree, holdTreeOn, releaseTreeOn, treeOf, treeOfToken, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { arenaRefOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
+import { arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
-import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
-import { hydrateStored } from './engine-scope.ts';
+import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type LinkedObject, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
+import { hydrateStored, ownerOf } from './engine-scope.ts';
 import { routeReadOf, storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
 
@@ -532,6 +532,67 @@ function itemIdentity(item: unknown): unknown {
 	return handle === undefined ? item : `node:${handle}`;
 }
 
+export const arenaOf = (node: object): Arena | undefined => handleArenaOf(node) ?? treeOf(node)?.arena;
+
+export function nodeIdentity(item: unknown, arena: Arena | undefined): unknown {
+	if (isUnitItem(item)) return item;
+	if (!isRecord(item)) return undefined;
+	const at = coordinateOf(item);
+	if (at?.$treeHandle !== undefined) return `node:${at.$treeHandle}`;
+	if (arena === undefined || arenaOf(item) !== arena) return item;
+	if (at !== undefined) return `node:${coordinateIndex(at, arena.format.nodeId)}`;
+	const built = arenaRefOf(item)?.at ?? (isLeafHandle(item) && item.$site !== undefined ? siteOf(item.$site).join(':') : undefined);
+	return built === undefined ? item : `node:${built}`;
+}
+
+export function isSameItem(item: unknown, other: unknown, arena: Arena | undefined): boolean {
+	if (item === other) return item !== undefined;
+	const identity = nodeIdentity(item, arena);
+	return identity !== undefined && identity === nodeIdentity(other, arena);
+}
+
+export function couldHold(holder: object | undefined, item: unknown): boolean {
+	return couldHoldIn(holder === undefined ? undefined : coordinateOf(holder)?.$span, item);
+}
+
+function couldHoldIn(outer: ByteSpan | undefined, item: unknown): boolean {
+	if (isUnitItem(item)) return true;
+	if (!isRecord(item)) return false;
+	const inner = coordinateOf(item)?.$span;
+	if (outer !== undefined) return inner !== undefined && outer.start <= inner.start && inner.end <= outer.end;
+	return inner !== undefined || typeof item.$type !== 'number' || (item as LinkedObject).$link?.link != null || ownerOf(item) === undefined;
+}
+
+export interface WrappedItems {
+	readonly wrappers: readonly unknown[];
+	readonly contents: ArrayLike<unknown>;
+}
+
+export function inOwnWrappers(given: readonly unknown[], arena: Arena | undefined, read: () => WrappedItems, holder?: object): readonly unknown[] {
+	const outer = holder === undefined ? undefined : coordinateOf(holder)?.$span;
+	const isOther = (item: unknown): boolean => !couldHoldIn(outer, item);
+	if (given.every(isOther)) return given;
+	const { wrappers, contents } = read();
+	const shorter = Math.min(given.length, contents.length);
+	let start = 0;
+	while (start < shorter && given[start] === contents[start]) start++;
+	let end = 0;
+	while (end < shorter - start && given[given.length - 1 - end] === contents[contents.length - 1 - end]) end++;
+	const between = given.slice(start, given.length - end);
+	if (between.every(isOther) && !hasUnit(contents, start, contents.length - end)) return [...wrappers.slice(0, start), ...between, ...wrappers.slice(contents.length - end)];
+	const identities = given.map((item) => nodeIdentity(item, arena));
+	const whole = new Set(identities);
+	const free = Array.from(contents, (content, at) => (content !== wrappers[at] && whole.has(nodeIdentity(wrappers[at], arena)) ? undefined : nodeIdentity(content, arena)));
+	const items = given.slice();
+	for (const [from, to] of alignedItems(free, identities)) items[to] = wrappers[from];
+	return items;
+}
+
+function hasUnit(items: ArrayLike<unknown>, from: number, to: number): boolean {
+	for (let at = from; at < to; at++) if (isUnitItem(items[at])) return true;
+	return false;
+}
+
 function isUnitIdentity(identity: unknown): boolean {
 	return identity === true || (typeof identity === 'number' && identity >= 0);
 }
@@ -570,6 +631,7 @@ export function alignedItems(before: readonly unknown[], after: readonly unknown
 		if (!isUnitIdentity(identity)) {
 			const kept = identity === undefined ? undefined : nodesAt.get(identity)?.[next(met, identity)];
 			if (kept !== undefined) {
+				aligned.set(i, kept);
 				anchor = kept;
 				counts = new Map();
 			}

@@ -336,8 +336,15 @@ function withString(node: object, setter: string, args: readonly unknown[]): unk
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.StringContent as const, optional: true, make: buildStringContent },
+								{
+									slot: 'stringContent',
+									kind: TSKindId.StringContent as const,
+									items: 'contents',
+									optional: true,
+									make: buildStringContent
+								},
 								(value?: Admit<NonNullable<T.StringContent>>) => _buildString$patch(node, value)
 							)
 						)
@@ -434,8 +441,15 @@ function withImmediateString(node: object, setter: string, args: readonly unknow
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.StringContent as const, optional: true, make: buildStringContent },
+								{
+									slot: 'stringContent',
+									kind: TSKindId.StringContent as const,
+									items: 'contents',
+									optional: true,
+									make: buildStringContent
+								},
 								(value?: Admit<NonNullable<T.StringContent>>) => _buildImmediateString$patch(node, value)
 							)
 						)
@@ -785,6 +799,7 @@ function withGrouping(node: object, setter: string, args: readonly unknown[]): u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'groupingGroups', keys: ['groupExpression', 'anchor'], make: buildGroupingGroup },
 						(...values: Admit<NonEmptyArray<T.GroupingGroup>>) =>
@@ -1255,8 +1270,15 @@ function withPredicate(node: object, setter: string, args: readonly unknown[]): 
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Parameters as const, optional: true, make: buildParameters },
+								{
+									slot: 'parameters',
+									kind: TSKindId.Parameters as const,
+									items: 'elements',
+									optional: true,
+									make: buildParameters
+								},
 								(value?: Admit<NonNullable<T.Predicate.Config>['parameters']>) =>
 									buildPredicate$set(node, 'parameters', { parameters: value })
 							)
@@ -1982,6 +2004,7 @@ function withNamedNodeGroupChildren(node: object, setter: string, args: readonly
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
 						(...values: Admit<NonEmptyArray<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>>) =>
@@ -2121,6 +2144,7 @@ function withNamedNodeGroupAnchoredLast(node: object, setter: string, args: read
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
 						(...values: Admit<(T.Definition | T.NegatedField | T.NamedNodeExpressionArm)[]>) =>

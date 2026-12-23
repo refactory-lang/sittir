@@ -12,7 +12,7 @@ import { admitEngines, engineOf, hydrateStored, inEngine, Part, type PartEdit, t
 import { INPUT, READ_TREE, refuseExpired, refuseExpiredLink, resolveRoot, ROOT, standAlone, type Held, type ObjectLink, type RecordHandle, type RouteStep } from './handle.ts';
 import { dataOfRoot, linkOf, replaceHeld, takeMembers, takeNode } from './object-route.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
-import { isStorageKey, joinedUnits, markEdited, nodeText, realignedUnits, unitSideEntries, unitSidesOf, type KnownItems } from './node-data.ts';
+import { couldHold, inOwnWrappers, isSameItem, isStorageKey, joinedUnits, markEdited, nodeText, realignedUnits, unitSideEntries, unitSidesOf, type KnownItems } from './node-data.ts';
 import type { TriviaSideName } from './read.ts';
 import { listSettingsOf } from './record-view.ts';
 import { Source } from './source.ts';
@@ -463,6 +463,8 @@ export class DraftEdit implements PartEdit {
 		const known = this.#session.partOf(value);
 		if (Array.isArray(value) && (known === undefined || !this.#placesList(item.kind, name, known))) return this.#assignItems(item, name, value);
 		const placed = known ?? (typeof value === 'string' ? this.#textAt(item, name, value) : value);
+		const wrapper = this.#wrapperHolding(item, name, placed);
+		if (wrapper !== undefined) return this.#put(item, name, wrapper);
 		const kind = this.#kindOfValue(placed);
 		let [holder, slot] = [item, name];
 		for (const step of property?.via ?? []) {
@@ -489,7 +491,33 @@ export class DraftEdit implements PartEdit {
 		const list = this.#listAt(item, name, true);
 		if (list === undefined) throw new TypeError(`${this.#label(item.kind, name)} holds one value, not a list`);
 		const items = this.#itemsOf(list);
-		items.assign(Array.from(values, (value) => this.#listed(items, value)));
+		items.assign(this.#inOwnItems(items, Array.from(values)).map((value) => this.#listed(items, value)));
+	}
+
+	#inOwnItems(list: DraftList, values: readonly unknown[]): readonly unknown[] {
+		const parts = values.map((value) => this.#session.partOf(value));
+		if (values.every((value, at) => parts[at] !== undefined || !couldHold(undefined, value))) return values;
+		const given = values.map((value, at) => parts[at]?.envelope ?? parts[at] ?? value);
+		const items = inOwnWrappers(given, this.#handle.arena, () => {
+			const wrappers = Array.from({ length: list.length }, (_, at) => list.at(at));
+			return { wrappers, contents: wrappers.map((item) => this.#unchangedNode(this.#content(list, item, true))) };
+		});
+		return values.map((value, at) => (items[at] === given[at] ? value : items[at]));
+	}
+
+	#wrapperHolding(item: DraftItem, name: string, value: unknown): DraftItem | undefined {
+		const [, outer, ...inner] = this.#path(item, name);
+		if (outer === undefined) return undefined;
+		const { item: holder, slot } = inner.at(-1) ?? outer;
+		if (this.#many(holder.kind, slot)) return undefined;
+		const held = this.#cell(holder, slot);
+		return isSameItem(held, value, this.#handle.arena) || isSameItem(this.#unchangedNode(held), value, this.#handle.arena) ? outer.item : undefined;
+	}
+
+	#unchangedNode(held: unknown): unknown {
+		if (!(held instanceof DraftItem)) return held;
+		if (held.base.form === 'unit') return held.kind;
+		return held.base.form === 'node' && !this.#changed(held) ? storedOf(held.base).node : held;
 	}
 
 	#clear(item: DraftItem, name: string): void {
