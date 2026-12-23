@@ -25,7 +25,7 @@ describe('the dispatch guards each emitter call of an owner', () => {
 		const { nodeMap, generatedIdTables } = assemblePredicted(raw);
 		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 		const emitters = {
-			factoryEmitter: { emitLeaf: inert, emitBranch: inert, emitSeparatedList: inert, emitRefineForms: inert },
+			factoryEmitter: { emitLeaf: inert, emitBranch: inert, emitSeparatedList: inert },
 			fromEmitter: { emitLeaf: inert, emitBranch: inert, emitSeparatedList: inert },
 			wrapEmitter: { emitBranch: failing('wrap-blocker'), emitSeparatedList: failing('wrap-blocker') },
 			templateEmitter: { emitLeaf: inert, emitBranch: inert },

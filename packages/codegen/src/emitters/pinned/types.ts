@@ -7,8 +7,8 @@ import { genericType, keyofType, literalType, lookupType, typeIdentifier, unionT
 import { signatureOf, typeNodeOf, type OperandPosition, type VerbatimTypes } from './type-expression.ts';
 import { valueNodeOf } from './value-expression.ts';
 import { verbatimValueTexts } from '../value-expression.ts';
-import { itemTypes, itemValues } from '../type-references.ts';
-import { ANY_BUILDERS_TYPE, BUILDERS_ACCESS, BUILDERS_PARAM, BUILDERS_TYPE } from '../overlays/module.ts';
+import { itemTypes, itemValues, readsLooseParam } from '../type-references.ts';
+import { ANY_BUILDERS_TYPE, BUILDERS_ACCESS, BUILDERS_PARAM, BUILDERS_TYPE, LOOSE_PARAM } from '../overlays/module.ts';
 
 type Statements = NonNullable<Parameters<B['program']>[0]>['statements'];
 
@@ -149,7 +149,12 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 			content: t.functionDeclaration({
 				name: item.name,
 				typeParameters: t.typeParameters(t.typeParameter({ name: BUILDERS_TYPE, constraint: t.constraint(ANY_BUILDERS_TYPE) })),
-				parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: BUILDERS_PARAM, type: t.typeAnnotation(BUILDERS_TYPE) }))),
+				parameters: t.formalParameters(
+					t.formalParametersElements(
+						t.requiredParameter({ name: BUILDERS_PARAM, type: t.typeAnnotation(BUILDERS_TYPE) }),
+						...(readsLooseParam(item) ? [t.requiredParameter({ name: LOOSE_PARAM, type: t.typeAnnotation('boolean') })] : [])
+					)
+				),
 				returnType: t.typeAnnotation(typeNodeOf(t, genericType(item.interface, builders), verbatim) as never),
 				body: t.statementBlock(...(body as never[]))
 			})

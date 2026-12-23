@@ -2,6 +2,7 @@
 import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
+import { TSKindId } from '../types.js';
 import type * as T from '../types.js';
 export {
 	coerceToProgram as buildProgram,
@@ -298,10 +299,32 @@ export const numberFloatLeadingPoint$seated: Seat<
 	'exponent'
 > = K.numberFloatLeadingPoint$branch(C.coerceToNumberFloatLeadingPoint);
 
+export const objectType$seated: Seat<
+	T.ObjectType.LooseArgs,
+	ReturnType<typeof C.coerceToObjectType>
+> = K.objectType$$default(
+	C.coerceToObjectType,
+	C.coerceToObjectTypeContent,
+	TSKindId.ObjectTypeContent,
+	TSKindId.ObjectType,
+	{}
+);
+
 export const formalParametersElementsReceiver$seated: Seat<
 	T.FormalParametersElementsReceiver.LooseArgs,
 	ReturnType<typeof C.coerceToFormalParametersElementsReceiver>
 > = K.formalParametersElementsReceiver$formalParametersElementsReceiverGroup(
 	C.coerceToFormalParametersElementsReceiver,
 	C.coerceToFormalParametersElementsReceiverGroup
+);
+
+export const interfaceBody$seated: Seat<
+	T.InterfaceBody.LooseArgs,
+	ReturnType<typeof C.coerceToInterfaceBody>
+> = K.interfaceBody$$default(
+	C.coerceToInterfaceBody,
+	C.coerceToObjectTypeContent,
+	TSKindId.ObjectTypeContent,
+	TSKindId.InterfaceBody,
+	{}
 );

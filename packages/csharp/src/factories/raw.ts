@@ -280,8 +280,6 @@ export const buildAnonymousObjectMemberDeclaratorArm = dispatched(
 );
 export const buildRefReadonly = O.buildRefReadonly;
 export const buildOrdering = dispatched(() => backend().buildOrdering);
-export const buildOrderingAscending = dispatched(() => backend().buildOrderingAscending);
-export const buildOrderingDescending = dispatched(() => backend().buildOrderingDescending);
 export const buildSwitchStatementParenthesized = dispatched(() => backend().buildSwitchStatementParenthesized);
 export const buildSwitchStatementTuple = dispatched(() => backend().buildSwitchStatementTuple);
 export const buildTypeParameterConstraintClass = dispatched(() => backend().buildTypeParameterConstraintClass);

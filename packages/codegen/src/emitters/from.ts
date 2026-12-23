@@ -40,7 +40,7 @@ import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, 
 import { admitStatement, fieldElementType, heldArgumentsType, heldNodeCast, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { bareTextTables, defaultArmKindOf, keywordAliasContent, rankedTextChecks } from '../compiler/model/bare-text.ts';
-import { refineDefaultOf } from './refine-emit.ts';
+import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
 import {
 	AbstractAssembledCompound,
 	AssembledList,
@@ -832,7 +832,8 @@ function emitBranchFrom(
 			const guardedCall = directDefault ? `${call} ?? ${directDefault}` : call;
 			body.push(`  return ${factory}(${guardedCall}${callOptions})${spelledType === undefined ? '' : ` as ${typeText(spelledType)}`};`);
 		} else {
-			const pinnedByDefault = new Set(refineDefaultOf(nodeMap, node.kind)?.pinnedProperties);
+			const defaultForm = defaultFormOf(node, nodeMap);
+			const pinnedByDefault = new Set(defaultForm === undefined ? [] : pinnedPropertiesOf(defaultForm));
 			const entryOf = (f: AssembledNonterminal): string => {
 				const access = `${cfg}${inputOptional ? '?' : ''}.${f.propertyName}`;
 				const call = fieldValue(f, access);

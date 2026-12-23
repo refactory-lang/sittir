@@ -11,7 +11,7 @@ import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import { isDelimiterToken, isFixedTextLeaf, isPatternValue, storageNodeOf } from '../compiler/model/node-map.ts';
 import { isBuilderTextLeaf, layoutNodeOf, slotWrittenAt, type OwnedSlotsCtx } from '../compiler/model/node-map.ts';
 import { renderBodyOf } from './templates.ts';
-import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node-map.ts';
+import type { AssembledNode, AssembledNonterminal, TextValueStorage } from '../compiler/model/node-map.ts';
 import {
 	AbstractAssembledCompound,
 	AssembledList,
@@ -34,7 +34,7 @@ import { valueStorageExpr, kindEnumTextExpr } from './factories.ts';
 import { exclusiveArmsOfNode } from '../compiler/model/factories.ts';
 import { leadingOptionsOf } from './shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
-import { classifyFactoryEmission, isListStorage } from '../compiler/model/shared.ts';
+import { classifyFactoryEmission, configFactoryShape, isListStorage } from '../compiler/model/shared.ts';
 import { seatsConfigChild, subFactoriesOf, type SubFactory } from '../compiler/model/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from '../compiler/model/polymorphs.ts';
 import { isValidIdent } from '../util/identifier-shape.ts';
@@ -480,9 +480,17 @@ function childBareCallArgs(
 	}
 }
 
-function residualParts(parent: string, sub: SubFactory, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
+function residualParts(parent: string, sub: { readonly slot: AssembledNonterminal; readonly residual: readonly AssembledNonterminal[] }, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
 	const needed = minimalArm({ kind: parent, slots: sub.residual }, { nodeMap }, sub.slot.propertyName)?.arm.needed ?? [];
 	return sub.residual.filter((f) => isRequired(f) || needed.includes(f.propertyName)).flatMap((f) => fieldDummyParts(f, nodeMap, kindEntries));
+}
+
+function formCallArgs(parent: string, form: { readonly slot: AssembledNonterminal; readonly residual: readonly AssembledNonterminal[] }, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	if (form.residual.length === 0) return '';
+	const node = nodeMap.nodes.get(parent)!;
+	if (configFactoryShape(node, form.residual, nodeMap) === 'config') return objectFrom(residualParts(parent, form, nodeMap, kindEntries));
+	const sole = form.residual[0]!;
+	return isRequired(sole) ? dummyValue(sole, nodeMap, kindEntries) : '';
 }
 
 function fieldDummyParts(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], strict = false, at: DummyAt = TOP, options?: DummyOptions): string[] {
@@ -509,17 +517,9 @@ function subFactoryCallArgs(
 	kindEntries: readonly KindEnumEntry[],
 	isEmitted: (kind: string) => boolean,
 	bundledKinds: ReadonlySet<string>,
-	visiting: ReadonlySet<string> = new Set(),
-	positional = false
+	visiting: ReadonlySet<string> = new Set()
 ): string | undefined {
-	if (sub.arm.via === 'value') {
-		if (sub.residual.length === 0) return '';
-		if (positional) {
-			const sole = sub.residual[0];
-			return sole === undefined ? '' : dummyValue(sole, nodeMap, kindEntries);
-		}
-		return objectFrom(residualParts(parent, sub, nodeMap, kindEntries));
-	}
+	if (sub.arm.via === 'value') return formCallArgs(parent, sub, nodeMap, kindEntries);
 
 	const { child, path } = sub.arm;
 	let childArgs: string | undefined;
@@ -557,6 +557,13 @@ function subFactoryBase(node: AssembledNode, key: string, polymorphWires: Polymo
 	return route === undefined || route.length < 2 ? undefined : route.join('.');
 }
 
+function pinnedValueLines(local: string, slot: AssembledNonterminal, storage: TextValueStorage, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
+	return [
+		`    const ${local} = (node as any).${slot.propertyName}();`,
+		`    expect(${local}?.$text?.() ?? ${local}).toBe(${valueStorageExpr(storage, resolveFieldStorageInfo(slot, nodeMap), kindEntries)});`
+	];
+}
+
 function emitSubFactoryTests(
 	lines: string[],
 	unbuilt: string[],
@@ -575,13 +582,23 @@ function emitSubFactoryTests(
 	const wireSet = polymorphWires.byKind.get(kind);
 	const entries = wireSet?.subs ?? [];
 	const aliases = wireSet?.aliases ?? [];
-	if (entries.length === 0 && aliases.length === 0) return;
+	const forms = wireSet?.forms ?? [];
+	if (entries.length === 0 && aliases.length === 0 && forms.length === 0) return;
 
-	const positional = resolveDirectFactorySlot(node, nodeMap) !== undefined;
 	const cases: string[] = [];
+	for (const form of forms) {
+		buildable(cases, unbuilt, `${kind}.${form.name}`, (into) => {
+			into.push(`  it('${escForSource(form.name)} builds the parent', () => {`);
+			into.push(`    const node = ir.${base}.${form.name}(${formCallArgs(kind, { slot: form.pins[0]!.slot, residual: form.residual }, nodeMap, kindEntries)});`);
+			into.push(`    expect(node.$type).toBe(${testTypeDiscriminant(kind, kindEntries, nodeMap)});`);
+			for (const { slot, storage } of form.pins) into.push(...pinnedValueLines(slot.propertyName, slot, storage, nodeMap, kindEntries));
+			if (writesTextOf(kind)) into.push(`    expect(node.$render!().length).toBeGreaterThan(0);`);
+			into.push('  });');
+		});
+	}
 	for (const sub of entries) {
 		buildable(cases, unbuilt, `${kind}.${sub.name}`, (into) => {
-			const args = subFactoryCallArgs(kind, sub, nodeMap, kindEntries, isEmitted, bundledKinds, new Set(), positional);
+			const args = subFactoryCallArgs(kind, sub, nodeMap, kindEntries, isEmitted, bundledKinds);
 			if (args === undefined) return;
 			const spelling = emittedArmPath(kind, [sub.name], polymorphWires).join('.');
 			const knownFailure = expectTestFailures?.[`${kind}.${spelling}`];
@@ -604,9 +621,7 @@ function emitSubFactoryTests(
 			const seatedEnumId =
 				slotIsKindEnum && sub.arm.via !== 'value' ? slotStorageInfo.enumKindsById.get(sub.arm.child.kind) : undefined;
 			if (sub.arm.via === 'value') {
-				const val = valueStorageExpr(sub.arm.storage, slotStorageInfo, kindEntries);
-				into.push(`    const seated = (node as any).${slotProp}();`);
-				into.push(`    expect(seated?.$text?.() ?? seated).toBe(${val});`);
+				into.push(...pinnedValueLines('seated', sub.slot, sub.arm.storage, nodeMap, kindEntries));
 			} else if (wrapperChainOfSlot(nodeMap, sub.slot) !== undefined) {
 				into.push(`    expect((node as any).${slotProp}()).toBeDefined();`);
 			} else if (!slotIsKindEnum) {

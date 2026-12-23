@@ -2,7 +2,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { irPlanOf, type IrMember } from '../compiler/model/ir-surface.ts';
 import type { TypesEmitInput } from './inputs/types.ts';
 import { genericType, typeofType } from './type-expression.ts';
-import { callValue, nameValue } from './value-expression.ts';
+import { booleanValue, callValue, nameValue } from './value-expression.ts';
 import { groupTypeOf, IR_TYPE, irModuleOf, withMembers, type BuilderSurface, type Member, type Ref } from './overlays/module.ts';
 
 const SURFACE_NOTE: Readonly<Record<BuilderSurface, string>> = {
@@ -39,7 +39,7 @@ export function builderNamespaceOf(nodeMap: NodeMap, refOf: (member: IrMember) =
 	return { ref, groups };
 }
 
-export function irEntryModule(surface: BuilderSurface): TypesEmitInput {
+export function irEntryModule(surface: BuilderSurface, asksSurface: boolean): TypesEmitInput {
 	return {
 		items: [
 			{ kind: 'import', source: './factories/overlays/ir.js', typeOnly: false, specifiers: [{ name: 'builderNamespace' }, { name: IR_TYPE, typeOnly: true }] },
@@ -49,7 +49,7 @@ export function irEntryModule(surface: BuilderSurface): TypesEmitInput {
 				name: 'ir',
 				exported: true,
 				type: genericType(IR_TYPE, typeofType('builders')),
-				value: callValue(nameValue('builderNamespace'), nameValue('builders')),
+				value: callValue(nameValue('builderNamespace'), nameValue('builders'), ...(asksSurface ? [booleanValue(surface === 'loose')] : [])),
 				comment: [...IR_NOTE, SURFACE_NOTE[surface]]
 			}
 		]

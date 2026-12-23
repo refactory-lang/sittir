@@ -28,6 +28,8 @@ export function valueNodeOf(t: B, value: ValueExpression, verbatim: VerbatimValu
 			return t.subscriptExpression({ object: again(value.object) as never, index: again(value.index) as never });
 		case 'nullValue':
 			return t.null;
+		case 'booleanValue':
+			return value.value ? t.true : t.false;
 		case 'stringValue':
 			return str(value.value);
 		case 'numberValue':

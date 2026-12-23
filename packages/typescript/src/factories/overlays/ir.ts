@@ -283,26 +283,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders, $loose: boolean): Ir<Builders> {
 	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
-	const memberExpression: Overlay.Routes<Builders>['memberExpression'] = Object.freeze(
-		Object.assign(delegate($at('buildMemberExpression')), {
-			dot: F.buildMemberExpressionDot,
-			optional: F.buildMemberExpressionOptional
-		} as const)
-	);
-	const objectType: Overlay.Routes<Builders>['objectType'] = Object.freeze(
-		Object.assign(delegate($at('buildObjectType')), {
-			curly: F.buildObjectTypeCurly,
-			flow: F.buildObjectTypeFlow
-		} as const)
-	);
-	const interfaceBody: Overlay.Routes<Builders>['interfaceBody'] = Object.freeze(
-		Object.assign(delegate($at('buildInterfaceBody')), {
-			curly: F.buildInterfaceBodyCurly,
-			flow: F.buildInterfaceBodyFlow
-		} as const)
-	);
 	const namespaceExport$default: Overlay.Routes<Builders>['namespaceExport$default'] = K.namespaceExport$default(
 		$at('buildNamespaceExport'),
 		TSKindId.DefaultKeyword
@@ -400,6 +382,22 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		Object.assign(delegate($at('buildArrowFunction')), {
 			parameter: arrowFunction$parameter,
 			callSignature: arrowFunction$callSignature
+		} as const)
+	);
+	const memberExpression$dot: Overlay.Routes<Builders>['memberExpression$dot'] = K.memberExpression$dot(
+		$at('buildMemberExpression'),
+		TSKindId.MemberExpression,
+		{ operator: TSKindId.Dot }
+	);
+	const memberExpression$optional: Overlay.Routes<Builders>['memberExpression$optional'] = K.memberExpression$optional(
+		$at('buildMemberExpression'),
+		TSKindId.MemberExpression,
+		{ operator: TSKindId.OptionalChain }
+	);
+	const memberExpression: Overlay.Routes<Builders>['memberExpression'] = Object.freeze(
+		Object.assign(delegate($at('buildMemberExpression')), {
+			dot: memberExpression$dot,
+			optional: memberExpression$optional
 		} as const)
 	);
 	const lhsExpression$memberExpression: Overlay.Routes<Builders>['lhsExpression$memberExpression'] =
@@ -507,9 +505,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const typeQueryMemberExpression$dot: Overlay.Routes<Builders>['typeQueryMemberExpression$dot'] =
-		K.typeQueryMemberExpression$dot($at('buildTypeQueryMemberExpression'), TSKindId.Dot);
+		K.typeQueryMemberExpression$dot($at('buildTypeQueryMemberExpression'), TSKindId.TypeQueryMemberExpression, {
+			operator: TSKindId.Dot
+		});
 	const typeQueryMemberExpression$qmarkDot: Overlay.Routes<Builders>['typeQueryMemberExpression$qmarkDot'] =
-		K.typeQueryMemberExpression$qmarkDot($at('buildTypeQueryMemberExpression'), TSKindId.QmarkDot);
+		K.typeQueryMemberExpression$qmarkDot($at('buildTypeQueryMemberExpression'), TSKindId.TypeQueryMemberExpression, {
+			operator: TSKindId.QmarkDot
+		});
 	const typeQueryMemberExpression: Overlay.Routes<Builders>['typeQueryMemberExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildTypeQueryMemberExpression')), {
 			dot: typeQueryMemberExpression$dot,
@@ -519,6 +521,25 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const numberFloatPoint: Overlay.Routes<Builders>['numberFloatPoint'] = $at('numberFloatPoint$seated');
 	const numberFloatLeadingPoint: Overlay.Routes<Builders>['numberFloatLeadingPoint'] = $at(
 		'numberFloatLeadingPoint$seated'
+	);
+	const objectType$curly: Overlay.Routes<Builders>['objectType$curly'] = K.objectType$curly(
+		$at('buildObjectType'),
+		$at('buildObjectTypeContent'),
+		TSKindId.ObjectTypeContent,
+		TSKindId.ObjectType,
+		{ opening: TSKindId.Lbrace, closing: TSKindId.Rbrace },
+		$loose
+	);
+	const objectType$flow: Overlay.Routes<Builders>['objectType$flow'] = K.objectType$flow(
+		$at('buildObjectType'),
+		$at('buildObjectTypeContent'),
+		TSKindId.ObjectTypeContent,
+		TSKindId.ObjectType,
+		{ opening: TSKindId.LbracePipe, closing: TSKindId.PipeRbrace },
+		$loose
+	);
+	const objectType: Overlay.Routes<Builders>['objectType'] = Object.freeze(
+		Object.assign(delegate($at('objectType$seated')), { curly: objectType$curly, flow: objectType$flow } as const)
 	);
 	const constraint$extends: Overlay.Routes<Builders>['constraint$extends'] = K.constraint$extends(
 		$at('buildConstraint'),
@@ -559,7 +580,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const importSpecifierAs$default: Overlay.Routes<Builders>['importSpecifierAs$default'] = K.importSpecifierAs$default(
 		$at('buildImportSpecifierAs'),
-		TSKindId.DefaultKeyword
+		TSKindId.ImportSpecifierAs,
+		{ name: TSKindId.DefaultKeyword }
 	);
 	const importSpecifierAs: Overlay.Routes<Builders>['importSpecifierAs'] = Object.freeze(
 		Object.assign(delegate($at('buildImportSpecifierAs')), { default: importSpecifierAs$default } as const)
@@ -1200,6 +1222,28 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		);
 	const formalParametersElementsReceiver: Overlay.Routes<Builders>['formalParametersElementsReceiver'] = $at(
 		'formalParametersElementsReceiver$seated'
+	);
+	const interfaceBody$curly: Overlay.Routes<Builders>['interfaceBody$curly'] = K.interfaceBody$curly(
+		$at('buildInterfaceBody'),
+		$at('buildObjectTypeContent'),
+		TSKindId.ObjectTypeContent,
+		TSKindId.InterfaceBody,
+		{ opening: TSKindId.Lbrace, closing: TSKindId.Rbrace },
+		$loose
+	);
+	const interfaceBody$flow: Overlay.Routes<Builders>['interfaceBody$flow'] = K.interfaceBody$flow(
+		$at('buildInterfaceBody'),
+		$at('buildObjectTypeContent'),
+		TSKindId.ObjectTypeContent,
+		TSKindId.InterfaceBody,
+		{ opening: TSKindId.LbracePipe, closing: TSKindId.PipeRbrace },
+		$loose
+	);
+	const interfaceBody: Overlay.Routes<Builders>['interfaceBody'] = Object.freeze(
+		Object.assign(delegate($at('interfaceBody$seated')), {
+			curly: interfaceBody$curly,
+			flow: interfaceBody$flow
+		} as const)
 	);
 	const declaration: Overlay.Routes<Builders>['declaration'] = Object.freeze({
 		function: $at('buildFunctionDeclaration'),
