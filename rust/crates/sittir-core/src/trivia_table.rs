@@ -142,7 +142,7 @@ fn same_row(source: &[u8], a: u32, b: u32) -> bool {
 /// ending at `end` ends on: no line break between them, and the node's text
 /// does not end in one, since a token whose text ends in a line break has
 /// ended its line (go's `\n` terminator takes a whole run of them).
-fn on_row_ending_at(source: &[u8], end: u32, start: u32) -> bool {
+pub(crate) fn on_row_ending_at(source: &[u8], end: u32, start: u32) -> bool {
     let ended = end > 0 && source.get(end as usize - 1) == Some(&b'\n');
     !ended && same_row(source, end, start)
 }

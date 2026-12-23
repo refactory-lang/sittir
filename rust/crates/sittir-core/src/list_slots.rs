@@ -122,39 +122,43 @@ pub fn list_items(routed: &Routed, source: &[u8]) -> Vec<(crate::types::NodeInde
 /// The blank-line kind the source between `from` (an item's end) and `to`
 /// (the next item's start), holding `extras` in document order, sets the
 /// next item apart with: the kind (`GeometryGap::kind`) of the first run of
-/// line breaks after the item and the extras on its last row, where it
-/// breaks two lines or more before the next extra, token or the item; none
-/// where it breaks fewer. A blank line between an extra on a row of its
-/// own, or after the separator, and the item does not count: that extra
-/// leads the item (`trivia_table::owner`). An extra whose bytes end in a
-/// line break ends its row.
+/// two line breaks or more between the item's last trailing extra and the
+/// next item's first leading one, on either side of the separator; none
+/// where no run there breaks two. The extras divide as `trivia_table::owner`
+/// gives them: one before the separator trails the item, one past it leads
+/// the next, and with no separator between, one trails the item only on the
+/// row it ends on. A blank line past either lies on that extra's side. An
+/// extra whose bytes end in a line break ends its row.
 #[must_use]
 pub fn sets_apart(source: &[u8], from: u32, to: u32, extras: impl IntoIterator<Item = crate::types::Span>) -> Option<crate::layout_kinds::LayoutKinds> {
     let apart = |breaks: u32| (breaks >= 2).then(|| crate::classify::GeometryGap { breaks, spaces: 0 }.kind());
-    let bytes = source;
     let mut extras = extras.into_iter().filter(|extra| extra.start >= from && extra.end <= to).peekable();
-    let (mut breaks, mut separated) = (0, false);
+    let (mut breaks, mut before_separator, mut separated) = (0, None, false);
+    let mut unless_separated = None;
     let mut at = from;
     while at < to {
         if let Some(extra) = extras.next_if(|extra| extra.start <= at) {
-            if breaks > 0 || separated {
-                return apart(breaks);
+            if separated {
+                break;
             }
-            if extra.end > extra.start && bytes.get(extra.end as usize - 1) == Some(&b'\n') {
-                breaks = 1;
+            if unless_separated.is_none() && !crate::trivia_table::on_row_ending_at(source, from, extra.start) {
+                unless_separated = Some(apart(breaks));
             }
+            breaks = u32::from(extra.end > extra.start && source.get(extra.end as usize - 1) == Some(&b'\n'));
             at = at.max(extra.end);
             continue;
         }
-        match bytes.get(at as usize) {
+        match source.get(at as usize) {
             Some(b'\n') => breaks += 1,
             Some(&byte) if crate::points::blank(byte) => {}
-            Some(_) if breaks > 0 => return apart(breaks),
-            _ => separated = true,
+            _ => {
+                before_separator = before_separator.or(apart(breaks));
+                (breaks, separated, unless_separated) = (0, true, None);
+            }
         }
         at += 1;
     }
-    apart(breaks)
+    unless_separated.unwrap_or_else(|| before_separator.or(apart(breaks)))
 }
 
 /// The value most of `values` take. On a tie, `preferred` when it is among
@@ -292,6 +296,36 @@ mod tests {
         assert!(apart("a();  // t\n\nb();", "a();", "b();", &["// t"]));
         assert!(apart("a(); // t\n\n// c\nb();", "a();", "b();", &["// t", "// c"]));
         assert!(!apart("a(); /* m\n\nn */\nb();", "a();", "b();", &["/* m\n\nn */"]));
+    }
+
+    #[test]
+    fn an_extra_before_the_separator_is_the_items_so_the_blank_line_is_measured_after_it() {
+        assert!(!apart("a\n\n// c\n, b", "a", "b", &["// c"]));
+        assert!(!apart("a\n\n/* c */ , b", "a", "b", &["/* c */"]));
+        assert!(apart("a // c\n\n, b", "a", "b", &["// c"]));
+        assert!(apart("a\n// c\n\n, b", "a", "b", &["// c"]));
+        assert!(apart("a\n\n// c\n\n, b", "a", "b", &["// c"]));
+        assert!(!apart("a\n// c\n, // d\n\nb", "a", "b", &["// c", "// d"]));
+        assert!(apart("a,\n\n// c\n// d\nb", "a", "b", &["// c", "// d"]));
+        assert!(apart("a // c\n\n, // d\n\nb", "a", "b", &["// c", "// d"]));
+    }
+
+    #[test]
+    fn an_extra_on_the_last_row_of_a_longer_one_leads_the_next_item_unless_a_separator_follows() {
+        for (row, comment) in [("\n", "/* t\n m */"), ("\r\n", "/* t\r\n m */")] {
+            assert!(!apart(&format!("a(); {comment} /* c */{row}{row}b();"), "a();", "b();", &[comment, "/* c */"]));
+            assert!(apart(&format!("a(); {comment}{row}{row}/* c */ b();"), "a();", "b();", &[comment, "/* c */"]));
+            assert!(apart(&format!("a {comment} /* c */{row}{row}, b"), "a", "b", &[comment, "/* c */"]));
+        }
+    }
+
+    #[test]
+    fn a_blank_line_on_either_side_of_the_separator_sets_the_item_apart() {
+        assert!(apart("a\n,\n\nb", "a", "b", &[]));
+        assert!(apart("a\n\n,\nb", "a", "b", &[]));
+        assert!(apart("a /* t */\r\n,\r\n\r\nb", "a", "b", &["/* t */"]));
+        assert!(!apart("a\n,\nb", "a", "b", &[]));
+        assert!(!apart("a\n, // c\n\nb", "a", "b", &["// c"]));
     }
 
     #[test]
