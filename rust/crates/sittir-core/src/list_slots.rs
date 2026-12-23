@@ -125,18 +125,19 @@ pub fn list_items(routed: &Routed, source: &[u8]) -> Vec<(crate::types::NodeInde
 /// line breaks after the item and the extras on its last row, where it
 /// breaks two lines or more before the next extra, token or the item; none
 /// where it breaks fewer. A blank line between an extra on a row of its
-/// own and the item does not count: that extra leads the item. An extra
-/// whose bytes end in a line break ends its row.
+/// own, or after the separator, and the item does not count: that extra
+/// leads the item (`trivia_table::owner`). An extra whose bytes end in a
+/// line break ends its row.
 #[must_use]
 pub fn sets_apart(source: &[u8], from: u32, to: u32, extras: impl IntoIterator<Item = crate::types::Span>) -> Option<crate::layout_kinds::LayoutKinds> {
     let apart = |breaks: u32| (breaks >= 2).then(|| crate::classify::GeometryGap { breaks, spaces: 0 }.kind());
     let bytes = source;
     let mut extras = extras.into_iter().filter(|extra| extra.start >= from && extra.end <= to).peekable();
-    let mut breaks = 0;
+    let (mut breaks, mut separated) = (0, false);
     let mut at = from;
     while at < to {
         if let Some(extra) = extras.next_if(|extra| extra.start <= at) {
-            if breaks > 0 {
+            if breaks > 0 || separated {
                 return apart(breaks);
             }
             if extra.end > extra.start && bytes.get(extra.end as usize - 1) == Some(&b'\n') {
@@ -149,7 +150,7 @@ pub fn sets_apart(source: &[u8], from: u32, to: u32, extras: impl IntoIterator<I
             Some(b'\n') => breaks += 1,
             Some(&byte) if crate::points::blank(byte) => {}
             Some(_) if breaks > 0 => return apart(breaks),
-            _ => {}
+            _ => separated = true,
         }
         at += 1;
     }
@@ -300,6 +301,15 @@ mod tests {
         assert!(!apart("a\n, b", "a", "b", &[]));
         assert!(apart("a # t\n\nb", "a", "b", &["# t\n"]));
         assert!(!apart("a # t\nb", "a", "b", &["# t\n"]));
+    }
+
+    #[test]
+    fn a_blank_line_after_an_extra_past_the_separator_is_that_extra_s() {
+        assert!(!apart("a, // c\n\nb", "a", "b", &["// c"]));
+        assert!(!apart("a, /* c */ // d\n\nb", "a", "b", &["/* c */", "// d"]));
+        assert!(!apart("a /* t */, // c\n\nb", "a", "b", &["/* t */", "// c"]));
+        assert!(apart("a /* t */,\n\nb", "a", "b", &["/* t */"]));
+        assert!(apart("a,\n\n// c\n\nb", "a", "b", &["// c"]));
     }
 
     #[test]

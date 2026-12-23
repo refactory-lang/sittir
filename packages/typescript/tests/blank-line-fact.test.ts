@@ -8,6 +8,18 @@ const rebuilt = [
 	['a statement the source did not set apart gets no blank line', 'a();\nb();\n', 'a();\nb();\n']
 ] as const;
 
+describe.each(['object', 'arena'] as const)('a list with separators writes each blank line once (%s storage)', (nodeStorage) => {
+	it.each([
+		['[a, // c\n\n  b];\n', '[a, // c\n\nb]'],
+		['[a,\n\n  // c\n  b];\n', '[a,\n\n// c\nb]'],
+		['[a,\n\n  // c\n\n  b];\n', '[a,\n\n// c\n\nb]']
+	])('rebuilds %j with its own items', async (source, expected) => {
+		using engine = await createEngine(typescript, { nodeStorage });
+		const [array] = engine.parse(source).$query().$descendants.ofType(typescript.kinds.Array);
+		expect(array!.$with.elements([...array!.elements()]).$render()).toBe(expected);
+	});
+});
+
 describe.each(['object', 'arena'] as const)('a rebuilt list writes the blank lines the source set an item apart with, up to two (%s storage)', (nodeStorage) => {
 	it.each(rebuilt)('%s', async (_, source, expected) => {
 		using engine = await createEngine(typescript, { nodeStorage });
