@@ -551,7 +551,7 @@ What a slot item is the same item by across a rebuild: a read node, or one rebui
 
 Where each item a list is given comes from: its place in the list that is set, and whether it is that very item (`same`) or an edit of it. `undefined` is an item the list did not give. It takes time and memory linear in the two lists. The one rule for a list whose items stand in wrappers (`inOwnWrappers`) and one whose items don't (`realignedUnits`, where `wrappers` and `contents` are the same list).
 
-A place is claimed once, in this order: by its wrapper given whole, by its content (`nodeIdentity`), then by an edit of either (`itemIdentity`). So an unchanged item is never passed over for an edit of it, and a node a list holds more than once takes its places in order.
+A place is claimed once, in this order: by its wrapper given whole, by its content (`nodeIdentity`), then by an edit of either (`itemIdentity`). So an unchanged item is never passed over for an edit of it, and a node a list holds more than once takes its places in order. An edit's place says only where the units after it stand, so edits are looked for only where both lists hold a unit.
 
 Units have no identity. An item with a place starts a run, and a unit is the unit of its kind at the same count in the run after the last such item before it, or after the start. An item with no place starts none, so a new item put between a kept node and a unit leaves the unit in that node's run. A unit no run places pairs, in order, with a unit of its kind nothing placed, so two different units that swapped places both keep their sides.
 

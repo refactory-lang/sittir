@@ -570,8 +570,6 @@ interface ItemOrigin {
 export function originsOf(given: readonly unknown[], { wrappers, contents }: WrappedItems, arena: Arena | undefined): readonly (ItemOrigin | undefined)[] {
 	const origins: (ItemOrigin | undefined)[] = given.map(() => undefined);
 	const keptAt = new Map<number, number>();
-	const itself = (item: unknown): unknown => (isUnitItem(item) ? undefined : nodeIdentity(item, arena));
-	const source = (item: unknown): unknown => (isUnitItem(item) ? undefined : itemIdentity(item, arena));
 	const claim = (held: ArrayLike<unknown>, nameOf: (item: unknown) => unknown, names: readonly unknown[], same: boolean): void => {
 		if (!names.some((name, item) => name !== undefined && origins[item] === undefined)) return;
 		const places = new Map<unknown, Queue>();
@@ -583,11 +581,15 @@ export function originsOf(given: readonly unknown[], { wrappers, contents }: Wra
 			keptAt.set(at, item);
 		});
 	};
-	for (const [nameOf, same] of [[itself, true], [source, false]] as const) {
+	const claimBy = (identityOf: (item: unknown, arena: Arena | undefined) => unknown, same: boolean): void => {
+		const nameOf = (item: unknown): unknown => (isUnitItem(item) ? undefined : identityOf(item, arena));
 		const names = given.map((item, at) => (origins[at] === undefined ? nameOf(item) : undefined));
 		if (wrappers !== contents) claim(wrappers, nameOf, names, same);
 		claim(contents, nameOf, names, same);
-	}
+	};
+	claimBy(nodeIdentity, true);
+	if (!hasUnit(given, 0, given.length) || !hasUnit(contents, 0, contents.length)) return origins;
+	claimBy(itemIdentity, false);
 	const runs = new Map<number, Map<unknown, Queue>>();
 	let run = -1;
 	given.forEach((item, at) => {
