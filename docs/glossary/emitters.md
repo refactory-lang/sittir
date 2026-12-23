@@ -5605,7 +5605,7 @@ Emits the wrap function for a `'list'`-classified kind. The list's own view (`li
 
 ### `packages/codegen/src/emitters/from.ts::KindInterner`
 
-The module's interner, passed through every resolver emitter call: called with a kind list it returns that list's constant (`_K<n>`, or a supertype's `_super_<name>`); its `site` returns the constant of a word site's refused-word map (`_S<n>`, `wordSiteOf`). One closure owns both tables, so every emitter that can resolve a slot can name its site without another parameter.
+The module's interner, passed through every resolver emitter call: called with a kind list it returns that list's constant (`_K<n>`, or a supertype's `_super_<name>`); its `site` returns the constant of a refusal map (`_S<n>`): a slot's refused words (`wordSiteOf`); its `members` returns the name of the function giving a slot's shadowed texts and their ids (`shadowedTextIdPairs`). One closure owns both tables, so every emitter that can resolve a slot can name its site without another parameter.
 
 ### `packages/codegen/src/emitters/is.ts::EmitIsConfig::generatedIdTables`
 
@@ -6436,7 +6436,11 @@ route those literals by kind ids the parser never issues there.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedMemberTexts`
 
-The member texts of the enum arms of a slot that also admits an arm of another storage, leaving out the texts a keyword arm of the same slot spells (`as` at rust's non-special-token slot, where the keyword route builds the member) and the texts a keyword branch the slot itself admits builds (`this`, which has its own leaf and so stays buildable as text), the same branch kinds its coercer resolves a bare keyword through. A bare string equal to one of them builds the other arm, an identifier for example, which renders the same text and parses back as the member. The types emitter writes them as the node's `__shadowedTexts__` table, and the coercer's declared input, the options overloads and a list coercer's items carry them; a slot holding only an enum has none, because its text resolves to the member. Nothing here is read at run time.
+The member texts of the enum arms of a slot that also admits an arm of another storage, leaving out the texts a keyword arm of the same slot spells (`as` at rust's non-special-token slot, where the keyword route builds the member) and the texts a keyword branch the slot itself admits builds (`this`, which has its own leaf and so stays buildable as text), the same branch kinds its coercer resolves a bare keyword through. A bare string equal to one of them builds the other arm, an identifier for example, which renders the same text and parses back as the member. The types emitter writes them as the node's `__shadowedTexts__` table, and the coercer's declared input, the options overloads and a list coercer's items carry them; a slot holding only an enum has none, because its text resolves to the member. At run time such a text reaches the arm that builds it; only a text no arm builds fails, and the coercer then names the slot and the member's kind id (`shadowedTextIdPairs`).
+
+### `packages/codegen/src/emitters/shared.ts::shadowedTextIdPairs`
+
+Each shadowed member text of a slot with that member's kind id. The coercer emits them as a function, not a constant, and passes it to the resolvers, which call it only on a line that is about to throw, to say which slot refused the text and which kind id names the member. An accepted input builds none of it.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedSlotTexts`
 
