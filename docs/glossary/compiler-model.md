@@ -7434,9 +7434,13 @@ Whether `rule` is an optional trailing separator: an optional member that writes
 
 A wrapper chain as a slot that holds copies reads through it: the same wrappers, each with the slot of the kind the place before it holds (`heldSlotOf`). A copy of a kind reads through its source's accessors, so its reads follow its source's chain and only the slots narrow. A place that holds a copy of a type whose own list is a copy held to one item reads one item there, through the accessor that reads any number elsewhere. A slot that holds no copy gives the chain back with the slots it has.
 
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldSlotsOf`
+
+The slots named as `inner` on what `holder` holds, one for each different copy, each with the kinds and the count that copy admits; `inner` itself, alone, where any value holds the whole kind. The types a slot takes read a list from here, one list type for each copy, so a slot holding a copy of one word and a copy of any numbers takes neither two words nor a mix.
+
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldSlotOf`
 
-The slot named as `inner` is on the kind `holder` holds (`node-map.ts::foldedKindOf`): `inner` itself where any value holds the whole kind, a copy's own slot where every value holds that copy, and the values of all of them where they hold different copies, each read with the widest count of any (`node-map.ts::dedupeValues`), whichever copy comes first. A slot's loose input reads the items of the list it holds from here too (`emitters/types.ts::wrapChildrenListHint`).
+`heldSlotsOf` as one slot, for what a slot reads as: where the holder holds different copies, the values of all of them, each read with the widest count of any (`node-map.ts::dedupeValues`), whichever copy comes first.
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldListItems`
 

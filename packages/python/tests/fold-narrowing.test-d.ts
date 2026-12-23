@@ -116,6 +116,12 @@ export function aSetterOnALambdaKeepsItsOtherReads(): void {
 	expectTrue<Equals<ReturnType<typeof two.body>, T.Identifier.Bound>>();
 	expectTrue<Equals<ReturnType<typeof array.body>, T.Identifier.Bound>>();
 	expectTrue<Equals<ReturnType<typeof array.parameters>, readonly [T.Identifier.Bound, T.Identifier.Bound]>>();
+	const [optioned, optionedArray] = [lambda.$with.parameters({ delimiter: undefined }, a, b), lambda.$with.parameters({ delimiter: undefined }, [a, b])];
+	expectTrue<Equals<ReturnType<typeof optioned.parameters>, readonly [T.Identifier.Bound, T.Identifier.Bound]>>();
+	expectTrue<Equals<ReturnType<typeof optionedArray.parameters>, readonly [T.Identifier.Bound, T.Identifier.Bound]>>();
+	expectTrue<Equals<ReturnType<typeof optioned.body>, T.Identifier.Bound>>();
+	const positional = lambda.$with.parameters(a, py.kinds.PositionalSeparator);
+	expectTrue<Equals<ReturnType<typeof positional.parameters>, readonly [T.Identifier.Bound, typeof py.kinds.PositionalSeparator]>>();
 	const wide: T.LambdaExpression.Bound[] = [lambda, set, again, cleared, one, two, array];
 	void wide;
 }
@@ -128,6 +134,9 @@ export function aSetterGivenAWrapperReadsWhatItHolds(): void {
 	expectTrue<Equals<ReturnType<typeof set.body>, T.Identifier.Bound>>();
 	// @ts-expect-error a list of parameters is read, not the wrapper it was given
 	set.parameters()?.$render();
+	const listed = ir.lambdaExpression({ body: ir.identifier('b') }).$with.parameters(ir.parametersElements(ir.identifier('a'), ir.identifier('b')));
+	expectTrue<Equals<ReturnType<typeof listed.body>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof listed.parameters>, ReturnType<T.LambdaExpression.Bound['parameters']>>>();
 	void wide;
 }
 

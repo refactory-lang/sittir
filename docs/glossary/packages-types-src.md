@@ -1064,7 +1064,7 @@ The slot that was set starts from what the kind's own setter declares it to read
 
 ### `packages/types/src/node-surface.ts::GivenRead`
 
-What a slot reads as once a value of type `V` was given to it, where the kind's own setter declares it to read as `Declared`. A setter also takes values the slot never reads back: a config, a wrapper whose items the slot stores, a list written as separate arguments. So the value narrows the read only where it is one of the declared reads. A node keeps its kind (`GivenNode`), and its own narrowings where it has any. A list is taken item by item and reads as `readonly`, as every list a node returns is frozen (`GivenItems`). Anything else reads as declared.
+What a slot reads as once a value of type `V` was given to it, where the kind's own setter declares it to read as `Declared`. A setter also takes values the slot never reads back: a config, a wrapper whose items the slot stores, a list written as separate arguments. So the value narrows the read only where it is one of the declared reads. A node keeps its kind (`GivenNode`), and its own narrowings where it has any. A list is taken item by item and reads as `readonly`, as every list a node returns is frozen (`GivenItems`). It is the same list whether its items are given apart or in one array, and whether or not options lead them (`RowItems`). A list node given alone is not one item, and its type doesn't say how many it holds, so the slot reads as declared. Anything else does too.
 
 ### `packages/types/src/node-surface.ts::NarrowingMember`
 

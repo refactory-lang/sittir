@@ -8,6 +8,7 @@ const ITEM = "field('item', choice($.word, $.num))";
 const shown = (copy: string): string => `alias(${copy}, $.items)`;
 const ONE_ITEM = shown("edit(copy('items'), { 1: blank() })");
 const WORDS = shown("edit(copy('items'), { 'item:': $.word })");
+const ONE_WORD = shown("edit(copy('items', { name: '_items_one' }), { 'item:': $.word, 1: blank() })");
 const NUMS = shown("edit(copy('items', { name: '_items_num' }), { 'item:': $.num })");
 const throughDyn = (list: string): string => `field('type', edit(copy('dyn'), { 'items:': ${list} }))`;
 
@@ -72,7 +73,7 @@ describe('the calls a builder takes where a slot holds a copy that narrows its l
 	it.each([
 		['one order', `field('list', choice(${WORDS}, seq('!', ${NUMS})))`],
 		['the other order', `field('list', choice(seq('!', ${NUMS}), ${WORDS}))`]
-	])('two copies, %s: what either holds, and a strict builder no mix', async (_label, content) => {
+	])('two copies, %s: what either holds, never a mix', async (_label, content) => {
 		expect(
 			await callsOf(content, [
 				'buildRef(word, word);',
@@ -82,7 +83,25 @@ describe('the calls a builder takes where a slot holds a copy that narrows its l
 				refused('buildRef(word, num);'),
 				refused('buildRef([word, num]);'),
 				'coerceToRef([word, word]);',
-				'coerceToRef([num, num]);'
+				'coerceToRef([num, num]);',
+				refused('coerceToRef(word, num);'),
+				refused('coerceToRef([word, num]);')
+			])
+		).toEqual([]);
+	}, 300_000);
+
+	it.each([
+		['one order', `field('list', choice(${ONE_WORD}, seq('!', ${NUMS})))`],
+		['the other order', `field('list', choice(seq('!', ${NUMS}), ${ONE_WORD}))`]
+	])('two copies of different lengths, %s: each keeps its own', async (_label, content) => {
+		expect(
+			await callsOf(content, [
+				'buildRef([word]);',
+				'buildRef([num, num]);',
+				refused('buildRef([word, word]);'),
+				'coerceToRef([word]);',
+				'coerceToRef([num, num]);',
+				refused('coerceToRef([word, word]);')
 			])
 		).toEqual([]);
 	}, 300_000);

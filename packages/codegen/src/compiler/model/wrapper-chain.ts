@@ -161,12 +161,15 @@ function canBeEmpty(slot: AssembledNonterminal): boolean {
 	return !isRequired(slot) || (multiple && !nonEmpty);
 }
 
-export function heldSlotOf(holder: AssembledNonterminal, inner: AssembledNonterminal, nodeMap: NodeMap): AssembledNonterminal {
+export function heldSlotsOf(holder: AssembledNonterminal, inner: AssembledNonterminal, nodeMap: NodeMap): readonly AssembledNonterminal[] {
 	const kinds = new Set(holder.values.map((value) => (isNodeRef(value) ? foldedKindOf(value, nodeMap) : undefined)));
 	const held = [...kinds].flatMap((kind) => (kind === undefined ? [] : (storageNodeOf(kind).slots.find((slot) => slot.name === inner.name) ?? [])));
-	const [first, ...others] = held;
-	if (first === undefined || held.length < kinds.size || held.includes(inner)) return inner;
-	return others.length === 0 ? first : first.with({ values: dedupeValues(held.flatMap((slot) => slot.values)) });
+	return held.length === 0 || held.length < kinds.size || held.includes(inner) ? [inner] : held;
+}
+
+export function heldSlotOf(holder: AssembledNonterminal, inner: AssembledNonterminal, nodeMap: NodeMap): AssembledNonterminal {
+	const [first, ...others] = heldSlotsOf(holder, inner, nodeMap);
+	return others.length === 0 ? first! : first!.with({ values: dedupeValues([first!, ...others].flatMap((slot) => slot.values)) });
 }
 
 export function chainHeldBy(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): WrapperChain {

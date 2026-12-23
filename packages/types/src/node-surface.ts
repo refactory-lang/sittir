@@ -154,8 +154,16 @@ type AdmittedItems<S, P extends keyof SlotHintsOf<S>> = SlotInput<S, P> extends 
 		? RestItems<Admitted>
 		: never
 	: never;
-type NodeList = readonly { readonly $type: unknown }[];
-type RowItems<A> = A extends NodeList ? A : A extends readonly [infer Only extends NodeList] ? Only : unknown;
+type ListOfItems = readonly ({ readonly $type: unknown } | number)[];
+type RowItems<A> = A extends ListOfItems
+	? A
+	: A extends readonly [infer Only extends ListOfItems]
+		? Only
+		: A extends readonly [infer Lead, ...infer Rest]
+			? Lead extends { readonly $type: unknown } | readonly unknown[]
+				? unknown
+				: RowItems<Rest>
+			: unknown;
 
 type SetterResults<Setter> = Setter extends { (...args: never[]): infer First; (...args: never[]): infer Last } ? { readonly any: First | Last; readonly last: Last } : never;
 type ReadAt<S, P extends PropertyKey> = S extends { readonly [Q in P]: () => infer Read } ? Read : never;
@@ -173,7 +181,11 @@ type GivenNode<Declared, V, Same> = [Same] extends [never] ? Declared : V extend
 type GivenItems<Declared, V extends readonly unknown[], List> = [List] extends [never]
 	? Declared
 	: List extends readonly (infer Item)[]
-		? { readonly [I in keyof V]: GivenValue<Item, V[I]> } | (V extends readonly [unknown, ...unknown[]] ? never : Extract<Declared, undefined>)
+		? V extends readonly [infer Only extends { readonly $type: unknown } & ListOfItems]
+			? [Extract<Item, { readonly $type: Only['$type'] }>] extends [never]
+				? Declared
+				: readonly [GivenValue<Item, Only>]
+			: { readonly [I in keyof V]: GivenValue<Item, V[I]> } | (V extends readonly [unknown, ...unknown[]] ? never : Extract<Declared, undefined>)
 		: Declared;
 
 type Resolve<R, ByKindId> = R extends number
