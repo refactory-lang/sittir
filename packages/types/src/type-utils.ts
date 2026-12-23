@@ -4,4 +4,6 @@ export type NarrowedKeys<T, Markers = never> = [Extract<Exclude<keyof T, Narrowi
 
 export type ReadAt<T, P extends PropertyKey> = T extends { readonly [Q in P]: () => infer Read } ? Read : never;
 
+export type ItemOfRead<Read> = Read extends readonly (infer Item)[] ? Item : Read;
+
 export type IsExactly<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;

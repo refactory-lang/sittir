@@ -535,8 +535,8 @@ pub struct NodeFacts {
     pub extra: bool,
     pub missing: bool,
     pub holds_error: bool,
-    /// A token whose text ends in a line break, with the next token starting
-    /// at its end.
+    /// A token whose text goes on after the line break it ends in
+    /// (`Kid::breaks_inside_text`), with the next token starting at its end.
     pub abuts_next: bool,
 }
 
@@ -553,14 +553,14 @@ impl NodeFacts {
         self.alias.unwrap_or(self.kind)
     }
 
-    /// Whether the token spanning `span` of `text` abuts the next token as
-    /// the text alone tells it: the token has width and ends in a line
-    /// break, and the byte after it is no whitespace, a byte only the next
-    /// token starts at.
+    /// `abuts_next` of the leaf of `kind` spanning `span` of `text`, as the
+    /// text and the grammar's `table` alone tell it: the leaf ends in a line
+    /// break and is not one itself (`WhitespaceTable::is_line_break`), and
+    /// the byte after it is no whitespace, a byte only the next token starts
+    /// at.
     #[must_use]
-    pub fn abuts_next_in(text: &[u8], span: Span) -> bool {
-        let bytes = text;
-        span.start < span.end && bytes.get(span.end as usize - 1) == Some(&b'\n') && bytes.get(span.end as usize).is_some_and(|byte| !byte.is_ascii_whitespace())
+    pub fn abuts_next_in(text: &[u8], span: Span, kind: KindId, table: &crate::render::WhitespaceTable) -> bool {
+        span.ends_line(text) && text.get(span.end as usize).is_some_and(|byte| !byte.is_ascii_whitespace()) && !table.is_line_break(text, span, kind)
     }
 
     fn put(self, put: &mut dyn FnMut(u32)) -> Result<(), ArenaError> {
@@ -869,8 +869,11 @@ pub struct SideRecord {
     pub spans: Vec<std::ops::Range<Address>>,
     /// A read's own side record: the byte offsets, sorted, at which its parse placed a
     /// side or kept a header gap, each within the node that side is the
-    /// side of; none for a read that does not keep them. Only
-    /// `SideRecord::starts_at` reads them back.
+    /// side of; none for a read that does not keep them. A parsed node's
+    /// record: where each token of its own that no row describes ends whose
+    /// text goes on right there after its line break
+    /// (`NodeFacts::abuts_next`), sorted; none for a record with no such
+    /// token. Only `SideRecord::starts_at` reads either back.
     pub starts: Option<Vec<u32>>,
     /// The record's rows, from the side record of rows its word 1 names,
     /// whose `next` is the side record that holds the fields above. A
@@ -1207,10 +1210,14 @@ impl SideRecord {
         spans.spans(arena)?.try_fold(false, |held, span| Ok(held | span?.contains(&address)))
     }
 
-    /// The starts the side record at `at` holds (`SideRecord::starts`);
-    /// none at `Address::NONE`.
+    /// The starts the side record at `at` holds (`SideRecord::starts`), a
+    /// side record of rows those of the one under it; none, read from its
+    /// mask alone, for one that holds none, and at `Address::NONE`.
     pub(super) fn starts_at(arena: &dyn ArenaRead, at: Address) -> Result<Option<&[u32]>, ArenaError> {
-        Self::lists_at(arena, at)?.starts.map(|starts| starts.starts(arena)).transpose()
+        match SideFacts::fields_at(arena, at)? {
+            Some((_, at, flags)) if flags & mask::STARTS != 0 => Self::lists_at(arena, at)?.starts.map(|starts| starts.starts(arena)).transpose(),
+            _ => Ok(None),
+        }
     }
 
     /// A read's own side record as the read opens: its source's entry

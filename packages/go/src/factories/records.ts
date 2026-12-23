@@ -14,8 +14,7 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
-	SupertypeSurface,
-	FoldRead,
+	FoldBuilt,
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
@@ -2850,10 +2849,7 @@ function withTypeArguments(node: object, setter: string, args: readonly unknown[
 
 export function buildPointerType<V extends Admit<T.Type>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerType, 'type'>>
-): SupertypeSurface<
-	{ readonly $type: TSKindId.PointerType; readonly type: () => FoldRead<V, {}, never> },
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly type: V }, TSKindId.PointerType, T.FoldFacts>;
 export function buildPointerType(value: Admit<T.Type>): T.PointerType.Bound {
 	const { _type } = D.buildPointerType$data(value);
 	const handle = currentHandle();

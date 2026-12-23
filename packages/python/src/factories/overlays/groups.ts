@@ -2,9 +2,7 @@
 import type * as F from '../raw.js';
 import type { AnyBuilders, Routes } from './routes.js';
 import type * as Overlay from './routes.js';
-
 export type { Routes };
-
 export interface Groups<Builders extends AnyBuilders> {
 	readonly statement: {
 		readonly if: Builders['buildIfStatement'];

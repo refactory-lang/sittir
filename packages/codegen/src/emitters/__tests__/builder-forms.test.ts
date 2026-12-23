@@ -36,7 +36,7 @@ describe("a form is the kind's builder with some slots set", () => {
 
 	it('takes the value of the one slot it leaves, and the config beside it', async () => {
 		const { combinators, typeOf } = await emit(ONE, PLUS);
-		expect(typeOf('plusForm')).toContain(`FormValue<OmitEach<ArgsOf<Builders['buildOwner']>[0], "operator">, "operand">`);
+		expect(typeOf('plusForm')).toContain(`FormValue<OmitEach<ArgsOf<Builders["buildOwner"]>[0], "operator">, "operand">`);
 		expect(typeOf('plusForm')).toContain('(value: V & ');
 		expect(combinators).toContain(
 			'loose && isFormConfig(value, "operand", kind, pins) ? { ...formConfig(value, kind, pins), operator: pins.operator } : { operand: value, operator: pins.operator }'
@@ -64,7 +64,7 @@ describe("a form is the kind's builder with some slots set", () => {
 
 	it('takes the items of a list slot', async () => {
 		const { combinators, typeOf } = await emit("seq(field('operator', choice('+', '-')), repeat(field('operands', $.word)))", PLUS);
-		expect(typeOf('plusForm')).toContain(`FormItems<OmitEach<ArgsOf<Builders['buildOwner']>[0], "operator">, "operands">`);
+		expect(typeOf('plusForm')).toContain(`FormItems<OmitEach<ArgsOf<Builders["buildOwner"]>[0], "operator">, "operands">`);
 		expect(combinators).toContain(
 			'loose && isFormConfig(args[0], "operands", kind, pins) ? { ...formConfig(args[0], kind, pins), operator: pins.operator } : { operands: restItems(args), operator: pins.operator }'
 		);

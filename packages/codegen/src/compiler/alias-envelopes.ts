@@ -154,6 +154,33 @@ export function linkFolds(input: FoldInput): void {
 		return difference === undefined ? [] : [mergeRefusal({ display, kinds: kinds.map((kind) => kind.kind), reason: difference })];
 	});
 	if (refused.length > 0) throw emitShapeFailures(refused);
+	for (const node of nodes.values()) if (node.foldedKinds !== undefined) stampFoldedSlots(node, node.foldedKinds, ctx);
+}
+
+function stampFoldedSlots(display: AssembledNode, kinds: readonly AssembledNode[], ctx: NodesCtx): void {
+	const reached = kinds.map((kind) => foldKindsUnder(kind, ctx));
+	for (const slot of storageNodeOf(display).slots) {
+		slot.foldedSlots = reached.map((members) => members.flatMap((member) => storageNodeOf(member).slots.filter((held) => held.name === slot.name)));
+	}
+}
+
+function foldKindsUnder(kind: AssembledNode, ctx: NodesCtx): readonly AssembledNode[] {
+	const reached = new Set([kind]);
+	const seen = new Set<AssembledNode>();
+	const visit = (values: readonly NodeOrTerminal[]): void => {
+		for (const value of values) {
+			if (!isNodeRef(value)) continue;
+			const member = foldedKindOf(value, ctx);
+			const node = nodeOfRef(value, ctx);
+			if (member !== undefined && member.foldedInto === kind.foldedInto) reached.add(member);
+			const storage = node === undefined || seen.has(node) ? undefined : storageNodeOf(node);
+			if (!(storage instanceof AssembledSupertype)) continue;
+			seen.add(node!);
+			visit(storage.subtypes);
+		}
+	};
+	for (const member of reached) for (const slot of storageNodeOf(member).slots) visit(slot.values);
+	return [...reached];
 }
 
 function heldFoldKinds(slot: AssembledNonterminal | undefined, ctx: NodesCtx): ReadonlyMap<string, string> {

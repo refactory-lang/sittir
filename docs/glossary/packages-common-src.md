@@ -12,15 +12,11 @@ Loads one of a language's builder modules an engine needs beside its namespace: 
 
 The one mapping from an engine's options to its native engine's: `format` passes through, and `render` becomes the native `options`. Absent keys stay absent.
 
-### `packages/common/src/create-engine.ts::unimplementedVerb`
-
-The error a file verb (`read`, `create`, `write`) raises while file changes are not implemented.
-
 ### `packages/common/src/create-engine.ts::assembleEngine`
 
 Builds one engine from a language's descriptor and loaded hooks: it creates the native engine from the mapped options, an `EngineIdentity` (carrying the language's portable rows when its grammar has bindings, so a guard reaches them through the node's engine) and the handle that shares it with every node the engine stamps, and exposes the language's guards (`guardsOf`: the descriptor's own `is` when it was composed for that descriptor) and kind ids (`language.kinds`), the same objects on every engine of the language, and a scoped `build`. The node guards (`isNode`, `isParsedNode`, `isFactoryNode`, `isErrorNode`, `isEmptyNode`) are each their free counterpart in `@sittir/common/utils` and a same-language check on the node's stamp: a node of another engine of the language passes, a node of another language does not even when the kind id is valid in both, and a value with no stamp never does. They read only the stamp's language, so they still accept the nodes of a disposed engine. `isEmptyNode` also requires a kind with an inner side and no content, and narrows through the language's `empty` map. `parse` reads through the native engine, binds the tree to the handle so lazily expanded children are stamped too, and wraps the root, which carries the parse's ERROR and MISSING regions as `$errors` (the native read reports them and the boundary stamps them on the read root); under `errors: 'throw'` it throws `ParseErrors` with that list in place of wrapping a root that has any; `diagnostics.parseAndRead` is the same read and bind without the wrapper, next to the native build's profile. `render` takes a node, or a callback that receives the scoped builders, and renders it through this engine, with this engine's options under the call's. A node stamped with another language is refused, naming both; that is one check on the node, not a walk. A node may hold parts parsed by any engines of the language, alive or disposed: a parsed part crosses as a coordinate that names its tree, and the language's addon holds every live tree, so the render does not depend on which engine parsed what. `admit` is chosen once at assembly alongside `settle` (`admitterOf`, which reads the verify mode and the structure table); `dispose` swaps the handle's engine for the identity and counts a release on the handle's arena (`Arena::engineDisposed`) before releasing the native engine; it releases no tree, since a tree lives as long as a parsed object names it. `types` is type-only and has no run-time value.
 
-The `intercept` option activates build, parse and render middleware. Parse hooks surround the existing read/bind/error/wrap operation, while raw `diagnostics.parseAndRead` remains a direct diagnostic path. Render checks language ownership before invoking its chain, including when a hook short-circuits. File verbs are still unimplemented, so the reserved file hook has no write pipeline to run around.
+The `intercept` option activates parse, render and file middleware. The same parse chain surrounds `parse` and `read`. The first call to `call.source()` makes a string from the file snapshot. Raw `diagnostics.parseAndRead` bypasses the chain. Render checks language ownership before invoking its chain, including when a hook short-circuits. File hooks run before a pending write or creation commits.
 
 The engine object and its `EngineIdentity` are frozen, so no member can be reassigned; the identity holds the caller's `options` as given, and that object stays the caller's.
 
@@ -1509,7 +1505,19 @@ Names the function each crossing of releases hands the chunks it freed to. The b
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readEntryText`
 
-Bound as `ArenaRecords.entryText`. The addon's `read_entry_text` reads the entry's bytes in place and makes the string from them in one call (`boundary::js_string`): a one-byte string when every byte is ASCII, which V8 copies without decoding, and otherwise the string V8 decodes, so no bytes of a source are ever lent to JavaScript to decode there. Refuses an address naming no entry the arena holds.
+Bound as `ArenaRecords.entryText`. The addon copies the requested UTF-8 byte span into a JavaScript string. An optional limit extends the result up to the last UTF-8 boundary within the limit. Without bounds it returns the complete entry. An invalid address, missing bound, reversed range, out-of-range byte or split character is refused.
+
+### `packages/common/src/engine.ts::NativeEngineLike::readSource`
+
+Opens a regular file, validates UTF-8 and returns an opaque handle. Both native parsers accept it in place of a string. The first parse consumes it unless an interceptor can still ask for the original source.
+
+### `packages/common/src/engine.ts::NativeEngineLike::sourceText`
+
+Makes a JavaScript string from the snapshot retained for an interceptor. The first call to `call.source()` asks for the string. Later calls and arena slices reuse it.
+
+### `packages/common/src/engine.ts::parseResult`
+
+Decodes a native parse result for either storage mode. If the caller requested `errors: 'throw'`, a result with errors releases its tree or record before `ParseErrors` reaches the caller.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::crossKeepingFailure`
 
@@ -1709,7 +1717,7 @@ Writes a count into its word of a built record that an edit is patching. A count
 
 ### `packages/common/src/built-arena.ts::SourceText`
 
-One read source's text as JavaScript reads it, one per source entry, kept by the arena by that entry. A parse records the caller's own string (`raw`) and the bytes the source takes, from the parse's answer (`ParsedRecords.length`), and nothing else. The first text read takes the string's well-formed form, which is what the source's UTF-8 holds, or, for an entry the arena keeps no string of, the text native decodes from it (`ArenaRecords.entryText`), and notes whether it is ASCII (`table` `null`): a builder's entry by the length its head holds, and a read's source with no string by its table, built then, whose last delta gives its length. A source that is not ASCII otherwise gets its `ByteIndexTable` at its first slice (`spanText`), so a text only ever read whole never builds one. A leaf keeps its source's record after its first read, so a reread does no arena lookup. When the arena frees the chunk holding the entry, it drops the record's strings and table, so a leaf a caller still holds pins nothing. Its text refuses: the read's own side record holds a count of it and every record the read left holds a count of that side record, so the source's chunk is freed only after every record of the read is released, which a leaf's release check refuses first, and a read past it finds the source's chunk gone (`#entryChunk`).
+The arena keeps one of these per source entry, with its byte length. For a file, `native` holds the read count, at most one small window and a cache shared with the parse hook. The cache starts empty and holds no file handle. A parse of a JavaScript string keeps the caller’s string in `raw`. Its first text read normalizes unpaired surrogates as the UTF-8 conversion did. An ASCII string needs no byte index table. Other strings get a table when first sliced. Freeing the source chunk clears the cache.
 
 ### `packages/common/src/built-arena.ts::Arena::liveWords`
 
@@ -1721,7 +1729,7 @@ The `SourceText` of the source entry `source`, the one a parse recorded or a new
 
 ### `packages/common/src/built-arena.ts::Arena::spanText`
 
-The text `span` covers in `source`, cut from its one string through its table. A text of 13 or more characters is a copy: V8 keeps a slice that long as a reference into its parent string, so a kept slice would hold the whole source for as long as the text lives, past its read's release, and a shorter one V8 copies itself. Every answer cut from a pool entry's string is cut here, so none keeps its source. Refuses a span not within the source, and, when it makes the string, a source whose chunk was freed (`#wholeText`). It tests nothing of the holder's lifetime: both callers have, `readText` through `liveWords` and a parsed leaf's text through its release check (`parsedLeaf`). Its first call on a source makes the source's string, and, when the source is not ASCII, its table, which only a slice needs: a whole text (`textOf`), which every built text is, never builds one. Every later call only cuts.
+Returns the UTF-8 byte span a leaf requested. It first uses an available string, including one requested by a parse hook. Otherwise the first three reads from a file request exact spans. Subsequent reads share a window of at most 4 KiB or a quarter of the file, whichever is smaller. For caller-supplied strings it slices the cached well-formed string, using a byte index table for non-ASCII text. It copies longer slices to limit retention of the original source on V8. Both `readText` and `parsedLeaf` check that their holder is live before requesting the span.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::onFreed`
 
@@ -1785,7 +1793,7 @@ Gives `records` the writable view of a builder's string chunk (`arenaBytes`), ke
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::entryText`
 
-The whole text of the entry at `entry`, a read's or a builder's, as one string native makes from its bytes (`NativeEngineLike.readEntryText`): V8's decode is the only one, and a sequence that is not UTF-8 reads as U+FFFD. The arena calls it once per entry it keeps no string of, the first time the entry's text is read (`#wholeText`), and keeps the answer on its `SourceText`; a parse's source, whose caller's string the arena keeps, never crosses.
+Asks the addon for the complete entry or a specified UTF-8 byte span. For a file-backed leaf, both bounds are required and an optional limit allows read-ahead. A whole built text requests the whole entry.
 
 ### `packages/common/src/built-arena.ts::holdsTextRefs`
 
@@ -2188,6 +2196,18 @@ The arms of one kind on one path that a node is read through, when some are pick
 ### `packages/common/src/portable/facts.ts::respelledFlags`
 
 The flags that only respell a slot's text, one entry per kind and flag, as python's `privateName` writes `__m` for the name `m`. A path that declares such a flag reads the text without the spelling and sets the flag. A path that does not declare it reads the text whole, which loses nothing, so the node is not carried for it.
+
+### `packages/common/src/portable/facts.ts::admittedWord`
+
+The text a portable build may give a leaf builder at a slot that refuses some words, or an error naming the slot, the word and the reason, worded as the loose builder words it. The portable builds turn text into a leaf themselves, through the bare builder, which does not know the slot, so they ask here first. The words and reasons are the ones the loose builder's resolver is given, carried on the build table as `slotWords`, one list per slot through `wordSites`. A keyword the slot takes as its own kind is listed there with that kind id, and each build places the id instead of building a leaf, as the loose builder does with the text. A leaf already built is not asked, as the loose builder does not ask it.
+
+### `packages/common/src/portable/facts.ts::admittedStructure`
+
+`admittedWord` for a word stated as a structure: the structure's text is asked against the slot's refused words and the structure is returned, so the generated build asks inside the branch that places it. A branch asks only for the seat it places into, because one slot can have a seat that refuses a word beside one that takes it.
+
+### `packages/common/src/portable/facts.ts::statesOnly`
+
+Whether a structure states `text` as its `$value` and nothing else a build would route. A build takes a keyword's kind in place of a structure only then; a structure that holds more goes to its arm, which refuses what it cannot route.
 
 ### `packages/common/src/portable/facts.ts::seatHolds`
 

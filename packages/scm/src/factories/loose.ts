@@ -3,7 +3,6 @@ import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
 import type * as T from '../types.js';
-
 export {
 	coerceToProgram as buildProgram,
 	coerceToEscapeSequence as buildEscapeSequence,
@@ -41,7 +40,6 @@ export {
 	coerceToIndent as buildIndent,
 	coerceToDedent as buildDedent
 } from './coerce.js';
-
 export const grouping$seated: Seat<
 	T.Grouping.LooseArgs,
 	ReturnType<typeof C.coerceToGrouping>

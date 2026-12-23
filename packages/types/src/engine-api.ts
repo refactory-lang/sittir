@@ -312,6 +312,15 @@ export interface NativeLanguageEngine<API extends LanguageAPI> {
 	render(node: AnyUntypedNode | number, options?: API['options']): Rendered;
 	parseTree: EngineDiagnostics<AnyUntypedNode>['parseTree'];
 	parseAndRead: EngineDiagnostics<AnyUntypedNode>['parseAndRead'];
+	/** One validated native snapshot. Only a parse interceptor needs to retain it beyond the parse and ask for its text. */
+	readSource?(
+		path: string,
+		retain: boolean
+	): {
+		readonly handle: object;
+		text(): string;
+		parseAndRead(options?: ParseOptions): ParsedRead<AnyUntypedNode & ParsedRoot>;
+	};
 	readonly buildProfile?: EngineDiagnostics['buildProfile'];
 	readonly arenaMemory?: EngineDiagnostics['arenaMemory'];
 	renderTemplates: EngineDiagnostics['renderTemplates'];
@@ -488,6 +497,11 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * disposed.
 	 */
 	readonly query: <N extends API['node']>(node: N) => FacetOf<N>;
+	/**
+	 * Reads a regular UTF-8 file in native code and parses it with the same options and hooks as `parse`.
+	 * Reading and parsing run synchronously. The returned promise rejects on file or parse failure.
+	 * A parse interceptor can request the complete source through `call.source()`.
+	 */
 	readonly read: (path: string, options?: ParseOptions) => Promise<API['root']>;
 	/**
 	 * Renders `node`, a node this engine built, parsed or edited, as source text. A node a build callback returns is
@@ -657,7 +671,11 @@ export interface EngineSettings<API extends LanguageAPI> {
 
 export interface Interceptor<API extends LanguageAPI> {
 	render?(call: { readonly node: RenderInput<API>; readonly options: API['options'] }, next: () => string): string;
-	parse?(call: { readonly source: string }, next: () => API['root']): API['root'];
+	/**
+	 * Intercepts both `parse` and `read`. Call `source()` before or after `next()` to get the
+	 * original input. For a file, the first call loads the snapshot into a string and later calls reuse it.
+	 */
+	parse?(call: { source(): string }, next: () => API['root']): API['root'];
 	/**
 	 * Runs before a `write` or `create` commits; `next` runs the next file interceptor, or the write, once. An
 	 * interceptor that never calls it skips the write. The pending settles once everything a `next` started, at any

@@ -8339,6 +8339,10 @@ The storage kind name of a node reference whose storage kind differs from its pa
 
 Whether the slot is a registered slot of a node that has a factory: the factory map's own answer, stamped with the slot's other factory facts when the surface is derived. It is a different fact from `registeredOption`, which is the option's form: a delimiter facet slot is registered with no option.
 
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::foldedSlots`
+
+On a slot of a fold's display, the slots of the same name under each kind the fold holds, one group a kind, in the fold's order; absent on any other slot. `linkFolds` stamps it. A group holds the kind's own slot and those of the fold's other kinds it can hold in turn. Rust's type path holds an expression path as its `qualifier`, and that path's `name` holds `super` as a keyword. So a keyword counts as held under the type path too, though the type path's own `name` has no such arm, and `super` stays refused as a name under every kind of the fold.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::singleElementNoTrailingKinds`
 
 The kinds a terminated list writes alone: a single element of one of them renders no separator after it (rust's `(..)`, beside `(p,)`). Read from link's separator stamp; empty for a list with none. The render module asks the single element's kind (`KindTest::kind_in`) only for a list that stamps one, so every other list's trailing condition is unchanged; a separator read from the source is still written.
@@ -8472,6 +8476,14 @@ Derives `BareTextTables` once per node map. It reads each kind's bare-accept clo
 ### `packages/codegen/src/compiler/model/bare-text.ts::bareContentSlot`
 
 The slot a bare value fills in a kind: the slot its bare input names, else the content slot of a transparent wrapper, which hands the content to its consuming factory.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::SlotTextKinds`
+
+The kinds a bare text may build at a slot: the leaves it reaches and the transparent wrappers that take their leaves' text, each as the wrapper itself since that is the node the resolver builds (`leaves`), the keyword branches that claim their own text, and the string-capable compound that takes what no leaf does (`arm`).
+
+### `packages/codegen/src/compiler/model/bare-text.ts::slotTextKinds`
+
+Derives `SlotTextKinds` from the facts the bare routes read, and picks `arm` by the same rule (`textArmOf`), so the types say of a text what the resolver does with it. The routes answer for one given text; this answers for the slot, before any text is known. `textKinds` are the kinds that have a text check. A keyword branch whose text the slot reserves is left out, since the resolver refuses that text there.
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::stampBareRoutes`
 

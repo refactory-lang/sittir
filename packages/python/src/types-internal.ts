@@ -6,13 +6,27 @@ import type {
 	Yield,
 	Attribute,
 	Subscript,
+	IntegerHexLong,
+	IntegerHexPlain,
+	IntegerOctalLong,
+	IntegerOctalPlain,
+	IntegerBinaryLong,
+	IntegerBinaryPlain,
+	IntegerDecimalLong,
+	FloatPoint,
+	FloatLeadingPoint,
+	FloatScientific,
 	BareTuplePattern,
 	RestPattern,
 	MapRestPattern,
 	LambdaExpression,
 	Identifier,
+	IntegerDecimalImaginary,
+	IntegerDecimalPlain,
 	Pattern,
 	Expression,
+	BoundByKindId,
+	LeafScalarMap,
 	TSKindId
 } from './types.js';
 export type * from './types.js';
@@ -82,6 +96,66 @@ export type SplatPatternDictionary = {
 	readonly __draftSlots__?: MapRestPattern['__draftSlots__'];
 	readonly pattern: () => Identifier | TSKindId.Underscore;
 };
+
+export interface FoldFacts {
+	readonly nodes: BoundByKindId;
+	readonly scalars: LeafScalarMap;
+	readonly slots: {
+		readonly [TSKindId.BareTuplePattern]: {
+			readonly elements: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.RestPattern]: {
+			readonly pattern: {
+				readonly texts: {
+					readonly _: TSKindId.Underscore;
+				};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.MapRestPattern]: {
+			readonly pattern: {
+				readonly texts: {
+					readonly _: TSKindId.Underscore;
+				};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.LambdaExpression]: {
+			readonly parameters: {
+				readonly texts: {
+					readonly '*': TSKindId.KeywordSeparator;
+					readonly '/': TSKindId.PositionalSeparator;
+				};
+				readonly leaf: Identifier;
+			};
+			readonly body: {
+				readonly texts: {
+					readonly True: TSKindId.True;
+					readonly False: TSKindId.False;
+					readonly None: TSKindId.None;
+					readonly '...': TSKindId.Ellipsis;
+				};
+				readonly leaf:
+					| Identifier
+					| IntegerDecimalImaginary
+					| IntegerDecimalPlain
+					| IntegerHexLong
+					| IntegerHexPlain
+					| IntegerOctalLong
+					| IntegerOctalPlain
+					| IntegerBinaryLong
+					| IntegerBinaryPlain
+					| IntegerDecimalLong
+					| FloatPoint
+					| FloatLeadingPoint
+					| FloatScientific;
+			};
+		};
+	};
+}
 
 export interface SubBuilderRowKind {
 	'assignment.eq': TSKindId.AssignmentEq;

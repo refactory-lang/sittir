@@ -498,14 +498,16 @@ impl<'t> RunNodes<'t> {
 
     /// The offsets under the node at `index` where a line starts inside a
     /// token: past a line break within a token's span, and at the end of a
-    /// token that abuts the next (`NodeFacts::abuts_next`, which a leaf no row
-    /// describes takes from the source), when that end lies inside the node.
+    /// token whose text goes on after its line break
+    /// (`NodeFacts::abuts_next`, which a leaf no row describes takes from the
+    /// source and the grammar's `table`, and any other token from its
+    /// holder's `SideRecord::starts`), when that end lies inside the node.
     ///
     /// # Errors
     ///
     /// `ArenaError` for a record or run that does not read.
-    pub fn line_starts(&mut self, index: NodeIndex, source: &[u8]) -> Result<Vec<u32>, ArenaError> {
-        self.answering(|walk| walk.line_starts(index, source))
+    pub fn line_starts(&mut self, index: NodeIndex, source: &[u8], table: &crate::render::WhitespaceTable) -> Result<Vec<u32>, ArenaError> {
+        self.answering(|walk| walk.line_starts(index, source, table))
     }
 
     /// The entry of the source the record at `at` was read from: the one
@@ -1367,7 +1369,7 @@ impl<'a> Walk<'a> {
         }
     }
 
-    fn line_starts(&mut self, index: NodeIndex, source: &[u8]) -> Result<Vec<u32>, ArenaError> {
+    fn line_starts(&mut self, index: NodeIndex, source: &[u8], table: &crate::render::WhitespaceTable) -> Result<Vec<u32>, ArenaError> {
         let (shape_of, _) = self.shape;
         let arena = self.arena;
         let met = &self.table.met[index.0 as usize];
@@ -1375,7 +1377,10 @@ impl<'a> Walk<'a> {
         let end = root.end;
         let own_text = |at: Address| -> Result<bool, ArenaError> { Ok(shape_of(arena.header_kind(at)?).is_some_and(|shape| shape.own_text)) };
         let mut starts = Vec::new();
-        let lines = |span: Span, starts: &mut Vec<u32>| {
+        let lines = |kind: KindId, span: Span, starts: &mut Vec<u32>| {
+            if table.is_line_break(source, span, kind) {
+                return;
+            }
             let mut from = span.start;
             while let Some(found) = source.get(Span { start: from, end: span.end }.range()).and_then(|text| text.iter().position(|&byte| byte == b'\n')) {
                 let line = from + crate::types::narrow(found) + 1;
@@ -1388,7 +1393,8 @@ impl<'a> Walk<'a> {
         };
         let mut frames: Vec<(RunEntries<'a>, u32)> = Vec::new();
         let mut records: Vec<Address> = Vec::new();
-        let cell_children = |at: Address, run: &RunEntries<'a>, own: Option<CellSite>, records: &mut Vec<Address>, starts: &mut Vec<u32>| -> Result<(), ArenaError> {
+        let own_children = |at: Address, run: &RunEntries<'a>, own: Option<CellSite>, records: &mut Vec<Address>, starts: &mut Vec<u32>| -> Result<(), ArenaError> {
+            starts.extend(SideRecord::starts_at(arena, super::side_of(arena, at)?)?.unwrap_or_default().iter().filter(|&&start| start < end));
             let Some(shape) = shape_of(arena.header_kind(at)?) else { return Ok(()) };
             let mut described = Vec::new();
             for entry in run.clone() {
@@ -1400,14 +1406,14 @@ impl<'a> Walk<'a> {
             super::cell::parsed_cell_walk(arena, at, shape, |walked| {
                 match walked {
                     super::cell::ParsedCell::Cell(_, _, Cell::Child { at: child, .. }) => records.push(child),
-                    super::cell::ParsedCell::Cell(cell, item, Cell::Leaf { text, .. }) => {
+                    super::cell::ParsedCell::Cell(cell, item, Cell::Leaf { kind, text, .. }) => {
                         let site = CellSite { word: cell.word, item };
                         if own != Some(site) && described.binary_search(&site).is_err() {
                             let span = Self::leaf_span(arena, text)?;
-                            if NodeFacts::abuts_next_in(source, span) && span.end < end {
+                            if NodeFacts::abuts_next_in(source, span, kind, table) && span.end < end {
                                 starts.push(span.end);
                             }
-                            lines(span, starts);
+                            lines(kind, span, starts);
                         }
                     }
                     _ => {}
@@ -1417,21 +1423,21 @@ impl<'a> Walk<'a> {
         };
         match site {
             NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => {}
-            NodeSite::Leaf(_) => lines(root.span(), &mut starts),
+            NodeSite::Leaf(_) => lines(root.display, root.span(), &mut starts),
             NodeSite::Record(at) => {
                 if root.entry() || own_text(at)? {
-                    lines(root.span(), &mut starts);
+                    lines(root.display, root.span(), &mut starts);
                 } else {
                     let run = self.run_of(at)?;
                     let own = self.side(at)?.at_site;
-                    cell_children(at, &run, own, &mut records, &mut starts)?;
+                    own_children(at, &run, own, &mut records, &mut starts)?;
                     frames.push((run, u32::MAX));
                 }
             }
             NodeSite::Row { holder, word } => {
                 let (_, _, inner, entries) = self.row_at(holder, word, "run row")?;
                 if root.entry() || inner == 0 {
-                    lines(root.span(), &mut starts);
+                    lines(root.display, root.span(), &mut starts);
                 } else {
                     let end = entries.word() + inner;
                     frames.push((entries, end));
@@ -1449,10 +1455,10 @@ impl<'a> Walk<'a> {
                     starts.push(span.end);
                 }
                 if aside || own_text(at)? {
-                    lines(span, &mut starts);
+                    lines(arena.header_kind(at)?, span, &mut starts);
                 } else {
                     let entries = run.map_or(Ok(RunEntries::default()), |run| run.in_place(arena))?;
-                    cell_children(at, &entries, side.at_site, &mut records, &mut starts)?;
+                    own_children(at, &entries, side.at_site, &mut records, &mut starts)?;
                     if run.is_some() {
                         frames.push((entries, u32::MAX));
                     }
@@ -1474,7 +1480,7 @@ impl<'a> Walk<'a> {
                         starts.push(span.end);
                     }
                     if facts.extra || crate::nodes::shown_as_error(facts.stamped_kind()) || inner == 0 {
-                        lines(span, &mut starts);
+                        lines(facts.stamped_kind(), span, &mut starts);
                         if !entries.pass_words(inner) {
                             return Err(malformed("run row entries", holder_of(site)));
                         }

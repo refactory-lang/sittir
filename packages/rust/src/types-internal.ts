@@ -58,6 +58,8 @@ import type {
 	ClosureExpression,
 	Literal,
 	Dollar,
+	BoundByKindId,
+	LeafScalarMap,
 	TSKindId
 } from './types.js';
 export type * from './types.js';
@@ -200,6 +202,29 @@ export type ScopedTypeIdentifier = {
 		| undefined;
 	readonly name: () => Identifier;
 };
+
+export interface FoldFacts {
+	readonly nodes: BoundByKindId;
+	readonly scalars: LeafScalarMap;
+	readonly slots: {
+		readonly [TSKindId.QualifiedIdentifier]: {
+			readonly qualifier: {
+				readonly texts: {
+					readonly self: TSKindId.SelfModule;
+					readonly super: TSKindId.Super;
+					readonly crate: TSKindId.Crate;
+				};
+				readonly leaf: Identifier;
+			};
+			readonly name: {
+				readonly texts: {
+					readonly super: TSKindId.Super;
+				};
+				readonly leaf: Identifier;
+			};
+		};
+	};
+}
 
 export interface SubBuilderRowKind {
 	arrayExpression: TSKindId.ArrayExpressionList;

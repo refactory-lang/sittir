@@ -1,8 +1,8 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { isIdentifierKey, parenthesizeUnion } from './shared.ts';
-import type { PredefinedTypeName, PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
+import type { FunctionParameter, IndexSignature, PredefinedTypeName, PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 
-const PREDEFINED: ReadonlySet<string> = new Set<PredefinedTypeName>(['string', 'number', 'bigint', 'boolean', 'never', 'undefined', 'unknown']);
+const PREDEFINED: ReadonlySet<string> = new Set<PredefinedTypeName>(['string', 'number', 'bigint', 'boolean', 'never', 'undefined', 'unknown', 'object']);
 
 export const predefinedType = (name: PredefinedTypeName): TypeExpression => ({ kind: 'predefinedType', name });
 
@@ -31,6 +31,8 @@ export function intersectionType(first: TypeExpression, second: TypeExpression, 
 
 export const objectType = (members: readonly PropertySignature[]): TypeExpression => ({ kind: 'objectType', members });
 
+export const indexedObjectType = (index: IndexSignature, members: readonly PropertySignature[] = []): TypeExpression => ({ kind: 'objectType', members, index });
+
 export const parenthesizedType = (type: TypeExpression): TypeExpression => ({ kind: 'parenthesizedType', type });
 
 export function uniqueTypes(types: readonly TypeExpression[]): TypeExpression[] {
@@ -39,13 +41,15 @@ export function uniqueTypes(types: readonly TypeExpression[]): TypeExpression[] 
 
 export const lookupType = (type: TypeExpression, indexType: TypeExpression): TypeExpression => ({ kind: 'lookupType', type, indexType });
 
-export const functionType = (returnType: TypeExpression): TypeExpression => ({ kind: 'functionType', returnType });
+export const functionType = (returnType: TypeExpression, parameters: readonly FunctionParameter[] = []): TypeExpression => ({ kind: 'functionType', returnType, ...(parameters.length === 0 ? {} : { parameters }) });
 
 export const arrayType = (element: TypeExpression): TypeExpression => ({ kind: 'arrayType', element });
 
 export const tupleType = (elements: readonly TypeExpression[]): TypeExpression => ({ kind: 'tupleType', elements });
 
 export const restType = (type: TypeExpression): TypeExpression => ({ kind: 'restType', type });
+
+export const tupleParameter = (name: string, type: TypeExpression, marks: { readonly optional?: boolean; readonly rest?: boolean } = {}): TypeExpression => ({ kind: 'tupleParameter', name, type, ...(marks.optional === true ? { optional: true } : {}), ...(marks.rest === true ? { rest: true } : {}) });
 
 export function readonlyType(type: TypeExpression): TypeExpression {
 	if (type.kind !== 'arrayType' && type.kind !== 'tupleType') throw new Error(`a readonly type holds an array or a tuple, not a ${type.kind}`);
@@ -58,6 +62,8 @@ export function needsOperandParentheses(operand: TypeExpression): boolean {
 }
 
 export const keyofType = (type: TypeExpression): TypeExpression => ({ kind: 'keyofType', type });
+
+export const typeofType = (name: string): TypeExpression => ({ kind: 'typeofType', name });
 
 export const verbatimType = (text: string): TypeExpression => ({ kind: 'verbatimType', text });
 
@@ -97,25 +103,69 @@ export function childTypes(type: TypeExpression): readonly TypeExpression[] {
 		case 'tupleType':
 			return type.elements;
 		case 'restType':
+		case 'tupleParameter':
 		case 'readonlyType':
 		case 'parenthesizedType':
 		case 'keyofType':
 			return [type.type];
 		case 'functionType':
-			return [type.returnType];
+			return [...(type.parameters ?? []).map((parameter) => parameter.type), type.returnType];
 		case 'lookupType':
 			return [type.type, type.indexType];
 		case 'unionType':
 		case 'intersectionType':
 			return type.members;
 		case 'objectType':
-			return type.members.flatMap((member) => [...(typeof member.name === 'object' && member.name.kind === 'computedPropertyName' ? [member.name.key] : []), member.type, ...(member.write === undefined ? [] : [member.write])]);
+			return [
+				...(type.index === undefined ? [] : [type.index.indexType, type.index.type]),
+				...type.members.flatMap((member) => [...(typeof member.name === 'object' && member.name.kind === 'computedPropertyName' ? [member.name.key] : []), member.type, ...(member.write === undefined ? [] : [member.write])])
+			];
 		case 'predefinedType':
 		case 'typeIdentifier':
 		case 'qualifiedIdentifier':
 		case 'literalType':
+		case 'typeofType':
 		case 'verbatimType':
 			return [];
+	}
+}
+
+export function replaceTypeIdentifiers(type: TypeExpression, replace: (name: string) => TypeExpression | undefined): TypeExpression {
+	const again = (inner: TypeExpression): TypeExpression => replaceTypeIdentifiers(inner, replace);
+	switch (type.kind) {
+		case 'typeIdentifier':
+			return replace(type.name) ?? type;
+		case 'genericType':
+			return { ...type, typeArguments: type.typeArguments.map(again) as [TypeExpression, ...TypeExpression[]] };
+		case 'unionType':
+		case 'intersectionType':
+			return { ...type, members: type.members.map(again) as [TypeExpression, TypeExpression, ...TypeExpression[]] };
+		case 'objectType':
+			return {
+				...type,
+				members: type.members.map((member) => ({ ...member, type: again(member.type), ...(member.write === undefined ? {} : { write: again(member.write) }) })),
+				...(type.index === undefined ? {} : { index: { ...type.index, indexType: again(type.index.indexType), type: again(type.index.type) } })
+			};
+		case 'arrayType':
+			return { ...type, element: again(type.element) };
+		case 'tupleType':
+			return { ...type, elements: type.elements.map(again) };
+		case 'restType':
+		case 'tupleParameter':
+		case 'readonlyType':
+		case 'parenthesizedType':
+		case 'keyofType':
+			return { ...type, type: again(type.type) };
+		case 'functionType':
+			return { ...type, ...(type.parameters === undefined ? {} : { parameters: type.parameters.map((parameter) => ({ ...parameter, type: again(parameter.type) })) }), returnType: again(type.returnType) };
+		case 'lookupType':
+			return { ...type, type: again(type.type), indexType: again(type.indexType) };
+		case 'predefinedType':
+		case 'qualifiedIdentifier':
+		case 'literalType':
+		case 'typeofType':
+		case 'verbatimType':
+			return type;
 	}
 }
 
@@ -132,7 +182,21 @@ const QUALIFIER = /(?<![.\w$])[A-Za-z_$][\w$]*(?=\.)/g;
 export const qualifiersOf = (text: string): string[] => text.replaceAll('...', ' ').match(QUALIFIER) ?? [];
 
 export function referencedQualifiers(type: TypeExpression): string[] {
-	const own = type.kind === 'qualifiedIdentifier' ? [type.qualifier.split('.')[0]!] : type.kind === 'verbatimType' ? qualifiersOf(type.text) : [];
+	const own = ((): string[] => {
+		switch (type.kind) {
+			case 'qualifiedIdentifier':
+				return [type.qualifier.split('.')[0]!];
+			case 'typeofType':
+				return [type.name.split('.')[0]!];
+			case 'typeIdentifier':
+			case 'genericType':
+				return type.name.includes('.') ? [type.name.split('.')[0]!] : [];
+			case 'verbatimType':
+				return qualifiersOf(type.text);
+			default:
+				return [];
+		}
+	})();
 	return [...own, ...childTypes(type).flatMap(referencedQualifiers)];
 }
 
@@ -140,10 +204,13 @@ export function referencedTypeNames(type: TypeExpression): string[] {
 	const own = ((): string[] => {
 		switch (type.kind) {
 			case 'typeIdentifier':
-			case 'genericType':
 				return [type.name];
+			case 'genericType':
+				return [type.name.split('.')[0]!];
 			case 'qualifiedIdentifier':
 				return [type.qualifier.split('.')[0]!];
+			case 'typeofType':
+				return [type.name.split('.')[0]!];
 			case 'verbatimType':
 				return wordsOf(type.text);
 			default:
@@ -175,18 +242,25 @@ export function printTypeExpression(type: TypeExpression): string {
 		case 'parenthesizedType':
 			return `(${printTypeExpression(type.type)})`;
 		case 'functionType':
-			return `() => ${printTypeExpression(type.returnType)}`;
+			return `(${(type.parameters ?? []).map((parameter) => `${parameter.name}: ${printTypeExpression(parameter.type)}`).join(', ')}) => ${printTypeExpression(type.returnType)}`;
 		case 'arrayType':
 			return `${grouped(type.element)}[]`;
 		case 'tupleType':
 			return `[${type.elements.map(printTypeExpression).join(', ')}]`;
 		case 'restType':
 			return `...${printTypeExpression(type.type)}`;
+		case 'tupleParameter':
+			return `${type.rest === true ? '...' : ''}${type.name}${type.optional === true ? '?' : ''}: ${printTypeExpression(type.type)}`;
 		case 'keyofType':
 			return `keyof ${grouped(type.type)}`;
+		case 'typeofType':
+			return `typeof ${type.name}`;
 		case 'readonlyType':
 			return type.type.kind === 'arrayType' ? `readonly (${printTypeExpression(type.type.element)})[]` : `readonly ${printTypeExpression(type.type)}`;
-		case 'objectType':
-			return type.members.length === 0 ? '{}' : `{ ${type.members.flatMap(printSignatures).join('; ')} }`;
+		case 'objectType': {
+			const index = type.index === undefined ? [] : [`${type.index.readonly === true ? 'readonly ' : ''}[${type.index.name}: ${printTypeExpression(type.index.indexType)}]: ${printTypeExpression(type.index.type)}`];
+			const members = [...index, ...type.members.flatMap(printSignatures)];
+			return members.length === 0 ? '{}' : `{ ${members.join('; ')} }`;
+		}
 	}
 }

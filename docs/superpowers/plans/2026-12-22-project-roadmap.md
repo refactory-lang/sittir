@@ -130,9 +130,8 @@ The printer must be available in a completed earlier revision before the emitter
 | Output and configuration defaults | Prove the reverse mapping for each supported form. Require explicit `outputs` or configuration when the project cannot choose safely. Decide how repeated disk admission works. | The affected adapter and disk overload |
 | Removing files after a failed save | A rollback removes the files the attempt created ([rule](../specs/2026-12-22-project-context-design.md)). A single failed create [removes nothing by path](2026-11-10-native-file-io-and-format-batch.md), because another process may have replaced the file. Decide which holds for a batch, or how it proves that a file is still its own. | The batch save |
 | Running language servers on the corpora | A server needs a project's configuration and dependencies. The corpus plan [installs and checks out nothing](2026-12-09-corpus-reference-per-grammar.md) that it fetches. Decide whether the oracle job may, and which server versions to pin. | The corpus comparison only. The labeled cases need no server. |
-| Parenthesization of ordinary builds | Transform assignment already wraps looser operands. Decide separately whether a direct builder should do so. | Only a change to ordinary builds |
 
-The user settled two on 2026-12-22: inline and extract refuse a move that could change what runs or what it reads, and renaming `x` to `y` writes `{x}` as `{x: y}` ([rules](../specs/2026-12-10-portable-transforms-design.md#evaluation-order-and-shorthand-keys)).
+The user settled two on 2026-12-22: inline and extract refuse a move that could change what runs or what it reads, and renaming `x` to `y` writes `{x}` as `{x: y}` ([rules](../specs/2026-12-10-portable-transforms-design.md#evaluation-order-and-shorthand-keys)). On 2026-12-23 the user settled a third: an operand that needs parentheses gets them in the portable layer and is refused by a direct builder ([call 11](../specs/2026-12-10-portable-transforms-design.md#current-decisions)).
 
 ## Verification and handoff
 

@@ -178,22 +178,24 @@ fn placed_records<'t, G: EngineGrammar, B: Backing<G>>(tree: &'t B, nodes: &mut 
 
 /// The byte offsets in `source` of the lines under the node at `index` that
 /// begin inside a token spanning lines (a multi-line string or comment), or
-/// right after a token ending in a line break with the next token starting at
-/// that very offset (a string's content continuing past an interpolation):
-/// shifting such a line changes the token's content, so anything that
+/// right after a token whose text goes on after the line break it ends in
+/// (`Kid::breaks_inside_text`, `table` the grammar's), with the next token
+/// starting at that very offset (a string's content continuing past an
+/// interpolation): shifting such a line changes the text, so anything that
 /// re-indents text leaves it where it is. The tokens are the token walk's
 /// (`trivia_table::walk`) and its entries, each an extra or an `ERROR` taken
 /// whole. In source order, each offset once.
 #[must_use]
-pub fn line_starts_inside_tokens(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8]) -> Vec<u32> {
-    let walk = crate::trivia_table::walk(nodes, index, source);
+pub fn line_starts_inside_tokens(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8], table: &crate::render::WhitespaceTable) -> Vec<u32> {
+    let walk = crate::trivia_table::walk(nodes, index, source, table);
     let mut spans: Vec<(u32, u32)> = walk.tokens.iter().map(|token| (token.start, token.end)).collect();
     spans.extend(walk.entries.iter().map(|&entry| walk.span(entry)));
     spans.sort_unstable();
     let mut starts = Vec::new();
-    let mut previous_end: Option<u32> = None;
+    let mut broken = walk.broken.iter().copied().peekable();
     for (start, end) in spans {
-        if previous_end == Some(start) {
+        while broken.next_if(|&at| at < start).is_some() {}
+        if broken.peek() == Some(&start) {
             starts.push(start);
         }
         let mut at = start;
@@ -204,9 +206,6 @@ pub fn line_starts_inside_tokens(nodes: &mut dyn Nodes<'_>, index: NodeIndex, so
             }
             starts.push(line);
             at = line;
-        }
-        if end > start {
-            previous_end = source.get(end as usize - 1).filter(|byte| **byte == b'\n').map(|_| end);
         }
     }
     starts.dedup();
@@ -2763,9 +2762,9 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         self.kid(index)?;
         #[cfg(feature = "arena")]
         if let Navigation::Runs(runs) = &mut self.nodes {
-            return runs.line_starts(index, self.tree.source().as_bytes()).ok();
+            return runs.line_starts(index, self.tree.source().as_bytes(), G::WHITESPACE).ok();
         }
-        Some(line_starts_inside_tokens(&mut self.nodes, index, self.tree.source().as_bytes()))
+        Some(line_starts_inside_tokens(&mut self.nodes, index, self.tree.source().as_bytes(), G::WHITESPACE))
     }
 
     /// What `SourceTable::list_delimiter` answers: the delimiter of the node
@@ -3283,7 +3282,7 @@ impl<G: EngineGrammar> Engine<G> {
         let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
         let mut ctx = crate::read::ReadCtx::new(source.as_bytes(), crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
         let root = if root.is_error() {
-            let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, Some(read), grammar.surface_kinds(), &mut writer) {
+            let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, Some(read), grammar.surface_kinds(), G::WHITESPACE, &mut writer) {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
@@ -3291,7 +3290,7 @@ impl<G: EngineGrammar> Engine<G> {
             root
         } else {
             let (mut placed, mut apart) = (Vec::new(), Vec::new());
-            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), G::named_kind, &mut writer, &mut placed, &mut apart, &mut self.room) {
+            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), G::named_kind, G::WHITESPACE, &mut writer, &mut placed, &mut apart, &mut self.room) {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
@@ -4014,7 +4013,7 @@ mod tests {
         let y = source.find("  y").unwrap();
         let close = source.find("*/").unwrap();
         let work = crate::layout::LayoutWorkCounter::default();
-        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes()), vec![crate::types::narrow(b), crate::types::narrow(y), crate::types::narrow(close)]);
+        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes(), &TEST_WHITESPACE), vec![crate::types::narrow(b), crate::types::narrow(y), crate::types::narrow(close)]);
     }
 
     #[test]
@@ -4022,7 +4021,7 @@ mod tests {
         let source = "fn f() {\n    g();\n    // c\n    h();\n}\n// d\nfn i() {}\n";
         let tree = rust_tree(source);
         let work = crate::layout::LayoutWorkCounter::default();
-        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes()), Vec::<u32>::new());
+        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes(), &TEST_WHITESPACE), Vec::<u32>::new());
     }
 
     const FNS: &str = "fn a() {}\nmod m { fn b() -> u8 { 0 } fn _c() {} }\nfn _d() { fn e() {} }\n";

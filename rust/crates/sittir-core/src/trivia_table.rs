@@ -499,11 +499,15 @@ impl HeapBytes for DepthMembers {
     }
 }
 
-/// The walk under one node: its tokens in source order, its entries by
-/// index in source order, and the bytes of each node under it.
+/// The walk under one node: its tokens in source order, without those that
+/// are a line break (`Kid::is_line_break`), its entries by index in source
+/// order, and the bytes of each node under it.
 pub struct Walk {
     pub tokens: Vec<Span>,
     pub entries: Vec<NodeIndex>,
+    /// Where each token and entry ends whose text goes on after the line
+    /// break it ends in (`Kid::breaks_inside_text`), in source order.
+    pub(crate) broken: Vec<u32>,
     /// The bounds the walk folded into the nodes it was inside (`Bounds`):
     /// one for each token it pushed inside a node and one for each node it
     /// left inside another.
@@ -560,10 +564,10 @@ pub fn is_empty(nodes: &mut dyn Nodes<'_>, index: NodeIndex, zero_width: &dyn Fn
 }
 
 /// The walk under the node at descendant `index` of the tree `nodes`
-/// navigates. The walk's start has no edge tokens of its own: they would lie
-/// at its bounds.
+/// navigates, `table` its grammar's. The walk's start has no edge tokens of
+/// its own: they would lie at its bounds.
 #[must_use]
-pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8]) -> Walk {
+pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8], table: &crate::render::WhitespaceTable) -> Walk {
     struct Frame {
         index: NodeIndex,
         at: u32,
@@ -572,6 +576,7 @@ pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8]) -> Walk 
     let mut spans = Spans { base: index, spans: vec![(0, 0); nodes.kid(index).count as usize] };
     let mut tokens: Vec<Span> = Vec::new();
     let mut entries: Vec<NodeIndex> = Vec::new();
+    let mut broken: Vec<u32> = Vec::new();
     let mut frames: Vec<Frame> = Vec::new();
     let mut folds = 0;
     let hidden = |from: u32, to: u32| {
@@ -624,7 +629,12 @@ pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8]) -> Walk 
         if kid.entry() {
             entries.push(kid.index);
         } else if kid.leaf() {
-            push(&mut tokens, frames.last_mut().map(|frame| &mut frame.bounds), &mut folds, Span { start, end });
+            let bounds = frames.last_mut().map(|frame| &mut frame.bounds);
+            if !kid.is_line_break(source, table) {
+                push(&mut tokens, bounds, &mut folds, Span { start, end });
+            } else if let Some(bounds) = bounds {
+                bounds.widen(start, end, &mut folds);
+            }
         } else {
             frames.push(Frame { index: kid.index, at: start, bounds: Bounds::default() });
             return Visit::Enter;
@@ -632,10 +642,13 @@ pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8]) -> Walk 
         if let Some(frame) = frames.last_mut() {
             frame.at = end;
         }
+        if kid.breaks_inside_text(source, table) {
+            broken.push(end);
+        }
         Visit::Pass
     });
     tokens.sort_by_key(|token| (token.start, token.end));
-    Walk { tokens, entries, folds, spans }
+    Walk { tokens, entries, broken, folds, spans }
 }
 
 /// Where the assignment puts an entry of a gap.

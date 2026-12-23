@@ -2,6 +2,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { beforeAll, describe as suite, expect, it } from 'vitest';
 import { emitted, typeProbe } from '../../__tests__/helpers/emitted-package.ts';
+import { printTypesInput } from '../types.ts';
 import type { EmitAllResult } from '../emit.ts';
 import { configFieldOr, isNodeOfKind, isNodeValue, isWrapperConfig } from '@sittir/common/utils';
 
@@ -250,7 +251,7 @@ describe('a loose input that forwards options to an optional child', () => {
 	let from: string;
 
 	beforeAll(async () => {
-		from = (await emitted(optionalInner)).pkg.from;
+		from = printTypesInput((await emitted(optionalInner)).pkg.from);
 	});
 
 	function callCoerce(args: readonly unknown[]): { result: unknown; forwarded: readonly (readonly unknown[])[] } {
@@ -357,7 +358,7 @@ describe('an options-only call on a zero-argument target routes its bag to the o
 describe('an empty list given for an optional forwarded child is absent in the loose coercer', () => {
 	it('builds the outer with no child for an empty list, alone or held in a config, and refuses options then', async () => {
 		const { pkg } = await emitted(optionalInner);
-		const body = `${emittedFunction(pkg.from, 'coerceToOuter')}\nreturn coerceToOuter;`;
+		const body = `${emittedFunction(printTypesInput(pkg.from), 'coerceToOuter')}\nreturn coerceToOuter;`;
 		const built: unknown[] = [];
 		const coerceToOuter = new Function('F', 'coerceToInner', '_optionsOf', 'isNodeValue', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'isNodeOfKind', 'TSKindId', body)(
 			{ buildOuter: (child: unknown) => built.push(child) },

@@ -268,7 +268,7 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
 
 ### Task 6: The portable engine and the removals
 
-**Status:** not started. Executor: sittir-engine-api, as its own PR once Task 5 has merged and the generated build leaves no path out. On `master` on 2026-12-14 it leaves out 414 (`portable-emit-unfit-slot` rows: python 46, rust 133, typescript 74, go 95, java 66). 112 of them, in Go and Java, are claims on a slot the vocabulary doesn't declare: sittir-design settles those with the Go and Java claim coverage. sittir-engine-api closes the other 302 in one PR, after the second vocabulary tooling PR.
+**Status:** started on 2026-12-23. Executor: sittir-tooling, at the front of its queue (the user, 2026-12-23: "The portable build is supposed to use a concrete build function at that path - not a path parameter - and there isn't supposed to be a runtime build table", and to the order: "Yes, tooling starts now"). It was sittir-engine-api's. The generated build must leave no path out first. On `master` on 2026-12-23 it leaves out 409 (`portable-emit-unfit-slot` rows: python 43, rust 132, typescript 73, go 95, java 66; 414 on 2026-12-14), and no package exports the generated functions. The census by cause, on the vocabulary branch on 2026-12-23, counts 438 paths (rust 143, go 95, typescript 89, java 68, python 43): 273 need only the generator; 152, all in Go and Java, need claims first, in the [Go and Java conformance plan](2026-12-03-go-java-conformance.md); 13 have no root function by the spec's rule, since their arms are reached only from a holder (rust's `argument` and `element.type_argument`, python's 11 `element.comparator` paths). 303 of the 438 never occur in the corpus, so the diagnostic count gates beside the corpus count. It lands as two PRs: the generator's coverage first, then the engine, the removals and Task 7. The second waits only for the first: the run-time table goes as soon as the 273 are done, before the 152 are claimed (the user, 2026-12-23: "Yes"), and those have no portable builder until their claims land.
 
 **Files:**
 - Modify: `packages/common/src/create-engine.ts` (`api: 'portable'`), the generated descriptor's portable entry
@@ -280,12 +280,12 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
   - `createEngine(python, { api: 'portable' })` has `build.declaration.property.getter`, typed by `BuildInput`.
   - `parse(source)` returns `File<G>`, projected whole in the call; `project(node, carried?)` reports kept nodes through `PortableCarried` from `@sittir/types`.
   - Nothing named in the spec's removed rows is exported.
-- [ ] **Step 2: Implement.** First, in every grammar, the count of corpus structures only the interpreter builds is zero, or each remaining path is a row the user has ruled on. Then delete the interpreters and move every caller (tools, tests, conformance) to the engine. Remove the Task 4 interpreter comparison, with its rows recorded in the commit.
+- [ ] **Step 2: Implement.** First, in every grammar, the count of corpus structures only the interpreter builds is zero, or each remaining path is a row the user has ruled on, as Go's and Java's 152 unclaimed paths are. Then delete the interpreters and move every caller (tools, tests, conformance) to the engine. Remove the Task 4 interpreter comparison, with its rows recorded in the commit.
 - [ ] **Step 3: Three-way verification,** plus the workspace type-check. Commit.
 
 ### Task 7: Gates and ratchets
 
-**Status:** not started. Executor: sittir-engine-api, in Task 6's PR.
+**Status:** not started. Executor: sittir-tooling, in Task 6's PR.
 
 - [ ] **Step 1: Retire the conformance mirror** (`tool portable-conformance` and its ceilings). The generated modules' type-check replaces it.
   - The mirror is today the only check of `packages/<lang>/tests/*.portable.test-d.ts`, which each package's `tsconfig.json` excludes. Those files move into a type-check lane the workspace type-check runs, and that lane fails if any of them is excluded from it, so retiring the mirror leaves no type test unchecked.
@@ -397,6 +397,24 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 - [ ] **Step 3: Chain types, test first,** as `@ts-expect-error` cases: after `.static`, a typescript accessor field's chain has no `.abstract` (TS1243's group); `build.declaration.parameter.optional({ value: … })` fails to compile (TS1015's `present('value')`); python's `except*` step requires `exception`; a chain generic over the map shows no group. Type-check time is measured against the baseline and reported.
 - [ ] **Step 4: Three-way verification:** Steps 2 and 3's probes; `pnpm run validate:history` compared with numbers, where no row should move; the full suite, with any new failure isolated; `pnpm run type-check:tests` and the workspace `pnpm run type-check`; and a glossary entry for each new export.
 - [ ] **Step 5: Open the PR** with `Owner: sittir-design` and these API rows: `build.<kind path>` and `is.<kind path>` gain a step per modifier, given in any order; the vocabulary's `ModifierOf` marker; and the chain types `@sittir/types` exports, with their names for the user.
+
+### Task 11: An expression that can't stand bare in its place
+
+**Status:** waits for a spec of its own, which the user drafts with Codex from issue 1557 (the user, 2026-12-23: "I can draft the spec with codex if you can open an issue for everything related to this"). That spec replaces call 11, and its plan replaces this task. The bug is issue 1553. The work follows Task 6, which leaves one portable build, and the grammar patches of issue 1550, since the table repeats what our parser reads. Its executor is named then. The rule and its mechanism: `specs/2026-12-10-portable-transforms-design.md`, call 11 (the user, 2026-12-23).
+
+**Files:**
+- Create: the oracle beside `packages/codegen/src/compiler/model/join-seams/`, on that module's instances and parse oracle, and its record in `.sittir/` with the parser's stamp
+- Modify: the direct builders' types (`packages/codegen/src/emitters/factories.ts`, `from.ts`, `types.ts`, `packages/types/src/`), the structure check that `verifyStructure: 'runtime'` turns on, the generated portable build (`emitters/pinned/portable-build.ts`)
+- Test: the oracle's own, one per grammar on the built parser, and the portable and direct build tests
+
+- [ ] **Step 1: The verdicts, test first.** Expected: `a + b` doesn't stand bare left of `*`, `a * b` does left of `+`; `a - b` does left of `-` and doesn't right of it; typescript's `{ }` doesn't as an arrow function's body; rust's struct literal doesn't in an `if`'s condition and does in a `let`; a pair whose trees differ by an automatic semicolon alone stands bare; a pair with no parenthesized form is recorded as one.
+- [ ] **Step 2: The language's compiler as the second judge,** a `sittir tool` command made from the scripts under `sittir-evidence/parentheses/2026-12-23/`. Each pair where it differs from our parser is a grammar patch with its witness, or a row for the user.
+- [ ] **Step 3: The open end, test first.** Expected: rust's `&|| x` is refused left of `*` though each neighbouring pair stands bare, and `f(|| x)` is not.
+- [ ] **Step 4: The direct layer's types, type tests first.** Expected: a built `a + b` is a type error left of `*` and right of `-`, and compiles left of `-`; an operand read from source compiles everywhere; the built node's `operator()` has the type of the operator it was given. The trial is `compile-time-trial.ts` under `sittir-evidence/parentheses/2026-12-23/`.
+- [ ] **Step 5: The direct layer under `verifyStructure: 'runtime'`, test first.** Expected: the builder and its `$with` setter throw, naming the slot and the value, for an operand read from source too. In the default mode neither throws, and a build does no more work than before.
+- [ ] **Step 6: The portable layer, test first.** Expected: `(a + b) * c` is written, and reads back with `expression.parenthesized` in the slot. The time per operand slot is measured in both storages and reported before the PR opens.
+- [ ] **Step 7: The corpus.** Every node of every grammar rebuilt from its own parts is refused nowhere under `verifyStructure: 'runtime'`, and its portable build gains no parentheses.
+- [ ] **Step 8: Open the PR** with the API and behaviour rows and the cost for the user.
 
 ## Follow-ups
 

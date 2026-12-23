@@ -701,6 +701,11 @@ impl Span {
     pub fn range(self) -> std::ops::Range<usize> {
         self.start as usize..self.end as usize
     }
+
+    /// Whether the bytes of `text` it spans end in a line break.
+    pub(crate) fn ends_line(self, text: &[u8]) -> bool {
+        self.start < self.end && text.get(self.end as usize - 1) == Some(&b'\n')
+    }
 }
 
 #[cfg(feature = "napi-bindings")]
