@@ -30,6 +30,8 @@ import {
 	hoistRead,
 	listElementsHop,
 	wrapHoisted,
+	isNodeOfKind,
+	wholeOr,
 	elementsWith,
 	seatWith,
 	groupField,
@@ -62,6 +64,8 @@ import {
 	objectHop,
 	listSeparatorOf,
 	applySetter,
+	fillsSlot,
+	refuseLostArm,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -1019,7 +1023,9 @@ export function buildFunctionDeclaration(config: T.FunctionDeclaration.Config): 
 			v.length === 0
 				? undefined
 				: buildTypeParameterList(
-						(buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+							? (v as never)
+							: (buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameterList
 	);
@@ -1030,7 +1036,9 @@ export function buildFunctionDeclaration(config: T.FunctionDeclaration.Config): 
 				v.length === 0
 					? buildParameterList()
 					: buildParameterList(
-							(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.ParameterListElements)
+								? (v as never)
+								: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.ParameterList
 		),
@@ -1120,8 +1128,10 @@ function buildFunctionDeclaration$with(node: Held, setter: string, args: readonl
 						v.length === 0
 							? undefined
 							: buildTypeParameterList(
-									(buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+										? (v as never)
+										: (buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParameterDeclarations]))
 				],
 				TSKindId.TypeParameterList
 			);
@@ -1152,8 +1162,10 @@ function buildFunctionDeclaration$with(node: Held, setter: string, args: readonl
 						v.length === 0
 							? buildParameterList()
 							: buildParameterList(
-									(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParameterListElements)
+										? (v as never)
+										: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
 				TSKindId.ParameterList
 			);
@@ -1225,7 +1237,9 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 				v.length === 0
 					? buildParameterList()
 					: buildParameterList(
-							(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.ParameterListElements)
+								? (v as never)
+								: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.ParameterList
 		),
@@ -1239,7 +1253,9 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 				v.length === 0
 					? buildParameterList()
 					: buildParameterList(
-							(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.ParameterListElements)
+								? (v as never)
+								: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.ParameterList
 		),
@@ -1325,8 +1341,10 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? buildParameterList()
 							: buildParameterList(
-									(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParameterListElements)
+										? (v as never)
+										: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
 				TSKindId.ParameterList
 			);
@@ -1361,8 +1379,10 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? buildParameterList()
 							: buildParameterList(
-									(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParameterListElements)
+										? (v as never)
+										: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
 				TSKindId.ParameterList
 			);
@@ -1992,7 +2012,9 @@ export function buildTypeAlias(config: T.TypeAlias.Config): T.TypeAlias.Bound {
 			v.length === 0
 				? undefined
 				: buildTypeParameterList(
-						(buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+							? (v as never)
+							: (buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameterList
 	);
@@ -2067,8 +2089,10 @@ function buildTypeAlias$with(node: Held, setter: string, args: readonly unknown[
 						v.length === 0
 							? undefined
 							: buildTypeParameterList(
-									(buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+										? (v as never)
+										: (buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParameterDeclarations]))
 				],
 				TSKindId.TypeParameterList
 			);
@@ -2169,7 +2193,9 @@ export function buildTypeSpec(config: T.TypeSpec.Config): T.TypeSpec.Bound {
 			v.length === 0
 				? undefined
 				: buildTypeParameterList(
-						(buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+							? (v as never)
+							: (buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.TypeParameterList
 	);
@@ -2244,8 +2270,10 @@ function buildTypeSpec$with(node: Held, setter: string, args: readonly unknown[]
 						v.length === 0
 							? undefined
 							: buildTypeParameterList(
-									(buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+										? (v as never)
+										: (buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParameterDeclarations]))
 				],
 				TSKindId.TypeParameterList
 			);
@@ -2383,7 +2411,11 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
-			buildTypeArguments((buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))),
+			buildTypeArguments(
+				isNodeOfKind(v, TSKindId.TypeElems)
+					? (v as never)
+					: (buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))
+			),
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
@@ -2449,7 +2481,11 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						buildTypeArguments((buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
+						buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeElems)
+								? (v as never)
+								: (buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.TypeElems]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -3158,17 +3194,20 @@ function buildFieldDeclaration$with(node: Held, setter: string, args: readonly u
 		case 'names':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier>>) =>
 				rebuilt(node, handle, () =>
-					restItems(values) === undefined
-						? buildFieldDeclaration({ ...config, names: restItems(values) })
-						: buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, names: restItems(values) })
+					fillsSlot(restItems(values))
+						? (fillsSlot(config.type) || refuseLostArm(node, handle, '_name', true),
+							buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, names: restItems(values) }))
+						: (refuseLostArm(node, handle, '_name', false),
+							buildFieldDeclaration({ ...config, names: restItems(values) }))
 				)
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildFieldDeclaration({ ...config, type: value })
-						: buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, type: value })
+					fillsSlot(value)
+						? (fillsSlot(config.names) || refuseLostArm(node, handle, '_type', true),
+							buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, type: value }))
+						: (refuseLostArm(node, handle, '_type', false), buildFieldDeclaration({ ...config, type: value }))
 				)
 			);
 		case 'fieldDeclarationArm':
@@ -3184,9 +3223,10 @@ function buildFieldDeclaration$with(node: Held, setter: string, args: readonly u
 				(args) =>
 					applySetter(args, (value: Admit<NonNullable<T.FieldDeclaration.Config>['fieldDeclarationArm']>) =>
 						rebuilt(node, handle, () =>
-							value === undefined
-								? buildFieldDeclaration({ ...config, fieldDeclarationArm: value })
-								: buildFieldDeclaration({ ...config, names: undefined, type: undefined, fieldDeclarationArm: value })
+							fillsSlot(value)
+								? buildFieldDeclaration({ ...config, names: undefined, type: undefined, fieldDeclarationArm: value })
+								: (refuseLostArm(node, handle, '_field_declaration_arm', false),
+									buildFieldDeclaration({ ...config, fieldDeclarationArm: value }))
 						)
 					),
 				undefined,
@@ -3357,7 +3397,9 @@ export function buildMethodElem(config: T.MethodElem.Config): T.MethodElem.Bound
 				v.length === 0
 					? buildParameterList()
 					: buildParameterList(
-							(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.ParameterListElements)
+								? (v as never)
+								: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.ParameterList
 		),
@@ -3434,8 +3476,10 @@ function buildMethodElem$with(node: Held, setter: string, args: readonly unknown
 						v.length === 0
 							? buildParameterList()
 							: buildParameterList(
-									(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParameterListElements)
+										? (v as never)
+										: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
 				TSKindId.ParameterList
 			);
@@ -3598,7 +3642,9 @@ export function buildFunctionType(config: Partial<T.FunctionType.Config> = {}): 
 				v.length === 0
 					? buildParameterList()
 					: buildParameterList(
-							(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.ParameterListElements)
+								? (v as never)
+								: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.ParameterList
 		),
@@ -3667,8 +3713,10 @@ function buildFunctionType$with(node: Held, setter: string, args: readonly unkno
 						v.length === 0
 							? buildParameterList()
 							: buildParameterList(
-									(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParameterListElements)
+										? (v as never)
+										: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
 				TSKindId.ParameterList
 			);
@@ -4848,7 +4896,11 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 	const _initializer = config.initializer;
 	const _condition = kindIdStorage<NonNullable<T.IfStatement['_condition']>>(config.condition);
 	const _consequence = orDefault(
-		wrapHoisted(config.consequence, (v: never) => buildBlock(buildStatementList(v)), TSKindId.Block),
+		wrapHoisted(
+			config.consequence,
+			(v: never) => buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : buildStatementList(v)),
+			TSKindId.Block
+		),
 		() => buildBlock()
 	);
 	const _alternative = config.alternative;
@@ -4923,7 +4975,13 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildBlock(buildStatementList(v)), TSKindId.Block)),
+					args.map((v) =>
+						wrapHoisted(
+							v,
+							(v: never) => buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : buildStatementList(v)),
+							TSKindId.Block
+						)
+					),
 				TSKindId.Block
 			);
 		case 'alternative':
@@ -4972,7 +5030,11 @@ export function buildForStatement(config: Partial<T.ForStatement.Config> = {}): 
 	currentHandle()?.admit?.(TSKindId.ForStatement, [config]);
 	const _content = kindIdStorage<NonNullable<T.ForStatement['_content']>>(config.content);
 	const _body = orDefault(
-		wrapHoisted(config.body, (v: never) => buildBlock(buildStatementList(v)), TSKindId.Block),
+		wrapHoisted(
+			config.body,
+			(v: never) => buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : buildStatementList(v)),
+			TSKindId.Block
+		),
 		() => buildBlock()
 	);
 	const handle = currentHandle();
@@ -5026,7 +5088,13 @@ function buildForStatement$with(node: Held, setter: string, args: readonly unkno
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildBlock(buildStatementList(v)), TSKindId.Block)),
+					args.map((v) =>
+						wrapHoisted(
+							v,
+							(v: never) => buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : buildStatementList(v)),
+							TSKindId.Block
+						)
+					),
 				TSKindId.Block
 			);
 	}
@@ -6529,11 +6597,25 @@ function buildSliceExpression$with(node: Held, setter: string, args: readonly un
 			);
 		case 'end':
 			return applySetter(args, (value?: Admit<NonNullable<T.SliceExpression.Config>['end']>) =>
-				rebuilt(node, handle, () => buildSliceExpression({ ...config, end: value }))
+				rebuilt(
+					node,
+					handle,
+					() => (
+						fillsSlot(value) || refuseLostArm(node, handle, '_end', false),
+						buildSliceExpression({ ...config, end: value })
+					)
+				)
 			);
 		case 'capacity':
 			return applySetter(args, (value?: Admit<NonNullable<T.SliceExpression.Config>['capacity']>) =>
-				rebuilt(node, handle, () => buildSliceExpression({ ...config, capacity: value }))
+				rebuilt(
+					node,
+					handle,
+					() => (
+						fillsSlot(value) && (fillsSlot(config.end) || refuseLostArm(node, handle, '_capacity', true)),
+						buildSliceExpression({ ...config, capacity: value })
+					)
+				)
 			);
 	}
 	throw new Error(`slice_expression has no $with.${setter}`);
@@ -6858,7 +6940,9 @@ export function buildCompositeLiteral(config: T.CompositeLiteral.Config): T.Comp
 				v.length === 0
 					? buildLiteralValue()
 					: buildLiteralValue(
-							(buildLiteralValueElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.LiteralValueElements)
+								? (v as never)
+								: (buildLiteralValueElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.LiteralValue
 		),
@@ -6938,8 +7022,10 @@ function buildCompositeLiteral$with(node: Held, setter: string, args: readonly u
 						v.length === 0
 							? buildLiteralValue()
 							: buildLiteralValue(
-									(buildLiteralValueElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.LiteralValueElements)
+										? (v as never)
+										: (buildLiteralValueElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.LiteralValueElements]))
 				],
 				TSKindId.LiteralValue
 			);
@@ -7399,7 +7485,9 @@ export function buildFuncLiteral(config: Partial<T.FuncLiteral.Config> = {}): T.
 				v.length === 0
 					? buildParameterList()
 					: buildParameterList(
-							(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.ParameterListElements)
+								? (v as never)
+								: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.ParameterList
 		),
@@ -7407,7 +7495,11 @@ export function buildFuncLiteral(config: Partial<T.FuncLiteral.Config> = {}): T.
 	);
 	const _return_type = config.returnType;
 	const _body = orDefault(
-		wrapHoisted(config.body, (v: never) => buildBlock(buildStatementList(v)), TSKindId.Block),
+		wrapHoisted(
+			config.body,
+			(v: never) => buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : buildStatementList(v)),
+			TSKindId.Block
+		),
 		() => buildBlock()
 	);
 	const handle = currentHandle();
@@ -7476,8 +7568,10 @@ function buildFuncLiteral$with(node: Held, setter: string, args: readonly unknow
 						v.length === 0
 							? buildParameterList()
 							: buildParameterList(
-									(buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParameterListElements)
+										? (v as never)
+										: (buildParameterListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
 				TSKindId.ParameterList
 			);
@@ -7501,7 +7595,13 @@ function buildFuncLiteral$with(node: Held, setter: string, args: readonly unknow
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildBlock(buildStatementList(v)), TSKindId.Block)),
+					args.map((v) =>
+						wrapHoisted(
+							v,
+							(v: never) => buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : buildStatementList(v)),
+							TSKindId.Block
+						)
+					),
 				TSKindId.Block
 			);
 	}
@@ -10943,7 +11043,11 @@ export function buildCallExpressionArm2(config: T.CallExpressionArm2.Config): T.
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildTypeArguments((buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildTypeArguments(
+						isNodeOfKind(v, TSKindId.TypeElems)
+							? (v as never)
+							: (buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.TypeArguments
 	);
 	const _arguments = orDefault(
@@ -10953,7 +11057,9 @@ export function buildCallExpressionArm2(config: T.CallExpressionArm2.Config): T.
 				v.length === 0
 					? buildArgumentList()
 					: buildArgumentList(
-							(buildArgumentListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.ArgumentListElements)
+								? (v as never)
+								: (buildArgumentListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.ArgumentList
 		),
@@ -11032,9 +11138,11 @@ function buildCallExpressionArm2$with(node: Held, setter: string, args: readonly
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: buildTypeArguments((buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeElems)
+										? (v as never)
+										: (buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeElems]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -11065,8 +11173,10 @@ function buildCallExpressionArm2$with(node: Held, setter: string, args: readonly
 						v.length === 0
 							? buildArgumentList()
 							: buildArgumentList(
-									(buildArgumentListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ArgumentListElements)
+										? (v as never)
+										: (buildArgumentListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ArgumentListElements]))
 				],
 				TSKindId.ArgumentList
 			);
