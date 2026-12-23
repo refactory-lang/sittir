@@ -14418,6 +14418,10 @@ An arm is known by its grammar kind, also where a fold shows it. So a slot's hol
 
 A path builds at the root through an arm every holder slot of the path takes. Where each arm is missing from some slot, it builds through the one whose built slots include every other arm's, in two cases: no pick test tells the arms apart, or every other arm is a fixed word, so any other text is that arm's. Rust's `identifier` is the second: its `super`, `crate` and `self` arms stay with their holders. Arms their slots tell apart keep theirs, and the path has no root build. The slots an arm is taken at are counted once each, though a list with a last seat of its own lists its slot twice.
 
+### `packages/codegen/src/emitters/overlays/portable/build.ts::wrapperSeatsDiffering`
+
+The table's check that a built wrapper has one place. Within each arm, the seats of a slot that reach a wrapper kind leave one chain once the wrapper is dropped; and a wrapper that an arm's kind test admits can hold no kind the test refuses, since neither build looks inside a wrapper. A build takes the first seat that holds a node's kind, so where the first fails it would be choosing, and where the second fails it would take a node the arm refuses bare; each failure is `portable-wrapper-seats-differ`, which stops generation.
+
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::emitPortableBuild`
 
 Emits the portable build module source, with the diagnostics it raised.

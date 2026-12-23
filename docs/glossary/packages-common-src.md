@@ -2651,6 +2651,10 @@ Whether any of the nodes a read touched, lists flattened, is erred. A read that 
 
 A node a read leaves as the node, with the reason it did, told to the carried callback when the caller gave one.
 
+### `packages/common/src/portable/project-values.ts::keptWhole`
+
+Reads a node held by a container. Where the container holds something beside the node, such as python's decorators, typescript's labels or rust's attributes, and the node comes back carried, the container is carried in its place with the same reason: the carried node alone would render without what surrounds it.
+
 ### `packages/common/src/portable/project-values.ts::unclaimed`
 
 The read of a node no arm claims: its text when the position spells text and the node has some, else the node itself, kept as unclaimed.
