@@ -3809,13 +3809,13 @@ function emitSeparatedListFactory(
 		}
 		sideHead.push('  const _separator = options.separator;');
 	}
-	const soleTrailing = hasDelimiterOption && nodeStorage.singleElementNeedsTrailing;
+	const loneSide = nodeStorage.singleElementNeedsTrailing ? 'trailing' : nodeStorage.singleElementNeedsLeading ? 'leading' : undefined;
 	if (hasDelimiterOption) {
 		sideHead.push('  const _delimiter = options.delimiter;');
 	}
 	lines.push(...contentHead, ...sideHead);
-	if (soleTrailing) {
-		lines.push(`  if (elements.length === 1 && _delimiter === Delimiter.None) throw new Error('${node.kind}: one element always spells its trailing separator, so its delimiter is never None');`);
+	if (loneSide !== undefined) {
+		lines.push(`  if (elements.length === 1 && _delimiter === Delimiter.None) throw new Error('${node.kind}: one element always spells its ${loneSide} separator, so its delimiter is never None');`);
 	}
 
 	const plan = seatPlanOf(node, nodeMap, kindEntries);
@@ -3823,12 +3823,12 @@ function emitSeparatedListFactory(
 		const kindMembers = objectMembersOf(node.typeName);
 		const view = listSelfViewParts(plan.viewPlan!, { key: contentStorageKey }, contentAccessorName, 'factory', fn, kindMembers);
 		const impl = hasOptions ? `_${fn}` : fn;
-		const copies = backend === 'records' && canonical !== undefined && hasOptions && !soleTrailing;
+		const copies = backend === 'records' && canonical !== undefined && hasOptions && loneSide === undefined;
 		const optionsSet = (option: string): Pick<SetterEntry, 'body' | 'reads'> =>
 			copies
 				? { body: `${impl}$set(node, ${asciiJson(option)}, { ${option}: v })`, reads: [] }
 				: { body: backend === 'records' ? `${impl}$patch(node, elements, { ...options, ${option}: v })` : `${fn}({ ...options, ${option}: v }, ...elements)`, reads: ['elements', 'options'] };
-		const carriedOf = (items: string): string => (soleTrailing ? `(${items}.length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options)` : 'options');
+		const carriedOf = (items: string): string => (loneSide !== undefined ? `(${items}.length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options)` : 'options');
 		const contentSetOf = (items: string): string =>
 			copies
 				? `${impl}$set(node, ${asciiJson(contentAccessorName)}, ${items})`

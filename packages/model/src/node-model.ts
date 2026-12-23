@@ -200,6 +200,7 @@ export interface ListShape extends NodeShape {
 	readonly nonEmpty: boolean;
 	readonly leadingDelimiter: ListDelimiter;
 	readonly trailingDelimiter: ListDelimiter;
+	readonly singleElementNeedsLeading?: boolean;
 	readonly singleElementNeedsTrailing?: boolean;
 	readonly singleElementNoTrailingKinds?: readonly string[];
 	readonly defaultDelimiter: string;
@@ -339,7 +340,7 @@ export const SUPERTYPE_KEYS = keysOf<SupertypeShape>()({ required: [...NODE_KEYS
 
 export const LIST_KEYS = keysOf<ListShape>()({
 	required: [...NODE_KEYS.required, 'slots', 'nonEmpty', 'leadingDelimiter', 'trailingDelimiter', 'defaultDelimiter', 'elementKinds'],
-	optional: [...NODE_KEYS.optional, 'singleElementNeedsTrailing', 'singleElementNoTrailingKinds', 'separator', 'separatorCandidateKindNames', 'resolvedSeparatorArm', 'elementSeats', 'templateLayout', 'flagTokens', 'slotDefaults']
+	optional: [...NODE_KEYS.optional, 'singleElementNeedsLeading', 'singleElementNeedsTrailing', 'singleElementNoTrailingKinds', 'separator', 'separatorCandidateKindNames', 'resolvedSeparatorArm', 'elementSeats', 'templateLayout', 'flagTokens', 'slotDefaults']
 });
 
 export const ALIAS_KEYS = keysOf<AliasShape>()({

@@ -143,6 +143,7 @@ interface SeparatorFact {
 	readonly leading?: DelimiterMode;
 	readonly terminated?: true;
 	readonly finalKinds?: readonly string[];
+	readonly singleElementNeedsLeading?: true;
 	readonly singleElementNoTrailingKinds?: readonly string[];
 }
 
@@ -156,6 +157,7 @@ export function separatorFactsEqual(a: SeparatorFact | undefined, b: SeparatorFa
 		a.trailing === b.trailing &&
 		a.leading === b.leading &&
 		a.terminated === b.terminated &&
+		a.singleElementNeedsLeading === b.singleElementNeedsLeading &&
 		sameKinds(a.finalKinds, b.finalKinds) &&
 		sameKinds(a.singleElementNoTrailingKinds, b.singleElementNoTrailingKinds) &&
 		rulesEqual(a.value, b.value)

@@ -7,6 +7,7 @@
  */
 
 import { createEngine } from '@sittir/common';
+import { Delimiter } from '@sittir/common/utils';
 import typescript from '../src/index.ts';
 
 const { build } = await createEngine(typescript, { api: 'strict' });
@@ -46,3 +47,8 @@ build.readonlyType(union);
 build.readonlyType(lambda);
 // @ts-expect-error a union as a lookup's object takes parentheses
 build.lookupType({ objectType: union, indexType: a });
+
+build.orTypeExpression({ delimiter: Delimiter.Leading }, a, typescript.kinds.StringKeyword);
+build.andTypeExpression({ delimiter: Delimiter.Leading }, [a, a]).$with.delimiter(Delimiter.None);
+// @ts-expect-error a union ends with a member, never with its operator
+build.orTypeExpression({ delimiter: Delimiter.Trailing }, a, a);

@@ -32845,7 +32845,7 @@ export const buildThisType: TSKindId.ThisType = TSKindId.ThisType;
 export function buildOrTypeExpression<
 	A extends NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>
 >(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.OrTypeExpression, 'types'>>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.OrTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<A, {}, never> },
 	T.BoundByKindId
@@ -32853,21 +32853,58 @@ export function buildOrTypeExpression<
 export function buildOrTypeExpression<
 	V extends ListItems<NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>>
 >(
-	children: V & RefuseUndeclared<V, RefusedWordsAt<T.OrTypeExpression, 'types'>>
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.OrTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<V, {}, never> },
 	T.BoundByKindId
 >;
-export function buildOrTypeExpression(...args: unknown[]): T.OrTypeExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<
+export function buildOrTypeExpression<
+	A extends NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.OrTypeExpression, 'types'>>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<A, {}, never> },
+	T.BoundByKindId
+>;
+export function buildOrTypeExpression<
+	V extends ListItems<NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.OrTypeExpression, 'types'>>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<V, {}, never> },
+	T.BoundByKindId
+>;
+export function buildOrTypeExpression(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<
 		Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>
 	>;
-	currentHandle()?.admit?.(TSKindId.OrTypeExpression, children);
+	return _buildOrTypeExpression(elements, options);
+}
+function _buildOrTypeExpression(
+	elements: NonEmptyArray<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Leading }
+): T.OrTypeExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.OrTypeExpression, elements);
 	const _types = rejectBareText(
-		children,
+		elements,
 		'OrTypeExpression.types',
 		'a built IntersectionType / PrimaryType / ReadonlyType / InferType'
 	);
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		throw new Error(
+			'or_type_expression: one element always spells its leading separator, so its delimiter is never None'
+		);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -32875,21 +32912,28 @@ export function buildOrTypeExpression(...args: unknown[]): T.OrTypeExpression.Bo
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrTypeExpression as const);
 		storeList(arena, record, 2, _types);
+		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.OrTypeExpression.Bound;
 	});
 }
 
-function buildOrTypeExpression$patch(source: object, ...args: unknown[]): T.OrTypeExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<
-		Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>
-	>;
-	currentHandle()?.admit?.(TSKindId.OrTypeExpression, children);
+function _buildOrTypeExpression$patch(
+	source: object,
+	elements: NonEmptyArray<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Leading }
+): T.OrTypeExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.OrTypeExpression, elements);
 	const _types = rejectBareText(
-		children,
+		elements,
 		'OrTypeExpression.types',
 		'a built IntersectionType / PrimaryType / ReadonlyType / InferType'
 	);
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		throw new Error(
+			'or_type_expression: one element always spells its leading separator, so its delimiter is never None'
+		);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -32897,6 +32941,7 @@ function buildOrTypeExpression$patch(source: object, ...args: unknown[]): T.OrTy
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.OrTypeExpression as const);
 		patchList(arena, record, 2, _types);
+		patchListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.OrTypeExpression.Bound;
 	});
@@ -32904,18 +32949,55 @@ function buildOrTypeExpression$patch(source: object, ...args: unknown[]): T.OrTy
 function withOrTypeExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'types':
+		case 'types': {
+			const inputs = builtInputs(node);
+			const options = inputs.options as { delimiter?: Delimiter.None | Delimiter.Leading };
 			return applySetter(
 				args,
-				(...vs: NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
-					rebuilt(node, handle, () => buildOrTypeExpression$patch(node, ...restItems(vs)))
+				(...vs: NonEmptyArray<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
+					rebuilt(node, handle, () =>
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+							? withOptions(
+									_buildOrTypeExpression$patch(
+										node,
+										restItems(vs.slice(1)) as unknown as typeof vs,
+										(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 &&
+											options.delimiter === Delimiter.None
+											? { ...options, delimiter: undefined }
+											: options
+									),
+									vs[0] as object
+								)
+							: _buildOrTypeExpression$patch(
+									node,
+									restItems(vs),
+									restItems(vs).length === 1 && options.delimiter === Delimiter.None
+										? { ...options, delimiter: undefined }
+										: options
+								)
+					)
 			);
+		}
+		case 'delimiter': {
+			const inputs = builtInputs(node);
+			const elements = inputs.elements as NonEmptyArray<
+				Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>
+			>;
+			const options = inputs.options as { delimiter?: Delimiter.None | Delimiter.Leading };
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Leading) =>
+				rebuilt(node, handle, () => _buildOrTypeExpression$patch(node, elements, { ...options, delimiter: v }))
+			);
+		}
 	}
 	throw new Error(`or_type_expression has no $with.${setter}`);
 }
 
 export function buildAndTypeExpression<A extends NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.AndTypeExpression, 'types'>>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.AndTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<A, {}, never> },
 	T.BoundByKindId
@@ -32923,15 +33005,50 @@ export function buildAndTypeExpression<A extends NonEmptyArgs<Admit<T.PrimaryTyp
 export function buildAndTypeExpression<
 	V extends ListItems<NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>
 >(
-	children: V & RefuseUndeclared<V, RefusedWordsAt<T.AndTypeExpression, 'types'>>
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.AndTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<V, {}, never> },
 	T.BoundByKindId
 >;
-export function buildAndTypeExpression(...args: unknown[]): T.AndTypeExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>;
-	currentHandle()?.admit?.(TSKindId.AndTypeExpression, children);
-	const _types = rejectBareText(children, 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType');
+export function buildAndTypeExpression<A extends NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.AndTypeExpression, 'types'>>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<A, {}, never> },
+	T.BoundByKindId
+>;
+export function buildAndTypeExpression<
+	V extends ListItems<NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.AndTypeExpression, 'types'>>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<V, {}, never> },
+	T.BoundByKindId
+>;
+export function buildAndTypeExpression(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>;
+	return _buildAndTypeExpression(elements, options);
+}
+function _buildAndTypeExpression(
+	elements: NonEmptyArray<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Leading }
+): T.AndTypeExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.AndTypeExpression, elements);
+	const _types = rejectBareText(elements, 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType');
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		throw new Error(
+			'and_type_expression: one element always spells its leading separator, so its delimiter is never None'
+		);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -32939,15 +33056,24 @@ export function buildAndTypeExpression(...args: unknown[]): T.AndTypeExpression.
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AndTypeExpression as const);
 		storeList(arena, record, 2, _types);
+		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.AndTypeExpression.Bound;
 	});
 }
 
-function buildAndTypeExpression$patch(source: object, ...args: unknown[]): T.AndTypeExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>;
-	currentHandle()?.admit?.(TSKindId.AndTypeExpression, children);
-	const _types = rejectBareText(children, 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType');
+function _buildAndTypeExpression$patch(
+	source: object,
+	elements: NonEmptyArray<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Leading }
+): T.AndTypeExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.AndTypeExpression, elements);
+	const _types = rejectBareText(elements, 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType');
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		throw new Error(
+			'and_type_expression: one element always spells its leading separator, so its delimiter is never None'
+		);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -32955,6 +33081,7 @@ function buildAndTypeExpression$patch(source: object, ...args: unknown[]): T.And
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AndTypeExpression as const);
 		patchList(arena, record, 2, _types);
+		patchListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.AndTypeExpression.Bound;
 	});
@@ -32962,10 +33089,44 @@ function buildAndTypeExpression$patch(source: object, ...args: unknown[]): T.And
 function withAndTypeExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'types':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
-				rebuilt(node, handle, () => buildAndTypeExpression$patch(node, ...restItems(vs)))
+		case 'types': {
+			const inputs = builtInputs(node);
+			const options = inputs.options as { delimiter?: Delimiter.None | Delimiter.Leading };
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
+				rebuilt(node, handle, () =>
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+						? withOptions(
+								_buildAndTypeExpression$patch(
+									node,
+									restItems(vs.slice(1)) as unknown as typeof vs,
+									(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 && options.delimiter === Delimiter.None
+										? { ...options, delimiter: undefined }
+										: options
+								),
+								vs[0] as object
+							)
+						: _buildAndTypeExpression$patch(
+								node,
+								restItems(vs),
+								restItems(vs).length === 1 && options.delimiter === Delimiter.None
+									? { ...options, delimiter: undefined }
+									: options
+							)
+				)
 			);
+		}
+		case 'delimiter': {
+			const inputs = builtInputs(node);
+			const elements = inputs.elements as NonEmptyArray<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>;
+			const options = inputs.options as { delimiter?: Delimiter.None | Delimiter.Leading };
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Leading) =>
+				rebuilt(node, handle, () => _buildAndTypeExpression$patch(node, elements, { ...options, delimiter: v }))
+			);
+		}
 	}
 	throw new Error(`and_type_expression has no $with.${setter}`);
 }
@@ -34935,8 +35096,14 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 0, '_async'],
 			[3, true, '_declarators']
 		],
-		449: [[2, true, '_types']],
-		451: [[2, true, '_types']],
+		449: [
+			[2, true, '_types'],
+			['side', true, false]
+		],
+		451: [
+			[2, true, '_types'],
+			['side', true, false]
+		],
 		455: [
 			[2, false, '_parameter'],
 			[3, false, '_trailing_comma']

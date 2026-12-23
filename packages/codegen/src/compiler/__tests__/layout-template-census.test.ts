@@ -14,7 +14,7 @@ import type { NodeMap } from '../types.ts';
 
 const FIXED_TOKEN = 'a fixed token written as its text';
 const GATED_SEAM = 'a seam gated by the kinds a slot holds';
-const LEAD_TOKEN = "a token before a list's first item written only when the list holds one item";
+const LEAD_TOKEN = "a separator before a list's first item, which one kind always writes and the other never does";
 const EDGE_SEAM = "the seams at a kind's own edges, which a kind whose rule is a choice doesn't take";
 type Cause = typeof FIXED_TOKEN | typeof GATED_SEAM | typeof LEAD_TOKEN | typeof EDGE_SEAM;
 

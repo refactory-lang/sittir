@@ -49,10 +49,26 @@ describe('a fold whose forms differ by a leading token', () => {
 	it.each([
 		['the list form', BY_LIST],
 		['the leading-token form', BY_PREFIX]
-	])('writes the token before the first item only when its list holds one item, displayed as %s, and drops no token', async (_, merged) => {
+	])('writes the token before one item always, and before more where the node carries it, displayed as %s, and drops no token', async (_, merged) => {
 		const { dropped, listView } = await emitted(merged);
-		expect(listView).toContain('leading: ::sittir_core::view::SlotItems::count(&node.item()) == 1,');
+		expect(listView).toContain(
+			'leading: ::sittir_core::view::SlotItems::count(&node.item()) == 1 || node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING)),'
+		);
 		expect(dropped).not.toContain('|');
+	});
+
+	it.each([
+		['the list form', BY_LIST],
+		['the leading-token form', BY_PREFIX]
+	])('is a list of one item or more whose leading delimiter is an option, displayed as %s', async (_, merged) => {
+		const { assembled } = await fold([listOf('word'), barredOf('word')], merged);
+		const display = assembled().nodeMap.nodes.get('or_union');
+		expect(display).toMatchObject({ modelType: 'list', leadingDelimiter: 'optional', trailingDelimiter: 'none', singleElementNeedsLeading: true, minimum: 1 });
+	});
+
+	it('is refused when the list is only a part of its forms, since only a list kind carries an optional delimiter', async () => {
+		const { assembled } = await fold([`seq('(', ${listOf('word')}, ')')`, `seq('(', ${barredOf('word')}, ')')`], BY_LIST);
+		expect(assembled).toThrow("merge-shape-differs: merge 'or_union': 'union_list' and 'union_prefix' lead a list with its separator differently");
 	});
 
 	it('is refused when its forms also differ by a trailing token', async () => {
@@ -76,11 +92,11 @@ describe('a fold whose forms differ by a leading token', () => {
 		expect(assembled).toThrow("merge-shape-differs: merge 'or_union': 'union_prefix' and 'union_digits' lead a list with its separator differently");
 	});
 
-	it('is refused when its forms differ so in two lists, since it writes the token by item count for one list alone', async () => {
+	it('is refused when its forms differ so in two lists, since a node carries one delimiter option', async () => {
 		const rest = (lead: string, repeat: string) => `${lead}field('rest', $.word), ${repeat}(seq(',', field('rest', $.word)))`;
 		const forms = [`seq(${listOf('word')}, ';', ${rest('', 'repeat1')})`, `seq(${barredOf('word')}, ';', ${rest("',', ", 'repeat')})`];
 		const { assembled } = await fold(forms, BY_LIST);
-		expect(assembled).toThrow("merge-shape-differs: merge 'or_union': 'union_list' and 'union_prefix' lead 2 lists with their separators differently");
+		expect(assembled).toThrow("merge-shape-differs: merge 'or_union': 'union_list' and 'union_prefix' lead a list with its separator differently");
 	});
 
 	it('is refused when the list is a slot its forms name twice, whose own kinds the slot does not hold apart', async () => {

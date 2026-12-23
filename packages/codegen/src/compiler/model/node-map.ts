@@ -3208,7 +3208,6 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 	readonly separatorCandidates: readonly SeparatorCandidate[];
 	readonly separatorCandidateKindNames: readonly string[];
 	readonly nonEmpty: boolean;
-	readonly minimum: 0 | 1 | 2;
 	readonly terminatedSeparator: boolean;
 	readonly singleElementNoTrailingKinds: readonly string[];
 	readonly separator: string | undefined;
@@ -3248,10 +3247,13 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 		);
 		this.separatorCandidateKindNames = this.separatorCandidates.map((arm) => (arm.type === STRING ? arm.value : arm.name));
 		this.nonEmpty = rule.multiplicity === 'nonEmptyArray';
-		this.minimum = !this.nonEmpty ? 0 : rule.minimum === 2 ? 2 : 1;
 		this.terminatedSeparator = rule.separator?.terminated === true;
 		this.singleElementNoTrailingKinds = rule.separator?.singleElementNoTrailingKinds ?? [];
 		this.separator = canonicalSeparatedListField(this).separator;
+	}
+
+	get minimum(): 0 | 1 | 2 {
+		return slotMinimum(canonicalSeparatedListField(this));
 	}
 
 	get leadingDelimiter(): 'mandatory' | 'optional' | 'none' {
@@ -3276,6 +3278,10 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 
 	get elementKinds(): readonly string[] {
 		return valueParseKindsOf({ values: this.elements });
+	}
+
+	get singleElementNeedsLeading(): boolean {
+		return canonicalSeparatedListField(this).singleElementNeedsLeading === true;
 	}
 
 	get singleElementNeedsTrailing(): boolean {

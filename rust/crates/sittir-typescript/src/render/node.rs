@@ -41747,7 +41747,7 @@ fn prepare_qualified_identifier<N: QualifiedIdentifierPrepare + ?Sized>(node: &m
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::OR_TYPE_EXPRESSION, stamp = kind::decided_kind, words = 3, order = [types], edges = ([slot(types)], [slot(types)]), fields = OrTypeExpressionFields, prepare = OrTypeExpressionPrepare, view = OrTypeExpressionNodeRecord, prepare_fn = prepare_or_type_expression)]
+#[node(kind = kind::OR_TYPE_EXPRESSION, stamp = kind::decided_kind, item = types, words = 3, order = [types], edges = ([slot(types)], [slot(types)]), fields = OrTypeExpressionFields, prepare = OrTypeExpressionPrepare, view = OrTypeExpressionNodeRecord, prepare_fn = prepare_or_type_expression)]
 pub struct OrTypeExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -41757,6 +41757,9 @@ pub struct OrTypeExpressionNode {
     #[wire(key = "_types")]
     #[slot(field = field::TYPES, separator = kind::PIPE, word = 2, run, seated)]
     pub types: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<OrTypeExpressionTypesNodeSlot>>,
+    #[wire(key = "_delimiter")]
+    #[flank(leading = 0)]
+    pub delimiter: Option<::sittir_core::types::Delimiter>,
     #[wire(key = "_types_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_OR_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_BEFORE)]
     pub types_separator_space_before: Option<KindId>,
@@ -41825,12 +41828,14 @@ fn prepare_or_type_expression<N: OrTypeExpressionPrepare + ?Sized>(node: &mut N,
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(449), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_types"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.types, overlay, slot.as_deref()); }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.types, overlay, options::SEATS_OR_TYPE_EXPRESSION_TYPES, ctx);
+    let delimiter = ctx.options.delimiter_at(options::DELIM_OR_TYPE_EXPRESSION_TYPES);
+    ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.types, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::AND_TYPE_EXPRESSION, stamp = kind::decided_kind, words = 3, order = [types], edges = ([slot(types)], [slot(types)]), fields = AndTypeExpressionFields, prepare = AndTypeExpressionPrepare, view = AndTypeExpressionNodeRecord, prepare_fn = prepare_and_type_expression)]
+#[node(kind = kind::AND_TYPE_EXPRESSION, stamp = kind::decided_kind, item = types, words = 3, order = [types], edges = ([slot(types)], [slot(types)]), fields = AndTypeExpressionFields, prepare = AndTypeExpressionPrepare, view = AndTypeExpressionNodeRecord, prepare_fn = prepare_and_type_expression)]
 pub struct AndTypeExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -41840,6 +41845,9 @@ pub struct AndTypeExpressionNode {
     #[wire(key = "_types")]
     #[slot(field = field::TYPES, separator = kind::AMP, word = 2, run, seated)]
     pub types: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IndexTypeQueryTypeNodeSlot>>,
+    #[wire(key = "_delimiter")]
+    #[flank(leading = 0)]
+    pub delimiter: Option<::sittir_core::types::Delimiter>,
     #[wire(key = "_types_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_AND_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_BEFORE)]
     pub types_separator_space_before: Option<KindId>,
@@ -41908,6 +41916,8 @@ fn prepare_and_type_expression<N: AndTypeExpressionPrepare + ?Sized>(node: &mut 
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(451), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_types"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.types, overlay, slot.as_deref()); }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.types, overlay, options::SEATS_AND_TYPE_EXPRESSION_TYPES, ctx);
+    let delimiter = ctx.options.delimiter_at(options::DELIM_AND_TYPE_EXPRESSION_TYPES);
+    ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.types, overlay, ctx)?;
     Ok(())
 }
@@ -53570,7 +53580,7 @@ fn render_or_type_expression<N: OrTypeExpressionFields + ?Sized>(node: &N, w: &m
         token: "|",
         before: SeparatorSpacing { stamped: node.types_separator_space_before(), site: Some(options::SITE_OR_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.types_separator_space_after(), site: Some(options::SITE_OR_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_AFTER) },
-        leading: ::sittir_core::view::SlotItems::count(&node.types()) == 1,
+        leading: ::sittir_core::view::SlotItems::count(&node.types()) == 1 || node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING)),
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_OR_TYPE_EXPRESSION_TYPES_START),
         tail: Some(options::SITE_OR_TYPE_EXPRESSION_TYPES_END),
@@ -53591,7 +53601,7 @@ fn render_and_type_expression<N: AndTypeExpressionFields + ?Sized>(node: &N, w: 
         token: "&",
         before: SeparatorSpacing { stamped: node.types_separator_space_before(), site: Some(options::SITE_AND_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.types_separator_space_after(), site: Some(options::SITE_AND_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_AFTER) },
-        leading: ::sittir_core::view::SlotItems::count(&node.types()) == 1,
+        leading: ::sittir_core::view::SlotItems::count(&node.types()) == 1 || node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING)),
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_AND_TYPE_EXPRESSION_TYPES_START),
         tail: Some(options::SITE_AND_TYPE_EXPRESSION_TYPES_END),

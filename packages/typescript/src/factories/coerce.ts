@@ -21,6 +21,8 @@ import type {
 	WithSpelling,
 	SupertypeSurface,
 	FoldRead,
+	FoldItems,
+	FoldGiven,
 	FoldBuilt
 } from '@sittir/types';
 import {
@@ -680,7 +682,17 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		250, 255, 256, 257, 258, 260, 262, 265, 266, 268, 270, 272, 274, 277, 278, 279, 280, 281, 289, 291, 292, 297, 302,
 		303, 304, 305, 404, 405, 413, 417, 418, 422, 423, 424, 425, 426, 427, 428, 441, 442, 471, 472, 473, 485, 486
 	]),
-	formal_parameters_elements_receiver_group: new Set([324, 325, 374])
+	formal_parameters_elements_receiver_group: new Set([324, 325, 374]),
+	or_type_expression: new Set([
+		1, 12, 39, 58, 59, 60, 61, 62, 63, 112, 123, 124, 125, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142,
+		242, 277, 279, 280, 281, 331, 332, 333, 334, 336, 339, 340, 341, 342, 345, 346, 347, 348, 349, 350, 351, 353, 356,
+		365, 366, 367, 370, 380, 392, 397, 402, 425, 426, 449, 451, 531
+	]),
+	and_type_expression: new Set([
+		1, 12, 39, 58, 59, 60, 61, 62, 63, 112, 123, 124, 125, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142,
+		242, 277, 279, 280, 281, 331, 332, 333, 334, 336, 339, 340, 341, 342, 345, 346, 347, 348, 349, 350, 351, 353, 356,
+		365, 366, 367, 370, 380, 392, 397, 402, 425, 426, 449, 451, 531
+	])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	39: ['predefined_type'],
@@ -13320,56 +13332,143 @@ export function coerceToThisType(_input?: T.ThisType.Loose): typeof F.buildThisT
 }
 
 export function coerceToOrTypeExpression<const A extends T.OrTypeExpression.LooseArgs>(
-	...args: RefusingInput<A, T.OrTypeExpression.LooseArgs | ShadowedTextsAt<T.OrTypeExpression, 'types'>>
-): ReturnType<typeof F.buildOrTypeExpression>;
+	...input: A & RefuseUndeclared<A, T.OrTypeExpression.LooseArgs>
+): FoldBuilt<
+	FoldGiven<A, true>,
+	TSKindId.OrTypeExpression,
+	SupertypeSurface<
+		{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldItems<A, {}, T.Identifier, true> },
+		T.BoundByKindId
+	>,
+	ReturnType<typeof F.buildOrTypeExpression>
+>;
 export function coerceToOrTypeExpression(
 	...input: T.OrTypeExpression.LooseArgs
 ): ReturnType<typeof F.buildOrTypeExpression> {
 	currentHandle()?.admit?.(TSKindId.OrTypeExpression, input);
-	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.OrTypeExpression))
-		return input[0] as unknown as ReturnType<typeof F.buildOrTypeExpression>;
-	const _elems = restItems(input, 'types');
-	return F.buildOrTypeExpression(
-		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) =>
-				_resolveMany<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>(
-					_v,
-					_K40,
-					_K83,
-					undefined,
-					_S1,
-					'OrTypeExpression.types'
-				)
-			),
-			(item) => coerceMixedEnumStorage(item, [])
-		) as unknown as Parameters<typeof F.buildOrTypeExpression>)
+	const _optsFirst =
+		typeof input[0] === 'object' &&
+		input[0] !== null &&
+		!Array.isArray(input[0]) &&
+		!('$type' in (input[0] as object)) &&
+		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
+	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
+	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.OrTypeExpression))
+		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildOrTypeExpression>;
+	const _elems = restItems(_rest);
+	return (F.buildOrTypeExpression as (...args: unknown[]) => ReturnType<typeof F.buildOrTypeExpression>)(
+		options,
+		...(_listElements(
+			_elems,
+			undefined,
+			(els) =>
+				listStorage(
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>(
+							_v,
+							_K40,
+							_K83,
+							undefined,
+							_S1,
+							'OrTypeExpression.types'
+						)
+					),
+					(item) => coerceMixedEnumStorage(item, [])
+				),
+			[
+				'predefined_type',
+				'identifier',
+				'this_type',
+				'and_type_expression',
+				'parenthesized_type',
+				'qualified_identifier',
+				'generic_type',
+				'object_type',
+				'array_type',
+				'tuple_type',
+				'type_query',
+				'index_type_query',
+				'literal_type',
+				'lookup_type',
+				'template_literal_type',
+				'const_keyword',
+				'mapped_type',
+				'import_type',
+				'readonly_type',
+				'infer_type'
+			]
+		) as unknown as NonEmptyArray<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>)
 	);
 }
 
 export function coerceToAndTypeExpression<const A extends T.AndTypeExpression.LooseArgs>(
-	...args: RefusingInput<A, T.AndTypeExpression.LooseArgs | ShadowedTextsAt<T.AndTypeExpression, 'types'>>
-): ReturnType<typeof F.buildAndTypeExpression>;
+	...input: A & RefuseUndeclared<A, T.AndTypeExpression.LooseArgs>
+): FoldBuilt<
+	FoldGiven<A, true>,
+	TSKindId.AndTypeExpression,
+	SupertypeSurface<
+		{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldItems<A, {}, T.Identifier, true> },
+		T.BoundByKindId
+	>,
+	ReturnType<typeof F.buildAndTypeExpression>
+>;
 export function coerceToAndTypeExpression(
 	...input: T.AndTypeExpression.LooseArgs
 ): ReturnType<typeof F.buildAndTypeExpression> {
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, input);
-	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.AndTypeExpression))
-		return input[0] as unknown as ReturnType<typeof F.buildAndTypeExpression>;
-	const _elems = restItems(input, 'types');
-	return F.buildAndTypeExpression(
-		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) =>
-				_resolveMany<T.PrimaryType | T.ReadonlyType | T.InferType>(
-					_v,
-					_K40,
-					_K56,
-					undefined,
-					_S1,
-					'AndTypeExpression.types'
-				)
-			),
-			(item) => coerceMixedEnumStorage(item, [])
-		) as unknown as Parameters<typeof F.buildAndTypeExpression>)
+	const _optsFirst =
+		typeof input[0] === 'object' &&
+		input[0] !== null &&
+		!Array.isArray(input[0]) &&
+		!('$type' in (input[0] as object)) &&
+		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
+	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
+	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.AndTypeExpression))
+		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildAndTypeExpression>;
+	const _elems = restItems(_rest);
+	return (F.buildAndTypeExpression as (...args: unknown[]) => ReturnType<typeof F.buildAndTypeExpression>)(
+		options,
+		...(_listElements(
+			_elems,
+			undefined,
+			(els) =>
+				listStorage(
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.PrimaryType | T.ReadonlyType | T.InferType>(
+							_v,
+							_K40,
+							_K56,
+							undefined,
+							_S1,
+							'AndTypeExpression.types'
+						)
+					),
+					(item) => coerceMixedEnumStorage(item, [])
+				),
+			[
+				'predefined_type',
+				'identifier',
+				'this_type',
+				'parenthesized_type',
+				'qualified_identifier',
+				'generic_type',
+				'object_type',
+				'array_type',
+				'tuple_type',
+				'type_query',
+				'index_type_query',
+				'literal_type',
+				'lookup_type',
+				'template_literal_type',
+				'const_keyword',
+				'mapped_type',
+				'import_type',
+				'readonly_type',
+				'infer_type'
+			]
+		) as unknown as NonEmptyArray<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>)
 	);
 }
 

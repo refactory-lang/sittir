@@ -5198,29 +5198,25 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('or_type_expression', () => {
 		it('factory produces correct type', () => {
-			const node = ir.orTypeExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.orTypeExpression(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
 			expect(node.$type).toBe(TSKindId.OrTypeExpression);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.orTypeExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
+			const node = ir.orTypeExpression(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
 	describe('and_type_expression', () => {
 		it('factory produces correct type', () => {
-			const node = ir.andTypeExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.andTypeExpression(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
 			expect(node.$type).toBe(TSKindId.AndTypeExpression);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.andTypeExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
+			const node = ir.andTypeExpression(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 });

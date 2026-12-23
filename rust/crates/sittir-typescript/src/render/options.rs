@@ -4,7 +4,7 @@ use ::sittir_core::options::{KindFlags, ResolvedOptions, SeatPath};
 use ::sittir_core::types::{Delimiter, EdgeRow, FieldId, FlankId, KindId, SiteId};
 
 pub const SPACING_SITE_COUNT: usize = 1655;
-pub const DELIMITER_SITE_COUNT: usize = 11;
+pub const DELIMITER_SITE_COUNT: usize = 13;
 
 pub const SITE_ABSTRACT_CLASS_DECLARATION_ATTRIBUTES_DECORATOR_AFTER: SiteId = SiteId(0);
 pub const SITE_ABSTRACT_CLASS_DECLARATION_ATTRIBUTES_END: SiteId = SiteId(1);
@@ -1661,17 +1661,19 @@ pub const SITE_YIELD_EXPRESSION_YIELD_EXPRESSION_AFTER: SiteId = SiteId(1651);
 pub const SITE_YIELD_EXPRESSION_DELEGATE_STAR_AFTER: SiteId = SiteId(1652);
 pub const SITE_YIELD_EXPRESSION_DELEGATE_YIELD_EXPRESSION_DELEGATE_BEFORE: SiteId = SiteId(1653);
 pub const SITE_YIELD_EXPRESSION_DELEGATE_YIELD_EXPRESSION_DELEGATE_AFTER: SiteId = SiteId(1654);
-pub const DELIM_ENUM_BODY_ELEMENTS_ITEM: FlankId = FlankId(0);
-pub const DELIM_EXPORT_SPECIFIERS_ITEM: FlankId = FlankId(1);
-pub const DELIM_FORMAL_PARAMETERS_ELEMENTS_ITEM: FlankId = FlankId(2);
-pub const DELIM_IMPORT_ATTRIBUTE_ELEMENTS_ITEM: FlankId = FlankId(3);
-pub const DELIM_IMPORT_SPECIFIERS_ITEM: FlankId = FlankId(4);
-pub const DELIM_OBJECT_PATTERN_PROPERTIES_ITEM: FlankId = FlankId(5);
-pub const DELIM_OBJECT_PROPERTIES_ITEM: FlankId = FlankId(6);
-pub const DELIM_OBJECT_TYPE_CONTENT_ITEM: FlankId = FlankId(7);
-pub const DELIM_TUPLE_TYPE_MEMBERS_ITEM: FlankId = FlankId(8);
-pub const DELIM_TYPE_PARAMETERS_ELEMENTS_ITEM: FlankId = FlankId(9);
-pub const DELIM_TYPES_ITEM: FlankId = FlankId(10);
+pub const DELIM_AND_TYPE_EXPRESSION_TYPES: FlankId = FlankId(0);
+pub const DELIM_ENUM_BODY_ELEMENTS_ITEM: FlankId = FlankId(1);
+pub const DELIM_EXPORT_SPECIFIERS_ITEM: FlankId = FlankId(2);
+pub const DELIM_FORMAL_PARAMETERS_ELEMENTS_ITEM: FlankId = FlankId(3);
+pub const DELIM_IMPORT_ATTRIBUTE_ELEMENTS_ITEM: FlankId = FlankId(4);
+pub const DELIM_IMPORT_SPECIFIERS_ITEM: FlankId = FlankId(5);
+pub const DELIM_OBJECT_PATTERN_PROPERTIES_ITEM: FlankId = FlankId(6);
+pub const DELIM_OBJECT_PROPERTIES_ITEM: FlankId = FlankId(7);
+pub const DELIM_OBJECT_TYPE_CONTENT_ITEM: FlankId = FlankId(8);
+pub const DELIM_OR_TYPE_EXPRESSION_TYPES: FlankId = FlankId(9);
+pub const DELIM_TUPLE_TYPE_MEMBERS_ITEM: FlankId = FlankId(10);
+pub const DELIM_TYPE_PARAMETERS_ELEMENTS_ITEM: FlankId = FlankId(11);
+pub const DELIM_TYPES_ITEM: FlankId = FlankId(12);
 
 /// (kind, address, label, allowed kind ids), in canonical path order.
 pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
@@ -3614,6 +3616,7 @@ pub const LEAF_EDGES: &[u16] = &[
 
 /// (kind, `<slot>_delimiter` key, allowed delimiters, default delimiters), in site order.
 pub static DELIMITER_SITES: &[(&str, &str, Delimiter, Delimiter)] = &[
+    ("and_type_expression", "types_delimiter", Delimiter(1), Delimiter(0)),
     ("enum_body_elements", "item_delimiter", Delimiter(6), Delimiter(2)),
     ("export_specifiers", "item_delimiter", Delimiter(6), Delimiter(0)),
     ("formal_parameters_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
@@ -3622,6 +3625,7 @@ pub static DELIMITER_SITES: &[(&str, &str, Delimiter, Delimiter)] = &[
     ("object_pattern_properties", "item_delimiter", Delimiter(6), Delimiter(0)),
     ("object_properties", "item_delimiter", Delimiter(6), Delimiter(0)),
     ("object_type_content", "item_delimiter", Delimiter(7), Delimiter(2)),
+    ("or_type_expression", "types_delimiter", Delimiter(1), Delimiter(0)),
     ("tuple_type_members", "item_delimiter", Delimiter(6), Delimiter(0)),
     ("type_parameters_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
     ("types", "item_delimiter", Delimiter(6), Delimiter(0)),
@@ -6933,6 +6937,7 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ::sittir_core::options::AddressNode::Branch { key: "arrayType", path: "(and_type_expression)/types:/(array_type)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_AND_TYPE_EXPRESSION_TYPES_ARRAY_TYPE_AFTER, path: "(and_type_expression)/types:/(array_type)/after" }] },
             ] },
+            ::sittir_core::options::AddressNode::Delimiter { key: "delimiter", sites: &[::sittir_core::options::SiteRef { site: DELIM_AND_TYPE_EXPRESSION_TYPES, path: "(and_type_expression)/types:/delimiter" }] },
             ::sittir_core::options::AddressNode::Spacing { key: "end", sites: &[::sittir_core::options::SiteRef { site: SITE_AND_TYPE_EXPRESSION_TYPES_END, path: "(and_type_expression)/types:/end" }] },
             ::sittir_core::options::AddressNode::Branch { key: "false", path: "(and_type_expression)/types:/(false)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_AND_TYPE_EXPRESSION_TYPES_FALSE_AFTER, path: "(and_type_expression)/types:/(false)/after" }] },
@@ -9178,6 +9183,7 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ::sittir_core::options::AddressNode::Branch { key: "arrayType", path: "(or_type_expression)/types:/(array_type)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_OR_TYPE_EXPRESSION_TYPES_ARRAY_TYPE_AFTER, path: "(or_type_expression)/types:/(array_type)/after" }] },
             ] },
+            ::sittir_core::options::AddressNode::Delimiter { key: "delimiter", sites: &[::sittir_core::options::SiteRef { site: DELIM_OR_TYPE_EXPRESSION_TYPES, path: "(or_type_expression)/types:/delimiter" }] },
             ::sittir_core::options::AddressNode::Spacing { key: "end", sites: &[::sittir_core::options::SiteRef { site: SITE_OR_TYPE_EXPRESSION_TYPES_END, path: "(or_type_expression)/types:/end" }] },
             ::sittir_core::options::AddressNode::Branch { key: "false", path: "(or_type_expression)/types:/(false)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_OR_TYPE_EXPRESSION_TYPES_FALSE_AFTER, path: "(or_type_expression)/types:/(false)/after" }] },

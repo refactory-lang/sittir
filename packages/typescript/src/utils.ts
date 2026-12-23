@@ -28,7 +28,7 @@ export const triviaFacts = Object.freeze({
 		430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 471, 472,
 		473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 491, 498
 	]),
-	listKinds: new Set<number>([371, 372, 374, 377, 378, 379, 380, 386, 401, 485, 486]),
+	listKinds: new Set<number>([371, 372, 374, 377, 378, 379, 380, 386, 401, 449, 451, 485, 486]),
 	layout: new Set<number>([178, 179, 180, 181, 182, 183, 184, 185]),
 	innerRegions: new Map<number, readonly string[]>([
 		[188, ['_shebang', '_statements']],
@@ -3837,7 +3837,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	449: {
 		kind: 'or_type_expression',
-		nonEmpty: [['_types', 'or_type_expression.children']],
+		nonEmpty: [['_types', 'or_type_expression.elements']],
 		nodeOnly: [
 			[
 				'_types',
@@ -3850,7 +3850,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	451: {
 		kind: 'and_type_expression',
-		nonEmpty: [['_types', 'and_type_expression.children']],
+		nonEmpty: [['_types', 'and_type_expression.elements']],
 		nodeOnly: [
 			['_types', 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType', [337, 340, 367]]
 		],

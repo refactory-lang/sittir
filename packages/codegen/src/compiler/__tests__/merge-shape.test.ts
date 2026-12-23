@@ -37,7 +37,7 @@ describe('mergeDifference', () => {
 		const bare = shape('list', twoItems, { template: list(), slotKinds: [['type']] });
 		const LEADS = "'list' and 'prefix' lead a list with its separator differently";
 
-		it('agrees when both lists hold the same kinds, since a fold writes the separator for one item', () => {
+		it('agrees when both lists hold the same kinds, since a fold takes the separator as its option and writes it for one item', () => {
 			const prefix = shape('prefix', items, { template: list({ leading: 'mandatory' }), slotKinds: [['type']] });
 			expect(mergeDifference(bare, prefix)).toBeUndefined();
 		});
@@ -69,11 +69,13 @@ describe('mergeDifference', () => {
 			expect(foldDifference([bare, prefix])).toBeUndefined();
 		});
 
-		it('differs when two lists each lead with their separators differently, since a fold writes a separator by item count for one list alone', () => {
+		it('differs when the list is only a part of the template, or two lists lead differently, since only a kind that is a list carries a delimiter option', () => {
+			const wrapped = (modes: Readonly<Record<string, string>>) => ({ SEQ: [{ STRING: '(' }, list(modes), { STRING: ')' }] });
+			expect(mergeDifference(shape('list', twoItems, { template: wrapped({}), slotKinds: [['type']] }), shape('prefix', items, { template: wrapped({ leading: 'mandatory' }), slotKinds: [['type']] }))).toContain(LEADS);
 			const pair = (modes: Readonly<Record<string, string>>) => ({ SEQ: [list(modes), { STRING: ';' }, { ...list(modes), slot: 'rest' }] });
 			const both = [slot('items', true, true), slot('rest', true, true)];
 			const twice = mergeDifference(shape('list', both, { template: pair({}), slotKinds: [['type'], ['type']] }), shape('prefix', both, { template: pair({ leading: 'mandatory' }), slotKinds: [['type'], ['type']] }));
-			expect(twice).toBe("'list' and 'prefix' lead 2 lists with their separators differently, and a fold writes a separator by its item count for one list alone");
+			expect(twice).toContain(LEADS);
 		});
 
 		it('differs when the list is a slot the template names more than once, whose own kinds no slot holds apart', () => {

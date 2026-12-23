@@ -452,8 +452,7 @@ export function positionedDroppedLiterals(rule: RenderRule, body: Body, node: Ab
 		if (token === undefined || slot === undefined || !bodyHasSlot(body, slot.name)) return;
 		const written = listDelimitersOf(slot, node);
 		const writes = (mode: ListDelimiters['leadingDelimiter']): boolean => mode === 'mandatory' && written.separator === token;
-		const writesLeading = writes(written.leadingDelimiter) || (slot.singleElementNeedsLeading === true && written.separator === token);
-		if (separator.leading === 'mandatory' && !writesLeading) out.push({ token, side: 'before', slot: slot.name });
+		if (separator.leading === 'mandatory' && !writes(written.leadingDelimiter)) out.push({ token, side: 'before', slot: slot.name });
 		if (separator.trailing === 'mandatory' && !writes(written.trailingDelimiter)) out.push({ token, side: 'after', slot: slot.name });
 	};
 	const walk = (r: RenderRule, outer: readonly RenderRule[] = []): void => {

@@ -415,10 +415,10 @@
 		},
 		{
 			"entry": "Macro definition",
-			"line": 1,
+			"line": 2,
 			"class": "whitespace",
-			"live": "macro_rules! say_hello {",
-			"snapshot": "macro_rules! say_hello {() =>(println!(\"Hello!\");)}"
+			"live": "    () => (",
+			"snapshot": "    () =>(println!(\"Hello!\");)"
 		},
 		{
 			"entry": "Tuple struct patterns",
@@ -794,13 +794,6 @@
 			"snapshot": "class A<B, C,> {}"
 		},
 		{
-			"entry": "Flow Union types",
-			"line": 2,
-			"class": "text",
-			"live": "type Z = | \"foo\" | \"bar\";",
-			"snapshot": "type Z = \"foo\" | \"bar\";"
-		},
-		{
 			"entry": "Mapped types",
 			"line": 1,
 			"class": "whitespace",
@@ -876,13 +869,6 @@
 			"class": "whitespace",
 			"live": "    function makeGreeting(s: string): string;",
 			"snapshot": "  function makeGreeting(s: string): string;"
-		},
-		{
-			"entry": "Unions and intersections, with and without a leading operator",
-			"line": 2,
-			"class": "text",
-			"live": "type F = | G & H | readonly I[];",
-			"snapshot": "type F = G & H | readonly I[];"
 		},
 		{
 			"entry": "Type imports with names that are keywords",

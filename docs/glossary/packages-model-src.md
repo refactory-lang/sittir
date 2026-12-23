@@ -2008,6 +2008,10 @@ The fact that a narrow placed this string or alias at a site through a supertype
 
 The kinds only a list's last element takes. Link stamps it from the recognizer (`SeparatedListBodyInfo::finalKinds`) on a list whose element rule is its last position's; slot derivation reads it into the element slot's final seat (`finalSeatValuesOf`).
 
+### `packages/model/src/rule.ts::RuleSeparator::singleElementNeedsLeading`
+
+Set on a separator whose lead is optional, where one item always takes it: `| A` beside `A | B`. A fold's display alone has it, from kinds that divide so (`alias-envelopes.ts::withOptionalLead`), and slot derivation reads it into `AssembledNonterminal.singleElementNeedsLeading`.
+
 ### `packages/model/src/rule.ts::RuleSeparator::singleElementNoTrailingKinds`
 
 The kinds a terminated list writes alone, with no separator after a single element of one of them. Link stamps it from the recognizer (`SeparatedListBodyInfo::singleElementNoTrailingKinds`); `AssembledList::singleElementNoTrailingKinds` reads it.

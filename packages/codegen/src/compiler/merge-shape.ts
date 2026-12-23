@@ -1,7 +1,7 @@
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { CHOICE } from '@sittir/model/rule-types'; // @rule-type-consts
 import { guaranteesOne, isRepeatedMultiplicity, type Multiplicity } from '@sittir/model/multiplicity';
-import type { RenderRule } from '@sittir/model/rule';
+import type { DelimiterMode, RenderRule } from '@sittir/model/rule';
 
 export interface MergeSlotShape {
 	readonly name: string;
@@ -66,19 +66,15 @@ export function foldDifference(shapes: readonly MergeShape[]): string | undefine
 }
 
 function leadDifference(first: MergeShape, other: MergeShape): string | undefined {
-	const theirs = leadsOf(other.template);
-	const needsTwo = (shape: MergeShape, name: string): boolean => shape.slots.find((slot) => slot.name === name)?.minimum === 2;
-	const differing = leadsOf(first.template).flatMap((ours, at) => (ours.leading === theirs[at]!.leading ? [] : [{ ours, given: theirs[at]! }]));
-	if (differing.length > 1) return `'${first.kind}' and '${other.kind}' lead ${differing.length} lists with their separators differently, and a fold writes a separator by its item count for one list alone`;
-	for (const { ours, given } of differing) {
-		const modes = new Set([ours.leading ?? 'none', given.leading ?? 'none']);
-		const kinds = ours.slot === undefined ? undefined : first.slotKinds?.[ours.slot.at];
-		const [led, bare] = ours.leading === 'mandatory' ? [first, other] : [other, first];
-		if (modes.has('mandatory') && modes.has('none') && kinds !== undefined && same(kinds, other.slotKinds?.[ours.slot!.at]) && !needsTwo(led, ours.slot!.name) && needsTwo(bare, ours.slot!.name)) continue;
-		return `'${first.kind}' and '${other.kind}' lead a list with its separator differently, and a fold writes that separator by its item count only where one leads with it and takes one item, the other doesn't and needs two, and both lists hold the same kinds`;
-	}
-	return undefined;
+	if (same(first.template, other.template)) return undefined;
+	const [led, bare] = leadOf(first) === 'mandatory' ? [first, other] : [other, first];
+	const needsTwo = ({ slots }: MergeShape): boolean => slots[0]?.minimum === 2;
+	const [ours, theirs] = [led.slotKinds?.[0], bare.slotKinds?.[0]];
+	if (leadOf(led) === 'mandatory' && leadOf(bare) === 'none' && ours !== undefined && same(ours, theirs) && !needsTwo(led) && needsTwo(bare)) return undefined;
+	return `'${first.kind}' and '${other.kind}' lead a list with its separator differently, and a fold takes that separator as its option only where each kind is that list and nothing else, one leads with it and takes one item, the other doesn't and needs two, and both lists hold the same kinds`;
 }
+
+const leadOf = ({ template }: MergeShape): DelimiterMode | 'none' | undefined => (isSlotLayout(template) ? (template.leading ?? 'none') : undefined);
 
 function visitLayout(layout: unknown, visit: (node: Readonly<Record<string, unknown>>) => void): void {
 	if (Array.isArray(layout)) for (const each of layout) visitLayout(each, visit);
@@ -86,21 +82,6 @@ function visitLayout(layout: unknown, visit: (node: Readonly<Record<string, unkn
 		visit(layout as Readonly<Record<string, unknown>>);
 		for (const value of Object.values(layout)) visitLayout(value, visit);
 	}
-}
-
-interface ListLead {
-	readonly leading: unknown;
-	readonly slot?: { readonly at: number; readonly name: string };
-}
-
-function leadsOf(layout: unknown): readonly ListLead[] {
-	const leads: ListLead[] = [];
-	let slots = 0;
-	visitLayout(layout, (node) => {
-		const slot = typeof node.slot === 'string' ? { slot: { at: slots++, name: node.slot } } : {};
-		if ('separator' in node) leads.push({ leading: node.leading, ...slot });
-	});
-	return leads;
 }
 
 export function withoutLeading(layout: unknown): unknown {
@@ -164,6 +145,7 @@ export function withSlotNames(layout: unknown, nameOf: (slot: string) => string)
 interface SlotLayout {
 	readonly slot: string;
 	readonly multiplicity: Multiplicity | 'one';
+	readonly leading?: DelimiterMode;
 }
 
 export const isSlotLayout = (layout: unknown): layout is SlotLayout => typeof (layout as Partial<SlotLayout> | null)?.slot === 'string';

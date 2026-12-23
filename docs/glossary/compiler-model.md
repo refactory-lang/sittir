@@ -2600,6 +2600,10 @@ display. A supertype with no row is stamped `supertype`.
 // Supertypes are always hidden — they're dispatch points, not user-constructable nodes.
 ```
 
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::minimum`
+
+The fewest items the list takes: its elements slot's (`slotMinimum` of `canonicalSeparatedListField`). Read from the slot, not the rule, since a fold's display slot takes the fewest any kind under it does (`alias-envelopes.ts::withHeldSlots`) while its rule is the first kind's.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::separatorCandidateKindNames`
 
 The kind name each token arm resolves by: a string arm's text, a symbol
@@ -2695,6 +2699,10 @@ The values of the list's items: those of its one slot (`canonicalSeparatedListFi
 	 * (`singleElementNeedsTrailing`); the factory accepts one element.
 	 */
 ```
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::singleElementNeedsLeading`
+
+Whether one item always writes the list's leading separator: the elements slot's `AssembledNonterminal.singleElementNeedsLeading` (`canonicalSeparatedListField`). The builder then refuses `Delimiter.None` for one item and drops one an edit down to one item carries, as it does for `singleElementNeedsTrailing`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::singleElementNeedsTrailing`
 
@@ -8323,7 +8331,7 @@ Whether this kind is a clone: a copy of its `splitFrom` that a path's `(kind as 
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::singleElementNeedsLeading`
 
-A list slot whose leading delimiter is written only when it holds one item; its `leadingDelimiter` is then `none`. It is stamped on a fold's display slot, never read from a rule, where the folded kinds' slots differ in that some take the delimiter and the rest take none (`withHeldSlots`): typescript's union and intersection forms, where only the leading-`|` form takes one item. The render module compiles it into the list's leading condition, `SlotItems::count(&items) == 1`, the counterpart of the trailing condition a list kind's `singleElementNeedsTrailing` compiles to, and the boundary of such a slot may start with the delimiter or with its first item (`optional`). No per-node record is read, so a parsed `| B | C` renders `B | C`.
+A list slot that always writes its leading delimiter when it holds one item, and by its node's delimiter option otherwise; its `leadingDelimiter` is `optional`. It comes from the list rule's separator (`RuleSeparator.singleElementNeedsLeading`), which only a fold's display has: typescript's union and intersection forms, where only the leading-`|` form takes one item. The render module compiles it into the list's leading condition, `SlotItems::count(&items) == 1` or the node's option, the counterpart of the trailing condition a list kind's `singleElementNeedsTrailing` compiles to.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminalInit::singleElementNeedsLeading`
 

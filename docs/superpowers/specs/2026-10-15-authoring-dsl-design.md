@@ -59,6 +59,9 @@ Maintainer, 2026-10-19:
 User, 2026-11-07 (question box), "Narrow it out (Recommended)":
 - **Typescript's `typeof` takes a call only for `typeof import("m")`.** tsc rejects `typeof f()`, `typeof f().g` and `let y: typeof f()` (TS1005) and accepts `typeof o.a`, `typeof o["a"]` and `typeof f<string>`, so `_type_query_call_expression` is reauthored `accepts-invalid-syntax` with its function narrowed to `import`, and upstream's corpus entries for the rejected forms get corrected local entries.
 
+Design, 2026-12-23, under the rule that a difference from the compiler is a grammar patch:
+- **A typescript type inside a type stands only where tsc puts it without parentheses.** Upstream lists the union, the intersection and the conditional type under `primary_type`, so it parses `A & | B` and `A | | B`, which tsc refuses (TS1110), and an array or an intersection built over a union prints other code. The grammar has tsc's layers: a union member is an intersection or tighter, an intersection member and the operand of `keyof` and `readonly` a type operator or tighter, and `primary_type` loses the three. Their two rules are hidden helpers that stand beside `type` in the precedence levels and are not declared supertypes, since a declared one is a builder group.
+
 User, 2026-11-12 (question box):
 - **A token rule's reauthor refines upstream's token before enrich.** A `rules:` entry that reauthors a token rule, declared `reauthored` with a cause, applies to upstream's token at intake, so enrich splits the refined arms and the layer's `edits` name them as upstream's own (§1.3). This narrows the 2026-10-13 ruling that an authored rule is written in enrich's final form: that holds for every rule that is not a token. Python's `integer` and typescript's `number` gain their legacy octal arms this way.
 

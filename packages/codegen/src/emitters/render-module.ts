@@ -847,7 +847,8 @@ function buildTypedTemplateBody(
 			const delimiters = listDelimitersOf(listSlot, nodeStorage);
 			const fieldSepLiteral = rustStringLiteral(delimiters.separator);
 			const separatedList = nodeStorage instanceof AssembledList ? nodeStorage : undefined;
-			const leadingExpr = listSlot?.singleElementNeedsLeading === true ? `::sittir_core::view::SlotItems::count(&${items}) == 1` : leadingExprOf(delimiters.leadingDelimiter);
+			const leadingOption = leadingExprOf(delimiters.leadingDelimiter);
+			const leadingExpr = listSlot?.singleElementNeedsLeading === true ? `::sittir_core::view::SlotItems::count(&${items}) == 1 || ${leadingOption}` : leadingOption;
 			const trailingOption = trailingExprOf(delimiters.trailingDelimiter);
 			const noTrailingKinds = separatedList?.singleElementNoTrailingKinds ?? [];
 			const loneWithoutSeparator =
@@ -1291,7 +1292,7 @@ function boundarySlotOf(
 			list: {
 				...(sites.head === undefined ? {} : { head: facts.siteId(sites.head) }),
 				...(sites.tail === undefined ? {} : { tail: facts.siteId(sites.tail) }),
-				leading: listSlot?.singleElementNeedsLeading === true ? 'optional' : delimitingOf(delimiters.leadingDelimiter),
+				leading: delimitingOf(delimiters.leadingDelimiter),
 				trailing: list?.singleElementNeedsTrailing === true && trailing === 'none' ? 'optional' : trailing,
 				separators
 			}

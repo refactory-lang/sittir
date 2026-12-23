@@ -12030,42 +12030,9 @@ export interface InterfaceBody {
 export interface OrTypeExpression {
 	readonly $type: TSKindId.OrTypeExpression;
 	readonly _types: NonEmptyArray<IntersectionType | PrimaryType | ReadonlyType | InferType>;
+	readonly _delimiter?: Delimiter;
 	readonly __slotNames__?: {
 		readonly _types: 'types';
-	};
-	readonly __inputHints__?: {
-		readonly types: NonEmptyArray<
-			| KindEnum<
-					| 'any'
-					| 'number'
-					| 'boolean'
-					| 'string'
-					| 'symbol'
-					| 'unique symbol'
-					| 'void'
-					| 'unknown'
-					| 'never'
-					| 'object'
-					| 'this'
-					| 'const',
-					| TSKindId.AnyKeyword
-					| TSKindId.NumberKeyword
-					| TSKindId.BooleanKeyword
-					| TSKindId.StringKeyword
-					| TSKindId.SymbolKeyword
-					| TSKindId.Unique
-					| TSKindId.VoidKeyword
-					| TSKindId.UnknownKeyword
-					| TSKindId.NeverKeyword
-					| TSKindId.ObjectKeyword
-					| TSKindId.ThisKeyword
-					| TSKindId.ConstKeyword
-			  >
-			| IntersectionType
-			| PrimaryType
-			| ReadonlyType
-			| InferType
-		>;
 	};
 	readonly __refusedWords__?: {
 		readonly types: _W1;
@@ -12079,6 +12046,13 @@ export interface OrTypeExpression {
 			false,
 			true
 		>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Leading, true>;
+		readonly $listView: ListViewHint<
+			T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType,
+			{
+				delimiter?: Delimiter.None | Delimiter.Leading;
+			}
+		>;
 	};
 	readonly types: () => NonEmptyArray<IntersectionType | PrimaryType | ReadonlyType | InferType>;
 }
@@ -12086,41 +12060,9 @@ export interface OrTypeExpression {
 export interface AndTypeExpression {
 	readonly $type: TSKindId.AndTypeExpression;
 	readonly _types: NonEmptyArray<PrimaryType | ReadonlyType | InferType>;
+	readonly _delimiter?: Delimiter;
 	readonly __slotNames__?: {
 		readonly _types: 'types';
-	};
-	readonly __inputHints__?: {
-		readonly types: NonEmptyArray<
-			| KindEnum<
-					| 'any'
-					| 'number'
-					| 'boolean'
-					| 'string'
-					| 'symbol'
-					| 'unique symbol'
-					| 'void'
-					| 'unknown'
-					| 'never'
-					| 'object'
-					| 'this'
-					| 'const',
-					| TSKindId.AnyKeyword
-					| TSKindId.NumberKeyword
-					| TSKindId.BooleanKeyword
-					| TSKindId.StringKeyword
-					| TSKindId.SymbolKeyword
-					| TSKindId.Unique
-					| TSKindId.VoidKeyword
-					| TSKindId.UnknownKeyword
-					| TSKindId.NeverKeyword
-					| TSKindId.ObjectKeyword
-					| TSKindId.ThisKeyword
-					| TSKindId.ConstKeyword
-			  >
-			| PrimaryType
-			| ReadonlyType
-			| InferType
-		>;
 	};
 	readonly __refusedWords__?: {
 		readonly types: _W1;
@@ -12130,6 +12072,13 @@ export interface AndTypeExpression {
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonEmptyArray<T.PrimaryType | T.ReadonlyType | T.InferType>, false, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Leading, true>;
+		readonly $listView: ListViewHint<
+			T.PrimaryType | T.ReadonlyType | T.InferType,
+			{
+				delimiter?: Delimiter.None | Delimiter.Leading;
+			}
+		>;
 	};
 	readonly types: () => NonEmptyArray<PrimaryType | ReadonlyType | InferType>;
 }
@@ -17802,6 +17751,7 @@ export namespace OrTypeExpression {
 				readonly arrayType?: {
 					readonly after?: LayoutKindId;
 				};
+				readonly delimiter?: Delimiter.None | Delimiter.Leading;
 				readonly end?: LayoutKindId;
 				readonly false?: {
 					readonly after?: LayoutKindId;
@@ -17884,6 +17834,7 @@ export namespace AndTypeExpression {
 				readonly arrayType?: {
 					readonly after?: LayoutKindId;
 				};
+				readonly delimiter?: Delimiter.None | Delimiter.Leading;
 				readonly end?: LayoutKindId;
 				readonly false?: {
 					readonly after?: LayoutKindId;
@@ -21547,7 +21498,7 @@ export interface OrTypeExpressionNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	OrTypeExpression.Bound,
-	never,
+	'types',
 	TSKindId.OrTypeExpression,
 	OrTypeExpression.Parsed,
 	never
@@ -21562,7 +21513,7 @@ export interface AndTypeExpressionNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	AndTypeExpression.Bound,
-	never,
+	'types',
 	TSKindId.AndTypeExpression,
 	AndTypeExpression.Parsed,
 	never
@@ -30695,11 +30646,19 @@ export namespace OrTypeExpression {
 	export type Loose = LooseFor<TSKindId.OrTypeExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.OrTypeExpression>;
 	export type BuildArgs =
-		| [...children: NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>]
-		| [children: ListItems<NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>>];
+		| [...elements: NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+				...elements: NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>
+		  ]
+		| [elements: ListItems<NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>>]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+				elements: ListItems<NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>>
+		  ];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
+				...elements: NonEmptyArgs<
 					| T.OrTypeExpression.Loose
 					| LooseValue<
 							T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType,
@@ -30710,7 +30669,32 @@ export namespace OrTypeExpression {
 				>
 		  ]
 		| [
-				children: ListItems<
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+				...elements: NonEmptyArgs<
+					| T.OrTypeExpression.Loose
+					| LooseValue<
+							T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+					  >
+				>
+		  ]
+		| [
+				elements: ListItems<
+					NonEmptyArgs<
+						LooseValue<
+							T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+						>
+					>
+				>
+		  ]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<
 							T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType,
@@ -30748,17 +30732,40 @@ export namespace AndTypeExpression {
 	export type Loose = LooseFor<TSKindId.AndTypeExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.AndTypeExpression>;
 	export type BuildArgs =
-		| [...children: NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>]
-		| [children: ListItems<NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>];
+		| [...elements: NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+				...elements: NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>
+		  ]
+		| [elements: ListItems<NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+				elements: ListItems<NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>
+		  ];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
+				...elements: NonEmptyArgs<
 					| T.AndTypeExpression.Loose
 					| LooseValue<T.PrimaryType | T.ReadonlyType | T.InferType, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
-				children: ListItems<
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+				...elements: NonEmptyArgs<
+					| T.AndTypeExpression.Loose
+					| LooseValue<T.PrimaryType | T.ReadonlyType | T.InferType, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+				>
+		  ]
+		| [
+				elements: ListItems<
+					NonEmptyArgs<
+						LooseValue<T.PrimaryType | T.ReadonlyType | T.InferType, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					>
+				>
+		  ]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Leading }>,
+				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<T.PrimaryType | T.ReadonlyType | T.InferType, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 					>

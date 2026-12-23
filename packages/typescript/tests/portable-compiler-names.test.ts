@@ -307,14 +307,24 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 	});
 
 	it.each([
-		['type A = | B | C;\n', 'OrTypeExpression', 'C | B'],
-		['type A = & B & C;\n', 'AndTypeExpression', 'C & B'],
+		['type A = | B | C;\n', 'OrTypeExpression', '| C | B'],
+		['type A = & B & C;\n', 'AndTypeExpression', '& C & B'],
 		['type A = B | C;\n', 'OrTypeExpression', 'C | B'],
+		['type A = B & C;\n', 'AndTypeExpression', 'C & B'],
 		['type A = | B;\n', 'OrTypeExpression', '| B']
-	] as const)('Y15: %j renders through its fold, its operator leading one member only, when its members change', (source, kind, text) => {
+	] as const)('Y15: %j keeps its leading operator, or its absence, when its members change', (source, kind, text) => {
 		const root = engine.parse(source) as unknown as Queried;
 		const [list] = root.$query().$descendants.ofType(engine.kinds[kind]);
 		expect(String(list!.$with.types(...[...list!.types()].reverse()).$render())).toBe(text);
+	});
+
+	it.each([
+		['type A = B | C;\n', 'OrTypeExpression', '| B'],
+		['type A = B & C;\n', 'AndTypeExpression', '& B']
+	] as const)('Y15: %j takes the leading operator when one member is left', (source, kind, text) => {
+		const root = engine.parse(source) as unknown as Queried;
+		const [list] = root.$query().$descendants.ofType(engine.kinds[kind]);
+		expect(String(list!.$with.types(list!.types()[0]!).$render())).toBe(text);
 	});
 
 	it('N28: unique symbol is the unique type operator', async () => {

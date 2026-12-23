@@ -19724,13 +19724,47 @@ function wrapInterfaceBody$members$native(this: object) {
 	return hydrateSlot<T.ObjectTypeContent | undefined>(this, '_members', tree);
 }
 
+function wrapOrTypeExpression$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'types'), undefined);
+}
 export function wrapOrTypeExpression(data: T.OrTypeExpression, tree: TreeHandle): T.OrTypeExpression.Parsed {
 	const handle = currentHandle();
+	const listedLength = storedElements(data._types).length;
 	const node = {
 		...data,
 		$type: TSKindId.OrTypeExpression as const,
 		$with: undefined as unknown as object,
 		types: O.objectOrTypeExpression$types,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -19739,6 +19773,8 @@ export function wrapOrTypeExpression(data: T.OrTypeExpression, tree: TreeHandle)
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -19747,8 +19783,13 @@ export function wrapOrTypeExpression(data: T.OrTypeExpression, tree: TreeHandle)
 		[WITH]: wrapOrTypeExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { types: O.objectOrTypeExpression$with$types, [RECEIVER]: node };
+	node.$with = {
+		types: O.objectOrTypeExpression$with$types,
+		delimiter: O.objectOrTypeExpression$with$delimiter,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(node, wrapOrTypeExpression$listRead);
 	return node as unknown as T.OrTypeExpression.Parsed;
 }
 function wrapOrTypeExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -19759,23 +19800,81 @@ function wrapOrTypeExpression$with(node: Held, setter: string, args: readonly un
 		case 'types':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.OrTypeExpression['_types']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapOrTypeExpression(
-						{ ...$edited(data), _types: admitSlot(handle, TSKindId.OrTypeExpression, 'types', restItems(v)) },
-						tree
-					)
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+						? withOptions(
+								wrapOrTypeExpression(
+									{
+										...$edited(data),
+										_types: admitSlot(
+											handle,
+											TSKindId.OrTypeExpression,
+											'types',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapOrTypeExpression(
+								{ ...$edited(data), _types: admitSlot(handle, TSKindId.OrTypeExpression, 'types', restItems(v)) },
+								tree
+							)
 				)
+			);
+		case 'delimiter':
+			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Leading }['delimiter']>) =>
+				rebuilt(node, handle, () => wrapOrTypeExpression({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`or_type_expression has no $with.${setter}`);
 }
 
+function wrapAndTypeExpression$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'types'), undefined);
+}
 export function wrapAndTypeExpression(data: T.AndTypeExpression, tree: TreeHandle): T.AndTypeExpression.Parsed {
 	const handle = currentHandle();
+	const listedLength = storedElements(data._types).length;
 	const node = {
 		...data,
 		$type: TSKindId.AndTypeExpression as const,
 		$with: undefined as unknown as object,
 		types: O.objectAndTypeExpression$types,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -19784,6 +19883,8 @@ export function wrapAndTypeExpression(data: T.AndTypeExpression, tree: TreeHandl
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -19792,8 +19893,13 @@ export function wrapAndTypeExpression(data: T.AndTypeExpression, tree: TreeHandl
 		[WITH]: wrapAndTypeExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { types: O.objectAndTypeExpression$with$types, [RECEIVER]: node };
+	node.$with = {
+		types: O.objectAndTypeExpression$with$types,
+		delimiter: O.objectAndTypeExpression$with$delimiter,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(node, wrapAndTypeExpression$listRead);
 	return node as unknown as T.AndTypeExpression.Parsed;
 }
 function wrapAndTypeExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -19804,11 +19910,35 @@ function wrapAndTypeExpression$with(node: Held, setter: string, args: readonly u
 		case 'types':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.AndTypeExpression['_types']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapAndTypeExpression(
-						{ ...$edited(data), _types: admitSlot(handle, TSKindId.AndTypeExpression, 'types', restItems(v)) },
-						tree
-					)
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+						? withOptions(
+								wrapAndTypeExpression(
+									{
+										...$edited(data),
+										_types: admitSlot(
+											handle,
+											TSKindId.AndTypeExpression,
+											'types',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapAndTypeExpression(
+								{ ...$edited(data), _types: admitSlot(handle, TSKindId.AndTypeExpression, 'types', restItems(v)) },
+								tree
+							)
 				)
+			);
+		case 'delimiter':
+			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Leading }['delimiter']>) =>
+				rebuilt(node, handle, () => wrapAndTypeExpression({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`and_type_expression has no $with.${setter}`);
@@ -30065,6 +30195,9 @@ function viewInterfaceBody(data: RecordPosition, tree: TreeHandle): T.InterfaceB
 function viewOrTypeExpression$types(this: RecordHandle) {
 	return viewSlots<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>(this, 2, true);
 }
+function viewOrTypeExpression$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'types'), undefined);
+}
 function viewOrTypeExpression(data: RecordPosition, tree: TreeHandle): T.OrTypeExpression.Parsed {
 	const node = {
 		$type: TSKindId.OrTypeExpression as const,
@@ -30074,6 +30207,36 @@ function viewOrTypeExpression(data: RecordPosition, tree: TreeHandle): T.OrTypeE
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		types: viewOrTypeExpression$types,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -30083,15 +30246,23 @@ function viewOrTypeExpression(data: RecordPosition, tree: TreeHandle): T.OrTypeE
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { types: $with$types, [RECEIVER]: node };
+	node.$with = { types: $with$types, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewOrTypeExpression$listRead);
 	return node as unknown as T.OrTypeExpression.Parsed;
 }
 
 function viewAndTypeExpression$types(this: RecordHandle) {
 	return viewSlots<T.PrimaryType | T.ReadonlyType | T.InferType>(this, 2, true);
+}
+function viewAndTypeExpression$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'types'), undefined);
 }
 function viewAndTypeExpression(data: RecordPosition, tree: TreeHandle): T.AndTypeExpression.Parsed {
 	const node = {
@@ -30102,6 +30273,36 @@ function viewAndTypeExpression(data: RecordPosition, tree: TreeHandle): T.AndTyp
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		types: viewAndTypeExpression$types,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -30111,10 +30312,15 @@ function viewAndTypeExpression(data: RecordPosition, tree: TreeHandle): T.AndTyp
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { types: $with$types, [RECEIVER]: node };
+	node.$with = { types: $with$types, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewAndTypeExpression$listRead);
 	return node as unknown as T.AndTypeExpression.Parsed;
 }
 

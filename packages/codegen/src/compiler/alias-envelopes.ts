@@ -2,7 +2,7 @@ import { foldDisplays, type KindDisplay } from './fold-displays.ts';
 import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import { CHOICE, SEQ, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
-import type { AnyRule, RenderRule, Rule, SimplifiedRule, SymbolRule } from '@sittir/model/rule';
+import type { RenderRule, Rule, SimplifiedRule, SymbolRule } from '@sittir/model/rule';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { type GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import { findEntryForKindName } from '@sittir/model/symbol-table';
@@ -69,12 +69,19 @@ export function foldStorages(rules: Readonly<Record<string, SimplifiedRule>>, fo
 	);
 }
 
-export function copyFoldBodies<R extends AnyRule>(rules: Record<string, R>, folds: ReadonlyMap<string, readonly string[]>): void {
+export function copyFoldBodies(rules: Record<string, RenderRule>, folds: ReadonlyMap<string, readonly string[]>): void {
 	for (const [display, kinds] of folds) {
 		const { annotations: _annotations, inlinedFrom: _inlinedFrom, ...body } = rules[kinds[0]!]!;
-		const copy = withKindFacts(absorbAlignedIds(reownRuleIds(body as R, display), ...kinds.map((kind) => rules[kind]!)), rules[display]!);
+		const bodies = kinds.map((kind) => rules[kind]!);
+		const copy = withKindFacts(withOptionalLead(absorbAlignedIds(reownRuleIds(body as RenderRule, display), ...bodies), bodies), rules[display]!);
 		rules[display] = withOwnAnnotations(copy, { fold: kinds });
 	}
+}
+
+function withOptionalLead(copy: RenderRule, bodies: readonly RenderRule[]): RenderRule {
+	const leads = new Set(bodies.map(({ separator }) => separator?.leading));
+	if (copy.separator === undefined || leads.size !== 2 || !leads.has('mandatory') || !leads.has(undefined)) return copy;
+	return { ...copy, separator: { ...copy.separator, leading: 'optional', singleElementNeedsLeading: true } };
 }
 
 const refWalker = new RuleWalker<Rule>();
@@ -507,11 +514,6 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 	(display as unknown as { _slots: readonly AssembledNonterminal[] })._slots = Object.freeze(display.slots.map((slot) => withHeldSlots(slot, heldOf(slot))));
 }
 
-function leadsOneItem(held: readonly AssembledNonterminal[]): boolean {
-	const leading = new Set(held.map(({ leadingDelimiter }) => leadingDelimiter));
-	return leading.size === 2 && leading.has('mandatory') && leading.has('none');
-}
-
 function valueKey(value: NodeOrTerminal): string {
 	if ('value' in value && typeof value.value === 'string') return `t:${value.value}`;
 	const { node, storageKindId } = value as { readonly node?: AssembledNode | UnresolvedRef; readonly storageKindId?: number };
@@ -522,8 +524,7 @@ function withHeldSlots(slot: AssembledNonterminal, held: readonly AssembledNonte
 	const values = heldUnion(slot.values, held.flatMap(({ values }) => values));
 	const everyKindNeedsTwo = held.every((each) => slotMinimum(each) === 2);
 	return Object.assign(Object.create(Object.getPrototypeOf(slot)) as AssembledNonterminal, slot, {
-		values: everyKindNeedsTwo ? values : withoutMinimum(values),
-		...(leadsOneItem(held) ? { leadingDelimiter: 'none', singleElementNeedsLeading: true } : {})
+		values: everyKindNeedsTwo ? values : withoutMinimum(values)
 	});
 }
 
