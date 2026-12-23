@@ -1,6 +1,6 @@
 # A project owns the program before it has files
 
-**Status · Approved by the user, 2026-12-22.** The user’s follow-up replaces the earlier decision to choose a name for a file when a reference is requested. Symbol resolution requires a project. A program can be built and resolved before the caller decides how to distribute it across files. Printing chooses the spelling of each symbolic use, including any qualification, import or export. The public names and signatures below are proposals for API review.
+**Status · Project design approved, public surface revised 2026-12-22.** Symbol resolution requires a project. A program can be built and resolved before the caller decides how to distribute it across files. Printing chooses the spelling of each symbolic use, including any qualification, import or export. The [Phase 1 examples](2026-12-22-project-phase1-calls.md) specify the proposed calls and replace the previous method-based resolution and wrapper identity rules.
 
 The [resolver](2026-12-10-portable-resolver-design.md) specifies how the project answers questions about names. The [transforms](2026-12-10-portable-transforms-design.md) use those answers and stage changes in the project. The [implementation roadmap](../plans/2026-12-22-project-roadmap.md) maps the four phases and the prerequisites from vocabulary and TextRef.
 
@@ -68,11 +68,32 @@ There is one native resolver in `sittir-core`. Its tables are the project’s re
 
 A file supplies bytes, an origin or a destination. It has no independent semantic API. In Go, declarations in several inputs can share a package scope while an import has narrower reach. A Rust module can be inline or have source of its own. A TypeScript source can contribute to a shared script scope or declare a module. Vocabulary facts and module adapters decide which scopes exist. Creating one scope per pathname would lose these distinctions.
 
-Parsed inputs retain origin, module context, authored visibility and imports. Those facts can affect meaning immediately. A generated program needs no synthetic path to obtain a scope. A logical module or package that affects name lookup must be known before lookup can succeed. When context is missing, report what is missing. Printing cannot silently select a different target to fill the gap.
+Parsed inputs retain authored visibility, imports and any known origin or module context. An origin can provide evidence for a module relationship. Phase 1 requires no path. A proposed destination cannot fill a gap in semantic evidence.
+
+### Roots and scopes
+
+A **root** is the top of one admitted syntax contribution. It identifies ownership, occurrence routes, diagnostics and order. A **scope** is a region where language rules decide which declarations a name can see. Splitting a sequence of statements into contributions leaves the same answers when the enclosing scope, order and language boundaries are preserved.
+
+1. **Choose the enclosing scope.** Every project starts with one outer scope. Omit `in` on `parse` or `add` to contribute there, or select it explicitly with `in: project`. For a nested scope pass the admitted node that opens it. A function, its body block and a nested block can have different roles. Use the vocabulary's actual scope opener. A syntax container with no scope of its own is an invalid selector.
+2. **Apply the language's boundaries.** A transparent parse wrapper contributes its contents directly to the selected scope. A declaration, block or module that opens a scope still opens it. At the outer level, a complete input that the language identifies as a module opens its own module scope even without an origin. An explicit `in` naming an existing module contributes to that module, including when the fragment contains an import or export. Preserve any modules declared inside the fragment. Reject a contribution illegal in the selected scope. When required membership or visibility evidence is unavailable, report `missing-context`. Never join two scopes by spelling alone.
+3. **Place declarations and uses.** Append contributions in admission order, and a batch in argument order. A nested contribution goes at the end of the selected scope for analysis. It does not mutate the enclosing syntax. Collect the entire batch before binding. Apply destination, hoisting, visibility start, redirection and shadowing at each occurrence, including within an initializer. Recheck affected prior uses before publishing the batch.
+4. **Distinguish search from visibility.** `find` without `in` searches all scopes. With `in` it searches bindings belonging directly to that scope, excluding ancestors and descendants. An occurrence's `$reference` follows the applicable visibility rules, including allowed parent and import edges. A unique search result alone cannot establish a use's meaning.
+
+| Contributions | Required relationship |
+| --- | --- |
+| Two unmarked TypeScript scripts, `class Model {}` and `class Service extends Model {}` | Both contribute to the outer script scope. The base use denotes the first class. |
+| Two complete TypeScript inputs each declaring `export function helper() {}` | The explicit module syntax opens two module scopes. Each has its own `helper`. Neither leaks into the outer scope. Linking a specifier to one of them needs module evidence. |
+| Python `import math` and then `result = math` in the same logical module | The later use sees the local import. Its remote target can remain unknown. A function-local import is visible to contributions inside that function and stays hidden outside. |
+| A Rust root containing two inline `mod` declarations | Each module has its own members. Crossing the boundary requires the language's path and access rules. |
+| Go sources established as members of one package | Package declarations can span inputs. An imported alias remains in its declaring source's import scope. Without evidence of shared package membership, do not assume it. |
+
+An analysis contribution attached with `in` has its own syntax root. Queries, `freeNames(node)` and `unresolved(node)` follow the actual subtree. Project-wide queries and `references(binding)` see uses in every contribution. For example, appending a separate call in a function's scope can increase the function's local helper's use count without changing the function's query results.
+
+A new module marker or a change of import visibility can affect the meaning of a split or combined program. Printing must prove the resulting correspondence for every affected use or reject that arrangement.
 
 ## Project lifecycle
 
-`engine.openProject({ directory? })` takes its language, storage, builder mode and render options from the engine. The directory is a base for I/O. It can be absent. The name `engine.project(node)` is reserved for portable projection. One engine can host several isolated projects. Disposing a project releases its values, analyses and staged changes. Disposing the engine disposes its projects. An unsupported language is refused with a diagnostic naming the missing bindings.
+`engine.openProject()` takes its language, storage, builder mode and render options from the engine. I/O phases can add an optional directory as a base for paths. The name `engine.project(node)` is reserved for portable projection. One engine can host several isolated projects. Disposing a project releases its values, analyses and staged changes. Disposing the engine disposes its projects. An unsupported language is refused with a diagnostic naming the missing bindings.
 
 The pinned emitters currently track generated names and assemble per-output imports by hand. They are the first test of whether the project can replace that work without changing generated bytes.
 
@@ -82,15 +103,15 @@ The current engine has a declared `Project` type with no implementation, a pendi
 
 | Operation | Effect |
 | --- | --- |
-| `project.parse(source, origin?)` | Parse an in-memory source and admit the result. Record diagnostics. An optional origin helps relative lookup and default output placement. It does not assert that a disk file was read. |
-| `project.add(rootOrRoots, { in: scope })` | Admit one or more ordered contributions to an existing logical scope. Omit the options to use the project’s outer scope. A contribution can be a concrete tree or a project construction. |
+| `project.parse(source, options?)` | Admit a live read using the engine's parse options plus `in`. Phase 3 can supply an origin for relative lookup and default output placement. Only a disk read establishes a disk baseline. |
+| `project.add(nodeOrNodes, { in? })` | Admit ordered copies of roots or items accepted by the selected scope. Phase 2 also admits project constructions. |
 | `project.build.*` | Prepare a construction using the grammar’s builders. Nested or abandoned constructions do not leak names into the outer scope. |
 | `project.register(module, names)` | Declare trusted exports of an external module, including their namespaces. |
 | `project.register(scope, names)` | Promise declarations in a logical project scope for forward or cyclic uses. Confirm them against real declarations. |
 | `await project.add(path)` | Read a file or directory, retain its disk baseline, parse and admit the contributions. Directory traversal takes the language’s extensions and omits git-ignored paths. |
 | `project.update(root, fn)` | Stage a replacement for an admitted root through a private edit. Recheck affected scopes and uses. |
 
-For in-memory input, a successful `parse` or single-root `add` returns the admitted root occurrence. A batch returns the occurrences in input order. A caller can navigate an occurrence by a model slot and, for a list, its index. It can obtain the scope enclosing that occurrence and the scope opened by a declaration or block. The project exposes its outer scope for registrations. Diagnostics belong to the corresponding input. `outputs` uses the returned top-level occurrences, so even two placements built from one value remain distinguishable.
+A successful `parse` or single `add` returns the admitted occurrence. A batch returns occurrences in input order. Navigate by model slots and list indices. The opening node selects the introduced scope, and the placement determines its enclosing scope. Diagnostics stay with the corresponding live input. `outputs` uses the returned top-level occurrences so two placements built from one value remain distinguishable.
 
 The first two operations give the project an in-memory program without disk access. When a module is represented by syntax, admitting that syntax introduces its scope. A caller can also choose an existing logical module or package scope when contributing another root. A detached subtree has syntax. Semantic questions require a particular admitted occurrence.
 
@@ -102,9 +123,13 @@ Admit a batch in two steps. First collect the candidate declarations, scopes and
 - An **occurrence** is a particular placement within an admitted root. Placement decides its enclosing scopes. An unqualified identifier used in two subtrees can resolve differently in each. A symbolic reference to a particular binding keeps that target at both sites. Each site must be expressible there.
 - A **destination** is an output path with an ordered list of contributions. Changing a destination does not create a second logical declaration. Printing cannot make an otherwise inaccessible local visible by moving its use.
 
-A reference to an unplaced declaration construction names that construction provisionally. On admission, match it to its declaration site. A surviving use with no target stays pending until the target arrives. If one construction gives rise to multiple distinct bindings, require the caller to select a binding or a particular declaration occurrence. Never pick the first one. A reference that never enters the program imposes no obligation. A live pending, stale, ambiguous or foreign target blocks the affected output.
+A declaration construction's `$reference` is its provisional binding. It starts with empty `sites` and is invisible to `find`. Reading it creates no use, registration, import or print obligation. Admitting the declaration populates its sites. A surviving symbolic use admitted first stays pending until its target arrives. Site count alone cannot determine readiness, since a builtin or registered external binding can legitimately lack sites.
 
-For `register`, a string denotes an external module and a scope handle denotes a project promise. The short list form declares values. `{ types: ['Stats'], values: ['readFileSync'] }` names both namespaces. A promised binding must be supplied in its declared scope and namespace. Cross-module use must also match the actual exported name and visibility, including any alias. A nested homonym cannot satisfy the promise. Trust an external registration only for the facts given. Disk existence never decides which rule applies.
+Two provisional declarations start distinct. When the language permits a merge, both previously issued handles compare equal by `$equals` and both expose the combined sites and inverse uses. Publish those changes atomically. A failed admission preserves identity, sites and uses. A previously returned array retains its membership. Read the property again for current sites.
+
+Conversely, one declaration construction placed in two distinct binding positions cannot pick a winner. Require a specific admitted declaration occurrence. Reject the now ambiguous construction handle, including a handle taken before the second placement. A surviving pending, ambiguous, stale or foreign target blocks the affected output.
+
+For `register`, a string denotes an external module and a scope selector denotes a project promise. The short list form declares values. `{ types: ['Stats'], values: ['readFileSync'] }` names both namespaces. A promised binding must be supplied in its declared scope and namespace. Cross-module use must also match the actual exported name and visibility, including any alias. A nested homonym cannot satisfy the promise. Trust an external registration only for the facts given. Disk existence never decides which rule applies.
 
 **Proposed registration result.** Return read-only `types` and `values` lists of binding handles, in input order within each namespace. The short form populates `values`. This selects an external name without searching the entire project for its spelling.
 
@@ -115,39 +140,39 @@ const { values: [read], types: [stats] } = project.register('node:fs', {
 })
 ```
 
-Here `read.$reference` and `stats.$reference` retain their module and declared namespace restrictions. A name in both lists does not by itself prove a shared declaration. Preserve each selection and unite sites only when the language and the actual declarations license it.
+Here `read` and `stats` are already bindings. Pass each directly to a compatible slot. Keep module and namespace restrictions on the binding. A name in both lists does not by itself prove a shared declaration. Unite sites only when the language and actual declarations permit it.
 
 ### Questions a caller can ask
 
-[Phase 1's calls](2026-12-22-project-phase1-calls.md) are worked out by example, with their reasons and refusals, and wait for the user's review.
+See [Phase 1's calls](2026-12-22-project-phase1-calls.md) for the answer types, examples and refusals.
 
-| Proposed call | Answer |
+| Surface | Answer |
 | --- | --- |
+| `node.$reference` | The binding at a declaration or use, the distinct bindings at a multi-namespace occurrence, or an unresolved answer. |
+| `a.$equals(b)` | Whether the two handles currently identify the same binding in one project. |
 | `project.find(name, { in?, namespace? })` | All matching bindings, possibly none. An overload group can be one binding. |
-| `project.lookup(name, { at, namespace })` | What the name would mean at a particular occurrence. |
-| `project.resolve(occurrence)` | The binding introduced at a declaration site or denoted by a use, with all contributing sites or the reason it cannot be settled. |
-| `project.references(binding)` | Its uses in project contribution order and then tree order. |
-| `project.freeNames(subtree)` | Uses within this occurrence whose bindings lie outside it. |
+| `project.references(binding)` | Inverse uses in contribution order and then tree order, once per occurrence for this binding. |
+| `project.freeNames(subtree)` | Uses that depend on outside bindings, including writes to a binding with both inside and outside sites. |
+| `project.unresolved(node?)` | Unsettled uses and reasons within a subtree or the project. |
 
-For example, in the two-class program, `project.resolve(modelSite)` identifies the class binding. When a declaration introduces several names, select a particular name site first. `project.references` returns the base class occurrence under `serviceSite`. Asking `project.resolve` there gives the original binding. Both answers are available before `project.print`.
+In the two-class program, `modelSite.$reference.$equals(model.$reference)` is true. `project.references(model.$reference)` includes the base occurrence under `serviceSite` before printing. The resolver checks hypothetical spellings internally for capture and name planning.
 
-A lookup result is specific to its project and the inputs to that answer. On changes, invalidate affected analyses and dependent links before answering again. Reacquire a handle whose identity can no longer be established. Removing a binding and adding another with the same spelling must never retarget an outstanding reference. Implementations may recompute the whole affected analysis. No version or semantic mark is added to an engine node.
+The field answers for the current occurrence. A stored binding continues to denote its original target even when re-reading a use would now produce another answer. Recheck affected analyses on every change. Reject retired handles on access or comparison. Two live bindings in different projects compare unequal. A project refuses foreign bindings as inputs. Never retarget a handle to a replacement with the same spelling or route. No version or semantic mark is added to an engine node.
 
 ## Constructing a symbolic use
 
 `project.build` follows the selected builder namespace, with the same slots, coercions, options and validation where the required facts are available. It also accepts compatible project values at those slots. `engine.build` continues to produce concrete syntax. An engine builder, renderer or ordinary editor rejects an unmaterialized project value. No normal engine call silently prints a project.
 
-A project-bound node that identifies a single declaration binding exposes a read-only `$reference` field. Its value is a reusable [`RefTo<Kind>`](#typed-references). Reading it alone creates no use, registration, import or obligation to print. Placing it in a construction supplies the context for a use. Admitting the construction gives that use an occurrence.
+The [read-only field](2026-12-22-project-phase1-calls.md#what-an-answer-holds) supplies the binding itself. A builder takes one compatible binding. Admitting the construction gives each placement its own use record.
 
-| Where the caller gets the field | What it identifies |
+| Source | How to supply one binding |
 | --- | --- |
-| `model.$reference` on a declaration construction | The provisional declaration, including before `add` |
-| `modelSite.$reference` on a project-bound declaration occurrence | The binding at that particular placement, whether parsed or built |
-| `binding.$reference` on a selected project binding | The selected binding, including a registered external name, promise or overload group |
+| Declaration construction | Pass `model.$reference`, even before `add`. |
+| Admitted declaration | Pass `modelSite.$reference`. For a multi-name declaration select the declarator or name node first. |
+| Existing use | Read the name node's `$reference`. Require a successful answer and select one target if several namespaces apply. |
+| Search, registration or inverse use | Pass the selected binding directly. A list, an unresolved answer and a node with no binding cannot supply one target. |
 
-A declaration of several names, such as `const a = 1, b = 2`, requires selecting the declarator or name site first. For a scalar site use the binding returned by successful resolution. A declaration placed twice can yield distinct bindings. In that case use the particular occurrence. Refuse an ambiguous provisional target, including a reference obtained before the second placement. Neither an array of search results nor a node with no binding supplies a target.
-
-Expose the field directly where the vocabulary guarantees a single target. Otherwise require narrowing or binding selection first. For an existing use, `project.resolve(occurrence)` gives the binding or a reason resolution failed. An unresolved spelling supplies no reference. Plain engine nodes and callback drafts have no `$reference` field.
+Plain engine nodes and callback drafts have no `$reference` field. A scalar spelling is read internally from its owning node.
 
 | Construction | Meaning | Examples after materialization |
 | --- | --- | --- |
@@ -163,7 +188,7 @@ Read the instance form from the declaration path. Examples are `expression.call.
 
 ### Typed references
 
-The symbolic identifier exposed by `$reference` has type `RefTo<Kind>`. The type argument describes its target declaration. A reference to the same function keeps that type whether printing eventually produces `load`, `read` or `io.load`. Its binding distinguishes two different functions of the same kind and spelling.
+`RefTo<K>` is a type alias for `Binding<K>`. The argument describes the target declaration kind. A reference to the same function keeps its type whether printing produces `load`, `read` or `io.load`. Two declarations of the same kind and spelling can still introduce distinct bindings.
 
 Given a function declaration construction `load`, a portable project can use the reference in an ordinary call slot.
 
@@ -180,9 +205,9 @@ The vocabulary declares `Slot<G, P, M, Syntax, Target>` with a bare declaration 
 
 **Namespace belongs to the occurrence.** Infer it from the holding slot and active form, following transparent wrappers. Validate it against the selected binding. The same `model.$reference` can supply both occurrences of `Model` in `const item: Model = new Model()`. An operand of TypeScript’s `typeof` type query also looks up a value, even though the query itself is erased. Import and export forms can restrict or carry several namespaces. Preserve the local alias’s restrictions when following it to its target. A type-only import cannot supply a runtime constructor. Report missing context if the use cannot be classified.
 
-**Passing and storage.** Declare the opaque `RefTo<Kind>` type in `@sittir/types`. Only the project supplies values of that type. Preserve the kind parameter in the type so unrelated targets cannot be interchanged. Registering a value by name alone establishes neither a specific declaration kind nor a signature. Require narrowing before admitting it to a more specific position.
+**Passing and storage.** Define the project-issued `Binding<K>` and the alias `RefTo<K>` in `@sittir/types`. Preserve the kind parameter so unrelated targets cannot be interchanged. A registration by name alone establishes neither a specific declaration kind nor a signature. Require evidence before narrowing it.
 
-Implement the read-only field on the project view. It can be lazy. Reading it repeatedly identifies the same target while it is valid. Compare project-local target keys, independent of JavaScript object identity. A construction stores the reference directly in its slot, including inside a list. Its key identifies the selected binding or provisional declaration. Each admitted placement gets its own use record. Receivers and arguments remain in the surrounding construction. Import alias preferences belong to the output. A reference contains no spelling, namespace choice, receiver, path, borrowed view or copy of its declaration.
+Implement the read-only field on the project view. It can be lazy. A construction stores the binding in its slot, including inside a list. The project can follow a private key to the current binding after a legal merge. Compare with `$equals` within that project. JavaScript object identity cannot track a merge. A binding has a semantic name and supported namespaces. The use determines the required namespace, receiver and arguments. The output determines spelling, qualification and aliases. Store no borrowed view, path or copy of a declaration in a reference.
 
 At admission check the project owner, lifetime, applicable target kind, slot role and permitted namespaces, including for untyped callers. Recheck the binding and each placement before printing. Materialize into an allowed concrete form through ordinary slot admission. No symbolic value reaches the concrete renderer or release walk.
 
@@ -190,7 +215,7 @@ At admission check the project owner, lifetime, applicable target kind, slot rol
 
 Reuse the generated data constructors, admission rules and normalization that serve [scoped builders](2026-12-16-textref-rendered-text-design.md#generated-builders-and-internal-binding). The project has its own lifetime. A callback’s `DraftSession` still ends on every exit. Never store a draft token, extracted callback builder, lazy read or arena address as a project construction.
 
-Capture input lists and configuration by value. Import concrete inputs into project-owned values while they are live, preserving syntax, comments and reusable bytes under normal copy rules. A donor’s later edit or release must leave the project unchanged. Reject expired inputs and values from another project. The resolver holds occurrence facts only. Registering a name never keeps a caller’s tree alive.
+Capture input lists and configuration by value. Import concrete inputs into project-owned values while they are live, preserving syntax, comments and reusable bytes under normal copy rules. A donor’s later edit or release must leave the project unchanged. Reject expired inputs and values from another project. The resolver holds occurrence facts only. Registering a name never keeps a caller’s tree alive. The project owns admitted roots independently of the caller’s temporary engine scope. Expose borrowed project views. Only a live project parse has the input read capabilities. A copied placement inherits no query, position, snapshot or diagnostic state.
 
 Keep an abandoned construction collectible. Retain what an admitted root needs. At materialization each concrete placement owns its structure and TextRef descriptors. Only immutable backing bytes may be shared. A short-lived disposal scope owns all temporary builds, edits, renders and verification parses for an output attempt. Close it on success and on every failure. Preserve the user’s outer scope.
 
@@ -198,7 +223,7 @@ Keep an abandoned construction collectible. Retain what an admitted root needs. 
 
 `project.print(outputs)` returns an ordered, read-only map from output path to text. `outputs` maps paths to ordered lists of admitted top-level contributions. It has nothing to do with the `layout` option group, which sets indent, newline and line width. For an explicit import alias, a destination may instead supply `{ roots, aliases }`, with the same ordered roots and a list of `{ target: model.$reference, local: 'Base' }` entries. Output paths refer to the project directory when one is present. They can be entirely virtual. A previously admitted input has its origin as the default destination when available. Generated roots and anonymous inputs need an explicit destination if no default exists. No output path is required by the resolver.
 
-1. **Collect all of `outputs`.** Normalize output paths. Reject duplicate destinations, foreign roots, missing contributions and accidental duplicate placement of a top-level declaration. Validate required language boundaries and ordering. Fix the destination of every participating declaration before processing any use, including mutually referring roots. Preserve source-backed inputs by default. A contribution admitted for analysis inside a nested scope requires a specific enclosing syntax slot and position to print. Without that placement, refuse it. Never hoist it to the top level by default.
+1. **Collect all of `outputs`.** Normalize output paths. Reject duplicate destinations, foreign roots, missing contributions and accidental duplicate placement of a top-level declaration. Validate required language boundaries and ordering. Fix the destination of every participating declaration before processing any use, including mutually referring roots. Preserve source-backed inputs by default. A separate analysis contribution in a nested scope has no concrete enclosing slot. Refuse an output that would drop it or hoist it. To print nested syntax, build it inside its enclosing tree before admission.
 2. **Read the intended uses.** Visit surviving occurrences in their logical contexts. Validate each symbolic target and record the bindings of concrete uses that must be preserved. Collect all existing imports and exports, including aliases and type-only forms, before choosing any new ones. A discarded request needs nothing. A property named `A` cannot turn a discarded request for `A` into an import.
 3. **Plan names and access together.** Use the rules below. Combine requirements for the same destination and binding across all occurrences. Check real use sites, including nested scopes, before admitting a name. An unrelated local with the same spelling elsewhere is harmless. A captured use is refused with the use and both relevant declaration sites.
 4. **Materialize concrete syntax.** Use the grammar’s generated builders for each chosen form, import and export. Build the required output roots and wrappers. Reuse compatible existing syntax and preserve authored comments. Keep a temporary correspondence from logical sites to their concrete occurrences through wrapper insertion, list changes and import aliases. A single logical binding can gain a local import binding in several outputs.
@@ -240,7 +265,7 @@ The first supported languages are TypeScript, Python and Rust as their vocabular
 
 ## Phases
 
-1. **Project and lexical resolution.** Census the vocabulary first. Open an in-memory project, admit concrete trees, collect and resolve names in logical scopes and expose the project’s questions.
+1. **Project and lexical resolution.** Census the vocabulary first. Open an in-memory project, admit concrete trees and expose node references, binding equality, search, inverse uses, free names and unresolved uses.
 2. **Program construction and printing.** Add project builders, symbolic uses, hand registrations, the adapter operations required for supported generated outputs, checked materialization and all-or-none save. These first two phases share the [first implementation plan](../plans/2026-12-22-project-context.md).
 3. **[Existing projects](../plans/2026-12-22-project-modules.md).** Read sources and directories, update admitted inputs and follow configured module relationships. Disk reads require engine read support. Private in-place editing requires the TextRef owner protocol.
 4. **[Portable transforms](../plans/2026-12-22-portable-transforms.md).** Stage transformations on the same project. No additional resolver or file-level transaction is introduced.
@@ -249,4 +274,4 @@ The first supported languages are TypeScript, Python and Rust as their vocabular
 
 This revision retires the original file-scoped `ProjectFile` callback, `file.written`, `file.reference`, `file.call` and `file.construct`. It supersedes the earlier choice to determine spelling on request, registration only after parsing a finished output, and the interim check that rejected every homonym at any depth. The resolver’s former file and project tiers now describe increasing coverage inside a single project. No standalone resolution or semantic file is introduced.
 
-The earlier decisions on one engine language per project, registration from both sources and builders, git ignores, explicit aliases, preservation of existing imports, argument checks, bindings availability and rollback remain. The read-only `$reference` field replaces the project method for requesting a reference. The fifth vocabulary slot parameter now names bare target kinds. The project projection wraps them and derives namespace per occurrence. The exact API rows, supported grammar forms, default path conventions and diagnostic shape still require review before implementation.
+The decisions on one engine language per project, registration from both sources and builders, git ignores, explicit aliases, preservation of existing imports, argument checks, bindings availability and rollback remain. A project-bound node exposes the answer as `$reference`. The binding itself is the symbolic input, with `$equals` for logical equality. The fifth vocabulary slot parameter names bare target kinds. The project projection derives compatible binding inputs and the permitted namespaces per occurrence.

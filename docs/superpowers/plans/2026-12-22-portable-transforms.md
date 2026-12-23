@@ -35,7 +35,7 @@ Offer these names, examples, result types and refusals for review before exposin
 | --- | --- |
 | `project.transform(passes, { roots? })` | Stage one transaction for the ordered passes. Default to the whole project. A root set can represent one input or a package. Analysis includes every affected binding and dependent. Return changed root occurrences on success or a refusal. |
 | `{ path, rewrite(value, occurrence, project) }` | Match a portable path in its grammar contract. Return the same value for no change, nothing to skip, or a replacement admitted by the holder. |
-| `rename(target, name)`, `inline(declaration)`, `extract(input, name)` | Produce passes. Select against the current pass input. A target is one binding or resolving occurrence. Extract takes an expression occurrence or `{ holder, slot, start, count }` over contiguous list items. |
+| `rename(target, name)`, `inline(declaration)`, `extract(input, name)` | Produce passes. Select against the current pass input. A target is a binding or a name node whose [`$reference`](../specs/2026-12-22-project-phase1-calls.md) identifies one binding. Extract takes an expression occurrence or `{ holder, slot, start, count }` over contiguous list items. |
 | `project.textEdits(outputs?)` | For existing inputs return checked edits by destination in ascending original UTF-8 byte order. Each edit has `offset`, `oldLength` and replacement `text`. Use `project.print` for complete new outputs. |
 
 A refusal carries the pass index, operation, reason, primary occurrence and related sites in project order. Include an origin and byte range when available. A failed output check also gives the destination, first mismatching route and expected and observed facts. Return site data by value, usable after temporary owners close.
@@ -48,7 +48,7 @@ pnpm exec vitest run "packages/tools/src/__tests__/transforms/${case_name}.test.
 
 For every commit apply the [working standards](../../../.claude/coding-standards.md), regenerate affected packages from source, verify the affected read and render paths, compare validation history and run the applicable suites. Write JSDoc for public declarations and add glossary entries. A blocked policy case stays open with its witness.
 
-For example, use the following test data for the Rust shadowing case. Resolve the binding at the second declaration, verify the exact text and independently check the declaration of each remaining read.
+For example, use the following test data for the Rust shadowing case. Read `$reference` at the second declaration, verify the exact text and independently check the declaration of each remaining read.
 
 ```ts
 const before = "let x = 1; let x = x + 1; consume(x);"
@@ -67,7 +67,8 @@ const after = "let x = 1; let y = x + 1; consume(y);"
 ### Task 2 · Compare and compose nested edits (`compare`)
 
 - [ ] Edit only the second equal sibling. Separately keep, move, copy and drop it in its parent’s rewrite. Run `compare` and demonstrate the lost or misdirected inner edit. Add an identical scalar with different source spelling.
-- [ ] In `compare.ts` implement `compare(original, returned, occurrence)` producing changes at original holder routes. Test identity first, recurse by slot for the same path, replace a changed path or scalar at its holder. Compare symbolic targets by project and key. Compare the containing form and receiver separately.
+- [ ] In `compare.ts` implement `compare(original, returned, occurrence)` producing changes at original holder routes. Test structural object identity first, recurse by slot for the same path, replace a changed path or scalar at its holder. Compare symbolic bindings within one pass by `$equals`. Compare the containing form and receiver separately.
+- [ ] Pass a binding directly into a compatible symbolic slot. Compare two handles to merged interfaces, two distinct provisional bindings, and two shadowing declarations. Require equality only for the merged pair. Repeat after a successful admission that merges the provisional pair. Each placement must keep its own route.
 - [ ] Compose from the inside out. Transfer a retained occurrence’s edits, duplicate them into independently checked placements on copy and discard edits under a removed item. Distinguish a replacement of the whole match from an edit inside it. Use the generated build route for an absent container such as a Python return annotation.
 - [ ] Rerun `compare` with an operator encoded in a path, a modifier keyword, an identifier’s own token and a newly inserted list item. Expect the smallest changed routes and no extra holder changes. Apply token changes in place through the generated route for the identifier, modifier or path value. Commit route comparison.
 
@@ -97,7 +98,9 @@ const after = "let x = 1; let y = x + 1; consume(y);"
 ### Task 6 · Rename one binding (`rename`)
 
 - [ ] In the Rust shadowing fixture above, rename the second binding to `y`. Run `rename` expecting only the second declaration and call argument to change. Add the spec’s Python `global total` example and its local-only counterpart.
-- [ ] In `rename.ts` resolve one target and enumerate all contributing declarations and uses. Check `project.lookup` at declarations and uses for collisions, capture and reverse capture. Report both sites. Refuse external or member targets, dynamic references in scope and unsettled required uses. Leave member properties unchanged. Refuse Rust token-tree matches and report every matching token site.
+- [ ] In `rename.ts` take the binding directly or read the selected node’s `$reference`. Visit every contributing site and use, editing a shared declaration and write once. For `const Shape = 1; type Shape = string; export { Shape };`, select by namespace or refuse an unclear target. Verify the unselected binding survives any successful edit. Repeat with a class occupying both namespaces and require one binding.
+- [ ] Have the internal resolver check proposed names and recheck staged declarations and uses for collisions, capture and reverse capture. In `const y = 1; function f(x) { return x + y; }` refuse renaming the parameter to `y` and report both sites. Refuse external or member targets, dynamic references in scope and unsettled required uses. Leave member properties unchanged.
+- [ ] Refuse Rust token-tree matches and report every matching token site. Include `println!("{}", w)` and `println!("{w}")` with no separate identifier for the implicit capture. Check affected opaque regions even when `candidates` is empty. Require the macro site when a finer location is unavailable.
 - [ ] Change identifier bytes only for ordinary renames. Follow exports to importers while preserving explicitly renamed locals. Renaming the local side of `import { a }` to `b` yields `import { a as b }`. Report `unsupported-import-alias` with the form for Python `import a.b` and Java single-type imports. Renaming `x` to `y` writes a shorthand `{x}` as `{x: y}` (the user, 2026-12-22). Never silently change the key.
 - [ ] Stage a call to `load.$reference`, then rename the declaration in another pass. Print together, split, reject a capturing split and print together again. Verify the same logical target through output aliases, identical first and last bytes and no import for a discarded use.
 - [ ] Rerun `rename` with one refusal fixture per reason, overloads and repeated Python assignments. Commit the verified forms.
@@ -106,7 +109,7 @@ const after = "let x = 1; let y = x + 1; consume(y);"
 
 - [ ] Refuse `const v = tick(); const y = flag && v;` and `let n = 1; const x = n; n = 2; return x;`, each with its reason, by the [evaluation rule](../specs/2026-12-10-portable-transforms-design.md#evaluation-order-and-shorthand-keys). Count and order calls and compare returned values on the fixtures.
 - [ ] Run `inline` with the approved expectations and the Rust product and TypeScript VAT examples. Demonstrate the missing grouping, stale read or skipped call. Require the VAT comment to disappear with its declaration.
-- [ ] In `inline.ts` require one initialized declaration and no assignment, compound assignment or update to its binding. Compare every free name’s binding at every destination. Apply the approved safety rule within the existing limits. Literals and names may have several uses. Other expressions require a single use in the same block with no intervening statement.
+- [ ] In `inline.ts` require one initialized declaration. Permit its own initializing write, refuse any other write or use requiring a name and replace only reads. Compare every free name’s binding at every destination. Apply the approved safety rule within the existing limits. Literals and names may have several uses. Other expressions require a single use in the same block with no intervening statement.
 - [ ] Carry original spelling and symbolic targets into replacements, apply grouping and splice out the declaration. Rerun `inline` with `0x1F`, a shadowing Rust `let width`, a cross-block use, multiple calls and all approved stability cases. Commit only the verified policy.
 
 ### Task 8 · Extract an expression (`extract-expression`)
@@ -118,6 +121,7 @@ const after = "let x = 1; let y = x + 1; consume(y);"
 ### Task 9 · Extract a function (`extract-function`)
 
 - [ ] Run `extract-function` on the spec’s `sum_prices` and `sumPrices` examples. Require one parameter, the original written `Item[]` in TypeScript, one returned `total` and a call in the enclosing function. Check Python’s rendered blank lines and the retained member access.
+- [ ] Keep `total = 0` outside the selected Python loop. Refuse both `total += item.price` and `total = item.price` as writes to the same free binding, even when the assignment contributes a site. Include empty input. Verify that the unchanged function still prints zero.
 - [ ] In `extract-function.ts` validate one contiguous statement run and a fresh name. Collect free bindings declared inside the enclosing function in first-use order. Create parameters from their written types. Keep outside bindings symbolic and preserve predeclared names. Reject collisions and reverse capture at both insertion and call sites. Refuse writes to free names, receiver reads and control leaving the run, including `return`, `break`, `continue`, `?`, `yield` and `await`.
 - [ ] Return at most one declared name read afterwards. Refuse missing mandatory written types, including an untyped Rust return. Add the function immediately after its enclosing top-level declaration in the same logical scope. Move compatible bytes, remap parameter uses and replace the run with a call using the new function’s `$reference`. Recreate a returned declaration with its original path.
 - [ ] Rerun `extract-function` with zero, one and two outputs, reversed parameter declaration order, an inner loop, each forbidden exit and a program split across files. Verify all moved and remaining uses. Commit function extraction.

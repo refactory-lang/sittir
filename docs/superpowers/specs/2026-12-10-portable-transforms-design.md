@@ -141,7 +141,7 @@ The runner matches portable paths and slots on project contributions. An ordinar
 - **A match retains its place for the pass.** The runner associates each projected object with the root and route of its occurrence in a temporary weak map. This adds no work to ordinary projection. For a parsed primitive, a runner lookup by holder and slot supplies its original node, including its spelling. Moving the primitive value alone can turn `0x1F` into `31`. For project constructions the runner preserves symbolic references through the rewrite. A request for an output-specific spelling has to wait for printing.
 - **The comparison is by identity, then by slot.**
   - The same object is unchanged.
-  - A new object of the same `$path` is compared slot by slot, recursively. Compare symbolic targets by project and binding or provisional key. Compare form and receiver on the enclosing construction.
+  - A new object of the same `$path` is compared slot by slot, recursively. Compare symbolic bindings with `$equals` in the current pass, including provisional bindings. Compare form and receiver on the enclosing construction.
   - A value of another path, a scalar that differs, or a new value is set in place at its slot.
   - A changed list is edited as the draft's array on its holder. A surviving item keeps its compatible bytes and comments. A removed item takes its own comments with it. Rebuilding the list regenerates its gaps from the render options and preserves a blank line following an item. The approved list exception allows rewriting the owner's range ([Calls](#calls)).
   - A changed value kept in a node's path or its `$modifiers` (an operator, an access level, a modifier keyword) is set in place at the token that spells it. A rename sets an identifier's own text, keyed by the identifier, which has one holder. A replaced range may name a node's own token beside a slot or a side (the user, 2026-12-10: "Yes, in place").
@@ -150,18 +150,21 @@ The runner matches portable paths and slots on project contributions. An ordinar
 
 ### Names
 
-Every selection is interpreted in a project. Register roots with `project.add(rootOrRoots, { in: scope })` or parse into the project. A path on a parsed input supplies origin and module information under the language's rules. Logical scopes can span several roots or nest within one. A detached node alone has no binding.
+Every selection is interpreted in a project. Admit contributions with `project.add(rootOrRoots, { in: scope })` or parse into the project. Logical scopes can span several roots or nest within one. The language's scope rules determine import visibility. Source origins can supply module information when available. Output destinations only affect how a use can be printed. A detached syntax node alone has no binding.
 
-| Question | Proposed call |
+| Question | Project API |
 | --- | --- |
-| Which binding does this declaration site introduce or this use denote? | `project.resolve(occurrence)` |
+| Which binding does this declaration site introduce or this use denote? | `occurrence.$reference` |
 | Where is that binding used? | `project.references(binding)` |
-| What would this name mean here? | `project.lookup(name, { at, namespace })` |
 | Which names come from outside this subtree? | `project.freeNames(subtree)` |
 
-`project.find(name, { in: scope, namespace })` gives candidates. A transform must establish a unique target before acting. A binding may have several declaration sites. Check each new name at its declaration and wherever it will be visible. Refuse capture in either direction and report both sites. Propagate the project's reason when it cannot settle a required use.
+Read [`$reference`](2026-12-22-project-phase1-calls.md) on the selected name node. Accept a single binding directly. Propagate the reason for an unresolved use. If an export carries distinct type and value bindings, select the one in the required namespace or refuse if the target is unclear. Preserve the other binding or refuse the edit. A class occupying both namespaces is one binding.
 
-Put `target.$reference` in the appropriate project construction slot for a use the transform introduces. Select a declaration site or binding that identifies one target. `project.call` and `project.construct` use that same field. A [`RefTo<Kind>`](2026-12-22-project-context-design.md#typed-references) preserves target identity through staging. Recompute namespace and access at each new placement from its holding slot and active form. Refuse a move that would violate the original use’s meaning. Preserve an explicit receiver as part of its member access. Distinguish a direct function reference from a reference to a parameter used as a callee. Extract can stage a call to a new function while both are still unplaced. Only surviving uses require spelling. An unrelated identifier or property of the same name cannot trigger an import.
+`project.find(name, { in: scope, namespace })` gives candidates. The project's resolver checks proposed names internally in every affected namespace at the declaration and wherever the new name will be visible. Recheck the staged program for capture in either direction and report both sites. When renaming `x` to `y` in `const y = 1; function f(x) { return x + y; }`, every renamed use could reach the new parameter, yet the unchanged `y` would also start reading it. Refuse that rename.
+
+Pass the selected binding directly to an admitted project construction slot, `project.call` or `project.construct`. [`RefTo<K>`](2026-12-22-project-context-design.md#typed-references) is an alias for `Binding<K>`. Extract can use a new function's provisional `$reference` before placement. Reading that field creates no use. Only surviving uses require spelling. Recompute namespace and access at each new placement from its holding slot and active form. Refuse a move that would change the original use's meaning. Preserve an explicit receiver as part of its member access. Distinguish a direct function reference from a reference to a parameter used as a callee. An unrelated identifier or property of the same name cannot trigger an import.
+
+Within a pass, compare bindings with `a.$equals(b)`. JavaScript object identity can distinguish two handles for one binding. Deduplicate bindings by their current project identity and keep each use at its own route. Recheck after every change. Across passes, transactions and reparsed outputs, follow the explicit correspondence between declaration sites established by the rewrite.
 
 ### Writing back
 
@@ -185,7 +188,7 @@ The JavaScript runner uses portable paths in both storages through the project's
 
 **Input.** A binding, declaration or reference in the project and a new name.
 
-1. Select the binding and take its contributing declaration sites and references. Repeated Python assignments can contribute to one binding. A later Rust `let` with the same spelling creates another. Follow module links for exported names, distinguishing an imported target from its local alias.
+1. Select the binding and take its contributing declaration sites and references. A Python assignment can both declare and write one binding. Edit each occurrence once, even when both lists contain it. A later Rust `let` with the same spelling creates another binding. Follow module links for exported names, distinguishing an imported target from its local alias.
 2. It refuses when any of these hold:
    - a declaration is `external` or a member;
    - a reference in the declaration's scope is `dynamic`;
@@ -230,9 +233,9 @@ def add(n):
     grand_total += n
 ```
 
-`global` redirects `total` to the module's scope, so both names in `add` are its references. Without `global`, `total += n` would be the function's own local and stay unchanged. Not checked: how `statement.global`'s names read, as declarations or as references. The resolver's census settles it.
+`global` redirects `total` to the module's scope, so both names in `add` are its references. The directive neither reads nor writes the value. Without `global`, `total += n` would be the function's own local and stay unchanged.
 
-**Rust's macro calls.** A name inside `println!("{}", w)` is a token, not a reference, so the resolver doesn't see it, and a rename that leaves it unchanged breaks the program. Call 8 decides what happens.
+**Uncertain uses.** `unresolved.candidates.some(candidate => candidate.$equals(binding))` can identify a possible match. The list can be incomplete. Check affected opaque regions and reverse capture even when no candidate matches. Refuse and report the sites if the project cannot prove the rename safe. In Rust, cover both the token in `println!("{}", w)` and the implicit capture in `println!("{w}")`. The latter has no separate identifier token. Report the enclosing macro site when a more precise site is unavailable.
 
 **Imports and exports.** Renaming an imported name's local side sets the binding's `name`. The other side is absent where the source wrote no rename, so the rename fills it with the old name, and `import { a }` becomes `import { a as b }` ([imports and exports](2026-09-13-bindings-and-vocabulary-design.md#36-imports-and-exports), rules 2 and 3). Two forms can't be renamed that way, and the rename refuses them, naming the form:
 - python's `import a.b`, which declares `a`: `import a.b as c` declares `c` as `a.b` itself, a different binding;
@@ -245,10 +248,10 @@ The refusal's word is left to the plan, with the report's format.
 **Input:** a variable's declaration, with its value.
 
 **What it does:**
-1. It requires one declaration site for the selected binding and no reference that writes it through assignment, compound assignment or update.
+1. It requires one initialized declaration site for the selected binding. Apart from that initialization, refuse any write through assignment, compound assignment or update.
 2. Each free name of the value must resolve to the same binding at every destination as at its declaration. Otherwise it refuses the move as a capture.
 3. It refuses a value whose evaluation the move could change (call 9).
-4. It sets each reference's slot to the value. Carry the original occurrence for source spelling and keep symbolic targets on constructed values. Parenthesize an operand that binds looser than its new holder (call 11).
+4. Replace each read with the value. Refuse uses that require a name, such as a scope directive. Carry the original occurrence for source spelling and keep symbolic targets on constructed values. Parenthesize an operand that binds looser than its new holder (call 11).
 5. It removes the declaration from its list with the draft list's `splice`, which rewrites the list's run. The declaration takes the comments on its sides with it.
 
 **Typescript:**
@@ -319,6 +322,8 @@ def sum_prices(items):
 
 `items` is a free name declared by `report`, so it becomes the parameter. `total` is declared in the run and read after it, so it's returned. `item` stays inside. `item.price` is a member, and only its object, `item`, is a name.
 
+Selecting just the loop leaves the initialization of `total` outside the run. Refuse the write to that free binding even if the body uses plain `total = item.price`. That assignment also contributes a declaration site. Moving it alone would lose the original value on an empty input.
+
 **Typescript.** The same extraction:
 
 ```ts
@@ -346,7 +351,7 @@ function sumPrices(items: Item[]) {
 }
 ```
 
-`items` takes its written type, `Item[]`, and the return type is left to tsc. The predeclared `console` remains external and requires no extracted parameter. In Rust the same extraction is refused unless `total` is declared with a type, since a Rust function's return type must be written.
+`items` takes its written type, `Item[]`, and the return type is left to tsc. This example assumes an environment that supplies `console`. It remains external and requires no extracted parameter. In Rust the same extraction is refused unless `total` is declared with a type, since a Rust function's return type must be written.
 
 ## What lowerings and translation will need
 
@@ -355,7 +360,7 @@ Scope notes only. Each gets its own spec, in the order the queue gives: lowering
 **Lowerings** rewrite a construct a target lacks, keyed by the feature table.
 - Every path has one owner feature ([feature ownership](2026-09-13-bindings-and-vocabulary-design.md#41-features)). So a lowering finds what to rewrite by path: the paths whose owner the target's composition lacks. Those are the paths the target's build refuses.
 - It sets a match's slot to a structure of another path, which the comparison already handles.
-- A temporary needs a name that resolves to nothing at its point. Ask `project.lookup` there.
+- The resolver checks a proposed temporary name internally at its insertion point and verifies that the staged declaration captures no existing use.
 - Evaluating once needs a declaration inserted before the statement holding the match: the draft list's `splice`, which rewrites the statement list's run.
 
 **Translation** reads one language and builds another.
