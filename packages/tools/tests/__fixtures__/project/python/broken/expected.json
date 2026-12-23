@@ -1,0 +1,11 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.py",
+			"sites": [
+				{ "label": "outer, called", "text": "outer", "at": [16, 21], "unresolved": "parse-error" }
+			]
+		}
+	]
+}

@@ -564,7 +564,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const methodReference$this: Overlay.Routes<Builders>['methodReference$this'] = K.methodReference$this(
 		$at('buildMethodReference'),
-		TSKindId.This
+		TSKindId.MethodReference,
+		{ content: TSKindId.This }
 	);
 	const methodReference$qualifiedThis: Overlay.Routes<Builders>['methodReference$qualifiedThis'] =
 		K.methodReference$qualifiedThis($at('buildMethodReference'), $at('buildQualifiedThis'));
@@ -590,7 +591,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const methodReference$super: Overlay.Routes<Builders>['methodReference$super'] = K.methodReference$super(
 		$at('buildMethodReference'),
-		TSKindId.Super
+		TSKindId.MethodReference,
+		{ content: TSKindId.Super }
 	);
 	const methodReference$qualifiedSuper: Overlay.Routes<Builders>['methodReference$qualifiedSuper'] =
 		K.methodReference$qualifiedSuper($at('buildMethodReference'), $at('buildQualifiedSuper'));

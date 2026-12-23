@@ -33,14 +33,17 @@ export function slotLiteralValues(slot: { values: readonly NodeOrTerminal[] }): 
 	return slot.values.filter(isTerminalValue).map((v) => v.value);
 }
 
+export function soleSlotOf(node: AssembledNode): AssembledNonterminal | undefined {
+	const nodeStorage = storageNodeOf(node);
+	return isSlotBearingCompound(nodeStorage) ? nodeStorage.soleSlot : undefined;
+}
+
 export function resolveSingleFieldFactorySlot(
 	node: AssembledNode,
-	nodeMap: NodeMap
+	nodeMap: NodeMap,
+	slot: AssembledNonterminal | undefined = soleSlotOf(node)
 ): AssembledNonterminal | undefined {
-	const nodeStorage = storageNodeOf(node);
-	if (!isSlotBearingCompound(nodeStorage)) return undefined;
 	if (node.surfaceHidden && !node.userFacing) return undefined;
-	const slot = nodeStorage.soleSlot;
 	if (slot === undefined || isMultiple(slot)) return undefined;
 	return keywordPresenceKind(slot, nodeMap) === null ? slot : undefined;
 }
@@ -49,11 +52,8 @@ export function resolveDirectFactorySlot(node: AssembledNode, nodeMap: NodeMap):
 	return resolveSingleFieldFactorySlot(node, nodeMap);
 }
 
-export function forwardedTargetKind(node: AssembledNode, nodeMap: NodeMap): string | null {
-	const nodeStorage = storageNodeOf(node);
-	if (!isSlotBearingCompound(nodeStorage)) return null;
+export function forwardedTargetKind(node: AssembledNode, nodeMap: NodeMap, slot: AssembledNonterminal | undefined = soleSlotOf(node)): string | null {
 	if (node.modelType === 'supertypeEnvelope') return null;
-	const slot = nodeStorage.soleSlot;
 	if (slot === undefined || isMultiple(slot)) return null;
 	if (slotLiteralValues(slot).length > 0) return null;
 	const kinds = slotKindNames(slot);
@@ -114,15 +114,19 @@ export function classifyFactoryShape(
 	if (isBuilderlessPunctuationLeaf(node)) return options?.includeTokenText ? 'text' : null;
 	if (nodeStorage instanceof AssembledList) return 'elements';
 	if (nodeStorage instanceof AbstractAssembledCompound) {
-		const slot = nodeStorage.soleSlot;
-		if (slot !== undefined) {
-			if (isListStorage(slot, nodeMap)) return 'spread';
-			if (!resolveDirectFactorySlot(node, nodeMap)) return 'config';
-			return forwardedTargetKind(node, nodeMap) !== null ? 'forwarded' : 'direct';
-		}
-		return 'config';
+		return configFactoryShape(node, nodeStorage.configSlots, nodeMap);
 	}
 	return null;
+}
+
+export type ConfigFactoryShape = Extract<ClassifiedFactoryShape, 'spread' | 'config' | 'forwarded' | 'direct'>;
+
+export function configFactoryShape(node: AssembledNode, slots: readonly AssembledNonterminal[], nodeMap: NodeMap): ConfigFactoryShape {
+	const [slot] = slots;
+	if (slot === undefined || slots.length > 1) return 'config';
+	if (isListStorage(slot, nodeMap)) return 'spread';
+	if (resolveSingleFieldFactorySlot(node, nodeMap, slot) === undefined) return 'config';
+	return forwardedTargetKind(node, nodeMap, slot) !== null ? 'forwarded' : 'direct';
 }
 
 export interface ParserSymbolDispatchContext {

@@ -1,0 +1,17 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.ts",
+			"sites": [
+				{ "label": "Shape, the constant", "text": "Shape", "at": [6, 11], "declares": "Shape", "namespaces": ["value"] },
+				{ "label": "Shape, the type", "text": "Shape", "at": [22, 27], "declares": "Shape", "namespaces": ["type"] },
+				{ "label": "label, declared", "text": "label", "at": [44, 49], "declares": "label" },
+				{ "label": "Shape, in the annotation", "text": "Shape", "at": [51, 56], "uses": "Shape", "namespaces": ["type"] },
+				{ "label": "size, declared", "text": "size", "at": [69, 73], "declares": "size" },
+				{ "label": "Shape, in the initializer", "text": "Shape", "at": [76, 81], "uses": "Shape", "namespaces": ["value"] },
+				{ "label": "Shape, exported", "text": "Shape", "at": [92, 97], "uses": "Shape" }
+			]
+		}
+	]
+}

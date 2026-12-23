@@ -333,7 +333,7 @@ export function slotReader(node: object, accessor: string): unknown {
 	return nativeSlotReader(node, accessor) ?? (node as Record<string, unknown>)[accessor];
 }
 
-function engineSlotsOf(node: object): (kind: number) => readonly QuerySlotEntry[] {
+export function engineSlotsOf(node: object): (kind: number) => readonly QuerySlotEntry[] {
 	const tree = treeOfNode(node);
 	const table = tree === undefined ? undefined : treeSlotTable(tree);
 	return (kind) => table?.[kind] ?? [];

@@ -1,0 +1,17 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.ts",
+			"sites": [
+				{ "label": "log, declared", "text": "log", "at": [9, 12], "declares": "log" },
+				{ "label": "value, declared", "text": "value", "at": [13, 18], "declares": "value" },
+				{ "label": "total, declared", "text": "total", "at": [42, 47], "declares": "total" },
+				{ "label": "total, assigned", "text": "total", "at": [53, 58], "uses": "total", "reads": false, "writes": true },
+				{ "label": "total, added to", "text": "total", "at": [64, 69], "uses": "total", "writes": true },
+				{ "label": "log, called", "text": "log", "at": [76, 79], "uses": "log" },
+				{ "label": "total, passed", "text": "total", "at": [80, 85], "uses": "total" }
+			]
+		}
+	]
+}

@@ -1,73 +1,33 @@
 import type { GrammarJson } from '@sittir/model/grammar-json';
-
 export const scmGrammarShape = {
 	name: 'query',
 	rules: {
-		program: {
-			type: 'REPEAT',
-			content: {
-				type: 'SYMBOL',
-				name: 'definition'
-			}
-		},
+		program: { type: 'REPEAT', content: { type: 'SYMBOL', name: 'definition' } },
 		definition: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'named_node'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'anonymous_node'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'missing_node'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'grouping'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'predicate'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'list'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'field_definition'
-				}
+				{ type: 'SYMBOL', name: 'named_node' },
+				{ type: 'SYMBOL', name: 'anonymous_node' },
+				{ type: 'SYMBOL', name: 'missing_node' },
+				{ type: 'SYMBOL', name: 'grouping' },
+				{ type: 'SYMBOL', name: 'predicate' },
+				{ type: 'SYMBOL', name: 'list' },
+				{ type: 'SYMBOL', name: 'field_definition' }
 			]
 		},
 		_group_expression: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'definition'
-				},
+				{ type: 'SYMBOL', name: 'definition' },
 				{
 					type: 'PREC_LEFT',
 					value: 1,
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_group_expression'
-							},
-							{
-								type: 'STRING',
-								value: '.'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_group_expression'
-							}
+							{ type: 'SYMBOL', name: '_group_expression' },
+							{ type: 'STRING', value: '.' },
+							{ type: 'SYMBOL', name: '_group_expression' }
 						]
 					}
 				}
@@ -76,32 +36,17 @@ export const scmGrammarShape = {
 		_named_node_expression: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'definition'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'negated_field'
-				},
+				{ type: 'SYMBOL', name: 'definition' },
+				{ type: 'SYMBOL', name: 'negated_field' },
 				{
 					type: 'PREC_LEFT',
 					value: 1,
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_named_node_expression'
-							},
-							{
-								type: 'STRING',
-								value: '.'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_named_node_expression'
-							}
+							{ type: 'SYMBOL', name: '_named_node_expression' },
+							{ type: 'STRING', value: '.' },
+							{ type: 'SYMBOL', name: '_named_node_expression' }
 						]
 					}
 				}
@@ -112,141 +57,54 @@ export const scmGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '\\'
-					},
-					{
-						type: 'PATTERN',
-						value: '.'
-					}
+					{ type: 'STRING', value: '\\' },
+					{ type: 'PATTERN', value: '.' }
 				]
 			}
 		},
 		quantifier: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'STRING',
-					value: '*'
-				},
-				{
-					type: 'STRING',
-					value: '+'
-				},
-				{
-					type: 'STRING',
-					value: '?'
-				}
+				{ type: 'STRING', value: '*' },
+				{ type: 'STRING', value: '+' },
+				{ type: 'STRING', value: '?' }
 			]
 		},
-		identifier: {
-			type: 'PATTERN',
-			value: '[a-zA-Z0-9\\-_][a-zA-Z0-9.\\-_]*'
-		},
+		identifier: { type: 'PATTERN', value: '[a-zA-Z0-9\\-_][a-zA-Z0-9.\\-_]*' },
 		_immediate_identifier: {
 			type: 'ALIAS',
-			content: {
-				type: 'IMMEDIATE_TOKEN',
-				content: {
-					type: 'PATTERN',
-					value: '[a-zA-Z0-9\\-_][a-zA-Z0-9.\\-_]*'
-				}
-			},
+			content: { type: 'IMMEDIATE_TOKEN', content: { type: 'PATTERN', value: '[a-zA-Z0-9\\-_][a-zA-Z0-9.\\-_]*' } },
 			named: true,
 			value: 'identifier'
 		},
 		_node_identifier: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'PREC',
-					value: 1,
-					content: {
-						type: 'STRING',
-						value: '_'
-					}
-				}
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'PREC', value: 1, content: { type: 'STRING', value: '_' } }
 			]
 		},
 		capture: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '@'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_immediate_identifier'
-					}
-				}
+				{ type: 'STRING', value: '@' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_immediate_identifier' } }
 			]
 		},
 		string: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '"'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'string_content'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'IMMEDIATE_TOKEN',
-					content: {
-						type: 'STRING',
-						value: '"'
-					}
-				}
+				{ type: 'STRING', value: '"' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'string_content' }, { type: 'BLANK' }] },
+				{ type: 'IMMEDIATE_TOKEN', content: { type: 'STRING', value: '"' } }
 			]
 		},
 		_immediate_string: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'IMMEDIATE_TOKEN',
-					content: {
-						type: 'STRING',
-						value: '"'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'string_content'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'IMMEDIATE_TOKEN',
-					content: {
-						type: 'STRING',
-						value: '"'
-					}
-				}
+				{ type: 'IMMEDIATE_TOKEN', content: { type: 'STRING', value: '"' } },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'string_content' }, { type: 'BLANK' }] },
+				{ type: 'IMMEDIATE_TOKEN', content: { type: 'STRING', value: '"' } }
 			]
 		},
 		string_content: {
@@ -256,19 +114,9 @@ export const scmGrammarShape = {
 				members: [
 					{
 						type: 'IMMEDIATE_TOKEN',
-						content: {
-							type: 'PREC',
-							value: 2,
-							content: {
-								type: 'PATTERN',
-								value: '[^"\\\\\\n]+'
-							}
-						}
+						content: { type: 'PREC', value: 2, content: { type: 'PATTERN', value: '[^"\\\\\\n]+' } }
 					},
-					{
-						type: 'SYMBOL',
-						name: 'escape_sequence'
-					}
+					{ type: 'SYMBOL', name: 'escape_sequence' }
 				]
 			}
 		},
@@ -277,18 +125,9 @@ export const scmGrammarShape = {
 			content: {
 				type: 'CHOICE',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: 'capture'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'string'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
+					{ type: 'SYMBOL', name: 'capture' },
+					{ type: 'SYMBOL', name: 'string' },
+					{ type: 'SYMBOL', name: 'identifier' }
 				]
 			}
 		},
@@ -300,14 +139,8 @@ export const scmGrammarShape = {
 				content: {
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: ';'
-						},
-						{
-							type: 'PATTERN',
-							value: '.*'
-						}
+						{ type: 'STRING', value: ';' },
+						{ type: 'PATTERN', value: '.*' }
 					]
 				}
 			}
@@ -315,38 +148,16 @@ export const scmGrammarShape = {
 		list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'REPEAT1',
-					content: {
-						type: 'SYMBOL',
-						name: 'definition'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				},
+				{ type: 'STRING', value: '[' },
+				{ type: 'REPEAT1', content: { type: 'SYMBOL', name: 'definition' } },
+				{ type: 'STRING', value: ']' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'capture'
-							},
-							{
-								type: 'FIELD',
-								name: 'quantifier',
-								content: {
-									type: 'SYMBOL',
-									name: 'quantifier'
-								}
-							}
+							{ type: 'SYMBOL', name: 'capture' },
+							{ type: 'FIELD', name: 'quantifier', content: { type: 'SYMBOL', name: 'quantifier' } }
 						]
 					}
 				}
@@ -355,55 +166,25 @@ export const scmGrammarShape = {
 		grouping: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'REPEAT1',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_group_expression'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '.'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
+							{ type: 'SYMBOL', name: '_group_expression' },
+							{ type: 'CHOICE', members: [{ type: 'STRING', value: '.' }, { type: 'BLANK' }] }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				},
+				{ type: 'STRING', value: ')' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'capture'
-							},
-							{
-								type: 'FIELD',
-								name: 'quantifier',
-								content: {
-									type: 'SYMBOL',
-									name: 'quantifier'
-								}
-							}
+							{ type: 'SYMBOL', name: 'capture' },
+							{ type: 'FIELD', name: 'quantifier', content: { type: 'SYMBOL', name: 'quantifier' } }
 						]
 					}
 				}
@@ -412,14 +193,8 @@ export const scmGrammarShape = {
 		missing_node: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'STRING',
-					value: 'MISSING'
-				},
+				{ type: 'STRING', value: '(' },
+				{ type: 'STRING', value: 'MISSING' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -429,43 +204,22 @@ export const scmGrammarShape = {
 							content: {
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'identifier'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'string'
-									}
+									{ type: 'SYMBOL', name: 'identifier' },
+									{ type: 'SYMBOL', name: 'string' }
 								]
 							}
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				},
+				{ type: 'STRING', value: ')' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'capture'
-							},
-							{
-								type: 'FIELD',
-								name: 'quantifier',
-								content: {
-									type: 'SYMBOL',
-									name: 'quantifier'
-								}
-							}
+							{ type: 'SYMBOL', name: 'capture' },
+							{ type: 'FIELD', name: 'quantifier', content: { type: 'SYMBOL', name: 'quantifier' } }
 						]
 					}
 				}
@@ -480,14 +234,8 @@ export const scmGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'string'
-							},
-							{
-								type: 'STRING',
-								value: '_'
-							}
+							{ type: 'SYMBOL', name: 'string' },
+							{ type: 'STRING', value: '_' }
 						]
 					}
 				},
@@ -496,18 +244,8 @@ export const scmGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'capture'
-							},
-							{
-								type: 'FIELD',
-								name: 'quantifier',
-								content: {
-									type: 'SYMBOL',
-									name: 'quantifier'
-								}
-							}
+							{ type: 'SYMBOL', name: 'capture' },
+							{ type: 'FIELD', name: 'quantifier', content: { type: 'SYMBOL', name: 'quantifier' } }
 						]
 					}
 				}
@@ -516,55 +254,26 @@ export const scmGrammarShape = {
 		named_node: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'name',
-							content: {
-								type: 'SYMBOL',
-								name: '_node_identifier'
-							}
-						},
+						{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_node_identifier' } },
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'supertype',
-									content: {
-										type: 'SYMBOL',
-										name: 'identifier'
-									}
-								},
-								{
-									type: 'IMMEDIATE_TOKEN',
-									content: {
-										type: 'STRING',
-										value: '/'
-									}
-								},
+								{ type: 'FIELD', name: 'supertype', content: { type: 'SYMBOL', name: 'identifier' } },
+								{ type: 'IMMEDIATE_TOKEN', content: { type: 'STRING', value: '/' } },
 								{
 									type: 'FIELD',
 									name: 'name',
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: '_immediate_identifier'
-											},
+											{ type: 'SYMBOL', name: '_immediate_identifier' },
 											{
 												type: 'ALIAS',
-												content: {
-													type: 'SYMBOL',
-													name: '_immediate_string'
-												},
+												content: { type: 'SYMBOL', name: '_immediate_string' },
 												named: true,
 												value: 'string'
 											}
@@ -581,49 +290,20 @@ export const scmGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: '.' }, { type: 'BLANK' }] },
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '.'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'REPEAT1',
-											content: {
-												type: 'SYMBOL',
-												name: '_named_node_expression'
-											}
-										},
+										{ type: 'REPEAT1', content: { type: 'SYMBOL', name: '_named_node_expression' } },
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'REPEAT',
-													content: {
-														type: 'SYMBOL',
-														name: '_named_node_expression'
-													}
-												},
+												{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_named_node_expression' } },
 												{
 													type: 'SEQ',
 													members: [
-														{
-															type: 'SYMBOL',
-															name: '_named_node_expression'
-														},
-														{
-															type: 'STRING',
-															value: '.'
-														}
+														{ type: 'SYMBOL', name: '_named_node_expression' },
+														{ type: 'STRING', value: '.' }
 													]
 												}
 											]
@@ -632,32 +312,17 @@ export const scmGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				},
+				{ type: 'STRING', value: ')' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'capture'
-							},
-							{
-								type: 'FIELD',
-								name: 'quantifier',
-								content: {
-									type: 'SYMBOL',
-									name: 'quantifier'
-								}
-							}
+							{ type: 'SYMBOL', name: 'capture' },
+							{ type: 'FIELD', name: 'quantifier', content: { type: 'SYMBOL', name: 'quantifier' } }
 						]
 					}
 				}
@@ -666,53 +331,28 @@ export const scmGrammarShape = {
 		_field_name: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				}
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'STRING', value: ':' }
 			]
 		},
 		field_definition: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_field_name'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'definition'
-				}
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_field_name' } },
+				{ type: 'SYMBOL', name: 'definition' }
 			]
 		},
 		negated_field: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '!'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				}
+				{ type: 'STRING', value: '!' },
+				{ type: 'SYMBOL', name: 'identifier' }
 			]
 		},
 		predicate: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'FIELD',
 					name: 'name',
@@ -722,51 +362,23 @@ export const scmGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: '#'
-									},
-									{
-										type: 'STRING',
-										value: '.'
-									}
+									{ type: 'STRING', value: '#' },
+									{ type: 'STRING', value: '.' }
 								]
 							},
-							{
-								type: 'SYMBOL',
-								name: '_immediate_identifier'
-							},
-							{
-								type: 'FIELD',
-								name: 'type',
-								content: {
-									type: 'SYMBOL',
-									name: 'predicate_type'
-								}
-							}
+							{ type: 'SYMBOL', name: '_immediate_identifier' },
+							{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: 'predicate_type' } }
 						]
 					}
 				},
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'parameters',
-							content: {
-								type: 'SYMBOL',
-								name: 'parameters'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'parameters' } },
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		predicate_type: {
@@ -774,14 +386,8 @@ export const scmGrammarShape = {
 			content: {
 				type: 'CHOICE',
 				members: [
-					{
-						type: 'STRING',
-						value: '?'
-					},
-					{
-						type: 'STRING',
-						value: '!'
-					}
+					{ type: 'STRING', value: '?' },
+					{ type: 'STRING', value: '!' }
 				]
 			}
 		}

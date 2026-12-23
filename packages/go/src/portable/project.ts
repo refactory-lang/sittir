@@ -6,27 +6,27 @@ import {
 	blockedBy,
 	closerTexts,
 	erred,
-	erredIn,
 	floatFrom,
+	handed,
 	integerFrom,
 	isNode,
 	joinedText,
 	kept,
 	leafText,
 	mapped,
-	markErred,
 	nodeText,
 	opened,
 	presentItems,
 	presentValue,
+	settled,
 	slotValue,
 	spelledText,
 	spelledToken,
 	storedRead,
-	takeErred,
 	unclaimed,
 	valueKinds,
-	valueText
+	valueText,
+	withRead
 } from '@sittir/common/portable/utils';
 import { nativeSlots } from '../wrap.js';
 const fixedText = (kind: number): any => {
@@ -217,30 +217,18 @@ const fixedText = (kind: number): any => {
 };
 const kinds0 = (kind: number): any => {
 	switch (kind) {
-		case 149:
-		case 150:
-		case 151:
-		case 153:
-		case 164:
-		case 166:
-		case 167:
-		case 179:
-		case 198:
-		case 199:
-		case 201:
-		case 215:
-		case 216:
-		case 217:
-		case 218:
-		case 221:
-		case 253:
-		case 254:
-		case 258:
-		case 263:
-		case 264:
-		case 265:
-		case 266:
-		case 268:
+		case 1:
+		case 155:
+		case 156:
+		case 157:
+		case 159:
+		case 160:
+		case 162:
+		case 163:
+		case 170:
+		case 171:
+		case 172:
+		case 225:
 			return true;
 		default:
 			return false;
@@ -248,48 +236,19 @@ const kinds0 = (kind: number): any => {
 };
 const kinds1 = (kind: number): any => {
 	switch (kind) {
-		case 76:
-		case 77:
-		case 78:
-		case 79:
-		case 80:
-		case 86:
-		case 88:
-		case 89:
-		case 90:
-		case 91:
-		case 92:
-		case 93:
-		case 94:
-		case 95:
-		case 96:
-		case 97:
-		case 98:
-		case 99:
-		case 100:
-		case 101:
-		case 102:
-		case 103:
-		case 104:
-		case 118:
-		case 119:
-		case 120:
-		case 121:
-		case 122:
-		case 123:
-		case 134:
-		case 139:
-		case 141:
-		case 142:
-		case 152:
-		case 174:
-		case 185:
-		case 186:
-		case 188:
-		case 189:
-		case 195:
-		case 208:
-		case 220:
+		case 1:
+		case 155:
+		case 156:
+		case 157:
+		case 159:
+		case 160:
+		case 162:
+		case 163:
+		case 170:
+		case 171:
+		case 172:
+		case 225:
+		case 264:
 			return true;
 		default:
 			return false;
@@ -297,18 +256,19 @@ const kinds1 = (kind: number): any => {
 };
 const kinds2 = (kind: number): any => {
 	switch (kind) {
-		case 146:
-		case 237:
-		case 238:
-		case 239:
-		case 240:
-		case 241:
-		case 242:
-		case 243:
-		case 244:
-		case 247:
-		case 248:
-		case 249:
+		case 1:
+		case 155:
+		case 156:
+		case 157:
+		case 159:
+		case 160:
+		case 162:
+		case 163:
+		case 170:
+		case 171:
+		case 172:
+		case 225:
+		case 265:
 			return true;
 		default:
 			return false;
@@ -316,26 +276,19 @@ const kinds2 = (kind: number): any => {
 };
 const kinds3 = (kind: number): any => {
 	switch (kind) {
-		case 132:
-		case 148:
-		case 198:
-		case 201:
-		case 204:
-		case 211:
-		case 219:
-		case 227:
-		case 237:
-		case 238:
-		case 239:
-		case 240:
-		case 241:
-		case 242:
-		case 243:
-		case 244:
-		case 247:
-		case 248:
-		case 249:
-		case 255:
+		case 1:
+		case 155:
+		case 156:
+		case 157:
+		case 159:
+		case 160:
+		case 162:
+		case 163:
+		case 170:
+		case 171:
+		case 172:
+		case 225:
+		case 266:
 			return true;
 		default:
 			return false;
@@ -343,49 +296,19 @@ const kinds3 = (kind: number): any => {
 };
 const kinds4 = (kind: number): any => {
 	switch (kind) {
-		case 132:
-		case 148:
-		case 149:
-		case 150:
-		case 151:
-		case 153:
+		case 1:
 		case 155:
+		case 156:
+		case 157:
+		case 159:
+		case 160:
+		case 162:
+		case 163:
 		case 164:
-		case 166:
-		case 167:
-		case 179:
-		case 198:
-		case 199:
-		case 201:
-		case 204:
-		case 211:
-		case 215:
-		case 216:
-		case 217:
-		case 218:
-		case 219:
-		case 221:
-		case 227:
-		case 237:
-		case 238:
-		case 239:
-		case 240:
-		case 241:
-		case 242:
-		case 243:
-		case 244:
-		case 247:
-		case 248:
-		case 249:
-		case 253:
-		case 254:
-		case 255:
-		case 258:
-		case 263:
-		case 264:
-		case 265:
-		case 266:
-		case 268:
+		case 170:
+		case 171:
+		case 172:
+		case 225:
 			return true;
 		default:
 			return false;
@@ -393,53 +316,17 @@ const kinds4 = (kind: number): any => {
 };
 const kinds5 = (kind: number): any => {
 	switch (kind) {
-		case 76:
-		case 77:
-		case 78:
-		case 79:
-		case 80:
-		case 86:
-		case 88:
-		case 89:
-		case 90:
-		case 91:
-		case 92:
-		case 93:
-		case 94:
-		case 95:
-		case 96:
-		case 97:
-		case 98:
-		case 99:
-		case 100:
-		case 101:
-		case 102:
-		case 103:
-		case 104:
-		case 118:
-		case 119:
-		case 120:
-		case 121:
-		case 122:
-		case 123:
-		case 132:
-		case 134:
-		case 139:
-		case 141:
-		case 142:
-		case 148:
-		case 152:
-		case 174:
-		case 195:
+		case 170:
+		case 179:
 		case 198:
+		case 199:
 		case 201:
-		case 204:
-		case 208:
-		case 211:
-		case 219:
-		case 220:
-		case 227:
-		case 255:
+		case 221:
+		case 253:
+		case 254:
+		case 264:
+		case 265:
+		case 266:
 			return true;
 		default:
 			return false;
@@ -447,45 +334,20 @@ const kinds5 = (kind: number): any => {
 };
 const kinds6 = (kind: number): any => {
 	switch (kind) {
-		case 149:
-		case 150:
-		case 151:
-		case 153:
+		case 1:
 		case 155:
+		case 156:
 		case 157:
 		case 159:
-		case 164:
-		case 166:
-		case 167:
+		case 160:
+		case 162:
+		case 163:
 		case 170:
-		case 179:
-		case 198:
-		case 199:
-		case 201:
-		case 215:
-		case 216:
-		case 217:
-		case 218:
-		case 221:
-		case 237:
-		case 238:
-		case 239:
-		case 240:
-		case 241:
-		case 242:
-		case 243:
-		case 244:
-		case 247:
-		case 248:
-		case 249:
-		case 253:
-		case 254:
-		case 258:
-		case 263:
+		case 171:
+		case 172:
+		case 225:
 		case 264:
 		case 265:
-		case 266:
-		case 268:
 			return true;
 		default:
 			return false;
@@ -493,11 +355,20 @@ const kinds6 = (kind: number): any => {
 };
 const kinds7 = (kind: number): any => {
 	switch (kind) {
-		case 178:
-		case 192:
-		case 193:
-		case 207:
-		case 209:
+		case 1:
+		case 155:
+		case 156:
+		case 157:
+		case 159:
+		case 160:
+		case 162:
+		case 163:
+		case 170:
+		case 171:
+		case 172:
+		case 225:
+		case 264:
+		case 266:
 			return true;
 		default:
 			return false;
@@ -505,60 +376,20 @@ const kinds7 = (kind: number): any => {
 };
 const kinds8 = (kind: number): any => {
 	switch (kind) {
-		case 76:
-		case 77:
-		case 78:
-		case 79:
-		case 80:
-		case 86:
-		case 88:
-		case 89:
-		case 90:
-		case 91:
-		case 92:
-		case 93:
-		case 94:
-		case 95:
-		case 96:
-		case 97:
-		case 98:
-		case 99:
-		case 100:
-		case 101:
-		case 102:
-		case 103:
-		case 104:
-		case 118:
-		case 119:
-		case 120:
-		case 121:
-		case 122:
-		case 123:
-		case 132:
-		case 133:
-		case 134:
-		case 139:
-		case 141:
-		case 142:
-		case 143:
-		case 148:
-		case 152:
-		case 174:
-		case 178:
-		case 190:
-		case 192:
-		case 193:
-		case 204:
-		case 207:
-		case 208:
-		case 209:
-		case 211:
-		case 219:
-		case 220:
-		case 227:
-		case 252:
-		case 255:
-		case 256:
+		case 1:
+		case 155:
+		case 156:
+		case 157:
+		case 159:
+		case 160:
+		case 162:
+		case 163:
+		case 170:
+		case 171:
+		case 172:
+		case 225:
+		case 265:
+		case 266:
 			return true;
 		default:
 			return false;
@@ -566,18 +397,20 @@ const kinds8 = (kind: number): any => {
 };
 const kinds9 = (kind: number): any => {
 	switch (kind) {
-		case 158:
-		case 237:
-		case 238:
-		case 239:
-		case 240:
-		case 241:
-		case 242:
-		case 243:
-		case 244:
-		case 247:
-		case 248:
-		case 249:
+		case 1:
+		case 155:
+		case 156:
+		case 157:
+		case 159:
+		case 160:
+		case 162:
+		case 163:
+		case 164:
+		case 170:
+		case 171:
+		case 172:
+		case 225:
+		case 264:
 			return true;
 		default:
 			return false;
@@ -593,10 +426,12 @@ const kinds10 = (kind: number): any => {
 		case 160:
 		case 162:
 		case 163:
+		case 164:
 		case 170:
 		case 171:
 		case 172:
 		case 225:
+		case 265:
 			return true;
 		default:
 			return false;
@@ -612,11 +447,12 @@ const kinds11 = (kind: number): any => {
 		case 160:
 		case 162:
 		case 163:
+		case 164:
 		case 170:
 		case 171:
 		case 172:
 		case 225:
-		case 264:
+		case 266:
 			return true;
 		default:
 			return false;
@@ -636,7 +472,9 @@ const kinds12 = (kind: number): any => {
 		case 171:
 		case 172:
 		case 225:
+		case 264:
 		case 265:
+		case 266:
 			return true;
 		default:
 			return false;
@@ -652,11 +490,13 @@ const kinds13 = (kind: number): any => {
 		case 160:
 		case 162:
 		case 163:
+		case 164:
 		case 170:
 		case 171:
 		case 172:
 		case 225:
-		case 266:
+		case 264:
+		case 265:
 			return true;
 		default:
 			return false;
@@ -677,6 +517,8 @@ const kinds14 = (kind: number): any => {
 		case 171:
 		case 172:
 		case 225:
+		case 264:
+		case 266:
 			return true;
 		default:
 			return false;
@@ -684,15 +526,19 @@ const kinds14 = (kind: number): any => {
 };
 const kinds15 = (kind: number): any => {
 	switch (kind) {
+		case 1:
+		case 155:
+		case 156:
+		case 157:
+		case 159:
+		case 160:
+		case 162:
+		case 163:
+		case 164:
 		case 170:
-		case 179:
-		case 198:
-		case 199:
-		case 201:
-		case 221:
-		case 253:
-		case 254:
-		case 264:
+		case 171:
+		case 172:
+		case 225:
 		case 265:
 		case 266:
 			return true;
@@ -710,234 +556,20 @@ const kinds16 = (kind: number): any => {
 		case 160:
 		case 162:
 		case 163:
+		case 164:
 		case 170:
 		case 171:
 		case 172:
 		case 225:
 		case 264:
 		case 265:
+		case 266:
 			return true;
 		default:
 			return false;
 	}
 };
 const kinds17 = (kind: number): any => {
-	switch (kind) {
-		case 1:
-		case 155:
-		case 156:
-		case 157:
-		case 159:
-		case 160:
-		case 162:
-		case 163:
-		case 170:
-		case 171:
-		case 172:
-		case 225:
-		case 264:
-		case 266:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds18 = (kind: number): any => {
-	switch (kind) {
-		case 1:
-		case 155:
-		case 156:
-		case 157:
-		case 159:
-		case 160:
-		case 162:
-		case 163:
-		case 170:
-		case 171:
-		case 172:
-		case 225:
-		case 265:
-		case 266:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds19 = (kind: number): any => {
-	switch (kind) {
-		case 1:
-		case 155:
-		case 156:
-		case 157:
-		case 159:
-		case 160:
-		case 162:
-		case 163:
-		case 164:
-		case 170:
-		case 171:
-		case 172:
-		case 225:
-		case 264:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds20 = (kind: number): any => {
-	switch (kind) {
-		case 1:
-		case 155:
-		case 156:
-		case 157:
-		case 159:
-		case 160:
-		case 162:
-		case 163:
-		case 164:
-		case 170:
-		case 171:
-		case 172:
-		case 225:
-		case 265:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds21 = (kind: number): any => {
-	switch (kind) {
-		case 1:
-		case 155:
-		case 156:
-		case 157:
-		case 159:
-		case 160:
-		case 162:
-		case 163:
-		case 164:
-		case 170:
-		case 171:
-		case 172:
-		case 225:
-		case 266:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds22 = (kind: number): any => {
-	switch (kind) {
-		case 1:
-		case 155:
-		case 156:
-		case 157:
-		case 159:
-		case 160:
-		case 162:
-		case 163:
-		case 170:
-		case 171:
-		case 172:
-		case 225:
-		case 264:
-		case 265:
-		case 266:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds23 = (kind: number): any => {
-	switch (kind) {
-		case 1:
-		case 155:
-		case 156:
-		case 157:
-		case 159:
-		case 160:
-		case 162:
-		case 163:
-		case 164:
-		case 170:
-		case 171:
-		case 172:
-		case 225:
-		case 264:
-		case 265:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds24 = (kind: number): any => {
-	switch (kind) {
-		case 1:
-		case 155:
-		case 156:
-		case 157:
-		case 159:
-		case 160:
-		case 162:
-		case 163:
-		case 164:
-		case 170:
-		case 171:
-		case 172:
-		case 225:
-		case 264:
-		case 266:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds25 = (kind: number): any => {
-	switch (kind) {
-		case 1:
-		case 155:
-		case 156:
-		case 157:
-		case 159:
-		case 160:
-		case 162:
-		case 163:
-		case 164:
-		case 170:
-		case 171:
-		case 172:
-		case 225:
-		case 265:
-		case 266:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds26 = (kind: number): any => {
-	switch (kind) {
-		case 1:
-		case 155:
-		case 156:
-		case 157:
-		case 159:
-		case 160:
-		case 162:
-		case 163:
-		case 164:
-		case 170:
-		case 171:
-		case 172:
-		case 225:
-		case 264:
-		case 265:
-		case 266:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds27 = (kind: number): any => {
 	switch (kind) {
 		case 149:
 		case 150:
@@ -962,7 +594,7 @@ const kinds27 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds28 = (kind: number): any => {
+const kinds18 = (kind: number): any => {
 	switch (kind) {
 		case 148:
 		case 211:
@@ -973,7 +605,7 @@ const kinds28 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds29 = (kind: number): any => {
+const kinds19 = (kind: number): any => {
 	switch (kind) {
 		case 185:
 		case 186:
@@ -984,7 +616,7 @@ const kinds29 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds30 = (kind: number): any => {
+const kinds20 = (kind: number): any => {
 	switch (kind) {
 		case 76:
 		case 77:
@@ -1029,7 +661,7 @@ const kinds30 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds31 = (kind: number): any => {
+const kinds21 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 70:
@@ -1091,7 +723,7 @@ const kinds31 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds32 = (kind: number): any => {
+const kinds22 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 70:
@@ -1154,7 +786,7 @@ const kinds32 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds33 = (kind: number): any => {
+const kinds23 = (kind: number): any => {
 	switch (kind) {
 		case 178:
 		case 181:
@@ -1168,14 +800,38 @@ const kinds33 = (kind: number): any => {
 			return false;
 	}
 };
+const kinds24 = (kind: number): any => {
+	switch (kind) {
+		case 133:
+		case 137:
+		case 139:
+		case 141:
+		case 152:
+		case 164:
+		case 165:
+		case 167:
+		case 174:
+		case 178:
+		case 186:
+		case 190:
+		case 192:
+		case 193:
+		case 220:
+		case 256:
+		case 264:
+		case 265:
+		case 266:
+			return true;
+		default:
+			return false;
+	}
+};
 const readOnlyTokens = {};
 const route0 = (node: any): any => {
 	const node_types = node.types();
 	const types0_0 = node_types;
 	const types_value = presentValue(types0_0);
 	const types_seated = types_value === undefined ? undefined : slotValue(types_value, seat0, true, true, true);
-	if (erredIn([asList(types0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(types_seated);
 	return types_seated;
 };
 const route1 = (node: any): any => {
@@ -1184,8 +840,6 @@ const route1 = (node: any): any => {
 	const statementList_value = presentValue(statementList0_0);
 	const statementList_seated =
 		statementList_value === undefined ? undefined : slotValue(statementList_value, seat1, false, true, false);
-	if (erredIn([asList(statementList0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds1(kind)))]))
-		return markErred(statementList_seated);
 	return statementList_seated;
 };
 const route2 = (node: any): any => {
@@ -1193,10 +847,6 @@ const route2 = (node: any): any => {
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat2, false, true, false);
-	if (
-		erredIn([asList(value0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 154 || kind === 263))])
-	)
-		return markErred(value_seated);
 	return value_seated;
 };
 const route3 = (node: any): any => {
@@ -1205,8 +855,6 @@ const route3 = (node: any): any => {
 	const statementList_value = presentValue(statementList0_0);
 	const statementList_seated =
 		statementList_value === undefined ? undefined : slotValue(statementList_value, seat3, false, true, false);
-	if (erredIn([asList(statementList0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds1(kind)))]))
-		return markErred(statementList_seated);
 	return statementList_seated;
 };
 const route4 = (node: any): any => {
@@ -1214,8 +862,6 @@ const route4 = (node: any): any => {
 	const types0_0 = node_types;
 	const types_value = presentValue(types0_0);
 	const types_seated = types_value === undefined ? undefined : slotValue(types_value, seat4, true, true, true);
-	if (erredIn([asList(types0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(types_seated);
 	return types_seated;
 };
 const route5 = (node: any): any => {
@@ -1224,8 +870,6 @@ const route5 = (node: any): any => {
 	const statementList_value = presentValue(statementList0_0);
 	const statementList_seated =
 		statementList_value === undefined ? undefined : slotValue(statementList_value, seat5, false, true, false);
-	if (erredIn([asList(statementList0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds1(kind)))]))
-		return markErred(statementList_seated);
 	return statementList_seated;
 };
 const route6 = (node: any): any => {
@@ -1269,8 +913,6 @@ const route11 = (node: any): any => {
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat10, false, true, false);
-	if (erredIn([asList(typeParameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds2(kind)))]))
-		return markErred(typeParameters_seated);
 	return typeParameters_seated;
 };
 const route12 = (node: any): any => {
@@ -1278,8 +920,6 @@ const route12 = (node: any): any => {
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat11, false, true, false);
-	if (erredIn([asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(type_seated);
 	return type_seated;
 };
 const route13 = (node: any): any => {
@@ -1310,8 +950,6 @@ const route16 = (node: any): any => {
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat15, false, true, false);
-	if (erredIn([asList(typeParameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds2(kind)))]))
-		return markErred(typeParameters_seated);
 	return typeParameters_seated;
 };
 const route17 = (node: any): any => {
@@ -1320,8 +958,6 @@ const route17 = (node: any): any => {
 	const parameters_value = presentValue(parameters0_0);
 	const parameters_seated =
 		parameters_value === undefined ? undefined : slotValue(parameters_value, seat16, true, true, false);
-	if (erredIn([asList(parameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds3(kind)))]))
-		return markErred(parameters_seated);
 	return parameters_seated;
 };
 const route18 = (node: any): any => {
@@ -1330,8 +966,6 @@ const route18 = (node: any): any => {
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat17, false, false, false);
-	if (erredIn([asList(returnType0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds4(kind)))]))
-		return markErred(returnType_seated);
 	return returnType_seated;
 };
 const route19 = (node: any): any => {
@@ -1354,8 +988,6 @@ const route21 = (node: any): any => {
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat15, true, true, false);
-	if (erredIn([asList(typeParameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds2(kind)))]))
-		return markErred(typeParameters_seated);
 	return typeParameters_seated;
 };
 const route22 = (node: any): any => {
@@ -1370,8 +1002,6 @@ const route23 = (node: any): any => {
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat20, false, false, false);
-	if (erredIn([asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(type_seated);
 	return type_seated;
 };
 const route24 = (node: any): any => {
@@ -1409,8 +1039,6 @@ const route27 = (node: any): any => {
 	const receiver_value = presentValue(receiver0_0);
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat23, false, false, false);
-	if (erredIn([asList(receiver0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds3(kind)))]))
-		return markErred(receiver_seated);
 	return receiver_seated;
 };
 const route28 = (node: any): any => {
@@ -1426,8 +1054,6 @@ const route29 = (node: any): any => {
 	const parameters_value = presentValue(parameters0_0);
 	const parameters_seated =
 		parameters_value === undefined ? undefined : slotValue(parameters_value, seat25, true, true, false);
-	if (erredIn([asList(parameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds3(kind)))]))
-		return markErred(parameters_seated);
 	return parameters_seated;
 };
 const route30 = (node: any): any => {
@@ -1436,8 +1062,6 @@ const route30 = (node: any): any => {
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat26, false, false, false);
-	if (erredIn([asList(returnType0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds4(kind)))]))
-		return markErred(returnType_seated);
 	return returnType_seated;
 };
 const route31 = (node: any): any => {
@@ -1460,8 +1084,6 @@ const route33 = (node: any): any => {
 	const parameters_value = presentValue(parameters0_0);
 	const parameters_seated =
 		parameters_value === undefined ? undefined : slotValue(parameters_value, seat29, true, true, false);
-	if (erredIn([asList(parameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds3(kind)))]))
-		return markErred(parameters_seated);
 	return parameters_seated;
 };
 const route34 = (node: any): any => {
@@ -1470,8 +1092,6 @@ const route34 = (node: any): any => {
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat30, false, false, false);
-	if (erredIn([asList(returnType0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds4(kind)))]))
-		return markErred(returnType_seated);
 	return returnType_seated;
 };
 const route35 = (node: any): any => {
@@ -1486,8 +1106,6 @@ const route36 = (node: any): any => {
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat32, false, false, false);
-	if (erredIn([asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(type_seated);
 	return type_seated;
 };
 const route37 = (node: any): any => {
@@ -1502,8 +1120,6 @@ const route38 = (node: any): any => {
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat34, false, false, false);
-	if (erredIn([asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(type_seated);
 	return type_seated;
 };
 const route39 = (node: any): any => {
@@ -1519,8 +1135,6 @@ const route40 = (node: any): any => {
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat10, true, true, false);
-	if (erredIn([asList(typeParameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds2(kind)))]))
-		return markErred(typeParameters_seated);
 	return typeParameters_seated;
 };
 const route41 = (node: any): any => {
@@ -1528,8 +1142,6 @@ const route41 = (node: any): any => {
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat35, false, true, false);
-	if (erredIn([asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 167))]))
-		return markErred(type_seated);
 	return type_seated;
 };
 const route42 = (node: any): any => {
@@ -1544,8 +1156,6 @@ const route43 = (node: any): any => {
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat37, false, true, false);
-	if (erredIn([asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(type_seated);
 	return type_seated;
 };
 const route44 = (node: any): any => {
@@ -1561,8 +1171,6 @@ const route45 = (node: any): any => {
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat39, true, true, false);
-	if (erredIn([asList(typeParameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds2(kind)))]))
-		return markErred(typeParameters_seated);
 	return typeParameters_seated;
 };
 const route46 = (node: any): any => {
@@ -1570,8 +1178,6 @@ const route46 = (node: any): any => {
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat40, false, true, false);
-	if (erredIn([asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(type_seated);
 	return type_seated;
 };
 const route47 = (node: any): any => {
@@ -1600,12 +1206,6 @@ const route50 = (node: any): any => {
 	const content0_0 = node_content;
 	const content_value = presentValue(content0_0);
 	const content_seated = content_value === undefined ? undefined : slotValue(content_value, seat44, false, true, false);
-	if (
-		erredIn([
-			asList(content0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 154 || kind === 263))
-		])
-	)
-		return markErred(content_seated);
 	return content_seated;
 };
 const route51 = (node: any): any => {
@@ -1613,10 +1213,6 @@ const route51 = (node: any): any => {
 	const left0_0 = node_left;
 	const left_value = presentValue(left0_0);
 	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat45, false, true, false);
-	if (
-		erredIn([asList(left0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 154 || kind === 263))])
-	)
-		return markErred(left_seated);
 	return left_seated;
 };
 const route52 = (node: any): any => {
@@ -1624,10 +1220,6 @@ const route52 = (node: any): any => {
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
 	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat46, false, true, false);
-	if (
-		erredIn([asList(right0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 154 || kind === 263))])
-	)
-		return markErred(right_seated);
 	return right_seated;
 };
 const route53 = (node: any): any => {
@@ -1635,8 +1227,6 @@ const route53 = (node: any): any => {
 	const key0_0 = node_key;
 	const key_value = presentValue(key0_0);
 	const key_seated = key_value === undefined ? undefined : slotValue(key_value, seat47, false, false, false);
-	if (erredIn([asList(key0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds5(kind)))]))
-		return markErred(key_seated);
 	return key_seated;
 };
 const route54 = (node: any): any => {
@@ -1644,8 +1234,6 @@ const route54 = (node: any): any => {
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat48, false, false, false);
-	if (erredIn([asList(value0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds5(kind)))]))
-		return markErred(value_seated);
 	return value_seated;
 };
 const route55 = (node: any): any => {
@@ -1661,10 +1249,6 @@ const route56 = (node: any): any => {
 	const left0_0 = node_left;
 	const left_value = presentValue(left0_0);
 	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat50, false, false, false);
-	if (
-		erredIn([asList(left0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 154 || kind === 263))])
-	)
-		return markErred(left_seated);
 	return left_seated;
 };
 const route57 = (node: any): any => {
@@ -1680,10 +1264,6 @@ const route58 = (node: any): any => {
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
 	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat52, false, false, false);
-	if (
-		erredIn([asList(right0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 154 || kind === 263))])
-	)
-		return markErred(right_seated);
 	return right_seated;
 };
 const route59 = (node: any): any => {
@@ -1747,8 +1327,6 @@ const route66 = (node: any): any => {
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat58, false, true, false);
-	if (erredIn([asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(type_seated);
 	return type_seated;
 };
 const route67 = (node: any): any => {
@@ -1756,8 +1334,6 @@ const route67 = (node: any): any => {
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat59, false, false, false);
-	if (erredIn([asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(type_seated);
 	return type_seated;
 };
 const route68 = (node: any): any => {
@@ -1787,8 +1363,6 @@ const route71 = (node: any): any => {
 	const body0_0 = node_body;
 	const body_value = presentValue(body0_0);
 	const body_seated = body_value === undefined ? undefined : slotValue(body_value, seat63, false, true, false);
-	if (erredIn([asList(body0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds3(kind)))]))
-		return markErred(body_seated);
 	return body_seated;
 };
 const route72 = (node: any): any => {
@@ -1811,8 +1385,6 @@ const route74 = (node: any): any => {
 	const parameters_value = presentValue(parameters0_0);
 	const parameters_seated =
 		parameters_value === undefined ? undefined : slotValue(parameters_value, seat66, true, true, false);
-	if (erredIn([asList(parameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds3(kind)))]))
-		return markErred(parameters_seated);
 	return parameters_seated;
 };
 const route75 = (node: any): any => {
@@ -1821,8 +1393,6 @@ const route75 = (node: any): any => {
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat67, false, false, false);
-	if (erredIn([asList(returnType0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds4(kind)))]))
-		return markErred(returnType_seated);
 	return returnType_seated;
 };
 const route76 = (node: any): any => {
@@ -1837,8 +1407,6 @@ const route77 = (node: any): any => {
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat69, false, true, false);
-	if (erredIn([asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(type_seated);
 	return type_seated;
 };
 const route78 = (node: any): any => {
@@ -1846,8 +1414,6 @@ const route78 = (node: any): any => {
 	const types0_0 = node_types;
 	const types_value = presentValue(types0_0);
 	const types_seated = types_value === undefined ? undefined : slotValue(types_value, seat70, false, true, false);
-	if (erredIn([asList(types0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds6(kind)))]))
-		return markErred(types_seated);
 	return types_seated;
 };
 const route79 = (node: any): any => {
@@ -1962,14 +1528,6 @@ const route93 = (node: any): any => {
 		topLevelDeclaration_value === undefined
 			? undefined
 			: slotValue(topLevelDeclaration_value, seat85, false, true, false);
-	if (
-		erredIn([
-			asList(topLevelDeclaration0_0).filter((at: any) =>
-				valueKinds(at).some((kind: number) => kind === 133 || kind === 190)
-			)
-		])
-	)
-		return markErred(topLevelDeclaration_seated);
 	return topLevelDeclaration_seated;
 };
 const route94 = (node: any): any => {
@@ -2058,8 +1616,6 @@ const route104 = (node: any): any => {
 	const statementList_value = presentValue(statementList0_0);
 	const statementList_seated =
 		statementList_value === undefined ? undefined : slotValue(statementList_value, seat96, false, true, false);
-	if (erredIn([asList(statementList0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds1(kind)))]))
-		return markErred(statementList_seated);
 	return statementList_seated;
 };
 const route105 = (node: any): any => {
@@ -2082,8 +1638,6 @@ const route107 = (node: any): any => {
 	const initializer_value = presentValue(initializer0_0);
 	const initializer_seated =
 		initializer_value === undefined ? undefined : slotValue(initializer_value, seat99, false, false, false);
-	if (erredIn([asList(initializer0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds7(kind)))]))
-		return markErred(initializer_seated);
 	return initializer_seated;
 };
 const route108 = (node: any): any => {
@@ -2116,8 +1670,6 @@ const route111 = (node: any): any => {
 	const content_value = presentValue(content0_0);
 	const content_seated =
 		content_value === undefined ? undefined : slotValue(content_value, seat103, false, true, false);
-	if (erredIn([asList(content0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 137))]))
-		return markErred(content_seated);
 	return content_seated;
 };
 const route112 = (node: any): any => {
@@ -2133,8 +1685,6 @@ const route113 = (node: any): any => {
 	const statement_value = presentValue(statement0_0);
 	const statement_seated =
 		statement_value === undefined ? undefined : slotValue(statement_value, seat105, false, true, false);
-	if (erredIn([asList(statement0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds8(kind)))]))
-		return markErred(statement_seated);
 	return statement_seated;
 };
 const route114 = (node: any): any => {
@@ -2174,12 +1724,6 @@ const route118 = (node: any): any => {
 	const expressionList_value = presentValue(expressionList0_0);
 	const expressionList_seated =
 		expressionList_value === undefined ? undefined : slotValue(expressionList_value, seat110, false, true, false);
-	if (
-		erredIn([
-			asList(expressionList0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 154 || kind === 263))
-		])
-	)
-		return markErred(expressionList_seated);
 	return expressionList_seated;
 };
 const route119 = (node: any): any => {
@@ -2188,8 +1732,6 @@ const route119 = (node: any): any => {
 	const initializer_value = presentValue(initializer0_0);
 	const initializer_seated =
 		initializer_value === undefined ? undefined : slotValue(initializer_value, seat111, false, false, false);
-	if (erredIn([asList(initializer0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds7(kind)))]))
-		return markErred(initializer_seated);
 	return initializer_seated;
 };
 const route120 = (node: any): any => {
@@ -2213,8 +1755,6 @@ const route122 = (node: any): any => {
 	const initializer_value = presentValue(initializer0_0);
 	const initializer_seated =
 		initializer_value === undefined ? undefined : slotValue(initializer_value, seat114, false, false, false);
-	if (erredIn([asList(initializer0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds7(kind)))]))
-		return markErred(initializer_seated);
 	return initializer_seated;
 };
 const route123 = (node: any): any => {
@@ -2222,10 +1762,6 @@ const route123 = (node: any): any => {
 	const alias0_0 = node_alias;
 	const alias_value = presentValue(alias0_0);
 	const alias_seated = alias_value === undefined ? undefined : slotValue(alias_value, seat115, false, true, false);
-	if (
-		erredIn([asList(alias0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 154 || kind === 263))])
-	)
-		return markErred(alias_seated);
 	return alias_seated;
 };
 const route124 = (node: any): any => {
@@ -2249,8 +1785,6 @@ const route126 = (node: any): any => {
 	const element_value = presentValue(element0_0);
 	const element_seated =
 		element_value === undefined ? undefined : slotValue(element_value, seat118, false, false, false);
-	if (erredIn([asList(element0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(element_seated);
 	return element_seated;
 };
 const route127 = (node: any): any => {
@@ -2259,8 +1793,6 @@ const route127 = (node: any): any => {
 	const element_value = presentValue(element0_0);
 	const element_seated =
 		element_value === undefined ? undefined : slotValue(element_value, seat119, false, false, false);
-	if (erredIn([asList(element0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(element_seated);
 	return element_seated;
 };
 const route128 = (node: any): any => {
@@ -2276,8 +1808,6 @@ const route129 = (node: any): any => {
 	const element_value = presentValue(element0_0);
 	const element_seated =
 		element_value === undefined ? undefined : slotValue(element_value, seat121, false, false, false);
-	if (erredIn([asList(element0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(element_seated);
 	return element_seated;
 };
 const route130 = (node: any): any => {
@@ -2286,8 +1816,6 @@ const route130 = (node: any): any => {
 	const parameters_value = presentValue(parameters0_0);
 	const parameters_seated =
 		parameters_value === undefined ? undefined : slotValue(parameters_value, seat122, true, true, false);
-	if (erredIn([asList(parameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds3(kind)))]))
-		return markErred(parameters_seated);
 	return parameters_seated;
 };
 const route131 = (node: any): any => {
@@ -2295,8 +1823,6 @@ const route131 = (node: any): any => {
 	const result0_0 = node_result;
 	const result_value = presentValue(result0_0);
 	const result_seated = result_value === undefined ? undefined : slotValue(result_value, seat123, false, true, false);
-	if (erredIn([asList(result0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds4(kind)))]))
-		return markErred(result_seated);
 	return result_seated;
 };
 const route132 = (node: any): any => {
@@ -2312,8 +1838,6 @@ const route133 = (node: any): any => {
 	const typeArguments_value = presentValue(typeArguments0_0);
 	const typeArguments_seated =
 		typeArguments_value === undefined ? undefined : slotValue(typeArguments_value, seat125, true, true, false);
-	if (erredIn([asList(typeArguments0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds9(kind)))]))
-		return markErred(typeArguments_seated);
 	return typeArguments_seated;
 };
 const route134 = (node: any): any => {
@@ -2329,10 +1853,6 @@ const route134 = (node: any): any => {
 		fieldDeclarationList_value === undefined
 			? undefined
 			: slotValue(fieldDeclarationList_value, seat126, false, true, false);
-	if (
-		erredIn([asList(fieldDeclarationList0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 165))])
-	)
-		return markErred(fieldDeclarationList_seated);
 	return fieldDeclarationList_seated;
 };
 const route135 = (node: any): any => {
@@ -2340,8 +1860,6 @@ const route135 = (node: any): any => {
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat127, false, false, false);
-	if (erredIn([asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(type_seated);
 	return type_seated;
 };
 const route136 = (node: any): any => {
@@ -5364,12 +4882,10 @@ const clause_bounds$293 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.bounds', carried);
 	const types_seated = route0(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.bounds',
 		types: types_seated === undefined ? [] : read(types_seated, carried, 1)
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const clause_case_switch$200 = (
@@ -5383,12 +4899,10 @@ const clause_case_switch$200 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.case.switch', carried);
 	const statementList_seated = route1(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.case.switch',
 		...(statementList_seated === undefined ? {} : { statementList: read(statementList_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const clause_case_switch$199 = (
@@ -5403,13 +4917,11 @@ const clause_case_switch$199 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.case.switch', carried);
 	const value_seated = route2(node);
 	const statementList_seated = route3(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.case.switch',
 		...(value_seated === undefined ? {} : { value: read(value_seated, carried, 1) }),
 		...(statementList_seated === undefined ? {} : { statementList: read(statementList_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const clause_case_switch$203 = (
@@ -5424,13 +4936,11 @@ const clause_case_switch$203 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.case.switch', carried);
 	const types_seated = route4(node);
 	const statementList_seated = route5(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.case.switch',
 		types: types_seated === undefined ? [] : read(types_seated, carried, 1),
 		...(statementList_seated === undefined ? {} : { statementList: read(statementList_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const clause_import$135 = (
@@ -5445,13 +4955,11 @@ const clause_import$135 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import', carried);
 	const name_seated = route6(node);
 	const path_seated = route7(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.import',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(path_seated === undefined ? {} : { path: read(path_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const clause_import_alias$135 = (
@@ -5466,13 +4974,11 @@ const clause_import_alias$135 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.alias', carried);
 	const name_seated = route8(node);
 	const path_seated = route7(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.import.alias',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(path_seated === undefined ? {} : { path: read(path_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const clause_import_wildcard$135 = (
@@ -5490,12 +4996,10 @@ const clause_import_wildcard$135 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.wildcard', carried);
 	const path_seated = route9(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.import.wildcard',
 		...(path_seated === undefined ? {} : { path: read(path_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const comment_block$104 = (
@@ -5547,14 +5051,12 @@ const declaration$153 = (
 	const name_seated = route10(node);
 	const typeParameters_seated = route11(node);
 	const type_seated = route12(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_constant$140 = (
@@ -5569,13 +5071,11 @@ const declaration_constant$140 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant', carried);
 	const names_seated = route13(node);
 	const constSpecGroup_seated = route14(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.constant',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
 		...(constSpecGroup_seated === undefined ? {} : { constSpecGroup: read(constSpecGroup_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_constant_private$140 = (
@@ -5590,13 +5090,11 @@ const declaration_constant_private$140 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant.private', carried);
 	const names_seated = route13(node);
 	const constSpecGroup_seated = route14(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.constant.private',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
 		...(constSpecGroup_seated === undefined ? {} : { constSpecGroup: read(constSpecGroup_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_constant_public$140 = (
@@ -5611,13 +5109,11 @@ const declaration_constant_public$140 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant.public', carried);
 	const names_seated = route13(node);
 	const constSpecGroup_seated = route14(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.constant.public',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
 		...(constSpecGroup_seated === undefined ? {} : { constSpecGroup: read(constSpecGroup_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_function$144 = (
@@ -5635,7 +5131,6 @@ const declaration_function$144 = (
 	const parameters_seated = route17(node);
 	const returnType_seated = route18(node);
 	const body_seated = route19(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.function',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5644,7 +5139,6 @@ const declaration_function$144 = (
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_function_private$144 = (
@@ -5662,7 +5156,6 @@ const declaration_function_private$144 = (
 	const parameters_seated = route17(node);
 	const returnType_seated = route18(node);
 	const body_seated = route20(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.function.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5671,7 +5164,6 @@ const declaration_function_private$144 = (
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_function_public$144 = (
@@ -5689,7 +5181,6 @@ const declaration_function_public$144 = (
 	const parameters_seated = route17(node);
 	const returnType_seated = route18(node);
 	const body_seated = route20(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.function.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5698,7 +5189,6 @@ const declaration_function_public$144 = (
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_function_signature$144 = (
@@ -5715,7 +5205,6 @@ const declaration_function_signature$144 = (
 	const typeParameters_seated = route21(node);
 	const parameters_seated = route17(node);
 	const returnType_seated = route18(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.function.signature',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5723,7 +5212,6 @@ const declaration_function_signature$144 = (
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_member_field$166 = (
@@ -5740,7 +5228,6 @@ const declaration_member_field$166 = (
 	const type_seated = route23(node);
 	const fieldDeclarationArm_seated = route24(node);
 	const tag_seated = route25(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.member.field',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -5750,7 +5237,6 @@ const declaration_member_field$166 = (
 			: { fieldDeclarationArm: read(fieldDeclarationArm_seated, carried, 1) }),
 		...(tag_seated === undefined ? {} : { tag: read(tag_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_member_field_private$166 = (
@@ -5767,7 +5253,6 @@ const declaration_member_field_private$166 = (
 	const type_seated = route23(node);
 	const fieldDeclarationArm_seated = route24(node);
 	const tag_seated = route25(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.member.field.private',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -5777,7 +5262,6 @@ const declaration_member_field_private$166 = (
 			: { fieldDeclarationArm: read(fieldDeclarationArm_seated, carried, 1) }),
 		...(tag_seated === undefined ? {} : { tag: read(tag_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_member_field_public$166 = (
@@ -5794,7 +5278,6 @@ const declaration_member_field_public$166 = (
 	const type_seated = route23(node);
 	const fieldDeclarationArm_seated = route24(node);
 	const tag_seated = route25(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.member.field.public',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -5804,7 +5287,6 @@ const declaration_member_field_public$166 = (
 			: { fieldDeclarationArm: read(fieldDeclarationArm_seated, carried, 1) }),
 		...(tag_seated === undefined ? {} : { tag: read(tag_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_member_method$145 = (
@@ -5822,7 +5304,6 @@ const declaration_member_method$145 = (
 	const parameters_seated = route29(node);
 	const returnType_seated = route30(node);
 	const body_seated = route31(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.member.method',
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -5831,7 +5312,6 @@ const declaration_member_method$145 = (
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_member_method_private$145 = (
@@ -5849,7 +5329,6 @@ const declaration_member_method_private$145 = (
 	const parameters_seated = route29(node);
 	const returnType_seated = route30(node);
 	const body_seated = route31(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.member.method.private',
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -5858,7 +5337,6 @@ const declaration_member_method_private$145 = (
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_member_method_public$145 = (
@@ -5876,7 +5354,6 @@ const declaration_member_method_public$145 = (
 	const parameters_seated = route29(node);
 	const returnType_seated = route30(node);
 	const body_seated = route31(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.member.method.public',
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -5885,7 +5362,6 @@ const declaration_member_method_public$145 = (
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_member_method_signature$168 = (
@@ -5901,14 +5377,12 @@ const declaration_member_method_signature$168 = (
 	const name_seated = route32(node);
 	const parameters_seated = route33(node);
 	const returnType_seated = route34(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.member.method.signature',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_parameter$149 = (
@@ -5923,13 +5397,11 @@ const declaration_parameter$149 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.parameter', carried);
 	const names_seated = route35(node);
 	const type_seated = route36(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.parameter',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_parameter_variadic$150 = (
@@ -5944,13 +5416,11 @@ const declaration_parameter_variadic$150 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.parameter.variadic', carried);
 	const name_seated = route37(node);
 	const type_seated = route38(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.parameter.variadic',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_type_interface$153 = (
@@ -5966,14 +5436,12 @@ const declaration_type_interface$153 = (
 	const name_seated = route39(node);
 	const typeParameters_seated = route40(node);
 	const type_seated = route41(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.interface',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_type_struct$153 = (
@@ -5989,14 +5457,12 @@ const declaration_type_struct$153 = (
 	const name_seated = route39(node);
 	const typeParameters_seated = route40(node);
 	const type_seated = route42(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_type_struct_private$153 = (
@@ -6012,14 +5478,12 @@ const declaration_type_struct_private$153 = (
 	const name_seated = route39(node);
 	const typeParameters_seated = route40(node);
 	const type_seated = route43(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_type_struct_public$153 = (
@@ -6035,14 +5499,12 @@ const declaration_type_struct_public$153 = (
 	const name_seated = route39(node);
 	const typeParameters_seated = route40(node);
 	const type_seated = route43(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_type_type_alias$151 = (
@@ -6058,14 +5520,12 @@ const declaration_type_type_alias$151 = (
 	const name_seated = route44(node);
 	const typeParameters_seated = route45(node);
 	const type_seated = route46(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.type_alias',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_type_type_alias_private$151 = (
@@ -6081,14 +5541,12 @@ const declaration_type_type_alias_private$151 = (
 	const name_seated = route44(node);
 	const typeParameters_seated = route45(node);
 	const type_seated = route46(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.type_alias.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_type_type_alias_public$151 = (
@@ -6104,14 +5562,12 @@ const declaration_type_type_alias_public$151 = (
 	const name_seated = route44(node);
 	const typeParameters_seated = route45(node);
 	const type_seated = route46(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.type_alias.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_type_parameter$147 = (
@@ -6126,13 +5582,11 @@ const declaration_type_parameter$147 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type_parameter', carried);
 	const names_seated = route47(node);
 	const bounds_seated = route48(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type_parameter',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_variable$142 = (
@@ -6147,13 +5601,11 @@ const declaration_variable$142 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
 	const names_seated = route49(node);
 	const content_seated = route50(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.variable',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_variable$184 = (
@@ -6168,13 +5620,11 @@ const declaration_variable$184 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
 	const left_seated = route51(node);
 	const right_seated = route52(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.variable',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_variable_private$142 = (
@@ -6189,13 +5639,11 @@ const declaration_variable_private$142 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable.private', carried);
 	const names_seated = route49(node);
 	const content_seated = route50(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.variable.private',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const declaration_variable_public$142 = (
@@ -6210,13 +5658,11 @@ const declaration_variable_public$142 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable.public', carried);
 	const names_seated = route49(node);
 	const content_seated = route50(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.variable.public',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const element_pair$221 = (
@@ -6231,13 +5677,11 @@ const element_pair$221 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'element.pair', carried);
 	const key_seated = route53(node);
 	const value_seated = route54(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'element.pair',
 		...(key_seated === undefined ? {} : { key: read(key_seated, carried, 1) }),
 		...(value_seated === undefined ? {} : { value: read(value_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const element_spread$209 = (
@@ -6251,12 +5695,10 @@ const element_spread$209 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'element.spread', carried);
 	const expression_seated = route55(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'element.spread',
 		...(expression_seated === undefined ? {} : { expression: read(expression_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_assignment$183 = (
@@ -6272,14 +5714,12 @@ const expression_assignment$183 = (
 	const left_seated = route56(node);
 	const operator_seated = route57(node);
 	const right_seated = route58(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.assignment',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(operator_seated === undefined ? {} : { operator: read(operator_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_assignment_compound_add$183 = (
@@ -6298,13 +5738,11 @@ const expression_assignment_compound_add$183 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.add', carried);
 	const left_seated = route56(node);
 	const right_seated = route58(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.assignment.compound.add',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_assignment_compound_bitwise_and$183 = (
@@ -6324,13 +5762,11 @@ const expression_assignment_compound_bitwise_and$183 = (
 		return spelledText(node, own, mode, false, 'expression.assignment.compound.bitwise_and', carried);
 	const left_seated = route56(node);
 	const right_seated = route58(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.assignment.compound.bitwise_and',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_assignment_compound_bitwise_or$183 = (
@@ -6350,13 +5786,11 @@ const expression_assignment_compound_bitwise_or$183 = (
 		return spelledText(node, own, mode, false, 'expression.assignment.compound.bitwise_or', carried);
 	const left_seated = route56(node);
 	const right_seated = route58(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.assignment.compound.bitwise_or',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_assignment_compound_bitwise_xor$183 = (
@@ -6376,13 +5810,11 @@ const expression_assignment_compound_bitwise_xor$183 = (
 		return spelledText(node, own, mode, false, 'expression.assignment.compound.bitwise_xor', carried);
 	const left_seated = route56(node);
 	const right_seated = route58(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.assignment.compound.bitwise_xor',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_assignment_compound_divide$183 = (
@@ -6401,13 +5833,11 @@ const expression_assignment_compound_divide$183 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.divide', carried);
 	const left_seated = route56(node);
 	const right_seated = route58(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.assignment.compound.divide',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_assignment_compound_modulo$183 = (
@@ -6426,13 +5856,11 @@ const expression_assignment_compound_modulo$183 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.modulo', carried);
 	const left_seated = route56(node);
 	const right_seated = route58(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.assignment.compound.modulo',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_assignment_compound_multiply$183 = (
@@ -6451,13 +5879,11 @@ const expression_assignment_compound_multiply$183 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.multiply', carried);
 	const left_seated = route56(node);
 	const right_seated = route58(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.assignment.compound.multiply',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_assignment_compound_shift_left$183 = (
@@ -6477,13 +5903,11 @@ const expression_assignment_compound_shift_left$183 = (
 		return spelledText(node, own, mode, false, 'expression.assignment.compound.shift_left', carried);
 	const left_seated = route56(node);
 	const right_seated = route58(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.assignment.compound.shift_left',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_assignment_compound_shift_right$183 = (
@@ -6503,13 +5927,11 @@ const expression_assignment_compound_shift_right$183 = (
 		return spelledText(node, own, mode, false, 'expression.assignment.compound.shift_right', carried);
 	const left_seated = route56(node);
 	const right_seated = route58(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.assignment.compound.shift_right',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_assignment_compound_subtract$183 = (
@@ -6528,13 +5950,11 @@ const expression_assignment_compound_subtract$183 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.subtract', carried);
 	const left_seated = route56(node);
 	const right_seated = route58(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.assignment.compound.subtract',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary$224 = (
@@ -6550,14 +5970,12 @@ const expression_binary$224 = (
 	const left_seated = route59(node);
 	const operator_seated = route60(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(operator_seated === undefined ? {} : { operator: read(operator_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_arithmetic_add$224 = (
@@ -6576,13 +5994,11 @@ const expression_binary_arithmetic_add$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.add', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.arithmetic.add',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_arithmetic_divide$224 = (
@@ -6601,13 +6017,11 @@ const expression_binary_arithmetic_divide$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.divide', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.arithmetic.divide',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_arithmetic_modulo$224 = (
@@ -6626,13 +6040,11 @@ const expression_binary_arithmetic_modulo$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.modulo', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.arithmetic.modulo',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_arithmetic_multiply$224 = (
@@ -6651,13 +6063,11 @@ const expression_binary_arithmetic_multiply$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.multiply', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.arithmetic.multiply',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_arithmetic_subtract$224 = (
@@ -6676,13 +6086,11 @@ const expression_binary_arithmetic_subtract$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.subtract', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.arithmetic.subtract',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_bitwise_and$224 = (
@@ -6701,13 +6109,11 @@ const expression_binary_bitwise_and$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.bitwise.and', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.bitwise.and',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_bitwise_or$224 = (
@@ -6726,13 +6132,11 @@ const expression_binary_bitwise_or$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.bitwise.or', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.bitwise.or',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_bitwise_xor$224 = (
@@ -6751,13 +6155,11 @@ const expression_binary_bitwise_xor$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.bitwise.xor', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.bitwise.xor',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_comparison_equal$224 = (
@@ -6776,13 +6178,11 @@ const expression_binary_comparison_equal$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.comparison.equal', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.comparison.equal',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_comparison_greater$224 = (
@@ -6801,13 +6201,11 @@ const expression_binary_comparison_greater$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.comparison.greater', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.comparison.greater',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_comparison_greater_equal$224 = (
@@ -6827,13 +6225,11 @@ const expression_binary_comparison_greater_equal$224 = (
 		return spelledText(node, own, mode, false, 'expression.binary.comparison.greater_equal', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.comparison.greater_equal',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_comparison_less$224 = (
@@ -6852,13 +6248,11 @@ const expression_binary_comparison_less$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.comparison.less', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.comparison.less',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_comparison_less_equal$224 = (
@@ -6877,13 +6271,11 @@ const expression_binary_comparison_less_equal$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.comparison.less_equal', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.comparison.less_equal',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_comparison_not_equal$224 = (
@@ -6902,13 +6294,11 @@ const expression_binary_comparison_not_equal$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.comparison.not_equal', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.comparison.not_equal',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_logical_and$224 = (
@@ -6927,13 +6317,11 @@ const expression_binary_logical_and$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.logical.and', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.logical.and',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_logical_or$224 = (
@@ -6952,13 +6340,11 @@ const expression_binary_logical_or$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.logical.or', carried);
 	const left_seated = route59(node);
 	const right_seated = route61(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.logical.or',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_shift_left$224 = (
@@ -6977,13 +6363,11 @@ const expression_binary_shift_left$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.shift.left', carried);
 	const left_seated = route62(node);
 	const right_seated = route63(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.shift.left',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_binary_shift_right$224 = (
@@ -7002,13 +6386,11 @@ const expression_binary_shift_right$224 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.shift.right', carried);
 	const left_seated = route62(node);
 	const right_seated = route63(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.binary.shift.right',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_call$208 = (
@@ -7022,12 +6404,10 @@ const expression_call$208 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call', carried);
 	const content_seated = route64(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.call',
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_cast$215 = (
@@ -7042,13 +6422,11 @@ const expression_cast$215 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.cast', carried);
 	const operand_seated = route65(node);
 	const type_seated = route66(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.cast',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) }),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_cast_conversion$216 = (
@@ -7064,14 +6442,12 @@ const expression_cast_conversion$216 = (
 	const type_seated = route67(node);
 	const operand_seated = route68(node);
 	const trailingComma_seated = route69(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.cast.conversion',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) }),
 		...(trailingComma_seated === undefined ? {} : { trailingComma: read(trailingComma_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_collection_list$218 = (
@@ -7086,13 +6462,11 @@ const expression_collection_list$218 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.collection.list', carried);
 	const type_seated = route70(node);
 	const body_seated = route71(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.collection.list',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_collection_map$218 = (
@@ -7107,13 +6481,11 @@ const expression_collection_map$218 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.collection.map', carried);
 	const type_seated = route72(node);
 	const body_seated = route71(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.collection.map',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_collection_struct$218 = (
@@ -7128,13 +6500,11 @@ const expression_collection_struct$218 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.collection.struct', carried);
 	const type_seated = route73(node);
 	const body_seated = route71(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.collection.struct',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_function$222 = (
@@ -7150,14 +6520,12 @@ const expression_function$222 = (
 	const parameters_seated = route74(node);
 	const returnType_seated = route75(node);
 	const body_seated = route76(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.function',
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_instantiation$217 = (
@@ -7172,13 +6540,11 @@ const expression_instantiation$217 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.instantiation', carried);
 	const type_seated = route77(node);
 	const types_seated = route78(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.instantiation',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
 		...(types_seated === undefined ? {} : { types: read(types_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_member$212 = (
@@ -7193,13 +6559,11 @@ const expression_member$212 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.member', carried);
 	const operand_seated = route79(node);
 	const field_seated = route80(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.member',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) }),
 		...(field_seated === undefined ? {} : { field: read(field_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_parenthesized$207 = (
@@ -7213,12 +6577,10 @@ const expression_parenthesized$207 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.parenthesized', carried);
 	const expression_seated = route81(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.parenthesized',
 		...(expression_seated === undefined ? {} : { expression: read(expression_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_reference$223 = (
@@ -7236,12 +6598,10 @@ const expression_reference$223 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.reference', carried);
 	const operand_seated = route82(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.reference',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_slice$214 = (
@@ -7258,7 +6618,6 @@ const expression_slice$214 = (
 	const start_seated = route84(node);
 	const end_seated = route85(node);
 	const capacity_seated = route86(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.slice',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) }),
@@ -7266,7 +6625,6 @@ const expression_slice$214 = (
 		...(end_seated === undefined ? {} : { end: read(end_seated, carried, 1) }),
 		...(capacity_seated === undefined ? {} : { capacity: read(capacity_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_subscript$213 = (
@@ -7281,13 +6639,11 @@ const expression_subscript$213 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.subscript', carried);
 	const operand_seated = route87(node);
 	const index_seated = route88(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.subscript',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) }),
 		...(index_seated === undefined ? {} : { index: read(index_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_unary$223 = (
@@ -7302,13 +6658,11 @@ const expression_unary$223 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary', carried);
 	const operator_seated = route89(node);
 	const operand_seated = route82(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.unary',
 		...(operator_seated === undefined ? {} : { operator: read(operator_seated, carried, 1) }),
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_unary_bitwise_not$223 = (
@@ -7326,12 +6680,10 @@ const expression_unary_bitwise_not$223 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.bitwise_not', carried);
 	const operand_seated = route82(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.unary.bitwise_not',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_unary_deref$223 = (
@@ -7349,12 +6701,10 @@ const expression_unary_deref$223 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.deref', carried);
 	const operand_seated = route82(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.unary.deref',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_unary_negation$223 = (
@@ -7372,12 +6722,10 @@ const expression_unary_negation$223 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.negation', carried);
 	const operand_seated = route82(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.unary.negation',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_unary_not$223 = (
@@ -7395,12 +6743,10 @@ const expression_unary_not$223 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.not', carried);
 	const operand_seated = route82(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.unary.not',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_unary_plus$223 = (
@@ -7418,12 +6764,10 @@ const expression_unary_plus$223 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.plus', carried);
 	const operand_seated = route82(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.unary.plus',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_update_decrement$182 = (
@@ -7437,12 +6781,10 @@ const expression_update_decrement$182 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.update.decrement', carried);
 	const expression_seated = route90(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.update.decrement',
 		...(expression_seated === undefined ? {} : { expression: read(expression_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const expression_update_increment$181 = (
@@ -7456,12 +6798,10 @@ const expression_update_increment$181 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.update.increment', carried);
 	const expression_seated = route91(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.update.increment',
 		...(expression_seated === undefined ? {} : { expression: read(expression_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const file$132 = (
@@ -7476,7 +6816,6 @@ const file$132 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'file', carried);
 	const elements_seated = route92(node);
 	const topLevelDeclaration_seated = route93(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'file',
 		elements: elements_seated === undefined ? [] : read(elements_seated, carried, 1),
@@ -7484,7 +6823,6 @@ const file$132 = (
 			? {}
 			: { topLevelDeclaration: read(topLevelDeclaration_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const identifier$1 = (
@@ -7511,13 +6849,11 @@ const identifier_qualified$225 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier.qualified', carried);
 	const package_seated = route94(node);
 	const name_seated = route95(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'identifier.qualified',
 		...(package_seated === undefined ? {} : { package: read(package_seated, carried, 1) }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const literal_boolean_false$72 = (
@@ -7551,12 +6887,10 @@ const literal_character$118 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.character', carried);
 	const content_seated = route96(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'literal.character',
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 2) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const literal_character$122 = (
@@ -7570,12 +6904,10 @@ const literal_character$122 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.character', carried);
 	const content_seated = route97(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'literal.character',
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 2) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const literal_character$123 = (
@@ -7589,12 +6921,10 @@ const literal_character$123 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.character', carried);
 	const content_seated = route98(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'literal.character',
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 2) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const literal_character$119 = (
@@ -7608,12 +6938,10 @@ const literal_character$119 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.character', carried);
 	const content_seated = route99(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'literal.character',
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 2) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const literal_character$121 = (
@@ -7627,12 +6955,10 @@ const literal_character$121 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.character', carried);
 	const content_seated = route100(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'literal.character',
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 2) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const literal_character$120 = (
@@ -7646,12 +6972,10 @@ const literal_character$120 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.character', carried);
 	const content_seated = route101(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'literal.character',
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 2) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const literal_null$70 = (
@@ -7993,12 +7317,10 @@ const literal_string$227 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.string', carried);
 	const elements_seated = route102(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'literal.string',
 		elements: elements_seated === undefined ? [] : read(elements_seated, carried, 1)
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const literal_string_escape$76 = (
@@ -8102,14 +7424,12 @@ const literal_string_multiline$226 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.string.multiline', carried);
 	const rawStringLiteralContent_seated = route103(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'literal.string.multiline',
 		...(rawStringLiteralContent_seated === undefined
 			? {}
 			: { rawStringLiteralContent: read(rawStringLiteralContent_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const literal_string_raw$226 = (
@@ -8178,12 +7498,10 @@ const statement_block$173 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.block', carried);
 	const statementList_seated = route104(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.block',
 		...(statementList_seated === undefined ? {} : { statementList: read(statementList_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const statement_break$188 = (
@@ -8197,12 +7515,10 @@ const statement_break$188 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.break', carried);
 	const label_seated = route105(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.break',
 		...(label_seated === undefined ? {} : { label: read(label_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const statement_continue$189 = (
@@ -8216,12 +7532,10 @@ const statement_continue$189 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.continue', carried);
 	const label_seated = route106(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.continue',
 		...(label_seated === undefined ? {} : { label: read(label_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const statement_empty$176 = (
@@ -8251,7 +7565,6 @@ const statement_if$194 = (
 	const condition_seated = route108(node);
 	const consequence_seated = route109(node);
 	const alternative_seated = route110(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.if',
 		...(initializer_seated === undefined ? {} : { initializer: read(initializer_seated, carried, 1) }),
@@ -8259,7 +7572,6 @@ const statement_if$194 = (
 		...(consequence_seated === undefined ? {} : { consequence: read(consequence_seated, carried, 1) }),
 		alternative: alternative_seated === undefined ? [] : read(alternative_seated, carried, 1)
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const statement_import$134 = (
@@ -8273,12 +7585,10 @@ const statement_import$134 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.import', carried);
 	const content_seated = route111(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.import',
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const statement_labeled$185 = (
@@ -8293,13 +7603,11 @@ const statement_labeled$185 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.labeled', carried);
 	const label_seated = route112(node);
 	const statement_seated = route113(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.labeled',
 		...(label_seated === undefined ? {} : { label: read(label_seated, carried, 1) }),
 		...(statement_seated === undefined ? {} : { statement: read(statement_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const statement_loop$195 = (
@@ -8314,13 +7622,11 @@ const statement_loop$195 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.loop', carried);
 	const content_seated = route114(node);
 	const body_seated = route115(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.loop',
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const statement_loop_counted$195 = (
@@ -8335,13 +7641,11 @@ const statement_loop_counted$195 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.loop.counted', carried);
 	const content_seated = route116(node);
 	const body_seated = route115(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.loop.counted',
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const statement_loop_for_each$195 = (
@@ -8356,13 +7660,11 @@ const statement_loop_for_each$195 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.loop.for_each', carried);
 	const content_seated = route117(node);
 	const body_seated = route115(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.loop.for_each',
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const statement_return$191 = (
@@ -8376,12 +7678,10 @@ const statement_return$191 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.return', carried);
 	const expressionList_seated = route118(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.return',
 		...(expressionList_seated === undefined ? {} : { expressionList: read(expressionList_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const statement_switch$198 = (
@@ -8397,14 +7697,12 @@ const statement_switch$198 = (
 	const initializer_seated = route119(node);
 	const value_seated = route120(node);
 	const elements_seated = route121(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.switch',
 		...(initializer_seated === undefined ? {} : { initializer: read(initializer_seated, carried, 1) }),
 		...(value_seated === undefined ? {} : { value: read(value_seated, carried, 1) }),
 		elements: elements_seated === undefined ? [] : read(elements_seated, carried, 1)
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const statement_switch$201 = (
@@ -8421,7 +7719,6 @@ const statement_switch$201 = (
 	const alias_seated = route123(node);
 	const value_seated = route124(node);
 	const elements_seated = route125(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'statement.switch',
 		...(initializer_seated === undefined ? {} : { initializer: read(initializer_seated, carried, 1) }),
@@ -8429,7 +7726,6 @@ const statement_switch$201 = (
 		...(value_seated === undefined ? {} : { value: read(value_seated, carried, 1) }),
 		elements: elements_seated === undefined ? [] : read(elements_seated, carried, 1)
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const type_array$162 = (
@@ -8443,12 +7739,10 @@ const type_array$162 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.array', carried);
 	const element_seated = route126(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'type.array',
 		...(element_seated === undefined ? {} : { element: read(element_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const type_array$161 = (
@@ -8462,12 +7756,10 @@ const type_array$161 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.array', carried);
 	const element_seated = route127(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'type.array',
 		...(element_seated === undefined ? {} : { element: read(element_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const type_array$160 = (
@@ -8482,13 +7774,11 @@ const type_array$160 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.array', carried);
 	const length_seated = route128(node);
 	const element_seated = route129(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'type.array',
 		...(length_seated === undefined ? {} : { length: read(length_seated, carried, 1) }),
 		...(element_seated === undefined ? {} : { element: read(element_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const type_function$172 = (
@@ -8503,13 +7793,11 @@ const type_function$172 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.function', carried);
 	const parameters_seated = route130(node);
 	const result_seated = route131(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'type.function',
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(result_seated === undefined ? {} : { result: read(result_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const type_generic$157 = (
@@ -8524,13 +7812,11 @@ const type_generic$157 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.generic', carried);
 	const type_seated = route132(node);
 	const typeArguments_seated = route133(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'type.generic',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
 		typeArguments: typeArguments_seated === undefined ? [] : read(typeArguments_seated, carried, 1)
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const type_object$163 = (
@@ -8544,14 +7830,12 @@ const type_object$163 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.object', carried);
 	const fieldDeclarationList_seated = route134(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'type.object',
 		...(fieldDeclarationList_seated === undefined
 			? {}
 			: { fieldDeclarationList: read(fieldDeclarationList_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const type_parenthesized$155 = (
@@ -8565,12 +7849,10 @@ const type_parenthesized$155 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.parenthesized', carried);
 	const type_seated = route135(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'type.parenthesized',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const type_pointer$268 = (
@@ -8584,12 +7866,10 @@ const type_pointer$268 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.pointer', carried);
 	const type_seated = route136(node);
-	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'type.pointer',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const type_pointer$159 = (
@@ -8608,12 +7888,12 @@ const type_pointer$159 = (
 	const type_f0 =
 		type_c0 !== undefined &&
 		(Array.isArray(type_c0) ||
-			(typeof type_c0 === 'number' ? true : isNode(type_c0) && kinds10(type_c0.$type)) ||
+			(typeof type_c0 === 'number' ? true : isNode(type_c0) && kinds0(type_c0.$type)) ||
 			(typeof type_c0 === 'number' ? true : isNode(type_c0) && type_c0.$type === 259) ||
-			(typeof type_c0 === 'number' ? true : isNode(type_c0) && kinds11(type_c0.$type)) ||
-			(typeof type_c0 === 'number' ? true : isNode(type_c0) && kinds12(type_c0.$type)) ||
-			(typeof type_c0 === 'number' ? true : isNode(type_c0) && kinds13(type_c0.$type)) ||
-			(typeof type_c0 === 'number' ? true : isNode(type_c0) && kinds14(type_c0.$type)) ||
+			(typeof type_c0 === 'number' ? true : isNode(type_c0) && kinds1(type_c0.$type)) ||
+			(typeof type_c0 === 'number' ? true : isNode(type_c0) && kinds2(type_c0.$type)) ||
+			(typeof type_c0 === 'number' ? true : isNode(type_c0) && kinds3(type_c0.$type)) ||
+			(typeof type_c0 === 'number' ? true : isNode(type_c0) && kinds4(type_c0.$type)) ||
 			(isNode(type_c0) &&
 				(((fit0: any, fit0_at: any) =>
 					(fit0 !== undefined &&
@@ -8632,18 +7912,18 @@ const type_pointer$159 = (
 						(fit1 !== undefined &&
 							fit1 !== null &&
 							(Array.isArray(fit1) ||
+								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds1(fit1.$type)) ||
+								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds6(fit1.$type)) ||
+								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds7(fit1.$type)) ||
+								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds2(fit1.$type)) ||
+								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds6(fit1.$type)) ||
+								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds8(fit1.$type)) ||
+								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds3(fit1.$type)) ||
+								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds7(fit1.$type)) ||
+								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds8(fit1.$type)) ||
+								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds9(fit1.$type)) ||
+								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds10(fit1.$type)) ||
 								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds11(fit1.$type)) ||
-								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds16(fit1.$type)) ||
-								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds17(fit1.$type)) ||
-								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds12(fit1.$type)) ||
-								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds16(fit1.$type)) ||
-								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds18(fit1.$type)) ||
-								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds13(fit1.$type)) ||
-								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds17(fit1.$type)) ||
-								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds18(fit1.$type)) ||
-								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds19(fit1.$type)) ||
-								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds20(fit1.$type)) ||
-								(typeof fit1 === 'number' ? true : isNode(fit1) && kinds21(fit1.$type)) ||
 								(isNode(fit1) &&
 									(((fit2: any, fit2_at: any) =>
 										(fit2 !== undefined &&
@@ -8669,24 +7949,24 @@ const type_pointer$159 = (
 											(fit3 !== undefined &&
 												fit3 !== null &&
 												(Array.isArray(fit3) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds16(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds22(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds17(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds22(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds16(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds22(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds18(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds22(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds17(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds22(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds18(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds22(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds23(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds24(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds23(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds25(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds24(fit3.$type)) ||
-													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds25(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds6(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds12(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds7(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds12(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds6(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds12(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds8(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds12(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds7(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds12(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds8(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds12(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds13(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds14(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds13(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds15(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds14(fit3.$type)) ||
+													(typeof fit3 === 'number' ? true : isNode(fit3) && kinds15(fit3.$type)) ||
 													(isNode(fit3) &&
 														(((fit4: any, fit4_at: any) =>
 															(fit4 !== undefined &&
@@ -8718,18 +7998,18 @@ const type_pointer$159 = (
 																(fit5 !== undefined &&
 																	fit5 !== null &&
 																	(Array.isArray(fit5) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds22(fit5.$type)) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds22(fit5.$type)) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds22(fit5.$type)) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds22(fit5.$type)) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds22(fit5.$type)) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds22(fit5.$type)) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds26(fit5.$type)) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds26(fit5.$type)) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds26(fit5.$type)) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds26(fit5.$type)) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds26(fit5.$type)) ||
-																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds26(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds12(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds12(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds12(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds12(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds12(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds12(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds16(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds16(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds16(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds16(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds16(fit5.$type)) ||
+																		(typeof fit5 === 'number' ? true : isNode(fit5) && kinds16(fit5.$type)) ||
 																		(isNode(fit5) &&
 																			(((fit6: any, fit6_at: any) =>
 																				(fit6 !== undefined &&
@@ -8755,12 +8035,12 @@ const type_pointer$159 = (
 																					(fit7 !== undefined &&
 																						fit7 !== null &&
 																						(Array.isArray(fit7) ||
-																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds26(fit7.$type)) ||
-																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds26(fit7.$type)) ||
-																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds26(fit7.$type)) ||
-																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds26(fit7.$type)) ||
-																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds26(fit7.$type)) ||
-																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds26(fit7.$type)) ||
+																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds16(fit7.$type)) ||
+																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds16(fit7.$type)) ||
+																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds16(fit7.$type)) ||
+																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds16(fit7.$type)) ||
+																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds16(fit7.$type)) ||
+																							(typeof fit7 === 'number' ? true : isNode(fit7) && kinds16(fit7.$type)) ||
 																							(isNode(fit7) &&
 																								((fit8: any, fit8_at: any) =>
 																									(fit8 !== undefined &&
@@ -8788,11 +8068,11 @@ const type_pointer$159 = (
 																									read_interfaceTypeGroup(fit7),
 																									fit7
 																								)))) ||
-																					(!(fit7 !== undefined && fit7 !== null) && kinds27(fit7_at.$type)))(
+																					(!(fit7 !== undefined && fit7 !== null) && kinds17(fit7_at.$type)))(
 																					read_type(fit5),
 																					fit5
 																				))))) ||
-																(!(fit5 !== undefined && fit5 !== null) && kinds15(fit5_at.$type)))(
+																(!(fit5 !== undefined && fit5 !== null) && kinds5(fit5_at.$type)))(
 																read_value(fit3),
 																fit3
 															) ||
@@ -8800,18 +8080,18 @@ const type_pointer$159 = (
 																(fit9 !== undefined &&
 																	fit9 !== null &&
 																	(Array.isArray(fit9) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds26(fit9.$type)) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds23(fit9.$type)) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds26(fit9.$type)) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds24(fit9.$type)) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds26(fit9.$type)) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds23(fit9.$type)) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds26(fit9.$type)) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds25(fit9.$type)) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds26(fit9.$type)) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds24(fit9.$type)) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds26(fit9.$type)) ||
-																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds25(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds16(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds13(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds16(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds14(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds16(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds13(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds16(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds15(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds16(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds14(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds16(fit9.$type)) ||
+																		(typeof fit9 === 'number' ? true : isNode(fit9) && kinds15(fit9.$type)) ||
 																		(isNode(fit9) &&
 																			(((fit10: any, fit10_at: any) =>
 																				(fit10 !== undefined &&
@@ -8841,22 +8121,22 @@ const type_pointer$159 = (
 																						(Array.isArray(fit11) ||
 																							(typeof fit11 === 'number'
 																								? true
-																								: isNode(fit11) && kinds26(fit11.$type)) ||
+																								: isNode(fit11) && kinds16(fit11.$type)) ||
 																							(typeof fit11 === 'number'
 																								? true
-																								: isNode(fit11) && kinds26(fit11.$type)) ||
+																								: isNode(fit11) && kinds16(fit11.$type)) ||
 																							(typeof fit11 === 'number'
 																								? true
-																								: isNode(fit11) && kinds26(fit11.$type)) ||
+																								: isNode(fit11) && kinds16(fit11.$type)) ||
 																							(typeof fit11 === 'number'
 																								? true
-																								: isNode(fit11) && kinds26(fit11.$type)) ||
+																								: isNode(fit11) && kinds16(fit11.$type)) ||
 																							(typeof fit11 === 'number'
 																								? true
-																								: isNode(fit11) && kinds26(fit11.$type)) ||
+																								: isNode(fit11) && kinds16(fit11.$type)) ||
 																							(typeof fit11 === 'number'
 																								? true
-																								: isNode(fit11) && kinds26(fit11.$type)) ||
+																								: isNode(fit11) && kinds16(fit11.$type)) ||
 																							(isNode(fit11) &&
 																								((fit12: any, fit12_at: any) =>
 																									(fit12 !== undefined &&
@@ -8884,28 +8164,28 @@ const type_pointer$159 = (
 																									read_interfaceTypeGroup(fit11),
 																									fit11
 																								)))) ||
-																					(!(fit11 !== undefined && fit11 !== null) && kinds15(fit11_at.$type)))(
+																					(!(fit11 !== undefined && fit11 !== null) && kinds5(fit11_at.$type)))(
 																					read_value(fit9),
 																					fit9
 																				))))) ||
-																(!(fit9 !== undefined && fit9 !== null) && kinds27(fit9_at.$type)))(
+																(!(fit9 !== undefined && fit9 !== null) && kinds17(fit9_at.$type)))(
 																read_type(fit3),
 																fit3
 															))))) ||
-											(!(fit3 !== undefined && fit3 !== null) && kinds15(fit3_at.$type)))(read_value(fit1), fit1) ||
+											(!(fit3 !== undefined && fit3 !== null) && kinds5(fit3_at.$type)))(read_value(fit1), fit1) ||
 										((fit13: any, fit13_at: any) =>
 											(fit13 !== undefined &&
 												fit13 !== null &&
 												(Array.isArray(fit13) ||
-													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds23(fit13.$type)) ||
-													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds24(fit13.$type)) ||
-													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds19(fit13.$type)) ||
-													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds23(fit13.$type)) ||
-													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds25(fit13.$type)) ||
-													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds20(fit13.$type)) ||
-													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds24(fit13.$type)) ||
-													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds25(fit13.$type)) ||
-													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds21(fit13.$type)) ||
+													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds13(fit13.$type)) ||
+													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds14(fit13.$type)) ||
+													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds9(fit13.$type)) ||
+													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds13(fit13.$type)) ||
+													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds15(fit13.$type)) ||
+													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds10(fit13.$type)) ||
+													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds14(fit13.$type)) ||
+													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds15(fit13.$type)) ||
+													(typeof fit13 === 'number' ? true : isNode(fit13) && kinds11(fit13.$type)) ||
 													(isNode(fit13) &&
 														(((fit14: any, fit14_at: any) =>
 															(fit14 !== undefined &&
@@ -8928,18 +8208,18 @@ const type_pointer$159 = (
 																(fit15 !== undefined &&
 																	fit15 !== null &&
 																	(Array.isArray(fit15) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds26(fit15.$type)) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds26(fit15.$type)) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds23(fit15.$type)) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds24(fit15.$type)) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds26(fit15.$type)) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds26(fit15.$type)) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds23(fit15.$type)) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds25(fit15.$type)) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds26(fit15.$type)) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds26(fit15.$type)) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds24(fit15.$type)) ||
-																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds25(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds16(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds16(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds13(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds14(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds16(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds16(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds13(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds15(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds16(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds16(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds14(fit15.$type)) ||
+																		(typeof fit15 === 'number' ? true : isNode(fit15) && kinds15(fit15.$type)) ||
 																		(isNode(fit15) &&
 																			(((fit16: any, fit16_at: any) =>
 																				(fit16 !== undefined &&
@@ -8969,22 +8249,22 @@ const type_pointer$159 = (
 																						(Array.isArray(fit17) ||
 																							(typeof fit17 === 'number'
 																								? true
-																								: isNode(fit17) && kinds26(fit17.$type)) ||
+																								: isNode(fit17) && kinds16(fit17.$type)) ||
 																							(typeof fit17 === 'number'
 																								? true
-																								: isNode(fit17) && kinds26(fit17.$type)) ||
+																								: isNode(fit17) && kinds16(fit17.$type)) ||
 																							(typeof fit17 === 'number'
 																								? true
-																								: isNode(fit17) && kinds26(fit17.$type)) ||
+																								: isNode(fit17) && kinds16(fit17.$type)) ||
 																							(typeof fit17 === 'number'
 																								? true
-																								: isNode(fit17) && kinds26(fit17.$type)) ||
+																								: isNode(fit17) && kinds16(fit17.$type)) ||
 																							(typeof fit17 === 'number'
 																								? true
-																								: isNode(fit17) && kinds26(fit17.$type)) ||
+																								: isNode(fit17) && kinds16(fit17.$type)) ||
 																							(typeof fit17 === 'number'
 																								? true
-																								: isNode(fit17) && kinds26(fit17.$type)) ||
+																								: isNode(fit17) && kinds16(fit17.$type)) ||
 																							(isNode(fit17) &&
 																								((fit18: any, fit18_at: any) =>
 																									(fit18 !== undefined &&
@@ -9012,27 +8292,27 @@ const type_pointer$159 = (
 																									read_interfaceTypeGroup(fit17),
 																									fit17
 																								)))) ||
-																					(!(fit17 !== undefined && fit17 !== null) && kinds15(fit17_at.$type)))(
+																					(!(fit17 !== undefined && fit17 !== null) && kinds5(fit17_at.$type)))(
 																					read_value(fit15),
 																					fit15
 																				))))) ||
-																(!(fit15 !== undefined && fit15 !== null) && kinds15(fit15_at.$type)))(
+																(!(fit15 !== undefined && fit15 !== null) && kinds5(fit15_at.$type)))(
 																read_value(fit13),
 																fit13
 															))))) ||
-											(!(fit13 !== undefined && fit13 !== null) && kinds27(fit13_at.$type)))(
+											(!(fit13 !== undefined && fit13 !== null) && kinds17(fit13_at.$type)))(
 											read_type(fit1),
 											fit1
 										))))) ||
-						(!(fit1 !== undefined && fit1 !== null) && kinds15(fit1_at.$type)))(read_value(type_c0), type_c0) ||
+						(!(fit1 !== undefined && fit1 !== null) && kinds5(fit1_at.$type)))(read_value(type_c0), type_c0) ||
 					((fit19: any, fit19_at: any) =>
 						(fit19 !== undefined &&
 							fit19 !== null &&
 							(Array.isArray(fit19) ||
-								(typeof fit19 === 'number' ? true : isNode(fit19) && kinds19(fit19.$type)) ||
-								(typeof fit19 === 'number' ? true : isNode(fit19) && kinds20(fit19.$type)) ||
-								(typeof fit19 === 'number' ? true : isNode(fit19) && kinds21(fit19.$type)) ||
-								(typeof fit19 === 'number' ? true : isNode(fit19) && kinds14(fit19.$type)) ||
+								(typeof fit19 === 'number' ? true : isNode(fit19) && kinds9(fit19.$type)) ||
+								(typeof fit19 === 'number' ? true : isNode(fit19) && kinds10(fit19.$type)) ||
+								(typeof fit19 === 'number' ? true : isNode(fit19) && kinds11(fit19.$type)) ||
+								(typeof fit19 === 'number' ? true : isNode(fit19) && kinds4(fit19.$type)) ||
 								(isNode(fit19) &&
 									(((fit20: any, fit20_at: any) =>
 										(fit20 !== undefined &&
@@ -9050,15 +8330,15 @@ const type_pointer$159 = (
 											(fit21 !== undefined &&
 												fit21 !== null &&
 												(Array.isArray(fit21) ||
-													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds23(fit21.$type)) ||
-													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds24(fit21.$type)) ||
-													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds23(fit21.$type)) ||
-													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds25(fit21.$type)) ||
-													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds24(fit21.$type)) ||
-													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds25(fit21.$type)) ||
-													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds19(fit21.$type)) ||
-													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds20(fit21.$type)) ||
-													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds21(fit21.$type)) ||
+													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds13(fit21.$type)) ||
+													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds14(fit21.$type)) ||
+													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds13(fit21.$type)) ||
+													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds15(fit21.$type)) ||
+													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds14(fit21.$type)) ||
+													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds15(fit21.$type)) ||
+													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds9(fit21.$type)) ||
+													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds10(fit21.$type)) ||
+													(typeof fit21 === 'number' ? true : isNode(fit21) && kinds11(fit21.$type)) ||
 													(isNode(fit21) &&
 														(((fit22: any, fit22_at: any) =>
 															(fit22 !== undefined &&
@@ -9081,18 +8361,18 @@ const type_pointer$159 = (
 																(fit23 !== undefined &&
 																	fit23 !== null &&
 																	(Array.isArray(fit23) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds26(fit23.$type)) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds26(fit23.$type)) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds26(fit23.$type)) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds26(fit23.$type)) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds26(fit23.$type)) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds26(fit23.$type)) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds23(fit23.$type)) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds24(fit23.$type)) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds23(fit23.$type)) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds25(fit23.$type)) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds24(fit23.$type)) ||
-																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds25(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds16(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds16(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds16(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds16(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds16(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds16(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds13(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds14(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds13(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds15(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds14(fit23.$type)) ||
+																		(typeof fit23 === 'number' ? true : isNode(fit23) && kinds15(fit23.$type)) ||
 																		(isNode(fit23) &&
 																			(((fit24: any, fit24_at: any) =>
 																				(fit24 !== undefined &&
@@ -9122,22 +8402,22 @@ const type_pointer$159 = (
 																						(Array.isArray(fit25) ||
 																							(typeof fit25 === 'number'
 																								? true
-																								: isNode(fit25) && kinds26(fit25.$type)) ||
+																								: isNode(fit25) && kinds16(fit25.$type)) ||
 																							(typeof fit25 === 'number'
 																								? true
-																								: isNode(fit25) && kinds26(fit25.$type)) ||
+																								: isNode(fit25) && kinds16(fit25.$type)) ||
 																							(typeof fit25 === 'number'
 																								? true
-																								: isNode(fit25) && kinds26(fit25.$type)) ||
+																								: isNode(fit25) && kinds16(fit25.$type)) ||
 																							(typeof fit25 === 'number'
 																								? true
-																								: isNode(fit25) && kinds26(fit25.$type)) ||
+																								: isNode(fit25) && kinds16(fit25.$type)) ||
 																							(typeof fit25 === 'number'
 																								? true
-																								: isNode(fit25) && kinds26(fit25.$type)) ||
+																								: isNode(fit25) && kinds16(fit25.$type)) ||
 																							(typeof fit25 === 'number'
 																								? true
-																								: isNode(fit25) && kinds26(fit25.$type)) ||
+																								: isNode(fit25) && kinds16(fit25.$type)) ||
 																							(isNode(fit25) &&
 																								((fit26: any, fit26_at: any) =>
 																									(fit26 !== undefined &&
@@ -9165,27 +8445,26 @@ const type_pointer$159 = (
 																									read_interfaceTypeGroup(fit25),
 																									fit25
 																								)))) ||
-																					(!(fit25 !== undefined && fit25 !== null) && kinds15(fit25_at.$type)))(
+																					(!(fit25 !== undefined && fit25 !== null) && kinds5(fit25_at.$type)))(
 																					read_value(fit23),
 																					fit23
 																				))))) ||
-																(!(fit23 !== undefined && fit23 !== null) && kinds15(fit23_at.$type)))(
+																(!(fit23 !== undefined && fit23 !== null) && kinds5(fit23_at.$type)))(
 																read_value(fit21),
 																fit21
 															))))) ||
-											(!(fit21 !== undefined && fit21 !== null) && kinds15(fit21_at.$type)))(
+											(!(fit21 !== undefined && fit21 !== null) && kinds5(fit21_at.$type)))(
 											read_value(fit19),
 											fit19
 										))))) ||
-						(!(fit19 !== undefined && fit19 !== null) && kinds27(fit19_at.$type)))(read_type(type_c0), type_c0))));
+						(!(fit19 !== undefined && fit19 !== null) && kinds17(fit19_at.$type)))(read_type(type_c0), type_c0))));
 	const fallback_need = type_c0 !== undefined && !type_f0;
 	const fallback = fallback_need
 		? (() => {
 				const type1_0 = node_type;
-				return { type_c1: presentValue(type1_0), touched: [] };
+				return { type_c1: presentValue(type1_0) };
 			})()
 		: undefined;
-	const fallback_touched = fallback === undefined ? [] : fallback.touched;
 	const type_c1 = fallback === undefined ? undefined : fallback.type_c1;
 	const type_f1 =
 		type_c1 !== undefined &&
@@ -9209,13 +8488,6 @@ const type_pointer$159 = (
 		$path: 'type.pointer',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
-	if (
-		erredIn([
-			fallback_touched,
-			asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))
-		])
-	)
-		return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const read1 = (
@@ -12068,7 +11340,7 @@ const unwrap167_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12077,15 +11349,15 @@ const unwrap167_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap167_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -12101,7 +11373,7 @@ const unwrap167_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12110,41 +11382,41 @@ const unwrap167_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_1_1 = (value: any): any => {
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -12165,7 +11437,7 @@ const unwrap167_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12174,66 +11446,66 @@ const unwrap167_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -12259,7 +11531,7 @@ const unwrap167_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12268,56 +11540,56 @@ const unwrap167_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -12361,7 +11633,7 @@ const unwrap167_4_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12370,14 +11642,14 @@ const unwrap167_4_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap167_4_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -12393,7 +11665,7 @@ const unwrap167_4_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12402,35 +11674,35 @@ const unwrap167_4_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_4_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_4_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -12451,7 +11723,7 @@ const unwrap167_4_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12460,50 +11732,50 @@ const unwrap167_4_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_4_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_4_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_4_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -12529,7 +11801,7 @@ const unwrap167_4_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12538,44 +11810,44 @@ const unwrap167_4_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_4_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_4_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -12606,7 +11878,7 @@ const unwrap167_4_3_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_3_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12615,14 +11887,14 @@ const unwrap167_4_3_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_3_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_3_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap167_4_3_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -12638,7 +11910,7 @@ const unwrap167_4_3_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_3_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12647,35 +11919,35 @@ const unwrap167_4_3_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_3_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_3_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_3_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_4_3_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_3_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_3_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_4_3_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -12696,7 +11968,7 @@ const unwrap167_4_3_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_3_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12705,50 +11977,50 @@ const unwrap167_4_3_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_3_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_3_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_3_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_4_3_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_3_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_3_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_4_3_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_3_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_3_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_4_3_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -12774,7 +12046,7 @@ const unwrap167_4_3_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_3_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12783,68 +12055,68 @@ const unwrap167_4_3_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_4_3_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_3_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_3_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_4_3_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_3_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_3_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_4_3_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_3_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_3_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_4_3 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_4_3_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_3_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_4_3_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
 };
 const unwrap167_4 = (value: any): any => {
 	if (typeof value === 'number' ? true : isNode(value) && (value.$type === 149 || value.$type === 150)) return null;
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (typeof value === 'number' ? false : false) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
@@ -12852,11 +12124,11 @@ const unwrap167_4 = (value: any): any => {
 	const found0 = unwrap167_4_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_4_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_4_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	const items3 = accessedValues(value, 'types');
@@ -12891,7 +12163,7 @@ const unwrap167_5_0_0_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_5_0_0_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12900,14 +12172,14 @@ const unwrap167_5_0_0_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_5_0_0_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_5_0_0_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap167_5_0_0_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -12923,7 +12195,7 @@ const unwrap167_5_0_0_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_5_0_0_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12932,35 +12204,35 @@ const unwrap167_5_0_0_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_5_0_0_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_5_0_0_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_5_0_0_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_5_0_0_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_5_0_0_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_5_0_0_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_5_0_0_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -12981,7 +12253,7 @@ const unwrap167_5_0_0_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_5_0_0_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -12990,50 +12262,50 @@ const unwrap167_5_0_0_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_5_0_0_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_5_0_0_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_5_0_0_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_5_0_0_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_5_0_0_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_5_0_0_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_5_0_0_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_5_0_0_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_5_0_0_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_5_0_0_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -13059,7 +12331,7 @@ const unwrap167_5_0_0_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_5_0_0_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13068,61 +12340,61 @@ const unwrap167_5_0_0_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_5_0_0_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_5_0_0_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_5_0_0_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_5_0_0_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_5_0_0_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_5_0_0_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_5_0_0_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_5_0_0_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_5_0_0_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_5_0_0 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_5_0_0_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_5_0_0_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_5_0_0_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -13170,7 +12442,7 @@ const unwrap167_6_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_6_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13179,14 +12451,14 @@ const unwrap167_6_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_6_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_6_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap167_6_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -13202,7 +12474,7 @@ const unwrap167_6_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_6_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13211,35 +12483,35 @@ const unwrap167_6_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_6_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_6_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_6_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_6_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_6_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_6_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_6_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -13260,7 +12532,7 @@ const unwrap167_6_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_6_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13269,50 +12541,50 @@ const unwrap167_6_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_6_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_6_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_6_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_6_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_6_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_6_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_6_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_6_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_6_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_6_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -13338,7 +12610,7 @@ const unwrap167_6_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_6_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13347,61 +12619,61 @@ const unwrap167_6_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap167_6_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_6_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_6_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_6_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_6_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_6_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_6_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_6_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_6_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap167_6 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap167_6_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_6_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_6_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -13413,15 +12685,15 @@ const unwrap167 = (value: any): any => {
 	const found0 = unwrap167_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap167_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap167_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	const items3 = accessedValues(value, 'elements');
-	if (items3.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items3.length > 0 && !kinds18(value.$type)) return undefined;
 	const found3 = unwrap167_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'items');
@@ -13486,7 +12758,7 @@ const unwrap264_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13495,15 +12767,15 @@ const unwrap264_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap264_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -13519,7 +12791,7 @@ const unwrap264_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13528,41 +12800,41 @@ const unwrap264_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_1_1 = (value: any): any => {
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -13583,7 +12855,7 @@ const unwrap264_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13592,66 +12864,66 @@ const unwrap264_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -13677,7 +12949,7 @@ const unwrap264_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13686,56 +12958,56 @@ const unwrap264_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -13779,7 +13051,7 @@ const unwrap264_4_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13788,14 +13060,14 @@ const unwrap264_4_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap264_4_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -13811,7 +13083,7 @@ const unwrap264_4_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13820,35 +13092,35 @@ const unwrap264_4_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_4_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_4_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -13869,7 +13141,7 @@ const unwrap264_4_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13878,50 +13150,50 @@ const unwrap264_4_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_4_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_4_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_4_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -13947,7 +13219,7 @@ const unwrap264_4_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -13956,44 +13228,44 @@ const unwrap264_4_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_4_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_4_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -14024,7 +13296,7 @@ const unwrap264_4_3_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_3_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14033,14 +13305,14 @@ const unwrap264_4_3_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_3_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_3_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap264_4_3_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -14056,7 +13328,7 @@ const unwrap264_4_3_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_3_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14065,35 +13337,35 @@ const unwrap264_4_3_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_3_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_3_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_3_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_4_3_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_3_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_3_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_4_3_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -14114,7 +13386,7 @@ const unwrap264_4_3_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_3_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14123,50 +13395,50 @@ const unwrap264_4_3_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_3_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_3_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_3_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_4_3_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_3_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_3_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_4_3_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_3_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_3_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_4_3_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -14192,7 +13464,7 @@ const unwrap264_4_3_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_3_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14201,68 +13473,68 @@ const unwrap264_4_3_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_4_3_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_3_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_3_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_4_3_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_3_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_3_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_4_3_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_3_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_3_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_4_3 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_4_3_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_3_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_4_3_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
 };
 const unwrap264_4 = (value: any): any => {
 	if (typeof value === 'number' ? true : isNode(value) && (value.$type === 149 || value.$type === 150)) return null;
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (typeof value === 'number' ? false : false) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
@@ -14270,11 +13542,11 @@ const unwrap264_4 = (value: any): any => {
 	const found0 = unwrap264_4_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_4_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_4_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	const items3 = accessedValues(value, 'types');
@@ -14309,7 +13581,7 @@ const unwrap264_5_0_0_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_5_0_0_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14318,14 +13590,14 @@ const unwrap264_5_0_0_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_5_0_0_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_5_0_0_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap264_5_0_0_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -14341,7 +13613,7 @@ const unwrap264_5_0_0_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_5_0_0_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14350,35 +13622,35 @@ const unwrap264_5_0_0_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_5_0_0_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_5_0_0_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_5_0_0_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_5_0_0_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_5_0_0_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_5_0_0_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_5_0_0_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -14399,7 +13671,7 @@ const unwrap264_5_0_0_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_5_0_0_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14408,50 +13680,50 @@ const unwrap264_5_0_0_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_5_0_0_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_5_0_0_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_5_0_0_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_5_0_0_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_5_0_0_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_5_0_0_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_5_0_0_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_5_0_0_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_5_0_0_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_5_0_0_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -14477,7 +13749,7 @@ const unwrap264_5_0_0_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_5_0_0_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14486,61 +13758,61 @@ const unwrap264_5_0_0_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_5_0_0_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_5_0_0_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_5_0_0_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_5_0_0_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_5_0_0_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_5_0_0_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_5_0_0_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_5_0_0_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_5_0_0_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_5_0_0 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_5_0_0_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_5_0_0_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_5_0_0_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -14588,7 +13860,7 @@ const unwrap264_6_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_6_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14597,14 +13869,14 @@ const unwrap264_6_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_6_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_6_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap264_6_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -14620,7 +13892,7 @@ const unwrap264_6_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_6_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14629,35 +13901,35 @@ const unwrap264_6_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_6_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_6_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_6_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_6_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_6_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_6_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_6_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -14678,7 +13950,7 @@ const unwrap264_6_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_6_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14687,50 +13959,50 @@ const unwrap264_6_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_6_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_6_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_6_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_6_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_6_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_6_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_6_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_6_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_6_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_6_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -14756,7 +14028,7 @@ const unwrap264_6_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_6_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14765,61 +14037,61 @@ const unwrap264_6_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap264_6_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_6_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_6_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_6_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_6_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_6_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_6_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_6_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_6_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap264_6 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap264_6_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_6_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_6_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -14831,15 +14103,15 @@ const unwrap264 = (value: any): any => {
 	const found0 = unwrap264_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap264_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap264_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	const items3 = accessedValues(value, 'elements');
-	if (items3.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items3.length > 0 && !kinds18(value.$type)) return undefined;
 	const found3 = unwrap264_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'items');
@@ -14904,7 +14176,7 @@ const unwrap265_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14913,15 +14185,15 @@ const unwrap265_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap265_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -14937,7 +14209,7 @@ const unwrap265_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -14946,41 +14218,41 @@ const unwrap265_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_1_1 = (value: any): any => {
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -15001,7 +14273,7 @@ const unwrap265_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15010,66 +14282,66 @@ const unwrap265_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -15095,7 +14367,7 @@ const unwrap265_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15104,56 +14376,56 @@ const unwrap265_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -15197,7 +14469,7 @@ const unwrap265_4_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15206,14 +14478,14 @@ const unwrap265_4_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap265_4_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -15229,7 +14501,7 @@ const unwrap265_4_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15238,35 +14510,35 @@ const unwrap265_4_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_4_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_4_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -15287,7 +14559,7 @@ const unwrap265_4_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15296,50 +14568,50 @@ const unwrap265_4_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_4_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_4_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_4_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -15365,7 +14637,7 @@ const unwrap265_4_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15374,44 +14646,44 @@ const unwrap265_4_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_4_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_4_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -15442,7 +14714,7 @@ const unwrap265_4_3_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_3_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15451,14 +14723,14 @@ const unwrap265_4_3_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_3_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_3_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap265_4_3_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -15474,7 +14746,7 @@ const unwrap265_4_3_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_3_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15483,35 +14755,35 @@ const unwrap265_4_3_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_3_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_3_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_3_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_4_3_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_3_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_3_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_4_3_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -15532,7 +14804,7 @@ const unwrap265_4_3_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_3_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15541,50 +14813,50 @@ const unwrap265_4_3_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_3_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_3_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_3_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_4_3_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_3_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_3_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_4_3_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_3_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_3_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_4_3_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -15610,7 +14882,7 @@ const unwrap265_4_3_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_3_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15619,68 +14891,68 @@ const unwrap265_4_3_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_4_3_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_3_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_3_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_4_3_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_3_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_3_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_4_3_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_3_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_3_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_4_3 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_4_3_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_3_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_4_3_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
 };
 const unwrap265_4 = (value: any): any => {
 	if (typeof value === 'number' ? true : isNode(value) && (value.$type === 149 || value.$type === 150)) return null;
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (typeof value === 'number' ? false : false) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
@@ -15688,11 +14960,11 @@ const unwrap265_4 = (value: any): any => {
 	const found0 = unwrap265_4_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_4_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_4_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	const items3 = accessedValues(value, 'types');
@@ -15727,7 +14999,7 @@ const unwrap265_5_0_0_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_5_0_0_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15736,14 +15008,14 @@ const unwrap265_5_0_0_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_5_0_0_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_5_0_0_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap265_5_0_0_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -15759,7 +15031,7 @@ const unwrap265_5_0_0_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_5_0_0_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15768,35 +15040,35 @@ const unwrap265_5_0_0_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_5_0_0_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_5_0_0_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_5_0_0_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_5_0_0_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_5_0_0_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_5_0_0_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_5_0_0_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -15817,7 +15089,7 @@ const unwrap265_5_0_0_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_5_0_0_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15826,50 +15098,50 @@ const unwrap265_5_0_0_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_5_0_0_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_5_0_0_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_5_0_0_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_5_0_0_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_5_0_0_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_5_0_0_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_5_0_0_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_5_0_0_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_5_0_0_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_5_0_0_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -15895,7 +15167,7 @@ const unwrap265_5_0_0_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_5_0_0_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -15904,61 +15176,61 @@ const unwrap265_5_0_0_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_5_0_0_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_5_0_0_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_5_0_0_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_5_0_0_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_5_0_0_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_5_0_0_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_5_0_0_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_5_0_0_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_5_0_0_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_5_0_0 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_5_0_0_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_5_0_0_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_5_0_0_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -16006,7 +15278,7 @@ const unwrap265_6_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_6_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16015,14 +15287,14 @@ const unwrap265_6_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_6_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_6_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap265_6_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -16038,7 +15310,7 @@ const unwrap265_6_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_6_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16047,35 +15319,35 @@ const unwrap265_6_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_6_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_6_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_6_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_6_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_6_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_6_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_6_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -16096,7 +15368,7 @@ const unwrap265_6_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_6_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16105,50 +15377,50 @@ const unwrap265_6_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_6_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_6_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_6_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_6_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_6_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_6_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_6_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_6_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_6_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_6_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -16174,7 +15446,7 @@ const unwrap265_6_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_6_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16183,61 +15455,61 @@ const unwrap265_6_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap265_6_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_6_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_6_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_6_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_6_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_6_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_6_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_6_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_6_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap265_6 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap265_6_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_6_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_6_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -16249,15 +15521,15 @@ const unwrap265 = (value: any): any => {
 	const found0 = unwrap265_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap265_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap265_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	const items3 = accessedValues(value, 'elements');
-	if (items3.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items3.length > 0 && !kinds18(value.$type)) return undefined;
 	const found3 = unwrap265_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'items');
@@ -16322,7 +15594,7 @@ const unwrap266_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16331,15 +15603,15 @@ const unwrap266_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap266_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -16355,7 +15627,7 @@ const unwrap266_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16364,41 +15636,41 @@ const unwrap266_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_1_1 = (value: any): any => {
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -16419,7 +15691,7 @@ const unwrap266_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16428,66 +15700,66 @@ const unwrap266_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -16513,7 +15785,7 @@ const unwrap266_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16522,56 +15794,56 @@ const unwrap266_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -16615,7 +15887,7 @@ const unwrap266_4_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16624,14 +15896,14 @@ const unwrap266_4_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap266_4_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -16647,7 +15919,7 @@ const unwrap266_4_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16656,35 +15928,35 @@ const unwrap266_4_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_4_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_4_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -16705,7 +15977,7 @@ const unwrap266_4_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16714,50 +15986,50 @@ const unwrap266_4_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_4_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_4_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_4_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -16783,7 +16055,7 @@ const unwrap266_4_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16792,44 +16064,44 @@ const unwrap266_4_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_4_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_4_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -16860,7 +16132,7 @@ const unwrap266_4_3_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_3_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16869,14 +16141,14 @@ const unwrap266_4_3_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_3_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_3_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap266_4_3_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -16892,7 +16164,7 @@ const unwrap266_4_3_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_3_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16901,35 +16173,35 @@ const unwrap266_4_3_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_3_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_3_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_3_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_4_3_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_3_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_3_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_4_3_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -16950,7 +16222,7 @@ const unwrap266_4_3_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_3_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -16959,50 +16231,50 @@ const unwrap266_4_3_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_3_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_3_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_3_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_4_3_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_3_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_3_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_4_3_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_3_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_3_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_4_3_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -17028,7 +16300,7 @@ const unwrap266_4_3_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_3_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17037,68 +16309,68 @@ const unwrap266_4_3_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_4_3_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_3_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_3_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_4_3_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_3_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_3_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_4_3_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_3_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_3_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_4_3 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_4_3_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_3_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_4_3_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
 };
 const unwrap266_4 = (value: any): any => {
 	if (typeof value === 'number' ? true : isNode(value) && (value.$type === 149 || value.$type === 150)) return null;
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (typeof value === 'number' ? false : false) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
@@ -17106,11 +16378,11 @@ const unwrap266_4 = (value: any): any => {
 	const found0 = unwrap266_4_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_4_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_4_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	const items3 = accessedValues(value, 'types');
@@ -17145,7 +16417,7 @@ const unwrap266_5_0_0_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_5_0_0_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17154,14 +16426,14 @@ const unwrap266_5_0_0_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_5_0_0_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_5_0_0_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap266_5_0_0_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -17177,7 +16449,7 @@ const unwrap266_5_0_0_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_5_0_0_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17186,35 +16458,35 @@ const unwrap266_5_0_0_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_5_0_0_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_5_0_0_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_5_0_0_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_5_0_0_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_5_0_0_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_5_0_0_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_5_0_0_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -17235,7 +16507,7 @@ const unwrap266_5_0_0_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_5_0_0_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17244,50 +16516,50 @@ const unwrap266_5_0_0_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_5_0_0_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_5_0_0_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_5_0_0_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_5_0_0_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_5_0_0_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_5_0_0_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_5_0_0_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_5_0_0_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_5_0_0_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_5_0_0_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -17313,7 +16585,7 @@ const unwrap266_5_0_0_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_5_0_0_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17322,61 +16594,61 @@ const unwrap266_5_0_0_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_5_0_0_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_5_0_0_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_5_0_0_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_5_0_0_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_5_0_0_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_5_0_0_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_5_0_0_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_5_0_0_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_5_0_0_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_5_0_0 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_5_0_0_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_5_0_0_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_5_0_0_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -17424,7 +16696,7 @@ const unwrap266_6_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_6_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17433,14 +16705,14 @@ const unwrap266_6_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_6_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_6_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap266_6_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -17456,7 +16728,7 @@ const unwrap266_6_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_6_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17465,35 +16737,35 @@ const unwrap266_6_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_6_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_6_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_6_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_6_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_6_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_6_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_6_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -17514,7 +16786,7 @@ const unwrap266_6_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_6_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17523,50 +16795,50 @@ const unwrap266_6_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_6_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_6_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_6_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_6_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_6_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_6_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_6_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_6_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_6_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_6_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -17592,7 +16864,7 @@ const unwrap266_6_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_6_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17601,61 +16873,61 @@ const unwrap266_6_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap266_6_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_6_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_6_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_6_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_6_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_6_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_6_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_6_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_6_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap266_6 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap266_6_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_6_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_6_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -17667,15 +16939,15 @@ const unwrap266 = (value: any): any => {
 	const found0 = unwrap266_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap266_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap266_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	const items3 = accessedValues(value, 'elements');
-	if (items3.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items3.length > 0 && !kinds18(value.$type)) return undefined;
 	const found3 = unwrap266_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'items');
@@ -17740,7 +17012,7 @@ const unwrap164_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17749,15 +17021,15 @@ const unwrap164_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap164_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -17773,7 +17045,7 @@ const unwrap164_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17782,41 +17054,41 @@ const unwrap164_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_1_1 = (value: any): any => {
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -17837,7 +17109,7 @@ const unwrap164_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17846,66 +17118,66 @@ const unwrap164_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -17931,7 +17203,7 @@ const unwrap164_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -17940,56 +17212,56 @@ const unwrap164_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
 	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -18033,7 +17305,7 @@ const unwrap164_4_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18042,14 +17314,14 @@ const unwrap164_4_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap164_4_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -18065,7 +17337,7 @@ const unwrap164_4_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18074,35 +17346,35 @@ const unwrap164_4_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_4_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_4_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -18123,7 +17395,7 @@ const unwrap164_4_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18132,50 +17404,50 @@ const unwrap164_4_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_4_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_4_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_4_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -18201,7 +17473,7 @@ const unwrap164_4_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18210,44 +17482,44 @@ const unwrap164_4_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_4_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_4_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -18278,7 +17550,7 @@ const unwrap164_4_3_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_3_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18287,14 +17559,14 @@ const unwrap164_4_3_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_3_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_3_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap164_4_3_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -18310,7 +17582,7 @@ const unwrap164_4_3_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_3_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18319,35 +17591,35 @@ const unwrap164_4_3_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_3_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_3_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_3_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_4_3_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_3_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_3_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_4_3_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -18368,7 +17640,7 @@ const unwrap164_4_3_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_3_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18377,50 +17649,50 @@ const unwrap164_4_3_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_3_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_3_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_3_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_4_3_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_3_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_3_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_4_3_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_3_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_3_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_4_3_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -18446,7 +17718,7 @@ const unwrap164_4_3_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_3_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18455,68 +17727,68 @@ const unwrap164_4_3_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_4_3_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_3_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_3_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_4_3_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_3_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_3_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_4_3_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_3_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_3_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_4_3 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_4_3_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_3_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_4_3_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
 };
 const unwrap164_4 = (value: any): any => {
 	if (typeof value === 'number' ? true : isNode(value) && (value.$type === 149 || value.$type === 150)) return null;
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (typeof value === 'number' ? false : false) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
@@ -18524,11 +17796,11 @@ const unwrap164_4 = (value: any): any => {
 	const found0 = unwrap164_4_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_4_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_4_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	const items3 = accessedValues(value, 'types');
@@ -18563,7 +17835,7 @@ const unwrap164_5_0_0_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_5_0_0_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18572,14 +17844,14 @@ const unwrap164_5_0_0_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_5_0_0_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_5_0_0_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap164_5_0_0_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -18595,7 +17867,7 @@ const unwrap164_5_0_0_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_5_0_0_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18604,35 +17876,35 @@ const unwrap164_5_0_0_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_5_0_0_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_5_0_0_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_5_0_0_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_5_0_0_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_5_0_0_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_5_0_0_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_5_0_0_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -18653,7 +17925,7 @@ const unwrap164_5_0_0_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_5_0_0_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18662,50 +17934,50 @@ const unwrap164_5_0_0_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_5_0_0_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_5_0_0_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_5_0_0_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_5_0_0_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_5_0_0_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_5_0_0_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_5_0_0_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_5_0_0_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_5_0_0_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_5_0_0_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -18731,7 +18003,7 @@ const unwrap164_5_0_0_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_5_0_0_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18740,61 +18012,61 @@ const unwrap164_5_0_0_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_5_0_0_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_5_0_0_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_5_0_0_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_5_0_0_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_5_0_0_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_5_0_0_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_5_0_0_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_5_0_0_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_5_0_0_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_5_0_0 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_5_0_0_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_5_0_0_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_5_0_0_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -18842,7 +18114,7 @@ const unwrap164_6_1_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_6_1_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18851,14 +18123,14 @@ const unwrap164_6_1_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_6_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_6_1_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'type');
-	if (items1.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds17(value.$type)) return undefined;
 	const found1 = unwrap164_6_1_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -18874,7 +18146,7 @@ const unwrap164_6_1_1_2_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_6_1_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18883,35 +18155,35 @@ const unwrap164_6_1_1_2_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_6_1_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_6_1_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_6_1_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_6_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds17(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds18(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds6(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds7(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds8(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_6_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_6_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_6_1_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -18932,7 +18204,7 @@ const unwrap164_6_1_2_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_6_1_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -18941,50 +18213,50 @@ const unwrap164_6_1_2_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_6_1_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_6_1_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_6_1_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_6_1_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_6_1_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_6_1_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_6_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds12(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds1(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds2(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds3(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_6_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_6_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_6_1_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -19010,7 +18282,7 @@ const unwrap164_6_2_1_1_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_6_2_1_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds26(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds16(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
@@ -19019,61 +18291,61 @@ const unwrap164_6_2_1_1_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap164_6_2_1_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds23(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds24(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds25(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds13(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds15(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_6_2_1_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_6_2_1_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_6_2_1 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds19(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds20(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds9(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds11(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_6_2_1_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_6_2_1_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_6_2 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds14(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds4(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_6_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_6_2_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
 };
 const unwrap164_6 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds10(value.$type)) return null;
+	if (typeof value === 'number' ? true : isNode(value) && kinds0(value.$type)) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'interfaceTypeGroup');
 	if (items0.length > 0 && !(value.$type === 167)) return undefined;
 	const found0 = unwrap164_6_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_6_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_6_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	return undefined;
@@ -19085,15 +18357,15 @@ const unwrap164 = (value: any): any => {
 	const found0 = unwrap164_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'value');
-	if (items1.length > 0 && !kinds15(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds5(value.$type)) return undefined;
 	const found1 = unwrap164_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'type');
-	if (items2.length > 0 && !kinds27(value.$type)) return undefined;
+	if (items2.length > 0 && !kinds17(value.$type)) return undefined;
 	const found2 = unwrap164_2(items2[0]);
 	if (found2 !== undefined) return found2;
 	const items3 = accessedValues(value, 'elements');
-	if (items3.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items3.length > 0 && !kinds18(value.$type)) return undefined;
 	const found3 = unwrap164_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'items');
@@ -19141,7 +18413,7 @@ const unwrap174_0 = (value: any): any => {
 	if (typeof value === 'number' ? true : isNode(value) && value.$type === 261) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'label');
-	if (items0.length > 0 && !kinds29(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds19(value.$type)) return undefined;
 	const found0 = unwrap174_0_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	return undefined;
@@ -19154,11 +18426,11 @@ const unwrap174_1 = (value: any): any => {
 const unwrap174 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap174_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'label');
-	if (items1.length > 0 && !kinds29(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds19(value.$type)) return undefined;
 	const found1 = unwrap174_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -19194,7 +18466,7 @@ const unwrap186_0 = (value: any): any => {
 	if (typeof value === 'number' ? true : isNode(value) && value.$type === 261) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'label');
-	if (items0.length > 0 && !kinds29(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds19(value.$type)) return undefined;
 	const found0 = unwrap186_0_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	return undefined;
@@ -19207,11 +18479,11 @@ const unwrap186_1 = (value: any): any => {
 const unwrap186 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap186_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'label');
-	if (items1.length > 0 && !kinds29(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds19(value.$type)) return undefined;
 	const found1 = unwrap186_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -19252,17 +18524,17 @@ const unwrap220_0_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap220_0 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds31(value.$type)) return value;
-	if (typeof value === 'number' ? true : isNode(value) && kinds32(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'elements');
-	if (items0.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds18(value.$type)) return undefined;
 	const found0 = unwrap220_0_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	return undefined;
 };
 const unwrap220_1_0_0 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds32(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	return undefined;
 };
@@ -19271,7 +18543,7 @@ const unwrap220_1_0 = (value: any): any => {
 	if (typeof value === 'number' ? true : isNode(value) && value.$type === 221) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap220_1_0_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	return undefined;
@@ -19285,7 +18557,7 @@ const unwrap220_1 = (value: any): any => {
 	return undefined;
 };
 const unwrap220_2_0 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds32(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds22(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	return undefined;
 };
@@ -19294,7 +18566,7 @@ const unwrap220_2 = (value: any): any => {
 	if (typeof value === 'number' ? true : isNode(value) && value.$type === 221) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap220_2_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	return undefined;
@@ -19302,11 +18574,11 @@ const unwrap220_2 = (value: any): any => {
 const unwrap220 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap220_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'elements');
-	if (items1.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds18(value.$type)) return undefined;
 	const found1 = unwrap220_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'items');
@@ -19377,7 +18649,7 @@ const readContainer133 = (node: any, carried: ((node: any, carry: any) => unknow
 	return result;
 };
 const unwrap178_0 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds31(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	return undefined;
 };
@@ -19443,11 +18715,11 @@ const unwrap178_6 = (value: any): any => {
 const unwrap178 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'expression');
-	if (items0.length > 0 && !kinds33(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds23(value.$type)) return undefined;
 	const found0 = unwrap178_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'content');
-	if (items1.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items1.length > 0 && !kinds20(value.$type)) return undefined;
 	const found1 = unwrap178_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'constSpecs');
@@ -19463,7 +18735,7 @@ const unwrap178 = (value: any): any => {
 	const found4 = unwrap178_4(items4[0]);
 	if (found4 !== undefined) return found4;
 	const items5 = accessedValues(value, 'elements');
-	if (items5.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items5.length > 0 && !kinds18(value.$type)) return undefined;
 	const found5 = unwrap178_5(items5[0]);
 	if (found5 !== undefined) return found5;
 	const items6 = accessedValues(value, 'identifier');
@@ -19587,7 +18859,7 @@ const unwrap139_3 = (value: any): any => {
 	return undefined;
 };
 const unwrap139_4 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds31(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	return undefined;
 };
@@ -19604,7 +18876,7 @@ const unwrap139_6 = (value: any): any => {
 const unwrap139 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap139_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'constSpecs');
@@ -19620,11 +18892,11 @@ const unwrap139 = (value: any): any => {
 	const found3 = unwrap139_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'expression');
-	if (items4.length > 0 && !kinds33(value.$type)) return undefined;
+	if (items4.length > 0 && !kinds23(value.$type)) return undefined;
 	const found4 = unwrap139_4(items4[0]);
 	if (found4 !== undefined) return found4;
 	const items5 = accessedValues(value, 'elements');
-	if (items5.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items5.length > 0 && !kinds18(value.$type)) return undefined;
 	const found5 = unwrap139_5(items5[0]);
 	if (found5 !== undefined) return found5;
 	const items6 = accessedValues(value, 'identifier');
@@ -19710,7 +18982,7 @@ const unwrap152_3 = (value: any): any => {
 	return undefined;
 };
 const unwrap152_4 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds31(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	return undefined;
 };
@@ -19727,7 +18999,7 @@ const unwrap152_6 = (value: any): any => {
 const unwrap152 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap152_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'constSpecs');
@@ -19743,11 +19015,11 @@ const unwrap152 = (value: any): any => {
 	const found3 = unwrap152_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'expression');
-	if (items4.length > 0 && !kinds33(value.$type)) return undefined;
+	if (items4.length > 0 && !kinds23(value.$type)) return undefined;
 	const found4 = unwrap152_4(items4[0]);
 	if (found4 !== undefined) return found4;
 	const items5 = accessedValues(value, 'elements');
-	if (items5.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items5.length > 0 && !kinds18(value.$type)) return undefined;
 	const found5 = unwrap152_5(items5[0]);
 	if (found5 !== undefined) return found5;
 	const items6 = accessedValues(value, 'identifier');
@@ -19833,7 +19105,7 @@ const unwrap256_3 = (value: any): any => {
 	return undefined;
 };
 const unwrap256_4 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds31(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	return undefined;
 };
@@ -19850,7 +19122,7 @@ const unwrap256_6 = (value: any): any => {
 const unwrap256 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap256_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'constSpecs');
@@ -19866,11 +19138,11 @@ const unwrap256 = (value: any): any => {
 	const found3 = unwrap256_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'expression');
-	if (items4.length > 0 && !kinds33(value.$type)) return undefined;
+	if (items4.length > 0 && !kinds23(value.$type)) return undefined;
 	const found4 = unwrap256_4(items4[0]);
 	if (found4 !== undefined) return found4;
 	const items5 = accessedValues(value, 'elements');
-	if (items5.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items5.length > 0 && !kinds18(value.$type)) return undefined;
 	const found5 = unwrap256_5(items5[0]);
 	if (found5 !== undefined) return found5;
 	const items6 = accessedValues(value, 'identifier');
@@ -19956,7 +19228,7 @@ const unwrap141_3 = (value: any): any => {
 	return undefined;
 };
 const unwrap141_4 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds31(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	return undefined;
 };
@@ -19973,7 +19245,7 @@ const unwrap141_6 = (value: any): any => {
 const unwrap141 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap141_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'constSpecs');
@@ -19989,11 +19261,11 @@ const unwrap141 = (value: any): any => {
 	const found3 = unwrap141_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'expression');
-	if (items4.length > 0 && !kinds33(value.$type)) return undefined;
+	if (items4.length > 0 && !kinds23(value.$type)) return undefined;
 	const found4 = unwrap141_4(items4[0]);
 	if (found4 !== undefined) return found4;
 	const items5 = accessedValues(value, 'elements');
-	if (items5.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items5.length > 0 && !kinds18(value.$type)) return undefined;
 	const found5 = unwrap141_5(items5[0]);
 	if (found5 !== undefined) return found5;
 	const items6 = accessedValues(value, 'identifier');
@@ -20079,7 +19351,7 @@ const unwrap192_3 = (value: any): any => {
 	return undefined;
 };
 const unwrap192_4 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds31(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	return undefined;
 };
@@ -20096,7 +19368,7 @@ const unwrap192_6 = (value: any): any => {
 const unwrap192 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap192_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'constSpecs');
@@ -20112,11 +19384,11 @@ const unwrap192 = (value: any): any => {
 	const found3 = unwrap192_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'expression');
-	if (items4.length > 0 && !kinds33(value.$type)) return undefined;
+	if (items4.length > 0 && !kinds23(value.$type)) return undefined;
 	const found4 = unwrap192_4(items4[0]);
 	if (found4 !== undefined) return found4;
 	const items5 = accessedValues(value, 'elements');
-	if (items5.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items5.length > 0 && !kinds18(value.$type)) return undefined;
 	const found5 = unwrap192_5(items5[0]);
 	if (found5 !== undefined) return found5;
 	const items6 = accessedValues(value, 'identifier');
@@ -20205,7 +19477,7 @@ const unwrap193_3 = (value: any): any => {
 	return undefined;
 };
 const unwrap193_4 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds31(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	return undefined;
 };
@@ -20222,7 +19494,7 @@ const unwrap193_6 = (value: any): any => {
 const unwrap193 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap193_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'constSpecs');
@@ -20238,11 +19510,11 @@ const unwrap193 = (value: any): any => {
 	const found3 = unwrap193_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'expression');
-	if (items4.length > 0 && !kinds33(value.$type)) return undefined;
+	if (items4.length > 0 && !kinds23(value.$type)) return undefined;
 	const found4 = unwrap193_4(items4[0]);
 	if (found4 !== undefined) return found4;
 	const items5 = accessedValues(value, 'elements');
-	if (items5.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items5.length > 0 && !kinds18(value.$type)) return undefined;
 	const found5 = unwrap193_5(items5[0]);
 	if (found5 !== undefined) return found5;
 	const items6 = accessedValues(value, 'identifier');
@@ -20331,7 +19603,7 @@ const unwrap190_3 = (value: any): any => {
 	return undefined;
 };
 const unwrap190_4 = (value: any): any => {
-	if (typeof value === 'number' ? true : isNode(value) && kinds31(value.$type)) return value;
+	if (typeof value === 'number' ? true : isNode(value) && kinds21(value.$type)) return value;
 	if (!isNode(value)) return undefined;
 	return undefined;
 };
@@ -20348,7 +19620,7 @@ const unwrap190_6 = (value: any): any => {
 const unwrap190 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
-	if (items0.length > 0 && !kinds30(value.$type)) return undefined;
+	if (items0.length > 0 && !kinds20(value.$type)) return undefined;
 	const found0 = unwrap190_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'constSpecs');
@@ -20364,11 +19636,11 @@ const unwrap190 = (value: any): any => {
 	const found3 = unwrap190_3(items3[0]);
 	if (found3 !== undefined) return found3;
 	const items4 = accessedValues(value, 'expression');
-	if (items4.length > 0 && !kinds33(value.$type)) return undefined;
+	if (items4.length > 0 && !kinds23(value.$type)) return undefined;
 	const found4 = unwrap190_4(items4[0]);
 	if (found4 !== undefined) return found4;
 	const items5 = accessedValues(value, 'elements');
-	if (items5.length > 0 && !kinds28(value.$type)) return undefined;
+	if (items5.length > 0 && !kinds18(value.$type)) return undefined;
 	const found5 = unwrap190_5(items5[0]);
 	if (found5 !== undefined) return found5;
 	const items6 = accessedValues(value, 'identifier');
@@ -20439,7 +19711,8 @@ const readContainer165 = (node: any, carried: ((node: any, carry: any) => unknow
 			: unclaimed(node, carried, mode === 2);
 	return result;
 };
-const readNode = (
+const readThrough = {};
+const dispatchNode = (
 	node: any,
 	container: any,
 	held: any,
@@ -20700,6 +19973,18 @@ const readNode = (
 			return unclaimed(node, carried, mode === 2);
 	}
 };
+const readNode = (
+	node: any,
+	container: any,
+	held: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	fold?: ((kind: number) => number | undefined) | undefined,
+	extra?: any
+): any =>
+	kinds24(node.$type)
+		? dispatchNode(node, container, held, carried, mode, fold, extra)
+		: settled(node, dispatchNode(handed(node), container, held, carried, mode, fold, extra), carried, readThrough);
 const readId = (node: any): any => {
 	switch (node) {
 		case 70:
@@ -20729,11 +20014,15 @@ const read = (
 			: typeof node === 'number'
 				? readId(node)
 				: isNode(node)
-					? erred(node)
+					? erred(node) && !kinds24(node.$type)
 						? kept(node, { reason: 'error' }, carried)
 						: readNode(node, undefined, undefined, carried, mode, fold)
 					: node;
-export const project = (node: any, carried?: ((node: any, carry: any) => unknown) | undefined): any => {
-	takeErred();
-	return read(node, carried, 1);
-};
+export const project = (node: any, carried?: ((node: any, carry: any) => unknown) | undefined) =>
+	withRead(() =>
+		isNode(node)
+			? erred(node)
+				? kept(node, { reason: 'error' }, carried)
+				: settled(node, read(node, carried, 1), carried, readThrough)
+			: read(node, carried, 1)
+	);

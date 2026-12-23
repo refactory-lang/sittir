@@ -6,7 +6,8 @@ import { OXFMT_EFFECTIVE_CONFIG } from './oxfmt-config.ts';
 
 import { validateRenderableFromNodeMap, formatRenderableReport } from './validate/renderable.ts';
 
-import { compileForGeneration, emitGenerated, generate } from './generate.ts';
+import { compileForGeneration, generate } from './generate.ts';
+import { emitGenerated } from './emit-generated.ts';
 import { projectionInputOf } from './emitters/projection-input.ts';
 import { surfaceCompilation, surfaceDiagnosis } from './emitters/surface/diagnostics.ts';
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
