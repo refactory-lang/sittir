@@ -29,20 +29,33 @@ describe.each(Object.entries(engines))('a creation writes its constructor type a
 		expect(engine.parse(source).$errors.length).toBeGreaterThan(0);
 	});
 
-	it.each([
+	const orders = [
 		['C', 'E'],
 		['E', 'C']
-	])('builds new <B> @%s @%s D() from text as a read of it writes it', (first, second) => {
-		const creation = `new <B> @${first} @${second} D()`;
-		const built = build.unqualifiedObjectCreationExpression({
+	] as const;
+	const built = (first: string, second: string, type: string) =>
+		build.unqualifiedObjectCreationExpression({
 			typeArguments: build.typeArguments(['B']),
 			annotations: [build.markerAnnotation(first), build.markerAnnotation(second)],
-			type: 'D',
+			type,
 			arguments: build.argumentList()
 		});
-		const read = engine.parse(`class A { A() { ${creation}; } }`);
-		const [created] = [...engine.query(read).$descendants.ofType(engine.kinds.UnqualifiedObjectCreationExpression)];
-		expect(tokens(built.$render())).toEqual(tokens(creation));
-		expect(tokens(engine.diagnostics.renderTemplates(created!))).toEqual(tokens(built.$render()));
+	const read = (first: string, second: string) => {
+		const root = engine.parse(`class A { A() { new <B> @${first} @${second} D(); } }`);
+		const [created] = [...engine.query(root).$descendants.ofType(engine.kinds.UnqualifiedObjectCreationExpression)];
+		return { root, created: created! };
+	};
+
+	it.each(orders)('builds new <B> @%s @%s D() from text as a read of it writes it', (first, second) => {
+		const fresh = built(first, second, 'D');
+		expect(tokens(fresh.$render())).toEqual(tokens(`new <B> @${first} @${second} D()`));
+		expect(tokens(engine.diagnostics.renderTemplates(read(first, second).created))).toEqual(tokens(fresh.$render()));
+	});
+
+	it.each(orders)('writes a read new <B> @%s @%s D() given another type as the fresh build of it, after the read is released', (first, second) => {
+		const { root, created } = read(first, second);
+		const edited = created.$with.type(build.identifier('F'));
+		engine.release(root);
+		expect(tokens(edited.$render())).toEqual(tokens(built(first, second, 'F').$render()));
 	});
 });
