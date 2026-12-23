@@ -2,7 +2,13 @@
 import { ir as b } from '../ir-strict.js';
 import type { ArmInput, BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { JavaMap } from './map.js';
-import { admittedStructure, admittedWord, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
+import {
+	admittedStructure,
+	admittedWord,
+	noFormBuildsError,
+	spelledValueIs,
+	statesOnly
+} from '@sittir/common/portable/utils';
 import type { JavaNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is JavaNode => isAnyNode(value);
@@ -29445,7 +29451,9 @@ const expression_member$189_object = (value: expression_member$326_327_189$Slots
 		case 'expression.subscript':
 			return unbuilt('expression.member.object', value);
 		case 'identifier':
-			return value.$value === 'super' ? 116 : identifier$1(admittedStructure(value, slotWords3, 'FieldAccess.object'));
+			return statesOnly(value, 'super')
+				? 116
+				: identifier$1(admittedStructure(value, slotWords3, 'FieldAccess.object'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -29659,7 +29667,7 @@ const expression_member$319$192_object = (value: expression_member$319$192$Slots
 		case 'expression.subscript':
 			return unbuilt('expression.member.object', value);
 		case 'identifier':
-			return value.$value === 'super'
+			return statesOnly(value, 'super')
 				? 116
 				: identifier$1(admittedStructure(value, slotWords3, 'MethodInvocationArm.object'));
 		case 'false':
@@ -29852,7 +29860,7 @@ const expression_member_reference$194_name = (value: expression_member_reference
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return value.$value === 'new' ? 57 : identifier$1(admittedStructure(value, slotWords4, 'MethodReference.name'));
+			return statesOnly(value, 'new') ? 57 : identifier$1(admittedStructure(value, slotWords4, 'MethodReference.name'));
 		default:
 			return unbuilt('expression.member_reference.name', value);
 	}
@@ -30042,7 +30050,7 @@ const expression_member_reference$194_object = (value: expression_member_referen
 		case 'expression.subscript':
 			return unbuilt('expression.member_reference.object', value);
 		case 'identifier':
-			return value.$value === 'super'
+			return statesOnly(value, 'super')
 				? 116
 				: identifier$1(admittedStructure(value, slotWords3, 'MethodReference.content'));
 		case 'qualified':
@@ -30795,7 +30803,9 @@ const literal_class$186_type = (value: literal_class$186_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return value.$value === 'void' ? 110 : identifier$1(admittedStructure(value, slotWords1, 'ClassLiteral.content'));
+			return statesOnly(value, 'void')
+				? 110
+				: identifier$1(admittedStructure(value, slotWords1, 'ClassLiteral.content'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('literal.class.type', value);

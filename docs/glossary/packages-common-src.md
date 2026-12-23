@@ -1807,6 +1807,10 @@ The text a portable build may give a leaf builder at a slot that refuses some wo
 
 `admittedWord` for a word stated as a structure: the structure's text is asked against the slot's refused words and the structure is returned, so the generated build asks inside the branch that places it. A branch asks only for the seat it places into, because one slot can have a seat that refuses a word beside one that takes it.
 
+### `packages/common/src/portable/facts.ts::statesOnly`
+
+Whether a structure states `text` as its `$value` and nothing else a build would route. A build takes a keyword's kind in place of a structure only then; a structure that holds more goes to its arm, which refuses what it cannot route.
+
 ### `packages/common/src/portable/facts.ts::seatHolds`
 
 Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.

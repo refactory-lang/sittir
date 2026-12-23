@@ -164,6 +164,9 @@ export function admittedStructure<S extends { readonly $value?: unknown }>(struc
 	return structure;
 }
 
+export const statesOnly = (structure: object, text: string): boolean =>
+	Object.entries(structure).every(([key, member]) => (key === '$value' ? member === text : key.startsWith('$') || member === undefined));
+
 export const leafSeatOf = (text: string, seats: readonly PortableSeat[]): PortableSeat | undefined =>
 	seats.find((seat) => seat.leaf !== undefined && spells(seat, text)) ?? seats.find((seat) => seat.leaf !== undefined);
 

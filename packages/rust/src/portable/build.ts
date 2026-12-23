@@ -9,7 +9,7 @@ import type {
 	ScopedTypeIdentifier,
 	ScopedTypeIdentifierInExpressionPosition
 } from '../types-internal.js';
-import { literalValueIs, noFormBuildsError, partIs, spelledValueIs } from '@sittir/common/portable/utils';
+import { literalValueIs, noFormBuildsError, partIs, spelledValueIs, statesOnly } from '@sittir/common/portable/utils';
 import type { RustNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is RustNode => isAnyNode(value);
@@ -794,11 +794,11 @@ const clause_import_alias$227_name = (value: clause_import_alias$Slots['name']) 
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -908,11 +908,11 @@ const clause_import_list$226_useClauses$item = (value: clause_import_list$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -990,11 +990,11 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -3901,39 +3901,39 @@ const clause_where_predicate$211_left = (value: clause_where_predicate$Slots['le
 		case 'clause.bounds.higher_ranked':
 			return unbuilt('clause.where.predicate.left', value);
 		case 'identifier':
-			return value.$value === 'u8'
+			return statesOnly(value, 'u8')
 				? 59
-				: value.$value === 'i8'
+				: statesOnly(value, 'i8')
 					? 60
-					: value.$value === 'u16'
+					: statesOnly(value, 'u16')
 						? 61
-						: value.$value === 'i16'
+						: statesOnly(value, 'i16')
 							? 62
-							: value.$value === 'u32'
+							: statesOnly(value, 'u32')
 								? 63
-								: value.$value === 'i32'
+								: statesOnly(value, 'i32')
 									? 64
-									: value.$value === 'u64'
+									: statesOnly(value, 'u64')
 										? 65
-										: value.$value === 'i64'
+										: statesOnly(value, 'i64')
 											? 66
-											: value.$value === 'u128'
+											: statesOnly(value, 'u128')
 												? 67
-												: value.$value === 'i128'
+												: statesOnly(value, 'i128')
 													? 68
-													: value.$value === 'isize'
+													: statesOnly(value, 'isize')
 														? 69
-														: value.$value === 'usize'
+														: statesOnly(value, 'usize')
 															? 70
-															: value.$value === 'f32'
+															: statesOnly(value, 'f32')
 																? 71
-																: value.$value === 'f64'
+																: statesOnly(value, 'f64')
 																	? 72
-																	: value.$value === 'bool'
+																	: statesOnly(value, 'bool')
 																		? 73
-																		: value.$value === 'str'
+																		: statesOnly(value, 'str')
 																			? 74
-																			: value.$value === 'char'
+																			: statesOnly(value, 'char')
 																				? 75
 																				: identifier$1(value);
 		case 'lifetime':
@@ -12164,111 +12164,129 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -12926,111 +12944,129 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -13632,111 +13668,129 @@ const element_macro_token_tree$408_tokens = (value: element_macro_token_tree$408
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -14338,111 +14392,129 @@ const element_macro_token_tree$409_tokens = (value: element_macro_token_tree$409
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -15044,111 +15116,129 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -15750,111 +15840,129 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -16456,111 +16564,129 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -17156,111 +17282,129 @@ const element_macro_token_tree_delimited$411_tokens = (value: element_macro_toke
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -17851,111 +17995,129 @@ const element_macro_token_tree_delimited$412_tokens = (value: element_macro_toke
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -18546,111 +18708,129 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -19243,111 +19423,129 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -19940,111 +20138,129 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -20637,111 +20853,129 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -21338,111 +21572,129 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -22050,111 +22302,129 @@ const element_macro_token_tree_pattern$405_tokens = (value: element_macro_token_
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -22762,111 +23032,129 @@ const element_macro_token_tree_pattern$406_tokens = (value: element_macro_token_
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -23474,111 +23762,129 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -24188,111 +24494,129 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -24902,111 +25226,129 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -25616,111 +25958,129 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(
-				value.$value === 'mut'
+				statesOnly(value, 'mut')
 					? 58
-					: value.$value === 'self'
+					: statesOnly(value, 'self')
 						? 128
-						: value.$value === 'super'
+						: statesOnly(value, 'super')
 							? 129
-							: value.$value === 'crate'
+							: statesOnly(value, 'crate')
 								? 130
-								: value.$value === 'u8'
+								: statesOnly(value, 'u8')
 									? 59
-									: value.$value === 'i8'
+									: statesOnly(value, 'i8')
 										? 60
-										: value.$value === 'u16'
+										: statesOnly(value, 'u16')
 											? 61
-											: value.$value === 'i16'
+											: statesOnly(value, 'i16')
 												? 62
-												: value.$value === 'u32'
+												: statesOnly(value, 'u32')
 													? 63
-													: value.$value === 'i32'
+													: statesOnly(value, 'i32')
 														? 64
-														: value.$value === 'u64'
+														: statesOnly(value, 'u64')
 															? 65
-															: value.$value === 'i64'
+															: statesOnly(value, 'i64')
 																? 66
-																: value.$value === 'u128'
+																: statesOnly(value, 'u128')
 																	? 67
-																	: value.$value === 'i128'
+																	: statesOnly(value, 'i128')
 																		? 68
-																		: value.$value === 'isize'
+																		: statesOnly(value, 'isize')
 																			? 69
-																			: value.$value === 'usize'
+																			: statesOnly(value, 'usize')
 																				? 70
-																				: value.$value === 'f32'
+																				: statesOnly(value, 'f32')
 																					? 71
-																					: value.$value === 'f64'
+																					: statesOnly(value, 'f64')
 																						? 72
-																						: value.$value === 'bool'
+																						: statesOnly(value, 'bool')
 																							? 73
-																							: value.$value === 'str'
+																							: statesOnly(value, 'str')
 																								? 74
-																								: value.$value === 'char'
+																								: statesOnly(value, 'char')
 																									? 75
-																									: value.$value === '_'
+																									: statesOnly(value, '_')
 																										? 136
-																										: value.$value === 'as'
+																										: statesOnly(value, 'as')
 																											? 48
-																											: value.$value === 'async'
+																											: statesOnly(value, 'async')
 																												? 113
-																												: value.$value === 'await'
+																												: statesOnly(value, 'await')
 																													? 111
-																													: value.$value === 'break'
+																													: statesOnly(value, 'break')
 																														? 108
-																														: value.$value === 'const'
+																														: statesOnly(value, 'const')
 																															? 36
-																															: value.$value === 'continue'
+																															: statesOnly(value, 'continue')
 																																? 109
-																																: value.$value === 'default'
+																																: statesOnly(value, 'default')
 																																	? 51
-																																	: value.$value === 'enum'
+																																	: statesOnly(value, 'enum')
 																																		? 34
-																																		: value.$value === 'fn'
+																																		: statesOnly(value, 'fn')
 																																			? 39
-																																			: value.$value === 'for'
+																																			: statesOnly(value, 'for')
 																																				? 42
-																																				: value.$value === 'gen'
+																																				: statesOnly(value, 'gen')
 																																					? 52
-																																					: value.$value === 'if'
+																																					: statesOnly(value, 'if')
 																																						? 102
-																																						: value.$value === 'impl'
+																																						: statesOnly(value, 'impl')
 																																							? 56
-																																							: value.$value === 'let'
+																																							: statesOnly(value, 'let')
 																																								? 45
-																																								: value.$value === 'loop'
+																																								: statesOnly(value, 'loop')
 																																									? 106
-																																									: value.$value === 'match'
+																																									: statesOnly(value, 'match')
 																																										? 104
-																																										: value.$value === 'mod'
+																																										: statesOnly(value, 'mod')
 																																											? 138
-																																											: value.$value === 'pub'
+																																											: statesOnly(value, 'pub')
 																																												? 139
-																																												: value.$value === 'return'
+																																												: statesOnly(value, 'return')
 																																													? 99
-																																													: value.$value === 'static'
+																																													: statesOnly(value, 'static')
 																																														? 132
-																																														: value.$value === 'struct'
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
 																																															? 140
-																																															: value.$value === 'trait'
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
 																																																? 41
-																																																: value.$value ===
-																																																	  'type'
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
 																																																	? 37
-																																																	: value.$value ===
-																																																		  'union'
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
 																																																		? 33
-																																																		: value.$value ===
-																																																			  'unsafe'
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
 																																																			? 112
-																																																			: value.$value ===
-																																																				  'use'
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
 																																																				? 46
-																																																				: value.$value ===
-																																																					  'where'
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
 																																																					? 40
-																																																					: value.$value ===
-																																																						  'while'
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
 																																																						? 105
 																																																						: identifier$1(
 																																																								value
@@ -97009,7 +97369,7 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
-			return value.$value === 'super' ? 129 : identifier$1(value);
+			return statesOnly(value, 'super') ? 129 : identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -97067,11 +97427,11 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262_264$
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -97166,11 +97526,11 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263$Slot
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -97268,11 +97628,11 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$262_264$
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -99715,11 +100075,11 @@ const pattern_range$421_start = (value: pattern_range$Slots['start']) => {
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -99925,11 +100285,11 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -100135,11 +100495,11 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -100345,11 +100705,11 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -100555,11 +100915,11 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -100765,11 +101125,11 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -100975,11 +101335,11 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -101185,11 +101545,11 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -101395,11 +101755,11 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -101605,11 +101965,11 @@ const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':
@@ -118410,11 +118770,11 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return value.$value === 'self'
+			return statesOnly(value, 'self')
 				? 479
-				: value.$value === 'super'
+				: statesOnly(value, 'super')
 					? 129
-					: value.$value === 'crate'
+					: statesOnly(value, 'crate')
 						? 130
 						: identifier$1(value);
 		case 'metavariable':

@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { admittedWord, builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind, statedTextOf } from './facts.ts';
+import { admittedWord, statesOnly, builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind, statedTextOf } from './facts.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, flagContainersOf, reachApart, readsWhole, seatsOfBuilt, wrapperSeats, kindsWithWrappers } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
@@ -400,13 +400,18 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const taken = Object.hasOwn(listed, text) ? listed[text] : undefined;
 			return typeof taken === 'number' ? taken : admittedWord(text, listed, site);
 		};
+		const wordOrLeaf = (value: string, seats: readonly PortableSeat[]): unknown => {
+			const seat = leafSeatOf(value, seats);
+			const word = seat === undefined ? value : wordAt(value, seat);
+			return typeof word === 'number' ? word : textOf(word, seats);
+		};
 		const kindOf = (value: unknown, slot: PortableSlotRoute): number | undefined => {
 			if (isNumber(value) || typeof value === 'boolean') {
 				const scalar = taken(value, slot);
 				return scalar === undefined ? undefined : pick(scalar, slot.seats)?.arm.kind;
 			}
 			if (isStructure(value)) return pick(value, slot.seats)?.arm.kind;
-			const placed = typeof value === 'string' ? (tokenKind(value, slot.seats) ?? textOf(value, slot.seats)) : value;
+			const placed = typeof value === 'string' ? (tokenKind(value, slot.seats) ?? wordOrLeaf(value, slot.seats)) : value;
 			return hasKind(placed) ? placed.$type : typeof placed === 'number' ? placed : undefined;
 		};
 		const passes = (test: PortablePickTest, arm: PortableBuildArm, structure: PortableStructure, arms: readonly PortableBuildArm[]): boolean => {
@@ -625,7 +630,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 					const chosen = pick(value, seats);
 					const leaf = chosen?.seat;
 					const word = leaf !== undefined && chosen!.arm.builder === leaf.leaf ? wordAt(text, leaf) : text;
-					if (typeof word === 'number') return seated(word, within(leaf!).slice(depth), false);
+					if (typeof word === 'number' && statesOnly(value, text)) return seated(word, within(leaf!).slice(depth), false);
 				}
 				const built = build(value, seats);
 				if (built.holder === 'host') return { value: undefined, host: { structure: value, seats } };

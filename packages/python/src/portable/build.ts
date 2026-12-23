@@ -19,7 +19,8 @@ import {
 	admittedWord,
 	decimalSpelling,
 	respelled,
-	statedTextOf
+	statedTextOf,
+	statesOnly
 } from '@sittir/common/portable/utils';
 import type { PythonNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -78814,7 +78815,9 @@ const pattern_rest$301_pattern = (value: pattern_rest$301$Slots['pattern']) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return value.$value === '_' ? 89 : identifier$1(admittedStructure(value, slotWords1, 'SplatPatternList.pattern'));
+			return statesOnly(value, '_')
+				? 89
+				: identifier$1(admittedStructure(value, slotWords1, 'SplatPatternList.pattern'));
 		default:
 			return unbuilt('pattern.rest.pattern', value);
 	}
@@ -78884,7 +78887,7 @@ const pattern_rest_map$302_pattern = (value: pattern_rest_map$302$Slots['pattern
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return value.$value === '_'
+			return statesOnly(value, '_')
 				? 89
 				: identifier$1(admittedStructure(value, slotWords1, 'SplatPatternDictionary.pattern'));
 		default:

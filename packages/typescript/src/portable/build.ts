@@ -8,7 +8,8 @@ import {
 	admittedWord,
 	decimalSpelling,
 	noFormBuildsError,
-	spelledValueIs
+	spelledValueIs,
+	statesOnly
 } from '@sittir/common/portable/utils';
 import type { TypescriptNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -2337,7 +2338,7 @@ const attribute_member$287_object = (value: attribute_member$287_object$Item) =>
 		case 'attribute.member':
 			return attribute_member$287(value);
 		case 'identifier':
-			return value.$value === 'super'
+			return statesOnly(value, 'super')
 				? 281
 				: identifier$1(admittedStructure(value, slotWords6, 'DecoratorMemberExpression.object'));
 		default:
@@ -5747,7 +5748,7 @@ const clause_export_namespace$193_moduleExportName = (value: clause_export_names
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'default') return identifier$9(value);
-			return value.$value === 'default'
+			return statesOnly(value, 'default')
 				? 9
 				: identifier$1(admittedStructure(value, slotWords3, 'NamespaceExport.moduleExportName'));
 		case undefined:
@@ -5796,7 +5797,7 @@ const clause_export_specifier$195_alias = (value: clause_export_specifier$195_al
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'default') return identifier$9(value);
-			return value.$value === 'default'
+			return statesOnly(value, 'default')
 				? 9
 				: identifier$1(admittedStructure(value, slotWords3, 'ExportSpecifier.alias'));
 		case undefined:
@@ -5845,7 +5846,7 @@ const clause_export_specifier$195_name = (value: clause_export_specifier$195_nam
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'default') return identifier$9(value);
-			return value.$value === 'default'
+			return statesOnly(value, 'default')
 				? 9
 				: identifier$1(admittedStructure(value, slotWords3, 'ExportSpecifier.name'));
 		case undefined:
@@ -6404,7 +6405,7 @@ const clause_import_specifier$420_name = (value: clause_import_specifier$420_nam
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'default') return identifier$9(value);
-			return value.$value === 'default'
+			return statesOnly(value, 'default')
 				? 9
 				: identifier$1(admittedStructure(value, slotWords3, 'ImportSpecifierAs.name'));
 		case undefined:
@@ -20701,7 +20702,9 @@ const declaration_parameter$329_name = (value: declaration_parameter$330_329$Slo
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -21940,7 +21943,9 @@ const declaration_parameter$330_name = (value: declaration_parameter$330_329$Slo
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -23176,7 +23181,9 @@ const declaration_parameter_private$329_name = (value: declaration_parameter_pri
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -24417,7 +24424,9 @@ const declaration_parameter_private$330_name = (value: declaration_parameter_pri
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -25655,7 +25664,9 @@ const declaration_parameter_protected$329_name = (value: declaration_parameter_p
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -26898,7 +26909,9 @@ const declaration_parameter_protected$330_name = (value: declaration_parameter_p
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -28134,7 +28147,9 @@ const declaration_parameter_public$329_name = (value: declaration_parameter_publ
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -29375,7 +29390,9 @@ const declaration_parameter_public$330_name = (value: declaration_parameter_publ
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -36402,7 +36419,9 @@ const expression_assignment$263_left = (value: expression_assignment$Slots['left
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -95385,7 +95404,7 @@ const expression_call$426_function = (value: expression_call$Slots['function']) 
 		case 'expression.yield.delegate':
 			return unbuilt('expression.call.function', value);
 		case 'identifier':
-			return value.$value === 'import'
+			return statesOnly(value, 'import')
 				? 198
 				: identifier$1(admittedStructure(value, slotWords4, 'CallExpressionCall.function'));
 		case 'false':
@@ -101220,7 +101239,7 @@ const expression_cast_assertion$307_type = (value: expression_cast_assertion$Slo
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return value.$value === 'const' ? 68 : identifier$1(admittedStructure(value, slotWords5, 'AsExpression.type'));
+			return statesOnly(value, 'const') ? 68 : identifier$1(admittedStructure(value, slotWords5, 'AsExpression.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -109312,7 +109331,7 @@ const expression_instantiation$358_function = (value: expression_instantiation$3
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return value.$value === 'import'
+			return statesOnly(value, 'import')
 				? 198
 				: identifier$1(admittedStructure(value, slotWords8, 'TypeQueryInstantiationExpression.function'));
 		case 'qualified':
@@ -125573,7 +125592,7 @@ const identifier_qualified$355_qualifier = (value: identifier_qualified$355_qual
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return value.$value === 'this'
+			return statesOnly(value, 'this')
 				? 280
 				: identifier$1(admittedStructure(value, slotWords7, 'TypeQueryMemberExpression.object'));
 		case 'qualified':
@@ -125897,7 +125916,9 @@ const pattern_assignment$241_left = (value: pattern_assignment$Slots['left']) =>
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -126806,7 +126827,9 @@ const pattern_list$244_elements = (value: pattern_list$Slots['elements']) => {
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -127796,7 +127819,7 @@ const pattern_rest$293_pattern = (value: pattern_rest$Slots['pattern']) => {
 		case 'expression.subscript':
 			return expression_subscript$261(value);
 		case 'identifier':
-			return value.$value === 'undefined'
+			return statesOnly(value, 'undefined')
 				? 109
 				: identifier$1(admittedStructure(value, slotWords2, 'RestPattern.lhsExpression'));
 		case 'undefined':
@@ -140465,7 +140488,9 @@ const statement_loop_for_each$217_target = (value: statement_loop_for_each$Slots
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -142592,7 +142617,9 @@ const statement_loop_for_each_enumerate$217_target = (value: statement_loop_for_
 			return b.lhsExpression(expression_subscript$261(value));
 		case 'identifier':
 			return b.lhsExpression(
-				value.$value === 'undefined' ? 109 : identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
+				statesOnly(value, 'undefined')
+					? 109
+					: identifier$1(admittedStructure(value, slotWords2, 'LhsExpression.content'))
 			);
 		case 'undefined':
 		case 'literal.null.undefined':
@@ -153347,25 +153374,25 @@ const type_predicate$353_name = (value: type_predicate$353_name$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return value.$value === 'this'
+			return statesOnly(value, 'this')
 				? 280
-				: value.$value === 'void'
+				: statesOnly(value, 'void')
 					? 78
-					: value.$value === 'any'
+					: statesOnly(value, 'any')
 						? 39
-						: value.$value === 'number'
+						: statesOnly(value, 'number')
 							? 40
-							: value.$value === 'boolean'
+							: statesOnly(value, 'boolean')
 								? 41
-								: value.$value === 'string'
+								: statesOnly(value, 'string')
 									? 42
-									: value.$value === 'symbol'
+									: statesOnly(value, 'symbol')
 										? 43
-										: value.$value === 'unknown'
+										: statesOnly(value, 'unknown')
 											? 125
-											: value.$value === 'never'
+											: statesOnly(value, 'never')
 												? 126
-												: value.$value === 'object'
+												: statesOnly(value, 'object')
 													? 45
 													: identifier$1(admittedStructure(value, slotWords9, 'TypePredicate.name'));
 		default:
@@ -153689,7 +153716,7 @@ const type_predicate_asserts$338_value = (value: type_predicate_asserts$Slots['v
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return value.$value === 'this' ? 280 : identifier$1(admittedStructure(value, slotWords7, 'Asserts.value'));
+			return statesOnly(value, 'this') ? 280 : identifier$1(admittedStructure(value, slotWords7, 'Asserts.value'));
 		case undefined:
 		case 'predicate':
 		case 'type.predicate':
@@ -153744,7 +153771,9 @@ const type_query$359_expression = (value: type_query$Slots['expression']) => {
 		case 'expression.instantiation':
 			return expression_instantiation$358(value);
 		case 'identifier':
-			return value.$value === 'this' ? 280 : identifier$1(admittedStructure(value, slotWords7, 'TypeQuery.expression'));
+			return statesOnly(value, 'this')
+				? 280
+				: identifier$1(admittedStructure(value, slotWords7, 'TypeQuery.expression'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$355(value);

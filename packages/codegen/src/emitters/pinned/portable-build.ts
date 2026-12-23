@@ -38,7 +38,7 @@ interface Trie {
 	readonly children: Map<string, Trie>;
 }
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'respelled', 'spelledValueIs', 'statedTextOf', 'textIsOneOf'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'respelled', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -748,7 +748,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (seat === undefined) return call(id(name), given);
 			const words = wordArguments(seat);
 			const built = call(id(name), words === undefined ? given : call(id(uses('admittedStructure')), given, ...words));
-			return takenWords(seat).reduceRight<Expression>((rest, [word, kind]) => paren(ternary(binary(dot(given, '$value'), '===', str(word)), num(kind), rest)), built);
+			return takenWords(seat).reduceRight<Expression>((rest, [word, kind]) => paren(ternary(call(id(uses('statesOnly')), given, str(word)), num(kind), rest)), built);
 		};
 		const statements = placement(path, arm, groups, value, builtIn, `${slot.name}'s seats`);
 		return statements.length === 1 ? statements[0] : block(...statements);

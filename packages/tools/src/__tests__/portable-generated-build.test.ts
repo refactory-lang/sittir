@@ -1187,3 +1187,23 @@ describe.each(STORAGES)("a slot's own keyword stated as a name, in %s storage", 
 		}
 	);
 });
+
+describe.each(STORAGES)('a word a build reads before it places it, in %s storage', (nodeStorage) => {
+	const engineOf = async (grammar: 'python' | 'typescript') => createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+	const buildsOf = async (engine: Awaited<ReturnType<typeof engineOf>>, grammar: 'python' | 'typescript', source: string, word: unknown) => {
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+		const changed = JSON.parse(JSON.stringify(runtime.read(engine.parse(source))), (_key, member: unknown) => (member === 'zz' ? word : member)) as PortableStructure;
+		return [() => runtime.build(changed), () => (functionAt(generated, changed.$path) as PathFunction)(changed)];
+	};
+
+	it('refuses a slot a keyword structure does not have, in both builds', async () => {
+		using engine = await engineOf('typescript');
+		for (const run of await buildsOf(engine, 'typescript', 'zz = 1;\n', { $path: 'identifier', $value: 'undefined', unexpected: 'y' })) expect(run).toThrow('unexpected');
+	});
+
+	it('names the slot a reserved lambda body is stated in, in both builds', async () => {
+		using engine = await engineOf('python');
+		for (const run of await buildsOf(engine, 'python', 'lambda: zz\n', 'class')) expect(run).toThrow("Lambda.body: 'class' is a reserved word");
+	});
+});
