@@ -1,0 +1,16 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.ts",
+			"sites": [
+				{ "label": "show, declared", "text": "show", "at": [9, 13], "declares": "show" },
+				{ "label": "box, declared", "text": "box", "at": [14, 17], "declares": "box" },
+				{ "label": "console, read", "text": "console", "at": [22, 29], "unresolved": "missing-context" },
+				{ "label": "log, read off console", "text": "log", "at": [30, 33], "unresolved": "member" },
+				{ "label": "box, read", "text": "box", "at": [34, 37], "uses": "box" },
+				{ "label": "size, read off box", "text": "size", "at": [38, 42], "unresolved": "member" }
+			]
+		}
+	]
+}

@@ -11,7 +11,7 @@
 				{ "label": "value, read", "text": "value", "at": [56, 61], "uses": "value" },
 				{ "label": "total, read before its assignment", "text": "total", "at": [64, 69], "uses": "total" },
 				{ "label": "limit, read", "text": "limit", "at": [72, 77], "uses": "limit" },
-				{ "label": "total, assigned after the closure", "text": "total", "at": [83, 88], "declares": "total" },
+				{ "label": "total, assigned after the closure", "text": "total", "at": [83, 88], "declares": "total", "uses": "total", "reads": false, "writes": true },
 				{ "label": "report, called", "text": "report", "at": [104, 110], "unresolved": "undeclared" },
 				{ "label": "within, passed", "text": "within", "at": [111, 117], "uses": "within" }
 			]
