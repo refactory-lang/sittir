@@ -60,11 +60,10 @@ describe('portable is: python', async () => {
 	const { at, find } = await surfaces('python');
 	const SOURCE = 'class A:\n    @staticmethod\n    def s(): pass\n    @classmethod\n    def c(cls): pass\n    def __init__(self): pass\n    def m(self): pass\n';
 
-	it('reads a method in a class body as a method, a kind of its own, decorated or not', () => {
-		const c = find(SOURCE, 'method_declaration', undefined, 1);
+	it('reads a method that names its instance as a method, a kind of its own', () => {
 		const m = find(SOURCE, 'method_declaration', undefined, 2);
-		expect(at('declaration.member.method')(c)).toBe(true);
 		expect(at('declaration.member.method')(m)).toBe(true);
+		expect(at('declaration.function')(m)).toBe(false);
 	});
 
 	it('reads __init__ in a class body as the constructor, neither method, special method nor function', () => {
@@ -82,10 +81,12 @@ describe('portable is: python', async () => {
 		expect(at('declaration.member.method.static')(c)).toBe(false);
 	});
 
-	it('reads a decorated method in a class body as a method, not a function', () => {
-		const s = find(SOURCE, 'method_declaration');
-		expect(at('declaration.member.method')(s)).toBe(true);
-		expect(at('declaration.function')(s)).toBe(false);
+	it('reads a static or a class method as a function, since the decorator that tells them apart is on the container', () => {
+		for (const nth of [0, 1]) {
+			const method = find(SOURCE, 'method_declaration', undefined, nth);
+			expect(at('declaration.member.method')(method)).toBe(false);
+			expect(at('declaration.function')(method)).toBe(true);
+		}
 	});
 
 	it('reads a dunder outside a class body as a plain function, neither constructor nor special', () => {
