@@ -90,7 +90,7 @@ const GRID: Grid = {
 	'x::Y': ANYWHERE,
 	'x::super': { use: true, call: true, field: false, struct: false },
 	'Vec<T>::Y': { use: false, call: false, field: true, struct: false },
-	'<T>::Y': { use: true, call: true, field: true, struct: false },
+	'<T>::Y': ANYWHERE,
 	'<T>::super': { use: true, call: true, field: false, struct: false },
 	'node x::y, ::Y': ANYWHERE,
 	'config x::y, ::Y': ANYWHERE,

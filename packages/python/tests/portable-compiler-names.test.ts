@@ -162,6 +162,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y38', 'x = (*a or b for a in c)\n', 'expression.comprehension.generator', { body: { $path: 'element.spread', expression: { $path: 'expression.binary.logical.or', left: 'a', right: 'b' } } }, []],
 	['Y38', 'f(*a if b else c)\n', 'element.spread', { expression: { $path: 'expression.conditional', consequence: 'a', condition: 'b', alternative: 'c' } }, []],
 	['Y38', 'x = {k: a if c else b}\n', 'element.pair', { value: { $path: 'expression.conditional', consequence: 'a', condition: 'c', alternative: 'b' } }, []],
+	['Y38', 'q = {"k": a if b else c}\n', 'element.pair', { value: { $path: 'expression.conditional', consequence: 'a', condition: 'b', alternative: 'c' } }, []],
 	['Y38', 'x = {**a for a in b}\n', 'expression.comprehension.map', { body: { $path: 'element.spread.map', expression: 'a' } }, []],
 	['Y38', '*a, b = c\n', 'pattern.element.spread', { pattern: 'a' }, []],
 	['Y38', 'with (x := a, b):\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.collection.tuple', elements: [{ $path: 'expression.assignment', left: 'x', right: 'a' }, 'b'] } }] }, []],
