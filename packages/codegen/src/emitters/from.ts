@@ -734,6 +734,22 @@ function kindDiscriminantCheck(
 	return kindDiscriminantExpr(kind, nodeMap, kindEntries);
 }
 
+function assertItemConfigApart(kind: string, slot: AssembledNonterminal, optionKeys: readonly string[], nodeMap: NodeMap): void {
+	const { branchKinds } = slotResolverKinds(slot, nodeMap);
+	const item = branchKinds.length === 1 ? nodeMap.nodes.get(branchKinds[0]!) : undefined;
+	const itemStorage = item === undefined ? undefined : storageNodeOf(item);
+	if (item === undefined || !(itemStorage instanceof AbstractAssembledCompound) || holdsOwnKind(nodeMap.nodes.get(kind), nodeMap)) return;
+	const shared = itemStorage.slots.map((held) => held.propertyName).find((key) => key === slot.propertyName || optionKeys.includes(key));
+	if (shared === undefined) return;
+	throw emitShapeFailure({
+		code: 'list-item-shares-key',
+		ownerKind: kind,
+		slotName: slot.propertyName,
+		message: `${kind}: the one item kind with a config, '${item.kind}', has a key '${shared}', which is the list's own; a config with that key could be the list or one item`,
+		proposal: `name the slot '${shared}' of '${item.kind}' otherwise`
+	});
+}
+
 function emitRestParamFromResolver(
 	fn: string,
 	factory: string,
@@ -810,6 +826,7 @@ function emitRepeatedChildrenFrom(
 		leadingOptions === undefined
 			? `${factory}(...(${spread} as unknown as Parameters<typeof ${factory}>))`
 			: `(${factory} as (...args: unknown[]) => ${factoryReturnTypeExpr(factory)})(options, ...(${spread} as readonly unknown[]))`;
+	assertItemConfigApart(kind, slot, leadingOptions?.keys ?? [], nodeMap);
 	return emitRestParamFromResolver(
 		fn,
 		factory,
@@ -947,7 +964,7 @@ function emitSeparatedListFrom(
 		(wrapperKind === undefined ? undefined : transparentWrapperContentSlot(wrapperKind, nodeMap)) ?? contentSlot;
 	const wrapperKindExpr = wrapperKind === undefined ? 'undefined' : asciiJson(wrapperKind);
 	const elementKinds = slotResolverKinds(elementSlot, nodeMap);
-	const bagKinds = wrapperKind === undefined ? undefined : [wrapperKind, ...elementKinds.branchKinds];
+	const itemConfig = wrapperKind === undefined ? '' : `, ${asciiJson([wrapperKind, ...elementKinds.branchKinds])}, ${asciiJson(elementSlot.propertyName)}`;
 	const tagKinds = [...new Set([...(wrapperKind === undefined ? [] : [wrapperKind]), ...elementKinds.leafKinds, ...elementKinds.branchKinds])];
 	const resolvable = resolvesLooseInput(elementSlot, nodeMap);
 	const resolvedElements = (varExpr: string): string =>
@@ -957,9 +974,10 @@ function emitSeparatedListFrom(
 	const spreadElements = (varExpr: string): string => `...(${varExpr} as unknown as ${elementsType})`;
 
 	const listElements = (varExpr: string): string =>
-		`_listElements(${varExpr}, ${wrapperKindExpr}, (els) => ${resolvedElements('els')}, ${asciiJson(tagKinds)}${bagKinds === undefined ? '' : `, ${asciiJson(bagKinds)}`})`;
+		`_listElements(${varExpr}, ${wrapperKindExpr}, (els) => ${resolvedElements('els')}, ${asciiJson(tagKinds)}${itemConfig})`;
 	const leadingOptions: LeadingOptions | undefined =
 		surface.optionsType === undefined ? undefined : { type: surface.optionsType, keys: listOptionKeys(surface) };
+	assertItemConfigApart(node.kind, contentSlot, leadingOptions?.keys ?? [], nodeMap);
 
 	return emitRestParamFromResolver(
 		fn,
@@ -1578,6 +1596,16 @@ function emitWrapWithChildrenTable(
 	lines.push('};');
 	lines.push('');
 
+	lines.push('const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined } = {');
+	for (const { kind, childSurface } of entries) {
+		const slot = childSurface === 'spread' ? soleSlotFacts(nodeMap.nodes.get(kind)!, nodeMap)?.slot : undefined;
+		if (slot === undefined) continue;
+		const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
+		lines.push(`  ${asciiJson(kind)}: ${asciiJson([...leafKinds, ...branchKinds])},`);
+	}
+	lines.push('};');
+	lines.push('');
+
 	// Emitted alongside `_wrapKindIds`, never on its own condition: the two
 	// are read by the same branch of `_resolveOneBranch`, so a gate that can
 	// admit one without the other emits a reference to a missing table.
@@ -1819,14 +1847,15 @@ function emitResolverHelpers(
 	lines.push('  wrapperKind: string | undefined,');
 	lines.push('  resolve: (elements: readonly unknown[]) => readonly unknown[],');
 	lines.push('  tagKinds: readonly string[],');
-	lines.push('  bagKinds?: readonly string[],');
+	lines.push('  bagKinds: readonly string[] = [],');
+	lines.push('  itemKey = "",');
 	lines.push('): readonly unknown[] {');
 	lines.push('  const elements = input.map((e) => {');
 	lines.push('    if (typeof e !== "object" || e === null || Array.isArray(e) || isNodeValue(e)) return e;');
 	lines.push('    const tagged = _splitTag(e);');
 	lines.push('    if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);');
-	lines.push('    if (bagKinds === undefined || bagKinds.length === 0) return e;');
-	lines.push('    if (bagKinds.length > 1) throw new Error(`a bag in this list needs a $type tag naming one of [${bagKinds.join(", ")}]: ${describeValue(e)}`);');
+	lines.push('    if (bagKinds.length === 0) return e;');
+	lines.push('    if (bagKinds.length > 1 && !(itemKey in e)) throw new Error(`a bag in this list needs a $type tag naming one of [${bagKinds.join(", ")}]: ${describeValue(e)}`);');
 	lines.push('    return _isFromKind(bagKinds[0]!) ? _resolveByKind(bagKinds[0]!, e) : e;');
 	lines.push('  });');
 	lines.push(
@@ -1867,7 +1896,7 @@ function emitResolverHelpers(
 	// function back to its declared type).
 	lines.push('  const tagged = _splitTag(v);');
 	lines.push('  if (tagged !== undefined) {');
-	lines.push('    const kn = _fromOfTag(tagged.tag, [kind]);');
+	lines.push('    const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);');
 	lines.push('    if (kn !== kind && kind in _wrapKindIds) return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);');
 	lines.push('  }');
 	lines.push('  if (isNodeValue(v)) {');

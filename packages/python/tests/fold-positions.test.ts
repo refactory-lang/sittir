@@ -109,6 +109,7 @@ const calls = ({ build: ir, kinds }: Engine, names: T.Identifier.Bound[]) => ({
 	'an array of names': () => ir.bareTuplePattern(names),
 	'names, an empty array': () => ir.bareTuplePattern(...names, []),
 	'an empty array, names': () => ir.bareTuplePattern([], ...names),
+	// @ts-expect-error after a name the object is an item, and an item's config needs its kind
 	'names, no options': () => ir.bareTuplePattern(...names, {})
 });
 type Calls = ReturnType<typeof calls>;

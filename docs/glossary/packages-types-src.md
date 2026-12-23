@@ -1200,7 +1200,7 @@ Used by the loose bag (`LooseConfigBody`), keyed by each field's slot key. There
 
 ### `packages/types/src/node-surface.ts::CarriedWords`
 
-Puts the words on a value, or on each item of a list or tuple. `undefined` stays bare, so an optional slot's absence carries nothing.
+Puts the words on a value, or on each item of a list or tuple. `undefined` and `null` stay bare, so an optional slot's absence and a hole in a list carry nothing.
 
 ### `packages/types/src/node-surface.ts::Shaped`
 
@@ -3380,6 +3380,14 @@ An array is left whole. It goes to a list kind, and that kind's own slot says wh
 
 The kinds a slot holds only in a narrower form than the kind's own. They are the ones `ExceptKinds` leaves out of a slot's bare arms: for any other kind the slot holds, a value taken through a bare arm is one the slot takes anyway. It is asked before the arms are made, so a grammar without folds does none of the work.
 
-### `packages/types/src/index.ts::WidenChildSlot`
+### `packages/types/src/index.ts::ExceptUntaggedBags`
 
-The loose input of a list's items where a builder takes them as arguments (`LooseValue`). Each member of the item's union is widened on its own, so one member's widening doesn't see that another holds a kind in a narrower form. `Narrowed` is asked of the whole union first and hands each member the kinds it must leave out, by the rule of `ExceptKinds`: python's case pattern takes a wildcard rest bare, but as an item of a tuple the builder places the rest itself, which no parse gives.
+The bare forms of a slot that holds several kinds, without the configs that have no tag. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: `_resolveOne` reads a config among several kinds by its tag alone, and throws. Text, numbers, arrays and nodes stay, because the resolver places those by what they are.
+
+### `packages/types/src/index.ts::OmittableKeys`
+
+The fields a loose config may leave out though the node always holds a value: a kind's options, and the one field a declared default form pins. The generator says so with an optional entry in `__looseHints__`. They are split off where the config's keys are made, so the kind's own config and the one a slot takes are the same type.
+
+### `packages/types/src/index.ts::DefaultFormKeys`
+
+The fields a declared default form pins together, from the interface's `__defaultForm__`: typescript's `object_type` with its two braces. A loose config is a union over them, one arm with all of them and one with none, so one brace alone is refused as the builder refuses it. A default form that pins one field needs no union and goes through `OmittableKeys`: typescript's `member_expression` is held by every expression, and the union there goes past the compiler's depth limit.

@@ -927,14 +927,15 @@ function _listElements(
 	wrapperKind: string | undefined,
 	resolve: (elements: readonly unknown[]) => readonly unknown[],
 	tagKinds: readonly string[],
-	bagKinds?: readonly string[]
+	bagKinds: readonly string[] = [],
+	itemKey = ''
 ): readonly unknown[] {
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
-		if (bagKinds === undefined || bagKinds.length === 0) return e;
-		if (bagKinds.length > 1)
+		if (bagKinds.length === 0) return e;
+		if (bagKinds.length > 1 && !(itemKey in e))
 			throw new Error(
 				`a bag in this list needs a $type tag naming one of [${bagKinds.join(', ')}]: ${describeValue(e)}`
 			);
@@ -1078,6 +1079,193 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	extension_declaration_body: TSKindId.ExtensionDeclarationBody,
 	parameters_elements_receiver_group: TSKindId.ParametersElementsReceiverGroup,
 	closure_parameter: TSKindId.ClosureParameter
+};
+
+const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined } = {
+	declaration_list: [
+		'empty_statement',
+		'const_item',
+		'macro_invocation',
+		'macro_definition_paren',
+		'macro_definition_bracket',
+		'macro_definition_brace',
+		'attribute_item',
+		'inner_attribute_item',
+		'mod_item_external',
+		'mod_item_inline',
+		'foreign_mod_item_semi',
+		'foreign_mod_item_body',
+		'struct_item_brace',
+		'struct_item_tuple',
+		'struct_item_unit',
+		'union_item',
+		'enum_item',
+		'type_item',
+		'function_item',
+		'function_signature_item',
+		'impl_item_body',
+		'impl_item_semi',
+		'trait_item',
+		'associated_type',
+		'let_declaration',
+		'use_declaration',
+		'extern_crate_declaration',
+		'static_item'
+	],
+	trait_bounds: [
+		'unit_type',
+		'identifier',
+		'never_type',
+		'primitive_type',
+		'abstract_type',
+		'reference_type',
+		'metavariable',
+		'pointer_type_const',
+		'pointer_type_mut',
+		'generic_type',
+		'qualified_identifier',
+		'tuple_type',
+		'array_type',
+		'function_type_trait_form',
+		'function_type_fn_form',
+		'macro_invocation',
+		'dynamic_type',
+		'bounded_type',
+		'removed_trait_bound',
+		'lifetime',
+		'higher_ranked_trait_bound'
+	],
+	closure_parameters: ['closure_parameter', 'parameter'],
+	token_tree_pattern_paren: [
+		'token_tree_pattern_paren',
+		'token_tree_pattern_bracket',
+		'token_tree_pattern_brace',
+		'token_repetition_pattern',
+		'token_binding_pattern',
+		'metavariable',
+		'non_special_token'
+	],
+	token_tree_pattern_bracket: [
+		'token_tree_pattern_paren',
+		'token_tree_pattern_bracket',
+		'token_tree_pattern_brace',
+		'token_repetition_pattern',
+		'token_binding_pattern',
+		'metavariable',
+		'non_special_token'
+	],
+	token_tree_pattern_brace: [
+		'token_tree_pattern_paren',
+		'token_tree_pattern_bracket',
+		'token_tree_pattern_brace',
+		'token_repetition_pattern',
+		'token_binding_pattern',
+		'metavariable',
+		'non_special_token'
+	],
+	token_tree_paren: [
+		'token_tree_paren',
+		'token_tree_bracket',
+		'token_tree_brace',
+		'token_repetition',
+		'metavariable',
+		'non_special_token'
+	],
+	token_tree_bracket: [
+		'token_tree_paren',
+		'token_tree_bracket',
+		'token_tree_brace',
+		'token_repetition',
+		'metavariable',
+		'non_special_token'
+	],
+	token_tree_brace: [
+		'token_tree_paren',
+		'token_tree_bracket',
+		'token_tree_brace',
+		'token_repetition',
+		'metavariable',
+		'non_special_token'
+	],
+	delim_token_tree_paren: [
+		'non_special_token',
+		'delim_token_tree_paren',
+		'delim_token_tree_bracket',
+		'delim_token_tree_brace'
+	],
+	delim_token_tree_bracket: [
+		'non_special_token',
+		'delim_token_tree_paren',
+		'delim_token_tree_bracket',
+		'delim_token_tree_brace'
+	],
+	delim_token_tree_brace: [
+		'non_special_token',
+		'delim_token_tree_paren',
+		'delim_token_tree_bracket',
+		'delim_token_tree_brace'
+	],
+	match_block_arms: ['match_arm_with_comma', 'match_arm_block_ending', 'last_match_arm'],
+	trait_interface_declaration_body: [
+		'empty_statement',
+		'const_item',
+		'macro_invocation',
+		'macro_definition_paren',
+		'macro_definition_bracket',
+		'macro_definition_brace',
+		'attribute_item',
+		'inner_attribute_item',
+		'mod_item_external',
+		'mod_item_inline',
+		'foreign_mod_item_semi',
+		'foreign_mod_item_body',
+		'struct_item_brace',
+		'struct_item_tuple',
+		'struct_item_unit',
+		'union_item',
+		'enum_item',
+		'type_item',
+		'method_declaration',
+		'signature_method_declaration',
+		'impl_item_body',
+		'impl_item_semi',
+		'trait_item',
+		'associated_type',
+		'let_declaration',
+		'use_declaration',
+		'extern_crate_declaration',
+		'static_item'
+	],
+	extension_declaration_body: [
+		'empty_statement',
+		'const_item',
+		'macro_invocation',
+		'macro_definition_paren',
+		'macro_definition_bracket',
+		'macro_definition_brace',
+		'attribute_item',
+		'inner_attribute_item',
+		'mod_item_external',
+		'mod_item_inline',
+		'foreign_mod_item_semi',
+		'foreign_mod_item_body',
+		'struct_item_brace',
+		'struct_item_tuple',
+		'struct_item_unit',
+		'union_item',
+		'enum_item',
+		'type_item',
+		'method_declaration',
+		'function_signature_item',
+		'impl_item_body',
+		'impl_item_semi',
+		'trait_item',
+		'associated_type',
+		'let_declaration',
+		'use_declaration',
+		'extern_crate_declaration',
+		'static_item'
+	]
 };
 
 const _wrapElementKinds: { readonly [kind: string]: string } = {
@@ -1496,7 +1684,7 @@ function _resolveOneBranch<T>(
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const kn = _fromOfTag(tagged.tag, [kind]);
+		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
 		if (kn !== kind && kind in _wrapKindIds)
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
@@ -8026,7 +8214,8 @@ export function coerceToEnumVariantListElements(
 			'attributed_enum_variant',
 			(els) => _resolveManyBranch<T.AttributedEnumVariant | T.EnumVariant>(els, 'enum_variant'),
 			['attributed_enum_variant', 'enum_variant'],
-			['attributed_enum_variant', 'enum_variant']
+			['attributed_enum_variant', 'enum_variant'],
+			'enumVariant'
 		) as unknown as NonEmptyArray<Admit<T.AttributedEnumVariant | T.EnumVariant>>)
 	);
 }
@@ -8068,7 +8257,8 @@ export function coerceToFieldDeclarationListElements(
 			'attributed_field_declaration',
 			(els) => _resolveManyBranch<T.AttributedFieldDeclaration | T.FieldDeclaration>(els, 'field_declaration'),
 			['attributed_field_declaration', 'field_declaration'],
-			['attributed_field_declaration', 'field_declaration']
+			['attributed_field_declaration', 'field_declaration'],
+			'fieldDeclaration'
 		) as unknown as NonEmptyArray<Admit<T.AttributedFieldDeclaration | T.FieldDeclaration>>)
 	);
 }
@@ -8160,7 +8350,8 @@ export function coerceToOrderedFieldDeclarationListElements(
 				'dynamic_type',
 				'bounded_type',
 				'removed_trait_bound'
-			]
+			],
+			'type'
 		) as unknown as NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>)
 	);
 }
@@ -8233,7 +8424,8 @@ export function coerceToTypeParametersElements(
 					T.AttributedTypeParameter | T.Metavariable | T.TypeParameter | T.LifetimeParameter | T.ConstParameter
 				>(els, _K2, _K54),
 			['attributed_type_parameter', 'metavariable', 'type_parameter', 'lifetime_parameter', 'const_parameter'],
-			['attributed_type_parameter', 'metavariable', 'type_parameter', 'lifetime_parameter', 'const_parameter']
+			['attributed_type_parameter', 'metavariable', 'type_parameter', 'lifetime_parameter', 'const_parameter'],
+			'content'
 		) as unknown as NonEmptyArray<
 			Admit<T.AttributedTypeParameter | T.Metavariable | T.TypeParameter | T.LifetimeParameter | T.ConstParameter>
 		>)
@@ -8415,7 +8607,8 @@ export function coerceToParametersElements(
 				'dynamic_type',
 				'bounded_type',
 				'removed_trait_bound'
-			]
+			],
+			'content'
 		) as unknown as NonEmptyArray<
 			Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 		>)
@@ -8648,7 +8841,8 @@ export function coerceToTypeArgumentsElements(
 				'integer_literal_binary',
 				'integer_literal_octal',
 				'block'
-			]
+			],
+			'content'
 		) as unknown as NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>)
 	);
 }
@@ -8808,7 +9002,8 @@ export function coerceToArgumentsElements(
 				'range_expression_lower_bounded',
 				'range_expression_upper_bounded',
 				'range_expression_unbounded'
-			]
+			],
+			'expression'
 		) as unknown as NonEmptyArray<Admit<T.Argument | T.Expression>>)
 	);
 }

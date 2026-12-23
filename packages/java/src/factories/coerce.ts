@@ -640,14 +640,15 @@ function _listElements(
 	wrapperKind: string | undefined,
 	resolve: (elements: readonly unknown[]) => readonly unknown[],
 	tagKinds: readonly string[],
-	bagKinds?: readonly string[]
+	bagKinds: readonly string[] = [],
+	itemKey = ''
 ): readonly unknown[] {
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
-		if (bagKinds === undefined || bagKinds.length === 0) return e;
-		if (bagKinds.length > 1)
+		if (bagKinds.length === 0) return e;
+		if (bagKinds.length > 1 && !(itemKey in e))
 			throw new Error(
 				`a bag in this list needs a $type tag naming one of [${bagKinds.join(', ')}]: ${describeValue(e)}`
 			);
@@ -749,6 +750,319 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	qualified_this: TSKindId.QualifiedThis,
 	formal_parameters_receiver: TSKindId.FormalParametersReceiver,
 	string_literal_line: TSKindId.StringLiteralLine
+};
+
+const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined } = {
+	program: [
+		'module_declaration',
+		'package_declaration',
+		'import_declaration',
+		'class_declaration',
+		'record_declaration',
+		'interface_declaration',
+		'annotation_type_declaration',
+		'enum_declaration',
+		'expression_statement',
+		'labeled_statement',
+		'if_statement',
+		'while_statement',
+		'for_statement',
+		'enhanced_for_statement',
+		'block',
+		'assert_statement',
+		'do_statement',
+		'break_statement',
+		'continue_statement',
+		'return_statement',
+		'yield_statement',
+		'switch_expression',
+		'synchronized_statement',
+		'local_variable_declaration',
+		'throw_statement',
+		'try_statement_catches',
+		'try_statement_finally',
+		'try_with_resources_statement',
+		'method_declaration'
+	],
+	inferred_parameters: ['identifier'],
+	argument_list: [
+		'decimal_integer_literal_arm1',
+		'decimal_integer_literal_arm2',
+		'hex_integer_literal',
+		'decimal_floating_point_literal_arm4_arm1',
+		'decimal_floating_point_literal_arm4_arm2',
+		'hex_floating_point_literal_arm1',
+		'true',
+		'false',
+		'null_literal',
+		'this',
+		'identifier',
+		'assignment_expression',
+		'binary_expression',
+		'instanceof_expression',
+		'lambda_expression',
+		'ternary_expression',
+		'update_expression_postfix',
+		'update_expression_prefix',
+		'octal_integer_literal',
+		'binary_integer_literal',
+		'decimal_floating_point_literal_arm1',
+		'decimal_floating_point_literal_arm2',
+		'decimal_floating_point_literal_arm3_arm1',
+		'decimal_floating_point_literal_arm3_arm2',
+		'hex_floating_point_literal_arm2',
+		'character_literal',
+		'string_literal_line',
+		'string_literal_text_block',
+		'class_literal',
+		'qualified_this',
+		'parenthesized_expression',
+		'object_creation_expression',
+		'field_access',
+		'array_access',
+		'method_invocation',
+		'method_reference',
+		'array_creation_expression',
+		'template_expression',
+		'unary_expression',
+		'cast_expression',
+		'switch_expression'
+	],
+	type_arguments: [
+		'integral_type',
+		'floating_point_type',
+		'boolean_type',
+		'identifier',
+		'scoped_type_identifier',
+		'generic_type',
+		'array_type',
+		'annotated_type',
+		'wildcard'
+	],
+	dimensions: ['marker_annotation', 'annotation'],
+	switch_block: ['switch_block_statement_group', 'switch_rule'],
+	record_pattern_body: ['record_pattern_component', 'record_pattern'],
+	block: [
+		'module_declaration',
+		'package_declaration',
+		'import_declaration',
+		'class_declaration',
+		'record_declaration',
+		'interface_declaration',
+		'annotation_type_declaration',
+		'enum_declaration',
+		'expression_statement',
+		'labeled_statement',
+		'if_statement',
+		'while_statement',
+		'for_statement',
+		'enhanced_for_statement',
+		'block',
+		'assert_statement',
+		'do_statement',
+		'break_statement',
+		'continue_statement',
+		'return_statement',
+		'yield_statement',
+		'switch_expression',
+		'synchronized_statement',
+		'local_variable_declaration',
+		'throw_statement',
+		'try_statement_catches',
+		'try_statement_finally',
+		'try_with_resources_statement'
+	],
+	catch_type: [
+		'integral_type',
+		'floating_point_type',
+		'boolean_type',
+		'identifier',
+		'scoped_type_identifier',
+		'generic_type',
+		'array_type'
+	],
+	annotation_argument_list: [
+		'decimal_integer_literal_arm1',
+		'decimal_integer_literal_arm2',
+		'hex_integer_literal',
+		'decimal_floating_point_literal_arm4_arm1',
+		'decimal_floating_point_literal_arm4_arm2',
+		'hex_floating_point_literal_arm1',
+		'true',
+		'false',
+		'null_literal',
+		'this',
+		'identifier',
+		'assignment_expression',
+		'binary_expression',
+		'instanceof_expression',
+		'lambda_expression',
+		'ternary_expression',
+		'update_expression_postfix',
+		'update_expression_prefix',
+		'octal_integer_literal',
+		'binary_integer_literal',
+		'decimal_floating_point_literal_arm1',
+		'decimal_floating_point_literal_arm2',
+		'decimal_floating_point_literal_arm3_arm1',
+		'decimal_floating_point_literal_arm3_arm2',
+		'hex_floating_point_literal_arm2',
+		'character_literal',
+		'string_literal_line',
+		'string_literal_text_block',
+		'class_literal',
+		'qualified_this',
+		'parenthesized_expression',
+		'object_creation_expression',
+		'field_access',
+		'array_access',
+		'method_invocation',
+		'method_reference',
+		'array_creation_expression',
+		'template_expression',
+		'unary_expression',
+		'cast_expression',
+		'switch_expression',
+		'element_value_array_initializer',
+		'marker_annotation',
+		'annotation',
+		'element_value_pair'
+	],
+	module_body: [
+		'requires_module_directive',
+		'exports_module_directive',
+		'opens_module_directive',
+		'uses_module_directive',
+		'provides_module_directive'
+	],
+	enum_body_declarations: [
+		'field_declaration',
+		'record_declaration',
+		'method_declaration',
+		'compact_constructor_declaration',
+		'class_declaration',
+		'interface_declaration',
+		'annotation_type_declaration',
+		'enum_declaration',
+		'block',
+		'static_initializer',
+		'constructor_declaration'
+	],
+	modifiers: ['marker_annotation', 'annotation'],
+	type_parameters: ['type_parameter'],
+	type_bound: [
+		'integral_type',
+		'floating_point_type',
+		'boolean_type',
+		'identifier',
+		'scoped_type_identifier',
+		'generic_type',
+		'array_type',
+		'annotated_type'
+	],
+	type_list: [
+		'integral_type',
+		'floating_point_type',
+		'boolean_type',
+		'identifier',
+		'scoped_type_identifier',
+		'generic_type',
+		'array_type',
+		'annotated_type'
+	],
+	class_body: [
+		'field_declaration',
+		'record_declaration',
+		'method_declaration',
+		'compact_constructor_declaration',
+		'class_declaration',
+		'interface_declaration',
+		'annotation_type_declaration',
+		'enum_declaration',
+		'block',
+		'static_initializer',
+		'constructor_declaration'
+	],
+	annotation_type_body: [
+		'annotation_type_element_declaration',
+		'constant_declaration',
+		'class_declaration',
+		'interface_declaration',
+		'enum_declaration',
+		'annotation_type_declaration'
+	],
+	interface_body: [
+		'constant_declaration',
+		'enum_declaration',
+		'method_declaration',
+		'class_declaration',
+		'interface_declaration',
+		'record_declaration',
+		'annotation_type_declaration'
+	],
+	throws: [
+		'integral_type',
+		'floating_point_type',
+		'boolean_type',
+		'identifier',
+		'scoped_type_identifier',
+		'generic_type',
+		'array_type',
+		'annotated_type'
+	],
+	array_creation_expression_arm1: ['dimensions_expr', 'dimensions'],
+	for_statement_arm: [
+		'decimal_integer_literal_arm1',
+		'decimal_integer_literal_arm2',
+		'hex_integer_literal',
+		'decimal_floating_point_literal_arm4_arm1',
+		'decimal_floating_point_literal_arm4_arm2',
+		'hex_floating_point_literal_arm1',
+		'true',
+		'false',
+		'null_literal',
+		'this',
+		'identifier',
+		'assignment_expression',
+		'binary_expression',
+		'instanceof_expression',
+		'lambda_expression',
+		'ternary_expression',
+		'update_expression_postfix',
+		'update_expression_prefix',
+		'octal_integer_literal',
+		'binary_integer_literal',
+		'decimal_floating_point_literal_arm1',
+		'decimal_floating_point_literal_arm2',
+		'decimal_floating_point_literal_arm3_arm1',
+		'decimal_floating_point_literal_arm3_arm2',
+		'hex_floating_point_literal_arm2',
+		'character_literal',
+		'string_literal_line',
+		'string_literal_text_block',
+		'class_literal',
+		'qualified_this',
+		'parenthesized_expression',
+		'object_creation_expression',
+		'field_access',
+		'array_access',
+		'method_invocation',
+		'method_reference',
+		'array_creation_expression',
+		'template_expression',
+		'unary_expression',
+		'cast_expression',
+		'switch_expression'
+	],
+	string_literal_line: [
+		'string_fragment',
+		'escape_sequence_arm1',
+		'escape_sequence_arm2',
+		'escape_sequence_arm3',
+		'escape_sequence_arm4',
+		'escape_sequence_arm5',
+		'string_interpolation'
+	]
 };
 
 const _wrapElementKinds: { readonly [kind: string]: string } = {
@@ -985,7 +1299,7 @@ function _resolveOneBranch<T>(
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const kn = _fromOfTag(tagged.tag, [kind]);
+		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
 		if (kn !== kind && kind in _wrapKindIds)
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
@@ -7085,7 +7399,8 @@ export function coerceToEnumConstants(...input: T.EnumConstants.LooseArgs): Retu
 			'enum_constant',
 			(els) => _resolveManyLeaf<T.EnumConstant | T.Identifier>(els, 'identifier', _S0, 'EnumConstants.name'),
 			['enum_constant', 'identifier'],
-			['enum_constant']
+			['enum_constant'],
+			'name'
 		) as unknown as NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>)
 	);
 }

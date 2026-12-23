@@ -642,14 +642,15 @@ function _listElements(
 	wrapperKind: string | undefined,
 	resolve: (elements: readonly unknown[]) => readonly unknown[],
 	tagKinds: readonly string[],
-	bagKinds?: readonly string[]
+	bagKinds: readonly string[] = [],
+	itemKey = ''
 ): readonly unknown[] {
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
-		if (bagKinds === undefined || bagKinds.length === 0) return e;
-		if (bagKinds.length > 1)
+		if (bagKinds.length === 0) return e;
+		if (bagKinds.length > 1 && !(itemKey in e))
 			throw new Error(
 				`a bag in this list needs a $type tag naming one of [${bagKinds.join(', ')}]: ${describeValue(e)}`
 			);
@@ -751,6 +752,101 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	channel_type_send_only: TSKindId.ChannelTypeSendOnly,
 	channel_type_receive_only: TSKindId.ChannelTypeReceiveOnly,
 	type_constraint: TSKindId.TypeConstraint
+};
+
+const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined } = {
+	expression_list: [
+		'identifier',
+		'int_literal_arm1',
+		'int_literal_arm2',
+		'int_literal_arm3',
+		'int_literal_arm4',
+		'int_literal_arm5',
+		'float_literal_arm2',
+		'nil',
+		'true',
+		'false',
+		'iota',
+		'unary_expression',
+		'binary_expression',
+		'selector_expression',
+		'index_expression',
+		'slice_expression',
+		'call_expression',
+		'type_assertion_expression',
+		'type_conversion_expression',
+		'type_instantiation_expression',
+		'composite_literal',
+		'func_literal',
+		'raw_string_literal',
+		'interpreted_string_literal',
+		'float_literal_arm1',
+		'float_literal_arm3',
+		'float_literal_arm4_arm1',
+		'float_literal_arm4_arm2',
+		'float_literal_arm4_arm3',
+		'imaginary_literal_arm1',
+		'imaginary_literal_arm2',
+		'imaginary_literal_arm3',
+		'imaginary_literal_arm4',
+		'imaginary_literal_arm5',
+		'imaginary_literal_arm6',
+		'imaginary_literal_arm7',
+		'imaginary_literal_arm8',
+		'imaginary_literal_arm9_arm1',
+		'imaginary_literal_arm9_arm2',
+		'imaginary_literal_arm9_arm3',
+		'rune_literal_plain',
+		'rune_literal_escaped_hex_byte',
+		'rune_literal_escaped_octal_byte',
+		'rune_literal_escaped_little_u',
+		'rune_literal_escaped_big_u',
+		'rune_literal_escaped_char',
+		'parenthesized_expression'
+	],
+	type_elem: [
+		'identifier',
+		'generic_type',
+		'qualified_type',
+		'pointer_type',
+		'struct_type',
+		'interface_type',
+		'array_type',
+		'slice_type',
+		'map_type',
+		'channel_type_bidirectional',
+		'channel_type_send_only',
+		'channel_type_receive_only',
+		'function_type',
+		'negated_type',
+		'parenthesized_type'
+	],
+	select_statement: ['communication_case', 'default_case'],
+	interpreted_string_literal: [
+		'interpreted_string_literal_content',
+		'escape_sequence_arm1',
+		'escape_sequence_arm2',
+		'escape_sequence_arm3',
+		'escape_sequence_arm4',
+		'escape_sequence_arm5'
+	],
+	type_constraint: [
+		'identifier',
+		'generic_type',
+		'qualified_type',
+		'pointer_type',
+		'struct_type',
+		'interface_type',
+		'array_type',
+		'slice_type',
+		'map_type',
+		'channel_type_bidirectional',
+		'channel_type_send_only',
+		'channel_type_receive_only',
+		'function_type',
+		'negated_type',
+		'parenthesized_type'
+	]
 };
 
 const _wrapElementKinds: { readonly [kind: string]: string } = {
@@ -1013,7 +1109,7 @@ function _resolveOneBranch<T>(
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const kn = _fromOfTag(tagged.tag, [kind]);
+		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
 		if (kn !== kind && kind in _wrapKindIds)
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
@@ -5198,7 +5294,8 @@ export function coerceToImportSpecs(...input: T.ImportSpecs.LooseArgs): ReturnTy
 			'import_spec',
 			(els) => _resolveMany<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>(els, _K0, _K5),
 			['import_spec', 'raw_string_literal', 'interpreted_string_literal'],
-			['import_spec', 'raw_string_literal', 'interpreted_string_literal']
+			['import_spec', 'raw_string_literal', 'interpreted_string_literal'],
+			'path'
 		) as unknown as NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>)
 	);
 }

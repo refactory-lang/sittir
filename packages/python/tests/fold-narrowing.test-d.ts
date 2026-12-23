@@ -8,6 +8,7 @@
 
 import python from '../src/index.ts';
 import { buildBareTuplePattern } from '../src/factories/raw.ts';
+import type { TSKindId } from '../src/kinds.ts';
 import type * as T from '../src/types.ts';
 import { createEngine } from '@sittir/common';
 import { Delimiter } from '@sittir/common/utils';
@@ -326,7 +327,7 @@ export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(
 	ids: T.Identifier.Bound[],
 	words: string[],
 	wide: T.BareTuplePattern.LooseArgs,
-	attribute: T.Attribute.LooseConfig
+	attribute: T.Attribute.LooseConfig & { readonly $type: TSKindId.Attribute }
 ): void {
 	const ir = py.build;
 	const target = (value: T.ForInClause.LooseConfig['target']): void => void value;
@@ -387,15 +388,16 @@ export function aListGivenWhatIsNoItemIsNotSaidToBuildItsKind(
 	const gapFirst: T.BareTuplePattern.Bound = ir.bareTuplePattern(maybe, 'b');
 	// @ts-expect-error the same, in a slot given as a list
 	const lambda: T.LambdaExpression.Bound = ir.lambdaExpression({ parameters: ['b', maybe], body: 'x' });
-	// @ts-expect-error a lambda's whole input lets undefined in among the parameters
 	const wide: T.LambdaExpression.Bound = ir.lambdaExpression(wideLambda);
 	// @ts-expect-error an unchecked argument doesn't hide the tuple beside it
 	const hidden: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', unchecked, tuple);
+	// @ts-expect-error an array of undefined holds no parameters, however long it is
 	const without: T.LambdaExpression.Bound = ir.lambdaExpression({ parameters: noParameters, body: 'x' });
+	const noneGiven: T.LambdaExpression.Bound = ir.lambdaExpression({ parameters: [], body: 'x' });
 	const alone: T.BareTuplePattern.Bound = ir.bareTuplePattern(unchecked);
 	const beside: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', unchecked);
 	const listed: T.BareTuplePattern.Bound = ir.bareTuplePattern([unchecked]);
-	void [first, last, config, absent, listedAbsent, gap, gapFirst, lambda, wide, hidden, without, alone, beside, listed];
+	void [first, last, config, absent, listedAbsent, gap, gapFirst, lambda, wide, hidden, without, noneGiven, alone, beside, listed];
 }
 
 export function anIdentifierNamedUnderscoreNamesARestParameter(param: HeldAs<ReturnType<T.TypedParameter.Bound['name']>, T.RestPattern>): void {

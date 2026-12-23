@@ -45,6 +45,7 @@ describe('a loose builder takes every argument its strict builder takes', () => 
 			return undefined;
 		})();
 		expect(alone).toBeDefined();
+		// @ts-expect-error a config beside other elements needs its kind
 		expect(() => rust.build.parametersElements(a!, bag)).toThrow(alone!);
 	});
 

@@ -427,10 +427,10 @@ export function listRestParamType(
 	element: string,
 	options: string | undefined,
 	optionsRequired = false,
-	arrayElement = element,
-	lone?: string
+	list?: string
 ): string {
-	return listRows([`...elements: ${itemsTypeOf(minimum, element)}`, `elements: ListItems<${itemsTypeOf(minimum, arrayElement)}>`, ...(lone === undefined ? [] : [lone])], options, optionsRequired);
+	const items = itemsTypeOf(minimum, element);
+	return listRows([`...elements: ${items}`, `elements: ListItems<${items}>`, ...(list === undefined ? [] : [`list: ${list}`])], options, optionsRequired);
 }
 
 function listRows(forms: readonly string[], options: string | undefined, optionsRequired: boolean): string {

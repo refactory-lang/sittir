@@ -969,14 +969,15 @@ function _listElements(
 	wrapperKind: string | undefined,
 	resolve: (elements: readonly unknown[]) => readonly unknown[],
 	tagKinds: readonly string[],
-	bagKinds?: readonly string[]
+	bagKinds: readonly string[] = [],
+	itemKey = ''
 ): readonly unknown[] {
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
-		if (bagKinds === undefined || bagKinds.length === 0) return e;
-		if (bagKinds.length > 1)
+		if (bagKinds.length === 0) return e;
+		if (bagKinds.length > 1 && !(itemKey in e))
 			throw new Error(
 				`a bag in this list needs a $type tag naming one of [${bagKinds.join(', ')}]: ${describeValue(e)}`
 			);
@@ -1108,6 +1109,280 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	type_argument_list_bound: TSKindId.TypeArgumentListBound,
 	record_base_names: TSKindId.RecordBaseNames,
 	element_binding_expression: TSKindId.ElementBindingExpression
+};
+
+const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined } = {
+	attribute_argument_list: ['attribute_argument'],
+	type_parameter_list: ['type_parameter'],
+	declaration_list: [
+		'class_declaration',
+		'struct_declaration',
+		'enum_declaration_with_body',
+		'enum_declaration_without_body',
+		'delegate_declaration',
+		'field_declaration',
+		'method_declaration',
+		'event_declaration',
+		'event_field_declaration',
+		'record_declaration',
+		'constructor_declaration',
+		'destructor_declaration',
+		'indexer_declaration',
+		'interface_declaration',
+		'namespace_declaration',
+		'operator_declaration',
+		'conversion_operator_declaration',
+		'property_declaration',
+		'using_directive',
+		'preproc_if'
+	],
+	accessor_list: ['accessor_declaration'],
+	bracketed_parameter_list: ['parameter', 'parameter_array'],
+	parameter_list: ['parameter', 'parameter_array'],
+	argument_list: ['argument'],
+	tuple_pattern: ['identifier', 'discard', 'tuple_pattern'],
+	block: [
+		'break_statement',
+		'continue_statement',
+		'empty_statement',
+		'block',
+		'checked_statement',
+		'do_statement',
+		'expression_statement',
+		'fixed_statement',
+		'for_statement',
+		'return_statement',
+		'lock_statement',
+		'yield_statement',
+		'switch_statement_parenthesized',
+		'switch_statement_tuple',
+		'throw_statement',
+		'try_statement',
+		'unsafe_statement',
+		'using_statement',
+		'foreach_statement',
+		'goto_statement',
+		'labeled_statement',
+		'if_statement',
+		'while_statement',
+		'local_declaration_statement',
+		'local_function_statement',
+		'preproc_if_in_top_level'
+	],
+	array_rank_specifier: [
+		'null_literal',
+		'integer_literal_arm1',
+		'integer_literal_arm2',
+		'integer_literal_arm3',
+		'boolean_literal',
+		'identifier',
+		'base_keyword',
+		'binary_expression',
+		'interpolated_string_expression',
+		'conditional_expression',
+		'conditional_access_expression',
+		'character_literal',
+		'real_literal_arm1',
+		'real_literal_arm2',
+		'real_literal_arm3',
+		'real_literal_arm4',
+		'string_literal',
+		'verbatim_string_literal',
+		'raw_string_literal',
+		'assignment_expression',
+		'invocation_expression',
+		'postfix_unary_expression',
+		'prefix_unary_expression',
+		'await_expression',
+		'object_creation_expression',
+		'parenthesized_expression',
+		'is_expression',
+		'is_pattern_expression',
+		'as_expression',
+		'cast_expression',
+		'checked_expression',
+		'collection_expression',
+		'switch_expression',
+		'throw_expression',
+		'default_expression',
+		'lambda_expression',
+		'with_expression',
+		'sizeof_expression',
+		'typeof_expression',
+		'makeref_expression',
+		'ref_expression',
+		'reftype_expression',
+		'refvalue_expression',
+		'stackalloc_expression',
+		'range_expression',
+		'array_creation_expression',
+		'anonymous_method_expression',
+		'anonymous_object_creation_expression',
+		'implicit_array_creation_expression',
+		'implicit_object_creation_expression',
+		'implicit_stackalloc_expression',
+		'initializer_expression',
+		'query_expression',
+		'preproc_if_in_expression',
+		'this_keyword',
+		'member_access_expression',
+		'tuple_expression',
+		'generic_name',
+		'element_access_expression',
+		'element_binding_expression',
+		'pointer_indirection_expression',
+		'parenthesized_lvalue_expression'
+	],
+	tuple_type: ['tuple_element'],
+	switch_body: ['switch_section'],
+	positional_pattern_clause: ['subpattern'],
+	parenthesized_variable_designation: ['discard', 'identifier', 'parenthesized_variable_designation'],
+	order_by_clause: ['ordering'],
+	tuple_expression: ['argument'],
+	preproc_else: [
+		'class_declaration',
+		'struct_declaration',
+		'enum_declaration_with_body',
+		'enum_declaration_without_body',
+		'delegate_declaration',
+		'field_declaration',
+		'method_declaration',
+		'event_declaration',
+		'event_field_declaration',
+		'record_declaration',
+		'constructor_declaration',
+		'destructor_declaration',
+		'indexer_declaration',
+		'interface_declaration',
+		'namespace_declaration',
+		'operator_declaration',
+		'conversion_operator_declaration',
+		'property_declaration',
+		'using_directive',
+		'preproc_if'
+	],
+	preproc_else_in_top_level: [
+		'break_statement',
+		'continue_statement',
+		'empty_statement',
+		'extern_alias_directive',
+		'using_directive',
+		'global_attribute',
+		'preproc_if_in_top_level',
+		'namespace_declaration',
+		'class_declaration',
+		'struct_declaration',
+		'enum_declaration_with_body',
+		'enum_declaration_without_body',
+		'interface_declaration',
+		'delegate_declaration',
+		'record_declaration',
+		'file_scoped_namespace_declaration',
+		'block',
+		'checked_statement',
+		'do_statement',
+		'expression_statement',
+		'fixed_statement',
+		'for_statement',
+		'return_statement',
+		'lock_statement',
+		'yield_statement',
+		'switch_statement_parenthesized',
+		'switch_statement_tuple',
+		'throw_statement',
+		'try_statement',
+		'unsafe_statement',
+		'using_statement',
+		'foreach_statement',
+		'goto_statement',
+		'labeled_statement',
+		'if_statement',
+		'while_statement',
+		'local_declaration_statement',
+		'local_function_statement'
+	],
+	for_statement_conditions_initializer: [
+		'null_literal',
+		'integer_literal_arm1',
+		'integer_literal_arm2',
+		'integer_literal_arm3',
+		'boolean_literal',
+		'identifier',
+		'variable_declaration',
+		'base_keyword',
+		'binary_expression',
+		'interpolated_string_expression',
+		'conditional_expression',
+		'conditional_access_expression',
+		'character_literal',
+		'real_literal_arm1',
+		'real_literal_arm2',
+		'real_literal_arm3',
+		'real_literal_arm4',
+		'string_literal',
+		'verbatim_string_literal',
+		'raw_string_literal',
+		'assignment_expression',
+		'invocation_expression',
+		'postfix_unary_expression',
+		'prefix_unary_expression',
+		'await_expression',
+		'object_creation_expression',
+		'parenthesized_expression',
+		'is_expression',
+		'is_pattern_expression',
+		'as_expression',
+		'cast_expression',
+		'checked_expression',
+		'collection_expression',
+		'switch_expression',
+		'throw_expression',
+		'default_expression',
+		'lambda_expression',
+		'with_expression',
+		'sizeof_expression',
+		'typeof_expression',
+		'makeref_expression',
+		'ref_expression',
+		'reftype_expression',
+		'refvalue_expression',
+		'stackalloc_expression',
+		'range_expression',
+		'array_creation_expression',
+		'anonymous_method_expression',
+		'anonymous_object_creation_expression',
+		'implicit_array_creation_expression',
+		'implicit_object_creation_expression',
+		'implicit_stackalloc_expression',
+		'initializer_expression',
+		'query_expression',
+		'preproc_if_in_expression',
+		'this_keyword',
+		'member_access_expression',
+		'tuple_expression',
+		'generic_name',
+		'element_access_expression',
+		'element_binding_expression',
+		'pointer_indirection_expression',
+		'parenthesized_lvalue_expression'
+	],
+	calling_convention_arm: ['identifier'],
+	type_argument_list_bound: [
+		'implicit_type',
+		'identifier',
+		'predefined_type',
+		'array_type',
+		'alias_qualified_name',
+		'qualified_name',
+		'generic_name',
+		'nullable_type',
+		'pointer_type',
+		'function_pointer_type',
+		'tuple_type',
+		'ref_type',
+		'scoped_type'
+	],
+	record_base_names: ['identifier', 'alias_qualified_name', 'qualified_name', 'generic_name']
 };
 
 const _wrapElementKinds: { readonly [kind: string]: string } = {
@@ -1487,7 +1762,7 @@ function _resolveOneBranch<T>(
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const kn = _fromOfTag(tagged.tag, [kind]);
+		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
 		if (kn !== kind && kind in _wrapKindIds)
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
@@ -13475,7 +13750,8 @@ export function coerceToAttributes(...input: T.Attributes.LooseArgs): ReturnType
 					'Attributes.name'
 				),
 			['attribute', 'identifier', 'alias_qualified_name', 'qualified_name', 'generic_name'],
-			['attribute', 'alias_qualified_name', 'qualified_name', 'generic_name']
+			['attribute', 'alias_qualified_name', 'qualified_name', 'generic_name'],
+			'name'
 		) as unknown as NonEmptyArray<
 			Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
 		>)
@@ -13694,7 +13970,8 @@ export function coerceToArguments(...input: T.Arguments.LooseArgs): ReturnType<t
 				'pointer_indirection_expression',
 				'parenthesized_lvalue_expression',
 				'declaration_expression'
-			]
+			],
+			'content'
 		) as unknown as NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>)
 	);
 }
@@ -13935,7 +14212,8 @@ export function coerceToSubpatterns(...input: T.Subpatterns.LooseArgs): ReturnTy
 				'and_pattern',
 				'list_pattern',
 				'type_pattern'
-			]
+			],
+			'pattern'
 		) as unknown as NonEmptyArray<Admit<T.Subpattern | T.Pattern>>)
 	);
 }

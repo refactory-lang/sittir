@@ -2282,10 +2282,10 @@ export namespace Alternation {
 	export type LooseArgs =
 		| [
 				...children:
-					| TwoOrMoreArgs<LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
-					| [T.Alternation.Loose]
+					| TwoOrMoreArgs<LooseValue<T.Term | null, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [Admit<T.Alternation> | T.Alternation.LooseConfig]
 		  ]
-		| [children: ListItems<TwoOrMoreArgs<LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [children: ListItems<TwoOrMoreArgs<LooseValue<T.Term | null, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.Alternation;
 	type NonEmptySlots = Proven<
 		[KeyRefusesEmpty<Config, 'terms'>, KeyRefusesEmpty<LooseConfig, 'terms'>, SetterRefusesEmpty<Bound, 'terms'>]
@@ -2317,9 +2317,9 @@ export namespace Term {
 		| [children: ListItems<NonEmptyArgs<Admit<T.TermGroup>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					T.Term.Loose | LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| NonEmptyArgs<LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [Admit<T.Term> | T.Term.LooseConfig]
 		  ]
 		| [children: ListItems<NonEmptyArgs<LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.Term;

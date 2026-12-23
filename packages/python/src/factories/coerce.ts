@@ -860,14 +860,15 @@ function _listElements(
 	wrapperKind: string | undefined,
 	resolve: (elements: readonly unknown[]) => readonly unknown[],
 	tagKinds: readonly string[],
-	bagKinds?: readonly string[]
+	bagKinds: readonly string[] = [],
+	itemKey = ''
 ): readonly unknown[] {
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
-		if (bagKinds === undefined || bagKinds.length === 0) return e;
-		if (bagKinds.length > 1)
+		if (bagKinds.length === 0) return e;
+		if (bagKinds.length > 1 && !(itemKey in e))
 			throw new Error(
 				`a bag in this list needs a $type tag naming one of [${bagKinds.join(', ')}]: ${describeValue(e)}`
 			);
@@ -996,6 +997,110 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	rest_pattern: TSKindId.RestPattern,
 	map_rest_pattern: TSKindId.MapRestPattern,
 	as_pattern_target: TSKindId.AsPatternTarget
+};
+
+const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined } = {
+	module: [
+		'_simple_statements',
+		'if_statement',
+		'for_statement',
+		'while_statement',
+		'try_statement',
+		'with_statement',
+		'function_definition',
+		'class_definition',
+		'decorated_definition',
+		'match_statement'
+	],
+	match_block: ['case_clause'],
+	global_statement: ['identifier'],
+	nonlocal_statement: ['identifier'],
+	block: [
+		'_simple_statements',
+		'if_statement',
+		'for_statement',
+		'while_statement',
+		'try_statement',
+		'with_statement',
+		'function_definition',
+		'class_definition',
+		'decorated_definition',
+		'match_statement'
+	],
+	concatenated_string: ['string'],
+	string_content: [
+		'escape_interpolation',
+		'not_escape_sequence',
+		'string_fragment',
+		'escape_sequence_unicode_fixed',
+		'escape_sequence_unicode_wide',
+		'escape_sequence_hex',
+		'escape_sequence_octal',
+		'escape_sequence_line_break',
+		'escape_sequence_simple',
+		'escape_sequence_named'
+	],
+	format_specifier: ['format_specifier_text', 'format_expression'],
+	comprehension_clauses: ['for_in_clause', 'if_clause'],
+	except_clause_exception_list: [
+		'identifier',
+		'integer_decimal_imaginary',
+		'integer_decimal_plain',
+		'true',
+		'false',
+		'none',
+		'ellipsis',
+		'comparison_operator',
+		'not_operator',
+		'boolean_operator',
+		'lambda_expression',
+		'await',
+		'binary_operator',
+		'string',
+		'concatenated_string',
+		'integer_hex_long',
+		'integer_hex_plain',
+		'integer_octal_long',
+		'integer_octal_plain',
+		'integer_binary_long',
+		'integer_binary_plain',
+		'integer_legacy_octal_long',
+		'integer_legacy_octal_plain',
+		'integer_decimal_long',
+		'float_point',
+		'float_leading_point',
+		'float_scientific',
+		'unary_operator',
+		'attribute',
+		'subscript',
+		'call',
+		'list',
+		'list_comprehension',
+		'dictionary',
+		'dictionary_comprehension',
+		'set',
+		'set_comprehension',
+		'tuple',
+		'parenthesized_expression',
+		'generator_expression',
+		'rest_pattern',
+		'conditional_expression',
+		'named_expression',
+		'as_pattern'
+	],
+	block_class_declaration: [
+		'_simple_statements',
+		'if_statement',
+		'for_statement',
+		'while_statement',
+		'try_statement',
+		'with_statement',
+		'method_declaration',
+		'constructor_declaration',
+		'class_definition',
+		'decorated_definition_class_declaration',
+		'match_statement'
+	]
 };
 
 const _wrapElementKinds: { readonly [kind: string]: string } = {
@@ -1335,7 +1440,7 @@ function _resolveOneBranch<T>(
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const kn = _fromOfTag(tagged.tag, [kind]);
+		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
 		if (kn !== kind && kind in _wrapKindIds)
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}

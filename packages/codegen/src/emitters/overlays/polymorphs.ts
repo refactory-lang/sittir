@@ -634,7 +634,7 @@ function flattenShape(
 			method: [
 				`export const ${m} = <${PFV}, ${CF}>(parent: PF, child: CF) =>`,
 				`	(config?: unknown, ${OPTS}): ReturnType<PF> =>`,
-				`		config === undefined || _built(config) ? ${CALL_PO('config')} : ${CALL_PO(`${CALL_C}(config)`)};`
+				`		config === undefined || _built(config) || ${asciiJson(k)} in Object(config) ? ${CALL_PO('config')} : ${CALL_PO(`${CALL_C}(config)`)};`
 			],
 			typeFor
 		};
