@@ -491,6 +491,18 @@ Whether a value is a node of one kind id, a coordinate of that kind included (`i
 
 Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. An object that fails it is the child's config, and the child's own admission checks it.
 
+### `packages/common/src/utils.ts::isFormConfig`
+
+Whether what a form that leaves one slot was given is the config holding that slot, and not the slot's value. It is the test a kind with one slot applies (`isWrapperConfig`), with one case more: a config tagged with the form's own kind that also gives a slot the form sets is a whole node of that kind, so it is the value (`bang({ $type: PrefixUnaryExpression, operator: '-', expression: 'x' })` builds `! - x`). An untagged one is still read as the config, so the structure check can refuse the slot by name.
+
+### `packages/common/src/utils.ts::formConfig`
+
+The config a form was given, after the engine's check has seen it: a slot the form sets is refused as a key the kind does not declare there, under `'runtime'` only. The key list is built only when an engine checks. Returns the config itself.
+
+### `packages/common/src/utils.ts::formArgument`
+
+The value a form whose one slot holds one kind was given: a node of that kind, or nothing, as it is; anything else is that kind's own arguments, so its builder is called with them. A form that takes a config there has told it apart first (`isFormConfig`).
+
 ### `packages/common/src/utils.ts::configFieldOr`
 
 The value of the key `key` when the input is a config object (not a node, not an array) that carries it, else `orElse()`. An empty object is a config too, one that leaves the slot out (`undefined`), never the slot's content: `build.parameters({})` is `build.parameters()`. The fallback is a thunk so it runs only when no config was given, which keeps a bare-input refusal from firing for a config. It takes and returns `unknown` for the reason `isNodeOfKind` never narrows: the `in` and `!isNode` narrowing it replaces relates the members of a `.Bound`-bearing union. A coordinate is a node value, never a config (`isNodeValue`).

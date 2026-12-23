@@ -246,80 +246,72 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('lookaheadAssertion.eq builds the parent', () => {
 			const node = ir.lookaroundAssertion.lookaheadAssertion.eq({
-				pattern: {
-					$type: TSKindId.Alternation,
-					terms: [
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never,
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never
-					]
-				} as never
-			});
+				$type: TSKindId.Alternation,
+				terms: [
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never,
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never
+				]
+			} as never);
 			expect(node.$type).toBe(TSKindId.LookaroundAssertion);
 			expect((node as any).content()?.$type).toBe(TSKindId.LookaheadAssertion);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('lookaheadAssertion.bang builds the parent', () => {
 			const node = ir.lookaroundAssertion.lookaheadAssertion.bang({
-				pattern: {
-					$type: TSKindId.Alternation,
-					terms: [
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never,
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never
-					]
-				} as never
-			});
+				$type: TSKindId.Alternation,
+				terms: [
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never,
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never
+				]
+			} as never);
 			expect(node.$type).toBe(TSKindId.LookaroundAssertion);
 			expect((node as any).content()?.$type).toBe(TSKindId.LookaheadAssertion);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('lookbehindAssertion.eq builds the parent', () => {
 			const node = ir.lookaroundAssertion.lookbehindAssertion.eq({
-				pattern: {
-					$type: TSKindId.Alternation,
-					terms: [
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never,
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never
-					]
-				} as never
-			});
+				$type: TSKindId.Alternation,
+				terms: [
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never,
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never
+				]
+			} as never);
 			expect(node.$type).toBe(TSKindId.LookaroundAssertion);
 			expect((node as any).content()?.$type).toBe(TSKindId.LookbehindAssertion);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('lookbehindAssertion.bang builds the parent', () => {
 			const node = ir.lookaroundAssertion.lookbehindAssertion.bang({
-				pattern: {
-					$type: TSKindId.Alternation,
-					terms: [
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never,
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never
-					]
-				} as never
-			});
+				$type: TSKindId.Alternation,
+				terms: [
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never,
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never
+				]
+			} as never);
 			expect(node.$type).toBe(TSKindId.LookaroundAssertion);
 			expect((node as any).content()?.$type).toBe(TSKindId.LookbehindAssertion);
 			expect(node.$render!().length).toBeGreaterThan(0);
@@ -372,20 +364,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('lookahead_assertion sub-factories', () => {
 		it('eq builds the parent', () => {
 			const node = ir.lookaheadAssertion.eq({
-				pattern: {
-					$type: TSKindId.Alternation,
-					terms: [
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never,
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never
-					]
-				} as never
-			});
+				$type: TSKindId.Alternation,
+				terms: [
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never,
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never
+				]
+			} as never);
 			expect(node.$type).toBe(TSKindId.LookaheadAssertion);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Eq);
@@ -393,20 +383,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('bang builds the parent', () => {
 			const node = ir.lookaheadAssertion.bang({
-				pattern: {
-					$type: TSKindId.Alternation,
-					terms: [
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never,
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never
-					]
-				} as never
-			});
+				$type: TSKindId.Alternation,
+				terms: [
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never,
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never
+				]
+			} as never);
 			expect(node.$type).toBe(TSKindId.LookaheadAssertion);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Bang);
@@ -460,20 +448,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('lookbehind_assertion sub-factories', () => {
 		it('eq builds the parent', () => {
 			const node = ir.lookbehindAssertion.eq({
-				pattern: {
-					$type: TSKindId.Alternation,
-					terms: [
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never,
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never
-					]
-				} as never
-			});
+				$type: TSKindId.Alternation,
+				terms: [
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never,
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never
+				]
+			} as never);
 			expect(node.$type).toBe(TSKindId.LookbehindAssertion);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Eq);
@@ -481,20 +467,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('bang builds the parent', () => {
 			const node = ir.lookbehindAssertion.bang({
-				pattern: {
-					$type: TSKindId.Alternation,
-					terms: [
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never,
-						{
-							$type: TSKindId.Term,
-							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
-						} as never
-					]
-				} as never
-			});
+				$type: TSKindId.Alternation,
+				terms: [
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never,
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never
+				]
+			} as never);
 			expect(node.$type).toBe(TSKindId.LookbehindAssertion);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Bang);
