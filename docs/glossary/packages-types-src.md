@@ -1054,11 +1054,17 @@ A node typed as its whole kind is not one of these. Setting a slot on it gives t
 
 ### `packages/types/src/node-surface.ts::NarrowedSetters`
 
-The setters of a `Narrowed` node. Each takes what the kind's own setter takes, because the edited node may go anywhere the kind goes; the place it is put into decides whether it fits. A slot that takes a list keeps both of its forms, items given apart and items in one array.
+The setters of a `Narrowed` node. Each takes what the kind's own setter takes, because the edited node may go anywhere the kind goes; the place it is put into decides whether it fits. A slot that takes a list keeps both of its forms, items given apart and items in one array. A slot that holds a list node (`$listSlots`) also takes that list's builder arguments, with or without its leading options, so every form the kind's own setter accepts returns the narrowed node.
 
 ### `packages/types/src/node-surface.ts::SetNarrowed`
 
-What a narrowed node's setter returns: the node the kind's own setter returns, narrowed by the value given and by the narrowings of the slots left alone. Setting a slot drops the narrowings of the slots it clears (`ClearedBy`), since those no longer hold what was read from them.
+What a narrowed node's setter returns: the node the kind's own setter returns, narrowed by the value given (`GivenRead`) and by the narrowings of the slots left alone. Setting a slot drops the narrowings of the slots it clears (`ClearedBy`), since those no longer hold what was read from them.
+
+The slot that was set starts from what the kind's own setter declares it to read as, never from the slot's read before the edit. A child put into a parsed node was not parsed, so it reads as a built one, while the children left alone still read as parsed.
+
+### `packages/types/src/node-surface.ts::GivenRead`
+
+What a slot reads as once a value of type `V` was given to it, where the kind's own setter declares it to read as `Declared`. A setter also takes values the slot never reads back: a config, a wrapper whose items the slot stores, a list written as separate arguments. So the value narrows the read only where it is one of the declared reads. A node keeps its kind (`GivenNode`), and its own narrowings where it has any. A list is taken item by item and reads as `readonly`, as every list a node returns is frozen (`GivenItems`). Anything else reads as declared.
 
 ### `packages/types/src/node-surface.ts::NarrowingMember`
 

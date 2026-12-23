@@ -45,6 +45,9 @@ export function aStrictlyBuiltTuplesElementsAreNotWrittenTo(name: T.Identifier.B
 	buildBareTuplePattern(name).elements().push(name);
 }
 
+type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
+function expectTrue<_T extends true>(): void {}
+
 type HeldAs<Held, Kind extends { readonly $type: unknown }> = Extract<Held, { readonly $type: Kind['$type'] }>;
 
 export function aSetterOnARestHeldAsAParameterKeepsWhatItIsGiven(
@@ -61,6 +64,7 @@ export function aSetterOnARestHeldAsAParameterKeepsWhatItIsGiven(
 	ir.typedParameter({ name: built.$with.pattern(wildcard).$with.pattern(name), type });
 	ir.typedParameter({ name: builtMap.$with.pattern(name), type });
 	ir.typedParameter({ name: parsedMap.$with.pattern(name), type });
+	ir.typedParameter({ name: ir.mapRestPattern('_').$with.pattern(name), type });
 	// @ts-expect-error a built rest, set to _, names no parameter
 	ir.typedParameter({ name: built.$with.pattern(wildcard), type });
 	// @ts-expect-error a parsed rest, set to _, names no parameter
@@ -100,15 +104,42 @@ export function aSetterOnATupleKeepsTheItemsItIsGiven(
 
 export function aSetterOnALambdaKeepsItsOtherReads(): void {
 	const ir = py.build;
-	const lambda = ir.lambdaExpression({ body: ir.identifier('b') });
-	const set = lambda.$with.body(ir.identifier('c'));
-	const bodies: T.Identifier.Bound[] = [set.body(), lambda.$with.parameters().body(), set.$with.body(ir.identifier('d')).body()];
-	const wide: T.LambdaExpression.Bound[] = [lambda, set];
-	void [bodies, wide];
+	const [a, b] = [ir.identifier('a'), ir.identifier('b')] as const;
+	const lambda = ir.lambdaExpression({ body: b });
+	const set = lambda.$with.body(a);
+	expectTrue<Equals<ReturnType<typeof set.body>, T.Identifier.Bound>>();
+	const again = set.$with.body(b);
+	expectTrue<Equals<ReturnType<typeof again.body>, T.Identifier.Bound>>();
+	const [cleared, one, two, array] = [lambda.$with.parameters(), lambda.$with.parameters(a), lambda.$with.parameters(a, b), lambda.$with.parameters([a, b])];
+	expectTrue<Equals<ReturnType<typeof cleared.body>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof one.body>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof two.body>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof array.body>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof array.parameters>, readonly [T.Identifier.Bound, T.Identifier.Bound]>>();
+	const wide: T.LambdaExpression.Bound[] = [lambda, set, again, cleared, one, two, array];
+	void wide;
 }
 
-type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
-function expectTrue<_T extends true>(): void {}
+export function aSetterGivenAWrapperReadsWhatItHolds(): void {
+	const ir = py.build;
+	const set = ir.lambdaExpression({ body: ir.identifier('b') }).$with.parameters(ir.lambdaParameters(ir.identifier('a')));
+	const wide: T.LambdaExpression.Bound = set;
+	expectTrue<Equals<ReturnType<typeof set.parameters>, ReturnType<T.LambdaExpression.Bound['parameters']>>>();
+	expectTrue<Equals<ReturnType<typeof set.body>, T.Identifier.Bound>>();
+	// @ts-expect-error a list of parameters is read, not the wrapper it was given
+	set.parameters()?.$render();
+	void wide;
+}
+
+export function theItemsATupleIsSetToAreNotWrittenTo(item: T.CasePattern.Bound): void {
+	const ir = py.build;
+	const tuple = ir.bareTuplePattern(ir.listPattern());
+	// @ts-expect-error the list is the node's own
+	tuple.$with.elements(item).elements().push(item);
+	// @ts-expect-error the list is the node's own
+	tuple.$with.elements([item]).elements().push(item);
+}
+
 
 export function aTupleBuiltFromOneArrayReadsAsItsItemsGivenApart(): void {
 	const a = py.build.identifier('a');
