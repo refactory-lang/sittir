@@ -2343,9 +2343,9 @@ A seated value spelled item by item. An erred node is left as it is, so the read
 
 A structure with the holes of a flag's template filled from the text a slot holds, matched against the template's pattern; text that spells no such flag throws.
 
-### `packages/common/src/portable/project-values.ts::startRead`
+### `packages/common/src/portable/project-values.ts::withRead`
 
-Forgets the nodes handed on by the last read. `project` calls it before reading.
+Runs one `project` call with its own record of handed-on nodes, and restores the caller's after, so a `project` made from a carry callback leaves the outer read's record as it was. `project` answers for the node it is given as an owner would: a node erred by itself is kept, a wrapper too, and otherwise the result is `settled`.
 
 ### `packages/common/src/portable/project-values.ts::handed`
 

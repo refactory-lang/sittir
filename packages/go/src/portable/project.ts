@@ -22,11 +22,11 @@ import {
 	slotValue,
 	spelledText,
 	spelledToken,
-	startRead,
 	storedRead,
 	unclaimed,
 	valueKinds,
-	valueText
+	valueText,
+	withRead
 } from '@sittir/common/portable/utils';
 import { nativeSlots } from '../wrap.js';
 const fixedText = (kind: number): any => {
@@ -20018,7 +20018,11 @@ const read = (
 						? kept(node, { reason: 'error' }, carried)
 						: readNode(node, undefined, undefined, carried, mode, fold)
 					: node;
-export const project = (node: any, carried?: ((node: any, carry: any) => unknown) | undefined): any => {
-	startRead();
-	return read(node, carried, 1);
-};
+export const project = (node: any, carried?: ((node: any, carry: any) => unknown) | undefined) =>
+	withRead(() =>
+		isNode(node)
+			? erred(node)
+				? kept(node, { reason: 'error' }, carried)
+				: settled(node, read(node, carried, 1), carried, readThrough)
+			: read(node, carried, 1)
+	);

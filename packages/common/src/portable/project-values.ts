@@ -171,9 +171,17 @@ export const erred = (node: { readonly $type: number }): boolean => {
 	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || (errors !== undefined && holdsMissing(node, errors));
 };
 
-const handedOn = new Set<string>();
+let handedOn = new Set<string>();
 
-export const startRead = (): void => handedOn.clear();
+export const withRead = <T>(read: () => T): T => {
+	const outer = handedOn;
+	handedOn = new Set();
+	try {
+		return read();
+	} finally {
+		handedOn = outer;
+	}
+};
 
 export const handed = <T extends { readonly $type: number }>(node: T): T => {
 	const span = spanOf(node);

@@ -306,6 +306,28 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		expect([...differing]).toEqual([]);
 	}, 900_000);
 
+	it('answers for a recovered node projected on its own, and for its own read when a callback projects again', async () => {
+		const { text } = emitThroughPin('src/portable/project.ts', await inputFor('rust'));
+		writeFileSync(join(dir, 'rust-root-reader.ts'), text!);
+		const { project } = (await import(join(dir, 'rust-root-reader.ts'))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		for (const nodeStorage of ['object', 'arena'] as const) {
+			using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage });
+			const carries = (value: unknown, also?: () => void): string[] => {
+				const found: string[] = [];
+				project(value, (node, carry) => {
+					found.push(`${engine.trivia.kindName(node.$type)}:${(carry as { reason: string }).reason}`);
+					also?.();
+				});
+				return found;
+			};
+			const [recovered] = engine.parse('fn f(: u8,b: i32) -> u8 { 1 }\n').$query().$descendants.ofType(engine.kinds.AttributedParameter);
+			expect(carries(recovered)).toEqual(['attributed_parameter:error']);
+			const calls = engine.parse('fn f() { g(1, $); h(2, $); }\n');
+			const alone = carries(calls);
+			expect(carries(calls, () => void project(engine.parse('')))).toEqual(alone);
+		}
+	});
+
 	it.each(READ_GRAMMARS)('reads broken %s sources as today does, or keeps text today drops, in both storages', async (grammar) => {
 		const { text } = emitThroughPin('src/portable/project.ts', await inputFor(grammar));
 		writeFileSync(join(dir, `${grammar}-broken-reader.ts`), text!);

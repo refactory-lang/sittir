@@ -1399,7 +1399,9 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			'fold'
 		)
 	);
-	const project = t.exportStatementDefaultDeclaration({ content: constant('project', lambda(block(t.expressionStatement(call(value('startRead'))), ret(call(id('read'), id('node'), id('carried'), num(1)))), 'node', 'carried')) });
+	const readRoot = call(id('read'), id('node'), id('carried'), num(1));
+	const answered = ternary(call(value('isNode'), id('node')), paren(ternary(erredNode, keep(reason('error')), call(value('settled'), id('node'), readRoot, id('carried'), id('readThrough')))), readRoot);
+	const project = t.exportStatementDefaultDeclaration({ content: constant('project', lambda(call(value('withRead'), t.arrowFunction.callSignature({ parameters: t.formalParameters(), body: answered })), 'node', 'carried')) });
 
 	const fixedTextFunction = constant(
 		'fixedText',
