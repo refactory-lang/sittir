@@ -402,7 +402,7 @@ The portable build emitter moves in as its first module. `portable/build.ts` sta
   - `emitModule<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<EmitOutput>`, which is `runPinned('emit', request)` with the memo slot of the grammar and the module.
 - Produces, in `packages/codegen/src/bindings/pinned-memo.ts`:
   - `PinnedMemo.read<T>(mode: string, input: string, run: () => Promise<T>, slot?: string): Promise<T>`. With a slot, the entry is `<mode>/<sha256(slot)>.json` and holds `{ reader, input: sha256(input), value }`. A hit needs both to match; a miss overwrites the entry.
-- Produces, in `packages/codegen/src/generate.ts`:
+- Produces, in `packages/codegen/src/emit-generated.ts`:
   - `emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted>`, with `interface Emitted { readonly text: string; readonly diagnostics: readonly EmitDiagnostic[] }`.
   - It throws `GrammarDiagnosticError` with `emit-pinned-gap` (`severity: 'error'`, `canProceed: false`) when `text` is absent or any diagnostic has that code.
   - It returns the other diagnostics, which `generate()` reports as it reports the portable module's today.
@@ -556,7 +556,7 @@ The recipe, for `src/render/node.rs`, then `src/render/hash.rs`, `packages/<g>/s
 
 The recipe, for `packages/codegen/src/grammar-shapes/grammar-shape.<g>.ts` (`grammar-shapes/emit-grammar-shape.ts`). Module key: `grammar-shape.ts`. The gate is the shapes regenerated with the same tokens and comments, in place of the grammar regeneration. Their layout may change (Task 4, Layout): eight object literals the string emitter breaks are written on one line where they fit.
 
-Done. The eight shapes hold the same tokens as before; the render writes a short object on one line.
+Done. The eight shapes hold the same tokens as before; the render writes a short object on one line. `emitGenerated` and `Emitted` moved from `generate.ts` to `emit-generated.ts`, so the shape script and generation share them without a cycle; that module and `emit-grammar-shape.ts` are outside the compiler type-check project.
 
 ### Task 22: The vocabulary generator
 
@@ -576,7 +576,7 @@ The recipe, for `examples/*.generated.ts` (`packages/tools/src/emit/factory-sour
 
 **Files:**
 - Modify: `packages/codegen/src/run-codegen.ts` (`writeModule`, `writeData`)
-- Modify: `packages/codegen/src/generate.ts` (`Emitted.text` is `EmittedText`)
+- Modify: `packages/codegen/src/emit-generated.ts` (`Emitted.text` is `EmittedText`)
 - Modify: the tools generators' writes, all but the vocabulary generator's, which stays as it is (Task 22)
 - Delete: the string helpers no caller is left with. Find them with infigraph's `detect_dead_code`.
 - Modify: `packages/tools/src/probe/stages.ts`, which reads a kind's interface out of `emitTypes`'s text with a regex; it reads the declaration from the types module's emit input and `emitTypes` and the text printer of the type items are then deleted.
