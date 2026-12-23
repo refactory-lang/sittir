@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { accessorsOf, compareNames, formatNamesComparison, namesDiffer, publicNamesOf, runComparePublicNames, type PublicNames } from '../src/compare/public-names.ts';
 
-const names = (over: Partial<PublicNames>): PublicNames => ({ kinds: [], build: [], strictBuild: [], guards: [], accessors: {}, ...over });
+const names = (over: Partial<PublicNames>): PublicNames => ({ kinds: [], build: [], strictBuild: [], guards: [], callable: { build: [], strictBuild: [] }, accessors: {}, ...over });
 
 describe('the accessors of a generated types file', () => {
 	it('reads each exported interface’s no-argument members and what they return', () => {
@@ -26,11 +26,13 @@ describe('comparing the public names of two trees', () => {
 	const base = names({
 		kinds: ['A', 'B'],
 		build: ['a', 'a.form'],
+		callable: { build: ['a', 'a.form'], strictBuild: [] },
 		accessors: { A: [{ name: 'x', returns: 'X' }, { name: 'y', returns: 'Y' }], B: [{ name: 'x', returns: 'X' }], Gone: [] }
 	});
 	const head = names({
 		kinds: ['A', 'C'],
 		build: ['a'],
+		callable: { build: [], strictBuild: [] },
 		accessors: { A: [{ name: 'x', returns: 'X | undefined' }, { name: 'z', returns: 'Z' }], B: [{ name: 'x', returns: 'X' }], New: [] }
 	});
 
@@ -38,6 +40,7 @@ describe('comparing the public names of two trees', () => {
 		const comparison = compareNames(base, head);
 		expect(comparison.names.kinds).toEqual({ removed: ['B'], added: ['C'] });
 		expect(comparison.names.build).toEqual({ removed: ['a.form'], added: [] });
+		expect(comparison.calls.build).toEqual({ noLongerCallable: ['a'], nowCallable: [] });
 		expect(comparison.goneKinds).toEqual(['Gone']);
 		expect(comparison.newKinds).toEqual(['New']);
 		expect(comparison.accessors).toEqual([{ removed: ['y'], added: ['z'], kinds: ['A'] }]);

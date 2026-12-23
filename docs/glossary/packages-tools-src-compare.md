@@ -52,7 +52,7 @@ The command: compares, prints the report, writes the JSON when asked, and exits 
 
 ### `packages/tools/src/compare/public-names.ts::runComparePublicNames`
 
-Lists, per grammar, the public names that one of two checkouts has and the other does not: its kinds, every builder and form on the default and the strict surface, its guards, and each node interface's accessors. It takes checkouts, not git refs, because a tree's modules have to resolve their dependencies to load. It reports and exits 0.
+Lists, per grammar, the public names that one of two checkouts has and the other does not: its kinds, every builder and form on the default and the strict surface and whether each can be called, its guards, and each node interface's accessors. It takes checkouts, not git refs, because a tree's modules have to resolve their dependencies to load. It reports and exits 0.
 
 ### `packages/tools/src/compare/public-names.ts::publicNamesOf`
 
@@ -60,7 +60,7 @@ One grammar's public names in one checkout, read from its generated modules: `ir
 
 ### `packages/tools/src/compare/public-names.ts::compareNames`
 
-What went and what came in each group of names, the node interfaces only one side has, and for kinds both have, the accessors that went or came, with kinds that changed alike in one row, and the accessors that may be `undefined` on one side only.
+What went and what came in each group of names, the builders a surface keeps that stopped or started being callable (a kind whose builder gives way to its forms keeps its name), the node interfaces only one side has, and for kinds both have, the accessors that went or came, with kinds that changed alike in one row, and the accessors that may be `undefined` on one side only.
 
 ### `packages/tools/src/compare/public-names.ts::formatNamesComparison`
 

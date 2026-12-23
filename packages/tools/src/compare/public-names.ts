@@ -13,7 +13,10 @@ export interface Accessor {
 	readonly returns: string;
 }
 
+type Surface = 'build' | 'strictBuild';
+
 export type PublicNames = Readonly<Record<NameGroup, readonly string[]>> & {
+	readonly callable: Readonly<Record<Surface, readonly string[]>>;
 	readonly accessors: Readonly<Record<string, readonly Accessor[]>>;
 };
 
@@ -26,8 +29,14 @@ interface AccessorChange extends NameChange {
 	readonly kinds: readonly string[];
 }
 
+interface CallChange {
+	readonly noLongerCallable: readonly string[];
+	readonly nowCallable: readonly string[];
+}
+
 export interface NamesComparison {
 	readonly names: Readonly<Record<NameGroup, NameChange>>;
+	readonly calls: Readonly<Record<Surface, CallChange>>;
 	readonly goneKinds: readonly string[];
 	readonly newKinds: readonly string[];
 	readonly accessors: readonly AccessorChange[];
@@ -54,6 +63,14 @@ function changeOf(base: readonly string[], head: readonly string[]): NameChange 
 	return { removed: base.filter((name) => !inHead.has(name)), added: head.filter((name) => !inBase.has(name)) };
 }
 
+function callChangeOf(base: PublicNames, head: PublicNames, surface: Surface): CallChange {
+	const wasCallable = new Set(base.callable[surface]);
+	const isCallable = new Set(head.callable[surface]);
+	const inBase = new Set(base[surface]);
+	const kept = head[surface].filter((name) => inBase.has(name));
+	return { noLongerCallable: kept.filter((name) => wasCallable.has(name) && !isCallable.has(name)), nowCallable: kept.filter((name) => isCallable.has(name) && !wasCallable.has(name)) };
+}
+
 const mayBeUndefined = (returns: string): boolean => /\bundefined\b/.test(returns);
 
 export function compareNames(base: PublicNames, head: PublicNames): NamesComparison {
@@ -77,6 +94,7 @@ export function compareNames(base: PublicNames, head: PublicNames): NamesCompari
 	}
 	return {
 		names: Object.fromEntries(NAME_GROUPS.map((group) => [group, changeOf(base[group], head[group])])) as Record<NameGroup, NameChange>,
+		calls: { build: callChangeOf(base, head, 'build'), strictBuild: callChangeOf(base, head, 'strictBuild') },
 		goneKinds: kinds.removed,
 		newKinds: kinds.added,
 		accessors: [...grouped.values()].sort((a, b) => b.kinds.length - a.kinds.length),
@@ -87,7 +105,8 @@ export function compareNames(base: PublicNames, head: PublicNames): NamesCompari
 const changed = ({ removed, added }: NameChange): boolean => removed.length > 0 || added.length > 0;
 
 export function namesDiffer(comparison: NamesComparison): boolean {
-	return Object.values(comparison.names).some(changed) || comparison.goneKinds.length > 0 || comparison.newKinds.length > 0 || comparison.accessors.length > 0 || comparison.optionality.length > 0;
+	const calls = Object.values(comparison.calls).some(({ noLongerCallable, nowCallable }) => noLongerCallable.length > 0 || nowCallable.length > 0);
+	return calls || Object.values(comparison.names).some(changed) || comparison.goneKinds.length > 0 || comparison.newKinds.length > 0 || comparison.accessors.length > 0 || comparison.optionality.length > 0;
 }
 
 export function formatNamesComparison(grammar: string, comparison: NamesComparison, limit: number): string {
@@ -101,6 +120,10 @@ export function formatNamesComparison(grammar: string, comparison: NamesComparis
 		list(`${group} removed`, comparison.names[group].removed);
 		list(`${group} added`, comparison.names[group].added);
 	}
+	for (const surface of ['build', 'strictBuild'] as const) {
+		list(`${surface} kept but no longer callable, forms only`, comparison.calls[surface].noLongerCallable);
+		list(`${surface} kept and now callable`, comparison.calls[surface].nowCallable);
+	}
 	list('kind types gone', comparison.goneKinds);
 	list('kind types new', comparison.newKinds);
 	for (const { removed, added, kinds } of comparison.accessors) lines.push(`  accessors ${removed.join(', ') || '-'} → ${added.join(', ') || '-'} on ${kinds.length}: ${cut(kinds)}`);
@@ -110,7 +133,7 @@ export function formatNamesComparison(grammar: string, comparison: NamesComparis
 
 const BUILT_IN = new Set(['length', 'name', 'prototype', 'arguments', 'caller', 'constructor']);
 
-function membersOf(value: unknown, path: string, into: Set<string>, above: ReadonlySet<unknown>): Set<string> {
+function membersOf(value: unknown, path: string, into: Map<string, boolean>, above: ReadonlySet<unknown>): Map<string, boolean> {
 	if (value === null || (typeof value !== 'function' && typeof value !== 'object') || above.has(value) || above.size > 5) return into;
 	const seen = new Set(above).add(value);
 	for (const key of Object.getOwnPropertyNames(value)) {
@@ -118,13 +141,17 @@ function membersOf(value: unknown, path: string, into: Set<string>, above: Reado
 		const held = (value as Record<string, unknown>)[key];
 		if (typeof held !== 'function' && typeof held !== 'object') continue;
 		const at = path === '' ? key : `${path}.${key}`;
-		into.add(at);
+		into.set(at, typeof held === 'function');
 		membersOf(held, at, into, seen);
 	}
 	return into;
 }
 
-const namesIn = (value: unknown): string[] => [...membersOf(value, '', new Set(), new Set())].sort();
+function namesIn(value: unknown): { readonly all: string[]; readonly callable: string[] } {
+	const members = membersOf(value, '', new Map(), new Set());
+	const all = [...members.keys()].sort();
+	return { all, callable: all.filter((name) => members.get(name) === true) };
+}
 
 function directoryOf(tree: RepoTree): string {
 	if (tree.directory === undefined) throw new Error(`${tree.label}: public names are read from a checkout with its packages installed; give the path of one, not a git ref`);
@@ -141,11 +168,14 @@ export async function publicNamesOf(directory: string, grammar: string): Promise
 		}
 	};
 	const [build, strict, guards, kinds] = await Promise.all(['ir.ts', 'ir-strict.ts', 'is.ts', 'kinds.ts'].map(load));
+	const defaults = namesIn(build!['ir']);
+	const exact = namesIn(strict!['ir']);
 	return {
 		kinds: Object.keys(kinds!['TSKindId'] as object).filter((key) => !/^\d+$/.test(key)).sort(),
-		build: namesIn(build!['ir']),
-		strictBuild: namesIn(strict!['ir']),
-		guards: namesIn(guards!['is']),
+		build: defaults.all,
+		strictBuild: exact.all,
+		guards: namesIn(guards!['is']).all,
+		callable: { build: defaults.callable, strictBuild: exact.callable },
 		accessors: accessorsOf(readFileSync(join(source, 'types.ts'), 'utf8'))
 	};
 }
