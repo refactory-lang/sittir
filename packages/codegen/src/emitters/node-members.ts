@@ -3,7 +3,7 @@ import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isRequired, type AssembledAlias, type AssembledList, type AssembledNonterminal, type AuthoredCompound } from '../compiler/model/node-map.ts';
-import { chainWrapExpr, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
+import { chainWrapExpr, wholeHops, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
 import { kindDiscriminantExpr } from './kind-discriminant.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { spelledReadExpr } from './shared.ts';
@@ -85,7 +85,8 @@ export interface NodeMemberSpec {
 function hoistedArgsWrap(chain: WrapperChain, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope: string, slot: AssembledNonterminal, from = 0): string {
 	const arrow = chainWrapExpr(chain, nodeMap, factoryScope, !isRequired(slot), from);
 	const rest = arrow.startsWith('(v: readonly never[])');
-	return rest ? `(args: readonly never[]) => [(${arrow})(args)]` : `(args: readonly never[]) => args.map((v) => wrapHoisted(v, ${arrow}, ${kindDiscriminantExpr(chain.storage[from]!, nodeMap, kindEntries)}))`;
+	const whole = wholeHops(chain, nodeMap, from).map((hop) => kindDiscriminantExpr(chain.storage[hop]!, nodeMap, kindEntries));
+	return rest ? `(args: readonly never[]) => [(${arrow})(${whole.length === 0 ? 'args' : `wholeOr(args, [${whole.join(', ')}])`})]` : `(args: readonly never[]) => args.map((v) => wrapHoisted(v, ${arrow}, ${kindDiscriminantExpr(chain.storage[from]!, nodeMap, kindEntries)}))`;
 }
 
 export function withHoists(setters: readonly SetterEntry[], node: { readonly kind: string; readonly slots: readonly AssembledNonterminal[] } | AssembledAlias<AuthoredCompound | AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope = ''): SetterEntry[] {

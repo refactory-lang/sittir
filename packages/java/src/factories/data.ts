@@ -7,6 +7,7 @@ import type { Admit, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/typ
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
 	wrapHoisted,
+	isNodeOfKind,
 	hydrateStored,
 	describeValue,
 	toElement,
@@ -751,9 +752,11 @@ export function buildTryWithResourcesStatement$data(
 		config.resources,
 		(v: readonly never[]) =>
 			buildResourceSpecification(
-				(buildResources as unknown as (...items: never[]) => never)(
-					...(v.map((item) => wrapHoisted(item, buildResource, TSKindId.Resource)) as never[])
-				)
+				isNodeOfKind(v, TSKindId.Resources)
+					? (v as never)
+					: (buildResources as unknown as (...items: never[]) => never)(
+							...(v.map((item) => wrapHoisted(item, buildResource, TSKindId.Resource)) as never[])
+						)
 			),
 		TSKindId.ResourceSpecification
 	);
@@ -1007,7 +1010,11 @@ export function buildEnumDeclaration$data(
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildSuperInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildSuperInterfaces(
+						isNodeOfKind(v, TSKindId.TypeList)
+							? (v as never)
+							: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.SuperInterfaces
 	);
 	const _body = orDefault(config.body, () => buildEnumBody());
@@ -1099,7 +1106,11 @@ export function buildClassDeclaration$data(
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildSuperInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildSuperInterfaces(
+						isNodeOfKind(v, TSKindId.TypeList)
+							? (v as never)
+							: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.SuperInterfaces
 	);
 	const _permits = wrapHoisted(
@@ -1107,7 +1118,11 @@ export function buildClassDeclaration$data(
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildPermits((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildPermits(
+						isNodeOfKind(v, TSKindId.TypeList)
+							? (v as never)
+							: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.Permits
 	);
 	const _body = orDefault(config.body, () => buildClassBody());
@@ -1326,7 +1341,11 @@ export function buildRecordDeclaration$data(
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildSuperInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildSuperInterfaces(
+						isNodeOfKind(v, TSKindId.TypeList)
+							? (v as never)
+							: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.SuperInterfaces
 	);
 	const _body = orDefault(config.body, () => buildClassBody());
@@ -1405,7 +1424,11 @@ export function buildInterfaceDeclaration$data(
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildExtendsInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildExtendsInterfaces(
+						isNodeOfKind(v, TSKindId.TypeList)
+							? (v as never)
+							: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.ExtendsInterfaces
 	);
 	const _permits = wrapHoisted(
@@ -1413,7 +1436,11 @@ export function buildInterfaceDeclaration$data(
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildPermits((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildPermits(
+						isNodeOfKind(v, TSKindId.TypeList)
+							? (v as never)
+							: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.Permits
 	);
 	const _body = orDefault(config.body, () => buildInterfaceBody());
@@ -1997,7 +2024,9 @@ export function buildArrayCreationExpressionArm2$data(
 				v.length === 0
 					? buildArrayInitializer()
 					: buildArrayInitializer(
-							(buildVariableInitializers as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.VariableInitializers)
+								? (v as never)
+								: (buildVariableInitializers as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.ArrayInitializer
 		),
@@ -2279,7 +2308,11 @@ export function buildTryStatementFinally$data(
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildFinallyClause(buildBlock())
-					: buildFinallyClause((buildBlock as unknown as (...items: never[]) => never)(...(v as never[]))),
+					: buildFinallyClause(
+							isNodeOfKind(v, TSKindId.Block)
+								? (v as never)
+								: (buildBlock as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.FinallyClause
 		),
 		() => buildFinallyClause()

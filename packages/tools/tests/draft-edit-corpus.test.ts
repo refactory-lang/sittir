@@ -13,11 +13,6 @@
 // always spells its separator, the direct setter of a node read into object
 // storage takes a choice against it that every builder refuses.
 //
-// `BROKEN_SETTERS` names the slots whose direct setter makes a node of no form
-// of its kind: it clears a filled arm for an empty list of another, leaves a
-// choice half filled, or puts a keyword in a wrapper that cannot hold it. A
-// draft keeps the arm, refuses, or puts the keyword in the slot.
-//
 // `REPRINTED` names the kinds that print other tokens from their slots than
 // their source has: `base_list` reads none of its types, and a body always
 // prints its optional `;`. A draft's child with a new comment is a copy printed
@@ -56,18 +51,11 @@ const shape = (value: unknown, kindIds: 'as they are' | 'as objects' = 'as they 
 	return kind ?? (typeof value === 'number' && kindIds === 'as objects' ? `kind ${value}` : (JSON.stringify(value) ?? 'undefined'));
 };
 
-const BROKEN_SETTERS: Readonly<Record<string, readonly string[]>> = {
-	go: ['field_declaration.names', 'field_declaration.type'],
-	csharp: ['calling_convention.callingConventionArm', 'interpolated_string_expression.interpolatedRawStringContents', 'interpolated_string_expression.interpolatedVerbatimStringContents']
-};
-
 const REPRINTED: Readonly<Record<string, readonly string[]>> = { csharp: ['base_list', 'declaration_list_body_with_body'] };
 
 const COMMENTS: Readonly<Record<string, string>> = { rust: '/* c */', python: '# c', typescript: '/* c */', go: '/* c */', java: '/* c */', csharp: '/* c */' };
 
 const structureIn = (made: string): string => made.slice(0, made.indexOf('\n'));
-const textIn = (made: string): string => made.slice(made.indexOf('\n') + 1);
-const textless = (made: string): boolean => textIn(made) === '' || textIn(made).startsWith(UNRENDERED);
 
 const sorted = (_: string, value: unknown): unknown =>
 	value !== null && typeof value === 'object' && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) : value;
@@ -76,7 +64,6 @@ const unspaced = (made: string): string => made.replace(/\s+/g, '');
 class Edits {
 	readonly differ = new Map<string, string>();
 	readonly #seen = new Map<string, number>();
-	readonly broken = new Set<string>();
 	readonly reprinted = new Set<string>();
 	readonly #render: (node: unknown) => string;
 	readonly #kindName: (kind: number) => string | undefined;
@@ -120,8 +107,8 @@ class Edits {
 		const [ids, objects] = [shape(own), shape(own, 'as objects')];
 		if (read !== ids && read !== objects) this.#differs(`${slot} read`, at, read, ids);
 		if (ids !== objects) this.#kindIdsRead.set(slot, (this.#kindIdsRead.get(slot) ?? new Set()).add(read === ids ? 'ids' : 'objects'));
-		const kept = this.#assigned(view, name, set, own, slot, slot, at);
-		for (const donor of this.#donors.get(slot) ?? []) this.#assigned(view, name, set, donor, slot, `${slot} from another node`, at);
+		const kept = this.#assigned(view, name, set, own, slot, at);
+		for (const donor of this.#donors.get(slot) ?? []) this.#assigned(view, name, set, donor, `${slot} from another node`, at);
 		if (own !== undefined) this.#donors.set(slot, [...(this.#donors.get(slot) ?? []), own]);
 		if (list !== undefined && list.length > 0) {
 			const again = this.#outcome(() =>
@@ -152,14 +139,12 @@ class Edits {
 		return [...this.#kindIdsRead].filter(([slot, read]) => read.size > 1 || (read.has('ids') && this.#holdNodes.has(slot))).map(([slot]) => slot);
 	}
 
-	#assigned(view: View, name: string, set: Call, value: unknown, slot: string, label: string, at: string): string {
+	#assigned(view: View, name: string, set: Call, value: unknown, label: string, at: string): string {
 		const list = items(value);
 		const whole = list === undefined || isNode(value) ? this.#outcome(() => set.call(view.$with, value)) : REFUSED;
 		const direct = whole.startsWith(REFUSED) && list !== undefined ? this.#outcome(() => set.apply(view.$with, [...list])) : whole;
 		const assigned = this.#outcome(() => withDraft(view as never, (draft) => void Object.assign(draft as object, { [name]: value })));
-		if (assigned === direct || (assigned.startsWith(REFUSED) && direct.startsWith(REFUSED))) return direct;
-		if ((textless(direct) && !textless(assigned)) || assigned.includes('which no arm of its choice admits')) this.broken.add(slot);
-		else this.#differs(label, at, assigned, direct);
+		if (assigned !== direct && !(assigned.startsWith(REFUSED) && direct.startsWith(REFUSED))) this.#differs(label, at, assigned, direct);
 		return direct;
 	}
 
@@ -199,7 +184,6 @@ function expectAgreement(edits: Edits, grammar: string): void {
 	expect(edits.compared).toBeGreaterThan(0);
 	expect(Object.fromEntries(edits.differ)).toEqual({});
 	expect(edits.readBothWays()).toEqual([]);
-	expect([...edits.broken].filter((slot) => BROKEN_SETTERS[grammar]?.includes(slot) !== true)).toEqual([]);
 	expect([...edits.reprinted].filter((kind) => REPRINTED[grammar]?.includes(kind) !== true)).toEqual([]);
 }
 
@@ -215,7 +199,6 @@ describe.each(['object', 'arena'] as const)('in %s storage', (storage) => {
 				const edits = await editsOf(grammar, engine);
 				for (const { name, source } of await loadCorpusEntries(grammar)) edits.visit(engine.parse(source) as never, name);
 				expectAgreement(edits, grammar);
-				expect([...edits.broken].sort()).toEqual(BROKEN_SETTERS[grammar] ?? []);
 				expect([...edits.reprinted].sort()).toEqual(REPRINTED[grammar] ?? []);
 			},
 			FULL_PIPELINE_TIMEOUT

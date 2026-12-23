@@ -23,6 +23,8 @@ import {
 	checkDelimited,
 	hoistedWith,
 	wrapHoisted,
+	isNodeOfKind,
+	wholeOr,
 	listSlotWith,
 	ownerView,
 	refuseParsedStub,
@@ -33,6 +35,8 @@ import {
 	RECEIVER,
 	SELF,
 	applySetter,
+	fillsSlot,
+	refuseLostArm,
 	handleToString,
 	leafLiteral,
 	describeValue,
@@ -795,9 +799,11 @@ function withCastExpression(node: object, setter: string, args: readonly unknown
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						restItems(values) === undefined
-							? buildCastExpression$patch(node, { ...config, types: restItems(values) })
-							: buildCastExpression$patch(node, { ...config, castExpressionArm: undefined, types: restItems(values) })
+						fillsSlot(restItems(values))
+							? (fillsSlot(config.value) || refuseLostArm(node, handle, '_type', true),
+								buildCastExpression$patch(node, { ...config, castExpressionArm: undefined, types: restItems(values) }))
+							: (refuseLostArm(node, handle, '_type', false),
+								buildCastExpression$patch(node, { ...config, types: restItems(values) }))
 					)
 			);
 		}
@@ -806,9 +812,11 @@ function withCastExpression(node: object, setter: string, args: readonly unknown
 			const config = inputs.config as T.CastExpression.Config;
 			return applySetter(args, (value: Admit<NonNullable<T.CastExpression.Config>['value']>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildCastExpression$patch(node, { ...config, value: value })
-						: buildCastExpression$patch(node, { ...config, castExpressionArm: undefined, value: value })
+					fillsSlot(value)
+						? (fillsSlot(config.types) || refuseLostArm(node, handle, '_value', true),
+							buildCastExpression$patch(node, { ...config, castExpressionArm: undefined, value: value }))
+						: (refuseLostArm(node, handle, '_value', false),
+							buildCastExpression$patch(node, { ...config, value: value }))
 				)
 			);
 		}
@@ -817,14 +825,15 @@ function withCastExpression(node: object, setter: string, args: readonly unknown
 			const config = inputs.config as T.CastExpression.Config;
 			return applySetter(args, (value: Admit<T.CastExpressionArm>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildCastExpression$patch(node, { ...config, castExpressionArm: value })
-						: buildCastExpression$patch(node, {
+					fillsSlot(value)
+						? buildCastExpression$patch(node, {
 								...config,
 								types: undefined,
 								value: undefined,
 								castExpressionArm: value
 							})
+						: (refuseLostArm(node, handle, '_cast_expression_arm', false),
+							buildCastExpression$patch(node, { ...config, castExpressionArm: value }))
 				)
 			);
 		}
@@ -5153,9 +5162,11 @@ function buildTryWithResourcesStatement$set(
 				config.resources,
 				(v: readonly never[]) =>
 					buildResourceSpecification(
-						(buildResources as unknown as (...items: never[]) => never)(
-							...(v.map((item) => wrapHoisted(item, buildResource, TSKindId.Resource)) as never[])
-						)
+						isNodeOfKind(v, TSKindId.Resources)
+							? (v as never)
+							: (buildResources as unknown as (...items: never[]) => never)(
+									...(v.map((item) => wrapHoisted(item, buildResource, TSKindId.Resource)) as never[])
+								)
 					),
 				TSKindId.ResourceSpecification
 			);
@@ -5237,10 +5248,12 @@ function withTryWithResourcesStatement(node: object, setter: string, args: reado
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						buildResourceSpecification(
-							(buildResources as unknown as (...items: never[]) => never)(
-								...(v.map((item) => wrapHoisted(item, buildResource, TSKindId.Resource)) as never[])
-							)
-						))(args)
+							isNodeOfKind(v, TSKindId.Resources)
+								? (v as never)
+								: (buildResources as unknown as (...items: never[]) => never)(
+										...(v.map((item) => wrapHoisted(item, buildResource, TSKindId.Resource)) as never[])
+									)
+						))(wholeOr(args, [TSKindId.Resources]))
 				],
 				TSKindId.ResourceSpecification
 			);
@@ -7599,7 +7612,11 @@ function buildEnumDeclaration$set(
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
-						: buildSuperInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+						: buildSuperInterfaces(
+								isNodeOfKind(v, TSKindId.TypeList)
+									? (v as never)
+									: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+							),
 				TSKindId.SuperInterfaces
 			);
 			return setSlot(
@@ -8316,7 +8333,11 @@ function buildClassDeclaration$set(
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
-						: buildSuperInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+						: buildSuperInterfaces(
+								isNodeOfKind(v, TSKindId.TypeList)
+									? (v as never)
+									: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+							),
 				TSKindId.SuperInterfaces
 			);
 			return setSlot(
@@ -8335,7 +8356,11 @@ function buildClassDeclaration$set(
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
-						: buildPermits((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+						: buildPermits(
+								isNodeOfKind(v, TSKindId.TypeList)
+									? (v as never)
+									: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+							),
 				TSKindId.Permits
 			);
 			return setSlot(
@@ -10371,7 +10396,11 @@ function buildRecordDeclaration$set(
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
-						: buildSuperInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+						: buildSuperInterfaces(
+								isNodeOfKind(v, TSKindId.TypeList)
+									? (v as never)
+									: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+							),
 				TSKindId.SuperInterfaces
 			);
 			return setSlot(
@@ -11127,7 +11156,11 @@ function buildInterfaceDeclaration$set(
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
-						: buildExtendsInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+						: buildExtendsInterfaces(
+								isNodeOfKind(v, TSKindId.TypeList)
+									? (v as never)
+									: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+							),
 				TSKindId.ExtendsInterfaces
 			);
 			return setSlot(
@@ -11146,7 +11179,11 @@ function buildInterfaceDeclaration$set(
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
-						: buildPermits((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))),
+						: buildPermits(
+								isNodeOfKind(v, TSKindId.TypeList)
+									? (v as never)
+									: (buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))
+							),
 				TSKindId.Permits
 			);
 			return setSlot(
@@ -14924,7 +14961,9 @@ function buildArrayCreationExpressionArm2$set(
 						v.length === 0
 							? buildArrayInitializer()
 							: buildArrayInitializer(
-									(buildVariableInitializers as unknown as (...items: never[]) => never)(...(v as never[]))
+									isNodeOfKind(v, TSKindId.VariableInitializers)
+										? (v as never)
+										: (buildVariableInitializers as unknown as (...items: never[]) => never)(...(v as never[]))
 								),
 					TSKindId.ArrayInitializer
 				),
@@ -14982,8 +15021,10 @@ function withArrayCreationExpressionArm2(node: object, setter: string, args: rea
 						v.length === 0
 							? buildArrayInitializer()
 							: buildArrayInitializer(
-									(buildVariableInitializers as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.VariableInitializers)
+										? (v as never)
+										: (buildVariableInitializers as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.VariableInitializers]))
 				],
 				TSKindId.ArrayInitializer
 			);
@@ -17671,7 +17712,11 @@ function buildTryStatementFinally$set(
 					(v: readonly never[]) =>
 						v.length === 0
 							? buildFinallyClause(buildBlock())
-							: buildFinallyClause((buildBlock as unknown as (...items: never[]) => never)(...(v as never[]))),
+							: buildFinallyClause(
+									isNodeOfKind(v, TSKindId.Block)
+										? (v as never)
+										: (buildBlock as unknown as (...items: never[]) => never)(...(v as never[]))
+								),
 					TSKindId.FinallyClause
 				),
 				() => buildFinallyClause()

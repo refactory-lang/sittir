@@ -1,4 +1,5 @@
 import type { AnyUntypedNode, QuerySlotEntry, StructureRow, UnitSidesWire } from '@sittir/types';
+import { checkArms } from './arm-check.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import type { Arena } from './built-arena.ts';
 import { arenaRefOf } from './built-ref.ts';
@@ -23,7 +24,7 @@ import { TREE } from './tree-token.ts';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
 import { hydrateTriviaEntry, isNode, isNodeValue, rebuilt, setSides, setSlots, sideRead, withOptions, writeUnitSides, type SlotChange } from './utils.ts';
-import { checkArms, checkFilled } from './verify-structure.ts';
+import { checkFilled } from './verify-structure.ts';
 
 type Slots = Readonly<Record<string, unknown>>;
 type Builder = (...args: never[]) => unknown;

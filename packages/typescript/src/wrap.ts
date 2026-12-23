@@ -18,6 +18,8 @@ import {
 	hoistedWith,
 	listElementsHop,
 	wrapHoisted,
+	isNodeOfKind,
+	wholeOr,
 	elementsWith,
 	seatWith,
 	groupField,
@@ -3153,8 +3155,10 @@ function wrapClass$with(node: Held, setter: string, args: readonly unknown[]): u
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -3374,8 +3378,10 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -3648,8 +3654,10 @@ function wrapFunctionExpression$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -3846,8 +3854,10 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -4054,8 +4064,10 @@ function wrapGeneratorFunction$with(node: Held, setter: string, args: readonly u
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -4252,8 +4264,10 @@ function wrapGeneratorFunctionDeclaration$with(node: Held, setter: string, args:
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -4516,9 +4530,11 @@ function wrapNewExpression$with(node: Held, setter: string, args: readonly unkno
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: RAW.buildTypeArguments((RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: RAW.buildTypeArguments(
+									isNodeOfKind(v, TSKindId.Types)
+										? (v as never)
+										: (RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Types]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -5665,9 +5681,11 @@ function wrapDecoratorCallExpression$with(node: Held, setter: string, args: read
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: RAW.buildTypeArguments((RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: RAW.buildTypeArguments(
+									isNodeOfKind(v, TSKindId.Types)
+										? (v as never)
+										: (RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Types]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -6263,8 +6281,10 @@ function wrapFunctionSignature$with(node: Held, setter: string, args: readonly u
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -6472,9 +6492,11 @@ function wrapTypeAssertion$with(node: Held, setter: string, args: readonly unkno
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						RAW.buildTypeArguments((RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+						RAW.buildTypeArguments(
+							isNodeOfKind(v, TSKindId.Types)
+								? (v as never)
+								: (RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.Types]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -6702,9 +6724,11 @@ function wrapInstantiationExpression$with(node: Held, setter: string, args: read
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						RAW.buildTypeArguments((RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+						RAW.buildTypeArguments(
+							isNodeOfKind(v, TSKindId.Types)
+								? (v as never)
+								: (RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.Types]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -6911,9 +6935,11 @@ function wrapExtendsClauseSingle$with(node: Held, setter: string, args: readonly
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: RAW.buildTypeArguments((RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: RAW.buildTypeArguments(
+									isNodeOfKind(v, TSKindId.Types)
+										? (v as never)
+										: (RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Types]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -7148,8 +7174,10 @@ function wrapAbstractClassDeclaration$with(node: Held, setter: string, args: rea
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -7544,8 +7572,10 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -7745,8 +7775,10 @@ function wrapEnumDeclaration$with(node: Held, setter: string, args: readonly unk
 						v.length === 0
 							? RAW.buildEnumBody()
 							: RAW.buildEnumBody(
-									(RAW.buildEnumBodyElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.EnumBodyElements)
+										? (v as never)
+										: (RAW.buildEnumBodyElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.EnumBodyElements]))
 				],
 				TSKindId.EnumBody
 			);
@@ -8027,8 +8059,10 @@ function wrapTypeAliasDeclaration$with(node: Held, setter: string, args: readonl
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -9231,8 +9265,10 @@ function wrapConstructorType$with(node: Held, setter: string, args: readonly unk
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -9606,9 +9642,11 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						RAW.buildTypeArguments((RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+						RAW.buildTypeArguments(
+							isNodeOfKind(v, TSKindId.Types)
+								? (v as never)
+								: (RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.Types]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -10056,9 +10094,11 @@ function wrapTypeQueryInstantiationExpression$with(node: Held, setter: string, a
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						RAW.buildTypeArguments((RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+						RAW.buildTypeArguments(
+							isNodeOfKind(v, TSKindId.Types)
+								? (v as never)
+								: (RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.Types]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -10714,8 +10754,10 @@ function wrapCallSignature$with(node: Held, setter: string, args: readonly unkno
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -11358,8 +11400,10 @@ function wrapConstructSignature$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -11874,8 +11918,10 @@ function wrapFunctionType$with(node: Held, setter: string, args: readonly unknow
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -15510,9 +15556,11 @@ function wrapCallExpressionCall$with(node: Held, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: RAW.buildTypeArguments((RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: RAW.buildTypeArguments(
+									isNodeOfKind(v, TSKindId.Types)
+										? (v as never)
+										: (RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Types]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -15748,9 +15796,11 @@ function wrapCallExpressionMember$with(node: Held, setter: string, args: readonl
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: RAW.buildTypeArguments((RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: RAW.buildTypeArguments(
+									isNodeOfKind(v, TSKindId.Types)
+										? (v as never)
+										: (RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Types]))
 				],
 				TSKindId.TypeArguments
 			);
@@ -16715,8 +16765,10 @@ function wrapExportStatementDefaultFromClauseFrom$with(node: Held, setter: strin
 						v.length === 0
 							? RAW.buildExportClause()
 							: RAW.buildExportClause(
-									(RAW.buildExportSpecifiers as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ExportSpecifiers)
+										? (v as never)
+										: (RAW.buildExportSpecifiers as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ExportSpecifiers]))
 				],
 				TSKindId.ExportClause
 			);
@@ -17935,8 +17987,10 @@ function wrapMethodDefinitionPlain$with(node: Held, setter: string, args: readon
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -18460,8 +18514,10 @@ function wrapMethodSignaturePlain$with(node: Held, setter: string, args: readonl
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);
@@ -18911,8 +18967,10 @@ function wrapAbstractMethodSignaturePlain$with(node: Held, setter: string, args:
 						v.length === 0
 							? undefined
 							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.TypeParametersElements)
+										? (v as never)
+										: (RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParametersElements]))
 				],
 				TSKindId.TypeParameters
 			);

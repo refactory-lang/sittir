@@ -7,6 +7,7 @@ import type { Admit, NonEmptyArgs, TwoOrMoreArgs, ConfigOf, NonEmptyArray, Widen
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
 	wrapHoisted,
+	isNodeOfKind,
 	hydrateStored,
 	describeValue,
 	toElement,
@@ -1158,7 +1159,11 @@ export function buildVariableDeclarator$data(
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildBracketedArgumentList((buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildBracketedArgumentList(
+						isNodeOfKind(v, TSKindId.Arguments)
+							? (v as never)
+							: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.BracketedArgumentList
 	);
 	const _expression = kindIdStorage<NonNullable<T.VariableDeclarator['_expression']>>(config.expression);
@@ -2141,7 +2146,11 @@ export function buildElementAccessExpression$data(
 	const _subscript = wrapHoisted(
 		config.subscript,
 		(v: readonly never[]) =>
-			buildBracketedArgumentList((buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))),
+			buildBracketedArgumentList(
+				isNodeOfKind(v, TSKindId.Arguments)
+					? (v as never)
+					: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
+			),
 		TSKindId.BracketedArgumentList
 	);
 	return { _expression, _subscript } as unknown as Pick<T.ElementAccessExpression, '_expression' | '_subscript'>;
@@ -2366,7 +2375,9 @@ export function buildImplicitArrayCreationExpression$data(
 				v.length === 0
 					? buildInitializerExpression()
 					: buildInitializerExpression(
-							(buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.Expressions)
+								? (v as never)
+								: (buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.InitializerExpression
 		),
@@ -3569,7 +3580,9 @@ export function buildEnumDeclarationWithBody$data(
 				v.length === 0
 					? buildEnumMemberDeclarationList()
 					: buildEnumMemberDeclarationList(
-							(buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.EnumMemberDeclarationListElements)
+								? (v as never)
+								: (buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.EnumMemberDeclarationList
 		),

@@ -90,8 +90,8 @@ describe('KindId emission', () => {
 		const contents = printTypesInput(types);
 
 		expect(contents).not.toContain('export enum TSKindId {');
-		expect(contents).toContain("import { TSKindId } from './kinds.js';");
-		expect(contents).toContain("export { TSKindId } from './kinds.js';");
+		expect(contents).toContain('import { TSKindId } from "./kinds.js";');
+		expect(contents).toContain('export { TSKindId } from "./kinds.js";');
 		expect(contents).toContain('$type: TSKindId.CallExpression;');
 		expect(contents).toContain('export const KIND_NAMES: ReadonlyMap<number, string>');
 		expect(contents).toContain('export function kindIdFromName(');

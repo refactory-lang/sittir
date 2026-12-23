@@ -73,6 +73,41 @@ export function aSuperPathFillsNoTypePosition(): void {
 	rs.build.referenceType({ type: path });
 }
 
+export function aConfigForATypePathNamesAType(word: string): void {
+	const { fieldDeclaration, dynamicType, identifier, qualifiedIdentifier, callExpression } = rs.build;
+	const { QualifiedIdentifier: $type } = rs.kinds;
+	fieldDeclaration({ name: 'a', type: { $type, qualifier: 'x', name: 'Y' } });
+	fieldDeclaration({ name: 'a', type: { $type, qualifier: 'x', name: identifier('Y') } });
+	fieldDeclaration({ name: 'a', type: { $type, qualifier: 'x', name: word } });
+	fieldDeclaration({ name: 'a', type: { $type, name: 'Y' } });
+	// @ts-expect-error a path ending in super names no type
+	fieldDeclaration({ name: 'a', type: { $type, qualifier: 'x', name: 'super' } });
+	// @ts-expect-error a path ending in super names no type
+	fieldDeclaration({ name: 'a', type: { $type, qualifier: 'x', name: rs.kinds.Super } });
+	// @ts-expect-error a path has no such key
+	fieldDeclaration({ name: 'a', type: { $type, qualifier: 'x', name: 'Y', last: 'Z' } });
+	// @ts-expect-error a type path has a name
+	fieldDeclaration({ name: 'a', type: { $type, qualifier: 'x' } });
+	dynamicType({ $type, qualifier: 'x', name: 'Y' });
+	// @ts-expect-error a path ending in super names no trait
+	dynamicType({ $type, qualifier: 'x', name: 'super' });
+	callExpression({ function: { $type, qualifier: 'x', name: 'super' }, arguments: rs.build.arguments() });
+	qualifiedIdentifier({ qualifier: 'x', name: 'super' });
+}
+
+export function aConfigForATypePathTakesTheQualifiersThePathTakes(): void {
+	const { QualifiedIdentifier: $type, Crate, SelfModule, Super } = rs.kinds;
+	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: 'super', name: 'Y' } });
+	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: Super, name: 'Y' } });
+	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: Crate, name: 'Y' } });
+	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: SelfModule, name: 'Y' } });
+	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: 'self', name: 'Y' } });
+	// @ts-expect-error a path starts at the self module, which is another kind
+	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: rs.kinds.Self, name: 'Y' } });
+	const nested = { $type, qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: 'a', name: 'b' }, name: 'c' }, name: 'd' }, name: 'e' } as const;
+	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: nested, name: 'Y' } });
+}
+
 type HeldPath<Held> = Extract<Held, { readonly $type: T.QualifiedIdentifier['$type'] }>;
 
 export function aSetterOnAPathHeldAsATypeKeepsWhatItIsGiven(

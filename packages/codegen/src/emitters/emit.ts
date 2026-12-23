@@ -20,6 +20,7 @@ import { emitTypesModules } from './types.ts';
 import { constsEmitInput } from './consts.ts';
 import type { ConstsEmitInput, OptionsEmitInput } from './inputs/consts-options.ts';
 import type { KindsEmitInput } from './inputs/kinds.ts';
+import type { UtilsEmitInput } from './inputs/utils.ts';
 import type { TypesEmitInput } from './inputs/types.ts';
 import { addressTablesFor, optionsEmitInput } from './options.ts';
 import { collectSitePreferences } from '../compiler/model/site-preferences.ts';
@@ -27,7 +28,7 @@ import { isEmitInput } from './is.ts';
 import type { IsEmitInput } from './inputs/guards.ts';
 import { emitTests } from './test.ts';
 import { TemplateEmitter, stampStaticSpacing } from './templates.ts';
-import { emitClientUtils } from './client-utils.ts';
+import { utilsEmitInput } from './client-utils.ts';
 import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { grammarRenderInputs, RenderModuleEmitter } from './render-module.ts';
 import { collectingEmitDiagnostics, emitShapeFailures, type EmitCollector } from '../compiler/diagnostics/emit-diagnostics.ts';
@@ -76,7 +77,7 @@ export interface EmitAllResult {
 	is: IsEmitInput;
 	tests: string;
 	templates: EmittedTemplates;
-	utils: string;
+	utils: UtilsEmitInput;
 	reparseHosts?: ReparseHostsEmitInput;
 	renderModule?: RenderModuleBundle;
 	rootTreeTypeName?: string;
@@ -225,7 +226,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const options = collector.guard(() => optionsEmitInput({ nodeMap, kindEntries, renderRules, options: optionsBlock, layout, sites: sitePreferences, addresses: addressTables }));
 	const is = collector.guard(() => isEmitInput({ grammar, nodeMap, generatedIdTables }));
 	const tests = templates === undefined ? undefined : collector.guard(() => emitTests({ grammar, nodeMap, generatedIdTables, expectTestFailures, renderBodies: templates.bodies }));
-	const utils = collector.guard(() => emitClientUtils({ grammar, nodeMap, tight, triviaKinds, structure: factoryEmitter.structure }));
+	const utils = collector.guard(() => utilsEmitInput({ grammar, nodeMap, tight, triviaKinds, structure: factoryEmitter.structure }));
 
 	collector.assertClear();
 	if (
