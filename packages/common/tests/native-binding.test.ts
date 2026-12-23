@@ -144,6 +144,18 @@ describe('nativeLoadFailure', () => {
 		expect(message).toBe('@sittir/rust: /tmp/sittir-0-abc can be written by other users, so nothing is loaded from it');
 	});
 
+	it('does not blame a variable the loader reads where there is no loader, as in a compiled executable', () => {
+		const refusal = new Error('sittir: sittir-rust.linux-x64-gnu.node did not load from /tmp/sittir-0-abc: ENOSPC');
+		const nowhere = join(nativeDir(), 'native');
+		const message = nativeLoadFailure(
+			spec(nowhere),
+			refusal,
+			{ platform: 'linux', arch: 'x64', libc: 'gnu' },
+			{ NAPI_RS_NATIVE_LIBRARY_PATH: '/elsewhere/x.node' }
+		);
+		expect(message).toBe('@sittir/rust: sittir-rust.linux-x64-gnu.node did not load from /tmp/sittir-0-abc: ENOSPC');
+	});
+
 	it('gives the load error when the binary is there and will not load', () => {
 		const dir = nativeDir('sittir-rust.darwin-arm64.node', 'libsittir_engine.dylib');
 		const dlopen = new Error(`dlopen(${dir}/sittir-rust.darwin-arm64.node, 0x0001): mis-aligned LINKEDIT string pool`);

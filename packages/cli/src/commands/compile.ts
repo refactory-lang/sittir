@@ -25,7 +25,7 @@ export const compile: CommandModule = {
 		'Compile a codemod and the grammars it imports into one executable for this platform, with the `bun` on PATH',
 	register: (program) => {
 		defineCommand(program, compile)
-			.argument('<entry>', 'The module to run')
+			.argument('<entry>', 'The module to run, which imports each grammar by its literal name')
 			.requiredOption('-o, --outfile <file>', 'The executable to write')
 			.option('--aot', "Compile to machine code with Bun's experimental ahead-of-time compiler instead of bytecode")
 			.action(async (entry: string, opts: CompileCliOptions) => {
@@ -34,7 +34,9 @@ export const compile: CommandModule = {
 					return;
 				}
 				const { compile: compileEntry } = await import('@sittir/tools');
-				process.stdout.write(`${await compileEntry({ entry, outfile: opts.outfile, aot: opts.aot })}\n`);
+				const { path, warnings } = await compileEntry({ entry, outfile: opts.outfile, aot: opts.aot });
+				for (const warning of warnings) process.stderr.write(`warning: ${warning}\n`);
+				process.stdout.write(`${path}\n`);
 			});
 	}
 };

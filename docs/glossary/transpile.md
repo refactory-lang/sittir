@@ -118,8 +118,8 @@ the target already has a scanner or the upstream ships none.
 
 Writes a grammar package's `.sittir/` scaffolding for the tree-sitter CLI and returns the path of its `grammar.js`. Throws when the package has no `grammar.sittir.ts`.
 
-- `grammar.js` is the one-line re-export of the package's top layer (`grammars.ts::topLayerPath`): `export { default } from '../grammar.bindings.ts';` where the package commits a generated layer, and `'../grammar.sittir.ts'` otherwise. The specifier is `posix.join('..', basename(topLayerPath))`: `.sittir/` always sits beside the layers, and an ES module specifier uses `/` on every platform. tree-sitter's loader reads `default?.grammar ?? grammar` from the module it imports and accepts only a `.js` or `.json` path, which is why the re-export exists. Because of it, tree-sitter's loader imports the top layer itself, which imports the layer below it, and Node strips their types. The file never holds a copy of the grammar, so it cannot go stale; nothing needs to run between an edit to a layer and `tree-sitter generate`.
-- `package.json` sets `"type": "module"`, so Node loads the re-export as an ES module, and carries the `name` tree-sitter reads to identify the grammar.
+- `grammar.js` is the one-line re-export of the package's top layer (`grammars.ts::topLayerPath`): `export { default } from '../grammar.bindings.ts';` where the package commits a generated layer, and `'../grammar.sittir.ts'` otherwise. The specifier is `posix.join('..', basename(topLayerPath))`: `.sittir/` always sits beside the layers, and an ES module specifier uses `/` on every platform. tree-sitter's loader reads `default?.grammar ?? grammar` from the module it imports and accepts only a `.js` or `.json` path, which is why the re-export exists. Because of it, tree-sitter's loader imports the top layer itself, which imports the layer below it, and the runtime that evaluates the grammar (`tree-sitter-cli.ts::grammarRuntime`) strips their types. The file never holds a copy of the grammar, so it cannot go stale; nothing needs to run between an edit to a layer and `tree-sitter generate`.
+- `package.json` sets `"type": "module"`, so the re-export is loaded as an ES module, and carries the `name` tree-sitter reads to identify the grammar.
 - `tree-sitter.json` is required for ABI 15; without it `generate` falls back to ABI 14.
 - The external scanner sources are copied in (`copyExternalScannerSources`), and an empty `resolutions.json` is written when the package has none (`ensureConflictResolutions`), since the entry imports it.
 
@@ -163,7 +163,7 @@ When the upstream has no scanner at all, a stub (`stubScannerSource`) is written
 
 ### `packages/codegen/src/transpile/transpile-overrides.ts::module`
 
-Scaffolding that lets the tree-sitter CLI run a package's grammar layers. The CLI loads `.sittir/grammar.js` with its own `grammar()`/`seq()`/`choice()` globals; that file re-exports the top layer, and the `node` on `PATH` strips its types. The layers import the DSL and the upstream base grammar by relative path, so no stripped file lives under `node_modules`, where Node refuses to strip types. Every file a layer reaches must use erasable syntax only; each grammar's `tsconfig.grammar-sittir.json` enforces that.
+Scaffolding that lets the tree-sitter CLI run a package's grammar layers. The CLI loads `.sittir/grammar.js` with its own `grammar()`/`seq()`/`choice()` globals; that file re-exports the top layer, and the runtime that evaluates the grammar, `node` or `bun`, strips its types. The layers import the DSL and the upstream base grammar by relative path, so no stripped file lives under `node_modules`, where Node refuses to strip types. Every file a layer reaches must use erasable syntax only; each grammar's `tsconfig.grammar-sittir.json` enforces that.
 
 ### `packages/codegen/src/transpile/prune-grammar-json.ts::TreeSitterGrammarDoc`
 
@@ -611,7 +611,7 @@ The oldest Node and the oldest Bun, read from `engines` in codegen's `package.js
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::GRAMMAR_NEEDS`
 
-Why a version below the floor is refused, for `grammarFloorViolation`'s message.
+Why a version below the floor is refused, for `grammarRuntimeViolation`'s message.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::versionParts`
 
@@ -621,17 +621,25 @@ Numeric parts of a runtime's version or an `engines` floor, with a leading `v` o
 
 Whether a version is at or above a floor, compared part by part as numbers.
 
-### `packages/codegen/src/transpile/tree-sitter-cli.ts::grammarFloorViolation`
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::grammarRuntimeViolation`
 
-The message for a version of the runtime that evaluates the grammar when it is below its floor, or `undefined` when it meets it or has none. The runtime is a name on `PATH` or a path, as `TREE_SITTER_JS_RUNTIME` gives it. Takes the version as a string, so the refusal is tested without spawning an old runtime.
+Why tree-sitter can't evaluate the grammar with a runtime at a version, or `undefined` when it can or sittir does not know the runtime. The runtime is a name on `PATH` or a path, as `TREE_SITTER_JS_RUNTIME` gives it. A version below the floor is refused, and so is any path to Bun, which tree-sitter would call as it calls no other runtime by path and fail with Bun's own help text. Takes the version as a string, so the refusal is tested without spawning an old runtime.
+
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::runsGrammarWith`
+
+How a message names the runtime that evaluates the grammar: the one on `PATH` for a bare name, otherwise its path.
+
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::runtimeVersion`
+
+What a runtime answers to `--version`. One that does not start is reported with what it was wanted for and the variable that names another, since the process may itself run on a Bun or Node that is not on `PATH`.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::assertBunFloor`
 
 Refuses a process that runs on a Bun below the floor, and asks nothing of one on Node. The CLI calls it before every command and the compiler before it builds, because an older Bun does not fail by itself: it ignores a build option it does not know and reports success.
 
-### `packages/codegen/src/transpile/tree-sitter-cli.ts::assertGrammarRuntimeFloor`
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::assertGrammarRuntime`
 
-Throws `grammarFloorViolation`'s message for the `node` or `bun` on `PATH`, whichever tree-sitter spawns to load `grammar.js` (`grammarRuntime`), or for the one a path names. `native` is tree-sitter's own engine and is no executable to ask. The `bun` on `PATH` can be older than the one running this process, so it is asked for its own version. Checked before a regen generates, because an older Node would otherwise fail inside the grammar with a syntax error.
+Throws `grammarRuntimeViolation`'s message for the `node` or `bun` on `PATH`, whichever tree-sitter spawns to load `grammar.js` (`grammarRuntime`), or for the one a path names. `native` is tree-sitter's own engine and is no executable to ask. The `bun` on `PATH` can be older than the one running this process, so it is asked for its own version. Checked before a regen generates, because an older Node would otherwise fail inside the grammar with a syntax error.
 
 ### `packages/codegen/src/transpile/source-parser.ts::buildSourceParser`
 

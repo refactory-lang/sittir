@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import {
 	chmodSync,
 	copyFileSync,
@@ -22,7 +22,15 @@ import { assertBunFloor } from '@sittir/codegen';
 import { PACKAGES_DIR, REPO_ROOT, allGrammars, grammarPackageDir, nativeBindingDir } from '@sittir/codegen/grammars';
 import { NATIVE_LOADER } from '@sittir/model/grammars';
 import { ENGINE_REFUSAL, addonFileName, engineLibraryName, hostPlatform, platformSuffix } from '@sittir/common/engine';
-import { type Bundler, embeddedBackend, hostBundler, nativeFiles, nativeModule, run } from '../src/compile/compile.ts';
+import {
+	type Bundler,
+	type BundlerMessage,
+	embeddedBackend,
+	hostBundler,
+	nativeFiles,
+	nativeModule,
+	run
+} from '../src/compile/compile.ts';
 import { claimDir, loadEmbedded, unpack, unpackDir } from '../src/compile/unpacked-addon.ts';
 
 const SUFFIX = platformSuffix(hostPlatform());
@@ -47,10 +55,14 @@ afterAll(() => {
 });
 
 describe('embeddedBackend', () => {
+	const unused = (): string => {
+		throw new Error('it is not a grammar');
+	};
+
 	it.each(allGrammars())("takes %s's native loader from the embedded files", (grammar) => {
 		const dir = grammarPackageDir(grammar);
-		const text = embeddedBackend(join(dir, 'src', 'backend.ts'))!;
-		expect(text).toContain(`import { createRequire } from ${JSON.stringify(`sittir-native:${dir}`)};`);
+		const text = embeddedBackend(join(dir, 'src', 'backend.ts'), (from) => `the files of ${from}`)!;
+		expect(text).toContain(`import { createRequire } from ${JSON.stringify(`sittir-native:the files of ${dir}`)};`);
 		expect(text).not.toContain('node:module');
 	});
 
@@ -70,10 +82,10 @@ describe('embeddedBackend', () => {
 			'native/index.cjs': ''
 		});
 		const loose = tree(scratch(), { 'src/backend.ts': '', 'native/index.cjs': '' });
-		expect(embeddedBackend(join(nameless, 'src', 'backend.ts'))).toBeUndefined();
-		expect(embeddedBackend(join(loose, 'src', 'backend.ts'))).toBeUndefined();
-		expect(embeddedBackend(join(plain, 'dist/backend.js'))).toBeUndefined();
-		expect(embeddedBackend(join(native, 'dist/backend.js'))).toBeUndefined();
+		expect(embeddedBackend(join(nameless, 'src', 'backend.ts'), unused)).toBeUndefined();
+		expect(embeddedBackend(join(loose, 'src', 'backend.ts'), unused)).toBeUndefined();
+		expect(embeddedBackend(join(plain, 'dist/backend.js'), unused)).toBeUndefined();
+		expect(embeddedBackend(join(native, 'dist/backend.js'), unused)).toBeUndefined();
 	});
 
 	it.each([0, 2])('refuses a grammar backend that imports node:module %i times', (times) => {
@@ -82,7 +94,9 @@ describe('embeddedBackend', () => {
 			'package.json': '{"name":"@sittir/x"}',
 			'native/index.cjs': ''
 		});
-		expect(() => embeddedBackend(join(dir, 'dist/backend.js'))).toThrow(`imports node:module ${times} times, not once`);
+		expect(() => embeddedBackend(join(dir, 'dist/backend.js'), unused)).toThrow(
+			`imports node:module ${times} times, not once`
+		);
 	});
 });
 
@@ -193,22 +207,57 @@ describe('unpacking', () => {
 });
 
 describe('run', () => {
-	const recording = (built: unknown[]): Bundler => ({
+	const recording = (built: unknown[], logs: readonly BundlerMessage[] = []): Bundler => ({
 		build: async (config) => {
 			built.push(config);
-			return { outputs: [{ path: `${config.compile.outfile}.exe` }] };
+			return { outputs: [{ path: `${config.compile.outfile}.exe` }], logs };
 		}
 	});
 
 	it('builds bytecode by default and machine code with aot, reading no .env or bunfig.toml when it runs', async () => {
 		const built: unknown[] = [];
-		expect(await run({ entry: 'a.ts', outfile: '/out/a' }, recording(built))).toBe('/out/a.exe');
+		expect(await run({ entry: 'a.ts', outfile: '/out/a' }, recording(built))).toEqual({
+			path: '/out/a.exe',
+			warnings: []
+		});
 		await run({ entry: 'a.ts', outfile: '/out/a', aot: true }, recording(built));
 		const quiet = { autoloadDotenv: false, autoloadBunfig: false };
 		expect(built).toMatchObject([
 			{ bytecode: true, compile: { aot: false, ...quiet } },
 			{ bytecode: false, compile: { aot: true, ...quiet } }
 		]);
+	});
+
+	it("passes on what the bundler says about the codemod, and not what it says about sittir's own packages", async () => {
+		const root = tree(scratch(), {
+			'package.json': '{"name":"codemod"}',
+			'node_modules/@sittir/x/package.json': '{"name":"@sittir/x"}'
+		});
+		const said = (message: string, file: string): BundlerMessage => ({
+			message,
+			position: { file: join(root, file), line: 3, column: 7 }
+		});
+		const logs = [
+			said('reads a file that is not in the executable', 'src/a.ts'),
+			said('is not constant', 'node_modules/@sittir/x/dist/backend.js'),
+			{ message: 'has no place', position: null }
+		];
+		const { warnings } = await run({ entry: 'a.ts', outfile: '/out/a' }, recording([], logs));
+		expect(warnings).toEqual([
+			`${join(root, 'src/a.ts')}:3:7: reads a file that is not in the executable`,
+			'has no place'
+		]);
+	});
+
+	it('refuses to write the executable over the codemod, however either is spelled', async () => {
+		const root = tree(scratch(), { 'a.ts': 'source' });
+		symlinkSync(join(root, 'a.ts'), join(root, 'link'));
+		const built: unknown[] = [];
+		for (const outfile of ['a.ts', join('.', 'x', '..', 'a.ts'), 'link'])
+			await expect(run({ entry: join(root, 'a.ts'), outfile: join(root, outfile) }, recording(built))).rejects.toThrow(
+				'the executable would replace the codemod it is compiled from'
+			);
+		expect(built).toEqual([]);
 	});
 
 	it('names every problem the bundler found', async () => {
@@ -291,14 +340,17 @@ describe.skipIf(!compiles || !built)('an executable with two grammars', { timeou
 					: realpathSync(mkdtempSync(join(REPO_ROOT, 'packages', 'tools', 'node_modules', '.sittir-compile-')));
 			scratches.push(root);
 			if (layout === 'published') published(root);
-			const entry = join(tree(root, { 'codemod.mjs': CODEMOD }), 'codemod.mjs');
+			const entry = join(tree(root, { 'codemod.mjs': CODEMOD, 'package.json': '{"name":"codemod"}' }), 'codemod.mjs');
 			const alone = scratch();
 			const outfile = join(alone, 'codemod');
-			execFileSync(
+			const compiled = spawnSync(
 				'bun',
 				['packages/cli/src/cli.ts', 'compile', entry, '--outfile', outfile, ...(mode === 'aot' ? ['--aot'] : [])],
-				{ cwd: REPO_ROOT, stdio: 'pipe' }
+				{ cwd: REPO_ROOT, encoding: 'utf8' }
 			);
+			expect(compiled).toMatchObject({ status: 0, stdout: `${outfile}\n`, stderr: '' });
+			expect(readFileSync(outfile).includes(`sittir-native:${root}`)).toBe(false);
+			expect(readFileSync(outfile).includes(`sittir-native:${PACKAGES_DIR}`)).toBe(false);
 			rmSync(root, { recursive: true, force: true });
 			const temporary = join(alone, 'tmp');
 			mkdirSync(temporary);

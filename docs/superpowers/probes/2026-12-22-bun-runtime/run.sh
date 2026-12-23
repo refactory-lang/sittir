@@ -20,8 +20,9 @@ for program in expose workload compat; do
   bun "$cli" compile "probe/$program.mjs" --outfile "$out/$program-bytecode"
   bun "$cli" compile "probe/$program.mjs" --outfile "$out/$program-aot" --aot
 done
-# This entry loads its own addon, which links nothing beside it, so Bun embeds it unaided.
-bun build --compile --bytecode --format=esm --target=bun probe/native/lifetime.mjs --outfile "$out/lifetime-bytecode"
+# This entry loads its own addon, which links nothing beside it. Bytecode needs it named; AOT finds it.
+bun build --compile --bytecode --format=esm --target=bun probe/native/lifetime.mjs \
+  --asset=probe/native/lifetime.node --outfile "$out/lifetime-bytecode"
 bun compile probe/native/lifetime.mjs --outfile="$out/lifetime-aot"
 node probe/compare.mjs "$(command -v bun)" "$out" > "$out/results.json"
 echo "Results written to $out/results.json"

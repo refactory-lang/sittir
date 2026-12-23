@@ -1,4 +1,4 @@
-export { run as compile, type CompileOptions } from './compile/compile.ts';
+export { run as compile, type CompileOptions, type CompiledExecutable } from './compile/compile.ts';
 export { run as rebuildGaps, type RebuildGapsOptions } from './census/rebuild-gaps.ts';
 export { run as syncBase, type SyncBaseOptions } from './sync-base.ts';
 export { run as listKinds, type ListKindsOptions } from './discover/list-kinds.ts';

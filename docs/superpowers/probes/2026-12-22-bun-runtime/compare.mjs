@@ -13,7 +13,7 @@ const hosts = { node: process.execPath, bun: resolve(bunPath) }
 const storage = ['arena', 'object']
 const scratch = mkdtempSync(join(tmpdir(), 'sittir-compare-'))
 const temp = join(scratch, 'tmp')
-const env = { HOME: scratch, TMPDIR: temp, PATH: '/none', BUN_RUNTIME_TRANSPILER_CACHE_PATH: '0' }
+const env = { HOME: scratch, TMPDIR: temp, PATH: '/none' }
 
 function run(host, program, args = [], input = '', status = 0) {
   const exe = hosts[host] ?? join(out, program + '-' + host)
@@ -76,7 +76,7 @@ function compare() {
     report.cliMs[host] = []
     console.error(host, 'CLI cases passed')
   }
-  // Fresh processes, warm filesystem. Rotate who runs first.
+  // Fresh processes; the cases above have filled the filesystem's caches and Bun's transpiler cache. Rotate who runs first.
   for (let i = 0; i < 15; ++i) {
     for (const host of targets) report.cliMs[host].push(cli(host, 'arena', fixtures[0]))
     targets.push(targets.shift())

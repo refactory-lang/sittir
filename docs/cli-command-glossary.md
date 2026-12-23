@@ -58,7 +58,7 @@ Compile a codemod and the grammars it imports into one executable for this platf
 
 **Arguments**
 
-- `entry` (required) — The module to run
+- `entry` (required) — The module to run, which imports each grammar by its literal name
 
 **Options**
 

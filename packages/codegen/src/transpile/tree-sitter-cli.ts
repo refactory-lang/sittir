@@ -162,13 +162,26 @@ function meetsFloor(version: string, floor: string): boolean {
 	return index === -1 || (have[index] ?? 0) > need[index]!;
 }
 
-export function grammarFloorViolation(runtime: string, version: string, floor?: string): string | undefined {
-	const { name } = parse(runtime);
+function runsGrammarWith(runtime: string): string {
+	return `tree-sitter runs grammar.sittir.ts with ${parse(runtime).dir === '' ? `the \`${runtime}\` on PATH` : runtime}`;
+}
+
+export function grammarRuntimeViolation(runtime: string, version: string, floor?: string): string | undefined {
+	const { dir, name } = parse(runtime);
+	if (name === 'bun' && dir !== '') return `tree-sitter starts Bun only by its name, not as ${runtime}: put it on PATH as \`bun\` and set TREE_SITTER_JS_RUNTIME=bun`;
 	if (name !== 'node' && name !== 'bun') return undefined;
 	const least = floor ?? RUNTIME_FLOORS[name];
 	if (meetsFloor(version, least)) return undefined;
-	const executable = runtime === name ? `the \`${name}\` on PATH` : runtime;
-	return `tree-sitter runs grammar.sittir.ts with ${executable}, which is ${version}; ${GRAMMAR_NEEDS[name]} ${least}`;
+	return `${runsGrammarWith(runtime)}, which is ${version}; ${GRAMMAR_NEEDS[name]} ${least}`;
+}
+
+export function runtimeVersion(runtime: string): string {
+	try {
+		return execFileSync(runtime, ['--version'], { encoding: 'utf8' }).trim();
+	} catch (error) {
+		const reason = error instanceof Error ? error.message : String(error);
+		throw new Error(`${runsGrammarWith(runtime)}, which did not start (${reason}); install it, or name another runtime with TREE_SITTER_JS_RUNTIME`, { cause: error });
+	}
 }
 
 export function assertBunFloor(version: string | undefined = process.versions.bun): void {
@@ -176,9 +189,9 @@ export function assertBunFloor(version: string | undefined = process.versions.bu
 	throw new Error(`sittir needs bun ${RUNTIME_FLOORS.bun}, and this is bun ${version}`);
 }
 
-export function assertGrammarRuntimeFloor(): void {
+export function assertGrammarRuntime(): void {
 	const runtime = grammarRuntime();
 	if (runtime === 'native') return;
-	const violation = grammarFloorViolation(runtime, execFileSync(runtime, ['--version'], { encoding: 'utf8' }).trim());
+	const violation = grammarRuntimeViolation(runtime, runtimeVersion(runtime));
 	if (violation !== undefined) throw new Error(violation);
 }

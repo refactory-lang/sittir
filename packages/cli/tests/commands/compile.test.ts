@@ -3,7 +3,7 @@ import { Command } from 'commander';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('node:child_process', () => ({ spawnSync: vi.fn() }));
-vi.mock('@sittir/tools', () => ({ compile: vi.fn().mockResolvedValue('/out/codemod') }));
+vi.mock('@sittir/tools', () => ({ compile: vi.fn() }));
 
 import { compile as compileEntry } from '@sittir/tools';
 import { compile } from '../../src/commands/compile.ts';
@@ -44,15 +44,22 @@ describe('compile command', () => {
 		);
 	});
 
-	it.skipIf(!onBun)('compiles in this process on Bun and prints where the executable is', async () => {
-		const write = vi.spyOn(process.stdout, 'write').mockReturnValue(true);
-		await run('codemod.ts', '-o', 'out');
-		await run('codemod.ts', '-o', 'out', '--aot');
-		expect(vi.mocked(compileEntry).mock.calls).toEqual([
-			[{ entry: 'codemod.ts', outfile: 'out', aot: undefined }],
-			[{ entry: 'codemod.ts', outfile: 'out', aot: true }]
-		]);
-		expect(write).toHaveBeenCalledWith('/out/codemod\n');
-		write.mockRestore();
-	});
+	it.skipIf(!onBun)(
+		'compiles in this process on Bun, printing where the executable is and warnings apart',
+		async () => {
+			vi.mocked(compileEntry).mockResolvedValue({ path: '/out/codemod', warnings: ['a.ts:1:2: reads a missing file'] });
+			const write = vi.spyOn(process.stdout, 'write').mockReturnValue(true);
+			const warn = vi.spyOn(process.stderr, 'write').mockReturnValue(true);
+			await run('codemod.ts', '-o', 'out');
+			await run('codemod.ts', '-o', 'out', '--aot');
+			expect(vi.mocked(compileEntry).mock.calls).toEqual([
+				[{ entry: 'codemod.ts', outfile: 'out', aot: undefined }],
+				[{ entry: 'codemod.ts', outfile: 'out', aot: true }]
+			]);
+			expect(write.mock.calls).toEqual([['/out/codemod\n'], ['/out/codemod\n']]);
+			expect(warn).toHaveBeenCalledWith('warning: a.ts:1:2: reads a missing file\n');
+			write.mockRestore();
+			warn.mockRestore();
+		}
+	);
 });

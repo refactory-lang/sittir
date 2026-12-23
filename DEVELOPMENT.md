@@ -55,11 +55,11 @@ bun packages/cli/src/cli.ts gen --grammar rust --all --output packages/rust/src
 bun node_modules/vitest/vitest.mjs run packages/rust   # `pnpm exec vitest` runs on Node
 ```
 
-On Bun, tree-sitter evaluates grammars with the `bun` on `PATH`; set
-`TREE_SITTER_JS_RUNTIME=node` to have it use Node. Either writes the same
-`grammar.json`, and either host generates the same files. Scripts that start
-`tsx` through pnpm, `regen:all` among them, still run their children on Node.
-Tests of V8's own behaviour (hidden classes, live object counts) are skipped, and
+On Bun, tree-sitter evaluates grammars with the `bun` on `PATH`, which it can
+start only by that name; set `TREE_SITTER_JS_RUNTIME=node` to have it use Node.
+Either writes the same `grammar.json`, and either host generates the same files.
+Scripts that start `tsx` through pnpm, `regen:all` among them, still run their
+children on Node. Tests of V8's hidden classes are skipped, and
 `tool paired-refs` needs Node: Bun reports neither garbage collections nor
 processor times.
 
@@ -69,12 +69,18 @@ processor times.
 pnpm exec tsx packages/cli/src/cli.ts compile codemod.ts --outfile codemod   # needs `bun` on PATH
 ```
 
-writes one executable holding Bun, the codemod and every grammar it imports. It
+writes one executable holding Bun, the codemod and the grammars it imports. It
 runs on this platform with neither Node nor Bun installed. The first run writes
 the native libraries to `sittir-<uid>-<digest>` in the temporary directory, and
 later runs reuse them; set `TMPDIR` where that directory forbids loading
 libraries. `--aot` uses Bun's ahead-of-time compiler instead of bytecode. It
 starts faster and is smaller, but Bun marks it experimental.
+
+Import each grammar by a literal name, with one `import()` for each if the
+codemod chooses among them. By default a grammar behind a computed name, such as
+`import('@sittir/' + lang)`, is left out without a warning. Bun's warnings about
+the codemod go to standard error; only `--aot` warns of a file it reads that the
+executable does not hold.
 
 ## Documentation gates
 

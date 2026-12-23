@@ -218,7 +218,7 @@ function messagesOf(error: unknown): string[] {
  * @param error - What the loader threw.
  * @param host - The host to explain the failure for; the running process by default.
  * @param env - The environment the loader ran in; the running process's by default.
- * @returns One line. When the environment redirected the loader
+ * @returns One line. When the package has its loader and the environment redirected it
  * (`NAPI_RS_NATIVE_LIBRARY_PATH`, `NAPI_RS_FORCE_WASI`), the packaged binary
  * was never tried: the override and the loader's own error. Otherwise the
  * binary is looked for where the loader looks for it: `native/`, then the
@@ -237,7 +237,7 @@ export function nativeLoadFailure(
 	env: Readonly<Record<string, string | undefined>> = process.env
 ): string {
 	const messages = messagesOf(error);
-	const override = LOADER_OVERRIDES.find((name) => env[name]);
+	const override = existsSync(spec.dir) ? LOADER_OVERRIDES.find((name) => env[name]) : undefined;
 	if (override !== undefined) {
 		return (
 			`${spec.packageName}: the native loader was redirected by ${override}=${env[override]} ` +

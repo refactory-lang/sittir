@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertBunFloor } from '@sittir/codegen';
@@ -18,6 +18,11 @@ export interface CompileOptions {
 	readonly entry: string;
 	readonly outfile: string;
 	readonly aot?: boolean;
+}
+
+export interface CompiledExecutable {
+	readonly path: string;
+	readonly warnings: readonly string[];
 }
 
 interface LoadedModule {
@@ -43,6 +48,11 @@ export interface BundlerPlugin {
 	setup(builder: PluginBuilder): void;
 }
 
+export interface BundlerMessage {
+	readonly message: string;
+	readonly position?: { readonly file: string; readonly line: number; readonly column: number } | null;
+}
+
 export interface Bundler {
 	build(config: {
 		readonly entrypoints: readonly string[];
@@ -56,7 +66,10 @@ export interface Bundler {
 			readonly autoloadDotenv: false;
 			readonly autoloadBunfig: false;
 		};
-	}): Promise<{ readonly outputs: readonly { readonly path: string }[] }>;
+	}): Promise<{
+		readonly outputs: readonly { readonly path: string }[];
+		readonly logs: readonly BundlerMessage[];
+	}>;
 }
 
 interface HostBun extends Bundler {
@@ -95,18 +108,18 @@ function digestOf(files: readonly string[]): string {
 	return digest.digest('hex').slice(0, DIGEST_LENGTH);
 }
 
-export function nativeModule(files: readonly string[]): string {
+export function nativeModule(files: readonly string[], digest: string = digestOf(files)): string {
 	const text = (value: unknown): string => JSON.stringify(value);
 	const names = files.map((file) => file.slice(dirname(file).length + 1));
 	return [
 		`import { loadEmbedded } from ${text(RUNTIME)};`,
 		...files.map((file, index) => `import file${index} from ${text(file)} with { type: 'file' };`),
 		`const files = [${files.map((file, index) => `{ name: ${text(names[index])}, size: ${statSync(file).size}, embedded: file${index} }`).join(', ')}];`,
-		`export const createRequire = () => () => loadEmbedded({ digest: ${text(digestOf(files))}, addon: ${text(names[0])}, files, refusal: ${text(ENGINE_REFUSAL)} });`
+		`export const createRequire = () => () => loadEmbedded({ digest: ${text(digest)}, addon: ${text(names[0])}, files, refusal: ${text(ENGINE_REFUSAL)} });`
 	].join('\n');
 }
 
-export function embeddedBackend(path: string): string | undefined {
+export function embeddedBackend(path: string, nativesOf: (packageDir: string) => string): string | undefined {
 	const packageDir = resolve(dirname(path), '..');
 	if (!['package.json', join('native', NATIVE_LOADER)].every((file) => existsSync(join(packageDir, file))))
 		return undefined;
@@ -116,14 +129,22 @@ export function embeddedBackend(path: string): string | undefined {
 		throw new Error(
 			`${path} imports node:module ${parts.length - 1} times, not once, so its native loader cannot be embedded`
 		);
-	return parts.join(`from ${JSON.stringify(`${NATIVE_MODULES}:${packageDir}`)}`);
+	return parts.join(`from ${JSON.stringify(`${NATIVE_MODULES}:${nativesOf(packageDir)}`)}`);
 }
 
 export const embedNative: BundlerPlugin = {
 	name: NATIVE_MODULES,
 	setup(builder) {
+		const natives = new Map<string, string>();
+		const nativesOf = (packageDir: string): string => {
+			const files = nativeFiles(packageDir);
+			const digest = digestOf(files);
+			const name = `${readManifest<{ readonly name: string }>(packageDir).name}-${digest}`;
+			natives.set(name, nativeModule(files, digest));
+			return name;
+		};
 		builder.onLoad({ filter: BACKEND_MODULE }, ({ path }) => {
-			const contents = embeddedBackend(path);
+			const contents = embeddedBackend(path, nativesOf);
 			return contents === undefined ? undefined : { contents, loader: extname(path) === '.ts' ? 'ts' : 'js' };
 		});
 		builder.onResolve({ filter: new RegExp(`^${NATIVE_MODULES}:`) }, ({ path }) => ({
@@ -131,7 +152,7 @@ export const embedNative: BundlerPlugin = {
 			namespace: NATIVE_MODULES
 		}));
 		builder.onLoad({ filter: /.*/, namespace: NATIVE_MODULES }, ({ path }) => ({
-			contents: nativeModule(nativeFiles(path)),
+			contents: natives.get(path)!,
 			loader: 'js'
 		}));
 	}
@@ -145,15 +166,33 @@ export function hostBundler(host: unknown = globalThis): Bundler {
 	return Bun;
 }
 
+function packageOf(file: string): string | undefined {
+	for (let dir = dirname(file); dir !== dirname(dir); dir = dirname(dir))
+		if (existsSync(join(dir, 'package.json'))) return readManifest<{ readonly name?: string }>(dir).name;
+	return undefined;
+}
+
+function warningsOf(logs: readonly BundlerMessage[]): string[] {
+	return logs
+		.filter(({ position }) => !position || !packageOf(position.file)?.startsWith(GRAMMAR_PACKAGES))
+		.map(({ message, position }) =>
+			position ? `${position.file}:${position.line}:${position.column}: ${message}` : message
+		);
+}
+
+const fileAt = (path: string): string => (existsSync(path) ? realpathSync(path) : resolve(path));
+
 const problemsOf = (error: unknown): unknown[] =>
 	error instanceof AggregateError && error.errors.length > 0 ? error.errors : [error];
 
 export async function run(
 	{ entry, outfile, aot = false }: CompileOptions,
 	bundler: Bundler = hostBundler()
-): Promise<string> {
+): Promise<CompiledExecutable> {
+	if (fileAt(entry) === fileAt(outfile))
+		throw new Error(`the executable would replace the codemod it is compiled from: ${outfile} is ${entry}`);
 	try {
-		const { outputs } = await bundler.build({
+		const { outputs, logs } = await bundler.build({
 			entrypoints: [resolve(entry)],
 			plugins: [embedNative],
 			target: 'bun',
@@ -163,7 +202,7 @@ export async function run(
 		});
 		const [executable] = outputs;
 		if (executable === undefined) throw new Error('Bun reported no file it wrote');
-		return executable.path;
+		return { path: executable.path, warnings: warningsOf(logs) };
 	} catch (error) {
 		throw new Error(`compiling ${entry} failed:\n${problemsOf(error).map(String).join('\n')}`, { cause: error });
 	}
