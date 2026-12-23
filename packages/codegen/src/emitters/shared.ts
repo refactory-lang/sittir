@@ -37,6 +37,7 @@ import {
 	isMultiple,
 	isNonEmpty,
 	slotMinimum,
+	slotMaximum,
 	hasOptionalElements,
 	deriveSlotCardinality,
 	deriveChildrenCardinality,
@@ -104,7 +105,7 @@ import { bareContentSlot, bareTextTables, isAffixedLeaf } from '../compiler/mode
 import { slotResolverKinds } from '../compiler/model/from.ts';
 import { bareValueSlot, classifyChildFactorySurface, fromBareInput, soleSlotFacts } from '../compiler/model/shared.ts';
 
-export { isRequired, isMultiple, isNonEmpty, slotMinimum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
+export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
 export function collectAliasTargetToSourceMap(nodeMap: NodeMap): Map<string, string> {
 	const out = new Map<string, string>();
@@ -403,14 +404,16 @@ export function itemsTypeOf(minimum: 0 | 1 | 2, element: string): string {
 }
 
 export function slotItemsTypeOf(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string): string {
-	return finalSeatOf(slot) === undefined ? itemsTypeOf(slotMinimum(slot), element(slot)) : slotListTypeOf(slot, element, 'mutable');
+	return finalSeatOf(slot) === undefined && slotMaximum(slot) === undefined ? itemsTypeOf(slotMinimum(slot), element(slot)) : slotListTypeOf(slot, element, 'mutable');
 }
 
 export function slotListType(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => TypeExpression, form: 'readonly' | 'mutable', armRequired: boolean = false): TypeExpression {
 	const seat = finalSeatOf(slot);
-	if (seat === undefined) return arrayTypeExpression(armRequired ? Math.max(1, slotMinimum(slot)) as 1 | 2 : slotMinimum(slot), element(slot), form);
-	const seated = tupleType([restType(arrayType(element(seat.rest))), element(seat.last)]);
-	return form === 'readonly' ? readonlyType(seated) : seated;
+	const minimum = armRequired ? (Math.max(1, slotMinimum(slot)) as 1 | 2) : slotMinimum(slot);
+	const tuple = (items: readonly TypeExpression[]): TypeExpression => (form === 'readonly' ? readonlyType(tupleType(items)) : tupleType(items));
+	if (seat !== undefined) return tuple([restType(arrayType(element(seat.rest))), element(seat.last)]);
+	if (slotMaximum(slot) !== 1) return arrayTypeExpression(minimum, element(slot), form);
+	return minimum === 0 ? unionType([tuple([element(slot)]), tuple([])]) : tuple([element(slot)]);
 }
 
 export const slotListTypeOf = (slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string =>

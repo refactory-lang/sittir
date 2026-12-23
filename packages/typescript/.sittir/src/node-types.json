@@ -1709,7 +1709,7 @@
       },
       "terminator": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": ";",

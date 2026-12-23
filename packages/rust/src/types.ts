@@ -76,8 +76,8 @@ export type LeafStringMap = {
 	[TSKindId.Self]: 'self';
 	[TSKindId.Super]: 'super';
 	[TSKindId.Crate]: 'crate';
-	[TSKindId._RangeExpressionUnbounded]: '..';
 	[TSKindId.ImplItemUnsafeMarker]: 'unsafe';
+	[TSKindId._RangeExpressionUnbounded]: '..';
 	[TSKindId.WildcardPattern]: '_';
 	[TSKindId.OuterDocCommentMarker]: '*';
 	[TSKindId.InnerDocCommentMarker]: '!';
@@ -686,34 +686,34 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[359, '_pattern_no_top_alt'],
 	[360, 'token_tree_punctuation'],
 	[361, '_token_keywords'],
-	[362, '_range_expression_unbounded'],
-	[363, 'attributed_element'],
-	[364, 'array_expression_list_elements'],
-	[365, 'tuple_expression_elements'],
-	[366, '_impl_item_unsafe_marker'],
-	[367, 'char_literal_escaped'],
-	[368, 'attribute_input'],
-	[369, 'closure_expression_block'],
-	[370, 'closure_expression_expr'],
-	[371, 'reference_expression_raw_const'],
-	[372, 'reference_expression_raw_mut'],
-	[373, 'reference_expression_mut'],
-	[374, 'reference_expression_bare'],
-	[375, 'impl_item_positive_clause'],
-	[376, 'impl_item_negative_clause'],
-	[377, 'impl_item_body'],
-	[378, 'impl_item_semi'],
-	[379, 'visibility_modifier_pub_scope_in_path'],
-	[380, 'visibility_modifier_pub_scope'],
-	[381, 'visibility_modifier_pub'],
-	[382, 'function_type_trait_form'],
-	[383, 'function_type_fn_form'],
-	[384, 'mod_item_external'],
-	[385, 'mod_item_inline'],
-	[386, 'or_pattern_binary'],
-	[387, 'or_pattern_prefix'],
-	[388, 'pointer_type_const'],
-	[389, 'pointer_type_mut'],
+	[362, 'attributed_element'],
+	[363, 'array_expression_list_elements'],
+	[364, 'tuple_expression_elements'],
+	[365, '_impl_item_unsafe_marker'],
+	[366, 'char_literal_escaped'],
+	[367, 'attribute_input'],
+	[368, 'closure_expression_block'],
+	[369, 'closure_expression_expr'],
+	[370, 'reference_expression_raw_const'],
+	[371, 'reference_expression_raw_mut'],
+	[372, 'reference_expression_mut'],
+	[373, 'reference_expression_bare'],
+	[374, 'impl_item_positive_clause'],
+	[375, 'impl_item_negative_clause'],
+	[376, 'impl_item_body'],
+	[377, 'impl_item_semi'],
+	[378, 'visibility_modifier_pub_scope_in_path'],
+	[379, 'visibility_modifier_pub_scope'],
+	[380, 'visibility_modifier_pub'],
+	[381, 'function_type_trait_form'],
+	[382, 'function_type_fn_form'],
+	[383, 'mod_item_external'],
+	[384, 'mod_item_inline'],
+	[385, 'or_pattern_binary'],
+	[386, 'or_pattern_prefix'],
+	[387, 'pointer_type_const'],
+	[388, 'pointer_type_mut'],
+	[389, '_range_expression_unbounded'],
 	[390, 'range_expression_bounded'],
 	[391, 'range_expression_lower_bounded'],
 	[392, 'range_expression_upper_bounded'],
@@ -1170,34 +1170,34 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[359, '_pattern_no_top_alt'],
 	[360, 'token_tree_punctuation'],
 	[361, '_token_keywords'],
-	[362, '_range_expression_unbounded'],
-	[363, 'attributed_element'],
-	[364, 'array_expression_list_elements'],
-	[365, 'tuple_expression_elements'],
-	[366, '_impl_item_unsafe_marker'],
-	[367, 'char_literal_escaped'],
-	[368, 'attribute_input'],
-	[369, 'closure_expression_block'],
-	[370, 'closure_expression_expr'],
-	[371, 'reference_expression_raw_const'],
-	[372, 'reference_expression_raw_mut'],
-	[373, 'reference_expression_mut'],
-	[374, 'reference_expression_bare'],
-	[375, 'impl_item_positive_clause'],
-	[376, 'impl_item_negative_clause'],
-	[377, 'impl_item_body'],
-	[378, 'impl_item_semi'],
-	[379, 'visibility_modifier_pub_scope_in_path'],
-	[380, 'visibility_modifier_pub_scope'],
-	[381, 'visibility_modifier_pub'],
-	[382, 'function_type_trait_form'],
-	[383, 'function_type_fn_form'],
-	[384, 'mod_item_external'],
-	[385, 'mod_item_inline'],
-	[386, 'or_pattern_binary'],
-	[387, 'or_pattern_prefix'],
-	[388, 'pointer_type_const'],
-	[389, 'pointer_type_mut'],
+	[362, 'attributed_element'],
+	[363, 'array_expression_list_elements'],
+	[364, 'tuple_expression_elements'],
+	[365, '_impl_item_unsafe_marker'],
+	[366, 'char_literal_escaped'],
+	[367, 'attribute_input'],
+	[368, 'closure_expression_block'],
+	[369, 'closure_expression_expr'],
+	[370, 'reference_expression_raw_const'],
+	[371, 'reference_expression_raw_mut'],
+	[372, 'reference_expression_mut'],
+	[373, 'reference_expression_bare'],
+	[374, 'impl_item_positive_clause'],
+	[375, 'impl_item_negative_clause'],
+	[376, 'impl_item_body'],
+	[377, 'impl_item_semi'],
+	[378, 'visibility_modifier_pub_scope_in_path'],
+	[379, 'visibility_modifier_pub_scope'],
+	[380, 'visibility_modifier_pub'],
+	[381, 'function_type_trait_form'],
+	[382, 'function_type_fn_form'],
+	[383, 'mod_item_external'],
+	[384, 'mod_item_inline'],
+	[385, 'or_pattern_binary'],
+	[386, 'or_pattern_prefix'],
+	[387, 'pointer_type_const'],
+	[388, 'pointer_type_mut'],
+	[389, '_range_expression_unbounded'],
 	[390, 'range_expression_bounded'],
 	[391, 'range_expression_lower_bounded'],
 	[392, 'range_expression_upper_bounded'],
@@ -2017,8 +2017,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TokenTreePunctuation;
 		case '_token_keywords':
 			return TSKindId.TokenKeywords;
-		case '_range_expression_unbounded':
-			return TSKindId._RangeExpressionUnbounded;
 		case 'attributed_element':
 			return TSKindId.AttributedElement;
 		case 'array_expression_list_elements':
@@ -2073,6 +2071,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.PointerTypeConst;
 		case 'pointer_type_mut':
 			return TSKindId.PointerTypeMut;
+		case '_range_expression_unbounded':
+			return TSKindId._RangeExpressionUnbounded;
 		case 'range_expression_bounded':
 			return TSKindId.RangeExpressionBounded;
 		case 'range_expression_lower_bounded':
@@ -22757,8 +22757,8 @@ export type FixedTextKindId =
 	| TSKindId.Self
 	| TSKindId.Super
 	| TSKindId.Crate
-	| TSKindId._RangeExpressionUnbounded
 	| TSKindId.ImplItemUnsafeMarker
+	| TSKindId._RangeExpressionUnbounded
 	| TSKindId.WildcardPattern
 	| TSKindId.OuterDocCommentMarker
 	| TSKindId.InnerDocCommentMarker

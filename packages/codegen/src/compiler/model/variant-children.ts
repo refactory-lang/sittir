@@ -99,8 +99,16 @@ export function ownedVariants(
 		const bases = new Set(counts.map(([from]) => baseOf(from)));
 		return bases.size === 1 && counts.every(([, count]) => count === 1) ? [...bases][0] : undefined;
 	};
+	const minters = new Map<string, Set<string>>();
+	for (const [owner, arms] of children)
+		for (const arm of arms) if (arm.definedBy === 'override') minters.set(arm.kind, (minters.get(arm.kind) ?? new Set()).add(owner));
+	const ownerOf = (kind: string): string | undefined => {
+		const owners = minters.get(kind);
+		if (owners === undefined) return soleOwner(kind);
+		return owners.size === 1 ? [...owners][0] : undefined;
+	};
 	const out: Record<string, string> = {};
 	for (const [owner, arms] of children)
-		for (const arm of arms) if (soleOwner(arm.kind) === owner) out[arm.kind] = owner;
+		for (const arm of arms) if (ownerOf(arm.kind) === owner) out[arm.kind] = owner;
 	return Object.keys(out).length > 0 ? out : undefined;
 }
