@@ -247,6 +247,17 @@ function _keywordOr<R>(
 	return _keywordOf(v, keywords) ?? orElse();
 }
 
+function _admit(v: _LooseFieldInput, refused: ReadonlyMap<string | number, string>, where: string): _LooseFieldInput {
+	if (typeof v === 'string' || typeof v === 'number') {
+		const reason = refused.get(v);
+		if (reason !== undefined)
+			throw new Error(`${where}: ${typeof v === 'number' ? `kind id ${v}` : `'${v}'`} ${reason}`);
+	} else if (Array.isArray(v)) {
+		for (const item of v) _admit(item, refused, where);
+	}
+	return v;
+}
+
 /** A kind-enum slot's loose input. A stored kind id is already the slot's
  *  own discriminant; any other number is a numeric value and resolves as a
  *  leaf like every other shape. */
@@ -691,6 +702,9 @@ const _K12: readonly string[] = [
 	'inline_flags_group_disable'
 ];
 const _K13: readonly string[] = ['zero_or_more', 'one_or_more', 'optional', 'count_quantifier'];
+const _S0: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+	[3, "is not the id this slot holds for '^'"]
+]);
 
 export function resolvePattern_content(value: T.Pattern.LooseConfig['content']): Admit<T.Pattern['_content']> {
 	return _resolveOne<T.Alternation | T.Term>(value, _K0, _K1);
@@ -1384,7 +1398,7 @@ export function coerceToLazy(_input?: T.Lazy.Loose): typeof F.buildLazy {
 export function resolveTermGroup_content(value: T.TermGroup.LooseConfig['content']): Admit<T.TermGroup['_content']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(
-			value,
+			_admit(value, _S0, 'TermGroup.content'),
 			[
 				TSKindId.StartAssertion,
 				TSKindId.EndAssertion,

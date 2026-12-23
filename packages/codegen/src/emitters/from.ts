@@ -24,7 +24,7 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, DELIMITER_IMPORT, LIST_ROW_TYPES, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
+import { finalSeatOf, DELIMITER_IMPORT, LIST_ROW_TYPES, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt, slotRefusalsOf } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -83,7 +83,7 @@ function buildKindInterner(
 	namedEntries: Map<string, string>,
 	siteTableLiterals: string[]
 ): KindInterner {
-	const site = (refused: ReadonlyMap<string, string>): string => {
+	const site = (refused: ReadonlyMap<string | number, string>): string => {
 		const key = asciiJson([...refused]);
 		const idx = siteTableLiterals.indexOf(key);
 		return `_S${idx === -1 ? siteTableLiterals.push(key) - 1 : idx}`;
@@ -263,7 +263,10 @@ function emitInternedKindTable(lines: string[], namedEntries: Map<string, string
 		for (let i = 0; i < kindTableLiterals.length; i++) {
 			lines.push(`const _K${i}: readonly string[] = ${kindTableLiterals[i]};`);
 		}
-		for (const [i, literal] of siteTableLiterals.entries()) lines.push(`const _S${i}: ReadonlyMap<string, string> = new Map(${literal});`);
+		for (const [i, literal] of siteTableLiterals.entries()) {
+			const key = (JSON.parse(literal) as [string | number, string][]).some(([value]) => typeof value === 'number') ? 'string | number' : 'string';
+			lines.push(`const _S${i}: ReadonlyMap<${key}, string> = new Map<${key}, string>(${literal});`);
+		}
 		lines.push('');
 	}
 }
@@ -1019,7 +1022,7 @@ function emitKeywordFrom(node: LeafFromNode): string {
 
 interface KindInterner {
 	(kinds: readonly string[]): string;
-	readonly site: (refused: ReadonlyMap<string, string>) => string;
+	readonly site: (refused: ReadonlyMap<string | number, string>) => string;
 }
 
 function stringLeafTypesOf(slot: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
@@ -1180,8 +1183,13 @@ function storedFieldCall(
 			site
 		) ??
 		buildInternedArrayResolverCall(value, leafKinds, branchKinds, fieldMultiple, intern, elementType, defaultArmKindOf(field, nodeMap), site);
+	const refusals = 'name' in field ? slotRefusalsOf(field as AssembledNonterminal, nodeMap, kindEntries) : undefined;
+	const admitted =
+		refusals === undefined || refusals.size === 0
+			? prop
+			: `_admit(${prop}, ${intern.site(refusals)}, ${asciiJson(`${owner}.${(field as AssembledNonterminal).propertyName}`)})`;
+	if (storageInfo?.kind !== 'kindEnum' && storageInfo?.kind !== 'mixedEnum') return callFor(admitted);
 	const baseCall = callFor(prop);
-	if (storageInfo?.kind !== 'kindEnum' && storageInfo?.kind !== 'mixedEnum') return baseCall;
 	const coercion =
 		storageInfo.kind === 'kindEnum' && !storageInfo.spelled
 			? { helper: 'memberStorage', args: `, ${asciiJson(`${owner}.${(field as AssembledNonterminal).propertyName}`)}`, typed: true }
@@ -1189,10 +1197,10 @@ function storedFieldCall(
 	const tokenIds = takesNumber([...leafKinds, ...branchKinds], nodeMap) ? [] : altKindDiscriminants(tokenKinds, field.values, nodeMap, kindEntries);
 	const stored = `[${[...new Set([...kindEnumMemberDiscriminants(field as AssembledNonterminal, nodeMap, kindEntries), ...tokenIds])].join(', ')}]`;
 	const resolved = fieldMultiple
-		? `_resolveKindEnumItems(${prop}, ${stored}, (_v) => ${callFor('_v')})`
+		? `_resolveKindEnumItems(${admitted}, ${stored}, (_v) => ${callFor('_v')})`
 		: storageInfo.kind === 'kindEnum'
-			? `_resolveKindEnumScalar(${prop}, () => ${baseCall})`
-			: `_resolveKindEnum(${prop}, ${stored}, () => ${baseCall})`;
+			? `_resolveKindEnumScalar(${admitted}, () => ${baseCall})`
+			: `_resolveKindEnum(${admitted}, ${stored}, () => ${baseCall})`;
 	const storedKind =
 		storageInfo.kind === 'kindEnum' && !fieldMultiple ? kindEnumMemberDiscriminants(field as AssembledNonterminal, nodeMap, kindEntries).join(' | ') : undefined;
 	return storageCallExpr(resolved, coercion, fieldMultiple, storedKind, fieldMultiple && hasOptionalElements(field));
@@ -1731,6 +1739,17 @@ function emitResolverHelpers(
 		'function _keywordOr<R>(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[], orElse: () => R): number | R {'
 	);
 	lines.push('  return _keywordOf(v, keywords) ?? orElse();');
+	lines.push('}');
+	lines.push('');
+
+	lines.push('function _admit(v: _LooseFieldInput, refused: ReadonlyMap<string | number, string>, where: string): _LooseFieldInput {');
+	lines.push('  if (typeof v === "string" || typeof v === "number") {');
+	lines.push('    const reason = refused.get(v);');
+	lines.push('    if (reason !== undefined) throw new Error(`${where}: ${typeof v === "number" ? `kind id ${v}` : `\'${v}\'`} ${reason}`);');
+	lines.push('  } else if (Array.isArray(v)) {');
+	lines.push('    for (const item of v) _admit(item, refused, where);');
+	lines.push('  }');
+	lines.push('  return v;');
 	lines.push('}');
 	lines.push('');
 

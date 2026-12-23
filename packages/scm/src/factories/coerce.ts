@@ -186,6 +186,17 @@ function _keywordOr<R>(
 	return _keywordOf(v, keywords) ?? orElse();
 }
 
+function _admit(v: _LooseFieldInput, refused: ReadonlyMap<string | number, string>, where: string): _LooseFieldInput {
+	if (typeof v === 'string' || typeof v === 'number') {
+		const reason = refused.get(v);
+		if (reason !== undefined)
+			throw new Error(`${where}: ${typeof v === 'number' ? `kind id ${v}` : `'${v}'`} ${reason}`);
+	} else if (Array.isArray(v)) {
+		for (const item of v) _admit(item, refused, where);
+	}
+	return v;
+}
+
 /** A kind-enum slot's loose input. A stored kind id is already the slot's
  *  own discriminant; any other number is a numeric value and resolves as a
  *  leaf like every other shape. */
@@ -572,6 +583,12 @@ const _K8: readonly string[] = [
 ];
 const _K9: readonly string[] = ['_immediate_identifier'];
 const _K10: readonly string[] = ['immediate_string'];
+const _S0: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+	[37, 'is the enum itself, not one of its members']
+]);
+const _S1: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+	[53, 'is the enum itself, not one of its members']
+]);
 
 export function coerceToProgram(): T.EmptyProgram;
 export function coerceToProgram<const A extends T.Program.LooseArgs>(
@@ -803,7 +820,7 @@ export function resolveList_definitions(value: T.List.LooseConfig['definitions']
 }
 
 export function resolveList_elements(value: T.List.LooseConfig['elements']): Admit<T.List['_elements']> {
-	return _resolveMany<T.ListElement>(value, _K0, _super_list_element);
+	return _resolveMany<T.ListElement>(_admit(value, _S0, 'List.elements'), _K0, _super_list_element);
 }
 
 export function coerceToList<const I extends T.List.Loose>(
@@ -825,7 +842,7 @@ export function resolveGrouping_groupingGroups(
 }
 
 export function resolveGrouping_elements(value: T.Grouping.LooseConfig['elements']): Admit<T.Grouping['_elements']> {
-	return _resolveMany<T.ListElement>(value, _K0, _super_list_element);
+	return _resolveMany<T.ListElement>(_admit(value, _S0, 'Grouping.elements'), _K0, _super_list_element);
 }
 
 export function coerceToGrouping<const I extends T.Grouping.Loose>(
@@ -847,7 +864,7 @@ export function resolveMissingNode_name(value: T.MissingNode.LooseConfig['name']
 export function resolveMissingNode_elements(
 	value: T.MissingNode.LooseConfig['elements']
 ): Admit<T.MissingNode['_elements']> {
-	return _resolveMany<T.ListElement>(value, _K0, _super_list_element);
+	return _resolveMany<T.ListElement>(_admit(value, _S0, 'MissingNode.elements'), _K0, _super_list_element);
 }
 
 export function coerceToMissingNode(): T.EmptyMissingNode;
@@ -879,7 +896,7 @@ export function resolveAnonymousNode_name(value: T.AnonymousNode.LooseConfig['na
 export function resolveAnonymousNode_elements(
 	value: T.AnonymousNode.LooseConfig['elements']
 ): Admit<T.AnonymousNode['_elements']> {
-	return _resolveMany<T.ListElement>(value, _K0, _super_list_element);
+	return _resolveMany<T.ListElement>(_admit(value, _S0, 'AnonymousNode.elements'), _K0, _super_list_element);
 }
 
 export function coerceToAnonymousNode<const I extends T.AnonymousNode.Loose>(
@@ -959,7 +976,9 @@ export function resolvePredicate_name(value: T.Predicate.LooseConfig['name']): A
 
 export function resolvePredicate_type(value: T.Predicate.LooseConfig['type']): Admit<T.Predicate['_type']> {
 	return memberStorage<TSKindId.Qmark | TSKindId.Bang>(
-		_resolveKindEnumScalar(value, () => _resolveOneLeaf<TSKindId.Qmark | TSKindId.Bang>(value, 'predicate_type')),
+		_resolveKindEnumScalar(_admit(value, _S1, 'Predicate.type'), () =>
+			_resolveOneLeaf<TSKindId.Qmark | TSKindId.Bang>(value, 'predicate_type')
+		),
 		'Predicate.type'
 	);
 }
@@ -995,7 +1014,7 @@ export function resolveListElementQuantifier_quantifier(
 	value: T.ListElementQuantifier.LooseConfig['quantifier']
 ): Admit<T.ListElementQuantifier['_quantifier']> {
 	return memberStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
-		_resolveKindEnumScalar(value, () =>
+		_resolveKindEnumScalar(_admit(value, _S0, 'ListElementQuantifier.quantifier'), () =>
 			_resolveOneLeaf<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(value, 'quantifier')
 		),
 		'ListElementQuantifier.quantifier'
@@ -1015,7 +1034,11 @@ export function coerceToListElementQuantifier(
 	return F.buildListElementQuantifier(
 		memberStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 			_resolveKindEnumScalar(
-				configFieldOr(input, 'quantifier', () => input, TSKindId.ListElementQuantifier),
+				_admit(
+					configFieldOr(input, 'quantifier', () => input, TSKindId.ListElementQuantifier),
+					_S0,
+					'ListElementQuantifier.quantifier'
+				),
 				() =>
 					_resolveOneLeaf<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 						configFieldOr(input, 'quantifier', () => input, TSKindId.ListElementQuantifier),
@@ -1132,7 +1155,7 @@ export function resolveNamedNodePlain_namedNodeGroup(
 export function resolveNamedNodePlain_elements(
 	value: T.NamedNodePlain.LooseConfig['elements']
 ): Admit<T.NamedNodePlain['_elements']> {
-	return _resolveMany<T.ListElement>(value, _K0, _super_list_element);
+	return _resolveMany<T.ListElement>(_admit(value, _S0, 'NamedNodePlain.elements'), _K0, _super_list_element);
 }
 
 export function coerceToNamedNodePlain<const I extends T.NamedNodePlain.Loose>(
@@ -1170,7 +1193,7 @@ export function resolveNamedNodeSupertyped_namedNodeGroup(
 export function resolveNamedNodeSupertyped_elements(
 	value: T.NamedNodeSupertyped.LooseConfig['elements']
 ): Admit<T.NamedNodeSupertyped['_elements']> {
-	return _resolveMany<T.ListElement>(value, _K0, _super_list_element);
+	return _resolveMany<T.ListElement>(_admit(value, _S0, 'NamedNodeSupertyped.elements'), _K0, _super_list_element);
 }
 
 export function coerceToNamedNodeSupertyped<const I extends T.NamedNodeSupertyped.Loose>(

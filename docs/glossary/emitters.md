@@ -5734,7 +5734,7 @@ Emits the wrap function for a `'list'`-classified kind. The list's own view (`li
 
 ### `packages/codegen/src/emitters/from.ts::KindInterner`
 
-The module's interner, passed through every resolver emitter call: called with a kind list it returns that list's constant (`_K<n>`, or a supertype's `_super_<name>`); its `site` returns the constant of a word site's refused-word map (`_S<n>`, `wordSiteOf`). One closure owns both tables, so every emitter that can resolve a slot can name its site without another parameter.
+The module's interner, passed through every resolver emitter call: called with a kind list it returns that list's constant (`_K<n>`, or a supertype's `_super_<name>`); its `site` returns the constant of a refusal map (`_S<n>`): a word site's refused words (`wordSiteOf`) or the values a slot refuses on entry (`slotRefusalsOf`). One closure owns both tables, so every emitter that can resolve a slot can name its site without another parameter.
 
 ### `packages/codegen/src/emitters/is.ts::EmitIsConfig::generatedIdTables`
 
@@ -6582,7 +6582,11 @@ route those literals by kind ids the parser never issues there.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedMemberTexts`
 
-The member texts of the enum arms of a slot that also admits an arm of another storage, leaving out the texts a keyword arm of the same slot spells (`as` at rust's non-special-token slot, where the keyword route builds the member) and the texts a keyword branch the slot itself admits builds (`this`, which has its own leaf and so stays buildable as text), the same branch kinds its coercer resolves a bare keyword through. A bare string equal to one of them builds the other arm, an identifier for example, which renders the same text and parses back as the member. The types emitter writes them as the node's `__shadowedTexts__` table, and the coercer's declared input, the options overloads and a list coercer's items carry them; a slot holding only an enum has none, because its text resolves to the member. Nothing here is read at run time.
+The member texts of the enum arms of a slot that also admits an arm of another storage, leaving out the texts a keyword arm of the same slot spells (`as` at rust's non-special-token slot, where the keyword route builds the member) and the texts a keyword branch the slot itself admits builds (`this`, which has its own leaf and so stays buildable as text), the same branch kinds its coercer resolves a bare keyword through. A bare string equal to one of them builds the other arm, an identifier for example, which renders the same text and parses back as the member. The types emitter writes them as the node's `__shadowedTexts__` table, and the coercer's declared input, the options overloads and a list coercer's items carry them; a slot holding only an enum has none, because its text resolves to the member. The coercers refuse the same texts at run time (`slotRefusalsOf`).
+
+### `packages/codegen/src/emitters/shared.ts::slotRefusalsOf`
+
+The values a slot's loose coercer refuses on entry, each with the reason its error gives: the run-time side of the slot's type, for a caller the compiler does not check. It holds three things. The slot's shadowed member texts (`shadowedMemberTexts`), which another arm would otherwise build, an identifier for rust's `true`; a reserved word keeps the reserved-word reason. The kind id of each visible enum whose members the slot takes, directly (`enumArmsOf`'s `ownSymbolIds`) or through a wrapper arm's bare value (`bareAccepts`): an enum's own id is never a stored value, and without the refusal it is read as a number. And, only where the slot also has a node arm, each other kind id that has the text of a member the slot holds, unless one of the slot's arms takes that id: it too would be read as a number. A slot holding only an enum keeps those other ids, since nothing there reads an id as a number. An id that names no member of the slot is not listed, because a number that is a kind id cannot be told from a number meant as one.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedSlotTexts`
 
