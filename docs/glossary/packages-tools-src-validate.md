@@ -1177,7 +1177,12 @@ The reparse hosts a grammar's corpus supports beyond its declared ones, derived 
 Corpus occurrences and their parents are also indexed under the canonical
 model names of their grammar and display ids. Two physical parser symbols can
 share a display alias while needing different hosts (Python's ordinary and
-for-in-clause lambdas). Their storage-name buckets preserve that distinction;
+for-in-clause lambdas). Their storage-name buckets preserve that distinction. A
+storage name the parser hides counts only where its display is shown by more
+than one symbol, as TypeScript's import alias has its own copy of the dotted
+name (`import x = a.b`) beside the value's and the type's: without a bucket the
+copy would take another symbol's host and never be found in the reparse.
+In every case
 the existing exact grammar-id lookup and structural comparison still verify
 every candidate host.
 

@@ -105,21 +105,25 @@ export function deriveReparseHosts(input: DeriveHostsInput): Record<string, stri
 		for (const id of input.kindIdsOf(name)) byId.set(id, [...(byId.get(id) ?? []), name]);
 	}
 	const storagesOfDisplay = new Map<string, Set<string>>();
+	const symbolsOfDisplay = new Map<string, Set<number>>();
 	for (const { root } of input.corpus) {
 		for (const node of namedNodes(root)) {
+			symbolsOfDisplay.set(node.type, (symbolsOfDisplay.get(node.type) ?? new Set<number>()).add(node.grammarId));
 			for (const storage of byId.get(node.grammarId) ?? []) {
-				if (storage === node.type || isParserHiddenName(storage)) continue;
+				if (storage === node.type) continue;
 				const storages = storagesOfDisplay.get(node.type) ?? new Set<string>();
 				storages.add(storage);
 				storagesOfDisplay.set(node.type, storages);
 			}
 		}
 	}
+	const hiddenCopies = new Set([...storagesOfDisplay].flatMap(([display, storages]) => (symbolsOfDisplay.get(display)!.size > 1 ? [...storages].filter(isParserHiddenName) : [])));
+	const isHostable = (name: string): boolean => !isParserHiddenName(name) || hiddenCopies.has(name);
 	const namesOf = (node: TSNode): readonly string[] => {
 		const own = byId.get(node.grammarId) ?? [];
 		const siblings = storagesOfDisplay.get(node.type);
 		const shown = (byId.get(nodeIdOf(node)) ?? []).filter((name) => own.includes(name) || siblings?.has(name) !== true);
-		return [...new Set([node.type, ...own, ...shown])].filter((name) => !isParserHiddenName(name));
+		return [...new Set([node.type, ...own, ...shown])].filter(isHostable);
 	};
 	const occurrences = new Map<string, Occurrence[]>();
 	input.corpus.forEach(({ root }, entry) => {
@@ -131,7 +135,8 @@ export function deriveReparseHosts(input: DeriveHostsInput): Record<string, stri
 			}
 		}
 	});
-	const sharedStorages = new Set([...storagesOfDisplay.values()].filter((storages) => storages.size > 1).flatMap((storages) => [...storages]));
+	const hostableStorages = [...storagesOfDisplay.values()].map((storages) => [...storages].filter(isHostable));
+	const sharedStorages = new Set([...hiddenCopies, ...hostableStorages.filter((storages) => storages.length > 1).flat()]);
 	const ids: IdIndex = {
 		visible: new Set([...occurrences.values()].flatMap((list) => list.map((o) => nodeIdOf(o.node)))),
 		namesOf: (id) => byId.get(id) ?? []

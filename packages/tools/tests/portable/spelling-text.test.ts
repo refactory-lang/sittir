@@ -27,8 +27,9 @@ describe("a spelled fact's stamped text", () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const runtime = await portableRuntime(engine);
 		const readAt = (path: string, fact: string, text: string): unknown => {
-			const def = path.includes('getter') ? 'def x(self) -> int:' : 'def f(self):';
-			const read = runtime.read(engine.parse(`class A:\n    @${text}\n    ${def}\n        pass\n`)) as { readonly statements: readonly { readonly members: readonly { readonly $at?: Readonly<Record<string, { readonly spelling?: string }>> }[] }[] };
+			const def = path.includes('getter') ? 'def x(self) -> int:' : `def f(${path.endsWith('.class') ? 'cls' : 'self'}):`;
+			const decorators = (path.endsWith('.class') && fact !== 'class' ? ['classmethod', text] : [text]).map((decorator) => `    @${decorator}\n`).join('');
+			const read = runtime.read(engine.parse(`class A:\n${decorators}    ${def}\n        pass\n`)) as { readonly statements: readonly { readonly members: readonly { readonly $at?: Readonly<Record<string, { readonly spelling?: string }>> }[] }[] };
 			return read.statements[0]!.members[0]!.$at?.[fact]?.spelling;
 		};
 		const spelled = spellingsOf(pythonTable);
@@ -36,18 +37,18 @@ describe("a spelled fact's stamped text", () => {
 		expect(spelled.filter(({ spelling }) => spelling.holes !== undefined).map(({ path, fact, spelling }) => [path, fact, spelling.text])).toEqual([['declaration.member.accessor.setter', 'setter', ['', '.setter']]]);
 		const texts = spelled.flatMap(({ path, fact, spelling }) => (spelling.holes === undefined ? [[path, fact, spelling.text[0]!] as const] : []));
 		expect(texts.map(([path, fact, text]) => [path, fact, text, readAt(path, fact, text)]).filter(([, , text, read]) => read !== text)).toEqual([]);
-		expect(texts.map(([, fact, text]) => `${fact} ${text}`)).toEqual([
-			'static staticmethod',
-			'override override',
-			'override typing.override',
-			'static staticmethod',
-			'override override',
-			'override typing.override',
-			'getter property',
-			'override override',
-			'override typing.override',
-			'override override',
-			'override typing.override'
+		const both = (path: string): string[] => ['override', 'typing.override'].map((text) => `${path} override ${text}`);
+		expect(texts.map((stamped) => stamped.join(' '))).toEqual([
+			'declaration.member.accessor.getter getter property',
+			...both('declaration.member.accessor.getter'),
+			...both('declaration.member.accessor.setter'),
+			...both('declaration.member.method'),
+			'declaration.member.method.class class classmethod',
+			...both('declaration.member.method.class'),
+			...both('declaration.member.method.special'),
+			...both('declaration.member.method.special'),
+			'declaration.member.method.static static staticmethod',
+			...both('declaration.member.method.static')
 		]);
 	});
 
