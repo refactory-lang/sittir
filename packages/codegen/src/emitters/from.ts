@@ -1701,7 +1701,7 @@ function emitResolverHelpers(
 
 	lines.push('function _refuseMember(v: unknown, members: (() => readonly (readonly [string, number])[]) | undefined, where: string | undefined): void {');
 	lines.push('  const member = members?.().find(([text]) => text === v);');
-	lines.push('  if (member !== undefined) throw new Error(`${where}: \'${member[0]}\' is an enum member, given by its kind id ${member[1]}`);');
+	lines.push('  if (member !== undefined) throw new Error(`${where}: \'${member[0]}\' is an enum member, given by its kind id: kinds.${TSKindId[member[1]]}`);');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _wordAt(v: string, word: (text: string) => AnyUntypedNode | number, refused: ReadonlyMap<string, string>, where: string | undefined, members?: () => readonly (readonly [string, number])[]): AnyUntypedNode | number {');

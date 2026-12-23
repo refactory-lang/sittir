@@ -7,7 +7,7 @@ describe.each(['object', 'arena'] as const)('a member text in a slot beside a no
 	const rs = await sharedEngine(() => createEngine(rust, { nodeStorage }));
 
 	it('names the slot and the member kind id when no leaf matches it', () => {
-		expect(() => rs.build.nonSpecialToken({ content: '+' as never })).toThrow(`NonSpecialToken.content: '+' is an enum member, given by its kind id ${rs.kinds.Plus}`);
+		expect(() => rs.build.nonSpecialToken({ content: '+' as never })).toThrow(`NonSpecialToken.content: '+' is an enum member, given by its kind id: kinds.Plus`);
 	});
 
 	it('builds as the leaf that matches it, and takes a keyword the slot holds', () => {

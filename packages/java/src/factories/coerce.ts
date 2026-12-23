@@ -194,7 +194,7 @@ function _refuseMember(
 ): void {
 	const member = members?.().find(([text]) => text === v);
 	if (member !== undefined)
-		throw new Error(`${where}: '${member[0]}' is an enum member, given by its kind id ${member[1]}`);
+		throw new Error(`${where}: '${member[0]}' is an enum member, given by its kind id: kinds.${TSKindId[member[1]]}`);
 }
 
 function _wordAt(
