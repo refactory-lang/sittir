@@ -40,7 +40,7 @@ import {
 	RECEIVER,
 	applySetter,
 	fillsSlot,
-	checkEmptiedArm,
+	refuseLostArm,
 	handleToString,
 	leafLiteral,
 	describeValue,
@@ -20612,7 +20612,8 @@ function withAttributeInput(node: object, setter: string, args: readonly unknown
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildAttributeInput$patch(node, { ...config, arguments: undefined, value: value })
-						: (checkEmptiedArm(node, handle, '_value'), buildAttributeInput$patch(node, { ...config, value: value }))
+						: (refuseLostArm(node, handle, '_value', false),
+							buildAttributeInput$patch(node, { ...config, value: value }))
 				)
 			);
 		}
@@ -20623,7 +20624,7 @@ function withAttributeInput(node: object, setter: string, args: readonly unknown
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildAttributeInput$patch(node, { ...config, value: undefined, arguments: value })
-						: (checkEmptiedArm(node, handle, '_arguments'),
+						: (refuseLostArm(node, handle, '_arguments', false),
 							buildAttributeInput$patch(node, { ...config, arguments: value }))
 				)
 			);

@@ -25,7 +25,7 @@ export function checkArms(node: Readonly<Record<string, unknown>>, { kind, arms 
 	if (misfit !== undefined) throw new Error(misfit);
 }
 
-function refuseLostArm(node: object, handle: EngineHandle | undefined, slot: string, fills: boolean): void {
+export function refuseLostArm(node: object, handle: EngineHandle | undefined, slot: string, fills: boolean): void {
 	const row = handle?.structure?.[(node as AnyUntypedNode).$type as number];
 	if (row?.arms === undefined) return;
 	const { kind, arms } = row;
@@ -35,12 +35,4 @@ function refuseLostArm(node: object, handle: EngineHandle | undefined, slot: str
 	const after = armsAfter(arms.map(([holds, needs]) => [holds.map(([storage]) => storage), needs] as const), before, slot, fills);
 	const misfit = armMisfit([...slots.keys()].filter((storage) => after.includes(storage)), kind, arms);
 	if (misfit !== undefined) throw new Error(misfit);
-}
-
-export function checkEmptiedArm(node: object, handle: EngineHandle | undefined, slot: string): void {
-	refuseLostArm(node, handle, slot, false);
-}
-
-export function checkFilledArm(node: object, handle: EngineHandle | undefined, slot: string, accessor?: string, beside?: string): void {
-	if (accessor === undefined || beside === undefined || !fillsSlot(storedSlotRead(node, accessor, beside))) refuseLostArm(node, handle, slot, true);
 }

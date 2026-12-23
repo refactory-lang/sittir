@@ -3,7 +3,7 @@
 import {
 	restItems,
 	fillsSlot,
-	checkEmptiedArm,
+	refuseLostArm,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -13046,7 +13046,7 @@ function wrapAttributeInput$with(node: Held, setter: string, args: readonly unkn
 								},
 								tree
 							)
-						: (checkEmptiedArm(node, handle, '_value'),
+						: (refuseLostArm(node, handle, '_value', false),
 							wrapAttributeInput(
 								{ ...$edited(data), _value: admitSlot(handle, TSKindId.AttributeInput, 'value', v) },
 								tree
@@ -13065,7 +13065,7 @@ function wrapAttributeInput$with(node: Held, setter: string, args: readonly unkn
 								},
 								tree
 							)
-						: (checkEmptiedArm(node, handle, '_arguments'),
+						: (refuseLostArm(node, handle, '_arguments', false),
 							wrapAttributeInput(
 								{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.AttributeInput, 'arguments', v) },
 								tree

@@ -65,8 +65,7 @@ import {
 	listSeparatorOf,
 	applySetter,
 	fillsSlot,
-	checkEmptiedArm,
-	checkFilledArm,
+	refuseLostArm,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -3196,18 +3195,19 @@ function buildFieldDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier>>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(restItems(values))
-						? (checkFilledArm(node, handle, '_name', 'type', '_type'),
+						? (fillsSlot(config.type) || refuseLostArm(node, handle, '_name', true),
 							buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, names: restItems(values) }))
-						: (checkEmptiedArm(node, handle, '_name'), buildFieldDeclaration({ ...config, names: restItems(values) }))
+						: (refuseLostArm(node, handle, '_name', false),
+							buildFieldDeclaration({ ...config, names: restItems(values) }))
 				)
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
-						? (checkFilledArm(node, handle, '_type', 'names', '_name'),
+						? (fillsSlot(config.names) || refuseLostArm(node, handle, '_type', true),
 							buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, type: value }))
-						: (checkEmptiedArm(node, handle, '_type'), buildFieldDeclaration({ ...config, type: value }))
+						: (refuseLostArm(node, handle, '_type', false), buildFieldDeclaration({ ...config, type: value }))
 				)
 			);
 		case 'fieldDeclarationArm':
@@ -3225,7 +3225,7 @@ function buildFieldDeclaration$with(node: Held, setter: string, args: readonly u
 						rebuilt(node, handle, () =>
 							fillsSlot(value)
 								? buildFieldDeclaration({ ...config, names: undefined, type: undefined, fieldDeclarationArm: value })
-								: (checkEmptiedArm(node, handle, '_field_declaration_arm'),
+								: (refuseLostArm(node, handle, '_field_declaration_arm', false),
 									buildFieldDeclaration({ ...config, fieldDeclarationArm: value }))
 						)
 					),
@@ -6601,7 +6601,8 @@ function buildSliceExpression$with(node: Held, setter: string, args: readonly un
 					node,
 					handle,
 					() => (
-						fillsSlot(value) || checkEmptiedArm(node, handle, '_end'), buildSliceExpression({ ...config, end: value })
+						fillsSlot(value) || refuseLostArm(node, handle, '_end', false),
+						buildSliceExpression({ ...config, end: value })
 					)
 				)
 			);
@@ -6611,7 +6612,7 @@ function buildSliceExpression$with(node: Held, setter: string, args: readonly un
 					node,
 					handle,
 					() => (
-						fillsSlot(value) && checkFilledArm(node, handle, '_capacity', 'end', '_end'),
+						fillsSlot(value) && (fillsSlot(config.end) || refuseLostArm(node, handle, '_capacity', true)),
 						buildSliceExpression({ ...config, capacity: value })
 					)
 				)

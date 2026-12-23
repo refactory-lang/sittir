@@ -3,8 +3,7 @@
 import {
 	restItems,
 	fillsSlot,
-	checkEmptiedArm,
-	checkFilledArm,
+	refuseLostArm,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -2577,7 +2576,7 @@ function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.FieldDeclaration['_name']>[number]>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(restItems(v))
-						? (checkFilledArm(node, handle, '_name', 'type', '_type'),
+						? (fillsSlot(data._type) || refuseLostArm(node, handle, '_name', true),
 							wrapFieldDeclaration(
 								{
 									...$edited(data),
@@ -2586,7 +2585,7 @@ function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly un
 								},
 								tree
 							))
-						: (checkEmptiedArm(node, handle, '_name'),
+						: (refuseLostArm(node, handle, '_name', false),
 							wrapFieldDeclaration(
 								{ ...$edited(data), _name: admitSlot(handle, TSKindId.FieldDeclaration, 'names', restItems(v)) },
 								tree
@@ -2597,7 +2596,7 @@ function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (v: NonNullable<T.FieldDeclaration['_type']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(v)
-						? (checkFilledArm(node, handle, '_type', 'names', '_name'),
+						? (fillsSlot(data._name) || refuseLostArm(node, handle, '_type', true),
 							wrapFieldDeclaration(
 								{
 									...$edited(data),
@@ -2606,7 +2605,7 @@ function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly un
 								},
 								tree
 							))
-						: (checkEmptiedArm(node, handle, '_type'),
+						: (refuseLostArm(node, handle, '_type', false),
 							wrapFieldDeclaration(
 								{ ...$edited(data), _type: admitSlot(handle, TSKindId.FieldDeclaration, 'type', v) },
 								tree
@@ -2636,7 +2635,7 @@ function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly un
 										},
 										tree
 									)
-								: (checkEmptiedArm(node, handle, '_field_declaration_arm'),
+								: (refuseLostArm(node, handle, '_field_declaration_arm', false),
 									wrapFieldDeclaration(
 										{
 											...$edited(data),
@@ -5533,7 +5532,7 @@ function wrapSliceExpression$with(node: Held, setter: string, args: readonly unk
 					node,
 					handle,
 					() => (
-						fillsSlot(v) || checkEmptiedArm(node, handle, '_end'),
+						fillsSlot(v) || refuseLostArm(node, handle, '_end', false),
 						wrapSliceExpression({ ...$edited(data), _end: admitSlot(handle, TSKindId.SliceExpression, 'end', v) }, tree)
 					)
 				)
@@ -5544,7 +5543,7 @@ function wrapSliceExpression$with(node: Held, setter: string, args: readonly unk
 					node,
 					handle,
 					() => (
-						fillsSlot(v) && checkFilledArm(node, handle, '_capacity', 'end', '_end'),
+						fillsSlot(v) && (fillsSlot(data._end) || refuseLostArm(node, handle, '_capacity', true)),
 						wrapSliceExpression(
 							{ ...$edited(data), _capacity: admitSlot(handle, TSKindId.SliceExpression, 'capacity', v) },
 							tree

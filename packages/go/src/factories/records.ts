@@ -39,8 +39,8 @@ import {
 	RECEIVER,
 	applySetter,
 	fillsSlot,
-	checkEmptiedArm,
-	checkFilledArm,
+	refuseLostArm,
+	storedSlotRead,
 	handleToString,
 	leafLiteral,
 	describeValue,
@@ -3556,13 +3556,13 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier>>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(restItems(values))
-						? (checkFilledArm(node, handle, '_name', 'type', '_type'),
+						? (fillsSlot(config.type) || refuseLostArm(node, handle, '_name', true),
 							buildFieldDeclaration$patch(node, {
 								...config,
 								fieldDeclarationArm: undefined,
 								names: restItems(values)
 							}))
-						: (checkEmptiedArm(node, handle, '_name'),
+						: (refuseLostArm(node, handle, '_name', false),
 							buildFieldDeclaration$patch(node, { ...config, names: restItems(values) }))
 				)
 			);
@@ -3573,9 +3573,10 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
-						? (checkFilledArm(node, handle, '_type', 'names', '_name'),
+						? (fillsSlot(config.names) || refuseLostArm(node, handle, '_type', true),
 							buildFieldDeclaration$patch(node, { ...config, fieldDeclarationArm: undefined, type: value }))
-						: (checkEmptiedArm(node, handle, '_type'), buildFieldDeclaration$patch(node, { ...config, type: value }))
+						: (refuseLostArm(node, handle, '_type', false),
+							buildFieldDeclaration$patch(node, { ...config, type: value }))
 				)
 			);
 		}
@@ -3601,7 +3602,7 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 										type: undefined,
 										fieldDeclarationArm: value
 									})
-								: (checkEmptiedArm(node, handle, '_field_declaration_arm'),
+								: (refuseLostArm(node, handle, '_field_declaration_arm', false),
 									buildFieldDeclaration$patch(node, { ...config, fieldDeclarationArm: value }))
 						)
 					),
@@ -7565,7 +7566,7 @@ function withSliceExpression(node: object, setter: string, args: readonly unknow
 					node,
 					handle,
 					() => (
-						fillsSlot(value) || checkEmptiedArm(node, handle, '_end'),
+						fillsSlot(value) || refuseLostArm(node, handle, '_end', false),
 						buildSliceExpression$set(node, 'end', { end: value })
 					)
 				)
@@ -7576,7 +7577,8 @@ function withSliceExpression(node: object, setter: string, args: readonly unknow
 					node,
 					handle,
 					() => (
-						fillsSlot(value) && checkFilledArm(node, handle, '_capacity', 'end', '_end'),
+						fillsSlot(value) &&
+							(fillsSlot(storedSlotRead(node, 'end', '_end')) || refuseLostArm(node, handle, '_capacity', true)),
 						buildSliceExpression$set(node, 'capacity', { capacity: value })
 					)
 				)

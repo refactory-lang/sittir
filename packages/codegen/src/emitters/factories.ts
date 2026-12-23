@@ -1050,21 +1050,22 @@ export function setAcrossArms(
 	slots: readonly AssembledNonterminal[],
 	slot: AssembledNonterminal,
 	value: string,
-	set: (cleared: readonly AssembledNonterminal[]) => string
+	set: (cleared: readonly AssembledNonterminal[]) => string,
+	held: (slot: AssembledNonterminal) => string
 ): string {
 	const found = exclusiveArmsOf(node, slots);
 	if (found === undefined || !found.keys.includes(slot.propertyName)) return set([]);
 	const { emptied, filled, beside } = armsLostBy(armRowsBy(found), slot.propertyName);
 	const told = slots.find((other) => other.propertyName === beside);
-	const check = (callee: string, more: readonly string[] = []): string => `${callee}(${['node', 'handle', ...[slot.storageKey, ...more].map(asciiJson)].join(', ')})`;
-	const onFill = filled ? check('checkFilledArm', told === undefined ? [] : [told.propertyName, told.storageKey]) : undefined;
-	const onEmpty = emptied ? check('checkEmptiedArm') : undefined;
+	const refuse = (fills: boolean): string => `refuseLostArm(node, handle, ${asciiJson(slot.storageKey)}, ${fills})`;
+	const onFill = filled ? (told === undefined ? refuse(true) : `fillsSlot(${held(told)}) || ${refuse(true)}`) : undefined;
+	const onEmpty = emptied ? refuse(false) : undefined;
 	const checked = (first: string | undefined, body: string): string => (first === undefined ? body : `(${first}, ${body})`);
 	const fills = `fillsSlot(${value})`;
 	const crossed = armCrossingClears(node, slots, slot);
 	if (crossed.length > 0) return `${fills} ? ${checked(onFill, set(crossed))} : ${checked(onEmpty, set([]))}`;
 	if (onFill === undefined) return checked(onEmpty === undefined ? undefined : `${fills} || ${onEmpty}`, set([]));
-	return checked(onEmpty === undefined ? `${fills} && ${onFill}` : `${fills} ? ${onFill} : ${onEmpty}`, set([]));
+	return checked(onEmpty === undefined ? `${fills} && (${onFill})` : `${fills} ? ${onFill} : ${onEmpty}`, set([]));
 }
 
 export function clearedSlotEntries(cleared: readonly AssembledNonterminal[], surface: 'config' | 'storage'): readonly string[] {
@@ -2509,15 +2510,17 @@ function fieldCarryingFactoryText(
 		};
 		const slotSet = (f: AssembledNonterminal, value: string): Pick<SetterEntry, 'body' | 'reads'> => {
 			const setOf = (cleared: readonly AssembledNonterminal[]): string => call(fn, `{ ...${configAccess}, ${[...clearedSlotEntries(cleared, 'config'), `${f.propertyName}: ${value}`].join(', ')} }${optionsArg}`);
+			const given = (other: AssembledNonterminal): string => `${configAccess}.${other.propertyName}`;
 			const crosses = armCrossingClears(node, slots, f).length > 0;
-			const filled = crosses ? setAcrossArms(node, slots, f, value, setOf) : setOf([]);
+			const filled = crosses ? setAcrossArms(node, slots, f, value, setOf, given) : setOf([]);
 			const full = {
 				body: branch?.needed.includes(f.propertyName) === true ? `${value} === undefined ? ${withoutBranch()} : ${filled}` : filled,
 				reads: optionsArg === '' ? [configAccess] : [configAccess, 'options']
 			};
 			if (crosses) return full;
 			const set = setBy(f, { local: configAccess, input: `Partial<${configType}>`, partial: true }, `{ ${f.propertyName}: ${value} }`, full);
-			return { ...set, body: setAcrossArms(node, slots, f, value, () => set.body) };
+			const stored = (other: AssembledNonterminal): string => `storedSlotRead(node, ${asciiJson(other.propertyName)}, ${asciiJson(other.storageKey)})`;
+			return { ...set, body: setAcrossArms(node, slots, f, value, () => set.body, set === full ? given : stored) };
 		};
 		const formDefined = formDefinedProperties(nodeMap, node.kind);
 		for (const f of slots) {
@@ -4232,7 +4235,7 @@ function objectLeafViewOf(typeName: string): string {
 	return `${objectMembersOf(typeName)}$view`;
 }
 
-const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'checkEmptiedArm', 'checkFilledArm', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
+const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
 
 const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'WidenSlots', 'RefusedWordsAt'];

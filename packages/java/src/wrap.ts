@@ -3,8 +3,7 @@
 import {
 	restItems,
 	fillsSlot,
-	checkEmptiedArm,
-	checkFilledArm,
+	refuseLostArm,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -527,7 +526,7 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.CastExpression['_type']>[number]>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(restItems(v))
-						? (checkFilledArm(node, handle, '_type', 'value', '_value'),
+						? (fillsSlot(data._value) || refuseLostArm(node, handle, '_type', true),
 							wrapCastExpression(
 								{
 									...$edited(data),
@@ -536,7 +535,7 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 								},
 								tree
 							))
-						: (checkEmptiedArm(node, handle, '_type'),
+						: (refuseLostArm(node, handle, '_type', false),
 							wrapCastExpression(
 								{ ...$edited(data), _type: admitSlot(handle, TSKindId.CastExpression, 'types', restItems(v)) },
 								tree
@@ -547,7 +546,7 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (v: NonNullable<T.CastExpression['_value']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(v)
-						? (checkFilledArm(node, handle, '_value', 'types', '_type'),
+						? (fillsSlot(data._type) || refuseLostArm(node, handle, '_value', true),
 							wrapCastExpression(
 								{
 									...$edited(data),
@@ -556,7 +555,7 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 								},
 								tree
 							))
-						: (checkEmptiedArm(node, handle, '_value'),
+						: (refuseLostArm(node, handle, '_value', false),
 							wrapCastExpression(
 								{ ...$edited(data), _value: admitSlot(handle, TSKindId.CastExpression, 'value', v) },
 								tree
@@ -576,7 +575,7 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 								},
 								tree
 							)
-						: (checkEmptiedArm(node, handle, '_cast_expression_arm'),
+						: (refuseLostArm(node, handle, '_cast_expression_arm', false),
 							wrapCastExpression(
 								{
 									...$edited(data),

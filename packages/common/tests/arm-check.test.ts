@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { armsAfter, armsLostBy } from '@sittir/model/arms';
 import type { StructureRow } from '@sittir/types';
-import { checkEmptiedArm, checkFilledArm, fillsSlot } from '../src/arm-check.ts';
+import { fillsSlot, refuseLostArm } from '../src/arm-check.ts';
 import type { EngineHandle } from '../src/engine-scope.ts';
 import { wholeOr } from '../src/utils.ts';
 import { factoryNode } from './support/factory-node.ts';
@@ -22,33 +22,28 @@ describe('a setter that can leave a node in none of its forms', () => {
 	const broken = field({ _type: name() });
 
 	it('may not empty a slot the form of the node needs', () => {
-		expect(() => checkEmptiedArm(named, engine, '_names')).toThrow("field: fills 'type', which no arm of its choice admits");
-		expect(() => checkEmptiedArm(embedded, engine, '_embedded')).toThrow("field: fills none of 'names', 'type', 'embedded', which no arm of its choice admits");
+		expect(() => refuseLostArm(named, engine, '_names', false)).toThrow("field: fills 'type', which no arm of its choice admits");
+		expect(() => refuseLostArm(embedded, engine, '_embedded', false)).toThrow("field: fills none of 'names', 'type', 'embedded', which no arm of its choice admits");
 	});
 
 	it('may empty a slot the form of the node does not hold', () => {
-		expect(() => checkEmptiedArm(embedded, engine, '_names')).not.toThrow();
+		expect(() => refuseLostArm(embedded, engine, '_names', false)).not.toThrow();
 	});
 
 	it('may fill a slot only where the slot its form also needs is filled', () => {
-		expect(() => checkFilledArm(named, engine, '_type', 'names', '_names')).not.toThrow();
-		expect(() => checkFilledArm(embedded, engine, '_type', 'names', '_names')).toThrow("field: fills 'type', which no arm of its choice admits");
-		expect(() => checkFilledArm(embedded, engine, '_type')).toThrow("field: fills 'type', which no arm of its choice admits");
-	});
-
-	it('reads one slot, and not the table, where that slot is filled', () => {
-		const unread = { get structure(): never { throw new Error('read the table'); } } as unknown as EngineHandle;
-		expect(() => checkFilledArm(named, unread, '_type', 'names', '_names')).not.toThrow();
+		expect(() => refuseLostArm(named, engine, '_type', true)).not.toThrow();
+		expect(() => refuseLostArm(named, engine, '_embedded', true)).not.toThrow();
+		expect(() => refuseLostArm(embedded, engine, '_type', true)).toThrow("field: fills 'type', which no arm of its choice admits");
 	});
 
 	it('may change a node that had no form before it, as one read from broken source has none', () => {
-		expect(() => checkEmptiedArm(broken, engine, '_type')).not.toThrow();
-		expect(() => checkFilledArm(broken, engine, '_type', 'names', '_names')).not.toThrow();
+		expect(() => refuseLostArm(broken, engine, '_type', false)).not.toThrow();
+		expect(() => refuseLostArm(broken, engine, '_type', true)).not.toThrow();
 	});
 
 	it('asks nothing of a kind with one form, or of a node no engine built', () => {
-		expect(() => checkEmptiedArm(named, handle({ [FIELD]: { kind: 'field' } }), '_names')).not.toThrow();
-		expect(() => checkEmptiedArm(named, undefined, '_names')).not.toThrow();
+		expect(() => refuseLostArm(named, handle({ [FIELD]: { kind: 'field' } }), '_names', false)).not.toThrow();
+		expect(() => refuseLostArm(named, undefined, '_names', false)).not.toThrow();
 	});
 });
 

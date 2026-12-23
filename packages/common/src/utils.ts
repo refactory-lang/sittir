@@ -20,7 +20,7 @@ import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, typ
 import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
-export { checkEmptiedArm, checkFilledArm, fillsSlot } from './arm-check.ts';
+export { fillsSlot, refuseLostArm } from './arm-check.ts';
 export { BLANK_KIND_ID, blankArmRead, blankArmStored } from './blank-arm.ts';
 export { refuseJSON } from './json-refusal.ts';
 export { readStored, spelledMember } from './spelled.ts';

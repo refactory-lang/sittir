@@ -2099,19 +2099,13 @@ A structure row's `arms` checked against one node's stored values: every slot th
 
 ### `packages/common/src/arm-check.ts::fillsSlot`
 
-Whether a value fills its slot: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm. `checkArms`, `checkFilledArm` and `refuseLostArm` read it on stored values. A generated setter reads it on the value it is given: only a value that fills the slot clears the slots of the other arms.
+Whether a value fills its slot: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm. `checkArms` and `refuseLostArm` read it on stored values. A generated setter reads it on the value it is given: only a value that fills the slot clears the slots of the other arms.
 
 ### `packages/common/src/arm-check.ts::refuseLostArm`
 
-Refuses to set a slot where that takes a node from an arm of its choice to no arm, with `checkArms`' message. It decides before the rebuild, from the slots the node fills and what setting the slot makes of them (`armsAfter`), so a refused edit builds nothing. A node that had no arm before the edit, as one read from broken source may have none, can still be edited. It reads each slot as it is stored (`storedSlotRead`), so an object node, a record and a parsed node answer alike. A node no engine built has no structure table to read and is not checked.
+Refuses to set a slot where that takes a node from an arm of its choice to no arm, with `checkArms`' message. `fills` says whether the given value fills the slot (`fillsSlot`). It decides before the rebuild, from the slots the node fills and what setting the slot makes of them (`armsAfter`), so a refused edit builds nothing. A node that had no arm before the edit, as one read from broken source may have none, can still be edited. It reads each slot as it is stored (`storedSlotRead`), so an object node, a record and a parsed node answer alike. A node no engine built has no structure table to read and is not checked.
 
-### `packages/common/src/arm-check.ts::checkEmptiedArm`
-
-What a generated setter runs when it is given a value that does not fill its slot (`fillsSlot`) and an arm of the kind needs that slot. It runs in every `verifyStructure` mode, because the types let some of these edits through (`armRequiredSlot`) and the result renders as nothing. `setAcrossArms` emits it only in the setters that can lose the arm this way, on that path alone, so giving the slot a value costs nothing.
-
-### `packages/common/src/arm-check.ts::checkFilledArm`
-
-What a generated setter runs when it fills a slot whose arm needs another slot too, as go's `type` needs `names`. `accessor` and `beside` name the one slot that tells whether the arm is there (`armsLostBy`): where the node fills it, the edit keeps an arm and that read is the whole cost. Otherwise, or where no one slot tells, `refuseLostArm` decides. `setAcrossArms` emits it only in the setters that can lose the arm this way.
+A generated setter calls it in every `verifyStructure` mode, because the types let some of these edits through (`armRequiredSlot`) and the result renders as nothing. `setAcrossArms` writes the call only in the setters that can lose the arm, on the path that can lose it.
 
 ### `packages/common/src/verify-structure.ts::NarrowingRead`
 

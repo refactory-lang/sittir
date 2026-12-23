@@ -36,8 +36,7 @@ import {
 	RECEIVER,
 	applySetter,
 	fillsSlot,
-	checkEmptiedArm,
-	checkFilledArm,
+	refuseLostArm,
 	handleToString,
 	leafLiteral,
 	describeValue,
@@ -930,9 +929,9 @@ function withCastExpression(node: object, setter: string, args: readonly unknown
 				) =>
 					rebuilt(node, handle, () =>
 						fillsSlot(restItems(values))
-							? (checkFilledArm(node, handle, '_type', 'value', '_value'),
+							? (fillsSlot(config.value) || refuseLostArm(node, handle, '_type', true),
 								buildCastExpression$patch(node, { ...config, castExpressionArm: undefined, types: restItems(values) }))
-							: (checkEmptiedArm(node, handle, '_type'),
+							: (refuseLostArm(node, handle, '_type', false),
 								buildCastExpression$patch(node, { ...config, types: restItems(values) }))
 					)
 			);
@@ -943,9 +942,10 @@ function withCastExpression(node: object, setter: string, args: readonly unknown
 			return applySetter(args, (value: Admit<NonNullable<T.CastExpression.Config>['value']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
-						? (checkFilledArm(node, handle, '_value', 'types', '_type'),
+						? (fillsSlot(config.types) || refuseLostArm(node, handle, '_value', true),
 							buildCastExpression$patch(node, { ...config, castExpressionArm: undefined, value: value }))
-						: (checkEmptiedArm(node, handle, '_value'), buildCastExpression$patch(node, { ...config, value: value }))
+						: (refuseLostArm(node, handle, '_value', false),
+							buildCastExpression$patch(node, { ...config, value: value }))
 				)
 			);
 		}
@@ -961,7 +961,7 @@ function withCastExpression(node: object, setter: string, args: readonly unknown
 								value: undefined,
 								castExpressionArm: value
 							})
-						: (checkEmptiedArm(node, handle, '_cast_expression_arm'),
+						: (refuseLostArm(node, handle, '_cast_expression_arm', false),
 							buildCastExpression$patch(node, { ...config, castExpressionArm: value }))
 				)
 			);
