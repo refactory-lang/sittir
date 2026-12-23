@@ -47,6 +47,10 @@ kept sorted and deduplicated, so the edit is a no-op for a grammar already
 there. It throws if the file has no single-name grammar API imports or no
 `LanguageApis` interface to extend.
 
+### `packages/tools/src/bootstrap/grammar.ts::assertShapesCanBeEmitted`
+
+Refuses a scaffold that would go on to emit the grammar shape when the pinned build is not built. It runs before anything is written, since a later failure leaves a package folder that the existing-directory guard rejects on the next try. A dry run and a scaffold without install emit no shape and pass.
+
 ### `packages/tools/src/bootstrap/grammar.ts::installCommands`
 
 The commands a bootstrap runs once its files are written: `pnpm install`, then the grammar shape emit for the new grammar. The emit reads the upstream's `grammar.json`, so it follows the install. Without its shape and upstream declaration, the grammar's `base.ts` import has no type and the grammar type-check ratchet fails.

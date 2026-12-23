@@ -403,13 +403,26 @@ jobs:
         uses: ./.github/actions/rust-toolchain
       - name: Bootstrap the pinned build
         uses: ./.github/actions/bootstrap
+      - name: Cache cargo registry + target
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: validation-grammars
+      # The napi build ships the stable grammars only; the rows cover every
+      # grammar, so the rest are built here, where no other job waits for them.
+      - name: napi build — the grammars the napi build leaves out
+        run: |
+          stable=$(npx tsx packages/tools/src/scripts/list-grammars.ts stable)
+          for grammar in $(npx tsx packages/tools/src/scripts/list-grammars.ts all); do
+            case " $stable " in *" $grammar "*) continue ;; esac
+            npx tsx scripts/build-native.mts "$grammar" --release --target x86_64-unknown-linux-gnu
+          done
       - name: Validation rows, object storage
         run: |
-          npx tsx packages/cli/src/cli.ts validate counts
+          npx tsx packages/cli/src/cli.ts validate counts $(npx tsx packages/tools/src/scripts/list-grammars.ts all)
           cp packages/tools/validation-report.json /tmp/rows-object.json
       - name: Validation rows, arena storage and record construction
         run: |
-          npx tsx packages/cli/src/cli.ts validate counts --node-storage arena
+          npx tsx packages/cli/src/cli.ts validate counts $(npx tsx packages/tools/src/scripts/list-grammars.ts all) --node-storage arena
           cp packages/tools/validation-report.json /tmp/rows-arena.json
       - name: Arena rows equal object rows
         run: npx tsx packages/cli/src/cli.ts validate history --diff /tmp/rows-object.json /tmp/rows-arena.json

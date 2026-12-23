@@ -3484,22 +3484,6 @@ export function buildOrdering$data(config: ConfigOf<T.Ordering>): Pick<T.Orderin
 	return { _expression, _direction } as unknown as Pick<T.Ordering, '_expression' | '_direction'>;
 }
 
-export function buildOrderingAscending$data(
-	config: T.Ordering.Ascending.Config
-): Pick<T.Ordering, '_expression' | '_direction'> {
-	const _expression = kindIdStorage<NonNullable<T.Ordering['_expression']>>(config.expression);
-	const _direction = TSKindId.AscendingKeyword as const;
-	return { _expression, _direction } as unknown as Pick<T.Ordering, '_expression' | '_direction'>;
-}
-
-export function buildOrderingDescending$data(
-	config: T.Ordering.Descending.Config
-): Pick<T.Ordering, '_expression' | '_direction'> {
-	const _expression = kindIdStorage<NonNullable<T.Ordering['_expression']>>(config.expression);
-	const _direction = TSKindId.DescendingKeyword as const;
-	return { _expression, _direction } as unknown as Pick<T.Ordering, '_expression' | '_direction'>;
-}
-
 export function buildSwitchStatementParenthesized$data(
 	config: T.SwitchStatementParenthesized.Config,
 	buildSwitchBody: (...args: any[]) => Admit<T.SwitchBody>

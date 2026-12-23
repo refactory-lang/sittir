@@ -28643,44 +28643,6 @@ function withOrdering(node: object, setter: string, args: readonly unknown[]): u
 	throw new Error(`ordering has no $with.${setter}`);
 }
 
-export function buildOrderingAscending<ExpressionSlot extends T.Ordering.Ascending.Config['expression']>(
-	config: RefusingConfig<T.Ordering.Ascending.Config, { expression: ExpressionSlot }, T.Ordering>
-): T.Ordering.Ascending.Bound;
-export function buildOrderingAscending(config: T.Ordering.Ascending.Config): T.Ordering.Ascending.Bound {
-	currentHandle()?.admit?.(TSKindId.Ordering, [config], ['expression']);
-	const { _expression, _direction } = D.buildOrderingAscending$data(config);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'ordering', { expression: _expression, direction: _direction });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Ordering as const, { _expression, _direction });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.Ordering as const);
-		storeCell(arena, record, 2, _expression);
-		storeCell(arena, record, 3, _direction);
-		const node = arena.view(record);
-		return node as unknown as T.Ordering.Ascending.Bound;
-	});
-}
-
-export function buildOrderingDescending<ExpressionSlot extends T.Ordering.Descending.Config['expression']>(
-	config: RefusingConfig<T.Ordering.Descending.Config, { expression: ExpressionSlot }, T.Ordering>
-): T.Ordering.Descending.Bound;
-export function buildOrderingDescending(config: T.Ordering.Descending.Config): T.Ordering.Descending.Bound {
-	currentHandle()?.admit?.(TSKindId.Ordering, [config], ['expression']);
-	const { _expression, _direction } = D.buildOrderingDescending$data(config);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'ordering', { expression: _expression, direction: _direction });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Ordering as const, { _expression, _direction });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.Ordering as const);
-		storeCell(arena, record, 2, _expression);
-		storeCell(arena, record, 3, _direction);
-		const node = arena.view(record);
-		return node as unknown as T.Ordering.Descending.Bound;
-	});
-}
-
 export function buildSwitchStatementParenthesized<
 	ValueSlot extends T.SwitchStatementParenthesized.Config['value'],
 	BodySlot extends T.SwitchStatementParenthesized.Config['body']

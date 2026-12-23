@@ -23,6 +23,7 @@ import {
 	spellings,
 	preference,
 	reauthored,
+	refine,
 	replace,
 	edit,
 	copy,
@@ -620,6 +621,7 @@ export default grammar(enrich(base), wire({
 				'3': variant('unbounded')
 			}
 		],
+		range_expression_bounded: { '.': refine({ exclusive: { 'operator:': '..' }, inclusive: { 'operator:': '..=' }, legacy: { 'operator:': '...' } }, { default: 'exclusive' }) },
 
 		self_parameter: {
 			0: field('reference'),
@@ -719,6 +721,8 @@ export default grammar(enrich(base), wire({
 				'1': variant('upper_bounded')
 			}
 		],
+		range_pattern_bounded: { '.': refine({ exclusive: { 1: '..' }, inclusive: { 1: '..=' }, legacy: { 1: '...' } }, { default: 'exclusive' }) },
+		range_pattern_upper_bounded: { '.': refine({ exclusive: { 0: '..' }, inclusive: { 0: '..=' } }, { default: 'exclusive' }) },
 
 		struct_item: { '4/0': variant('brace'), '4/1': variant('tuple'), '4/2': variant('unit') },
 

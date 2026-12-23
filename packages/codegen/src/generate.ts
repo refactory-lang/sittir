@@ -19,8 +19,8 @@ import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
-import { emitModule } from './bindings/read.ts';
-import type { EmitDiagnostic, EmitInputs, EmitModule, EmitRequest } from './emitters/inputs/index.ts';
+import { emitGenerated, emitMessage } from './emit-generated.ts';
+import type { EmitInputs, EmitModule } from './emitters/inputs/index.ts';
 import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
 import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
@@ -96,24 +96,6 @@ export interface GenerateConfig {
 	compilation?: Compilation;
 	allowDiagnostics?: ReadonlySet<string>;
 	rederiveJoinSeams?: boolean;
-}
-
-export interface Emitted {
-	readonly text: string;
-	readonly diagnostics: readonly EmitDiagnostic[];
-}
-
-const emitMessage = ({ module, path, slot, message }: EmitDiagnostic): string => `${path === undefined ? module : `${path}${slot === undefined ? '' : `.${slot}`}`}: ${message}`;
-
-export async function emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted> {
-	const { text, diagnostics } = await emitModule(grammar, request);
-	const gaps = diagnostics.filter(({ code }) => code === 'emit-pinned-gap');
-	if (gaps.length > 0) {
-		const blocked = gaps.map((gap): GrammarDiagnostic => ({ scope: 'grammar', grammar, code: gap.code, severity: 'error', canProceed: false, message: emitMessage(gap) }));
-		throw new GrammarDiagnosticError(blocked, blocked);
-	}
-	if (text === undefined) throw new Error(`the emitter of ${request.module} returned no text and reported no pinned gap`);
-	return { text, diagnostics };
 }
 
 export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {

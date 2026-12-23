@@ -408,7 +408,6 @@ export function dispatchNodeMapByTaxonomy(emitters: NodeDispatchEmitters, ctx: N
 					each(true, () => renderModuleEmitterInst?.emitBranch?.(node));
 					break;
 			}
-			each(factoryEmission === 'emit', () => factoryEmitter.emitRefineForms(kind, node));
 		});
 	}
 }

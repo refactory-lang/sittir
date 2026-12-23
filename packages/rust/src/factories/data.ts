@@ -3,7 +3,7 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
+import type { Admit, NonEmptyArgs, ConfigOf, NonEmptyArray, OmitEach, WidenSlots } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
 	wrapHoisted,
@@ -2504,10 +2504,16 @@ export function buildPointerTypeMut$data(value: Admit<T.Type>): Pick<T.PointerTy
 }
 
 export function buildRangeExpressionBounded$data(
-	config: T.RangeExpressionBounded.Config
+	config:
+		| (OmitEach<ConfigOf<T.RangeExpressionBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangeExpressionBounded>
 ): Pick<T.RangeExpressionBounded, '_start' | '_operator' | '_end'> {
+	const _pinned: Partial<ConfigOf<T.RangeExpressionBounded>> = config;
 	const _start = kindIdStorage<NonNullable<T.RangeExpressionBounded['_start']>>(config.start);
-	const _operator = kindIdStorage<NonNullable<T.RangeExpressionBounded['_operator']>>(config.operator);
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangeExpressionBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangeExpressionBounded['_end']>>(config.end);
 	return { _start, _operator, _end } as unknown as Pick<T.RangeExpressionBounded, '_start' | '_operator' | '_end'>;
 }
@@ -2810,18 +2816,30 @@ export function buildMacroDefinitionBrace$data(
 }
 
 export function buildRangePatternUpperBounded$data(
-	config: T.RangePatternUpperBounded.Config
+	config:
+		| (OmitEach<ConfigOf<T.RangePatternUpperBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternUpperBounded>
 ): Pick<T.RangePatternUpperBounded, '_operator' | '_end'> {
-	const _operator = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_operator']>>(config.operator);
+	const _pinned: Partial<ConfigOf<T.RangePatternUpperBounded>> = config;
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangePatternUpperBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_end']>>(config.end);
 	return { _operator, _end } as unknown as Pick<T.RangePatternUpperBounded, '_operator' | '_end'>;
 }
 
 export function buildRangePatternBounded$data(
-	config: T.RangePatternBounded.Config
+	config:
+		| (OmitEach<ConfigOf<T.RangePatternBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternBounded>
 ): Pick<T.RangePatternBounded, '_start' | '_operator' | '_end'> {
+	const _pinned: Partial<ConfigOf<T.RangePatternBounded>> = config;
 	const _start = kindIdStorage<NonNullable<T.RangePatternBounded['_start']>>(config.start);
-	const _operator = kindIdStorage<NonNullable<T.RangePatternBounded['_operator']>>(config.operator);
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangePatternBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangePatternBounded['_end']>>(config.end);
 	return { _start, _operator, _end } as unknown as Pick<T.RangePatternBounded, '_start' | '_operator' | '_end'>;
 }

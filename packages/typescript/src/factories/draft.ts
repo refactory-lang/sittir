@@ -615,26 +615,6 @@ export function buildMemberExpression(
 	}) as unknown as T.MemberExpression.Bound;
 }
 
-export function buildMemberExpressionDot(config: T.MemberExpression.Dot.Config): T.MemberExpression.Dot.Bound {
-	const { _object, _operator, _property } = D.buildMemberExpressionDot$data(config);
-	return stageNode(TSKindId.MemberExpression as const, {
-		_object,
-		_operator,
-		_property
-	}) as unknown as T.MemberExpression.Dot.Bound;
-}
-
-export function buildMemberExpressionOptional(
-	config: T.MemberExpression.Optional.Config
-): T.MemberExpression.Optional.Bound {
-	const { _object, _operator, _property } = D.buildMemberExpressionOptional$data(config);
-	return stageNode(TSKindId.MemberExpression as const, {
-		_object,
-		_operator,
-		_property
-	}) as unknown as T.MemberExpression.Optional.Bound;
-}
-
 export function buildSubscriptExpression(config: T.SubscriptExpression.Config): T.SubscriptExpression.Bound {
 	const { _object, _optional_chain, _index } = D.buildSubscriptExpression$data(config);
 	return stageNode(TSKindId.SubscriptExpression as const, {
@@ -1522,24 +1502,6 @@ export function buildObjectType(
 ): T.ObjectType.Bound {
 	const { _opening, _members, _closing } = D.buildObjectType$data(config, buildObjectTypeContent);
 	return stageNode(TSKindId.ObjectType as const, { _opening, _members, _closing }) as unknown as T.ObjectType.Bound;
-}
-
-export function buildObjectTypeCurly(config?: T.ObjectType.Curly.Config): T.ObjectType.Curly.Bound {
-	const { _opening, _members, _closing } = D.buildObjectTypeCurly$data(config, buildObjectTypeContent);
-	return stageNode(TSKindId.ObjectType as const, {
-		_opening,
-		_members,
-		_closing
-	}) as unknown as T.ObjectType.Curly.Bound;
-}
-
-export function buildObjectTypeFlow(config?: T.ObjectType.Flow.Config): T.ObjectType.Flow.Bound {
-	const { _opening, _members, _closing } = D.buildObjectTypeFlow$data(config, buildObjectTypeContent);
-	return stageNode(TSKindId.ObjectType as const, {
-		_opening,
-		_members,
-		_closing
-	}) as unknown as T.ObjectType.Flow.Bound;
 }
 
 export function buildCallSignature(config: Partial<T.CallSignature.Config> = {}): T.CallSignature.Bound {
@@ -3055,24 +3017,6 @@ export function buildInterfaceBody(
 		_members,
 		_closing
 	}) as unknown as T.InterfaceBody.Bound;
-}
-
-export function buildInterfaceBodyCurly(config?: T.InterfaceBody.Curly.Config): T.InterfaceBody.Curly.Bound {
-	const { _opening, _members, _closing } = D.buildInterfaceBodyCurly$data(config, buildObjectTypeContent);
-	return stageNode(TSKindId.InterfaceBody as const, {
-		_opening,
-		_members,
-		_closing
-	}) as unknown as T.InterfaceBody.Curly.Bound;
-}
-
-export function buildInterfaceBodyFlow(config?: T.InterfaceBody.Flow.Config): T.InterfaceBody.Flow.Bound {
-	const { _opening, _members, _closing } = D.buildInterfaceBodyFlow$data(config, buildObjectTypeContent);
-	return stageNode(TSKindId.InterfaceBody as const, {
-		_opening,
-		_members,
-		_closing
-	}) as unknown as T.InterfaceBody.Flow.Bound;
 }
 
 export const buildThisType: TSKindId.ThisType = TSKindId.ThisType;

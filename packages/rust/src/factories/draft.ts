@@ -3,7 +3,7 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, LeafLiteral, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
+import type { Admit, LeafLiteral, NonEmptyArgs, ConfigOf, NonEmptyArray, OmitEach, WidenSlots } from '@sittir/types';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode, wordAt, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
 import * as D from './data.js';
@@ -2590,7 +2590,11 @@ export function buildPointerTypeMut(value: Admit<T.Type>): T.PointerTypeMut.Boun
 	return stageNode(TSKindId.PointerTypeMut as const, { _type }) as unknown as T.PointerTypeMut.Bound;
 }
 
-export function buildRangeExpressionBounded(config: T.RangeExpressionBounded.Config): T.RangeExpressionBounded.Bound {
+export function buildRangeExpressionBounded(
+	config:
+		| (OmitEach<ConfigOf<T.RangeExpressionBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangeExpressionBounded>
+): T.RangeExpressionBounded.Bound {
 	const { _start, _operator, _end } = D.buildRangeExpressionBounded$data(config);
 	return stageNode(TSKindId.RangeExpressionBounded as const, {
 		_start,
@@ -2828,7 +2832,9 @@ export function buildMacroDefinitionBrace(config: T.MacroDefinitionBrace.Config)
 }
 
 export function buildRangePatternUpperBounded(
-	config: T.RangePatternUpperBounded.Config
+	config:
+		| (OmitEach<ConfigOf<T.RangePatternUpperBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternUpperBounded>
 ): T.RangePatternUpperBounded.Bound {
 	const { _operator, _end } = D.buildRangePatternUpperBounded$data(config);
 	return stageNode(TSKindId.RangePatternUpperBounded as const, {
@@ -2837,7 +2843,11 @@ export function buildRangePatternUpperBounded(
 	}) as unknown as T.RangePatternUpperBounded.Bound;
 }
 
-export function buildRangePatternBounded(config: T.RangePatternBounded.Config): T.RangePatternBounded.Bound {
+export function buildRangePatternBounded(
+	config:
+		| (OmitEach<ConfigOf<T.RangePatternBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternBounded>
+): T.RangePatternBounded.Bound {
 	const { _start, _operator, _end } = D.buildRangePatternBounded$data(config);
 	return stageNode(TSKindId.RangePatternBounded as const, {
 		_start,

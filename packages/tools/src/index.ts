@@ -145,6 +145,8 @@ export { run as hoistedCensus, type HoistedCensusOptions } from './census/hoiste
 export { run as hoistCensus, type HoistCensusOptions } from './census/hoist.ts';
 export { run as spelledTrivia, type SpelledTriviaOptions } from './census/spelled-trivia.ts';
 export { run as textKindOverlap, type TextKindOverlapOptions } from './census/text-kind-overlap.ts';
+export { runCompareParsers, type CompareParsersOptions } from './compare/parsers.ts';
+export { runComparePublicNames, type ComparePublicNamesOptions } from './compare/public-names.ts';
 export { run as bindingsInventory, type BindingsInventoryOptions } from './inventory/index.ts';
 export { run as outputGate, type OutputGateOptions } from './output-gate/index.ts';
 export { run as vocabularyFeatures, type VocabularyFeaturesOptions } from './vocabulary/index.ts';

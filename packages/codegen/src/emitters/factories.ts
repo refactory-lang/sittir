@@ -56,20 +56,10 @@ import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, factoryTakesSpreadChildren, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
-import {
-	collectRefineKindInfos,
-	narrowedLiteralsOf,
-	refineDefaultOf,
-	formDefinedProperties,
-	omittableWithDefault,
-	refineFormTypeName,
-	refineFormFactoryName,
-	type RefineKindInfo,
-	type RefineDefault,
-	type RefineFormInfo
-} from './refine-emit.ts';
 import { DataConstructors, type DataParam } from './data-constructors.ts';
 import { DraftKindTable } from './draft-kinds.ts';
+import { defaultFormOf, formDefinedProperties, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
+import { omittableWithDefault } from './refine-emit.ts';
 import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
 import { membershipKindsOf } from './membership.ts';
 import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
@@ -1142,7 +1132,7 @@ function fieldCarryingBuiltTypeSurface(
 	} else {
 		const configType = surface.configType ?? `T.${surfaceNodeOf(node).typeName}.Config`;
 		const registeredHere = new Set(registeredSlots(nodeStorage));
-		const formDefined = formDefinedProperties(nodeMap, node.kind);
+		const formDefined = formDefinedProperties(node, nodeMap);
 		setters = [
 			...slots.filter((f) => !registeredHere.has(f) && !formDefined.has(f.propertyName)).map((f) => slotSetter(f, configType, nodeMap, kindEntries, armRequiredSlot(node, slots, f))),
 			...registeredSlots(nodeStorage).map((f) => slotSetter(f, optionsTypeOf(node), nodeMap, kindEntries))
@@ -1365,7 +1355,7 @@ interface FactorySurfaceFields {
 	readonly directParamType?: string;
 	readonly directParamOptional: boolean;
 	readonly configType?: string;
-	readonly refineDefault?: RefineDefault;
+	readonly refineDefault?: BuilderForm;
 	readonly opt: '' | '?';
 	readonly spellingType?: string;
 	readonly leadingOptions?: LeadingOptions;
@@ -1784,14 +1774,14 @@ function resolveConfigFactorySurface(
 	const hasConfigReads = slots.length > 0;
 	const allOptional = opt === '?' && hasConfigReads;
 	const widen = (type: string): string => widenSlotInputs(type, node, nodeMap, kindEntries);
-	const declaredDefault = refineDefaultOf(nodeMap, node.kind);
-	const publicConfigType = declaredDefault === undefined ? configType : omittableWithDefault(configType, declaredDefault.pinnedProperties);
+	const declaredDefault = defaultFormOf(node, nodeMap);
+	const publicConfigType = declaredDefault === undefined ? configType : omittableWithDefault(configType, pinnedPropertiesOf(declaredDefault));
 	const strictType = allOptional ? `Partial<${widen(publicConfigType)}>` : widen(publicConfigType);
 	const rowConfig = omitRegistered(`ConfigOf<T.${node.typeName}>`, nodeStorage, 'OmitRegistered');
 	const rowConfigType =
 		declaredDefault === undefined
 			? rowConfig
-			: omittableWithDefault(rowConfig, declaredDefault.pinnedProperties);
+			: omittableWithDefault(rowConfig, pinnedPropertiesOf(declaredDefault));
 	const numericSlots = numericConfigSlots(node);
 	const configParam: FactoryParam = {
 		label: 'config',
@@ -1961,7 +1951,7 @@ function forwardedConstruction(
 	};
 }
 
-type ArgumentRow = 'BuildArgs' | 'LooseArgs';
+export type ArgumentRow = 'BuildArgs' | 'LooseArgs';
 
 function kindsHeldAs(slot: AssembledNonterminal, kind: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly AssembledNode[] {
 	const shape = classifyFactoryShape(kind, nodeMap);
@@ -2621,7 +2611,7 @@ function fieldCarryingFactoryText(
 		const configAccess = 'config';
 		const declaredDefault = surface.refineDefault;
 		const defaultedStorage = (f: AssembledNonterminal): string => {
-			const pinned = declaredDefault?.pinned.get(f.name);
+			const pinned = declaredDefault?.pins.find((pin) => pin.slot === f)?.storage.text;
 			if (pinned === undefined) return slotStorageExpr(f, configAccess, nodeMap, kindEntries, node.typeName);
 			return `_pinned.${f.propertyName} === undefined ? ${narrowedStorageExpr(f, pinned, nodeMap, kindEntries, node.typeName)} : ${slotStorageExpr(f, '_pinned', nodeMap, kindEntries, node.typeName)}`;
 		};
@@ -2655,7 +2645,7 @@ function fieldCarryingFactoryText(
 			const stored = (other: AssembledNonterminal): string => `storedSlotRead(node, ${asciiJson(other.propertyName)}, ${asciiJson(other.storageKey)})`;
 			return { ...set, body: setAcrossArms(node, slots, f, value, () => set.body, set === full ? given : stored) };
 		};
-		const formDefined = formDefinedProperties(nodeMap, node.kind);
+		const formDefined = formDefinedProperties(node, nodeMap);
 		for (const f of slots) {
 			if (registeredSet.has(f) || formDefined.has(f.propertyName)) continue;
 			const method = f.propertyName;
@@ -2712,7 +2702,7 @@ function fieldCarryingFactoryText(
 	if (backend.name !== 'drafts') lines.push(...admitStatement(node.kind, nodeMap, kindEntries, surface.spreadFacts === null ? '[config]' : surface.leadingOptions === undefined ? 'children' : 'args'));
 	const pinnedByDefault = singleField === undefined && spreadFacts === null ? surface.refineDefault : undefined;
 	if (pinnedByDefault !== undefined) {
-		const properties = pinnedByDefault.pinnedProperties;
+		const properties = pinnedPropertiesOf(pinnedByDefault);
 		const values = `[${properties.map((name) => `_pinned.${name}`).join(', ')}]`;
 		dataHead.push(`  const _pinned: Partial<${configType}> = config;`);
 		if (properties.length > 1)
@@ -3027,168 +3017,6 @@ function renameUnusedConfigParam(lines: string[]): string {
 		lines[idx] = lines[idx]!.replace(/\bconfig(\??:)/, '_config$1');
 	}
 	return lines.join('\n');
-}
-
-function emitRefineFormFactory(
-	backend: Backend,
-	node: AssembledNode,
-	form: RefineFormInfo,
-	info: RefineKindInfo,
-	ctx: InnerSideCtx,
-	kindEntries: readonly KindEnumEntry[]
-): string | undefined {
-	const { nodeMap } = ctx;
-	const nodeStorage = storageNodeOf(node);
-	if (!isSlotBearingCompound(nodeStorage) || nodeStorage instanceof AssembledList) return undefined;
-	const compoundNode = node as FieldCarryingNode | AssembledAlias<FieldCarryingNode>;
-	const baseFn = node.rawFactoryName;
-	if (!baseFn) return undefined;
-	const formFn = refineFormFactoryName(baseFn, form.name);
-	const narrowed = narrowedLiteralsOf(form, nodeMap, node.kind);
-	const allSlots = nodeStorage.slots;
-	const slots = nodeStorage.configSlots;
-	const registered = registeredSlots(nodeStorage);
-	const opt = resolveRefineFormConfigOptional(slots, nodeMap, narrowed);
-	const formTypeName = refineFormTypeName(info.typeName, form.name);
-	const formShortName = formTypeName.slice(info.typeName.length);
-	const lines: string[] = [];
-	const formConfigType = `T.${info.typeName}.${formShortName}.Config`;
-	const formBuiltName = `T.${info.typeName}.${formShortName}.Bound`;
-	const optionsParam = registered.length === 0 ? '' : `, options?: T.${info.typeName}.${formShortName}.Options`;
-	const optionsArg = registered.length === 0 ? '' : ', options';
-	const formGeneric = refusingSlots(
-		{ label: 'config', optional: opt === '?', rest: false, strictType: formConfigType, looseType: formConfigType },
-		`T.${info.typeName}`,
-		formConfigType,
-		undefined,
-		slots.filter((slot) => !narrowed.has(slot.name) && storesNodes(resolveFieldStorageInfo(slot, nodeMap))),
-		false,
-		nodeMap,
-		kindEntries
-	);
-	if (formGeneric !== undefined && backend.name !== 'drafts') lines.push(`export function ${formFn}${formGeneric.typeParams}(${formGeneric.params}${optionsParam}): ${formBuiltName};`);
-	lines.push(`export function ${formFn}(config${opt}: ${formConfigType}${optionsParam}): ${formBuiltName} {`);
-	if (backend.name !== 'drafts') lines.push(...admitStatement(node.kind, nodeMap, kindEntries, '[config]', slots.filter((slot) => !narrowed.has(slot.name)).map((slot) => slot.propertyName)));
-	const dataHead: string[] = [];
-	for (const f of allSlots) {
-		const narrowedLit = narrowed.get(f.name);
-		if (narrowedLit !== undefined) {
-			dataHead.push(`  const ${f.storageKey} = ${narrowedStorageExpr(f, narrowedLit, nodeMap, kindEntries, info.typeName)};`);
-			continue;
-		}
-		if (registered.includes(f)) {
-			dataHead.push(`  const ${f.storageKey} = ${registeredSlotSource(compoundNode, f, true, nodeMap, kindEntries)};`);
-			continue;
-		}
-		dataHead.push(`  const ${f.storageKey} = ${slotStorageExpr(f, `config${opt}`, nodeMap, kindEntries, info.typeName)};`);
-	}
-	const dataParams: readonly DataParam[] = [
-		{ name: 'config', type: opt === '?' ? `${formConfigType} | undefined` : formConfigType },
-		{ name: 'options', type: `T.${info.typeName}.${formShortName}.Options | undefined` }
-	];
-	lines.push(...backend.data.construct(backend.name, { builder: formFn, node: info.typeName, params: dataParams, head: dataHead, fields: allSlots.map((f) => f.storageKey) }));
-	const formSetters: SetterEntry[] = [];
-	for (const f of slots) {
-		if (narrowed.has(f.name)) continue;
-		const method = f.propertyName;
-		const restType = restSetterType(f, formConfigType, nodeMap, kindEntries);
-		if (restType !== undefined) {
-			formSetters.push({
-				name: method,
-				params: `...values: ${admitNodes(restType)}`,
-				body: `${formFn}({ ...config, ${f.propertyName}: restItems(values) }${optionsArg})`
-			});
-		} else {
-			const elemType = setterElemType(f, constructionFieldElementType(f, nodeMap, kindEntries), formConfigType, nodeMap);
-			const setterSig = setterValueSignature(f, elemType);
-			formSetters.push({ name: method, params: setterSig, body: `${formFn}({ ...config, ${f.propertyName}: value }${optionsArg})` });
-		}
-	}
-	for (const f of registered) {
-		if (narrowed.has(f.name)) continue;
-		formSetters.push({
-			name: f.propertyName,
-			params: `spelling: ${constructionFieldElementType(f, nodeMap, kindEntries)}${hasBlankArm(f) ? ' | null' : ''}`,
-			body: `${formFn}(config, { ...options, ${f.propertyName}: spelling })`
-		});
-	}
-	if (backend.name !== 'drafts') lines.push(...builderHandleLines(node, allSlots.map(admittedSlot)));
-	const typeExpr = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
-	const trivia = triviaPositionsOf(node.kind, ctx);
-	const hoisted: string[] = [];
-	const hoistedFormSetters = withHoists(formSetters, compoundNode, nodeMap, kindEntries);
-	if (backend.name === 'records') {
-		lines.push(...recordParts({ node: compoundNode, kind: typeExpr, slots: allSlots, setters: hoistedFormSetters, inputs: 'kind', result: formBuiltName }, nodeMap, backend.views).tail);
-	} else if (backend.name === 'drafts') {
-		lines.push(stageLine(typeExpr, allSlots.map((f) => f.storageKey), formBuiltName));
-	} else {
-		lines.push('  const node = {');
-		lines.push(`    $type: ${typeExpr},`);
-		for (const f of allSlots) {
-			lines.push(`    ${f.storageKey},`);
-		}
-		const held: HeldLocal[] = [
-			{ local: 'config', type: formConfigType, key: 'INPUT' },
-			...(registered.length === 0 ? [] : [{ local: 'options', type: `T.${info.typeName}.${formShortName}.Options`, key: 'OPTIONS' as const }])
-		];
-		const members = nodeMemberParts({
-			members: objectMembersOf(node.typeName),
-			setters: { kind: node.kind, prefix: formFn, entries: hoistedFormSetters, held },
-			accessors: allSlots.map((f) => f.propertyName),
-			trivia,
-			root: node.grammarRoot
-		});
-		lines.push(...members.members, '  };', ...members.after);
-		lines.push(`  return node as unknown as ${formBuiltName};`);
-		hoisted.push(...members.hoisted);
-	}
-	lines.push('}');
-	const text = renameUnusedConfigParam(lines);
-	return hoisted.length === 0 ? text : [text, '', ...hoisted].join('\n');
-}
-
-export function refineFormBuiltTypeSurfaceOf(
-	node: AssembledNode,
-	form: RefineFormInfo,
-	info: RefineKindInfo,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): BuiltTypeSurface | undefined {
-	const nodeStorage = storageNodeOf(node);
-	if (!isSlotBearingCompound(nodeStorage) || nodeStorage instanceof AssembledList || !node.rawFactoryName) return undefined;
-	const narrowed = new Set(form.narrowedFields.map((n) => n.fieldName));
-	const formShortName = refineFormTypeName(info.typeName, form.name).slice(info.typeName.length);
-	const formConfigType = `T.${info.typeName}.${formShortName}.Config`;
-	const formOptionsType = `T.${info.typeName}.${formShortName}.Options`;
-	const opt = resolveRefineFormConfigOptional(
-		nodeStorage.configSlots,
-		nodeMap,
-		narrowedLiteralsOf(form, nodeMap, node.kind)
-	);
-	const registered = registeredSlots(nodeStorage);
-	const setters = [
-		...nodeStorage.configSlots.filter((f) => !narrowed.has(f.name)).map((f) => slotSetter(f, formConfigType, nodeMap, kindEntries)),
-		...registered.filter((f) => !narrowed.has(f.name)).map((f) => slotSetter(f, formOptionsType, nodeMap, kindEntries))
-	];
-	const optionsParam = registered.length === 0 ? '' : `, options?: ${formOptionsType}`;
-	const params = `config${opt}: ${formConfigType}${optionsParam}`;
-	return {
-		mainType: `T.${info.typeName}`,
-		members: [],
-		setters,
-		buildArgs: paramsToTuple(params),
-		looseArgs: paramsToTuple(params),
-		maxArgs: registered.length === 0 ? 1 : 2
-	};
-}
-
-function resolveRefineFormConfigOptional(
-	slots: readonly AssembledNonterminal[],
-	nodeMap: NodeMap,
-	narrowed: ReadonlyMap<string, string>
-): '' | '?' {
-	const hasRequired = slots.some((f) => isRequired(f) && !narrowed.has(f.name));
-	return hasRequired ? '' : '?';
 }
 
 function resolveConfigType(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, hasRefineForms: boolean): string {
@@ -4209,7 +4037,6 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	readonly #inlineKinds: readonly string[] | undefined;
 	readonly #synthesizedKinds: ReadonlySet<string> | undefined;
 	readonly #leafReConsts: Map<string, string>;
-	readonly #refineByKind: Map<string, RefineKindInfo>;
 	readonly #preambleLines: string[];
 	readonly #utilsImportAt: number;
 	readonly #utilsImports: readonly string[];
@@ -4251,11 +4078,6 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		const shared = lines.slice(sharedFrom);
 		if (leafReConsts.size > 0) lines.push('');
 
-		const refineByKind = new Map<string, RefineKindInfo>();
-		for (const info of collectRefineKindInfos(nodeMap) ?? []) {
-			refineByKind.set(info.kind, info);
-		}
-
 		this.#data = new DataConstructors(new Map([...nodeMap.nodes.values()].flatMap((node) => (node.rawFactoryName === undefined ? [] : [[node.rawFactoryName, node.typeName] as const]))));
 		this.#backends = [
 			{ backend: { name: 'objects', data: this.#data }, output: this.#output },
@@ -4267,7 +4089,6 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		this.#inlineKinds = inlineKinds;
 		this.#synthesizedKinds = synthesizedKinds;
 		this.#leafReConsts = leafReConsts;
-		this.#refineByKind = refineByKind;
 		this.#preambleLines = lines;
 		this.#utilsImportAt = utilsImportAt;
 		this.#utilsImports = utilsImports;
@@ -4315,17 +4136,6 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		return this.#structure;
 	}
 
-	emitRefineForms(kind: string, node: AssembledNode): void {
-		const refineInfo = this.#refineByKind.get(kind);
-		if (!refineInfo) return;
-		for (const form of refineInfo.forms) {
-			for (const { backend, output } of this.#backends) {
-				const formSource = emitRefineFormFactory(backend, node, form, refineInfo, this.#ctx, this.#kindEntries);
-				if (formSource !== undefined) output.push(formSource);
-			}
-		}
-	}
-
 	dispatchNode(kind: string, node: AssembledNode): void {
 		const emission = classifyFactoryEmission(kind, node, {
 			nodeMap: this.#ctx.nodeMap,
@@ -4342,7 +4152,6 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		}
 		if (emission !== 'emit') return;
 
-		const prevLen = this.#output.length;
 		switch (node.modelType) {
 			case 'alias':
 				this.#emitAlias(node);
@@ -4371,8 +4180,6 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			default:
 				break;
 		}
-		if (this.#output.length === prevLen) return;
-		this.emitRefineForms(kind, node);
 	}
 
 	finalize(): string {

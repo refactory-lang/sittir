@@ -307,7 +307,7 @@ type MutableRest<A extends readonly unknown[]> = A extends readonly (infer E)[]
  * no second parameter and to that parameter's own type (options or
  * options-and-beyond) when F does.
  */
-export type OptionsArg<F> = ArgsOf<F> extends readonly [unknown, (infer Opt)?, ...unknown[]] ? Opt : undefined;
+export type OptionsArg<F> = ArgsOf<F> extends readonly [unknown, (infer Opt)?, ...unknown[]] ? (unknown extends Opt ? undefined : Opt) : undefined;
 
 /**
  * ElementsOf<F> — the union of every positional argument type a factory
@@ -327,6 +327,32 @@ export type OmitEach<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> 
  * node are dropped.
  */
 export type ConfigObject<C> = C extends { readonly $type: number } ? never : C extends object ? C : never;
+/**
+ * What a form that leaves one slot takes: the slot's value. `C` is the form's config and `K` that slot. A builder of
+ * loose input takes the config too, as it does for a kind with one slot; its configs carry an optional `$type`.
+ */
+export type FormValue<C, K extends PropertyKey> =
+	ConfigObject<C> extends infer O ? (O extends unknown ? (K extends keyof O ? O[K] | FormWhole<O> : never) : never) : never;
+/**
+ * The arguments of a form that leaves one slot holding one kind: the slot's value, which may be left out when
+ * `Omittable`, or `Held`, the arguments of that kind's own builder.
+ */
+export type FormArgs<C, K extends PropertyKey, Held extends readonly unknown[], Omittable extends boolean> = C extends unknown
+	? (Omittable extends true ? [value?: FormValue<C, K>] : [value: FormValue<C, K>]) | Held
+	: never;
+/**
+ * The arguments of a form that leaves one list slot: its items, one array of them, and from a builder of loose input
+ * the config that holds them.
+ */
+export type FormItems<C, K extends PropertyKey> =
+	ConfigObject<C> extends infer O
+		? O extends unknown
+			? K extends keyof O
+				? Extract<O[K], readonly unknown[]> | [items: Extract<O[K], readonly unknown[]> | FormWhole<O>]
+				: never
+			: never
+		: never;
+type FormWhole<O> = '$type' extends keyof O ? O : never;
 /**
  * OmitLeadingOption<Args, K> — a positional builder's argument tuples with `K`
  * taken out of the options object a tuple leads with. A tuple whose options keep

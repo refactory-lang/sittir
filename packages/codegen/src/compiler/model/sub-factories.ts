@@ -24,6 +24,7 @@ import { lowerCamelCase } from './casing.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import { valueStorageOf } from './field-storage.ts';
 import { exportedIrKeyOf } from './surface.ts';
+import { declaredFormsOf, type BuilderForm } from './refine-forms.ts';
 import type { Seat } from '@sittir/model/node-model-members';
 
 export interface ValueArm {
@@ -126,7 +127,7 @@ function armValuesOf(slot: AssembledNonterminal, nodeMap: NodeMap): readonly Lab
 const DIRECT = 0;
 const NESTED = 1;
 
-function claimantOf(entry: SubFactory): string {
+export function claimantOf(entry: SubFactory): string {
 	if (entry.arm.via === 'value') return `'${entry.arm.storage.text}'`;
 	return [entry.arm.child.kind, ...entry.arm.path].join('.');
 }
@@ -192,6 +193,8 @@ function derive(
 	if (node.rawFactoryName === undefined) return EMPTY;
 	const nextVisiting = new Set([...visiting, node.kind]);
 	const direct: SubFactory[] = [];
+	const declared = declaredFormsOf(node, nodeMap).flatMap((form) => form.pins);
+	const pinned = (slot: AssembledNonterminal, text: string): boolean => declared.some((pin) => pin.slot === slot && pin.storage.text === text);
 	for (const slot of nodeStorage.slots) {
 		if (isMultiple(slot)) continue;
 		const sitsBeside = nodeStorage.sittingBeside(slot);
@@ -201,7 +204,7 @@ function derive(
 			const storage = textStorageOf(value, nodeMap);
 			const variantOf = value.variantOf === undefined ? {} : { variantOf: value.variantOf };
 			if (storage !== undefined) {
-				direct.push({ name, slot, residual, arm: { via: 'value', storage, ...variantOf }, depth: DIRECT, merges: false });
+				if (!pinned(slot, storage.text)) direct.push({ name, slot, residual, arm: { via: 'value', storage, ...variantOf }, depth: DIRECT, merges: false });
 				continue;
 			}
 			const child = isNodeRef(value) ? nodeMap.nodes.get(storageKindOfRef(value.node)) : undefined;
@@ -528,6 +531,11 @@ function forwardsToSpreadTarget(node: AssembledNode, nodeMap: NodeMap, includeSe
 	const targetShape = classifyFactoryShape(target, nodeMap);
 	if (targetShape === 'spread' || (includeSeparated && targetShape === 'elements')) return true;
 	return targetShape === 'forwarded' && forwardsToSpreadTarget(target, nodeMap, includeSeparated);
+}
+
+export function tokenFormOf(node: AssembledNode, sub: SubFactory, nodeMap: NodeMap): BuilderForm | undefined {
+	if (sub.arm.via !== 'value' || sub.residual.length === 0 || classifyFactoryShape(node, nodeMap) !== 'config') return undefined;
+	return { name: sub.name, pins: [{ slot: sub.slot, storage: sub.arm.storage }], residual: sub.residual };
 }
 
 export function mountCallOf(sub: SubFactory, nodeMap: NodeMap): PortableMountCall {

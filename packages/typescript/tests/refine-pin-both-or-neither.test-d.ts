@@ -24,9 +24,9 @@ export function bothOrNeitherLoose(): unknown[] {
 
 export function bothOrNeitherStrict(): unknown[] {
 	return [
-		strict.build.objectType({ members }),
+		strict.build.objectType(members),
 		strict.build.objectType({ members, opening: typescript.kinds.LbracePipe, closing: typescript.kinds.PipeRbrace }),
-		strict.build.interfaceBody({ members }),
+		strict.build.interfaceBody(members),
 		strict.build.interfaceBody({ members, opening: typescript.kinds.LbracePipe, closing: typescript.kinds.PipeRbrace })
 	];
 }

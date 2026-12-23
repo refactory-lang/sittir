@@ -10396,9 +10396,8 @@ export interface RangeExpressionBounded {
 		readonly end: _W3;
 	};
 	readonly __slotHints__?: {
-		readonly start: SlotHint<NonNullable<T.RangeExpressionBounded.Config>['start']>;
-		readonly operator: SlotHint<NonNullable<T.RangeExpressionBounded.Config>['operator']>;
-		readonly end: SlotHint<NonNullable<T.RangeExpressionBounded.Config>['end']>;
+		readonly start: SlotHint<NonNullable<ConfigOf<T.RangeExpressionBounded>>['start']>;
+		readonly end: SlotHint<NonNullable<ConfigOf<T.RangeExpressionBounded>>['end']>;
 	};
 	readonly __draftSlots__?: DraftSlots<RangeExpressionBounded>;
 	readonly start: () => Expression;
@@ -11081,8 +11080,7 @@ export interface RangePatternUpperBounded {
 		readonly end: _W3;
 	};
 	readonly __slotHints__?: {
-		readonly operator: SlotHint<NonNullable<T.RangePatternUpperBounded.Config>['operator']>;
-		readonly end: SlotHint<NonNullable<T.RangePatternUpperBounded.Config>['end']>;
+		readonly end: SlotHint<NonNullable<ConfigOf<T.RangePatternUpperBounded>>['end']>;
 	};
 	readonly __draftSlots__?: DraftSlots<RangePatternUpperBounded>;
 	readonly operator: () => TSKindId.DotDotEq | TSKindId.DotDot;
@@ -11160,9 +11158,8 @@ export interface RangePatternBounded {
 		readonly end: _W3;
 	};
 	readonly __slotHints__?: {
-		readonly start: SlotHint<NonNullable<T.RangePatternBounded.Config>['start']>;
-		readonly operator: SlotHint<NonNullable<T.RangePatternBounded.Config>['operator']>;
-		readonly end: SlotHint<NonNullable<T.RangePatternBounded.Config>['end']>;
+		readonly start: SlotHint<NonNullable<ConfigOf<T.RangePatternBounded>>['start']>;
+		readonly end: SlotHint<NonNullable<ConfigOf<T.RangePatternBounded>>['end']>;
 	};
 	readonly __draftSlots__?: DraftSlots<RangePatternBounded>;
 	readonly start: () =>
@@ -29331,7 +29328,77 @@ export namespace PointerTypeMut {
 }
 
 export namespace RangeExpressionBounded {
-	export type Config = ConfigFor<TSKindId.RangeExpressionBounded>;
+	export namespace Exclusive {
+		export type Config = Omit<ConfigFor<TSKindId.RangeExpressionBounded>, 'operator'>;
+		export interface Bound extends BoundOf<T.RangeExpressionBounded, BoundByKindId>, NodeMethodsOf, HoldsSource {
+			readonly $type: T.RangeExpressionBounded['$type'];
+			readonly $with: BoundWithNode<this, BoundByKindId>;
+		}
+		export interface Parsed
+			extends ParsedOf<T.RangeExpressionBounded, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+			readonly $type: T.RangeExpressionBounded['$type'];
+			readonly $with: WithNode<this, BoundByKindId>;
+			readonly $query: () => QueryFacet<
+				this,
+				ParsedByKindId,
+				PortableQueryIds<PortableReads>,
+				KindMembers,
+				FixedTextKindId
+			>;
+			readonly $snapshot: () => Snapshot<T.RangeExpressionBounded['$type']>;
+		}
+		export type BuildArgs = [config: T.RangeExpressionBounded.Exclusive.Config];
+		export type LooseArgs = [config: OmitEach<T.RangeExpressionBounded.Loose, 'operator'>];
+	}
+	export namespace Inclusive {
+		export type Config = Omit<ConfigFor<TSKindId.RangeExpressionBounded>, 'operator'>;
+		export interface Bound extends BoundOf<T.RangeExpressionBounded, BoundByKindId>, NodeMethodsOf, HoldsSource {
+			readonly $type: T.RangeExpressionBounded['$type'];
+			readonly $with: BoundWithNode<this, BoundByKindId>;
+		}
+		export interface Parsed
+			extends ParsedOf<T.RangeExpressionBounded, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+			readonly $type: T.RangeExpressionBounded['$type'];
+			readonly $with: WithNode<this, BoundByKindId>;
+			readonly $query: () => QueryFacet<
+				this,
+				ParsedByKindId,
+				PortableQueryIds<PortableReads>,
+				KindMembers,
+				FixedTextKindId
+			>;
+			readonly $snapshot: () => Snapshot<T.RangeExpressionBounded['$type']>;
+		}
+		export type BuildArgs = [config: T.RangeExpressionBounded.Inclusive.Config];
+		export type LooseArgs = [config: OmitEach<T.RangeExpressionBounded.Loose, 'operator'>];
+	}
+	export namespace Legacy {
+		export type Config = Omit<ConfigFor<TSKindId.RangeExpressionBounded>, 'operator'>;
+		export interface Bound extends BoundOf<T.RangeExpressionBounded, BoundByKindId>, NodeMethodsOf, HoldsSource {
+			readonly $type: T.RangeExpressionBounded['$type'];
+			readonly $with: BoundWithNode<this, BoundByKindId>;
+		}
+		export interface Parsed
+			extends ParsedOf<T.RangeExpressionBounded, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+			readonly $type: T.RangeExpressionBounded['$type'];
+			readonly $with: WithNode<this, BoundByKindId>;
+			readonly $query: () => QueryFacet<
+				this,
+				ParsedByKindId,
+				PortableQueryIds<PortableReads>,
+				KindMembers,
+				FixedTextKindId
+			>;
+			readonly $snapshot: () => Snapshot<T.RangeExpressionBounded['$type']>;
+		}
+		export type BuildArgs = [config: T.RangeExpressionBounded.Legacy.Config];
+		export type LooseArgs = [config: OmitEach<T.RangeExpressionBounded.Loose, 'operator'>];
+	}
+	/** Default form: 'exclusive' (declared). */ export type Config =
+		| (OmitEach<ConfigFor<TSKindId.RangeExpressionBounded>, 'operator'> & {
+				readonly operator?: never;
+		  })
+		| ConfigFor<TSKindId.RangeExpressionBounded>;
 	export interface Bound extends BoundOf<T.RangeExpressionBounded, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RangeExpressionBounded['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -29349,9 +29416,21 @@ export namespace RangeExpressionBounded {
 		>;
 		readonly $snapshot: () => Snapshot<T.RangeExpressionBounded['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.RangeExpressionBounded>;
-	export type LooseConfig = LooseConfigFor<TSKindId.RangeExpressionBounded>;
-	export type BuildArgs = [config: ConfigOf<T.RangeExpressionBounded>];
+	export type Loose =
+		| (OmitEach<LooseFor<TSKindId.RangeExpressionBounded>, 'operator'> & {
+				readonly operator?: never;
+		  })
+		| LooseFor<TSKindId.RangeExpressionBounded>;
+	export type LooseConfig =
+		| (OmitEach<LooseConfigFor<TSKindId.RangeExpressionBounded>, 'operator'> & {
+				readonly operator?: never;
+		  })
+		| LooseConfigFor<TSKindId.RangeExpressionBounded>;
+	export type BuildArgs = [
+		config:
+			| (OmitEach<ConfigOf<T.RangeExpressionBounded>, 'operator'> & { readonly operator?: never })
+			| ConfigOf<T.RangeExpressionBounded>
+	];
 	export type LooseArgs = [config: T.RangeExpressionBounded.Loose];
 	export type Kind = TSKindId.RangeExpressionBounded;
 }
@@ -30351,7 +30430,63 @@ export namespace MacroDefinitionBrace {
 }
 
 export namespace RangePatternUpperBounded {
-	export type Config = ConfigFor<TSKindId.RangePatternUpperBounded>;
+	export namespace Exclusive {
+		export type Config = Omit<ConfigFor<TSKindId.RangePatternUpperBounded>, 'operator'>;
+		export interface Bound extends BoundOf<T.RangePatternUpperBounded, BoundByKindId>, NodeMethodsOf, HoldsSource {
+			readonly $type: T.RangePatternUpperBounded['$type'];
+			readonly $with: BoundWithNode<this, BoundByKindId>;
+		}
+		export interface Parsed
+			extends ParsedOf<T.RangePatternUpperBounded, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+			readonly $type: T.RangePatternUpperBounded['$type'];
+			readonly $with: WithNode<this, BoundByKindId>;
+			readonly $query: () => QueryFacet<
+				this,
+				ParsedByKindId,
+				PortableQueryIds<PortableReads>,
+				KindMembers,
+				FixedTextKindId
+			>;
+			readonly $snapshot: () => Snapshot<T.RangePatternUpperBounded['$type']>;
+		}
+		export type BuildArgs = [value: T.RangePatternUpperBounded.Exclusive.Config['end']];
+		export type LooseArgs = [
+			value:
+				| OmitEach<T.RangePatternUpperBounded.LooseConfig, 'operator'>['end']
+				| OmitEach<T.RangePatternUpperBounded.LooseConfig, 'operator'>
+		];
+	}
+	export namespace Inclusive {
+		export type Config = Omit<ConfigFor<TSKindId.RangePatternUpperBounded>, 'operator'>;
+		export interface Bound extends BoundOf<T.RangePatternUpperBounded, BoundByKindId>, NodeMethodsOf, HoldsSource {
+			readonly $type: T.RangePatternUpperBounded['$type'];
+			readonly $with: BoundWithNode<this, BoundByKindId>;
+		}
+		export interface Parsed
+			extends ParsedOf<T.RangePatternUpperBounded, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+			readonly $type: T.RangePatternUpperBounded['$type'];
+			readonly $with: WithNode<this, BoundByKindId>;
+			readonly $query: () => QueryFacet<
+				this,
+				ParsedByKindId,
+				PortableQueryIds<PortableReads>,
+				KindMembers,
+				FixedTextKindId
+			>;
+			readonly $snapshot: () => Snapshot<T.RangePatternUpperBounded['$type']>;
+		}
+		export type BuildArgs = [value: T.RangePatternUpperBounded.Inclusive.Config['end']];
+		export type LooseArgs = [
+			value:
+				| OmitEach<T.RangePatternUpperBounded.LooseConfig, 'operator'>['end']
+				| OmitEach<T.RangePatternUpperBounded.LooseConfig, 'operator'>
+		];
+	}
+	/** Default form: 'exclusive' (declared). */ export type Config =
+		| (OmitEach<ConfigFor<TSKindId.RangePatternUpperBounded>, 'operator'> & {
+				readonly operator?: never;
+		  })
+		| ConfigFor<TSKindId.RangePatternUpperBounded>;
 	export interface Bound extends BoundOf<T.RangePatternUpperBounded, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RangePatternUpperBounded['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -30369,15 +30504,93 @@ export namespace RangePatternUpperBounded {
 		>;
 		readonly $snapshot: () => Snapshot<T.RangePatternUpperBounded['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.RangePatternUpperBounded>;
-	export type LooseConfig = LooseConfigFor<TSKindId.RangePatternUpperBounded>;
-	export type BuildArgs = [config: ConfigOf<T.RangePatternUpperBounded>];
-	export type LooseArgs = [config: T.RangePatternUpperBounded.Loose];
+	export type Loose =
+		| (OmitEach<LooseFor<TSKindId.RangePatternUpperBounded>, 'operator'> & {
+				readonly operator?: never;
+		  })
+		| LooseFor<TSKindId.RangePatternUpperBounded>;
+	export type LooseConfig =
+		| (OmitEach<LooseConfigFor<TSKindId.RangePatternUpperBounded>, 'operator'> & {
+				readonly operator?: never;
+		  })
+		| LooseConfigFor<TSKindId.RangePatternUpperBounded>;
+	export type BuildArgs = [value: ConfigOf<T.RangePatternUpperBounded>['end'] | ConfigOf<T.RangePatternUpperBounded>];
+	export type LooseArgs = [value: T.RangePatternUpperBounded.LooseConfig['end'] | T.RangePatternUpperBounded.Loose];
 	export type Kind = TSKindId.RangePatternUpperBounded;
 }
 
 export namespace RangePatternBounded {
-	export type Config = ConfigFor<TSKindId.RangePatternBounded>;
+	export namespace Exclusive {
+		export type Config = Omit<ConfigFor<TSKindId.RangePatternBounded>, 'operator'>;
+		export interface Bound extends BoundOf<T.RangePatternBounded, BoundByKindId>, NodeMethodsOf, HoldsSource {
+			readonly $type: T.RangePatternBounded['$type'];
+			readonly $with: BoundWithNode<this, BoundByKindId>;
+		}
+		export interface Parsed
+			extends ParsedOf<T.RangePatternBounded, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+			readonly $type: T.RangePatternBounded['$type'];
+			readonly $with: WithNode<this, BoundByKindId>;
+			readonly $query: () => QueryFacet<
+				this,
+				ParsedByKindId,
+				PortableQueryIds<PortableReads>,
+				KindMembers,
+				FixedTextKindId
+			>;
+			readonly $snapshot: () => Snapshot<T.RangePatternBounded['$type']>;
+		}
+		export type BuildArgs = [config: T.RangePatternBounded.Exclusive.Config];
+		export type LooseArgs = [config: OmitEach<T.RangePatternBounded.Loose, 'operator'>];
+	}
+	export namespace Inclusive {
+		export type Config = Omit<ConfigFor<TSKindId.RangePatternBounded>, 'operator'>;
+		export interface Bound extends BoundOf<T.RangePatternBounded, BoundByKindId>, NodeMethodsOf, HoldsSource {
+			readonly $type: T.RangePatternBounded['$type'];
+			readonly $with: BoundWithNode<this, BoundByKindId>;
+		}
+		export interface Parsed
+			extends ParsedOf<T.RangePatternBounded, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+			readonly $type: T.RangePatternBounded['$type'];
+			readonly $with: WithNode<this, BoundByKindId>;
+			readonly $query: () => QueryFacet<
+				this,
+				ParsedByKindId,
+				PortableQueryIds<PortableReads>,
+				KindMembers,
+				FixedTextKindId
+			>;
+			readonly $snapshot: () => Snapshot<T.RangePatternBounded['$type']>;
+		}
+		export type BuildArgs = [config: T.RangePatternBounded.Inclusive.Config];
+		export type LooseArgs = [config: OmitEach<T.RangePatternBounded.Loose, 'operator'>];
+	}
+	export namespace Legacy {
+		export type Config = Omit<ConfigFor<TSKindId.RangePatternBounded>, 'operator'>;
+		export interface Bound extends BoundOf<T.RangePatternBounded, BoundByKindId>, NodeMethodsOf, HoldsSource {
+			readonly $type: T.RangePatternBounded['$type'];
+			readonly $with: BoundWithNode<this, BoundByKindId>;
+		}
+		export interface Parsed
+			extends ParsedOf<T.RangePatternBounded, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+			readonly $type: T.RangePatternBounded['$type'];
+			readonly $with: WithNode<this, BoundByKindId>;
+			readonly $query: () => QueryFacet<
+				this,
+				ParsedByKindId,
+				PortableQueryIds<PortableReads>,
+				KindMembers,
+				FixedTextKindId
+			>;
+			readonly $snapshot: () => Snapshot<T.RangePatternBounded['$type']>;
+		}
+		export type BuildArgs = [config: T.RangePatternBounded.Legacy.Config];
+		export type LooseArgs = [config: OmitEach<T.RangePatternBounded.Loose, 'operator'>];
+	}
+	/** Default form: 'exclusive' (declared). */ export type Config =
+		| (OmitEach<ConfigFor<TSKindId.RangePatternBounded>, 'operator'> & {
+				readonly operator?: never;
+		  })
+		| ConfigFor<TSKindId.RangePatternBounded>;
 	export interface Bound extends BoundOf<T.RangePatternBounded, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RangePatternBounded['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -30395,9 +30608,21 @@ export namespace RangePatternBounded {
 		>;
 		readonly $snapshot: () => Snapshot<T.RangePatternBounded['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.RangePatternBounded>;
-	export type LooseConfig = LooseConfigFor<TSKindId.RangePatternBounded>;
-	export type BuildArgs = [config: ConfigOf<T.RangePatternBounded>];
+	export type Loose =
+		| (OmitEach<LooseFor<TSKindId.RangePatternBounded>, 'operator'> & {
+				readonly operator?: never;
+		  })
+		| LooseFor<TSKindId.RangePatternBounded>;
+	export type LooseConfig =
+		| (OmitEach<LooseConfigFor<TSKindId.RangePatternBounded>, 'operator'> & {
+				readonly operator?: never;
+		  })
+		| LooseConfigFor<TSKindId.RangePatternBounded>;
+	export type BuildArgs = [
+		config:
+			| (OmitEach<ConfigOf<T.RangePatternBounded>, 'operator'> & { readonly operator?: never })
+			| ConfigOf<T.RangePatternBounded>
+	];
 	export type LooseArgs = [config: T.RangePatternBounded.Loose];
 	export type Kind = TSKindId.RangePatternBounded;
 }

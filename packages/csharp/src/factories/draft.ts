@@ -2787,16 +2787,6 @@ export function buildOrdering(config: ConfigOf<T.Ordering>): T.Ordering.Bound {
 	return stageNode(TSKindId.Ordering as const, { _expression, _direction }) as unknown as T.Ordering.Bound;
 }
 
-export function buildOrderingAscending(config: T.Ordering.Ascending.Config): T.Ordering.Ascending.Bound {
-	const { _expression, _direction } = D.buildOrderingAscending$data(config);
-	return stageNode(TSKindId.Ordering as const, { _expression, _direction }) as unknown as T.Ordering.Ascending.Bound;
-}
-
-export function buildOrderingDescending(config: T.Ordering.Descending.Config): T.Ordering.Descending.Bound {
-	const { _expression, _direction } = D.buildOrderingDescending$data(config);
-	return stageNode(TSKindId.Ordering as const, { _expression, _direction }) as unknown as T.Ordering.Descending.Bound;
-}
-
 export function buildSwitchStatementParenthesized(
 	config: T.SwitchStatementParenthesized.Config
 ): T.SwitchStatementParenthesized.Bound {

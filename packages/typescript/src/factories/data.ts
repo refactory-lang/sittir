@@ -827,30 +827,6 @@ export function buildMemberExpression$data(
 	>;
 }
 
-export function buildMemberExpressionDot$data(
-	config: T.MemberExpression.Dot.Config
-): Pick<T.MemberExpression, '_object' | '_operator' | '_property'> {
-	const _object = kindIdStorage<NonNullable<T.MemberExpression['_object']>>(config.object);
-	const _operator = TSKindId.Dot as const;
-	const _property = config.property;
-	return { _object, _operator, _property } as unknown as Pick<
-		T.MemberExpression,
-		'_object' | '_operator' | '_property'
-	>;
-}
-
-export function buildMemberExpressionOptional$data(
-	config: T.MemberExpression.Optional.Config
-): Pick<T.MemberExpression, '_object' | '_operator' | '_property'> {
-	const _object = kindIdStorage<NonNullable<T.MemberExpression['_object']>>(config.object);
-	const _operator = TSKindId.OptionalChain as const;
-	const _property = config.property;
-	return { _object, _operator, _property } as unknown as Pick<
-		T.MemberExpression,
-		'_object' | '_operator' | '_property'
-	>;
-}
-
 export function buildSubscriptExpression$data(
 	config: T.SubscriptExpression.Config
 ): Pick<T.SubscriptExpression, '_object' | '_optional_chain' | '_index'> {
@@ -1860,40 +1836,6 @@ export function buildObjectType$data(
 		_pinned.closing === undefined
 			? (TSKindId.Rbrace as const)
 			: kindIdStorage<NonNullable<T.ObjectType['_closing']>>(_pinned.closing);
-	return { _opening, _members, _closing } as unknown as Pick<T.ObjectType, '_opening' | '_members' | '_closing'>;
-}
-
-export function buildObjectTypeCurly$data(
-	config: T.ObjectType.Curly.Config | undefined,
-	buildObjectTypeContent: (...args: any[]) => Admit<T.ObjectTypeContent>
-): Pick<T.ObjectType, '_opening' | '_members' | '_closing'> {
-	const _opening = TSKindId.Lbrace as const;
-	const _members = wrapHoisted(
-		config?.members,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ObjectTypeContent
-	);
-	const _closing = TSKindId.Rbrace as const;
-	return { _opening, _members, _closing } as unknown as Pick<T.ObjectType, '_opening' | '_members' | '_closing'>;
-}
-
-export function buildObjectTypeFlow$data(
-	config: T.ObjectType.Flow.Config | undefined,
-	buildObjectTypeContent: (...args: any[]) => Admit<T.ObjectTypeContent>
-): Pick<T.ObjectType, '_opening' | '_members' | '_closing'> {
-	const _opening = TSKindId.LbracePipe as const;
-	const _members = wrapHoisted(
-		config?.members,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ObjectTypeContent
-	);
-	const _closing = TSKindId.PipeRbrace as const;
 	return { _opening, _members, _closing } as unknown as Pick<T.ObjectType, '_opening' | '_members' | '_closing'>;
 }
 
@@ -3639,39 +3581,5 @@ export function buildInterfaceBody$data(
 		_pinned.closing === undefined
 			? (TSKindId.Rbrace as const)
 			: kindIdStorage<NonNullable<T.InterfaceBody['_closing']>>(_pinned.closing);
-	return { _opening, _members, _closing } as unknown as Pick<T.InterfaceBody, '_opening' | '_members' | '_closing'>;
-}
-
-export function buildInterfaceBodyCurly$data(
-	config: T.InterfaceBody.Curly.Config | undefined,
-	buildObjectTypeContent: (...args: any[]) => Admit<T.ObjectTypeContent>
-): Pick<T.InterfaceBody, '_opening' | '_members' | '_closing'> {
-	const _opening = TSKindId.Lbrace as const;
-	const _members = wrapHoisted(
-		config?.members,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ObjectTypeContent
-	);
-	const _closing = TSKindId.Rbrace as const;
-	return { _opening, _members, _closing } as unknown as Pick<T.InterfaceBody, '_opening' | '_members' | '_closing'>;
-}
-
-export function buildInterfaceBodyFlow$data(
-	config: T.InterfaceBody.Flow.Config | undefined,
-	buildObjectTypeContent: (...args: any[]) => Admit<T.ObjectTypeContent>
-): Pick<T.InterfaceBody, '_opening' | '_members' | '_closing'> {
-	const _opening = TSKindId.LbracePipe as const;
-	const _members = wrapHoisted(
-		config?.members,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ObjectTypeContent
-	);
-	const _closing = TSKindId.PipeRbrace as const;
 	return { _opening, _members, _closing } as unknown as Pick<T.InterfaceBody, '_opening' | '_members' | '_closing'>;
 }

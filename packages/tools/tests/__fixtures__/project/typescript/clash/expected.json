@@ -1,0 +1,16 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.ts",
+			"sites": [
+				{ "label": "use, declared", "text": "use", "at": [9, 12], "declares": "use" },
+				{ "label": "value, declared", "text": "value", "at": [13, 18], "declares": "value" },
+				{ "label": "x, declared first", "text": "x", "at": [44, 45], "declares": "x, first" },
+				{ "label": "x, declared again", "text": "x", "at": [57, 58], "declares": "x, second" },
+				{ "label": "use, called", "text": "use", "at": [64, 67], "uses": "use" },
+				{ "label": "x, passed", "text": "x", "at": [68, 69], "unresolved": "ambiguous" }
+			]
+		}
+	]
+}
