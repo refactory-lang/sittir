@@ -31,6 +31,33 @@ export function aCaseTupleTakesTheCasePatternsItIsGiven(): void {
 	py.build.caseClause({ pattern: py.build.bareTuplePattern(py.build.listPattern()), body: clause.body()[0]!.body() });
 }
 
+export function aConfigForARestParameterNamesOne(): void {
+	const { typedParameter } = py.build;
+	const { RestPattern, MapRestPattern, Underscore } = py.kinds;
+	typedParameter({ name: { $type: RestPattern, pattern: 'args' }, type: 'int' });
+	typedParameter({ name: { $type: MapRestPattern, pattern: 'kwargs' }, type: 'int' });
+	typedParameter({ name: py.build.restPattern(py.build.identifier('_')), type: 'int' });
+	typedParameter({ name: py.build.mapRestPattern(py.build.identifier('_')), type: 'int' });
+	// @ts-expect-error a rest of _ names no parameter
+	typedParameter({ name: { $type: RestPattern, pattern: '_' }, type: 'int' });
+	// @ts-expect-error a rest of _ names no parameter
+	typedParameter({ name: { $type: RestPattern, pattern: Underscore }, type: 'int' });
+	// @ts-expect-error a mapping rest of _ names no parameter
+	typedParameter({ name: { $type: MapRestPattern, pattern: '_' }, type: 'int' });
+}
+
+export function aConfigForATargetTupleHoldsTargets(): void {
+	type Target = T.ForStatement.LooseConfig['target'];
+	const { BareTuplePattern: $type, UnionPattern, RestPattern, Underscore } = py.kinds;
+	const names: Target = { $type, elements: ['a', 'b'] };
+	const rest: Target = { $type, elements: ['a', { $type: RestPattern, pattern: 'b' }] };
+	// @ts-expect-error a union pattern is no target
+	const union: Target = { $type, elements: ['a', { $type: UnionPattern, left: '1', right: '2' }] };
+	// @ts-expect-error a rest of _ is a case pattern
+	const wildcard: Target = { $type, elements: ['a', { $type: RestPattern, pattern: Underscore }] };
+	void [names, rest, union, wildcard];
+}
+
 export function aTupleGivenAfterOptionsComesBackAsItIs(): void {
 	const old = py.build.bareTuplePattern(py.build.identifier('a'), py.build.identifier('b'));
 	const same: typeof old = py.build.bareTuplePattern({ delimiter: undefined }, old);

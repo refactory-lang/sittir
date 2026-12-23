@@ -1,0 +1,33 @@
+import type { StructureRow } from '@sittir/types';
+
+export interface WhitespaceFactsInput {
+	readonly run: { readonly source: string; readonly flags: string };
+	readonly kindIdByText: readonly (readonly [text: string, kindId: number])[];
+}
+
+export interface TriviaFactsInput {
+	readonly kinds: readonly string[];
+	readonly rebuildWrappers: readonly number[];
+	readonly listKinds: readonly number[];
+	readonly layout: readonly number[];
+	readonly innerRegions: readonly (readonly [kindId: number, regions: readonly string[]])[];
+	readonly namedUnits: readonly number[];
+	readonly whitespace?: WhitespaceFactsInput;
+}
+
+export interface QuerySlotInput {
+	readonly accessor: string;
+	readonly slot: number;
+	readonly keyword?: string;
+	readonly storageKey: string;
+	readonly keywordKind?: number;
+	readonly blank?: true;
+	readonly spellings?: Readonly<Record<string, string>>;
+}
+
+export interface UtilsEmitInput {
+	readonly typeMap: string;
+	readonly trivia: TriviaFactsInput;
+	readonly querySlots: readonly (readonly [kindId: number, slots: readonly QuerySlotInput[]])[];
+	readonly structure: readonly (readonly [kindId: number, row: StructureRow])[];
+}

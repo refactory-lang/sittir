@@ -180,6 +180,14 @@ A grammar-independent engine (`Engine<LanguageAPI>`) declares the options every 
 
 When `R` is exactly the language's declared options type, the check is `unknown`: such a value has no undeclared key and its indent unit is the declared one, so there is nothing to add. That identity is what lets a caller generic over the language forward options typed as `API['options']`, where the full check would stay deferred and reject the very type its parameter declares. It also leaves a value with only undeclared keys to the options type's own weak-type check, which the full check's intersection would defeat. An explicit `API` type argument disables inference, so `R` takes its default, the declared options type, and the check is skipped.
 
+### `packages/types/src/type-utils.ts::NarrowedKeys`
+
+The keys `Admit` keeps from a narrowed node, its accessors that a narrowing retyped. It gives `never`, meaning a full node (kept as its `$type` and node marker), when the node has any `_`- or `$`-prefixed, symbol or number key besides its `$type`, its node marker and `RefusesWords`' key. That last key is skipped because a value carrying a slot's words is still the narrowed node it was: counted, it would read as a full node and lose its narrowed accessors. `Markers` names the keys a node may carry besides its accessors. A kind's own interface has storage keys, so it gives none. Both the node surface (`Resolve`) and the loose config (`LooseProjection`) ask it. The package does not re-export its module, so it is not public.
+
+### `packages/types/src/type-utils.ts::ReadAt`
+
+What accessor `P` of a node type reads; `never` where the type has no such accessor. The setters read the declared type of a slot with it, and the loose config of a narrowed slot reads both the kind's type and the narrowing's (`LooseProjection`).
+
 ### `packages/types/src/type-utils.ts::IsExactly`
 
 Whether two types are identical, by comparing two generic signatures that differ only in `A` and `B`. The comparison is between function types, which are not generic objects, so it resolves even while `A` and `B` are still deferred type parameters. It is the one identity test of `@sittir/types`: `RenderOptionsCheck` skips its check on it, and the refusal walk stops on it (`Refusals`). It lives in a module the package does not re-export, so it is not public. type-fest's `IsEqual` is not used in its place: it first tests assignability both ways, which does not resolve while `A` and `B` are deferred type parameters, so a caller generic over the language could no longer forward options typed `API['options']`, and across the refusal walk it costs about nine percent more instantiations.
@@ -1131,10 +1139,6 @@ A declared type with the members that hold only `RefusesWords`' key removed. `Co
 ### `packages/types/src/node-surface.ts::WordsOnly`
 
 What `ItemOf` gives a list's items when the list's declared type is not a list: the words it carries, alone, or `never`. A rest or list setter and a list builder therefore hand their refusal one `RefusedWordsAt`, with no list-shaped variant, and each item is checked for the slot's words.
-
-### `packages/types/src/node-surface.ts::NarrowedKeys`
-
-The keys `Admit` keeps from a narrowed node, its accessors that a narrowing retyped. It gives `never`, meaning a full node (kept as its `$type` and node marker), when the node has any `_`- or `$`-prefixed, symbol or number key besides its `$type`, its node marker and `RefusesWords`' key. That last key is skipped because a value carrying a slot's words is still the narrowed node it was: counted, it would read as a full node and lose its narrowed accessors.
 
 ### `packages/types/src/node-surface.ts::ListItems`
 
@@ -3261,3 +3265,29 @@ The declarations disposable declarations add flags to: `Declaration.Variable`, w
 ### `packages/types/src/vocabulary/features/resource-management/disposable-declarations/declaration.ts::Declaration::Variable`
 
 The variable declaration's flags under disposable declarations. `disposable` marks a `using` binding and is set on every one; `async` marks `await using`, which is disposable too (tsc's `AwaitUsing = Const | Using`). Each flag sits on the token that says it, so `using x` reads `[disposable]` and `await using x` reads `[disposable, async]`, in a statement, a `for…of` head and a counted loop's initializer alike.
+
+### `packages/types/src/index.ts::LooseProjection`
+
+The loose config a slot takes for one of the kinds it holds. For a kind's own interface it is the kind's `LooseConfig`, read from its namespace row. For a fold's narrowing (`NarrowedKeys`) it is that config with each key the narrowing names replaced by the loose form of what the narrowing reads there (`NarrowedLooseValue`). So a config is refused where a node with the same slots is: rust's field type takes `{ $type, qualifier: 'x', name: 'Y' }` and refuses `name: 'super'`.
+
+A key the narrowing always reads (`AlwaysReadKeys`) is required, where the kind's config may leave it out.
+
+The mapped type is written in place and not as an alias. A narrowing written inline is a new type at each position, and the checker compares two instantiations of one alias by the variance of its parameters. That comparison instantiates the whole widening with marker types and goes past the depth limit. It showed on go's embedded pointer, whose narrowing is written inline.
+
+### `packages/types/src/index.ts::AlwaysReadKeys`
+
+The keys of a narrowing its config must give: those whose read is never `undefined`, less the ones a config may leave out of any kind (`RequiredKeys`), a list that may be empty and a presence flag. A narrowing can hold a slot its kind makes optional, so the kind's own config does not tell.
+
+### `packages/types/src/index.ts::NarrowedLooseValue`
+
+The loose form of one key of a narrowing: what the narrowing reads there (`Read`), widened as a slot's stored type is, with the words the kind refuses at that key. The widening starts at the depth a row's own config starts at, so a narrowing that holds itself, as a path holds a path, nests as deep as the kind does.
+
+A wrapper the slot is read through is taken as the kind takes it (`WrapperLooseValue`), because the narrowing says what the slot reads and nothing of what the wrapper may hold; under `verifyStructure: 'runtime'` its items are checked. A text that would build a kind the narrowing leaves out is refused as a literal (`NarrowedOutTexts`), the way a shadowed text is.
+
+### `packages/types/src/index.ts::NarrowedOutTexts`
+
+The texts of the kind ids a kind reads at a slot and its narrowing does not, less any text a kept id has too. A loose builder makes the kind id from such a text, so the slot refuses it as a literal (`ShadowsTexts`): `'super'` as the name of a type path, `'_'` as the pattern of a rest parameter. A value typed `string` is not refused; `verifyStructure: 'runtime'` finds the kind it built.
+
+### `packages/types/src/index.ts::WrapperLooseValue`
+
+What a hoisted slot takes for its wrapper beside its items: the wrapper node, and the wrapper's own loose forms other than a list, which is the items. A slot of a kind and a slot of its narrowing take the same.

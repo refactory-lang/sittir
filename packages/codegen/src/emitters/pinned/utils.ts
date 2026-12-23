@@ -1,0 +1,86 @@
+import type { QuerySlotInput, UtilsEmitInput } from '../inputs/utils.ts';
+import { arrayType, literalType, lookupType, predefinedType, readonlyType, typeIdentifier } from '../type-expression.ts';
+import { codeKit, pinnedGapsOf, regexOf, type B, type Expression } from './code.ts';
+import type { EmitBuilt } from './index.ts';
+import { typeNodeOf } from './type-expression.ts';
+
+export function emitUtils(builders: B, input: UtilsEmitInput, pin: string): EmitBuilt {
+	const t = pinnedGapsOf(builders, pin);
+	const { id, dot, call, num, str, obj, key, header, imported, typeImported, specifier, typeSpecifier, freeze, ternary, typeIs, paren, typeRef } = codeKit(t);
+	const jsonOf = (value: unknown): Expression => {
+		if (value === undefined) return id('undefined');
+		if (value === null) return t.null;
+		if (typeof value === 'string') return str(value);
+		if (typeof value === 'number') return num(value);
+		if (typeof value === 'boolean') return value ? t.true : t.false;
+		if (Array.isArray(value)) return t.array(...value.map(jsonOf));
+		return t.object(...Object.entries(value as Record<string, unknown>).map(([name, entry]) => t.pair({ key: key(name), value: jsonOf(entry) })));
+	};
+	const numbers = (values: readonly number[]) => t.array(...values.map(num));
+	const setOf = (item: 'string' | 'number', values: Expression) => t.newExpression({ function: 'Set', typeArguments: t.typeArguments(item), arguments: t.arguments(values) });
+	const tableOf = (rows: readonly (readonly [number, Expression])[]) => freeze(t.object(...rows.map(([kindId, value]) => t.pair({ key: num(kindId), value }))));
+	const slotEntry = (slot: QuerySlotInput): Expression => {
+		const base = [slot.accessor, slot.slot, slot.keyword, slot.storageKey];
+		if (slot.spellings !== undefined) return jsonOf([...base, slot.keywordKind, slot.blank === true ? true : undefined, slot.spellings]);
+		if (slot.blank === true) return jsonOf([...base, slot.keywordKind, true]);
+		return jsonOf(slot.keywordKind === undefined ? base : [...base, slot.keywordKind]);
+	};
+	const exported = (name: string, value: Expression, type?: Parameters<B['typeAnnotation']>[0]) =>
+		t.exportStatementDefaultDeclaration({ content: t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, ...(type === undefined ? {} : { type: t.typeAnnotation(type) }), value })] }) });
+	const { trivia } = input;
+	const kindName = t.arrowFunction.callSignature({
+		parameters: t.formalParameters(
+			t.formalParametersElements(t.requiredParameter({ name: 'type', type: t.typeAnnotation(typeNodeOf(t, lookupType(typeIdentifier('AnyUntypedNode'), literalType('$type'))) as never) }))
+		),
+		body: paren(ternary(typeIs(id('type'), 'number'), call(dot(id('KIND_NAMES'), 'get'), id('type')), id('type')))
+	});
+	const innerRegions = t.newExpression({
+		function: 'Map',
+		typeArguments: t.typeArguments('number', typeNodeOf(t, readonlyType(arrayType(predefinedType('string')))) as never),
+		arguments: t.arguments(t.array(...trivia.innerRegions.map(([kindId, regions]) => t.array(num(kindId), t.array(...regions.map(str))))))
+	});
+	const whitespace =
+		trivia.whitespace === undefined
+			? []
+			: [
+					[
+						'whitespace',
+						freeze(
+							obj([
+								['run', regexOf(t, trivia.whitespace.run) as Expression],
+								['kindIdByText', freeze(t.object(...trivia.whitespace.kindIdByText.map(([text, kindId]) => t.pair({ key: key(text), value: num(kindId) }))))]
+							])
+						)
+					] as const
+				];
+	const facts = obj([
+		['kindName', kindName],
+		['kinds', setOf('string', t.array(...trivia.kinds.map(str)))],
+		['innerKinds', id('INNER_SITES')],
+		['rebuildWrappers', setOf('number', numbers(trivia.rebuildWrappers))],
+		['listKinds', setOf('number', numbers(trivia.listKinds))],
+		['layout', setOf('number', numbers(trivia.layout))],
+		['innerRegions', innerRegions],
+		['namedUnits', setOf('number', numbers(trivia.namedUnits))],
+		...whitespace
+	]);
+	const root = t.program({
+		statements: [
+			typeImported('@sittir/types', ...['AnyUntypedNode', 'QuerySlots', 'StructureTable', 'TriviaFacts'].map(specifier)).$trivia.leading(header()),
+			imported('@sittir/common/utils', specifier('bindRuntime')),
+			imported('./types.js', specifier('KIND_NAMES'), typeSpecifier(input.typeMap)),
+			imported('./consts.js', specifier('INNER_SITES')),
+			typeImported('./kinds.js', specifier('TSKindId')),
+			exported('triviaFacts', freeze(t.satisfiesExpression({ expression: facts, type: typeRef('TriviaFacts', 'TSKindId') }))),
+			exported('querySlots', tableOf(input.querySlots.map(([kindId, slots]) => [kindId, t.array(...slots.map(slotEntry))] as const)), 'QuerySlots'),
+			exported('structure', tableOf(input.structure.map(([kindId, row]) => [kindId, jsonOf(row)] as const)), 'StructureTable'),
+			t.exportStatementDefaultDeclaration({
+				content: t.lexicalDeclaration({
+					kind: 'const',
+					declarators: [t.variableDeclaratorPlain({ name: t.objectPattern('isNode'), value: t.callExpressionCall({ function: 'bindRuntime', typeArguments: t.typeArguments(input.typeMap), arguments: t.arguments() }) })]
+				})
+			})
+		]
+	});
+	return { root, diagnostics: [] };
+}
