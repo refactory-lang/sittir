@@ -145,6 +145,17 @@ fn list<'a>(
     leading: bool,
     trailing: bool,
 ) -> ListView<'a, &'a [SlotValue<Word>]> {
+    list_of(items, before, token, after, leading, trailing)
+}
+
+fn list_of<'a, R: Render>(
+    items: &'a [SlotValue<R>],
+    before: KindId,
+    token: &'a str,
+    after: KindId,
+    leading: bool,
+    trailing: bool,
+) -> ListView<'a, &'a [SlotValue<R>]> {
     ListView {
         items,
         template: "{}",
@@ -203,6 +214,61 @@ fn both_flanks_are_independent() {
     let items = [node("a")];
     assert_eq!(rt(&list(&items, TIGHT, ";", TIGHT, true, true)), ";a;");
     assert_eq!(rt(&list(&items, TIGHT, ",", SPACE, true, true)), ", a,");
+}
+
+/// An item whose trailing side ends with a blank line, after a line comment
+/// when it has one.
+struct SetApart {
+    text: &'static str,
+    comment: bool,
+}
+
+impl Render for SetApart {
+    fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
+        w.text(self.text)?;
+        if self.comment {
+            w.text(" // c")?;
+            w.hold_line_end(sittir_core::render::LineHold::Terminated);
+        }
+        w.trivia_seam(sittir_core::layout_kinds::LayoutKinds::BLANKLINE);
+        Ok(())
+    }
+}
+
+fn set_apart(text: &'static str, comment: bool) -> SlotValue<SetApart> {
+    SlotValue::Node(SetApart { text, comment })
+}
+
+#[test]
+fn a_blank_line_after_an_item_goes_after_its_separator() {
+    let items = [set_apart("a", false), set_apart("b", false)];
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, false, false)), "a,\n\nb");
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, false, true)), "a,\n\nb,");
+}
+
+#[test]
+fn a_separator_after_a_line_comment_and_a_blank_line_starts_its_own_line() {
+    let items = [set_apart("a", true), set_apart("b", false)];
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, false, false)), "a // c\n\n, b");
+    assert_eq!(rt(&list_of(&items, SPACE, "|", SPACE, false, false)), "a // c\n\n| b");
+}
+
+#[test]
+fn a_list_that_leads_with_its_separator_keeps_a_blank_line_before_it() {
+    let items = [set_apart("a", false), set_apart("b", true), set_apart("c", false)];
+    assert_eq!(rt(&list_of(&items, SPACE, "|", SPACE, true, false)), "| a\n\n| b // c\n\n| c");
+}
+
+#[test]
+fn a_last_item_drops_its_blank_line_and_keeps_its_comments_line_end() {
+    let closed = |comment: bool, trailing: bool| {
+        let items = [set_apart("a", comment)];
+        rt(&ListView { template: "[{}]", ..list_of(&items, TIGHT, ",", SPACE, false, trailing) })
+    };
+    assert_eq!(closed(false, false), "[a]");
+    assert_eq!(closed(false, true), "[a,]");
+    assert_eq!(closed(true, false), "[a // c\n]");
+    assert_eq!(closed(true, true), "[a // c\n,]");
 }
 
 #[test]

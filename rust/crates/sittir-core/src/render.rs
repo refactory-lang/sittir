@@ -943,11 +943,16 @@ pub trait RenderSink {
     /// Set aside the seam held for the next write when it is a blank line a
     /// trivia entry wrote (`trivia_seam`), leaving none held; else leave it
     /// held and answer none. A blank line an item's trailing side ends with
-    /// is written after the separator that follows the item, and after a
-    /// list's last item not at all (`ListView`).
+    /// is written after the separator that follows the item (`ListView`),
+    /// but stays ahead of it where a line end is held (`hold_line_end`): the
+    /// separator would be written on the line the text before it ends.
     fn take_blank_seam(&mut self) -> Option<HeldSeam> {
         None
     }
+    /// Drop the seam held for the next write when it is a blank line a
+    /// trivia entry wrote, keeping one line break where a line end is held:
+    /// a list's last item writes no blank line after it (`ListView`).
+    fn drop_blank_seam(&mut self) {}
     /// Merge a seam set aside by `take_seam` back in, under two seam laws.
     /// Where the output already stands at a line start (text whose span
     /// includes its terminator), one break of the seam is already written.

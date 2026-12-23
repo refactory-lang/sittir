@@ -1126,6 +1126,12 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
     }
 
+    /// Whether the seam held for the next write is a blank line a trivia
+    /// entry wrote.
+    fn holds_blank(&self) -> bool {
+        self.seam.is_some() && self.seam_strength == SeamStrength::Trivia && self.seam_pick.rank() >= LayoutKinds::BLANKLINE.rank()
+    }
+
     fn at_line_start(&self) -> bool {
         matches!(self.last, None | Some('\n'))
     }
@@ -2257,9 +2263,20 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     fn take_blank_seam(&mut self) -> Option<crate::render::HeldSeam> {
-        let blank = self.seam.is_some() && self.seam_strength == SeamStrength::Trivia && self.seam_pick.rank() >= LayoutKinds::BLANKLINE.rank();
-        if blank { crate::render::RenderSink::take_seam(self) } else { None }
+        if self.holds_blank() && self.line_end_held.is_none() { crate::render::RenderSink::take_seam(self) } else { None }
     }
+
+    fn drop_blank_seam(&mut self) {
+        if !self.holds_blank() {
+            return;
+        }
+        if self.line_end_held.is_some() {
+            self.set_payload(Payload { set: LayoutKinds::NEWLINE, pick: LayoutKinds::NEWLINE });
+        } else {
+            crate::render::RenderSink::take_seam(self);
+        }
+    }
+
     fn take_seam(&mut self) -> Option<crate::render::HeldSeam> {
         self.seam.take()?;
         let payload = self.take_payload();

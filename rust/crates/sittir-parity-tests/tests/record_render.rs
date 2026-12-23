@@ -329,12 +329,28 @@ fn a_block_moved_to_another_depth_is_re_indented_from_its_first_line_in_both_sto
     );
 }
 
+#[test]
+fn a_separator_after_a_line_comment_and_a_blank_line_starts_its_own_line_in_both_storages() {
+    let typescript = typescript();
+    renders_as(&typescript, "type A =\n  | B // c\n\n  | C;\n", "or_type_expression", "| B // c\n\n  | C", &["| B // c\n\n| C"; 2]);
+    renders_as(&typescript, "type A =\n  | B\n\n  // c\n  | C;\n", "or_type_expression", "| B\n\n  // c\n  | C", &["| B\n\n// c\n| C"; 2]);
+    renders_as(&typescript, "type A =\n  | B\n\n  | C;\n", "or_type_expression", "| B\n\n  | C", &["| B\n\n| C"; 2]);
+    renders_as(&typescript, "x = [a // c\n\n  , b];\n", "array", "[a // c\n\n  , b]", &["[a // c\n\n  , b]", "[a // c\n\n, b]"]);
+    renders_as(&typescript, "x = [a // c\n\n  , // d\n\n  b];\n", "array", "[a // c\n\n  , // d\n\n  b]", &["[a // c\n\n  , // d\n\n  b]", "[a // c\n\n, // d\n\nb]"]);
+    renders_as(&rust(), "fn f(a: A // c\n\n    , b: B) {}\n", "parameters", "(a: A // c\n\n    , b: B)", &["(a: A // c\n\n    , b: B)", "(a: A // c\n\n, b: B)"]);
+    renders_as(&python(), "x = [a # c\n\n  , b]\n", "list", "[a # c\n\n  , b]", &["[a # c\n\n  , b]", "[a # c\n\n, b]"]);
+}
+
 /// The index of the node of kind `kind` spanning `text` in `tree`'s source.
 fn node_spanning<G: EngineGrammar>(tree: &ParsedTree<G>, source: &str, kind: &str, text: &str) -> NodeIndex {
     (0..sittir_core::read::descendant_count(&tree.tree().root_node()))
         .map(NodeIndex::new)
         .find(|&index| sittir_core::engine::node_at_index(tree.tree(), index).is_some_and(|node| node.kind() == kind && &source[sittir_core::types::Span::of(&node).range()] == text))
         .unwrap_or_else(|| panic!("{source:?} has a {kind} node spanning {text:?}"))
+}
+
+fn typescript() -> Renders<sittir_typescript::TypeScriptGrammar, sittir_typescript::render::AnyNode> {
+    Renders { grammar: sittir_typescript::TypeScriptGrammar, options: sittir_typescript::render::options::defaults, native: sittir_typescript::render::render_node_parts }
 }
 
 fn python() -> Renders<sittir_python::PythonGrammar, sittir_python::render::AnyNode> {

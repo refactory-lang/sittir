@@ -431,7 +431,7 @@ impl<L: SlotItems> Render for ListView<'_, L> {
         }
         for (i, item) in (0..self.items.count()).filter_map(|i| Some((i, self.items.item(i)?))) {
             if i > 0 {
-                let blank = w.take_blank_seam();
+                let blank = if self.leading { None } else { w.take_blank_seam() };
                 self.before.write(w);
                 w.text(self.token)?;
                 if followed {
@@ -448,7 +448,7 @@ impl<L: SlotItems> Render for ListView<'_, L> {
                 None => item.write_slot("", "", w)?,
             }
         }
-        w.take_blank_seam();
+        w.drop_blank_seam();
         match self.trailing {
             Trailing::Always => {
                 self.before.write(w);
