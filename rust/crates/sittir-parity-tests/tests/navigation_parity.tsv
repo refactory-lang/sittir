@@ -10,7 +10,7 @@ python	nodes	206263893571cf86
 python	edges	e42b66a145277c33
 python	depth	ee5444a513a15eb3
 python	lists	5d7e9edae35ae87c
-python	lines	d46c89b814113218
+python	lines	e7c9c4b006779788
 python	placed	d492651dd4e62ffb
 python	queries	a3857e07a149b97d
 python	node-facts	16d7eb66c4c9f50b
@@ -26,7 +26,7 @@ rust	nodes	40203b6a119a54c3
 rust	edges	c4c736bb2b83a82b
 rust	depth	e4e08f6ae9d7750b
 rust	lists	b6f0375703c44663
-rust	lines	ddad5fa689fd452c
+rust	lines	8c1e8428d7681623
 rust	placed	7c7dc384a909557b
 rust	queries	c92674211a1397a5
 rust	node-facts	4dd23dab148b0f55
@@ -213,7 +213,7 @@ python	a077ecb49c329b4c	17a5fa340e56d78d
 python	04f1b8bc673aaee5	6ff4c04e093c5d23
 python	57e08ba396c84259	f58cc2d58ec55429
 python	96e8d6ec4793c2b8	948c7d1446b70ac0
-python	233c7e1729c51ea7	649e4de88794ab07
+python	233c7e1729c51ea7	91bf42efd70fd437
 python	97fb1fef06784dcc	ac414345ebd06764
 python	5bf954a199e1a92b	3684d10f8b2ae3d5
 python	ebe5013ed741d45c	7f5f6bc1a223de30
@@ -239,7 +239,7 @@ python	1b08ad7250c4f5b9	4176db135bc6f30e
 python	ae05dc3d60937302	805e10aeb83d9c6a
 python	7bb5a8d3d02c8e3e	25bebac0c241f5b5
 python	1ee51c773694b400	5abd4918afaf5b57
-python	ecc9a647055627bd	78d324a60bad6855
+python	ecc9a647055627bd	3188f8f44229524f
 python	19bd117270aebf25	c2f6092e2d814181
 python	a12d73c9a6c23838	589ff339d80770cc
 python	74def97070b143b6	ef7d303b653ccd89
@@ -1274,7 +1274,7 @@ python	a366b4538e4938b4	9ba732751a130e1a
 python	997b7557a5f3b9e3	2a18d26b25149b79
 python	e76a8b8ae087d828	da9cbe7cda7f6745
 python	28b5f0ae09c57b40	8fe78dd5d20295b7
-python	1a4f7dbcfdaecbed	e51be873f7be69ef
+python	1a4f7dbcfdaecbed	f5f9b52277ac3aed
 python	af46d1b952b12ced	8378554db69d3aaf
 python	bf4ba5ad694f5907	1fe76fbbf92b4a30
 python	60b04d5034a2745e	298c7a1fb6f8a77b
@@ -1790,7 +1790,7 @@ rust	8410d0b20e72fe01	bf2e4f0e76a136db
 rust	1b8c5c524d6ab428	2e74f0e22d62c410
 rust	9f4b5c07bafde331	8101721ad3e53e52
 rust	5ecb3aa43f4db4eb	b273b43dab718adf
-rust	3748061bffe11b0a	93dc9bd00d81c7dc
+rust	3748061bffe11b0a	eb8180f470060ce3
 rust	af0ff23976ad9fd9	19fce8c85faa5194
 rust	c1e6b2c18580a476	c22a020b2f8ca2cb
 rust	a6705113c982758b	c40c14159afbcfc9
@@ -2341,7 +2341,7 @@ rust	e51ebedb6f18a227	b3794e6edb5e7c66
 rust	f7d98417ec4b890b	2595810e90c699e4
 rust	10b0f4d2fc102dd2	2922049665b3cce3
 rust	af63a24c860189fe	6221ff335eebb33e
-rust	43a5a4ba9294e46a	1c6f1450e5fde0d9
+rust	43a5a4ba9294e46a	3c58390a7c0b23ac
 rust	af63ad4c86019caf	d9ad1d67c705ecfb
 rust	e7f4772428c240e8	ba219c239646f51d
 rust	1be1168db7944fed	0e784a6ffe962740

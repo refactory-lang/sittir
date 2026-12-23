@@ -1,9 +1,10 @@
 import type { NodeMap } from '../types.ts';
-import { AssembledList, isAuthoredCompound, storageNodeOf, type AssembledNode, type AssembledAlias } from './node-map.ts';
+import { AssembledList, isAuthoredCompound, storageNodeOf, type AssembledNode, type AssembledAlias, type AssembledNonterminal } from './node-map.ts';
 import { classifyFactoryShape, classifyFromEmission } from './shared.ts';
-import { coOptionalBranchOfNode, exclusiveArmsOfNode, constructorTargetKind, listSpreadTarget } from './factories.ts';
+import { coOptionalBranchOfNode, exclusiveArmsOfNode, constructorTargetKind, formArgumentsOf, listSpreadTarget } from './factories.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
-import { emittedElementsSeats, flattenSeatsOf, tupleSeatOf, type FlattenSeat, type FlattenedSeat, type SubFactory } from './sub-factories.ts';
+import { emittedElementsSeats, flattenSeatsOf, tokenFormOf, tupleSeatOf, type FlattenSeat, type FlattenedSeat, type SubFactory } from './sub-factories.ts';
+import { declaredFormsOf, defaultSoleSlotOf, type BuilderForm } from './refine-forms.ts';
 import { armRoutesOf, type AliasWire, type FlattenedVariantParent } from './ir-surface.ts';
 
 export type CoerceEmitted = (node: AssembledNode) => boolean;
@@ -18,6 +19,8 @@ export interface PolymorphWireSet {
 	readonly tuples?: readonly FlattenSeat[];
 	readonly forwarded?: ForwardedSeats;
 	readonly branched?: true;
+	readonly forms?: readonly BuilderForm[];
+	readonly defaultSlot?: AssembledNonterminal;
 }
 
 export interface ForwardedSeats {
@@ -90,12 +93,18 @@ export function collectPolymorphWires(nodeMap: NodeMap, options: { silent?: bool
 		const branched = coOptionalBranchOfNode(node) !== undefined || exclusiveArmsOfNode(node) !== undefined;
 		const claimed = new Set(subs.map((sub) => sub.slot));
 		const tuples = classifyFactoryShape(node, nodeMap) === 'forwarded' ? [] : tupleSeatOf(node, nodeMap).filter((e) => isEmitted(e.group.kind) && !claimed.has(e.slot));
+		const forms = declaredFormsOf(node, nodeMap);
+		const defaultSlot = defaultSoleSlotOf(node, nodeMap);
 		visiting.add(node.kind);
+		for (const form of [...forms, ...subs.flatMap((sub) => tokenFormOf(node, sub, nodeMap) ?? [])]) {
+			const given = formArgumentsOf(node, form.residual, nodeMap, kindEntries);
+			if (given.shape === 'forwarded') visit(given.target);
+		}
 		for (const s of [...flattens, ...elements, ...tuples, ...(forwarded?.elements ?? [])]) visit(s.group);
 		if (forwarded !== undefined) visit(forwarded.list);
 		for (const alias of aliases) visit(alias.child);
 		visiting.delete(node.kind);
-		if (subs.length > 0 || aliases.length > 0 || flattens.length > 0 || elements.length > 0 || tuples.length > 0 || forwarded !== undefined || branched) {
+		if (subs.length > 0 || aliases.length > 0 || flattens.length > 0 || elements.length > 0 || tuples.length > 0 || forwarded !== undefined || branched || forms.length > 0) {
 			order.push(node.kind);
 			byKind.set(node.kind, {
 				parentKey,
@@ -106,7 +115,9 @@ export function collectPolymorphWires(nodeMap: NodeMap, options: { silent?: bool
 				...(elements.length > 0 ? { elements } : {}),
 				...(tuples.length > 0 ? { tuples } : {}),
 				...(forwarded === undefined ? {} : { forwarded }),
-				...(branched ? { branched: true as const } : {})
+				...(branched ? { branched: true as const } : {}),
+				...(forms.length > 0 ? { forms } : {}),
+				...(defaultSlot === undefined ? {} : { defaultSlot })
 			});
 		}
 		seen.add(node.kind);

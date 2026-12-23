@@ -491,6 +491,18 @@ Whether a value is a node of one kind id, a coordinate of that kind included (`i
 
 Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. An object that fails it is the child's config, and the child's own admission checks it.
 
+### `packages/common/src/utils.ts::isFormConfig`
+
+Whether what a form that leaves one slot was given is the config holding that slot, and not the slot's value. It is the test a kind with one slot applies (`isWrapperConfig`), with one case more: a config tagged with the form's own kind that also gives a slot the form sets is a whole node of that kind, so it is the value (`bang({ $type: PrefixUnaryExpression, operator: '-', expression: 'x' })` builds `! - x`). An untagged one is still read as the config, so the structure check can refuse the slot by name.
+
+### `packages/common/src/utils.ts::formConfig`
+
+The config a form was given, after the engine's check has seen it: a slot the form sets is refused as a key the kind does not declare there, under `'runtime'` only. The key list is built only when an engine checks. Returns the config itself.
+
+### `packages/common/src/utils.ts::formArgument`
+
+The value a form whose one slot holds one kind was given: a node of that kind, or nothing, as it is; anything else is that kind's own arguments, so its builder is called with them. A form that takes a config there has told it apart first (`isFormConfig`).
+
 ### `packages/common/src/utils.ts::configFieldOr`
 
 The value of the key `key` when the input is a config object (not a node, not an array) that carries it, else `orElse()`. An empty object is a config too, one that leaves the slot out (`undefined`), never the slot's content: `build.parameters({})` is `build.parameters()`. The fallback is a thunk so it runs only when no config was given, which keeps a bare-input refusal from firing for a config. It takes and returns `unknown` for the reason `isNodeOfKind` never narrows: the `in` and `!isNode` narrowing it replaces relates the members of a `.Bound`-bearing union. A coordinate is a node value, never a config (`isNodeValue`).
@@ -1103,6 +1115,10 @@ The unit a cell naming a chunk-0 address holds: the address's word is the unit's
 ### `packages/common/src/source-stamp.ts::sourceOf`
 
 The one read of a node's provenance, public through `@sittir/common`: the stamp the node holds, or `undefined` for anything that is no node. It answers for every node sittir hands out, read, built or rebuilt, and for a spread copy of one, because it reads the stamp member itself rather than a member set per object. `isNode`, `verifyStructure` and `carrySourceStamp` read the stamp through it. It is distinct from `placeOf`, which says where in its source text a node sits.
+
+### `packages/common/src/record-view.ts::engineSlotsOf`
+
+The query slot rows of each kind, from the slot table of the engine that parsed a node; none for a node with no tree.
 
 ### `packages/common/src/record-view.ts::recordSlot`
 
@@ -2295,10 +2311,6 @@ One stored value as an accessor returns it: a coordinate read `depth` levels dow
 
 Whether a parsed node is an error or holds one: its own kind is the error kind, a side of its trivia holds an error node, or the parse recorded a missing node at its span.
 
-### `packages/common/src/portable/project-values.ts::erredIn`
-
-Whether any of the nodes a read touched, lists flattened, is erred. A read that touched one keeps the node it was reading as an error, as the interpreting read does for the nodes it accessed.
-
 ### `packages/common/src/portable/project-values.ts::kept`
 
 A node a read leaves as the node, with the reason it did, told to the carried callback when the caller gave one.
@@ -2343,9 +2355,21 @@ A seated value spelled item by item. An erred node is left as it is, so the read
 
 A structure with the holes of a flag's template filled from the text a slot holds, matched against the template's pattern; text that spells no such flag throws.
 
+### `packages/common/src/portable/project-values.ts::withRead`
+
+Runs one `project` call with its own record of handed-on nodes, and restores the caller's after, so a `project` made from a carry callback leaves the outer read's record as it was. `project` answers for the node it is given as an owner would: a node erred by itself is kept, a wrapper too, and otherwise the result is `settled`.
+
+### `packages/common/src/portable/project-values.ts::handed`
+
+Records a node handed to a reader, by kind id and span, and returns it: the reader that takes it answers for its parse errors. `kept` records the node it keeps. A wrapper kind (one with no arm of its own) is never recorded, since its owner opens it, so its owner looks through it.
+
+### `packages/common/src/portable/project-values.ts::settled`
+
+The result of reading a node, or the node itself, kept with reason `error`, when its parse has errors and it used one up: walking its stored slots, stopping at the nodes `handed` recorded, finds an erred node. This is the one place the reader looks for an error in what a node consumed without keeping: a list node replaced by its items, a wrapper, a modifier list, a decorator's holder, the trivia on any of them. `readThrough` names, for each kind, the slots an arm reads inside (a preset's or a flag's child step); a slot of it holding one value is checked even when that value was also handed on, since its contents went into `$flags` or the path, and keeping the value alone would build them twice. A parse with no errors is not walked.
+
 ### `packages/common/src/portable/project-values.ts::withHeld`
 
-A structure with the slots a container holds for its element added: each held list read item by item, the positions a placed fact took left out.
+A structure with the slots a container holds for its element added: each value in the shape it was held in, a list read item by item with the positions a placed fact took left out, a single value read as itself.
 
 ### `packages/common/src/portable/project-values.ts::ReadOnlyToken`
 
@@ -2358,14 +2382,6 @@ Why a node cannot be read at all: it, or a token it holds, carries verbatim text
 ### `packages/common/src/portable/project-values.ts::closerTexts`
 
 The texts of the content tokens among a node's items, in order, as spelled by each token kind's content facet; empty text is left out and a token with no readable facet gives `undefined`.
-
-### `packages/common/src/portable/project-values.ts::markErred`
-
-Records that a read touched an erred node, and returns the value it was given. The flag lives until `takeErred` reads it, which an arm does right after its route reads and before it reads any child.
-
-### `packages/common/src/portable/project-values.ts::takeErred`
-
-Whether a node was marked erred since the last take; the flag is cleared.
 
 ### `packages/common/src/portable/project-values.ts::lostIn`
 

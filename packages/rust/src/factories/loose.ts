@@ -4,6 +4,7 @@ import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
 import type { EmptyForm, Seat, ShadowedTextsAt } from '@sittir/types';
+import { TSKindId } from '../types.js';
 import type * as T from '../types.js';
 
 export {
@@ -443,6 +444,11 @@ export const macroDefinitionBrace$seated: Seat<
 	T.MacroDefinitionBrace.LooseArgs,
 	ReturnType<typeof C.coerceToMacroDefinitionBrace>
 > = K.macroDefinitionBrace$macroRules(C.coerceToMacroDefinitionBrace, C.coerceToMacroRules);
+
+export const rangePatternUpperBounded$seated: Seat<
+	T.RangePatternUpperBounded.LooseArgs,
+	ReturnType<typeof C.coerceToRangePatternUpperBounded>
+> = K.rangePatternUpperBounded$$default(C.coerceToRangePatternUpperBounded, TSKindId.RangePatternUpperBounded, {});
 
 export const parametersElementsReceiverGroup$seated: Seat<
 	T.ParametersElementsReceiverGroup.LooseArgs,

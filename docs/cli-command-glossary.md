@@ -171,6 +171,53 @@ Compare the tree-sitter parse trees of two files with the validator's AST compar
 pnpm exec tsx packages/cli/src/cli.ts tool ast-diff <a> <b> [options]
 ```
 
+### `tool compare-parsers`
+
+Parse the same files with a grammar's parser in two trees and report where the trees disagree
+
+**Arguments**
+
+- `directories…` (required) — Directories of source files
+
+**Options**
+
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
+- `--base <tree>` — Base tree: a git ref, or the path of a checkout (default: `origin/master`)
+- `--head <tree>` — Head tree: a git ref, or the path of a checkout; this checkout when omitted
+- `--ext <extensions>` — Comma-separated file extensions; the grammar's own when omitted
+- `--timeout <seconds>` — Stop parsing after this long and count the files left (default: `120`)
+- `--max-bytes <bytes>` — Skip files larger than this (default: `250000`)
+- `--every <n>` — Parse every nth file (default: `1`)
+- `--limit <rows>` — Rows shown per section (default: `40`)
+- `--json <path>` — Also write the whole comparison as JSON
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool compare-parsers <directories> [options]
+```
+
+### `tool compare-public-names`
+
+List the public names that differ between two checkouts: kinds, builders with their forms, guards and accessors per kind
+
+**Arguments**
+
+- `grammars…` (optional) — Grammars to compare; the stable grammars when omitted
+
+**Options**
+
+- `--base <checkout>` — Path of the base checkout
+- `--head <checkout>` — Path of the head checkout; this one when omitted
+- `--limit <names>` — Names shown per row (default: `14`)
+- `--json <path>` — Also write the whole comparison as JSON
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool compare-public-names [grammars] [options]
+```
+
 ### `tool bootstrap-grammar`
 
 Scaffold a new grammar package from an upstream tree-sitter grammar (its native crate is scaffolded by the first gen --all)

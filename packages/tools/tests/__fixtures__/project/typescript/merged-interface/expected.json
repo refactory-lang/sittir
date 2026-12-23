@@ -1,0 +1,18 @@
+{
+	"roots": [
+		{
+			"label": "first",
+			"file": "model.ts",
+			"sites": [
+				{ "label": "Model, declared first", "text": "Model", "at": [10, 15], "declares": "Model" }
+			]
+		},
+		{
+			"label": "second",
+			"file": "model.ts",
+			"sites": [
+				{ "label": "Model, declared again", "text": "Model", "at": [10, 15], "declares": "Model" }
+			]
+		}
+	]
+}

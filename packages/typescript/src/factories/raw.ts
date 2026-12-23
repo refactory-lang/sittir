@@ -63,8 +63,6 @@ export const buildOptionalChain = O.buildOptionalChain;
 export const buildNewExpression = dispatched(() => backend().buildNewExpression);
 export const buildAwaitExpression = dispatched(() => backend().buildAwaitExpression);
 export const buildMemberExpression = dispatched(() => backend().buildMemberExpression);
-export const buildMemberExpressionDot = dispatched(() => backend().buildMemberExpressionDot);
-export const buildMemberExpressionOptional = dispatched(() => backend().buildMemberExpressionOptional);
 export const buildSubscriptExpression = dispatched(() => backend().buildSubscriptExpression);
 export const buildLhsExpression = dispatched(() => backend().buildLhsExpression);
 export const buildAssignmentExpression = dispatched(() => backend().buildAssignmentExpression);
@@ -163,8 +161,6 @@ export const buildFlowMaybeType = dispatched(() => backend().buildFlowMaybeType)
 export const buildParenthesizedType = dispatched(() => backend().buildParenthesizedType);
 export const buildTypeArguments = dispatched(() => backend().buildTypeArguments);
 export const buildObjectType = dispatched(() => backend().buildObjectType);
-export const buildObjectTypeCurly = dispatched(() => backend().buildObjectTypeCurly);
-export const buildObjectTypeFlow = dispatched(() => backend().buildObjectTypeFlow);
 export const buildCallSignature = dispatched(() => backend().buildCallSignature);
 export const buildPropertySignature = dispatched(() => backend().buildPropertySignature);
 export const buildTypeParameters = dispatched(() => backend().buildTypeParameters);
@@ -299,8 +295,6 @@ export const buildTernaryQmark = dispatched(() => backend().buildTernaryQmark);
 export const buildErrorRecovery = dispatched(() => backend().buildErrorRecovery);
 export const buildQualifiedIdentifier = dispatched(() => backend().buildQualifiedIdentifier);
 export const buildInterfaceBody = dispatched(() => backend().buildInterfaceBody);
-export const buildInterfaceBodyCurly = dispatched(() => backend().buildInterfaceBodyCurly);
-export const buildInterfaceBodyFlow = dispatched(() => backend().buildInterfaceBodyFlow);
 export const buildThisType = O.buildThisType;
 
 export const _factoryMap = {
