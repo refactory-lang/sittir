@@ -1,9 +1,11 @@
 import type { KindRefInput } from './guards.ts';
 import type { PropertySignature, TypeExpression } from './type-expression.ts';
+import type { ValueExpression } from './value-expression.ts';
 
 export interface ImportSpecifierInput {
 	readonly name: string;
 	readonly local?: string;
+	readonly typeOnly?: boolean;
 }
 
 export interface ImportItem {
@@ -18,6 +20,7 @@ export interface NamespaceImportItem {
 	readonly kind: 'namespaceImport';
 	readonly source: string;
 	readonly name: string;
+	readonly typeOnly: boolean;
 }
 
 export interface ExportStarItem {
@@ -28,6 +31,31 @@ export interface ExportStarItem {
 export interface TypeParameter {
 	readonly name: string;
 	readonly constraint?: TypeExpression;
+	readonly const?: boolean;
+	readonly default?: TypeExpression;
+}
+
+export interface SignatureParameter {
+	readonly name: string;
+	readonly type: TypeExpression;
+	readonly optional?: boolean;
+	readonly rest?: boolean;
+}
+
+export interface SignatureInput {
+	readonly typeParameters?: readonly TypeParameter[];
+	readonly parameters: readonly SignatureParameter[];
+	readonly returnType: TypeExpression;
+}
+
+export interface FunctionItem {
+	readonly kind: 'function';
+	readonly name: string;
+	readonly writer: string;
+	readonly overloads: readonly SignatureInput[];
+	readonly implementation: SignatureInput;
+	readonly body: readonly string[];
+	readonly comment?: readonly string[];
 }
 
 export interface TypeAliasItem {
@@ -44,6 +72,7 @@ export interface InterfaceItem {
 	readonly kind: 'interface';
 	readonly name: string;
 	readonly exported: boolean;
+	readonly typeParameters?: readonly TypeParameter[];
 	readonly extends?: readonly TypeExpression[];
 	readonly members: readonly PropertySignature[];
 	readonly verbatimMembers?: readonly string[];
@@ -95,9 +124,50 @@ export interface KindNameReaderItem {
 	readonly comment?: readonly string[];
 }
 
-export type ModuleImport = ImportItem | NamespaceImportItem | ExportStarItem;
+export interface ExportTypesItem {
+	readonly kind: 'exportTypes';
+	readonly names: readonly [string, ...string[]];
+}
 
-export type TypesItem = ModuleImport | TypeAliasItem | InterfaceItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem;
+export interface ExportFromItem {
+	readonly kind: 'exportFrom';
+	readonly source: string;
+	readonly specifiers: readonly [ImportSpecifierInput, ...ImportSpecifierInput[]];
+}
+
+export type ModuleImport = ImportItem | NamespaceImportItem | ExportStarItem | ExportTypesItem | ExportFromItem;
+
+export interface ConstantItem {
+	readonly kind: 'constant';
+	readonly name: string;
+	readonly exported: boolean;
+	readonly type: TypeExpression;
+	readonly value: ValueExpression;
+	readonly comment?: readonly string[];
+}
+
+export interface BuilderNamespaceDecl {
+	readonly name: string;
+	readonly type: TypeExpression;
+	readonly value: ValueExpression;
+}
+
+export interface BuilderNamespaceItem {
+	readonly kind: 'builderNamespace';
+	readonly name: string;
+	readonly interface: string;
+	readonly decls: readonly BuilderNamespaceDecl[];
+	readonly returns: ValueExpression;
+	readonly comment?: readonly string[];
+}
+
+export interface TextBlockItem {
+	readonly kind: 'text';
+	readonly site: string;
+	readonly text: string;
+}
+
+export type TypesItem = ModuleImport | TextBlockItem | TypeAliasItem | InterfaceItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem | BuilderNamespaceItem | ConstantItem | FunctionItem;
 
 export interface TypesEmitInput {
 	readonly items: readonly TypesItem[];

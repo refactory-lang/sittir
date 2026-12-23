@@ -22,7 +22,7 @@ describe.each(stableGrammars())('%s grammar internals', (grammar) => {
 			intercept: [
 				{
 					parse(call, next) {
-						calls.push(`parse:${call.source}`);
+						calls.push(`parse:${call.source()}`);
 						return next();
 					},
 					render(_call, next) {

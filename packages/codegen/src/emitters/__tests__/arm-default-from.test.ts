@@ -95,8 +95,8 @@ describe('arm.default reaches the emitted resolver as a hoist target', () => {
 		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(true, kindEntries))});
 
 		const set = src.split('\n').find((l) => l.includes('_STRING_CAPABLE_BRANCHES')) ?? '';
-		expect(set).toContain('"_impl_positive"');
-		expect(set).toContain('"_impl_negative"');
+		expect(set).toContain("'_impl_positive'");
+		expect(set).toContain("'_impl_negative'");
 	});
 
 	it('hoists a bare, kindless value into the default inline — no shared arm-picking helper exists', () => {

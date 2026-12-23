@@ -26,6 +26,7 @@ import { emitTypes } from '../types.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
 import { emitAll } from '../emit.ts';
+import { printTypesInput } from '../types.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
 
 // ---------------------------------------------------------------------------
@@ -419,8 +420,8 @@ const CURLY_AND_FLOW: RefineForm[] = [
 ];
 
 const PRESETS = [
-	"const ifaceBody$curly: Overlay.Routes<Builders>['ifaceBody$curly'] = K.ifaceBody$curly($at('buildIfaceBody'), TSKindId.IfaceBody, { opening: TSKindId.Lbrace, closing: TSKindId.Rbrace });",
-	"const ifaceBody$flow: Overlay.Routes<Builders>['ifaceBody$flow'] = K.ifaceBody$flow($at('buildIfaceBody'), TSKindId.IfaceBody, { opening: TSKindId.LbracePipe, closing: TSKindId.PipeRbrace });"
+	"const ifaceBody$curly: Overlay.Routes<Builders>[\"ifaceBody$curly\"] = K.ifaceBody$curly($at('buildIfaceBody'), TSKindId.IfaceBody, { opening: TSKindId.Lbrace, closing: TSKindId.Rbrace });",
+	"const ifaceBody$flow: Overlay.Routes<Builders>[\"ifaceBody$flow\"] = K.ifaceBody$flow($at('buildIfaceBody'), TSKindId.IfaceBody, { opening: TSKindId.LbracePipe, closing: TSKindId.PipeRbrace });"
 ];
 
 describe('builder namespace — a refined kind carries its forms', () => {
@@ -433,10 +434,10 @@ describe('builder namespace — a refined kind carries its forms', () => {
 	it("mounts each form on the kind's entry", () => {
 		const { wiring } = runPipeline(CURLY_AND_FLOW);
 		expect(wiring).toContain(
-			"const ifaceBody: Overlay.Routes<Builders>['ifaceBody'] = Object.freeze(Object.assign(delegate($at('buildIfaceBody')), { curly: ifaceBody$curly, flow: ifaceBody$flow } as const));"
+			"const ifaceBody: Overlay.Routes<Builders>[\"ifaceBody\"] = Object.freeze(Object.assign(delegate($at('buildIfaceBody')), { curly: ifaceBody$curly, flow: ifaceBody$flow } as const));"
 		);
 		expect(wiring).toContain(
-			"readonly ifaceBody: Builders['buildIfaceBody'] & { readonly curly: Overlay.Routes<Builders>['ifaceBody$curly']; readonly flow: Overlay.Routes<Builders>['ifaceBody$flow'] };"
+			"readonly ifaceBody: Builders[\"buildIfaceBody\"] & { readonly curly: Overlay.Routes<Builders>[\"ifaceBody$curly\"]; readonly flow: Overlay.Routes<Builders>[\"ifaceBody$flow\"] };"
 		);
 		expect(wiring).toContain('ifaceBody: ifaceBody');
 	});
@@ -451,8 +452,8 @@ describe('builder namespace — a refined kind carries its forms', () => {
 		const nodeMap = assemble(AssembleCtx.from(normalized));
 		stampConfigFacts(nodeMap.nodes.values());
 		deriveSurface({ nodeMap: nodeMap, generatedIdTables: normalized.generatedIdTables });
-		const { builderNamespaceFiles } = emitAll({ generatedIdTables: normalized.generatedIdTables, grammar: 'synth', nodeMap, joins: NO_JOINS });
-		const files = Object.values(builderNamespaceFiles).join('\n');
+		const { overlayModules } = emitAll({ generatedIdTables: normalized.generatedIdTables, grammar: 'synth', nodeMap, joins: NO_JOINS });
+		const files = Object.values(overlayModules).map(printTypesInput).join('\n');
 		for (const preset of PRESETS) expect(files).toContain(preset);
 	}, 60_000);
 });

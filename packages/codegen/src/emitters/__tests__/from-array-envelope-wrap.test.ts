@@ -68,7 +68,7 @@ describe('_wrapArray builds a nested list envelope from an array (rule 4)', () =
 
 	it('marks the envelope direct', () => {
 		expect(emitted).toContain('const _wrapDirectKinds: ReadonlySet<string> = new Set([');
-		expect(emitted).toContain('"type_arguments",');
+		expect(emitted).toContain("['type_arguments']");
 	});
 
 	it("reads the array with the envelope's own coercer, never collapsing it to one element", () => {

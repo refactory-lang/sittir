@@ -4,7 +4,6 @@ import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
 import type { EmptyForm, Seat, ShadowedTextsAt } from '@sittir/types';
 import type * as T from '../types.js';
-
 export {
 	coerceToCompilationUnit as buildCompilationUnit,
 	coerceToGlobalStatement as buildGlobalStatement,
@@ -300,7 +299,6 @@ export {
 	coerceToDedent as buildDedent,
 	coerceToElementBindingExpression as buildElementBindingExpression
 } from './coerce.js';
-
 export const forStatement$seated: Seat<
 	T.ForStatement.LooseArgs,
 	ReturnType<typeof C.coerceToForStatement>
