@@ -454,16 +454,19 @@ impl<L: SlotItems> Render for ListView<'_, L> {
                     w.restore_seam(blank);
                 }
             }
+            if no_gap {
+                w.leaf_edges(LayoutKinds::TIGHT, LayoutKinds::ALL);
+            }
             w.join_arm(self.join);
             match self.units {
                 Some((slot, units)) => units.frame_unit(slot, item_index(i)?, w, &mut |w| item.write_slot("", "", w))?,
                 None => item.write_slot("", "", w)?,
             }
-            if no_gap {
-                w.leaf_edges(LayoutKinds::TIGHT, LayoutKinds::ALL);
-            }
         }
         w.take_blank_seam();
+        if no_gap {
+            w.seam(LayoutKinds::TIGHT);
+        }
         match self.trailing {
             Trailing::Always => {
                 self.before.write(w);

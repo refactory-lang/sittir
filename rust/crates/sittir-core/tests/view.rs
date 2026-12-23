@@ -10,7 +10,7 @@ use sittir_core::render::{render_to_string, Render, RenderResult, RenderSink, Wh
 use sittir_core::options::{ResolvedOptions, SiteSpec};
 use sittir_core::spacing::{SpacingWriter, WordMatcher};
 use sittir_core::output::{GapFacts, ListPlace, Output};
-use sittir_core::view::{ListView, SeparatorSpacing, View, NO_ITEMS};
+use sittir_core::view::{ListView, SeparatorSpacing, SlotItems, View, NO_ITEMS};
 use sittir_core::SlotValue;
 
 const TIGHT: KindId = KindId(1);
@@ -206,28 +206,46 @@ fn both_flanks_are_independent() {
     assert_eq!(rt(&list(&items, TIGHT, ",", SPACE, true, true)), ", a,");
 }
 
-/// A list between two quotes, on an indented line of its own.
-struct Quoted<'a>(ListView<'a, &'a [SlotValue<Word>]>);
-impl Render for Quoted<'_> {
+/// A list between two quotes on an indented line of its own, the first quote
+/// followed by `opening`, which its template requires.
+struct Quoted<'a, L: SlotItems>(LayoutKinds, ListView<'a, L>);
+impl<L: SlotItems> Render for Quoted<'_, L> {
     fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
         w.text("{")?;
         w.indent();
         w.seam(LayoutKinds::NEWLINE);
         w.text("\"")?;
-        self.0.render(w)?;
+        w.seam(self.0);
+        self.1.render(w)?;
         w.text("\"")?;
         w.dedent(LayoutKinds::NEWLINE);
         w.text("}")
     }
 }
 
+/// A line continuation, its backslash and its line break written apart.
+struct Continuation;
+impl Render for Continuation {
+    fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
+        w.text("\\")?;
+        w.text("\n")
+    }
+}
+
 #[test]
 fn items_with_no_gap_between_them_keep_their_line_breaks_as_content() {
     let none = SeparatorSpacing { stamped: None, site: None };
-    let quoted = |items: &[SlotValue<Word>], after: SeparatorSpacing| rt(&Quoted(ListView { before: none, after, ..list(items, TIGHT, "", TIGHT, false, false) }));
-    assert_eq!(quoted(&[node("a\n"), node("b")], none), "{\n    \"a\nb\"\n}");
-    assert_eq!(quoted(&[node("\n"), node("b\n")], none), "{\n    \"\nb\n\"\n}", "an item that is only a line break, and one before the closing quote");
-    assert_eq!(quoted(&[node("a\n"), node("b")], stamped(NEWLINE)), "{\n    \"a\n    b\"\n}", "with a gap of its own, the next item starts an indented line");
+    let quoted = |opening: LayoutKinds, items: &[SlotValue<Word>], after: SeparatorSpacing| {
+        rt(&Quoted(opening, ListView { before: none, after, ..list(items, TIGHT, "", TIGHT, false, false) }))
+    };
+    let tight = LayoutKinds::TIGHT;
+    assert_eq!(quoted(tight, &[node("a\n"), node("b")], none), "{\n    \"a\nb\"\n}");
+    assert_eq!(quoted(tight, &[node("\n"), node("b\n")], none), "{\n    \"\nb\n\"\n}", "an item that is only a line break, and one before the closing quote");
+    assert_eq!(quoted(LayoutKinds::NEWLINE, &[node("a"), node("b")], none), "{\n    \"\nab\"\n}", "a line break the opening quote requires");
+    assert_eq!(quoted(tight, &[node("a\n"), node("b")], stamped(NEWLINE)), "{\n    \"a\n    b\"\n}", "with a gap of its own, the next item starts an indented line");
+    let continued: [SlotValue<Continuation>; 2] = [SlotValue::Node(Continuation), SlotValue::Node(Continuation)];
+    let list = ListView { template: "{}", before: none, token: "", after: none, trailing: sittir_core::view::Trailing::No, ..spelled_list(&continued) };
+    assert_eq!(rt(&Quoted(tight, list)), "{\n    \"\\\n\\\n\"\n}", "items that write their line break apart");
 }
 
 #[test]

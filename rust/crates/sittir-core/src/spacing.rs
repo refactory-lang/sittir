@@ -885,14 +885,16 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// dedent between the newline and a closing delimiter puts the delimiter
     /// at the outer depth and blank lines carry no trailing spaces. While a
     /// trailing run defers, the indentation is written into the run as text,
-    /// which the writer writes later (`write_deferred`). Text that takes no
-    /// layout before it (`leaf_edges`) pays none: the newline before it is
-    /// content, a string's for example.
+    /// which the writer writes later (`write_deferred`). A template's tight
+    /// gap takes no indentation, and neither does text that takes no layout
+    /// before it (`leaf_edges`): the newline before it is content, as in a
+    /// string over several lines.
     fn pay_indent(&mut self, first: char) {
         if first == '\n' {
             return;
         }
-        if !std::mem::take(&mut self.indent_pending) || self.leaf_lexed {
+        let refused = self.leaf_lexed || self.flushed_template == Some(LayoutKinds::TIGHT);
+        if !std::mem::take(&mut self.indent_pending) || refused {
             return;
         }
         self.line_depth = self.levels();
@@ -2822,26 +2824,50 @@ mod sink_tests {
         );
     }
 
+    /// What an indented `a` that ends in a line break, then `gap`, then `b`
+    /// write.
+    fn after_a_line_break(gap: impl Fn(&mut dyn crate::render::RenderSink)) -> String {
+        run(|w| {
+            w.text("{").unwrap();
+            w.indent();
+            w.seam(crate::layout_kinds::LayoutKinds::NEWLINE);
+            w.text("a\n").unwrap();
+            gap(w);
+            w.text("b").unwrap();
+            w.dedent(crate::layout_kinds::LayoutKinds::NEWLINE);
+            w.text("}").unwrap();
+        })
+    }
+
     #[test]
-    fn a_leaf_that_takes_no_layout_before_it_is_never_indented() {
+    fn a_tight_gap_takes_no_indentation() {
         use crate::layout_kinds::LayoutKinds as K;
-        let after_a_line_break = |leading: Option<K>| {
-            run(|w| {
-                w.text("{").unwrap();
-                w.indent();
+        assert_eq!(after_a_line_break(|_| {}), "{\n  a\n  b\n}");
+        assert_eq!(after_a_line_break(|w| w.seam(K::TIGHT)), "{\n  a\nb\n}");
+        assert_eq!(
+            after_a_line_break(|w| {
+                w.seam(K::TIGHT);
                 w.seam(K::NEWLINE);
-                w.text("a\n").unwrap();
-                if let Some(leading) = leading {
-                    w.leaf_edges(leading, K::ALL);
-                }
-                w.text("b").unwrap();
-                w.dedent(K::NEWLINE);
-                w.text("}").unwrap();
-            })
-        };
-        assert_eq!(after_a_line_break(None), "{\n  a\n  b\n}");
-        assert_eq!(after_a_line_break(Some(K::ALL)), "{\n  a\n  b\n}");
-        assert_eq!(after_a_line_break(Some(K::TIGHT)), "{\n  a\nb\n}");
+            }),
+            "{\n  a\n  b\n}",
+            "a line break asked for in the same gap wins"
+        );
+    }
+
+    #[test]
+    fn text_that_takes_no_layout_before_it_is_never_indented() {
+        use crate::layout_kinds::LayoutKinds as K;
+        assert_eq!(after_a_line_break(|w| w.leaf_edges(K::ALL, K::ALL)), "{\n  a\n  b\n}");
+        assert_eq!(after_a_line_break(|w| w.leaf_edges(K::TIGHT, K::ALL)), "{\n  a\nb\n}");
+        assert_eq!(
+            after_a_line_break(|w| {
+                w.text("c").unwrap();
+                w.seam(K::NEWLINE);
+                w.leaf_edges(K::TIGHT, K::ALL);
+            }),
+            "{\n  a\n  c\nb\n}",
+            "nor after a line break its template requires"
+        );
     }
 
     #[test]
