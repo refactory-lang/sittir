@@ -506,7 +506,7 @@ pub struct Walk {
     pub entries: Vec<NodeIndex>,
     /// Where each token and entry ends whose text goes on after the line
     /// break it ends in (`Kid::breaks_inside_text`), in source order.
-    pub broken: Vec<u32>,
+    pub(crate) broken: Vec<u32>,
     /// The bounds the walk folded into the nodes it was inside (`Bounds`):
     /// one for each token it pushed inside a node and one for each node it
     /// left inside another.
