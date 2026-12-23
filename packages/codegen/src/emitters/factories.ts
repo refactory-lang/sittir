@@ -50,7 +50,7 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { arrayTypeOf, optionsTypeOf, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMaximum, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
+import { arrayTypeOf, optionsTypeOf, DELIMITER_IMPORT, LIST_ROW_TYPES, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMaximum, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
@@ -1930,6 +1930,10 @@ export function heldArgumentsType(slot: AssembledNonterminal, kind: AssembledNod
 			held === kind ? qualifiedIdentifier(`T.${kind.typeName}`, row) : verbatimType(builtTypeSurfaceOf(held, nodeMap, kindEntries)![row === 'BuildArgs' ? 'buildArgs' : 'looseArgs'])
 		)
 	);
+}
+
+export function heldNodeCast(slot: AssembledNonterminal, kind: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	return foldPositionsOf(slot.values, foldNarrowingsOf(nodeMap, kindEntries), nodeMap).has(kind) ? ` as unknown as ${admitNodes(fieldElementType(slot, nodeMap, kindEntries))}` : '';
 }
 
 export const heldArgumentsText = (...args: Parameters<typeof heldArgumentsType>): string => printTypeExpression(heldArgumentsType(...args));
@@ -4202,4 +4206,4 @@ function objectLeafViewOf(typeName: string): string {
 const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
 
-const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', 'ListItems', 'ListOptions', 'NonEmptyArgs', 'TwoOrMoreArgs', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'WidenSlots', 'RefusedWordsAt'];
+const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'WidenSlots', 'RefusedWordsAt'];

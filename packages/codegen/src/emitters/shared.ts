@@ -399,6 +399,8 @@ export function finalSeatOf(slot: AssembledNonterminal): { readonly rest: Assemb
 	return { rest: slot.with({ values: slot.values.filter((v) => v.final !== true) }), last: slot.with({ values: last }) };
 }
 
+export const LIST_ROW_TYPES = ['ListItems', 'ListOptions', 'NonEmptyArgs', 'TwoOrMoreArgs'] as const;
+
 export function itemsTypeOf(minimum: 0 | 1 | 2, element: string): string {
 	if (minimum === 2) return `TwoOrMoreArgs<${element}>`;
 	return minimum === 1 ? `NonEmptyArgs<${element}>` : `${parenthesizeUnion(element)}[]`;

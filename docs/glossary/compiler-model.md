@@ -5953,13 +5953,7 @@ The supertype expansion `from.ts` documents under the same name, shared so the f
 
 ### `packages/codegen/src/compiler/model/slot-kinds.ts::slotKindNames`
 
-```text
-/**
- * Extract the node kind names from a slot's `values` array.
- * Returns the name string for each NodeRef entry (resolved or unresolved).
- * Terminal values are excluded — they're not kinds.
- */
-```
+The kinds a slot stores, each once, in the order its values name them. A value that is a fixed text is no kind and gives nothing. Two values that store one kind count once: where a slot holds two copies of one list, each shown as that list, both store the list, so the slot has one kind and its builder forwards to that kind's builder (`shared.ts::forwardedTargetKind`).
 
 ### `packages/codegen/src/compiler/model/field-storage.ts::classifyValueStorage`
 
@@ -8086,6 +8080,10 @@ directly; it is not a compound child to construct.
 // Field-carrying factory (branches, groups, polymorph forms)
 // ---------------------------------------------------------------------------
 ```
+
+### `packages/codegen/src/compiler/model/factories.ts::constructorHolderOf`
+
+The kind `constructorTargetKind` reaches, with the slot that holds it. The slot is found by taking each step of the forwarding chain through what the slot before it holds (`wrapper-chain.ts::heldSlotOf`), so where a slot holds a copy of a wrapper whose list is narrowed, the holder is the copy's own slot and the list's items are read as the copy holds them.
 
 ### `packages/codegen/src/compiler/model/factories.ts::constructorTargetKind`
 

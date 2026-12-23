@@ -56,13 +56,13 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { DELIMITER_IMPORT, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, pruneUnusedImports, importLocalName, needsNonEmptyHoist, spelledReadTypeExpression } from './shared.ts';
+import { DELIMITER_IMPORT, LIST_ROW_TYPES, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, pruneUnusedImports, importLocalName, needsNonEmptyHoist, spelledReadTypeExpression } from './shared.ts';
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { chainHeldBy, heldListItems, heldSlotOf, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
 import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf } from './factories.ts';
-import { coOptionalBranchOfNode, constructorTargetKind } from '../compiler/model/factories.ts';
+import { coOptionalBranchOfNode, constructorHolderOf } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { resolveBitflagConstName } from './consts.ts';
@@ -464,10 +464,7 @@ const VOCABULARY_IMPORTS = [
 	'BoundOf',
 	'ParsedOf',
 	'Admit',
-	'ListOptions',
-	'ListItems',
-	'NonEmptyArgs',
-	'TwoOrMoreArgs',
+	...LIST_ROW_TYPES,
 	'SupertypeSurface',
 	'WithNode',
 	'BoundWithNode',
@@ -1386,15 +1383,14 @@ function wrapChildrenListHint(
 	const kind = kinds[0]!;
 	const node = nodeMap.nodes.get(kind);
 	if (node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries)) return undefined;
-	const target = nodeMap.nodes.get(constructorTargetKind(kind, nodeMap));
-	if (target === undefined) return undefined;
+	const { holder, kind: target } = constructorHolderOf(f, node, nodeMap);
 	const targetStorage = storageNodeOf(target);
 	if (!isSlotBearingCompound(targetStorage)) {
 		return undefined;
 	}
 	const targetSlot = targetStorage.slots.find((slot) => isMultiple(slot)) ?? targetStorage.slots[0];
 	if (targetSlot === undefined) return undefined;
-	const elementSlot = target === node ? heldSlotOf(f, targetSlot, nodeMap) : targetSlot;
+	const elementSlot = heldSlotOf(holder, targetSlot, nodeMap);
 	const list = slotListType(elementSlot, (slot) => fieldType(slot, nodeMap, narrowing, kindEntries), 'readonly');
 	return finalSeatOf(elementSlot) === undefined ? list : unionType([list, readonlyType(tupleType([]))]);
 }

@@ -14440,6 +14440,10 @@ The name of the type parameter a refusing parameter infers its value as: `A` for
 
 Writes one kind under a fold where a supertype copy includes it (`narrowedTypeText`). The types and factories emitters pass `types.ts::foldMemberTypeText` bound to their kind table, fold narrowings and prefix, so the supertype copy and a slot holding the copy directly write the same narrowing.
 
+### `packages/codegen/src/emitters/shared.ts::LIST_ROW_TYPES`
+
+The `@sittir/types` names a list's argument rows are written with. Every generated module that can hold such a row (the types, the factories and the loose coercers) lists them among its imports, and `pruneUnusedImports` drops the ones a grammar doesn't use.
+
 ### `packages/codegen/src/emitters/shared.ts::itemsTypeOf`
 
 The items type of a list's rest parameter for its minimum item count: `TwoOrMoreArgs<E>` for a list whose rule needs two items, `NonEmptyArgs<E>` for a never-empty list, else `E[]`. The one-array form wraps the same type in `ListItems`.
@@ -14721,6 +14725,10 @@ Every place that offers a held kind's arguments reads this one: a list setter (`
 ### `packages/codegen/src/emitters/factories.ts::heldArgumentsText`
 
 `heldArgumentsType` printed, for the rows and signatures that are written as text.
+
+### `packages/codegen/src/emitters/factories.ts::heldNodeCast`
+
+The cast a coercer puts on a node it built with the kind's own coercer before handing it to the strict builder, where the slot holds only copies that narrow the kind. The coercer's result is typed as the whole kind and the strict builder takes only the narrowed one; the coercer's declared arguments are what keep the value inside it. Empty where the slot holds the whole kind.
 
 ### `packages/codegen/src/emitters/factories.ts::kindsHeldAs`
 
