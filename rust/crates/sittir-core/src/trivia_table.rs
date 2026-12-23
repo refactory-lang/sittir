@@ -260,12 +260,13 @@ pub fn with_line_breaks<E>(side: TriviaSide, entries: impl IntoIterator<Item = (
 /// in `static /* c */ mut X` it leads it. A count slot's keyword holds no
 /// side: it passes an extra or `ERROR` before it forward, to the slot after
 /// it, and nothing backward: behind an extra or `ERROR` it stops the search
-/// as a token does.
+/// as a token does. A child its holder keeps as a fixed token, `mut` in
+/// `*mut T`, holds no side and stops the search as any token does: a render
+/// of the holder writes the token from the grammar, so nothing would read a
+/// side of it.
 ///
 /// An `ERROR` is source content: it goes only to a side every render of
-/// the tree writes, a parsed node edited in place included, and a node its
-/// holder keeps as a fixed token or a count slot's keyword holds none of
-/// its sides. After
+/// the tree writes, a parsed node edited in place included. After
 /// answers 1 to 3, it goes to the `inner` side of the node holding them
 /// where that node holds one, so a rebuild writes it where the source has
 /// it; then to the nearest holder as in 4, so a rebuild moves it past the
@@ -274,7 +275,7 @@ pub fn with_line_breaks<E>(side: TriviaSide, entries: impl IntoIterator<Item = (
 #[must_use]
 pub fn owner(before: &[Sibling], entry: Span, extra: KindId, after: &[Sibling], source: &[u8], inner: bool) -> Owner {
     let error = extra == KindId::ERROR;
-    let holds = |sibling: &Sibling| sibling.holder && !sibling.count && !(error && sibling.fixed);
+    let holds = |sibling: &Sibling| sibling.holder && !sibling.count && !sibling.fixed;
     let passed = |sibling: &Sibling| sibling.entry || (!sibling.holder && sibling.span.start == sibling.span.end);
     let beside_before = before.iter().rposition(|sibling| !passed(sibling)).filter(|&at| holds(&before[at]));
     let beside_after = after.iter().position(|sibling| !passed(sibling) && !sibling.count).filter(|&at| holds(&after[at]));
@@ -682,6 +683,19 @@ mod tests {
     }
 
     #[test]
+    fn owner_gives_an_entry_beside_a_fixed_token_to_the_nearest_holder_past_it() {
+        let fixed = |start, end| Sibling { fixed: true, ..sibling(start, end, true) };
+        let source = "*mut /* c */ T";
+        assert_eq!(owner(&[sibling(0, 1, false), fixed(1, 4)], Span { start: 5, end: 12 }, COMMENT, &[sibling(13, 14, true)], source.as_bytes(), false), Owner::Leading { at: 0 });
+        let source = "* /* c */ mut T";
+        assert_eq!(owner(&[sibling(0, 1, false)], Span { start: 2, end: 9 }, COMMENT, &[fixed(10, 13), sibling(14, 15, true)], source.as_bytes(), true), Owner::Leading { at: 1 });
+        let source = "x as /* c */ crate";
+        assert_eq!(owner(&[sibling(0, 1, true), sibling(2, 4, false)], Span { start: 5, end: 12 }, COMMENT, &[fixed(13, 18)], source.as_bytes(), false), Owner::Trailing { at: 0 });
+        let source = "& /* c */ self";
+        assert_eq!(owner(&[sibling(0, 1, false)], Span { start: 2, end: 9 }, COMMENT, &[fixed(10, 14)], source.as_bytes(), false), Owner::Inner);
+    }
+
+    #[test]
     fn owner_passes_over_an_empty_sibling_that_holds_nothing() {
         let source = "a: string // c\n  b: number";
         let (a, b) = (sibling(0, 9, true), sibling(17, 26, true));
@@ -803,12 +817,10 @@ mod tests {
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[count(4, 7), sibling(8, 9, true)], source.as_bytes(), false), Owner::Leading { at: 1 });
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 7), sibling(8, 9, true)], source.as_bytes(), true), Owner::Inner);
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 7), sibling(8, 9, true)], source.as_bytes(), false), Owner::Leading { at: 1 });
-        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), COMMENT, &[fixed(4, 7), sibling(8, 9, true)], source.as_bytes(), true), Owner::Leading { at: 0 });
         let source = "&mut @ x";
         assert_eq!(owner(&[sibling(0, 1, false), count(1, 4)], at(5, 6), KindId::ERROR, &[sibling(7, 8, true)], source.as_bytes(), true), Owner::Leading { at: 0 });
         let source = "& @ self";
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 8)], source.as_bytes(), false), Owner::Inner);
-        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), COMMENT, &[fixed(4, 8)], source.as_bytes(), false), Owner::Leading { at: 0 });
         let source = "(a, @ )";
         let before = [sibling(0, 1, false), sibling(1, 2, true), sibling(2, 3, false)];
         assert_eq!(owner(&before, at(4, 5), KindId::ERROR, &[sibling(6, 7, false)], source.as_bytes(), true), Owner::Inner);
