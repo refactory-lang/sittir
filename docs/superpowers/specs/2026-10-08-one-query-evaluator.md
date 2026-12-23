@@ -1,12 +1,14 @@
-# One QueryPlan evaluator
+# One QueryPlan contract for native selection and portable guards
 
-**Status:** Approved. It executes after the binding generator's Stage 3 lands.
-**Date:** 2026-10-08
-**Scope:** where a `QueryPlan` is evaluated. Two consumers compile plans: the query facet's `where` and the portable `is` guards.
-**Supersedes:** in the node query design (`2026-10-02-node-query-traversal-modification-api-design.md`), the §7.2 sentence "There is one native evaluator, and the JavaScript evaluator is kept only as the test oracle", and the §7.3 paragraph on Rust's `regex` crate.
+**Revision approved 2026-12-22.** The [query API](2026-10-02-node-query-traversal-modification-api-design.md) describes calls. The [native query plan](../plans/2026-12-22-native-queries.md) sequences implementation and verification after the TextRef switch. The measurements below describe the October prototypes.
+
+**Decision being replaced.** The October 8 design proposed retiring the native evaluator, returning every candidate's subject spans to JavaScript, leaving self tests internal and ruling out a native plan cache. This revision replaces those execution and migration decisions. The native walk can already reject candidates. Returning their spans requires JavaScript access to input text, defeats the [native file path](2026-11-10-native-file-io-and-format-batch-design.md), and cannot deliver a count as a single number. The October Unicode, flag and exact export decisions stand.
+
+**Trade-off.** Keep one typed predicate language and one interpretation of each operation. Rust evaluates live declarative queries. JavaScript still needs an interpreter for values already in hand, including context supplied by a caller and the generator's coverage checks. The cost of two execution sites is explicit. Every operator must pass the same conformance cases at both sites. This revises the earlier goal of a single physical evaluator.
+
 **Measurements:** `docs/superpowers/probes/2026-10-08-one-query-evaluator/` (`where-cost.mts`, and `prototype-spans.patch` for the proposal's walk). The `is` numbers come from the binding-generator prototype's `is-cost` probe. The candidates were measured again in CI, scm among them, on the probe branch `probe/one-query-evaluator` at f998e75fb (`docs/superpowers/probes/2026-10-23-one-query-evaluator/README.md` there).
 
-## What is there today
+## October baseline
 
 | | native `Plan::holds` (`sittir-core/src/query.rs`) | JavaScript `holds` (`common/src/query.ts`) |
 | --- | --- | --- |
@@ -30,61 +32,76 @@ The two sides already give different answers on the same plan:
 
   `is` avoids this only because its compiler steps through alias content to a leaf. A provider that uses a leaf's `$text` and otherwise the value's byte-span slice matches native on all 20 measured rows.
 
-## 1. The JavaScript evaluator survives
+## 1. What runs where
 
-`holds(plan, texts)` in `common/src/query.ts` is the only evaluator. The native side stops evaluating and becomes a source of spans:
+| Input | Work | What crosses into JavaScript |
+| --- | --- | --- |
+| Live slot, direct-child or descendant view | Rust reads the receiver and executes the ordered declarative prefix. | Only requested results or inputs to the first opaque callback. |
+| `where` recorder | TypeScript validates operands and lowers each recorded condition. | No candidate node, input slice or cursor. |
+| `filter`, `map`, `flatMap` or a terminal callback | JavaScript consumes survivors lazily and evaluates every subsequent step in order. | Only the native prefix's output. |
+| Direct portable `is`, caller-supplied context and coverage checks | JavaScript uses `query-holds.ts` with its existing providers. | No native call per guard. |
+| Differential tests | Run the same plan over both implementations with independently checked expected results. | Test fixtures and instrumentation only. |
 
-- **Built nodes** reach the evaluator through their accessors, as `is` does today. Nothing crosses.
-  - To evaluate natively instead, a built node would have to be encoded as a native node and sent across on every call.
-  - `is` over 2,000 built rust `binary_expression`s costs 606 ns per node in JavaScript.
-  - A native call has a fixed cost of 1.0–1.3 µs (query design §5.1) before any encoding.
-- **Parsed nodes, one at a time** (`is`, a `where` after an opaque step) also go through their accessors, without crossing.
-- **The descendant walk keeps its pushdown, without evaluating.**
-  - `descendants` takes the plan's subjects (the distinct routes it reads, plus self) in place of the plan.
-  - With each kind-matching stub it returns the byte spans of the values each subject admits: the children its routes admit, or the stub's own span for self.
-  - JavaScript slices the spans with the existing `spanSlicer`, evaluates `holds`, and hydrates only the stubs that pass.
-  - A `where` over stored items (slot views, `$children`) makes one `subjectSpans(addresses, subjects)` call per batch, in place of today's `planHolds`.
-  - Spans cost the same per value whatever the value's size, so a condition on a large slot (`body`) never copies text it does not compare.
-  - **A child step gets a nested report.** A `where` slot-flag test (`slotFlagRef`) records a `child` step: the flag's own plan, with a self kind test (`carriedBy`), evaluated on each value of the slot. The flag's plan reads the child's own slots, which a stub's report does not hold.
-    - So the walk takes the child plan's subjects with the step, and returns, per child value, a report of the stub's own shape: the child's kind, its own span, and the spans of the values each of the child plan's subjects admits.
-    - A child step inside a child plan nests the same way.
-    - JavaScript evaluates the step over the nested reports. No stub is hydrated for it.
-- **What a value's text is.** One definition, with one provider per place a node lives:
-  - a parsed value's source text: a leaf's `$text` (the read stamps it from the same slice), otherwise its span's slice;
-  - a built leaf's `$text`, or `fixedText[id]` for a kind-id item.
+A view has a source, ordered steps and a terminal or iterator. Keep `QueryPlan` as the predicate tree used by `where` and the portable read tests. The enclosing sequence carries kind sets, refinements, predicates, slices and the requested result. A terminal is never a predicate leaf. Neither a JavaScript callback nor a function's source travels in a plan.
 
-  A built structured value has no text. Codegen refuses an `is` test whose subject can hold one (`readTestOf` already refuses the other shapes it cannot test), and `where` already refuses built nodes.
-- **The accessor is stamped, not searched.** A slot subject becomes `SlotSubject = { accessor } & SlotRoutes`:
-  - codegen stamps the accessor in `readTestOf` (for the subject and every `via` step);
-  - the `where` recorder stamps it from the key it was read under;
-  - JavaScript reads `subject.accessor`, and the walk reads `fields` and `kinds`.
+### Recording and lowering
 
-  The scan over `querySlots` with `sameRoutes`, the cost driver in the refined `is` rows, goes away: the scan re-derived a compile-time fact on every call.
-- **Patterns compile once.** `holds` evaluates a compiled plan whose `match` leaves hold `RegExp` objects:
-  - built once per plan object and cached in a `WeakMap`;
-  - for the generated `is` tables, built when `portableSurface` builds the guards.
+1. Resolve the kind set from membership and the grammar's portable rows. A missing portable path yields an empty sequence. A malformed argument fails. Exact paths use membership alone. For refined paths compile the same ordered classifications, conditions, captures, target alternatives and facts as `readsAs`. Do not turn refinement into an implicit per-item `filter`. A missing required context is a diagnostic, as for a context-dependent flag. Preserve working queries until their replacement proves parity.
+2. Record each call's operands against the kinds available at that step. Retain `SlotSubject` numbers keyed by the **resolved kind**, `SelfText`, boolean presence, kind membership, delimiter and count tests, `child`, `via` and anchors. Use the generated accessor for the JavaScript provider. Never scan for a matching route. Merge identical predicates with disjoint number maps. When plans genuinely differ, dispatch by kind within the same walk. Reject an invalid shared member. Never treat it as a silent nonmatch.
+3. Lower `where('x')` and `where(c => c.$text.eq('x'))` to the same `SelfText` equality. Likewise lower a pattern and `c.$text.match(pattern)` to one text test. Require `$text()` on every possible kind. Reject token parts as implicit subjects. A keyword slot compares its presence. A nested existential evaluates its entire body on one item. Narrow an indexed subject before comparison. For `child` and `via` steps apply `first`, `last`, `only` or `rest` in slot order before the nested predicate. `only` requires one item. `rest` skips the first and may reach zero, one or many. Preserve the empty `and` and `or` constants and the scope of `not` when `via` reaches nothing.
+4. Keep each call's recorded plans with that step of the view. A reused callback records again on a new `where` call. For known kinds record at construction. If kinds are unknown, check the shape at construction and record once per kind when first encountered. Cache compiled plans by immutable content. Validate patterns and known shapes at construction and kind-dependent cases as soon as the kind is known. No silent fallback to candidate hydration.
 
-  Today every evaluation constructs a `RegExp`, and every native `planHolds` call parses its plan and compiles its regexes again.
-- **A leaf may test a value's kind.** Beside `eq` and `match`, which test a value's text, a plan has an `is` leaf, which holds where its subject holds a node of one of the leaf's kinds.
-  - The `is` guards use it where a child's kind decides a claim: a rust method is static where no parameter is a receiver.
-  - It is part of the public `QueryPlan`, so a `where` may carry it too.
-  - A value's kind is its `$type`, wherever the node lives. The walk returns each value's kind beside its span when the plan has an `is` leaf.
-  - The leaf's kinds are named apart from its subject's `kinds`, which route unfielded children.
-- **A step may be anchored.** A `via` step toward a captured child may carry an anchor, `first` or `last`, and then reaches only that value of its slot. A python docstring is the string that opens a body, so both steps toward it carry `first`.
+### Execution and stopping
 
-The dialect becomes ECMAScript with the `u` flag everywhere. Native code that must match a query pattern compiles it as ECMAScript `u` with the `regress` crate, which agrees with JavaScript on every measured pattern, the unicode cases included, at no measurable cost. Rust `regex` remains in `sittir-core` for token interiors (`read.rs`) and leaves the query path.
+Run a step on the output of its predecessor. Never commute selection across a window or an opaque step. Only a prefix with no opaque callback can run its terminal natively. For example, `filter(f).count()` counts in JavaScript and calls `f` with the original indices. `map(f => f.name())` reads only surviving definitions. A later node predicate uses the JavaScript provider on eligible values. Preserve language and read checks when a callback changes the elements.
 
-## 2. Self text and context nodes
+| Requested output after a fully declarative prefix | Native stopping rule | Payload |
+| --- | --- | --- |
+| `some()` | First survivor or exhaustion | One boolean |
+| `count()` | Exhaustion or a completed upstream window | One safe integer |
+| `find()` or `at(i)` with finite nonnegative index | First or indexed survivor, then stop | Zero or one item |
+| `at(-k)` for positive finite `k` | Exhaust upstream once, retaining the last `k` candidates at most | Zero or one result |
+| Iteration or an opaque suffix | Pull bounded batches of survivors until stopped | Requested items with their occurrence routes where applicable |
 
-- **`SelfText`** stays as `is` defines it, with the same meaning in both providers: the node's own text.
-  - The walk returns the stub's own span.
-  - A hydrated or built node uses its `$text`, or its span's slice when it is parsed and structured.
-  - `where` gains no surface for it. The subject type admits it, and nothing records it there.
-- **`is`'s context nodes** are unchanged: the caller passes them, parsed or built, and conditions run through their accessors.
-  - Under a native evaluator they would need handles. A built context node has none, and a parsed one hydrated without a stored parent has none either, because `$ancestors` is deferred.
-  - The single JavaScript evaluator is what makes context nodes possible at all.
+Normalize bounds before running. Impossible indices return `undefined`. A positive slice skips and limits while pulling. For a paged native slice with negative bounds, count its input sequence natively to normalize the bounds, then page the resulting window. Keep only numeric bounds and counters alongside the resume route. No candidate array crosses. In a single call a bounded trailing buffer can avoid another pass. Size it by actual arrivals, never by an untrusted index alone. After an opaque step handle negative bounds in JavaScript without replaying callbacks. For a known empty window preserve established callback behavior. Each iteration or terminal starts fresh.
 
-## 3. Cost against today
+The [batch policy](2026-10-02-node-query-traversal-modification-api-design.md#54-batch-size) starts at one output item and quadruples up to 65,536, independent of how many candidates fail. A single-result terminal stops independently of batch size.
+
+## 2. Providers, transport and lifetime
+
+### Text, kinds and availability
+
+The [hydrated model slots](2026-12-16-textref-rendered-text-design.md#model-slots-after-hydration) and their shared decoder supply both direct tests and filtered walks. Keep the same public values on object and arena paths. For object storage retain a native queryable read for the declarative walk for exactly the live read's lifetime. Use its existing native representation while available. If it cannot serve the same facts, keep that migration open until a measured native provider can. Do not send JavaScript objects back per candidate or retain a parser solely for queries.
+
+| Subject | Meaning |
+| --- | --- |
+| Public `$text` subject | Complete spelling returned by `$text()`. Slot parts never substitute for it. |
+| Leaf or unit selected by a slot | Exact spelling via the live TextRef or the selected unit's fixed spelling. |
+| Structured input reached through a slot or an internal portable test, including an alias envelope | The occurrence's original bytes from the live read, including interior punctuation. Input coordinates never index rendered output. This provider grants no extra public `$text()` capability. |
+| Kind and flags | Stamped identity, including units. Use generated presence, count, delimiter and child conditions. Never infer a flag from coincident text. |
+| No live input, as in an independent guard | Use available leaf, scalar and fixed spellings. Use a structured spelling only if the model defines an exact accessor for it. Otherwise refuse a test requiring it. Never render or reparse to guess. |
+
+Use `RecordShape.slots` by model number for tests and its traversal order for walking. `slot_hits` and `slot_into` share decoding. Only the node projection contributes structural children. Ordinary scalar text and kindless `TextFlag` hits are visible to predicates. An envelope forwards its content once. A count can contribute multiple hits. Rust `b'a'` has byte presence and content `a` without a child for either.
+
+Keep three cases distinct.
+
+- **Available.** An absent optional field, unset bit or empty list gives zero hits. Presence is false. A zero count succeeds. An empty string has one hit. Boolean false tests available absence.
+- **Unavailable on this form.** Respect the active form and opaque `$verbatim` fallback before inspecting an interior. An unavailable subject fails positive tests, including a zero count and a boolean comparison to false. Logical negation of a completed condition still negates it.
+- **Invalid.** Unknown operator, invalid slot number, bad shape, corrupt storage, unsupported test or stale read raises a diagnostic. Negation never converts these errors to matches. A generator unable to prove a coverage case keeps it undecided.
+
+### Typed boundary
+
+Compile a validated typed plan once per engine while resident, including its regexes. Key by grammar/model identity, operation order, kinds and all literal operands. Use a bounded engine-local cache. Keep owners, receivers, iterators and continuation data out of reusable entries. An evicted handle cannot alias a new entry. Recompile the immutable plan when needed, including between pages after a nested query evicts it. Release the cache on engine disposal.
+
+Use typed input and numeric operations, handles, tags and buffers for the walk. Text may cross for supplied operands and direct slot values the caller requests. No per-batch JSON, full input string, rejected candidate addresses, span reports or nested subject reports. Primitive and aggregate results require no occurrence route. Hydrate a node only when JavaScript consumes it.
+
+**Resuming a walk.** Keep the cursor, traversal stack and native borrows local to one call. For a nonfinal batch, return a continuation by value to the JavaScript iterator. Return none for an empty or exhausted walk. Resume immediately after the last emitted hit using its walk route and the ordered window counters. For primitive items, carry the physical slot and item position for resumption only. This does not give a scalar an editable route. Rebuild any needed traversal frames from the receiver. No native iterator, open session or pinned cache entry survives a batch. Stopping early requires no native close call.
+
+**Locating a result.** Reuse the batch-local prefix table for emitted occurrences. Preserve enclosing holders, slot ordinals, wrappers and physical list indices. Compose each hit's route from the traversed slots and the [original receiver's route](2026-12-16-textref-rendered-text-design.md#owner-edits), including a nested query. The continuation never substitutes for any hit's own route. A saved result keeps only its route and revocable link. No batch or former siblings stay reachable through it.
+
+Check the owning read before starting, resuming and exposing buffered items. A write through `$update`, release or engine disposal revokes outstanding reads. A changed `$with` preserves the original input. A failed or no-write edit preserves the token. Never hold a native borrow while running user code.
+
+## 3. October cost evidence
 
 `where-cost` runs on master's release addons, rebuilt with `prototype-spans.patch`. The patch only adds the walk's `subjects` argument; every other variant runs today's code. Every variant ends with the passing nodes hydrated and wrapped, and the times are medians of 7.
 
@@ -147,13 +164,13 @@ The full table, with every python `json/decoder.py` row, typescript `engine.ts` 
 
 ## 4. What changes in meaning
 
-These follow from the choice. Q1 and Q2 changed behaviour or surface that users see, so the maintainer ruled them.
+The October rulings on patterns and flags apply to both execution sites. The following comparisons refer to the original Rust implementation.
 
 - **`where` patterns run as ECMAScript `u`.**
   - `\w`, `\d` and `\b` become ASCII-only.
   - `\s` stays Unicode in both dialects. JavaScript also counts U+FEFF as space, and Rust does not.
   - Patterns that Rust refused (look-around, back-references) are accepted.
-  - A user who wants today's Unicode meaning writes it out under `u`:
+  - Use explicit classes for Unicode letters and digits under `u`. The following substitutions cover these common cases.
 
     | Rust today | ECMAScript `u` |
     | --- | --- |
@@ -164,77 +181,35 @@ These follow from the choice. Q1 and Q2 changed behaviour or surface that users 
     On the probe's names (`café`, `x٣`, `plain`, `naïve_ünïcode`), `^[\p{L}\p{N}_]+$` matches all 4 and `\p{Nd}` matches 1, as Rust's `^\w+$` and `\d` do today.
   - All 12 `#match?` patterns in the three grammars' `bindings.scm` are in the subset where the two dialects agree. The 7 `#eq?` predicates have no dialect. The only `.` (python's `^__(?<stem>.*)__$`) differs only on `\r`, U+2028 and U+2029, which no identifier contains.
   - **Q1, ruled: ECMAScript `u` is the one dialect.**
-    - The trade: a `where` written with `\w` or `\d` over non-ASCII names finds fewer nodes than today, and the fix is the spelled-out class above. `match`'s documentation says so (Task 2).
+    - A query using `\w` or `\d` over non-ASCII names can select fewer nodes. Document the explicit classes above on `match`.
     - Not taken: refusing `\w`, `\d` and `\b` so that no pattern changes meaning silently. That would keep the second dialect alive as a rule users must learn.
-- **`match` flags.** `slotRef.match` refuses every flag but `u`, because the native side had no equivalent. With one JavaScript evaluator, `i`, `s` and `m` could cross.
-  - **Q2, ruled: flags stay refused in this change.** Admitting them is a surface question of its own.
-- **The walk's limit counts kind matches, not passing stubs.** A selective `where` takes more batches. The first-result latency the geometric batch limits protect is unchanged for `ofType` alone.
+- **`match` flags.** `slotRef.match`, `$text.match` and pattern shorthand refuse all explicit flags except `u`. The October flag decision stands.
+- **Boolean slots.** Previously `eq(false)` compiled as `eq(true).not()`. This also matched forms on which the slot was unavailable. Require an available, unset slot for `eq(false)`. Preserve logical negation as a separate operation. Both implementations must produce the following results.
 
-## 5. Migration
+  | Slot on this form | `eq(true)` | `eq(false)` | `eq(true).not()` |
+  | --- | --- | --- | --- |
+  | Available, set | true | false | false |
+  | Available, unset | false | true | true |
+  | Unavailable | false | false | true |
 
-One branch, five tasks. The scm export (§6) is its own change, after the branch.
+- **Revised walk limits.** The span proposal counted kind matches. Only survivors fill an output batch under this design.
 
-No interim native plan cache lands. Holding a compiled plan by id cuts a `planHolds` call 1.7–13.5× (Linux), but Task 5 deletes the native evaluator, so `planHolds` does not live long enough to repay it.
+## 5. Migration and gates
 
-**Depends on:** the typed reader's 1c-i and the binding generator's Stage 3, both merged.
-- 1c-i turns the walk's stubs into coordinates.
-- Stage 3 adds `SelfText`, `PortableCondition` and the `is` tables. It is not on master yet: it is gated in the prototype, waiting on a type-checker stack-depth fix. The branch starts after Stage 3 lands.
+The [implementation plan](../plans/2026-12-22-native-queries.md) replaces the October migration and the parked query portion of the [native file plan](../plans/2026-11-10-native-file-io-and-format-batch.md). Keep the existing operator and flag suites. Add typed fixtures, differential tests, payload counters and lifetime checks before replacing a path. Remove the superseded JSON, parser routing and span experiment only when their production replacements are covered. The historical probes remain available.
 
-**Gates:**
-- The full unit suite and the cargo workspace pass after every task.
-- `validate history` is identical across all grammars. The query path is not on validation rows; a moved row stops the work.
-- After Task 4, rerun `where-cost` on the branch and on master in the same session: same files, conditions and runs.
+Use ECMAScript `u` for every query pattern, with no flags other than optional `u` accepted from the caller. Compile the source once under that dialect in each resident plan. Test native `regress` against JavaScript, including look-around, back-references and Unicode classes. A parity failure blocks rollout of that implementation. Keep token interior matching separate.
 
-**Stop rule:**
-- A row whose master native time is over 1 ms and whose new time exceeds 2× it, or any result count that differs from master's native count, stops the work and is reported.
-- Exception: rows whose pattern uses `\w`, `\d` or `\b` over non-ASCII text, which move by Q1's ruling. The commit names each one.
-
-**Tasks:**
-
-1. **Stamp the accessor.**
-   - `@sittir/types`: `SlotSubject = { readonly accessor: string } & SlotRoutes`, `QuerySubject = SlotSubject | SelfText`, and `PortableCondition.via: SlotSubject[]`.
-   - `readTestOf` stamps the accessor of each step and each subject.
-   - `slotRef` stamps its recorder key.
-   - `portableSurface` reads `slotItems(node, subject.accessor)`, and `sameRoutes` is deleted.
-   - Regenerate the portable tables.
-   - Gate: coordinate's `is-cost` before and after, with the refined rows reported.
-2. **Compile the plan once.**
-   - `compilePlan(plan) → CompiledPlan` in `common/src/query.ts` (a `match` leaf holds its `RegExp`), cached per plan object.
-   - `holds` takes a `CompiledPlan`.
-   - A unit test pins the dialect: `^\w+$` does not match `café`, and `^[\p{L}\p{N}_]+$` does.
-   - `match`'s documentation says what the dialect is and what a user writes for today's Unicode meaning: `[\p{L}\p{N}_]` for `\w`, `\p{Nd}` for `\d`, and `(?<![\p{L}\p{N}_])` / `(?![\p{L}\p{N}_])` for a word edge. It also says flags other than `u` are refused. The documentation lives in two places: the JSDoc on `SlotRef.match` in `@sittir/types`, and the query section of `docs/use-cases-and-examples.md`.
-3. **Native: spans, not answers.**
-   - `ParsedTree::descendants` takes `subjects` in place of a plan, and each returned stub carries `spans[subject][value]`.
-   - `subject_spans(addresses, subjects)` replaces `plan_holds`, and the napi bindings follow.
-   - `Routes::admits` and the child loop of `any_value` become the span gatherer.
-   - A child step's subjects travel with the step, and each child value returns a nested report of the stub's shape (§1).
-   - Rust tests:
-     - a field route and an unfielded kind route;
-     - self;
-     - a child step's nested report, nested two deep;
-     - an extra child is never admitted;
-     - an address naming no node is refused.
-4. **JavaScript pushdown over spans.**
-   - `pushdown` sends subjects.
-   - The walk's batches filter through `holds` with texts from `spanSlicer` before hydration. A child step reads its nested reports, and no stub is hydrated to evaluate it.
-   - `whereHolds` uses `subjectSpans`.
-   - The existing query tests pass unchanged.
-   - A parity test runs `where-cost`'s conditions on its corpus files and asserts master's native result counts.
-5. **Delete the native evaluator.**
-   - Remove `Plan`, `PlanSpec`, `Plan::holds`, `compile_plan` and the napi `plan_holds` with its typing.
-   - Update the glossary entries for the query module.
-   - Amend the node query design §7.2/§7.3 to point here.
+Preserve the October performance stop rule for comparable rows over 1 ms at baseline. Stop on a slowdown beyond 2× or on any unexplained difference in ordered occurrences. Record the intentional Unicode and boolean changes separately. Measure release builds locally under the TextRef protocol. Keep source-string and rejected-result crossings at zero on declarative queries. The export below is separate.
 
 ## 6. scm: a plan exported as a tree-sitter query
 
-A plan can be exported as a tree-sitter query, for tools that run queries themselves. It is an extra beside the one evaluator, never an evaluator of sittir's:
-- `where` and `is` never run it;
-- it never reaches built nodes. A built node has no tree, rendering and reparsing would give a built compound a text the one meaning refuses, and a kind that needs its context does not reparse alone.
+Export is a separate future change for tools that run queries themselves. Export only the structural predicate subset over input occurrences. Neither `where` nor `is` executes an exported pattern. Refuse sequence operators and any predicate with no exact representation.
 
-**Exactness.** An exported query matches exactly the parsed nodes the one evaluator holds on, in every consumer's binding, or the export refuses with a diagnostic naming the construct. It never carries a second meaning. It refuses at least:
+**Exactness.** An exported query must select the same input occurrences in every supported consumer binding. Otherwise refuse with a diagnostic naming the construct. Examples include
 - a negated match over a slot that can hold several values: a predicate tests each captured value on its own, so the query would read "some value fails" for "no value passes";
 - `and` on one slot that can hold several values: one capture cannot be two values;
-- an anchored step (`first`, `last`, `only`): a query's anchor binds to the parent's named children, not to a slot's values;
+- an anchored step (`first`, `last`, `only`, `rest`) because a tree-sitter anchor addresses named children while a step addresses a slot's values.
 - absence of an unfielded slot: a query negates only a field;
 - a (kind, slot) a query cannot name: an interior slot (a group of a token's text), an envelope's slot, or a slot of a hidden kind.
 
@@ -256,9 +231,9 @@ Everything else is refused: `.`, `\w`, `\d`, `\s`, `\b`, `\p{…}`, negated clas
 **Gates for the export change.**
 - Every refusal above is pinned by a test that names its construct.
 - The probe's seven patterns are pinned: `^na` and `^[a-z]+$` export, and `^\w+$`, `\d`, `\b\w`, `^[\p{L}\p{N}_]+$` and `\p{Nd}` refuse.
-- A parity test runs each accepted plan over the `where-cost` corpus in both the Rust binding and web-tree-sitter, and asserts that both match exactly the nodes the one evaluator holds on.
+- A parity test runs each accepted plan over the `where-cost` corpus in both the Rust binding and web-tree-sitter and requires the same occurrences as the native query and its oracle.
 
-## 7. Open points
+## 7. Separate decisions
 
-- **The export's surface.** §6 settles what an exported query means and when the export refuses, not where it is called from: a method on the query facet, or a tool.
-- **A self test on a structured kind.** §1 has codegen refuse an `is` test whose subject can hold a built structured value, since a built structured value has no text. Applied as written, it refuses typescript's `comment.block.doc` and `comment.line`. Their read tests compare the comment's own text (`SelfText` on the claimed node: `^/\*\*`, `^//`), and the typed reader reads `comment_block` as a structured kind with a `content` slot. A parsed comment has its span's slice. A built one has no text, though its `content` and its kind fix it. Open: whether the refusal exempts a structured kind whose text its stored members determine, or the claims test `content` instead of the whole text.
+- Choose the export API only when the exact subset has passed its own gates.
+- For TypeScript `comment.block.doc` and `comment.line`, test `^/\*\*` and `^//` against the complete comment spelling. Prove the independent guard can read that spelling from model facts or replace the generated test with a demonstrably equivalent field condition. A guard with neither route remains a generation diagnostic. This is a release check for the text provider.
