@@ -20,6 +20,7 @@ import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, typ
 import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
+export { fillsSlot, refuseLostArm } from './arm-check.ts';
 export { BLANK_KIND_ID, blankArmRead, blankArmStored } from './blank-arm.ts';
 export { refuseJSON } from './json-refusal.ts';
 export { readStored, spelledMember } from './spelled.ts';
@@ -844,7 +845,7 @@ export function isNodeValue(v: unknown): v is AnyUntypedNode | NodeCoordinate {
 }
 
 export function isNodeOfKind(v: unknown, kind: number): boolean {
-	return isNodeValue(v) && v.$type === kind;
+	return (v as { readonly $type?: unknown } | null | undefined)?.$type === kind && isNodeValue(v);
 }
 
 /** `node` with each defined option set through its `$with` setter; throws when the node has no setter for one. */
@@ -991,6 +992,10 @@ function hoistedWithUnchecked(
 
 export function wrapHoisted<R>(value: unknown, wrap: (value: never) => R, kind: number): R | undefined {
 	return value === undefined ? undefined : isNodeOfKind(value, kind) ? (value as R) : wrap(value as never);
+}
+
+export function wholeOr(args: readonly never[], kinds: readonly number[]): readonly never[] {
+	return args.length === 1 && kinds.some((kind) => isNodeOfKind(args[0], kind)) ? args[0]! : args;
 }
 
 export function wrapHoistedEach<R>(value: unknown, wrap: (value: never) => R, kind: number): R[] | undefined {
