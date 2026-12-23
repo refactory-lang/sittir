@@ -6,14 +6,14 @@ describe.each(['object', 'arena'] as const)('a bare word no candidate of its slo
 	it('is refused at build, naming the kinds the slot admits', async () => {
 		using rs = await createEngine(rust, { nodeStorage });
 		expect(() => rs.build.typeParameters('T' as never)).toThrow(
-			'_resolveOne: "T" matches none of [metavariable, type_parameter, lifetime_parameter, const_parameter]'
+			'_resolveOne: "T" matches none of [type_parameter, lifetime_parameter, const_parameter]'
 		);
 	});
 
 	it('builds where each item is given as a kind the slot admits', async () => {
 		using rs = await createEngine(rust, { nodeStorage });
-		const built = rs.build.typeParameters(rs.build.metavariable('T'), rs.build.typeParameter({ name: 'U' }));
-		expect(built.$render().toString()).toBe('<$T, U>');
+		const built = rs.build.typeParameters(rs.build.typeParameter({ name: 'T' }), rs.build.typeParameter({ name: 'U' }));
+		expect(built.$render().toString()).toBe('<T, U>');
 	});
 
 	it('builds where an unaffixed candidate stands beside an affixed one', async () => {

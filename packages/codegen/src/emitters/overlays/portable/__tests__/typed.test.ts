@@ -19,11 +19,11 @@ describe('emitPortableTyped', () => {
 		expect(typed.source).toContain('\t"declaration.function": ViewForm<V.Declaration.Function<RustMap>>;');
 	});
 
-	it('writes no slot the map types never: a conformance reads its trait clause as implements, and has no traitClause', () => {
-		const name = /function (ImplItemBodyAsDeclarationExtensionConformance\d*)\(n: /.exec(typed.source)?.[1];
+	it('writes no slot the map types never: a repeat array reads its element and length, and has no elements', () => {
+		const name = /function (ArrayExpressionRepeatAsExpressionCollectionListRepeat\d*)\(n: /.exec(typed.source)?.[1];
 		expect(name).toBeDefined();
-		expect(typed.source).not.toContain(`${name}$traitClause`);
-		expect(typed.source).toContain(`implements: ${name}$implements`);
+		expect(typed.source).not.toContain(`${name}$elements`);
+		expect(typed.source).toContain(`element: ${name}$element, length: ${name}$length`);
 	});
 
 	it('prints each read entry as a literal whose only data field is $type, naming slot functions written once, its symbol keys last', () => {
@@ -70,15 +70,15 @@ describe('emitPortableTyped', () => {
 	});
 
 	it("reads an entry's node through its claim's guarantee, narrowing each wrapper it stores at the slot that holds it", () => {
-		const name = /function (ConstItemAsDeclarationConstantPublicRestricted\d+)\$scope/.exec(typed.source)?.[1];
+		const name = /function (ConstItemAsDeclarationConstantPublicRestricted\d+)\$path/.exec(typed.source)?.[1];
 		expect(typed.source).toContain(
-			`function ${name}$scope(this: Held<T.ConstItem.Parsed>) {\n\treturn read(of(stored<Present<T.VisibilityModifierPubScope.Parsed, { readonly content: [TSKindId.VisibilityModifierPubScopeInPath, {}]; }>>(of(stored<Present<T.VisibilityModifier.Parsed, { readonly content: [TSKindId.VisibilityModifierPub, {}]; }>>(this[low], "_visibility_modifier").content(), TSKindId.VisibilityModifierPub), "_visibility_modifier_pub_scope").content(), TSKindId.VisibilityModifierPubScopeInPath).path());\n}`
+			`function ${name}$path(this: Held<T.ConstItem.Parsed>) {\n\treturn read(of(stored<Present<T.VisibilityModifierPubScope.Parsed, { readonly content: [TSKindId.VisibilityModifierPubScopeInPath, {}]; }>>(of(stored<Present<T.VisibilityModifier.Parsed, { readonly content: [TSKindId.VisibilityModifierPub, {}]; }>>(this[low], "_visibility_modifier").content(), TSKindId.VisibilityModifierPub), "_visibility_modifier_pub_scope").content(), TSKindId.VisibilityModifierPubScopeInPath).path());\n}`
 		);
 	});
 
-	it('writes no route through a kind the claim rules out: a restricted scope reads through the in-path form only', () => {
+	it("writes no route through a kind the claim rules out: a restricted visibility's path reads through the in-path form only", () => {
 		expect(typed.source).toMatch(
-			/function VisibilityModifierPubAsModifierVisibilityPublicRestricted(\d+)\$scope\(this: Held<T\.VisibilityModifierPub\.Parsed>\) \{\n\treturn read\(of\(stored<Present<T\.VisibilityModifierPubScope\.Parsed, \{ readonly content: \[TSKindId\.VisibilityModifierPubScopeInPath, \{\}\]; \}>>\(this\[low\], "_visibility_modifier_pub_scope"\)\.content\(\), TSKindId\.VisibilityModifierPubScopeInPath\)\.path\(\)\);\n\}/
+			/function VisibilityModifierPubAsModifierVisibilityPublicRestricted(\d+)\$path\(this: Held<T\.VisibilityModifierPub\.Parsed>\) \{\n\treturn read\(of\(stored<Present<T\.VisibilityModifierPubScope\.Parsed, \{ readonly content: \[TSKindId\.VisibilityModifierPubScopeInPath, \{\}\]; \}>>\(this\[low\], "_visibility_modifier_pub_scope"\)\.content\(\), TSKindId\.VisibilityModifierPubScopeInPath\)\.path\(\)\);\n\}/
 		);
 	});
 
@@ -95,10 +95,10 @@ describe('emitPortableTyped', () => {
 		expect(typed.unemitted).toEqual([]);
 	});
 
-	it("reads rust's implements through the positive clause only: a negative clause says the type does not implement the trait", () => {
-		const body = /function ImplItemBodyAsDeclarationExtensionConformance\d*\$implements\([^)]*\) \{([\s\S]*?)\n\}/.exec(typed.source)?.[1];
+	it("reads rust's implements through either clause: a negative impl names the trait its type does not implement", () => {
+		const body = /function ImplItemAsDeclarationExtension\d*\$implements\([^)]*\) \{([\s\S]*?)\n\}/.exec(typed.source)?.[1];
 		expect(body).toContain('TSKindId.ImplItemPositiveClause');
-		expect(body).not.toContain('TSKindId.ImplItemNegativeClause');
+		expect(body).toContain('TSKindId.ImplItemNegativeClause');
 	});
 
 	it('types a kind by the entries its node can read as: a receiver, never the parameter its own test refines', () => {
@@ -119,15 +119,23 @@ describe('emitPortableTyped, python', () => {
 		python = await portableTypedOf('python');
 	}, SHARED_HOOK_MS);
 
-	it.each(['VK_Subscripts', 'VK_Subjects'])('types %s, a list claimed by its own separator, as its claim or the one value it holds when the claim fails', (alias) => {
+	it.each(['VK_Subscripts'])('types %s, a list claimed by its own separator, as its claim or the one value it holds when the claim fails', (alias) => {
 		const type = new RegExp(`type ${alias} = (.*);`).exec(python.source)?.[1];
 		expect(type?.startsWith('VocabViews["expression.collection.tuple.bare"] | ')).toBe(true);
 		expect(type).not.toContain('readonly');
 	});
 
+	it("types a slot whose text its claim's #eq? fixes as that text: python's __new__ names its method", () => {
+		expect(python.source).toMatch(/function MethodDeclarationAsDeclarationMemberMethodSpecial\d*\$name\(this: Held<T\.MethodDeclaration\.Parsed>\) \{\n\treturn "__new__" as const;\n\}/);
+	});
+
+	it('types a leaf no claim names as its text, as the reader gives it: a format specifier holds text beside its interpolations', () => {
+		expect(python.source).toContain('type VK_FormatSpecifierText = string;');
+	});
+
 	it("reads a base path's slot without what its refinement's selector on that slot takes: an attribute callee reads as expression.call.member", () => {
-		expect(python.source).toMatch(/type CallAsExpressionCallMember\d*\$Held = Present<T\.Call\.Parsed, \{ readonly function: \[TSKindId\.Attribute, \{\}\]; \}>;/);
-		expect(python.source).toMatch(/function CallAsExpressionCall\d*\$function\(this: Held<T\.Call\.Parsed>\) \{\n\treturn read\(without\(this\[low\]\.function\(\), TSKindId\.Attribute\)\);\n\}/);
+		expect(python.source).toMatch(/type CallAsExpressionCallMember\d*\$Held = Present<T\.Call\.Parsed, \{ readonly callee: \[TSKindId\.Attribute, \{\}\]; \}>;/);
+		expect(python.source).toMatch(/function CallAsExpressionCall\d*\$callee\(this: Held<T\.Call\.Parsed>\) \{\n\treturn read\(without\(this\[low\]\.callee\(\), TSKindId\.Attribute\)\);\n\}/);
 	});
 });
 

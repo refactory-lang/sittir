@@ -1749,27 +1749,27 @@ export interface ImportDeclaration {
 export interface ImportSpec {
 	readonly $type: TSKindId.ImportSpec;
 	readonly _name?: TSKindId.Dot | TSKindId.BlankIdentifier | Identifier;
-	readonly _path: RawStringLiteral | InterpretedStringLiteral;
+	readonly _module: RawStringLiteral | InterpretedStringLiteral;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
-		readonly _path: 'path';
+		readonly _module: 'module';
 	};
 	readonly __inputHints__?: {
 		readonly name?: KindEnum<'.' | '_', TSKindId.Dot | TSKindId.BlankIdentifier | TSKindId.DotPunctuation> | Identifier;
 	};
 	readonly __bareNodes__?: {
 		readonly name: never;
-		readonly path: _N2;
+		readonly module: _N2;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.ImportSpec.Config>['name'], true>;
-		readonly path: SlotHint<T.RawStringLiteral | T.InterpretedStringLiteral>;
+		readonly module: SlotHint<T.RawStringLiteral | T.InterpretedStringLiteral>;
 	};
 	readonly name: () => TSKindId.Dot | TSKindId.BlankIdentifier | Identifier | undefined;
-	readonly path: () => RawStringLiteral | InterpretedStringLiteral;
+	readonly module: () => RawStringLiteral | InterpretedStringLiteral;
 }
 
 export interface ImportSpecList {
@@ -3556,6 +3556,9 @@ export interface SpecialArgumentList {
 	readonly __slotNames__?: {
 		readonly _special_argument_list_group: 'specialArgumentListGroup';
 	};
+	readonly __bareNodes__?: {
+		readonly special_argument_list_group: never;
+	};
 	readonly __slotHints__?: {
 		readonly specialArgumentListGroup: SlotHint<T.SpecialArgumentListGroup, true>;
 		readonly $flat: FlatHint<
@@ -4576,6 +4579,9 @@ export interface ImportSpecs {
 	readonly __inputHints__?: {
 		readonly item: NonEmptyArray<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>;
 	};
+	readonly __bareNodes__?: {
+		readonly item: _N2;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
 			NonEmptyArray<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>,
@@ -4762,6 +4768,9 @@ export interface CallExpressionArm1 {
 	readonly __looseHints__?: {
 		readonly arguments: readonly Expression[];
 	};
+	readonly __bareNodes__?: {
+		readonly arguments: never;
+	};
 	readonly __refusedWords__?: {
 		readonly function: _W0;
 	};
@@ -4914,6 +4923,9 @@ export interface ImportSpecListGroup {
 	};
 	readonly __looseHints__?: {
 		readonly import_specs: NonEmptyArray<ImportSpec> | ImportSpecs;
+	};
+	readonly __bareNodes__?: {
+		readonly import_specs: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly importSpecs: SlotHint<NonNullable<T.ImportSpecListGroup.Config>['importSpecs']>;
@@ -14674,7 +14686,8 @@ export namespace ImportSpecs {
 							T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
 							T.LeafScalarMap,
 							T.LeafStringMap,
-							T.NamespaceMap
+							T.NamespaceMap,
+							BareNodesAt<T.ImportSpecs, 'item'>
 					  >
 					| T.ImportSpec.LooseConfig
 				>
@@ -14686,7 +14699,8 @@ export namespace ImportSpecs {
 							T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
 							T.LeafScalarMap,
 							T.LeafStringMap,
-							T.NamespaceMap
+							T.NamespaceMap,
+							BareNodesAt<T.ImportSpecs, 'item'>
 					  >
 					| T.ImportSpec.LooseConfig
 				>
@@ -14698,7 +14712,8 @@ export namespace ImportSpecs {
 								T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
 								T.LeafScalarMap,
 								T.LeafStringMap,
-								T.NamespaceMap
+								T.NamespaceMap,
+								BareNodesAt<T.ImportSpecs, 'item'>
 						  >
 						| T.ImportSpec.LooseConfig
 					>
@@ -14712,7 +14727,8 @@ export namespace ImportSpecs {
 								T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
 								T.LeafScalarMap,
 								T.LeafStringMap,
-								T.NamespaceMap
+								T.NamespaceMap,
+								BareNodesAt<T.ImportSpecs, 'item'>
 						  >
 						| T.ImportSpec.LooseConfig
 					>

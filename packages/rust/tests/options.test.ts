@@ -20,7 +20,7 @@ it('types every site by kind id at its address and rejects a wrong member at com
 		parameters: { lparen: { after: rs.kinds.Tight } },
 		body: { before: rs.kinds.Indent, after: rs.kinds.Dedent },
 		block: { lbrace: { after: rs.kinds.Indent }, rbrace: { before: rs.kinds.Dedent } },
-		abstractType: { forKeyword: { before: rs.kinds.Space } },
+		abstractType: { implKeyword: { after: rs.kinds.Space } },
 		tokenTreePunctuation: { slash: { after: rs.kinds.Tight }, colonColon: { after: rs.kinds.Tight } },
 		layout: { indent: '    ' }
 	};
@@ -36,7 +36,7 @@ it('types every site by kind id at its address and rejects a wrong member at com
 		// @ts-expect-error a brace has no 'sideways' edge
 		block: { lbrace: { sideways: rs.kinds.Space } },
 		// @ts-expect-error a comma is not a whitespace kind
-		abstractType: { forKeyword: { before: rs.kinds.Comma } }
+		abstractType: { implKeyword: { after: rs.kinds.Comma } }
 	};
 	expect(ok).toBeDefined();
 	expect(bad).toBeDefined();
@@ -72,9 +72,9 @@ it('a built list with no delimiter takes the engine option, a per-call option ov
 
 it('a kind-scoped separator override applies only to its own kind, leaving an unconfigured kind at the engine default', async () => {
 	const args = rs.build.arguments(rs.build.argumentsElements(rs.build.identifier('a'), rs.build.identifier('b')));
-	const lifetimes = rs.build.lifetimes(rs.build.lifetime('a'), rs.build.lifetime('b'));
+	const lifetimes = rs.build.useBoundsElements(rs.build.lifetime('a'), rs.build.lifetime('b'));
 	const engine = await createEngine(rust, {
-		render: { lifetimes: { item: { separator: { comma: { after: rs.kinds.Tight } } } } }
+		render: { useBoundsElements: { item: { separator: { comma: { after: rs.kinds.Tight } } } } }
 	});
 	expect(engine.render(lifetimes).toString()).toBe("'a,'b");
 	expect(engine.render(args).toString()).toBe('(a, b)');

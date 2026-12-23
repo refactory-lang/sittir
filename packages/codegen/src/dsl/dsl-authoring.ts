@@ -7,7 +7,6 @@ import { refine as refineImpl, type FormMap, type RefineOptions, type RefinePlac
 import { edit as editImpl, replace as replaceImpl } from './transform/transform.ts';
 import { copy as copyImpl, type CopyOptions } from './primitives/copy.ts';
 import { spellings as spellingsImpl, type SpellingOptions, type SpellingRule } from './primitives/spellings.ts';
-import type { PatchMap } from './wire/wire.ts';
 import type { FieldRule, AliasRule, GrammarRule, SymbolRule, PrecRule, PrecLeftRule, PrecRightRule, PrecDynamicRule, ReservedRule, TokenRule, ImmediateTokenRule } from '@sittir/model/grammar-json';
 import type { AuthoringRule, ToGrammarRule } from '../grammar-shapes/authoring-rule.ts';
 import type { ExternalRole } from '../types/ir.ts';
@@ -61,7 +60,7 @@ export type { SpellingOptions, SpellingRule } from './primitives/spellings.ts';
 export const spellings = spellingsImpl as unknown as (members: Readonly<Record<string, SpellingRule>>, options?: SpellingOptions) => AuthoringRule;
 
 interface AuthoringEdit {
-	<R extends AuthoringRule>(previous: R, ...sets: readonly PatchMap[]): R;
+	<R extends AuthoringRule>(previous: R, ...sets: readonly AuthoringEditSet[]): R;
 }
 export const edit = editImpl as unknown as AuthoringEdit;
 
@@ -72,6 +71,7 @@ interface AuthoringCopy {
 export const copy = copyImpl as unknown as AuthoringCopy;
 
 type AuthoringReplacement = AuthoringRule | (($: Readonly<Record<string, SymbolRule<string>>>, member: GrammarRule) => AuthoringRule);
+type AuthoringEditSet = { readonly [path: string]: AuthoringReplacement | object };
 interface AuthoringReplace {
 	<R extends AuthoringRule>(previous: R, path: string, rule: AuthoringReplacement): R;
 }
@@ -94,6 +94,14 @@ interface AuthoringPrec {
 	right<R extends AuthoringRule>(value: number | string, rule: R): PrecRightRule<ToGrammarRule<R>>;
 	dynamic<R extends AuthoringRule>(value: number, rule: R): PrecDynamicRule<ToGrammarRule<R>>;
 }
+const runtimeSeq = runtimeDsl('seq') as (...members: readonly AuthoringRule[]) => AuthoringRule;
+const runtimeRepeat = runtimeDsl('repeat') as (rule: AuthoringRule) => AuthoringRule;
+const runtimeOptional = runtimeDsl('optional') as (rule: AuthoringRule) => AuthoringRule;
+
+export function tupleElements(element: AuthoringRule): AuthoringRule {
+	return runtimeSeq(runtimeSeq(element, ','), runtimeRepeat(runtimeSeq(element, ',')), runtimeOptional(element));
+}
+
 export const prec = Object.assign(runtimeDsl('prec'), {
 	left: runtimeDsl('prec', 'left'),
 	right: runtimeDsl('prec', 'right'),

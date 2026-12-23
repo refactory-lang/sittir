@@ -47,9 +47,8 @@ const views = new WeakMap<PortableLanguage, PortableGuardTree<VocabularyPath | V
  * `this`, python's `pass`) reads as its text, so it is tested through a language's own guards instead ({@link portableGuardsOf}, the
  * descriptor's `is.portable`).
  *
- * Until placement-dependent readings are restated as kinds of their own, a node reads by its first entry that does not depend
- * on where it sits. So a method in an impl, trait or class body reads as a function, not a method; a closure parameter reads as
- * no parameter; `crate` visibility reads as no visibility; and a python static method reads as a function.
+ * A guard sees the node alone, not what is written around it. So a python method whose decorator says what it is reads as if it
+ * had none: a `@staticmethod` or `@classmethod` reads as a function, and a property's getter or setter as a method.
  */
 export const portable = portableTrees(vocabularyPaths, vocabularyNamespaces, vocabularyAliasPaths, guardOf);
 

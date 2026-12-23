@@ -100,7 +100,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 	it('counts the levels from the first node of the line, past the line\'s own indentation', () => {
 		const root = engine.parse('impl X {\n    fn b() { let x = 1; }\n}\n');
 		const [item] = root.statements();
-		if (item === undefined || !engine.is.implItemBody(item)) throw new Error('expected an impl with a body');
+		if (item === undefined || !engine.is.implItem(item)) throw new Error('expected an impl with a body');
 		const [fn] = item.body();
 		if (fn === undefined || !engine.is.methodDeclaration(fn)) throw new Error('expected a method');
 		const [statement] = fn.body().statements();

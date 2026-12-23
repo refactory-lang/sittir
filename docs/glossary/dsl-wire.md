@@ -546,7 +546,7 @@ The callback records the names of the list it returns, renamed and with the laye
  * isn't a declared tree-sitter rule.
  *
  * @remarks
- * Variant conflict names (e.g. `array_expression_semi`) are parse-tree
+ * Variant conflict names (e.g. `array_expression_repeat`) are parse-tree
  * node kinds produced by `alias($._rule, $.kind)` — they never appear
  * as declared rules in `opts.rules`, so tree-sitter's `RuleBuilder`
  * proxy returns a `ReferenceError` when we try `$[name]`.
@@ -631,7 +631,7 @@ only when a replacement happens.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::unmatchedGroupPatterns`
 
-The `groups:` entries whose hidden rule (`_<key>`) no rule of a layer's final rules references, in declaration order: elevations that never fired. A refused entry has its own report and is not listed (`WireContext::groupRules`). An entry counts only when its rule has a complex body (`rule-patterns.ts::isComplexBody`). A reference from inside a pattern rule does not count: a declared group, or an authored hidden rule with a complex body that the base lacks. The layer pass asks it over its final rules, after the dead mints are blanked, and keeps the result as its own `bodyPatternZeroMatches` (`layer.ts::completeLayer`).
+The `groups:` entries whose hidden rule (`_<key>`) no rule of a layer's final rules references, in declaration order: elevations that never fired. A refused entry has its own report and is not listed (`WireContext::groupRules`). An entry counts only when its rule has a complex body (`rule-patterns.ts::isComplexBody`). A reference from inside a pattern rule does not count: a declared group, or an authored hidden rule with a complex body that the base lacks. A held copy holds its source: the copy effects (`effects`, the layer's inherited ones and its own) name each copy's source, and the source of a held copy counts as referenced, through any chain of copies. A narrowing that copies the group at every position its site holds it, because the group is not exclusive to one position, leaves the group's own rule referenced nowhere, yet its elevation fired through the copy. The layer pass asks it over its final rules, after the dead mints are blanked, and keeps the result as its own `bodyPatternZeroMatches` (`layer.ts::completeLayer`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::withStringGlobalShim`
 

@@ -7,7 +7,6 @@ export namespace Declaration {
 			export interface Special<G extends GrammarMap, K extends Under<'declaration.member.method.special'> = 'declaration.member.method.special'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'> {
 				readonly $path: K;
 				readonly name: `__${string}__`;
-				readonly stem: string;
 			}
 		}
 	}

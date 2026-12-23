@@ -26,14 +26,14 @@ describe('portablePathHasFacts', () => {
 	});
 
 	it.each([
-		['assignment', 'pattern.assignment', 'pattern.object.assignment'],
+		['assignment', 'expression.assignment', 'pattern.expression.assignment'],
+		['base', 'element.struct.base', 'pattern.element.struct.base'],
 		['constant', 'declaration.constant', 'declaration.variable.constant'],
 		['default', 'clause.default', 'clause.case.default'],
-		['map', 'pattern.map', 'pattern.rest.map'],
+		['map', 'pattern.expression.collection.map', 'pattern.element.spread.map'],
 		['match', 'clause.match', 'clause.case.match'],
 		['member', 'expression.member', 'expression.call.member'],
-		['object', 'type.object', 'type.primitive.object'],
-		['rest', 'pattern.rest', 'pattern.struct.rest'],
+		['object', 'type.expression.collection.object', 'type.primitive.object'],
 		['signature', 'declaration.member.signature', 'declaration.member.method.signature'],
 		['struct', 'declaration.type.struct', 'declaration.member.enum_member.struct']
 	])('reads %s as the kind it names, never as a refinement of another kind spelled the same', (_, guard, read) => {
@@ -42,9 +42,9 @@ describe('portablePathHasFacts', () => {
 	});
 
 	it('matches a refinement under its own kind across other refinements', () => {
-		expect(portablePathHasFacts('pattern.rest', 'pattern.rest.map')).toBe(true);
-		expect(portablePathHasFacts('pattern.rest.map', 'pattern.rest.map')).toBe(true);
-		expect(portablePathHasFacts('declaration.member.property.getter', 'declaration.member.property.signature.abstract.getter')).toBe(
+		expect(portablePathHasFacts('pattern.element.spread', 'pattern.element.spread.map')).toBe(true);
+		expect(portablePathHasFacts('pattern.element.spread.map', 'pattern.element.spread.map')).toBe(true);
+		expect(portablePathHasFacts('declaration.member.accessor.getter', 'declaration.member.accessor.getter.signature.abstract')).toBe(
 			true
 		);
 		expect(portablePathHasFacts('literal.number.integer.binary', 'literal.number.integer.big.binary')).toBe(true);

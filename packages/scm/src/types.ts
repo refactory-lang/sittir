@@ -645,6 +645,7 @@ export interface Grouping {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
+		readonly grouping_group: never;
 		readonly elements: _N1;
 	};
 	readonly __slotHints__?: {

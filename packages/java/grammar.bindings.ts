@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "08ec718a057400240902e3f86e3c52b224b4c47cbeafc174e50949c54debe489";
+export const hash = "4890633c8c584aea82c1bca98da147916ef1865e2c722fa899a79436f68bc096";
 
 export const renames = {
 	program: "file",
@@ -44,6 +44,8 @@ export const renames = {
 	floating_point_type: "floating_primitive_type",
 	boolean_type: "boolean_primitive_type",
 	void_type: "void_primitive_type",
+	array_type: "list_type_expression",
+	generic_type: "instantiation_type_expression",
 	modifiers: "modifier",
 	decimal_integer_literal: "integer_number_literal",
 	hex_integer_literal: "hex_integer_number_literal",
@@ -58,7 +60,8 @@ export const renames = {
 	scoped_identifier: "qualified_identifier",
 	this: "receiver_identifier",
 	super: "super_identifier",
-	annotation: "attribute"
+	annotation: "attribute",
+	element_value_pair: "named_argument"
 };
 
 export default grammar(
@@ -67,11 +70,15 @@ export default grammar(
 		generated: true,
 		edits: {
 			_method_header: { "1": field("return_type") },
+			annotation: { "1": field("path") },
 			break_statement: { "1/0": field("label") },
 			class_declaration: { "4/0": field("extends"), "5/0": field("implements") },
 			continue_statement: { "1/0": field("label") },
+			element_value_pair: { "0": field("parameter") },
 			field_access: { "2": field("property") },
+			marker_annotation: { "1": field("path") },
 			method_invocation_arm: { "4": field("property") },
+			method_reference: { "3": field("method") },
 			module_declaration: { "1/0": field("reflective") },
 			record_declaration: { "5/0": field("implements") },
 			type_parameter: { "2/0": field("bounds") }

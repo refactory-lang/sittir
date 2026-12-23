@@ -143,7 +143,7 @@ Each declaration rule takes the parts its JLS production admits. Where one rule 
 - **The grammar layer:** the 18 declaration rules and `requires_module_directive` each take a `permutation(…)` of their parts, and the `modifiers` kind goes.
 - **The model and the builders:** each declaration's builder takes its parts as slots: the keyword flags, the access slot and the annotations list. The `modifiers` builder goes, which is an API row. Java is unstable, but the row is listed.
 - **The bindings:** each claim moves onto the declaration. `(field_declaration (modifiers "static" @static))` becomes `(field_declaration "static" @static)`, and the refinements, such as `((field_declaration (modifiers "public")) @declaration.member.field.public)`, move the same way. The `(modifiers) @modifier` claim goes with the kind.
-- **Builds:** java's four field paths, interpreter-built in `$flags` order until then, build in the phrase's order through both builders.
+- **Builds:** java's four field paths, interpreter-built in `$modifiers` order until then, build in the phrase's order through both builders.
 - **The builder-exclusions spec's "Order":** it already names the permutation phrase for any-order modifiers.
 - **The validators:** the tolerance comes from the phrase's stamp (§ The phrase).
 

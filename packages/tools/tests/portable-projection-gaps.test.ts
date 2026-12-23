@@ -8,7 +8,7 @@ import type { PortableBuildTable, PortableRows, PortableSlotRoute } from '@sitti
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
 import { projectionInputOf } from '../../codegen/src/emitters/projection-input.ts';
-import { classifierOf, factsOf, flagHolders, flagHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../../common/src/portable/classify.ts';
+import { classifierOf, factsOf, modifierHolders, modifierHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../../common/src/portable/classify.ts';
 import { portableReader } from '../../common/src/portable/read.ts';
 import { languageByName } from '../src/languages.ts';
 
@@ -41,13 +41,13 @@ const interpreted = async (grammar: string, table: PortableBuildTable) => {
 		table,
 		classify: classifierOf(rows),
 		factsOf: (node, container) => factsOf(rows, node, container),
-		flagHolds: (value, flag) => flagHolds(rows, value, flag),
-		flagsOf: (kind) => Object.keys(rows.flags[kind] ?? {}),
+		modifierHolds: (value, flag) => modifierHolds(rows, value, flag),
+		modifiersOf: (kind) => Object.keys(rows.modifiers[kind] ?? {}),
 		textOf: (value) => portableTextOf(rows, value),
 		slotsOf: (node) => slotsOf(rows, node),
 		readSlots: (node, path, flags) => readSlots(rows, node, path, flags),
 		otherTested: (node, path) => otherTested(rows, node, path),
-		flagHolders: (node, flags) => flagHolders(rows, node, flags)
+		modifierHolders: (node, flags) => modifierHolders(rows, node, flags)
 	});
 };
 
@@ -72,25 +72,20 @@ const ownArmMissing = (table: PortableBuildTable): PortableBuildTable => {
 
 const BOUNDS_PATH = 'declaration.type.type_alias.associated';
 
-const withPredicatesInBounds = (table: PortableBuildTable, listed = true): PortableBuildTable => {
-	const [predicates] = table.paths['clause.where']!.arms[0]!.slots;
-	const seat = predicates!.seats.find((candidate) => candidate.many === true)!;
-	const bounds: PortableSlotRoute = {
-		name: 'bounds',
-		steps: [{ key: 'whereClause', builder: 'whereClause', optional: true }, { ...predicates!.steps[0]!, builder: 'wherePredicates' }, { key: 'items' }],
-		multiple: false,
-		...(listed ? { list: true } : {}),
-		seats: [{ at: seat.at, kinds: seat.kinds, many: true }]
-	};
+const unchanged = (table: PortableBuildTable): PortableBuildTable => table;
+
+const withoutListStamp = (table: PortableBuildTable): PortableBuildTable => {
+	const unlisted = ({ list: _list, ...route }: PortableSlotRoute): PortableSlotRoute => route;
 	const row = table.paths[BOUNDS_PATH]!;
-	return { ...table, paths: { ...table.paths, [BOUNDS_PATH]: { ...row, arms: row.arms.map((arm) => ({ ...arm, slots: arm.slots.map((route) => (route.name === 'whereClause' ? bounds : route)) })) } } };
+	const arms = row.arms.map((arm) => ({ ...arm, slots: arm.slots.map((route) => (route.name === 'bounds' && route.steps[0]!.key === 'whereClause' ? unlisted(route) : route)) }));
+	return { ...table, paths: { ...table.paths, [BOUNDS_PATH]: { ...row, arms } } };
 };
 
 const FUNCTION_PATH = 'declaration.function';
 
 const withUnreadableFlags = (table: PortableBuildTable): PortableBuildTable => {
 	const joined = withJoinedParameters(table);
-	return { ...joined, paths: Object.fromEntries(Object.entries(joined.paths).map(([path, row]) => [path, { ...row, arms: row.arms.map((arm) => ({ ...arm, flags: {} })) }])) };
+	return { ...joined, paths: Object.fromEntries(Object.entries(joined.paths).map(([path, row]) => [path, { ...row, arms: row.arms.map((arm) => ({ ...arm, modifiers: {} })) }])) };
 };
 
 const withJoinedParameters = (table: PortableBuildTable): PortableBuildTable => {
@@ -102,27 +97,6 @@ const withJoinedParameters = (table: PortableBuildTable): PortableBuildTable => 
 		return { ...arm, slots: [...arm.slots, beside] };
 	});
 	return { ...table, paths: { ...table.paths, [FUNCTION_PATH]: { ...row, arms } } };
-};
-
-const SPLIT_PATH = 'declaration.type.type_alias';
-
-const withSplitBounds = (table: PortableBuildTable): PortableBuildTable => {
-	const [predicates] = table.paths['clause.where']!.arms[0]!.slots;
-	const seat = predicates!.seats.find((candidate) => candidate.many === true)!;
-	const bounds = (key: string, split?: string): PortableSlotRoute => ({
-		name: 'bounds',
-		steps: [{ key, builder: 'whereClause', optional: true }, { ...predicates!.steps[0]!, builder: 'wherePredicates' }, { key: 'items' }],
-		multiple: false,
-		list: true,
-		seats: [{ at: seat.at, kinds: seat.kinds, many: true }],
-		...(split === undefined ? {} : { split })
-	});
-	const row = table.paths[SPLIT_PATH]!;
-	const arms = row.arms.map((arm) => ({
-		...arm,
-		slots: arm.slots.map((route) => (route.name === 'whereClause' ? bounds('whereClause') : route.name === 'trailingWhereClause' ? bounds('trailingWhereClause', 'split') : route))
-	}));
-	return { ...table, paths: { ...table.paths, [SPLIT_PATH]: { ...row, arms } } };
 };
 
 const codes = async (grammar: string, change: (table: PortableBuildTable) => PortableBuildTable): Promise<readonly string[]> =>
@@ -169,23 +143,21 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	};
 
 	it('reads two list routes of one name that can both hold items in item order, as the interpreter does', async () => {
-		expect(await codes('rust', (table) => table)).toEqual([]);
-		const want = await agrees('joined', withPredicatesInBounds, 'trait T { type A: Clone + Send where Self: Sized; }\n');
+		expect(await codes('rust', unchanged)).toEqual([]);
+		const want = await agrees('joined', unchanged, 'trait T { type A: Clone + Send where Self: Sized; }\n');
 		expect(JSON.stringify(want)).toContain('"bounds"');
 	});
 
 	it('joins routes whose lists come from repeated seats, not a list stamp, as the interpreter does', async () => {
-		const unstamped = (table: PortableBuildTable) => withPredicatesInBounds(table, false);
-		const want = await agrees('joined-seats', unstamped, 'trait T { type A: Clone + Send where Self: Sized; }\n');
+		const want = await agrees('joined-seats', withoutListStamp, 'trait T { type A: Clone + Send where Self: Sized; }\n');
 		expect(JSON.stringify(want)).toContain('"Clone"');
-		await agrees('joined-seats-none', unstamped, 'trait T { type A; }\n');
+		await agrees('joined-seats-none', withoutListStamp, 'trait T { type A; }\n');
 	});
 
 	it('reads a single contributing route of a joined name with its own seats and mode, as the interpreter does', async () => {
 		const textOnInline = (table: PortableBuildTable): PortableBuildTable => {
-			const joined = withPredicatesInBounds(table);
-			const row = joined.paths[BOUNDS_PATH]!;
-			return { ...joined, paths: { ...joined.paths, [BOUNDS_PATH]: { ...row, arms: row.arms.map((arm) => ({ ...arm, slots: arm.slots.map((route) => (route.name === 'bounds' && route.steps.length === 1 ? { ...route, seats: route.seats.map((seat) => ({ ...seat, text: true })) } : route)) })) } } };
+			const row = table.paths[BOUNDS_PATH]!;
+			return { ...table, paths: { ...table.paths, [BOUNDS_PATH]: { ...row, arms: row.arms.map((arm) => ({ ...arm, slots: arm.slots.map((route) => (route.name === 'bounds' && route.steps.length === 1 ? { ...route, seats: route.seats.map((seat) => ({ ...seat, text: true })) } : route)) })) } } };
 		};
 		await agrees('joined-mode', textOnInline, 'trait T { type A: Clone + Send; }\n');
 	});
@@ -201,7 +173,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 		expect(project(root)).toEqual(want);
 	});
 
-	it('reports the same carried nodes as the interpreter for a joined arm kept whole by an unreadable flag', async () => {
+	it('reports the same carried nodes as the interpreter for a joined arm kept whole by an unreadable modifier', async () => {
 		const reported = async (byProject: boolean) => {
 			const seen: number[] = [];
 			const carried = (node: { $type: number }) => {
@@ -223,7 +195,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 			const carried = (node: { $type: number }) => {
 				seen.push(node.$type);
 			};
-			const read = byProject ? await generated('rust', 'split-order', withSplitBounds) : await interpreted('rust', withSplitBounds(await tableOf('rust')));
+			const read = byProject ? await generated('rust', 'split-order', unchanged) : await interpreted('rust', unchanged(await tableOf('rust')));
 			using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage: storage });
 			read(engine.parse('impl Trait for S { type A<T:> = Vec<T> where T: Copy, T:; }\n'), carried);
 			return seen;
@@ -232,13 +204,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	});
 
 	it('reads an empty list when no route of a joined name matches, as the interpreter does', async () => {
-		const want = await agrees('joined-none', withPredicatesInBounds, 'trait T { type A; }\n');
+		const want = await agrees('joined-none', unchanged, 'trait T { type A; }\n');
 		expect(JSON.stringify(want)).toContain('"bounds":[]');
-		await agrees('split-none', withSplitBounds, 'type A<T> = Vec<T>;\n');
+		await agrees('split-none', unchanged, 'type A<T> = Vec<T>;\n');
 	});
 
 	it('projects the parts of a joined name only when more than one contributes or a split is counted', async () => {
-		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', await inputFor('rust', withPredicatesInBounds));
+		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', await inputFor('rust', unchanged));
 		expect(diagnostics).toEqual([]);
 		const reads = text!.match(/const bounds_i\d+ = .*/g) ?? [];
 		expect(reads.length).toBeGreaterThan(1);
@@ -246,18 +218,18 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	});
 
 	it('reads a route that counts a split, as the interpreter does', async () => {
-		const want = await agrees('split', withSplitBounds, 'type A<T> where T: Clone = Vec<T> where T: Copy;\n');
+		const want = await agrees('split', unchanged, 'type A<T> where T: Clone = Vec<T> where T: Copy;\n');
 		expect(JSON.stringify(want)).toContain('"bounds"');
 	});
 });
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader whose decorator facts set one modifier', () => {
-	it('writes the flag list as the one conditional list, not a spread of it', async () => {
+	it('writes the modifier list as the one conditional list, not a spread of it', async () => {
 		const input = await inputFor('python', (held) => held);
-		const single = { ...input, arms: input.arms.map((arm) => ({ ...arm, facts: arm.facts.filter((fact) => fact.flag !== 'static') })) };
+		const single = { ...input, arms: input.arms.map((arm) => ({ ...arm, facts: arm.facts.filter((fact) => fact.modifier !== 'static') })) };
 		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', single);
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("['override']");
-		expect(text).not.toMatch(/flags: \[\s*\.\.\./);
+		expect(text).not.toMatch(/modifiers: \[\s*\.\.\./);
 	});
 });

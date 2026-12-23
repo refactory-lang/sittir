@@ -107,7 +107,7 @@ import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shar
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
 import { bareContentSlot, bareTextTables, defaultArmKindOf, isAffixedLeaf } from '../compiler/model/bare-text.ts';
 import { bareNodeKindsOf, slotResolverKinds } from '../compiler/model/from.ts';
-import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts } from '../compiler/model/shared.ts';
+import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
@@ -431,15 +431,8 @@ export function slotListType(slot: AssembledNonterminal, element: (slot: Assembl
 export const slotListTypeOf = (slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string =>
 	printTypeExpression(slotListType(slot, (s) => verbatimType(element(s)), form, armRequired));
 
-export function listRestParamType(
-	minimum: 0 | 1 | 2,
-	element: string,
-	options: string | undefined,
-	optionsRequired = false,
-	list?: string
-): string {
-	const items = itemsTypeOf(minimum, element);
-	return listRows([`...elements: ${items}`, `elements: ListItems<${items}>`, ...(list === undefined ? [] : [`list: ${list}`])], options, optionsRequired);
+export function listRestParamType(items: string, options: string | undefined, optionsRequired = false, arrayItems = items, lone?: string): string {
+	return listRows([`...elements: ${items}`, `elements: ListItems<${arrayItems}>`, ...(lone === undefined ? [] : [lone])], options, optionsRequired);
 }
 
 function listRows(forms: readonly string[], options: string | undefined, optionsRequired: boolean): string {
@@ -808,7 +801,9 @@ export function soleWrappedKindOf(
 
 export function bareNodeKindsAt(owner: string, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] | undefined {
 	const content = wrapperChainFor(nodeMap, owner, slot.name)?.slots.at(-1) ?? slot;
-	return bareNodeKindsOf(soleWrappedKindOf(content, nodeMap, kindEntries)?.list ?? content, nodeMap);
+	const held = soleWrappedKindOf(content, nodeMap, kindEntries)?.list ?? content;
+	const kinds = slotKindNames(held);
+	return bareNodeKindsOf((kinds.length === 1 ? transparentWrapperContentSlot(kinds[0]!, nodeMap) : undefined) ?? held, nodeMap);
 }
 
 export function emptyArrayIsAbsent(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {

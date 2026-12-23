@@ -35,7 +35,7 @@ describe.each(engines)("an array where a call's arguments go ($nodeStorage stora
 
 	it('is the argument list of its items', () => {
 		for (const given of [[], ['a'], ['a', 'b']]) {
-			const call = build.call({ function: 'f', arguments: given });
+			const call = build.call({ callee: 'f', arguments: given });
 			expect(call.arguments().$type).toBe(kinds.ArgumentList);
 			expect(String(call)).toBe(`f(${given.join(', ')})`);
 		}
@@ -43,7 +43,7 @@ describe.each(engines)("an array where a call's arguments go ($nodeStorage stora
 
 	it('leaves a generator expression what it is', () => {
 		const call = engine.parse('f(a for a in b)\n').$query().$descendants.find((node) => typeof node === 'object' && python.is.call(node)) as T.Call.Parsed;
-		expect(String(build.call({ function: 'g', arguments: call.arguments() }))).toBe('g(a for a in b)');
+		expect(String(build.call({ callee: 'g', arguments: call.arguments() }))).toBe('g(a for a in b)');
 	});
 });
 
@@ -68,6 +68,15 @@ describe.each(engines)('an array where one type goes ($nodeStorage storage)', ({
 		// @ts-expect-error the same with two
 		expect(() => build.functionDefinition({ ...rest, returnType: ['a', 'b'] })).toThrow('cannot resolve value');
 	});
+
+	it('is a union of types when built as one', () => {
+		expect(String(build.functionDefinition({ ...rest, returnType: build.unionType('a', 'b') }))).toContain('-> a | b:');
+	});
+
+	it('is refused where an except clause takes one exception or a list of them', () => {
+		// @ts-expect-error an exception goes here, or a list built as one
+		expect(() => build.exceptClause({ exception: ['A', 'B'], body: rest.body })).toThrow('cannot resolve value');
+	});
 });
 
 describe.each(engines)('an array where an else clause goes ($nodeStorage storage)', ({ engine }) => {
@@ -91,5 +100,14 @@ describe.each(engines)("an array where a with statement's resources go ($nodeSto
 			expect(String(build.withStatement({ resources, body }))).toBe(String(build.withStatement({ resources: build.withClauseBare({ items: resources }), body })));
 		}
 		expect(String(build.withStatement({ resources: [a, b], body }))).toBe('with a, b as c:\n    return z\n');
+	});
+});
+
+describe.each(engines)("an array as an item that is a kind of one child ($nodeStorage storage)", ({ engine }) => {
+	const { build } = engine;
+
+	it('is refused, not cut short', () => {
+		expect(() => build.withClauseBare(['a', 'b'] as never, ['c'] as never)).toThrow('cannot resolve value');
+		expect(() => build.withClauseBare([['a', 'b']] as never)).toThrow('cannot resolve value');
 	});
 });

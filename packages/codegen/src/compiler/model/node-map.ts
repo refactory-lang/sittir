@@ -333,8 +333,12 @@ function everyValuePresent(values: readonly NodeOrTerminal[]): boolean {
 	return values.length > 0 && values.every((v) => guaranteesOne(v.multiplicity));
 }
 
+function endsWithOne(values: readonly NodeOrTerminal[]): boolean {
+	return values.some((v) => v.final === true && guaranteesOne(v.multiplicity));
+}
+
 export function isRequired(slot: { values: readonly NodeOrTerminal[]; readonly declaredRequired?: true }): boolean {
-	return slot.declaredRequired === true || everyValuePresent(slot.values);
+	return slot.declaredRequired === true || everyValuePresent(slot.values) || endsWithOne(slot.values);
 }
 
 export interface SlotFoldCtx {
@@ -354,12 +358,16 @@ export function isMultiple(slot: { values: readonly NodeOrTerminal[] }): boolean
 
 export function isNonEmpty(slot: { values: readonly NodeOrTerminal[]; readonly declaredRequired?: true }): boolean {
 	const multis = slot.values.filter((v) => isRepeatedMultiplicity(v.multiplicity));
-	return multis.length > 0 && (slot.declaredRequired === true || multis.every((v) => v.multiplicity === 'nonEmptyArray'));
+	return multis.length > 0 && (slot.declaredRequired === true || multis.every((v) => v.multiplicity === 'nonEmptyArray') || endsWithOne(slot.values));
 }
 
 export function slotMinimum(slot: { values: readonly NodeOrTerminal[]; readonly declaredRequired?: true }): 0 | 1 | 2 {
 	if (!isNonEmpty(slot)) return 0;
 	return slot.values.filter((v) => isRepeatedMultiplicity(v.multiplicity)).every((v) => v.minimum === 2) ? 2 : 1;
+}
+
+export function withoutMinimum(values: readonly NodeOrTerminal[]): readonly NodeOrTerminal[] {
+	return values.map(({ minimum: _minimum, ...value }) => value);
 }
 
 export function slotMaximum(slot: { values: readonly NodeOrTerminal[] }): number | undefined {
@@ -704,6 +712,10 @@ export function surfaceNodeOf(node: AssembledNode | undefined): AssembledNode | 
 
 export function nodeOfRef(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
 	return isUnresolvedRef(ref.node) ? ctx?.nodes.get(ref.node.name) : ref.node;
+}
+
+export function isReadAsItsFold(node: AssembledNode): boolean {
+	return node.foldedInto !== undefined && !isMergeDisplay(node.foldedInto);
 }
 
 export function isMergeDisplay(node: AssembledNode): node is AssembledNode & { readonly foldedKinds: readonly AssembledNode[] } {
@@ -1563,6 +1575,7 @@ export interface AssembledNonterminalInit {
 	readonly hasLeadingDelimiter: boolean;
 	readonly trailingDelimiter?: 'mandatory' | 'optional' | 'none';
 	readonly leadingDelimiter?: 'mandatory' | 'optional' | 'none';
+	readonly singleElementNeedsLeading?: true;
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly reservedWordsets?: readonly string[];
 	readonly declaredRequired?: true;
@@ -1664,6 +1677,7 @@ export class AssembledNonterminal implements SlotShape {
 	readonly hasLeadingDelimiter: boolean;
 	readonly trailingDelimiter: 'mandatory' | 'optional' | 'none';
 	readonly leadingDelimiter: 'mandatory' | 'optional' | 'none';
+	readonly singleElementNeedsLeading?: true;
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly declaredWordsets?: readonly string[];
 	readonly declaredRequired?: true;
@@ -1734,6 +1748,7 @@ export class AssembledNonterminal implements SlotShape {
 		this.hasLeadingDelimiter = init.hasLeadingDelimiter;
 		this.trailingDelimiter = init.trailingDelimiter ?? (init.hasTrailingDelimiter ? 'mandatory' : 'none');
 		this.leadingDelimiter = init.leadingDelimiter ?? (init.hasLeadingDelimiter ? 'mandatory' : 'none');
+		this.singleElementNeedsLeading = init.singleElementNeedsLeading;
 		this.sourceRuleIds = init.sourceRuleIds;
 		this.declaredWordsets = init.reservedWordsets;
 		this.declaredRequired = init.declaredRequired;
@@ -1751,6 +1766,7 @@ export class AssembledNonterminal implements SlotShape {
 			hasLeadingDelimiter: this.hasLeadingDelimiter,
 			trailingDelimiter: this.trailingDelimiter,
 			leadingDelimiter: this.leadingDelimiter,
+			singleElementNeedsLeading: this.singleElementNeedsLeading,
 			sourceRuleIds: this.sourceRuleIds,
 			reservedWordsets: this.declaredWordsets,
 			declaredRequired: this.declaredRequired,
@@ -3193,7 +3209,6 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 	readonly separatorCandidates: readonly SeparatorCandidate[];
 	readonly separatorCandidateKindNames: readonly string[];
 	readonly nonEmpty: boolean;
-	readonly minimum: 0 | 1 | 2;
 	readonly terminatedSeparator: boolean;
 	readonly singleElementNoTrailingKinds: readonly string[];
 	readonly separator: string | undefined;
@@ -3233,10 +3248,13 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 		);
 		this.separatorCandidateKindNames = this.separatorCandidates.map((arm) => (arm.type === STRING ? arm.value : arm.name));
 		this.nonEmpty = rule.multiplicity === 'nonEmptyArray';
-		this.minimum = !this.nonEmpty ? 0 : rule.minimum === 2 ? 2 : 1;
 		this.terminatedSeparator = rule.separator?.terminated === true;
 		this.singleElementNoTrailingKinds = rule.separator?.singleElementNoTrailingKinds ?? [];
 		this.separator = canonicalSeparatedListField(this).separator;
+	}
+
+	get minimum(): 0 | 1 | 2 {
+		return slotMinimum(canonicalSeparatedListField(this));
 	}
 
 	get leadingDelimiter(): 'mandatory' | 'optional' | 'none' {
@@ -3261,6 +3279,10 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 
 	get elementKinds(): readonly string[] {
 		return valueParseKindsOf({ values: this.elements });
+	}
+
+	get singleElementNeedsLeading(): boolean {
+		return canonicalSeparatedListField(this).singleElementNeedsLeading === true;
 	}
 
 	get singleElementNeedsTrailing(): boolean {

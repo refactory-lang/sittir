@@ -4,7 +4,7 @@ import { sharedEngine } from '@sittir/common/testing';
 import typescript from '../src/index.ts';
 
 type Rebuilt = { $render(): unknown };
-type Conditional = Rebuilt & { left(): unknown; readonly $with: { left(value: unknown): Rebuilt } };
+type Conditional = Rebuilt & { checkType(): unknown; readonly $with: { checkType(value: unknown): Rebuilt } };
 type Root = Rebuilt & { readonly $errors: readonly unknown[]; $query(): { readonly $descendants: { ofType(kind: number): Iterable<Conditional> } } };
 
 const engines = {
@@ -16,7 +16,7 @@ const rebuilt = (storage: keyof typeof engines, source: string): string => {
 	const root = engines[storage].parse(source) as unknown as Root;
 	const [held] = root.$query().$descendants.ofType(engines[storage].kinds.ConditionalType);
 	if (held === undefined) throw new Error('no conditional type');
-	return String(held.$with.left(held.left()).$render());
+	return String(held.$with.checkType(held.checkType()).$render());
 };
 
 describe('a unique symbol has no inside', () => {

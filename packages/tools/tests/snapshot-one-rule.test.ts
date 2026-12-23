@@ -77,7 +77,7 @@ describe('a snapshot of an ERROR side or a MISSING token', () => {
 		expect(snapshotOf(kindIn(root, ts.kinds.CallExpressionCall))).toEqual({
 			$type: ts.kinds.CallExpressionCall,
 			$_layout: { trivia: { leading: [{ $type: ERROR_KIND_ID, $text: ';', span: span([0, 0], [0, 1]) }, ts.kinds.Newline] }, span: span([1, 0], [1, 4]), flanks: 257 },
-			_function: { $type: ts.kinds.Identifier, $_layout: { span: span([0, 0], [0, 1]) }, $text: 'f' },
+			_callee: { $type: ts.kinds.Identifier, $_layout: { span: span([0, 0], [0, 1]) }, $text: 'f' },
 			_arguments: { $type: ts.kinds.Arguments, $_layout: { span: span([0, 1], [0, 4]) }, _elements: [{ $type: ts.kinds.Identifier, $_layout: { span: span([0, 1], [0, 2]) }, $text: 'x' }] }
 		});
 	});

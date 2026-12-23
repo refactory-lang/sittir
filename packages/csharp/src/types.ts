@@ -3739,6 +3739,9 @@ export interface GlobalAttribute {
 	readonly __looseHints__?: {
 		readonly attributes: NonEmptyArray<Attribute> | Attributes;
 	};
+	readonly __bareNodes__?: {
+		readonly attributes: never;
+	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.GlobalAttribute.Config>['operator']>;
 		readonly attributes: SlotHint<NonNullable<T.GlobalAttribute.Config>['attributes']>;
@@ -3763,6 +3766,7 @@ export interface Attribute {
 	};
 	readonly __bareNodes__?: {
 		readonly name: never;
+		readonly attribute_argument_list: never;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -3786,6 +3790,9 @@ export interface AttributeArgumentList {
 	readonly _attribute_argument: readonly AttributeArgument[];
 	readonly __slotNames__?: {
 		readonly _attribute_argument: 'attributeArguments';
+	};
+	readonly __bareNodes__?: {
+		readonly attribute_argument: never;
 	};
 	readonly __shadowedTexts__?: {
 		readonly attributeArguments: _W1;
@@ -3849,6 +3856,9 @@ export interface AttributeList {
 	};
 	readonly __looseHints__?: {
 		readonly attributes: NonEmptyArray<Attribute> | Attributes;
+	};
+	readonly __bareNodes__?: {
+		readonly attributes: never;
 	};
 	readonly __slotHints__?: {
 		readonly attributeTargetSpecifier: SlotHint<T.AttributeTargetSpecifier, true>;
@@ -4674,6 +4684,7 @@ export interface PrimaryConstructorBaseType {
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
+		readonly argument_list: never;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
@@ -6793,6 +6804,9 @@ export interface ConstructorInitializer {
 	readonly __looseHints__?: {
 		readonly argument_list: readonly Argument[];
 	};
+	readonly __bareNodes__?: {
+		readonly argument_list: never;
+	};
 	readonly __shadowedTexts__?: {
 		readonly argumentList: _W1;
 	};
@@ -6812,6 +6826,9 @@ export interface ArgumentList {
 	readonly _argument: readonly Argument[];
 	readonly __slotNames__?: {
 		readonly _argument: 'arguments';
+	};
+	readonly __bareNodes__?: {
+		readonly argument: never;
 	};
 	readonly __shadowedTexts__?: {
 		readonly arguments: _W1;
@@ -6992,6 +7009,7 @@ export interface VariableDeclaration {
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
+		readonly variable_declarator: never;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
@@ -7107,6 +7125,7 @@ export interface VariableDeclarator {
 	};
 	readonly __bareNodes__?: {
 		readonly content: never;
+		readonly bracketed_argument_list: never;
 		readonly expression: never;
 	};
 	readonly __refusedWords__?: {
@@ -7186,6 +7205,9 @@ export interface BracketedArgumentList {
 	};
 	readonly __looseHints__?: {
 		readonly arguments: NonEmptyArray<Argument> | Arguments;
+	};
+	readonly __bareNodes__?: {
+		readonly arguments: never;
 	};
 	readonly __shadowedTexts__?: {
 		readonly arguments: _W1;
@@ -7795,6 +7817,7 @@ export interface FunctionPointerType {
 		readonly calling_convention?: CallingConvention | 'unmanaged';
 	};
 	readonly __bareNodes__?: {
+		readonly function_pointer_parameter: never;
 		readonly returns: never;
 	};
 	readonly __refusedWords__?: {
@@ -8059,6 +8082,9 @@ export interface TupleType {
 	readonly _tuple_element: TwoOrMoreArray<TupleElement>;
 	readonly __slotNames__?: {
 		readonly _tuple_element: 'tupleElements';
+	};
+	readonly __bareNodes__?: {
+		readonly tuple_element: never;
 	};
 	readonly __shadowedTexts__?: {
 		readonly tupleElements: _W2;
@@ -9434,6 +9460,7 @@ export interface NameInvocationPattern {
 	};
 	readonly __bareNodes__?: {
 		readonly function: never;
+		readonly arguments: never;
 	};
 	readonly __refusedWords__?: {
 		readonly function: _W0;
@@ -9477,6 +9504,7 @@ export interface ComplexInvocationExpression {
 	};
 	readonly __bareNodes__?: {
 		readonly function: _N5;
+		readonly arguments: never;
 	};
 	readonly __shadowedTexts__?: {
 		readonly arguments: _W1;
@@ -9712,6 +9740,8 @@ export interface RecursivePattern {
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
+		readonly positional_pattern_clause: never;
+		readonly property_pattern_clause: never;
 		readonly variable_designation: never;
 	};
 	readonly __refusedWords__?: {
@@ -9743,6 +9773,9 @@ export interface PositionalPatternClause {
 	readonly __slotNames__?: {
 		readonly _subpattern: 'subpatterns';
 	};
+	readonly __bareNodes__?: {
+		readonly subpattern: never;
+	};
 	readonly __slotHints__?: {
 		readonly subpatterns: SlotHint<T.Subpattern[], false, true>;
 	};
@@ -9763,6 +9796,9 @@ export interface PropertyPatternClause {
 	};
 	readonly __looseHints__?: {
 		readonly subpatterns?: NonEmptyArray<Subpattern> | Subpatterns;
+	};
+	readonly __bareNodes__?: {
+		readonly subpatterns: never;
 	};
 	readonly __slotHints__?: {
 		readonly subpatterns: SlotHint<
@@ -10678,6 +10714,9 @@ export interface OrderByClause {
 	readonly __slotNames__?: {
 		readonly _orderings: 'orderings';
 	};
+	readonly __bareNodes__?: {
+		readonly orderings: never;
+	};
 	readonly __shadowedTexts__?: {
 		readonly orderings: _W1;
 	};
@@ -11260,6 +11299,7 @@ export interface InvocationExpression {
 	};
 	readonly __bareNodes__?: {
 		readonly function: never;
+		readonly arguments: never;
 	};
 	readonly __refusedWords__?: {
 		readonly function: _W0;
@@ -11507,6 +11547,7 @@ export interface ElementAccessExpression {
 	};
 	readonly __bareNodes__?: {
 		readonly expression: never;
+		readonly subscript: never;
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W0;
@@ -11924,6 +11965,7 @@ export interface ObjectCreationExpression {
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
+		readonly arguments: never;
 		readonly initializer: never;
 	};
 	readonly __refusedWords__?: {
@@ -12273,6 +12315,7 @@ export interface ImplicitObjectCreationExpression {
 		readonly initializer_expression?: NonEmptyArray<Expression>;
 	};
 	readonly __bareNodes__?: {
+		readonly argument_list: never;
 		readonly initializer_expression: never;
 	};
 	readonly __shadowedTexts__?: {
@@ -13089,6 +13132,9 @@ export interface TupleExpression {
 	readonly _argument: TwoOrMoreArray<Argument>;
 	readonly __slotNames__?: {
 		readonly _argument: 'arguments';
+	};
+	readonly __bareNodes__?: {
+		readonly argument: never;
 	};
 	readonly __shadowedTexts__?: {
 		readonly arguments: _W1;
@@ -14485,6 +14531,9 @@ export interface Attributes {
 	readonly __inputHints__?: {
 		readonly item: NonEmptyArray<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>;
 	};
+	readonly __bareNodes__?: {
+		readonly item: never;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
 			NonEmptyArray<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>,
@@ -14534,6 +14583,9 @@ export interface Arguments {
 	};
 	readonly __inputHints__?: {
 		readonly item: NonEmptyArray<T.Argument | T.Expression | T.DeclarationExpression>;
+	};
+	readonly __bareNodes__?: {
+		readonly item: never;
 	};
 	readonly __shadowedTexts__?: {
 		readonly items: _W1;
@@ -14682,6 +14734,9 @@ export interface Subpatterns {
 	};
 	readonly __inputHints__?: {
 		readonly item: NonEmptyArray<T.Subpattern | T.Pattern>;
+	};
+	readonly __bareNodes__?: {
+		readonly item: never;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Subpattern | T.Pattern>, false, true>;
@@ -15336,6 +15391,9 @@ export interface SwitchStatementTuple {
 		readonly value: TwoOrMoreArray<Argument>;
 		readonly body: readonly SwitchSection[];
 	};
+	readonly __bareNodes__?: {
+		readonly value: never;
+	};
 	readonly __shadowedTexts__?: {
 		readonly value: _W1;
 		readonly body: _W1;
@@ -15874,6 +15932,9 @@ export interface ElementBindingExpression {
 	};
 	readonly __looseHints__?: {
 		readonly arguments: NonEmptyArray<Argument> | Arguments;
+	};
+	readonly __bareNodes__?: {
+		readonly arguments: never;
 	};
 	readonly __shadowedTexts__?: {
 		readonly arguments: _W1;
@@ -28922,10 +28983,26 @@ export namespace AttributeArgumentList {
 	export type LooseArgs =
 		| [
 				...children:
-					| LooseValue<T.AttributeArgument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					| LooseValue<
+							T.AttributeArgument,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							BareNodesAt<T.AttributeArgumentList, 'attribute_argument'>
+					  >[]
 					| [Admit<T.AttributeArgumentList> | T.AttributeArgumentList.LooseConfig]
 		  ]
-		| [children: ListItems<LooseValue<T.AttributeArgument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
+		| [
+				children: ListItems<
+					LooseValue<
+						T.AttributeArgument,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap,
+						BareNodesAt<T.AttributeArgumentList, 'attribute_argument'>
+					>[]
+				>
+		  ];
 	export type Kind = TSKindId.AttributeArgumentList;
 }
 
@@ -30006,10 +30083,26 @@ export namespace ArgumentList {
 	export type LooseArgs =
 		| [
 				...children:
-					| LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					| LooseValue<
+							T.Argument,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							BareNodesAt<T.ArgumentList, 'argument'>
+					  >[]
 					| [Admit<T.ArgumentList> | T.ArgumentList.LooseConfig]
 		  ]
-		| [children: ListItems<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
+		| [
+				children: ListItems<
+					LooseValue<
+						T.Argument,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap,
+						BareNodesAt<T.ArgumentList, 'argument'>
+					>[]
+				>
+		  ];
 	export type Kind = TSKindId.ArgumentList;
 }
 
@@ -30727,11 +30820,29 @@ export namespace TupleType {
 	export type LooseArgs =
 		| [
 				...children:
-					| TwoOrMoreArgs<LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| TwoOrMoreArgs<
+							LooseValue<
+								T.TupleElement,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								BareNodesAt<T.TupleType, 'tuple_element'>
+							>
+					  >
 					| [Admit<T.TupleType> | T.TupleType.LooseConfig]
 		  ]
 		| [
-				children: ListItems<TwoOrMoreArgs<LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>
+				children: ListItems<
+					TwoOrMoreArgs<
+						LooseValue<
+							T.TupleElement,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							BareNodesAt<T.TupleType, 'tuple_element'>
+						>
+					>
+				>
 		  ];
 	export type Kind = TSKindId.TupleType;
 	type NonEmptySlots = Proven<
@@ -31827,10 +31938,26 @@ export namespace PositionalPatternClause {
 	export type LooseArgs =
 		| [
 				...children:
-					| LooseValue<T.Subpattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					| LooseValue<
+							T.Subpattern,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							BareNodesAt<T.PositionalPatternClause, 'subpattern'>
+					  >[]
 					| [Admit<T.PositionalPatternClause> | T.PositionalPatternClause.LooseConfig]
 		  ]
-		| [children: ListItems<LooseValue<T.Subpattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
+		| [
+				children: ListItems<
+					LooseValue<
+						T.Subpattern,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap,
+						BareNodesAt<T.PositionalPatternClause, 'subpattern'>
+					>[]
+				>
+		  ];
 	export type Kind = TSKindId.PositionalPatternClause;
 }
 
@@ -32447,10 +32574,30 @@ export namespace OrderByClause {
 	export type LooseArgs =
 		| [
 				...children:
-					| NonEmptyArgs<LooseValue<T.Ordering, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| NonEmptyArgs<
+							LooseValue<
+								T.Ordering,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								BareNodesAt<T.OrderByClause, 'orderings'>
+							>
+					  >
 					| [Admit<T.OrderByClause> | T.OrderByClause.LooseConfig]
 		  ]
-		| [children: ListItems<NonEmptyArgs<LooseValue<T.Ordering, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [
+				children: ListItems<
+					NonEmptyArgs<
+						LooseValue<
+							T.Ordering,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							BareNodesAt<T.OrderByClause, 'orderings'>
+						>
+					>
+				>
+		  ];
 	export type Kind = TSKindId.OrderByClause;
 	type NonEmptySlots = Proven<
 		[
@@ -33802,10 +33949,30 @@ export namespace TupleExpression {
 	export type LooseArgs =
 		| [
 				...children:
-					| TwoOrMoreArgs<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| TwoOrMoreArgs<
+							LooseValue<
+								T.Argument,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								BareNodesAt<T.TupleExpression, 'argument'>
+							>
+					  >
 					| [Admit<T.TupleExpression> | T.TupleExpression.LooseConfig]
 		  ]
-		| [children: ListItems<TwoOrMoreArgs<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [
+				children: ListItems<
+					TwoOrMoreArgs<
+						LooseValue<
+							T.Argument,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							BareNodesAt<T.TupleExpression, 'argument'>
+						>
+					>
+				>
+		  ];
 	export type Kind = TSKindId.TupleExpression;
 	type NonEmptySlots = Proven<
 		[
@@ -35062,7 +35229,8 @@ export namespace Attributes {
 							T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName,
 							T.LeafScalarMap,
 							T.LeafStringMap,
-							T.NamespaceMap
+							T.NamespaceMap,
+							BareNodesAt<T.Attributes, 'item'>
 					  >
 					| T.Attribute.LooseConfig
 				>
@@ -35074,7 +35242,8 @@ export namespace Attributes {
 							T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName,
 							T.LeafScalarMap,
 							T.LeafStringMap,
-							T.NamespaceMap
+							T.NamespaceMap,
+							BareNodesAt<T.Attributes, 'item'>
 					  >
 					| T.Attribute.LooseConfig
 				>
@@ -35086,7 +35255,8 @@ export namespace Attributes {
 								T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName,
 								T.LeafScalarMap,
 								T.LeafStringMap,
-								T.NamespaceMap
+								T.NamespaceMap,
+								BareNodesAt<T.Attributes, 'item'>
 						  >
 						| T.Attribute.LooseConfig
 					>
@@ -35100,7 +35270,8 @@ export namespace Attributes {
 								T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName,
 								T.LeafScalarMap,
 								T.LeafStringMap,
-								T.NamespaceMap
+								T.NamespaceMap,
+								BareNodesAt<T.Attributes, 'item'>
 						  >
 						| T.Attribute.LooseConfig
 					>
@@ -35250,7 +35421,8 @@ export namespace Arguments {
 							T.Argument | T.Expression | T.DeclarationExpression,
 							T.LeafScalarMap,
 							T.LeafStringMap,
-							T.NamespaceMap
+							T.NamespaceMap,
+							BareNodesAt<T.Arguments, 'item'>
 					  >
 					| T.Argument.LooseConfig
 				>
@@ -35262,7 +35434,8 @@ export namespace Arguments {
 							T.Argument | T.Expression | T.DeclarationExpression,
 							T.LeafScalarMap,
 							T.LeafStringMap,
-							T.NamespaceMap
+							T.NamespaceMap,
+							BareNodesAt<T.Arguments, 'item'>
 					  >
 					| T.Argument.LooseConfig
 				>
@@ -35274,7 +35447,8 @@ export namespace Arguments {
 								T.Argument | T.Expression | T.DeclarationExpression,
 								T.LeafScalarMap,
 								T.LeafStringMap,
-								T.NamespaceMap
+								T.NamespaceMap,
+								BareNodesAt<T.Arguments, 'item'>
 						  >
 						| T.Argument.LooseConfig
 					>
@@ -35288,7 +35462,8 @@ export namespace Arguments {
 								T.Argument | T.Expression | T.DeclarationExpression,
 								T.LeafScalarMap,
 								T.LeafStringMap,
-								T.NamespaceMap
+								T.NamespaceMap,
+								BareNodesAt<T.Arguments, 'item'>
 						  >
 						| T.Argument.LooseConfig
 					>
@@ -35545,21 +35720,39 @@ export namespace Subpatterns {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| LooseValue<T.Subpattern | T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<
+							T.Subpattern | T.Pattern,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							BareNodesAt<T.Subpatterns, 'item'>
+					  >
 					| T.Subpattern.LooseConfig
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| LooseValue<T.Subpattern | T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<
+							T.Subpattern | T.Pattern,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							BareNodesAt<T.Subpatterns, 'item'>
+					  >
 					| T.Subpattern.LooseConfig
 				>
 		  ]
 		| [
 				elements: ListItems<
 					NonEmptyArgs<
-						| LooseValue<T.Subpattern | T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						| LooseValue<
+								T.Subpattern | T.Pattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								BareNodesAt<T.Subpatterns, 'item'>
+						  >
 						| T.Subpattern.LooseConfig
 					>
 				>
@@ -35568,7 +35761,13 @@ export namespace Subpatterns {
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				elements: ListItems<
 					NonEmptyArgs<
-						| LooseValue<T.Subpattern | T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						| LooseValue<
+								T.Subpattern | T.Pattern,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								BareNodesAt<T.Subpatterns, 'item'>
+						  >
 						| T.Subpattern.LooseConfig
 					>
 				>

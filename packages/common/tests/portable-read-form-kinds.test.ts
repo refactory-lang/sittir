@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import python from '@sittir/python';
 import type { PortableBuildTable, PortableSlotRoute } from '@sittir/types';
 import { createEngine } from '../src/create-engine.ts';
-import { classifierOf, flagHolders, flagHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
+import { classifierOf, modifierHolders, modifierHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
 import { portableReader } from '../src/portable/read.ts';
 import { sharedEngine } from '../src/testing.ts';
 
@@ -17,13 +17,13 @@ const readerOf = (built: PortableBuildTable) =>
 		table: built,
 		classify: classifierOf(rows),
 		factsOf: () => [],
-		flagHolds: (value, flag) => flagHolds(rows, value, flag),
-		flagsOf: (kind) => Object.keys(rows.flags[kind] ?? {}),
+		modifierHolds: (value, flag) => modifierHolds(rows, value, flag),
+		modifiersOf: (kind) => Object.keys(rows.modifiers[kind] ?? {}),
 		textOf: (value) => portableTextOf(rows, value),
 		slotsOf: (node) => slotsOf(rows, node),
 		readSlots: (node, path, flags) => readSlots(rows, node, path, flags),
 		otherTested: (node, path) => otherTested(rows, node, path),
-		flagHolders: (node, flags) => flagHolders(rows, node, flags)
+		modifierHolders: (node, flags) => modifierHolders(rows, node, flags)
 	});
 
 const ITEM = 'element.resource';
@@ -47,8 +47,8 @@ describe('a step that enters one form of the kinds its grammar slot holds tests 
 		expect(slots.filter((slot) => !throughAsPattern(slot)).map((slot) => slot.steps[0]!.kinds)).toEqual([undefined]);
 	});
 
-	it('reads `with (a):` through the bare route even with no other slot gating the as_pattern route: the parenthesized expression is no as_pattern', () => {
-		expect(itemOf(withoutRequires, 'with (a):\n    pass\n')).toEqual({ $path: ITEM, value: { $path: 'expression.parenthesized', expression: 'a' } });
+	it('reads the first item of `with (a), b:` through the bare route even with no other slot gating the as_pattern route: the parenthesized expression is no as_pattern', () => {
+		expect(itemOf(withoutRequires, 'with (a), b:\n    pass\n')).toEqual({ $path: ITEM, value: { $path: 'expression.parenthesized', expression: 'a' } });
 		expect(itemOf(withoutRequires, 'with a as b:\n    pass\n')).toEqual({ $path: ITEM, value: 'a', target: 'b' });
 	});
 });

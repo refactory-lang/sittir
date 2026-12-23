@@ -10,14 +10,17 @@ import { emitPortable } from '../index.ts';
 
 const TREE = 'element.tree';
 
-async function treeBuild(merged: boolean) {
-	const label = "{ 0: variant('round', { default: true }), 1: variant('square') }";
+const FORMS = ['round', 'square'] as const;
+
+async function treeBuild(merged: boolean, first: (typeof FORMS)[number] = 'round') {
+	const label = `{ ${FORMS.map((form, at) => `${at}: variant('${form}'${form === first ? ', { default: true }' : ''})`).join(', ')} }`;
 	const raw = await evaluateTempGrammar(
 		{
 			extras: '/\\s/',
 			rules: [
-				'source: ($) => repeat(choice($.matcher, $.transcriber))',
+				'source: ($) => repeat(choice($.matcher, $.nested, $.transcriber))',
 				"matcher: ($) => seq('match', field('tree', $.matcher_tree))",
+				"nested: ($) => seq('nest', field('tree', $.matcher_tree))",
 				"transcriber: ($) => seq('make', field('tree', $.transcriber_tree))",
 				"matcher_tree: ($) => choice(seq('(', field('item', $.word), ')'), seq('[', field('item', $.word), ']'))",
 				"transcriber_tree: ($) => choice(seq('(', field('item', $.num), ')'), seq('[', field('item', $.num), ']'))",
@@ -25,23 +28,30 @@ async function treeBuild(merged: boolean) {
 			].join(', ')
 		},
 		`edits: { matcher_tree: ${label}, transcriber_tree: ${label} }`,
-		merged ? { bindings: `edits: { ${['round', 'square'].map((form) => `matcher_tree_${form}: { '.': merge('${form}_tree', ['matcher_tree_${form}', 'transcriber_tree_${form}']) }`).join(', ')} }` } : {}
+		merged ? { bindings: `edits: { ${FORMS.map((form) => `matcher_tree_${form}: { '.': merge('${form}_tree', ['matcher_tree_${form}', 'transcriber_tree_${form}']) }`).join(', ')} }` } : {}
 	);
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw);
 	hydrateSlotRefs(nodeMap);
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);
-	const claims = ['matcher', 'transcriber'].flatMap((of) => [
-		`(${of}) @statement.${of}`,
-		`(${of} tree: (_) @tree)`,
-		`(${of}_tree) @${TREE}`,
-		...['round', 'square'].flatMap((form) => [`(${of}_tree_${form}) @${TREE}.${form}`, `(${of}_tree_${form} item: (_) @item)`])
-	]);
+	const claims = [
+		...['matcher', 'nested', 'transcriber'].flatMap((holder) => [`(${holder}) @statement.${holder}`, `(${holder} tree: (_) @tree)`]),
+		...['matcher', 'transcriber'].flatMap((of) => [
+			`(${of}_tree) @${TREE}`,
+			...FORMS.flatMap((form) => [`(${of}_tree_${form}) @${TREE}.${form}`, `(${of}_tree_${form} item: (_) @item)`])
+		])
+	];
 	const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
 	const { emit, pickDiagnostics } = emitPortable(input, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map());
 	const idOf = (kind: string): number => nodeMap.nodes.get(kind)!.kindId!;
-	const defaultsTo = (kind: string): boolean => emit.table.paths[TREE]!.arms.find((arm) => arm.kind === idOf(kind))!.when!.some((test) => 'variant' in test && test.default === true);
+	const { arms } = emit.table.paths[TREE]!;
+	const defaultsTo = (kind: string): boolean => arms.find((arm) => arm.kind === idOf(kind))!.when!.some((test) => 'variant' in test && test.default === true);
+	const leadsAt = (holder: string): string | undefined => {
+		const lead = arms.find((arm) => arm.holders!.some(([id]) => id === idOf(holder)))!.kind;
+		return [...nodeMap.nodes.keys()].find((kind) => nodeMap.nodes.get(kind)!.kindId === lead);
+	};
+	const tests = arms.map((arm) => arm.when!.map((test) => JSON.stringify(test)));
 	const defaultSubtypes = ['matcher_tree', 'transcriber_tree'].map((kind) => model.get(kind)!.defaultSubtype);
-	return { defaultsTo, defaultSubtypes, undecided: pickDiagnostics.filter(({ code }) => code === 'portable-pick-undecided') };
+	return { defaultsTo, leadsAt, tests, defaultSubtypes, undecided: pickDiagnostics.filter(({ code }) => code === 'portable-pick-undecided') };
 }
 
 describe("a path read from the variants of two supertypes, whose holders each take one supertype's", () => {
@@ -52,6 +62,12 @@ describe("a path read from the variants of two supertypes, whose holders each ta
 		const { defaultsTo, undecided } = await treeBuild(merged);
 		expect(undecided).toEqual([]);
 		expect(['matcher_tree_round', 'matcher_tree_square', 'transcriber_tree_round', 'transcriber_tree_square'].filter(defaultsTo)).toEqual(['matcher_tree_round', 'transcriber_tree_round']);
+	});
+
+	it.each(FORMS)("tries each holder's default variant first, %s, and tests each arm once", async (first) => {
+		const { leadsAt, tests } = await treeBuild(false, first);
+		expect(['matcher', 'nested', 'transcriber'].map(leadsAt)).toEqual([`matcher_tree_${first}`, `matcher_tree_${first}`, `transcriber_tree_${first}`]);
+		for (const each of tests) expect(each).toEqual([...new Set(each)]);
 	});
 
 	it("names a supertype's default in the model by the grammar kind it is, as it names the other variants", async () => {

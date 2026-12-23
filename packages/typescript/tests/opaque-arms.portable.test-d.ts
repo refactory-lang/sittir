@@ -9,7 +9,7 @@ import type * as T from '../src/types.ts';
 
 type Item<S> = S extends readonly (infer E)[] ? E : S;
 type Holds<S, A> = [Extract<Item<S>, A>] extends [never] ? false : true;
-type Slot = TypeScriptMap['overrides']['attribute.call']['arguments'];
+type Slot = TypeScriptMap['overrides']['attribute']['arguments'];
 
 export const memberExpression: Holds<Slot, T.MemberExpression.Parsed> = false;
 export const doubleQuoted: Holds<Slot, T.StringDouble.Parsed> = false;

@@ -1,0 +1,11 @@
+import { ir } from '../src/ir.ts';
+
+const value = ir.string.double('"json"');
+
+export const byName = ir.importAttributeElements(ir.pair({ key: ir.identifier('type'), value }));
+export const byString = ir.importAttributeElements(ir.pair({ key: value, value }));
+
+// @ts-expect-error an import attribute's name is an identifier or a string: tsc refuses a number (TS1478)
+export const byNumber = ir.importAttributeElements(ir.pair({ key: ir.number('1'), value }));
+// @ts-expect-error tsc refuses a computed name there too
+export const byComputedName = ir.importAttributeElements(ir.pair({ key: ir.computedPropertyName(ir.identifier('k')), value }));

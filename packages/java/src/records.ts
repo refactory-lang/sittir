@@ -59,7 +59,7 @@ export const records = {
 	ArrayAccessNode: { words: 4, array: { word: 2 }, index: { word: 3 } },
 	MethodInvocationNode: { words: 4, content: { word: 2 }, arguments: { word: 3 } },
 	ArgumentListNode: { words: 3, expression: { word: 2, run: true } },
-	MethodReferenceNode: { words: 5, content: { word: 2 }, type_arguments: { word: 3 }, name: { word: 4 } },
+	MethodReferenceNode: { words: 5, content: { word: 2 }, type_arguments: { word: 3 }, method: { word: 4 } },
 	TypeArgumentsNode: { words: 3, element: { word: 2, run: true } },
 	WildcardNode: { words: 4, annotations: { word: 2, run: true }, wildcard_bounds: { word: 3 } },
 	WildcardBoundsNode: { words: 3, content: { word: 2 } },
@@ -123,10 +123,10 @@ export const records = {
 		value: { word: 6 },
 		body: { word: 7 }
 	},
-	MarkerAnnotationNode: { words: 3, name: { word: 2 } },
-	AnnotationNode: { words: 4, name: { word: 2 }, arguments: { word: 3 } },
+	MarkerAnnotationNode: { words: 3, path: { word: 2 } },
+	AnnotationNode: { words: 4, path: { word: 2 }, arguments: { word: 3 } },
 	AnnotationArgumentListNode: { words: 3, content: { word: 2, run: true } },
-	ElementValuePairNode: { words: 4, key: { word: 2 }, value: { word: 3 } },
+	ElementValuePairNode: { words: 4, parameter: { word: 2 }, value: { word: 3 } },
 	ElementValueArrayInitializerNode: { words: 3, element_values: { word: 2 } },
 	ModuleDeclarationNode: {
 		words: 6,

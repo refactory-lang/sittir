@@ -4,15 +4,6 @@ import type { RustMap } from '../src/portable/map.ts';
 
 type Fit<C extends P, P> = C;
 
-export declare namespace Clause.Macro.Rule {
-	type Child = V.Clause.Macro.Rule<RustMap>;
-	type Parent = V.Clause.Macro<RustMap, 'clause.macro.rule'>;
-	interface Restated {
-		readonly left: Fit<Child['left'], Parent['left']>;
-		readonly right: Fit<Child['right'], Parent['right']>;
-	}
-}
-
 export declare namespace Comment.Text {
 	type Child = V.Comment.Text<RustMap>;
 	type Parent = V.Comment<RustMap, 'comment.text'>;
@@ -21,31 +12,17 @@ export declare namespace Comment.Text {
 	}
 }
 
-export declare namespace Declaration.Extension.Conformance {
-	type Child = V.Declaration.Extension.Conformance<RustMap>;
-	type Parent = V.Declaration.Extension<RustMap, 'declaration.extension.conformance'>;
-	interface Restated {
-		readonly implements: Fit<Child['implements'], Parent['implements']>;
-		readonly members: Fit<Child['members'], Parent['members']>;
-		readonly traitClause: Fit<Child['traitClause'], Parent['traitClause']>;
-		readonly type: Fit<Child['type'], Parent['type']>;
-		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
-		readonly unsafe: Fit<Child['unsafe'], Parent['unsafe']>;
-		readonly whereClause: Fit<Child['whereClause'], Parent['whereClause']>;
-	}
-}
-
 export declare namespace Declaration.Function.Signature {
 	type Child = V.Declaration.Function.Signature<RustMap>;
 	type Parent = V.Declaration.Function<RustMap, 'declaration.function.signature'>;
 	interface Restated {
 		readonly async: Fit<Child['async'], Parent['async']>;
+		readonly bounds: Fit<Child['bounds'], Parent['bounds']>;
 		readonly name: Fit<Child['name'], Parent['name']>;
 		readonly parameters: Fit<Child['parameters'], Parent['parameters']>;
 		readonly receiver: Fit<Child['receiver'], Parent['receiver']>;
 		readonly returnType: Fit<Child['returnType'], Parent['returnType']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
-		readonly whereClause: Fit<Child['whereClause'], Parent['whereClause']>;
 	}
 }
 
@@ -74,13 +51,20 @@ export declare namespace Declaration.Member.Method.Signature {
 	type Parent = V.Declaration.Member.Method<RustMap, 'declaration.member.method.signature'>;
 	interface Restated {
 		readonly async: Fit<Child['async'], Parent['async']>;
+		readonly bounds: Fit<Child['bounds'], Parent['bounds']>;
 		readonly name: Fit<Child['name'], Parent['name']>;
 		readonly parameters: Fit<Child['parameters'], Parent['parameters']>;
 		readonly receiver: Fit<Child['receiver'], Parent['receiver']>;
 		readonly returnType: Fit<Child['returnType'], Parent['returnType']>;
-		readonly static: Fit<Child['static'], Parent['static']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
-		readonly whereClause: Fit<Child['whereClause'], Parent['whereClause']>;
+	}
+}
+
+export declare namespace Declaration.Member.Method.Static {
+	type Child = V.Declaration.Member.Method.Static<RustMap>;
+	type Parent = V.Declaration.Member.Method<RustMap, 'declaration.member.method.static'>;
+	interface Restated {
+		readonly name: Fit<Child['name'], Parent['name']>;
 	}
 }
 
@@ -124,9 +108,9 @@ export declare namespace Declaration.Type.TypeAlias.Associated {
 	type Child = V.Declaration.Type.TypeAlias.Associated<RustMap>;
 	type Parent = V.Declaration.Type.TypeAlias<RustMap, 'declaration.type.type_alias.associated'>;
 	interface Restated {
+		readonly bounds: Fit<Child['bounds'], Parent['bounds']>;
 		readonly name: Fit<Child['name'], Parent['name']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
-		readonly whereClause: Fit<Child['whereClause'], Parent['whereClause']>;
 	}
 }
 
@@ -134,7 +118,6 @@ export declare namespace Declaration.TypeParameter.Lifetime {
 	type Child = V.Declaration.TypeParameter.Lifetime<RustMap>;
 	type Parent = V.Declaration.TypeParameter<RustMap, 'declaration.type_parameter.lifetime'>;
 	interface Restated {
-		readonly attributes: Fit<Child['attributes'], Parent['attributes']>;
 		readonly const: Fit<Child['const'], Parent['const']>;
 		readonly default: Fit<Child['default'], Parent['default']>;
 		readonly name: Fit<Child['name'], Parent['name']>;
@@ -145,7 +128,6 @@ export declare namespace Declaration.TypeParameter.Value {
 	type Child = V.Declaration.TypeParameter.Value<RustMap>;
 	type Parent = V.Declaration.TypeParameter<RustMap, 'declaration.type_parameter.value'>;
 	interface Restated {
-		readonly attributes: Fit<Child['attributes'], Parent['attributes']>;
 		readonly bounds: Fit<Child['bounds'], Parent['bounds']>;
 		readonly const: Fit<Child['const'], Parent['const']>;
 		readonly default: Fit<Child['default'], Parent['default']>;
@@ -153,12 +135,11 @@ export declare namespace Declaration.TypeParameter.Value {
 	}
 }
 
-export declare namespace Element.Macro.TokenRepetition.Pattern {
-	type Child = V.Element.Macro.TokenRepetition.Pattern<RustMap>;
-	type Parent = V.Element.Macro.TokenRepetition<RustMap, 'element.macro.token_repetition.pattern'>;
+export declare namespace Element.Predicate.Lifetime {
+	type Child = V.Element.Predicate.Lifetime<RustMap>;
+	type Parent = V.Element.Predicate<RustMap, 'element.predicate.lifetime'>;
 	interface Restated {
-		readonly operator: Fit<Child['operator'], Parent['operator']>;
-		readonly separator: Fit<Child['separator'], Parent['separator']>;
+		readonly bounded: Fit<Child['bounded'], Parent['bounded']>;
 	}
 }
 
@@ -324,7 +305,7 @@ export declare namespace Expression.Call.Macro {
 	type Parent = V.Expression.Call<RustMap, 'expression.call.macro'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 	}
 }
 
@@ -333,7 +314,7 @@ export declare namespace Expression.Call.Member {
 	type Parent = V.Expression.Call<RustMap, 'expression.call.member'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 		readonly typeArguments: Fit<Child['typeArguments'], Parent['typeArguments']>;
 	}
 }
@@ -343,7 +324,7 @@ export declare namespace Expression.Call.Qualified {
 	type Parent = V.Expression.Call<RustMap, 'expression.call.qualified'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 	}
 }
 
@@ -463,11 +444,120 @@ export declare namespace Literal.String.Raw {
 	}
 }
 
-export declare namespace Pattern.Reference.Value {
-	type Child = V.Pattern.Reference.Value<RustMap>;
-	type Parent = V.Pattern.Reference<RustMap, 'pattern.reference.value'>;
+export declare namespace Macro.Identifier.Metavariable.Block {
+	type Child = V.Macro.Identifier.Metavariable.Block<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.block'>;
 	interface Restated {
-		readonly pattern: Fit<Child['pattern'], Parent['pattern']>;
+		// @ts-expect-error macro.identifier.metavariable.block: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Expression {
+	type Child = V.Macro.Identifier.Metavariable.Expression<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.expression'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.expression: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Identifier {
+	type Child = V.Macro.Identifier.Metavariable.Identifier<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.identifier'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.identifier: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Item {
+	type Child = V.Macro.Identifier.Metavariable.Item<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.item'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.item: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Lifetime {
+	type Child = V.Macro.Identifier.Metavariable.Lifetime<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.lifetime'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.lifetime: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Literal {
+	type Child = V.Macro.Identifier.Metavariable.Literal<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.literal'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.literal: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Meta {
+	type Child = V.Macro.Identifier.Metavariable.Meta<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.meta'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.meta: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Path {
+	type Child = V.Macro.Identifier.Metavariable.Path<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.path'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.path: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Pattern {
+	type Child = V.Macro.Identifier.Metavariable.Pattern<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.pattern'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.pattern: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Statement {
+	type Child = V.Macro.Identifier.Metavariable.Statement<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.statement'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.statement: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.TokenTree {
+	type Child = V.Macro.Identifier.Metavariable.TokenTree<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.token_tree'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.token_tree: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Type {
+	type Child = V.Macro.Identifier.Metavariable.Type<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.type'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.type: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Visibility {
+	type Child = V.Macro.Identifier.Metavariable.Visibility<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.visibility'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.visibility: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
 	}
 }
 
@@ -489,11 +579,20 @@ export declare namespace Statement.Loop.While {
 	}
 }
 
-export declare namespace Type.Generic.Turbofish {
-	type Child = V.Type.Generic.Turbofish<RustMap>;
-	type Parent = V.Type.Generic<RustMap, 'type.generic.turbofish'>;
+export declare namespace Type.Expression.Instantiation.Turbofish {
+	type Child = V.Type.Expression.Instantiation.Turbofish<RustMap>;
+	type Parent = V.Type.Expression.Instantiation<RustMap, 'type.expression.instantiation.turbofish'>;
 	interface Restated {
 		readonly type: Fit<Child['type'], Parent['type']>;
 		readonly typeArguments: Fit<Child['typeArguments'], Parent['typeArguments']>;
+	}
+}
+
+export declare namespace Type.Expression.Reference.Raw {
+	type Child = V.Type.Expression.Reference.Raw<RustMap>;
+	type Parent = V.Type.Expression.Reference<RustMap, 'type.expression.reference.raw'>;
+	interface Restated {
+		readonly exclusive: Fit<Child['exclusive'], Parent['exclusive']>;
+		readonly lifetime: Fit<Child['lifetime'], Parent['lifetime']>;
 	}
 }

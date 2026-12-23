@@ -25,7 +25,7 @@ describe.each(engines)('an array where a value goes ($nodeStorage storage)', ({ 
 	});
 
 	it("is an annotation's array of values", () => {
-		const pair = build.elementValuePair({ key: 'k', value: ['a', 1] });
+		const pair = build.elementValuePair({ parameter: 'k', value: ['a', 1] });
 		expect(pair.value()).toMatchObject({ $type: kinds.ElementValueArrayInitializer });
 		expect(String(pair)).toBe('k = { a , 1 }');
 		expect(String(build.annotationTypeElementDeclaration({ type: 'A', name: 'x', value: [1] }))).toBe('A x ( ) default { 1 } ;');
@@ -33,6 +33,6 @@ describe.each(engines)('an array where a value goes ($nodeStorage storage)', ({ 
 
 	it('leaves one value what it is', () => {
 		expect(String(build.variableDeclarator({ name: 'x', value: 1 }))).toBe('x = 1');
-		expect(String(build.elementValuePair({ key: 'k', value: 'a' }))).toBe('k = a');
+		expect(String(build.elementValuePair({ parameter: 'k', value: 'a' }))).toBe('k = a');
 	});
 });

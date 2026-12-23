@@ -2,7 +2,7 @@ import { foldDisplays, type KindDisplay } from './fold-displays.ts';
 import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import { CHOICE, SEQ, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
-import type { AnyRule, RenderRule, Rule, SimplifiedRule, SymbolRule } from '@sittir/model/rule';
+import type { RenderRule, Rule, SimplifiedRule, SymbolRule } from '@sittir/model/rule';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { type GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import { findEntryForKindName } from '@sittir/model/symbol-table';
@@ -11,8 +11,8 @@ import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { wideningOf, type KindOf, type NarrowingCtx } from './copy-narrowing.ts';
-import { asSourceHolds, isSlotLayout, layoutOf, mergeDifference, type MergeShape } from './merge-shape.ts';
-import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, foldedKindOf, isAliasEnvelopeKind, isFixedTextLeaf, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isTerminalValue, isUnresolvedRef, nodeOfRef, slotMaximum, slotMinimum, storageKindOfRef, storageNodeOf, surfaceNodeOf, type AssembledNode, type AssembledNonterminal, type DeriveCtx, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode } from './model/node-map.ts';
+import { asSourceHolds, copyDifference, foldDifference, isSlotLayout, layoutOf, slotKindsInLayout, slotText, type MergeShape } from './merge-shape.ts';
+import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isFixedTextLeaf, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isTerminalValue, isUnresolvedRef, nodeOfRef, slotMaximum, slotMinimum, storageKindOfRef, storageKindOfValue, storageNodeOf, surfaceNodeOf, withoutMinimum, type AssembledNode, type AssembledNonterminal, type DeriveCtx, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode, type SubtypeRef } from './model/node-map.ts';
 import { type UnresolvedRef } from '@sittir/model/node-model-members';
 
 export interface AliasStorage {
@@ -69,12 +69,19 @@ export function foldStorages(rules: Readonly<Record<string, SimplifiedRule>>, fo
 	);
 }
 
-export function copyFoldBodies<R extends AnyRule>(rules: Record<string, R>, folds: ReadonlyMap<string, readonly string[]>): void {
+export function copyFoldBodies(rules: Record<string, RenderRule>, folds: ReadonlyMap<string, readonly string[]>): void {
 	for (const [display, kinds] of folds) {
 		const { annotations: _annotations, inlinedFrom: _inlinedFrom, ...body } = rules[kinds[0]!]!;
-		const copy = withKindFacts(absorbAlignedIds(reownRuleIds(body as R, display), ...kinds.map((kind) => rules[kind]!)), rules[display]!);
+		const bodies = kinds.map((kind) => rules[kind]!);
+		const copy = withKindFacts(withOptionalLead(absorbAlignedIds(reownRuleIds(body as RenderRule, display), ...bodies), bodies), rules[display]!);
 		rules[display] = withOwnAnnotations(copy, { fold: kinds });
 	}
+}
+
+function withOptionalLead(copy: RenderRule, bodies: readonly RenderRule[]): RenderRule {
+	const leads = new Set(bodies.map(({ separator }) => separator?.leading));
+	if (copy.separator === undefined || leads.size !== 2 || !leads.has('mandatory') || !leads.has(undefined)) return copy;
+	return { ...copy, separator: { ...copy.separator, leading: 'optional', singleElementNeedsLeading: true } };
 }
 
 const refWalker = new RuleWalker<Rule>();
@@ -146,6 +153,7 @@ export function linkFolds(input: FoldInput): void {
 		if (node !== undefined && node.modelType !== 'alias') linkFold(node, fold, nodes, idFolds);
 	}
 	linkCopyFolds(input);
+	linkExternalFolds(nodes, idFolds);
 	const ctx: NodesCtx = { nodes };
 	const refused = [...nodes.values()].flatMap((display) => {
 		if (!isMergeDisplay(display)) return [];
@@ -181,6 +189,43 @@ function foldKindsUnder(kind: AssembledNode, ctx: NodesCtx): readonly AssembledN
 	};
 	for (const member of reached) for (const slot of storageNodeOf(member).slots) visit(slot.values);
 	return [...reached];
+}
+
+export interface DroppedSubtype {
+	readonly held: SubtypeRef;
+	readonly dropped: SubtypeRef;
+}
+
+export function refuseDroppedFoldKinds(nodes: ReadonlyMap<string, AssembledNode>, droppedBy: ReadonlyMap<string, readonly DroppedSubtype[]>): void {
+	const ctx: NodesCtx = { nodes };
+	const kindOf = ({ name, storageKindId }: SubtypeRef): AssembledNode | undefined => foldedKindOf({ node: { kind: 'unresolved-ref', name }, storageKindId, multiplicity: 'single' }, ctx);
+	const refused = [...droppedBy].flatMap(([supertype, subtypes]) =>
+		subtypes.flatMap(({ held, dropped }): EmitShapeFailure[] => {
+			const [first, other] = [kindOf(held), kindOf(dropped)];
+			const difference = first === undefined || other === undefined ? undefined : admittedDifference(first, other, ctx);
+			if (difference === undefined) return [];
+			return [
+				{
+					code: 'supertype-fold-kind-dropped',
+					ownerKind: supertype,
+					message: `supertype '${supertype}' shows '${first!.kind}' and '${other!.kind}' as '${held.name}' and holds only '${first!.kind}', but ${difference}`,
+					proposal: `give '${other!.kind}' a visible name of its own, or show it outside '${supertype}'`,
+					details: { supertype, fold: held.name, held: first!.kind, dropped: other!.kind }
+				}
+			];
+		})
+	);
+	if (refused.length > 0) throw emitShapeFailures(refused);
+}
+
+function admittedDifference(first: AssembledNode, other: AssembledNode, ctx: NodesCtx): string | undefined {
+	const admits = (slot: AssembledNonterminal): string =>
+		`${slotText({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot) })} admits ${[...new Set(heldKindsOf(slot, ctx))].sort().join(', ')}`;
+	for (const slot of storageNodeOf(first).slots) {
+		const [ours, theirs] = [admits(slot), admits(storageNodeOf(other).slots.find(({ name }) => name === slot.name)!)];
+		if (ours !== theirs) return `${ours} in '${first.kind}' and ${theirs} in '${other.kind}'`;
+	}
+	return undefined;
 }
 
 function heldFoldKinds(slot: AssembledNonterminal | undefined, ctx: NodesCtx): ReadonlyMap<string, string> {
@@ -220,18 +265,35 @@ function copyRefusal({ copy, source, reason }: { readonly copy: AssembledNode; r
 	};
 }
 
-function shapeOf(node: StorageNode): MergeShape {
+export function shapeOf(node: StorageNode | AbstractAssembledCompound, ctx: NodesCtx): MergeShape {
 	return {
 		kind: node.kind,
-		slots: node.slots.map((slot) => ({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot) })),
-		...(node instanceof AbstractAssembledCompound ? { template: node.templateLayout } : {})
+		slots: node.slots.map((slot) => ({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot), minimum: slotMinimum(slot) })),
+		...(node instanceof AbstractAssembledCompound
+			? { template: node.templateLayout, slotKinds: slotKindsInLayout(node.templateLayout, (name) => heldKindsOf(node.slots.find((slot) => slot.name === name), ctx)) }
+			: {})
 	};
+}
+
+function heldKindsOf(slot: AssembledNonterminal | undefined, ctx: NodesCtx): readonly string[] {
+	return (slot?.values ?? []).flatMap((value) => {
+		if ('value' in value && typeof value.value === 'string') return [JSON.stringify(value.value)];
+		const kind = storageKindOfValue(value, ctx);
+		if (kind === undefined) return [];
+		const concrete = ctx.nodes.has(kind) ? concreteKindsOf(kind, ctx) : [];
+		return concrete.length === 0 ? [kind] : concrete;
+	});
+}
+
+function chosenKindsOf(layout: unknown): readonly unknown[] {
+	const { CHOICE: arms, ...rest } = layout as { readonly CHOICE?: readonly unknown[] };
+	return arms === undefined || Object.keys(rest).length > 0 ? [layout] : arms.flatMap(chosenKindsOf);
 }
 
 function choosesContentArms(node: StorageNode): boolean {
 	if (!(node instanceof AbstractAssembledCompound) || node.slots.length !== 1) return false;
 	const values = node.slots[0]!.values;
-	return values.every(isNodeRef) && JSON.stringify(node.templateLayout) === JSON.stringify({ CHOICE: values.map((value) => ({ SYMBOL: storageKindOfRef(value.node) })) });
+	return values.every(isNodeRef) && JSON.stringify(chosenKindsOf(node.templateLayout)) === JSON.stringify(values.map((value) => ({ SYMBOL: storageKindOfRef(value.node) })));
 }
 
 interface ShownCopy {
@@ -289,11 +351,11 @@ function compoundOf(node: StorageNode): AbstractAssembledCompound | undefined {
 	return node instanceof AbstractAssembledCompound ? node : undefined;
 }
 
-function comparedShapes({ copy, source }: ShownCopy): Readonly<Record<'copy' | 'source', MergeShape>> {
+function comparedShapes({ copy, source }: ShownCopy, ctx: NodesCtx): Readonly<Record<'copy' | 'source', MergeShape>> {
 	const armsCompared = choosesContentArms(copy) && choosesContentArms(source);
 	const shape = (node: StorageNode): MergeShape => {
-		const { template, ...whole } = shapeOf(node);
-		const slots = node.slots.map((slot, at) => ({ ...whole.slots[at]!, minimum: slotMinimum(slot), maximum: slotMaximum(slot) }));
+		const { template, ...whole } = shapeOf(node, ctx);
+		const slots = node.slots.map((slot, at) => ({ ...whole.slots[at]!, maximum: slotMaximum(slot) }));
 		return { ...whole, slots, ...(armsCompared || template === undefined ? {} : { template }) };
 	};
 	return { copy: shape(copy), source: shape(source) };
@@ -324,8 +386,8 @@ function wholeCopiesOf({ facts, shown }: CopyFoldInput): ReadonlySet<string> {
 	const ctx: FoldCtx = { ...facts, wholeOf: wholeOfCopies(whole, shown), foldOf: (kind) => kind, heldWithin: (kind, held) => held.has(kind) };
 	const admitsWhole = ({ copy, source }: ShownCopy): boolean => {
 		if (compoundOf(copy) === undefined || compoundOf(source) === undefined) return false;
-		const shapes = comparedShapes({ copy, source });
-		return mergeDifference(shapes.source, shapes.copy) === undefined && wideningBetween({ copy, source }, ctx) === undefined && wideningBetween({ copy: source, source: copy }, ctx) === undefined;
+		const shapes = comparedShapes({ copy, source }, facts);
+		return copyDifference(shapes.source, shapes.copy) === undefined && wideningBetween({ copy, source }, ctx) === undefined && wideningBetween({ copy: source, source: copy }, ctx) === undefined;
 	};
 	runToFixpoint({
 		name: 'copies that fold whole',
@@ -369,8 +431,8 @@ function decideCopyFolds({ facts, shown }: CopyFoldInput): ReadonlyMap<string, C
 	const decisionOf = ({ copy, source }: ShownCopy): CopyDecision => {
 		const [ours, theirs] = [compoundOf(copy), compoundOf(source)];
 		if (ours === undefined || theirs === undefined) return { refused: 'it is not a compound like its source' };
-		const shapes = comparedShapes({ copy, source });
-		const difference = mergeDifference(shapes.source, asSourceHolds(shapes));
+		const shapes = comparedShapes({ copy, source }, facts);
+		const difference = copyDifference(shapes.source, asSourceHolds(shapes));
 		if (difference !== undefined) return { refused: `its shape is not the source shape: ${difference}` };
 		const fixed = ours.slots.find((slot) => slotMaximum(slot) !== undefined && slot.values.every(holdsText));
 		if (fixed !== undefined) return { refused: `${fixed.name} holds only fixed texts, which the source does not store as a list` };
@@ -408,13 +470,40 @@ function linkCopyFolds({ nodes, rules, derive }: FoldInput): void {
 		copy.irKey = undefined;
 		display.foldedKinds = [...(display.foldedKinds ?? [display]), copy];
 	}
-	for (const [ref, fold] of refsOfCopies) {
-		const held = ref as { node: AssembledNode | UnresolvedRef; copyOf?: string };
-		const display = surfaceNodeOf(fold.source);
-		held.node = isUnresolvedRef(ref.node) ? { kind: 'unresolved-ref', name: display.kind } : display;
-		delete held.copyOf;
-		delete ref.storage;
+	for (const [ref, fold] of refsOfCopies) pointRefAt(ref, surfaceNodeOf(fold.source));
+}
+
+function linkExternalFolds(nodes: ReadonlyMap<string, AssembledNode>, idFolds: ReadonlyMap<number, readonly number[]>): void {
+	const externals = new Map(
+		[...nodes.values()].flatMap((node) =>
+			node.modelType !== 'alias' && node.kindId !== undefined && node.kindEntry?.visibleExternal === true && isFixedTextLeaf(node) ? [[node.kindId, node] as const] : []
+		)
+	);
+	const sources = new Map<string, StorageNode>();
+	for (const [shown, tokens] of idFolds) {
+		const source = externals.get(shown);
+		if (source === undefined) continue;
+		for (const id of tokens) {
+			const token = externals.get(id);
+			if (token === undefined || token === source || token.text !== source.text) continue;
+			token.foldedInto = source;
+			token.userFacing = false;
+			token.irKey = undefined;
+			source.foldedKinds = [...(source.foldedKinds ?? [source]), token];
+			sources.set(token.kind, source);
+		}
 	}
+	for (const ref of slotRefsOf(nodes)) {
+		const source = sources.get(storageKindOfRef(ref.node));
+		if (source !== undefined) pointRefAt(ref, source);
+	}
+}
+
+function pointRefAt(ref: NodeBackedRef, node: StorageNode | AssembledNode): void {
+	const held = ref as { node: AssembledNode | UnresolvedRef; copyOf?: string };
+	held.node = isUnresolvedRef(ref.node) ? { kind: 'unresolved-ref', name: node.kind } : node;
+	delete held.copyOf;
+	delete ref.storage;
 }
 
 function linkFold(display: StorageNode, fold: readonly string[], nodes: ReadonlyMap<string, AssembledNode>, idFolds: ReadonlyMap<number, readonly number[]>): void {
@@ -440,17 +529,16 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 			message: `merge '${display.kind}': the parser shows ${fold.join(', ')} as more than one symbol`,
 			details: { merge: display.kind, kinds: fold }
 		});
+	const difference = foldDifference([first, ...kinds.filter((kind) => kind !== first)].map((kind) => shapeOf(kind, { nodes })));
+	if (difference !== undefined) throw emitShapeFailure(mergeRefusal({ display, kinds: fold, reason: difference }));
 	for (const member of kinds) {
-		const difference = mergeDifference(shapeOf(first), shapeOf(member));
-		if (difference !== undefined) throw emitShapeFailure(mergeRefusal({ display, kinds: fold, reason: difference }));
 		member.foldedInto = display;
 		member.userFacing = false;
 	}
+	const heldOf = (slot: AssembledNonterminal): readonly AssembledNonterminal[] => kinds.flatMap((member) => member.slots.filter((held) => held.name === slot.name));
 	display.foldedKinds = kinds;
 	(display as { kindEntry?: unknown }).kindEntry ??= first.kindEntry;
-	(display as unknown as { _slots: readonly AssembledNonterminal[] })._slots = Object.freeze(
-		display.slots.map((slot) => withHeldValues(slot, kinds.flatMap((member) => member.slots.filter((held) => held.name === slot.name).flatMap((held) => held.values))))
-	);
+	(display as unknown as { _slots: readonly AssembledNonterminal[] })._slots = Object.freeze(display.slots.map((slot) => withHeldSlots(slot, heldOf(slot))));
 }
 
 function valueKey(value: NodeOrTerminal): string {
@@ -459,8 +547,12 @@ function valueKey(value: NodeOrTerminal): string {
 	return node === undefined ? '?' : `${isUnresolvedRef(node) ? `u:${node.name}` : `n:${node.kind}`}#${storageKindId ?? ''}`;
 }
 
-function withHeldValues(slot: AssembledNonterminal, held: readonly NodeOrTerminal[]): AssembledNonterminal {
-	return Object.assign(Object.create(Object.getPrototypeOf(slot)) as AssembledNonterminal, slot, { values: heldUnion(slot.values, held) });
+function withHeldSlots(slot: AssembledNonterminal, held: readonly AssembledNonterminal[]): AssembledNonterminal {
+	const values = heldUnion(slot.values, held.flatMap(({ values }) => values));
+	const everyKindNeedsTwo = held.every((each) => slotMinimum(each) === 2);
+	return Object.assign(Object.create(Object.getPrototypeOf(slot)) as AssembledNonterminal, slot, {
+		values: everyKindNeedsTwo ? values : withoutMinimum(values)
+	});
 }
 
 function heldUnion(own: readonly NodeOrTerminal[], held: readonly NodeOrTerminal[]): readonly NodeOrTerminal[] {

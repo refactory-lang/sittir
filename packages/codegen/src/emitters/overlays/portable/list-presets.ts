@@ -6,7 +6,7 @@ export interface ListPresetInput {
 	readonly slotAt: (kind: string, key: string) => { readonly list: boolean; readonly kinds: readonly string[] } | undefined;
 	readonly textOfKind: (id: number) => string | undefined;
 	readonly claimsAt: (path: string, kind: string) => unknown;
-	readonly flagPlanned: (kind: string, flag: string) => boolean;
+	readonly modifierPlanned: (kind: string, modifier: string) => boolean;
 }
 
 const testsPlan = (held: unknown, kind: number | undefined, text: string | undefined): boolean => {
@@ -21,7 +21,7 @@ const testsPlan = (held: unknown, kind: number | undefined, text: string | undef
 	return testsPlan(plan.plan, kind, text);
 };
 
-export function uncoveredListPresets({ table, kindOf, slotAt, textOfKind, claimsAt, flagPlanned }: ListPresetInput): readonly string[] {
+export function uncoveredListPresets({ table, kindOf, slotAt, textOfKind, claimsAt, modifierPlanned }: ListPresetInput): readonly string[] {
 	const crossesList = (kind: string, preset: PortablePreset): boolean => {
 		let held: readonly string[] = [kind];
 		for (const step of preset.steps) {
@@ -37,16 +37,16 @@ export function uncoveredListPresets({ table, kindOf, slotAt, textOfKind, claims
 			const kind = kindOf(arm.kind);
 			if (kind === undefined) continue;
 			const presets = [
-				...arm.presets.map((preset) => ({ flag: undefined, preset })),
-				...Object.entries(arm.flags).flatMap(([flag, step]) => (step.presets ?? []).map((preset) => ({ flag, preset })))
+				...arm.presets.map((preset) => ({ modifier: undefined, preset })),
+				...Object.entries(arm.modifiers).flatMap(([modifier, step]) => (step.presets ?? []).map((preset) => ({ modifier, preset })))
 			];
-			for (const { flag, preset } of presets) {
+			for (const { modifier, preset } of presets) {
 				if ((preset.text === undefined && preset.kind === undefined) || !crossesList(kind, preset)) continue;
-				if (flag !== undefined && flagPlanned(kind, flag)) continue;
+				if (modifier !== undefined && modifierPlanned(kind, modifier)) continue;
 				const text = preset.text ?? (preset.kind === undefined ? undefined : textOfKind(preset.kind));
 				if (testsPlan(claimsAt(path, kind), preset.kind, text)) continue;
 				const written = preset.text !== undefined ? `text ${JSON.stringify(preset.text)}` : `kind ${preset.kind}`;
-				uncovered.push(`${path} (${kind}) ${flag === undefined ? 'presets' : `flag ${flag}`} ${preset.steps.map((step) => step.key).join('.')} ${written}`);
+				uncovered.push(`${path} (${kind}) ${modifier === undefined ? 'presets' : `modifier ${modifier}`} ${preset.steps.map((step) => step.key).join('.')} ${written}`);
 			}
 		}
 	return uncovered;

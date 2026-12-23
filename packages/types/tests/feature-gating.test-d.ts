@@ -11,7 +11,7 @@ export type LackedPathIsMissing = Expect<Equal<V.Paths<Lacking>['declaration.typ
 export type HeldPathIsItsInterface = Expect<Equal<V.Paths<Holding>['declaration.type.struct'], V.Declaration.Type.Struct<Holding>>>;
 
 export type LackedSlotIsMissing = Expect<
-	Equal<V.Type.Reference<Lacking>['lifetime'], V.Missing<V.Lifetimes> | undefined>
+	Equal<V.Type.Expression.Reference<Lacking>['lifetime'], V.Missing<V.Lifetimes> | undefined>
 >;
 
 export type LevelHoldsAHeldPath = Expect<

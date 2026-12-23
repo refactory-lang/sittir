@@ -1,4 +1,4 @@
-import { nullaryBuilt, readableEntries, readableFlags, textBuilt, type PortableCarry } from '@sittir/common/engine';
+import { nullaryBuilt, readableEntries, readableModifiers, textBuilt, type PortableCarry } from '@sittir/common/engine';
 import type { PortableBuildArm } from '@sittir/types';
 import { type ModelNode, type SlotModel } from '../../../bindings/facts.ts';
 import { type ModelSlot } from '@sittir/model/node-model-portable';
@@ -8,7 +8,7 @@ import { type SlotStep } from '@sittir/model/node-model-portable';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { fixedTextKinds } from '../../kind-discriminant.ts';
 import { findKindEntry } from '../../../compiler/model/kind-discriminant.ts';
-import { foldNarrowingsOf } from '../../types.ts';
+import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 import type { PortableTypedInput } from './typed.ts';
 
 export function refinedBy(model: SlotModel, entries: readonly ReadEntry[], entry: ReadEntry): (path: readonly SlotStep[]) => readonly string[] {
@@ -49,7 +49,7 @@ export interface ExactSet {
 
 export type ExactSlots = ReadonlyMap<string, ReadonlyMap<string, ExactSet>>;
 
-const KIND_REASONS: ReadonlySet<RawReason> = new Set<RawReason>(['flags', 'readOnly', 'unread', 'text']);
+const KIND_REASONS: ReadonlySet<RawReason> = new Set<RawReason>(['modifiers', 'readOnly', 'unread', 'text']);
 
 export const rawGroupOf = (reasons: readonly RawReason[]): 'kind' | 'value' => (reasons.some((reason) => KIND_REASONS.has(reason)) ? 'kind' : 'value');
 
@@ -181,7 +181,7 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, ta
 }
 
 export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exactReadsOf(input)): ExactSlots {
-	const { routes, input: grammarInput, nodeMap, kindEntries, table, presetCarried, totalIntegerReads, freeTextClosedBy, flags } = input;
+	const { routes, input: grammarInput, nodeMap, kindEntries, table, presetCarried, totalIntegerReads, freeTextClosedBy, modifiers: flags } = input;
 	const { model, vocabulary } = grammarInput;
 	const { own, readPaths, entriesFor, readPathsOf, literalTextsOf, slotLevelOf, readsIn, viewClassOf } = reads;
 	const nodeOf = (kind: string): ModelNode | undefined => modelNode(model, kind);
@@ -196,7 +196,7 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 	const reached = (kind: string): ReadonlySet<string> => {
 		const out = new Set<string>();
 		for (const entry of entriesFor(kind) ?? []) {
-			for (const route of entryRoutes(entry)) if (route.flag !== true) for (const step of route.path ?? []) if (step.owner === kind) out.add(step.slot);
+			for (const route of entryRoutes(entry)) if (route.modifier !== true) for (const step of route.path ?? []) if (step.owner === kind) out.add(step.slot);
 			for (const slot of [...entry.pins.map((pin) => pin.slot), ...entry.absent, ...entry.present]) out.add(slot);
 		}
 		return out;
@@ -233,8 +233,8 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 		const builtWhole = structural.length > 0 && structural.every((arm) => nullaryBuilt(table, arm));
 		const readsText = !builtWhole && (node.slots.length === 0 || (structural.length > 0 && structural.every((arm) => (arm.slots.length === 0 && arm.seated !== undefined) || textBuilt(table, arm))));
 		if (readsText && !structural.every((arm) => textBuilt(table, arm))) out.push('text');
-		const readable = new Set(structural.flatMap(readableFlags));
-		if ((flags.get(kind) ?? []).some((flag) => !readable.has(flag))) out.push('flags');
+		const readable = new Set(structural.flatMap(readableModifiers));
+		if ((flags.get(kind) ?? []).some((flag) => !readable.has(flag))) out.push('modifiers');
 		const touched = reached(kind);
 		if (structural.length > 0 && node.slots.some((slot) => !touched.has(slot.name) && concreteKinds(model, slot.kinds).some((k) => !token(k)))) out.push('unread');
 		reasonsCache.set(kind, out);
@@ -266,7 +266,7 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 				const sure = guaranteedBy(model, entry);
 				const refined = refinedBy(model, list, entry);
 				for (const route of entry.slots) {
-					if (route.name !== name || route.flag === true) continue;
+					if (route.name !== name || route.modifier === true) continue;
 					const except = new Set(exceptOf(route));
 					const slotKinds = route.route === 'kind' ? [route.kind] : route.route === 'slot' || route.route === 'nested' ? (route.slot?.kinds ?? []).filter((k) => !except.has(k)) : [];
 					const last = route.path?.at(-1);
@@ -300,9 +300,9 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 	const narrowedNameOf = (kind: string): string | null | undefined => {
 		const node = nodeMap.nodes.get(kind);
 		if (node?.foldedInto === undefined) return undefined;
-		return narrowing.has(node) ? node.typeName : null;
+		return narrowing.has(node) ? foldNarrowingNameOf(node) : null;
 	};
-	const narrowedMembers = new Map([...narrowing.keys()].map((member) => [member.typeName, member] as const));
+	const narrowedMembers = new Map([...narrowing.keys()].map((member) => [foldNarrowingNameOf(member), member] as const));
 	const admittedBy = (name: string, accessor: string): ReadonlySet<string> => {
 		const held = modelNode(model, narrowedMembers.get(name)!.kind)?.slots.find((slot) => slot.propertyName === accessor);
 		return new Set(held === undefined ? [''] : [...concreteKinds(model, held.kinds), ...held.terminals.map((text) => q(text)), ...(held.required ? [] : [''])]);
@@ -370,7 +370,7 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 	const out = new Map<string, Map<string, ExactSet>>();
 	for (const path of [...vocabulary.kinds.keys()].filter((p) => readPaths.has(p) || claimed.has(p)).sort())
 		for (const [slot, declared] of vocabulary.slots(path)) {
-			if (declared.flag) continue;
+			if (declared.modifier) continue;
 			const level = slotLevelOf(path, slot);
 			const { kinds: routed, texts: terminals, interior, parts: held, owned } = routeKinds(path, slot);
 			if (level === undefined && routed.length === 0 && terminals.length === 0 && !interior && held.length === 0) continue;

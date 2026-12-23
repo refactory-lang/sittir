@@ -23,6 +23,12 @@ describe.each(engines)('a config for a type path ($nodeStorage storage, $verifyS
 		expect(tokens(engine.build.dynamicType({ $type, qualifier: 'x', name: 'Y' }))).toBe('dynx::Y');
 	});
 
+	it('builds one item of a list of bounds, as several do', () => {
+		const item = { $type, qualifier: 'x', name: 'Y' } as const;
+		expect(tokens(engine.build.dynamicType(item, item))).toBe('dynx::Y+x::Y');
+		expect(tokens(engine.build.abstractType(item))).toBe('implx::Y');
+	});
+
 	it.runIf(verifyStructure === 'runtime')('is refused where the types refuse it: a path that ends in super', () => {
 		expect(() => untyped.fieldDeclaration!({ name: 'a', type: { $type, qualifier: 'x', name: 'super' } })).toThrow(/field_declaration\.type: holds scoped_type_identifier, which this qualified_identifier is not: its name holds super/);
 	});

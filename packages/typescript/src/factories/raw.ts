@@ -89,7 +89,6 @@ export const buildNull = O.buildNull;
 export const buildUndefined = O.buildUndefined;
 export const buildArguments = dispatched(() => backend().buildArguments);
 export const buildDecorator = dispatched(() => backend().buildDecorator);
-export const buildDecoratorMemberExpression = dispatched(() => backend().buildDecoratorMemberExpression);
 export const buildDecoratorCallExpression = dispatched(() => backend().buildDecoratorCallExpression);
 export const buildClassBody = dispatched(() => backend().buildClassBody);
 export const buildFormalParameters = dispatched(() => backend().buildFormalParameters);
@@ -105,7 +104,6 @@ export const buildTypeAssertion = dispatched(() => backend().buildTypeAssertion)
 export const buildAsExpression = dispatched(() => backend().buildAsExpression);
 export const buildSatisfiesExpression = dispatched(() => backend().buildSatisfiesExpression);
 export const buildInstantiationExpression = dispatched(() => backend().buildInstantiationExpression);
-export const buildImportRequireClause = dispatched(() => backend().buildImportRequireClause);
 export const buildExtendsClause = dispatched(() => backend().buildExtendsClause);
 export const buildExtendsClauseSingle = dispatched(() => backend().buildExtendsClauseSingle);
 export const buildImplementsClause = dispatched(() => backend().buildImplementsClause);
@@ -113,7 +111,6 @@ export const buildAmbientDeclaration = dispatched(() => backend().buildAmbientDe
 export const buildAbstractClassDeclaration = dispatched(() => backend().buildAbstractClassDeclaration);
 export const buildModule = dispatched(() => backend().buildModule);
 export const buildInternalModule = dispatched(() => backend().buildInternalModule);
-export const buildImportAlias = dispatched(() => backend().buildImportAlias);
 export const buildInterfaceDeclaration = dispatched(() => backend().buildInterfaceDeclaration);
 export const buildExtendsTypeClause = dispatched(() => backend().buildExtendsTypeClause);
 export const buildEnumDeclaration = dispatched(() => backend().buildEnumDeclaration);
@@ -123,16 +120,7 @@ export const buildTypeAliasDeclaration = dispatched(() => backend().buildTypeAli
 export const buildOverrideModifier = O.buildOverrideModifier;
 export const buildRequiredParameter = dispatched(() => backend().buildRequiredParameter);
 export const buildOptionalParameter = dispatched(() => backend().buildOptionalParameter);
-export const buildOmittingTypeAnnotation = dispatched(() => backend().buildOmittingTypeAnnotation);
-export const buildAddingTypeAnnotation = dispatched(() => backend().buildAddingTypeAnnotation);
-export const buildOptingTypeAnnotation = dispatched(() => backend().buildOptingTypeAnnotation);
 export const buildTypeAnnotation = dispatched(() => backend().buildTypeAnnotation);
-export const buildTypeQueryMemberExpressionInTypeAnnotation = dispatched(
-	() => backend().buildTypeQueryMemberExpressionInTypeAnnotation
-);
-export const buildTypeQueryCallExpressionInTypeAnnotation = dispatched(
-	() => backend().buildTypeQueryCallExpressionInTypeAnnotation
-);
 export const buildAsserts = dispatched(() => backend().buildAsserts);
 export const buildAssertsAnnotation = dispatched(() => backend().buildAssertsAnnotation);
 export const buildTupleParameter = dispatched(() => backend().buildTupleParameter);
@@ -149,15 +137,11 @@ export const buildTypePredicate = dispatched(() => backend().buildTypePredicate)
 export const buildTypePredicateAnnotation = dispatched(() => backend().buildTypePredicateAnnotation);
 export const buildTypeQueryMemberExpression = dispatched(() => backend().buildTypeQueryMemberExpression);
 export const buildTypeQuerySubscriptExpression = dispatched(() => backend().buildTypeQuerySubscriptExpression);
-export const buildTypeQueryCallExpression = dispatched(() => backend().buildTypeQueryCallExpression);
 export const buildTypeQueryInstantiationExpression = dispatched(() => backend().buildTypeQueryInstantiationExpression);
 export const buildTypeQuery = dispatched(() => backend().buildTypeQuery);
 export const buildIndexTypeQuery = dispatched(() => backend().buildIndexTypeQuery);
 export const buildLookupType = dispatched(() => backend().buildLookupType);
-export const buildMappedTypeClause = dispatched(() => backend().buildMappedTypeClause);
 export const buildLiteralType = dispatched(() => backend().buildLiteralType);
-export const buildExistentialType = O.buildExistentialType;
-export const buildFlowMaybeType = dispatched(() => backend().buildFlowMaybeType);
 export const buildParenthesizedType = dispatched(() => backend().buildParenthesizedType);
 export const buildTypeArguments = dispatched(() => backend().buildTypeArguments);
 export const buildObjectType = dispatched(() => backend().buildObjectType);
@@ -168,11 +152,10 @@ export const buildTypeParameter = dispatched(() => backend().buildTypeParameter)
 export const buildDefaultType = dispatched(() => backend().buildDefaultType);
 export const buildConstraint = dispatched(() => backend().buildConstraint);
 export const buildConstructSignature = dispatched(() => backend().buildConstructSignature);
+export const buildIndexSignature = dispatched(() => backend().buildIndexSignature);
 export const buildArrayType = dispatched(() => backend().buildArrayType);
 export const buildTupleType = dispatched(() => backend().buildTupleType);
 export const buildReadonlyType = dispatched(() => backend().buildReadonlyType);
-export const buildUnionType = dispatched(() => backend().buildUnionType);
-export const buildIntersectionType = dispatched(() => backend().buildIntersectionType);
 export const buildFunctionType = dispatched(() => backend().buildFunctionType);
 export const buildExportSpecifiers = dispatched(() => backend().buildExportSpecifiers);
 export const buildImportSpecifiers = dispatched(() => backend().buildImportSpecifiers);
@@ -185,6 +168,13 @@ export const buildTupleTypeMembers = dispatched(() => backend().buildTupleTypeMe
 export const buildImportClauseGroup = dispatched(() => backend().buildImportClauseGroup);
 export const buildCatchClauseGroup = dispatched(() => backend().buildCatchClauseGroup);
 export const buildGetAccessorSignature = dispatched(() => backend().buildGetAccessorSignature);
+export const buildImportAttributeElements = dispatched(() => backend().buildImportAttributeElements);
+export const buildImportTypeAttributes = dispatched(() => backend().buildImportTypeAttributes);
+export const buildImportType = dispatched(() => backend().buildImportType);
+export const buildMappedTypeTypeParameter = dispatched(() => backend().buildMappedTypeTypeParameter);
+export const buildMappedTypeReadonlyToken = dispatched(() => backend().buildMappedTypeReadonlyToken);
+export const buildMappedTypeQuestionToken = dispatched(() => backend().buildMappedTypeQuestionToken);
+export const buildMappedType = dispatched(() => backend().buildMappedType);
 export const buildForBinding = dispatched(() => backend().buildForBinding);
 export const buildObjectTypeContent = dispatched(() => backend().buildObjectTypeContent);
 export const buildCommentLine = dispatched(() => backend().buildCommentLine);
@@ -210,9 +200,6 @@ export const buildClassBodyMemberMethod = dispatched(() => backend().buildClassB
 export const buildClassBodyMemberMethodSig = dispatched(() => backend().buildClassBodyMemberMethodSig);
 export const buildClassBodyMemberDeclaration = dispatched(() => backend().buildClassBodyMemberDeclaration);
 export const buildAmbientDeclarationGlobal = dispatched(() => backend().buildAmbientDeclarationGlobal);
-export const buildAmbientDeclarationModule = dispatched(() => backend().buildAmbientDeclarationModule);
-export const buildIndexSignatureColon = dispatched(() => backend().buildIndexSignatureColon);
-export const buildIndexSignatureMappedTypeClause = dispatched(() => backend().buildIndexSignatureMappedTypeClause);
 export const buildImportStatementClauseFrom = dispatched(() => backend().buildImportStatementClauseFrom);
 export const buildYieldExpressionDelegate = dispatched(() => backend().buildYieldExpressionDelegate);
 export const buildOptionalChainMarker = O.buildOptionalChainMarker;
@@ -267,11 +254,20 @@ export const buildMethodDefinitionSetter = dispatched(() => backend().buildMetho
 export const buildMethodSignaturePlain = dispatched(() => backend().buildMethodSignaturePlain);
 export const buildMethodSignatureGetter = dispatched(() => backend().buildMethodSignatureGetter);
 export const buildMethodSignatureSetter = dispatched(() => backend().buildMethodSignatureSetter);
+export const buildImportAliasEntityName = dispatched(() => backend().buildImportAliasEntityName);
+export const buildImportAliasExternalModuleReference = dispatched(
+	() => backend().buildImportAliasExternalModuleReference
+);
 export const buildAbstractMethodSignaturePlain = dispatched(() => backend().buildAbstractMethodSignaturePlain);
 export const buildAbstractMethodSignatureGetter = dispatched(() => backend().buildAbstractMethodSignatureGetter);
 export const buildAbstractMethodSignatureSetter = dispatched(() => backend().buildAbstractMethodSignatureSetter);
 export const buildPublicFieldDefinitionPlain = dispatched(() => backend().buildPublicFieldDefinitionPlain);
 export const buildPublicFieldDefinitionAccessor = dispatched(() => backend().buildPublicFieldDefinitionAccessor);
+export const buildPublicFieldDefinitionAccessorDefinite = dispatched(
+	() => backend().buildPublicFieldDefinitionAccessorDefinite
+);
+export const buildObjectProperties = dispatched(() => backend().buildObjectProperties);
+export const buildObjectPatternProperties = dispatched(() => backend().buildObjectPatternProperties);
 export const buildHtmlComment = dispatched(() => backend().buildHtmlComment);
 export const buildJsxText = dispatched(() => backend().buildJsxText);
 export const buildTemplateChars = dispatched(() => backend().buildTemplateChars);
@@ -296,6 +292,8 @@ export const buildErrorRecovery = dispatched(() => backend().buildErrorRecovery)
 export const buildQualifiedIdentifier = dispatched(() => backend().buildQualifiedIdentifier);
 export const buildInterfaceBody = dispatched(() => backend().buildInterfaceBody);
 export const buildThisType = O.buildThisType;
+export const buildOrTypeExpression = dispatched(() => backend().buildOrTypeExpression);
+export const buildAndTypeExpression = dispatched(() => backend().buildAndTypeExpression);
 
 export const _factoryMap = {
 	program: buildProgram,
@@ -380,7 +378,6 @@ export const _factoryMap = {
 	undefined: buildUndefined,
 	arguments: buildArguments,
 	decorator: buildDecorator,
-	decorator_member_expression: buildDecoratorMemberExpression,
 	decorator_call_expression: buildDecoratorCallExpression,
 	class_body: buildClassBody,
 	formal_parameters: buildFormalParameters,
@@ -396,7 +393,6 @@ export const _factoryMap = {
 	as_expression: buildAsExpression,
 	satisfies_expression: buildSatisfiesExpression,
 	instantiation_expression: buildInstantiationExpression,
-	import_require_clause: buildImportRequireClause,
 	extends_clause: buildExtendsClause,
 	extends_clause_single: buildExtendsClauseSingle,
 	implements_clause: buildImplementsClause,
@@ -404,7 +400,6 @@ export const _factoryMap = {
 	abstract_class_declaration: buildAbstractClassDeclaration,
 	module: buildModule,
 	internal_module: buildInternalModule,
-	import_alias: buildImportAlias,
 	interface_declaration: buildInterfaceDeclaration,
 	extends_type_clause: buildExtendsTypeClause,
 	enum_declaration: buildEnumDeclaration,
@@ -414,12 +409,7 @@ export const _factoryMap = {
 	override_modifier: buildOverrideModifier,
 	required_parameter: buildRequiredParameter,
 	optional_parameter: buildOptionalParameter,
-	omitting_type_annotation: buildOmittingTypeAnnotation,
-	adding_type_annotation: buildAddingTypeAnnotation,
-	opting_type_annotation: buildOptingTypeAnnotation,
 	type_annotation: buildTypeAnnotation,
-	type_query_member_expression_in_type_annotation: buildTypeQueryMemberExpressionInTypeAnnotation,
-	type_query_call_expression_in_type_annotation: buildTypeQueryCallExpressionInTypeAnnotation,
 	asserts: buildAsserts,
 	asserts_annotation: buildAssertsAnnotation,
 	tuple_parameter: buildTupleParameter,
@@ -436,15 +426,11 @@ export const _factoryMap = {
 	type_predicate_annotation: buildTypePredicateAnnotation,
 	type_query_member_expression: buildTypeQueryMemberExpression,
 	type_query_subscript_expression: buildTypeQuerySubscriptExpression,
-	type_query_call_expression: buildTypeQueryCallExpression,
 	type_query_instantiation_expression: buildTypeQueryInstantiationExpression,
 	type_query: buildTypeQuery,
 	index_type_query: buildIndexTypeQuery,
 	lookup_type: buildLookupType,
-	mapped_type_clause: buildMappedTypeClause,
 	literal_type: buildLiteralType,
-	existential_type: buildExistentialType,
-	flow_maybe_type: buildFlowMaybeType,
 	parenthesized_type: buildParenthesizedType,
 	type_arguments: buildTypeArguments,
 	object_type: buildObjectType,
@@ -455,11 +441,10 @@ export const _factoryMap = {
 	default_type: buildDefaultType,
 	constraint: buildConstraint,
 	construct_signature: buildConstructSignature,
+	index_signature: buildIndexSignature,
 	array_type: buildArrayType,
 	tuple_type: buildTupleType,
 	readonly_type: buildReadonlyType,
-	union_type: buildUnionType,
-	intersection_type: buildIntersectionType,
 	function_type: buildFunctionType,
 	export_specifiers: buildExportSpecifiers,
 	import_specifiers: buildImportSpecifiers,
@@ -472,6 +457,13 @@ export const _factoryMap = {
 	import_clause_group: buildImportClauseGroup,
 	catch_clause_group: buildCatchClauseGroup,
 	_get_accessor_signature: buildGetAccessorSignature,
+	import_attribute_elements: buildImportAttributeElements,
+	import_type_attributes: buildImportTypeAttributes,
+	import_type: buildImportType,
+	mapped_type_type_parameter: buildMappedTypeTypeParameter,
+	mapped_type_readonly_token: buildMappedTypeReadonlyToken,
+	mapped_type_question_token: buildMappedTypeQuestionToken,
+	mapped_type: buildMappedType,
 	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,
@@ -497,9 +489,6 @@ export const _factoryMap = {
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
 	class_body_member_declaration: buildClassBodyMemberDeclaration,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,
-	ambient_declaration_module: buildAmbientDeclarationModule,
-	index_signature_colon: buildIndexSignatureColon,
-	index_signature_mapped_type_clause: buildIndexSignatureMappedTypeClause,
 	import_statement_clause_from: buildImportStatementClauseFrom,
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,
@@ -544,11 +533,16 @@ export const _factoryMap = {
 	method_signature_plain: buildMethodSignaturePlain,
 	method_signature_getter: buildMethodSignatureGetter,
 	method_signature_setter: buildMethodSignatureSetter,
+	import_alias_entity_name: buildImportAliasEntityName,
+	import_alias_external_module_reference: buildImportAliasExternalModuleReference,
 	abstract_method_signature_plain: buildAbstractMethodSignaturePlain,
 	abstract_method_signature_getter: buildAbstractMethodSignatureGetter,
 	abstract_method_signature_setter: buildAbstractMethodSignatureSetter,
 	public_field_definition_plain: buildPublicFieldDefinitionPlain,
 	public_field_definition_accessor: buildPublicFieldDefinitionAccessor,
+	public_field_definition_accessor_definite: buildPublicFieldDefinitionAccessorDefinite,
+	object_properties: buildObjectProperties,
+	object_pattern_properties: buildObjectPatternProperties,
 	html_comment: buildHtmlComment,
 	jsx_text: buildJsxText,
 	_template_chars: buildTemplateChars,
@@ -570,6 +564,8 @@ export const _factoryMap = {
 	__error_recovery: buildErrorRecovery,
 	qualified_identifier: buildQualifiedIdentifier,
 	interface_body: buildInterfaceBody,
-	this_type: buildThisType
+	this_type: buildThisType,
+	or_type_expression: buildOrTypeExpression,
+	and_type_expression: buildAndTypeExpression
 } as const;
 export type _FactoryMap = typeof _factoryMap;

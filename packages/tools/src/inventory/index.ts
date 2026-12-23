@@ -106,7 +106,7 @@ export async function bindingsModule(grammar: GrammarName): Promise<BindingsModu
 		wordMatcher: unbound.nodeMap.wordMatcher,
 			layerRules: layer.rules,
 		vocabSlots: vocabularySlots(input.vocabulary),
-		shortened: input.vocabulary.shortened,
+		naming: input.vocabulary,
 		routes: resolveRoutes(input),
 		model: input.model
 	});
@@ -177,7 +177,7 @@ export interface KindSetRow {
 
 export function kindSetRows(input: GrammarInput): KindSetRow[] {
 	const { readEntries, containers } = resolveRoutes(input);
-	const { aliases, shortened } = input.vocabulary;
+	const { aliases } = input.vocabulary;
 	const readsOf = (kind: string, seen: Set<string>): string[] => {
 		if (seen.has(kind)) return [];
 		seen.add(kind);
@@ -187,7 +187,7 @@ export function kindSetRows(input: GrammarInput): KindSetRow[] {
 		return read.length > 0 ? read.map((entry) => entry.vocab) : (containers.get(kind)?.kinds ?? []).flatMap((inner) => readsOf(inner, seen));
 	};
 	return KIND_SETS.flatMap((namespace) => {
-		const rule = [boundKindName(namespace, true, shortened), namespace].find((name) => (modelNode(input.model, name)?.subtypes.length ?? 0) > 0);
+		const rule = [boundKindName(namespace, true, input.vocabulary), namespace].find((name) => (modelNode(input.model, name)?.subtypes.length ?? 0) > 0);
 		if (rule === undefined) return [];
 		const read = [...new Set(readsOf(rule, new Set()))];
 		const targets = aliasTargets(namespace, aliases);

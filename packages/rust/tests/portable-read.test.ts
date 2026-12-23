@@ -31,17 +31,18 @@ describe('the portable read', () => {
 	] as const)('reads the macro call of %j with the flags %j, and builds it back as written, in a file and on its own', (source, flags) => {
 		const call = readFirst(`${source}\n`);
 		expect(call).toMatchObject({ $path: 'expression.call.macro' });
-		expect(call.$flags).toEqual(flags);
+		expect(call.$modifiers).toEqual(flags);
 		expect(roundTrip(`${source}\n`)).toBe(`${source}\n`);
 		expect(String(runtime.engine.render(runtime.build({ $path: 'file', statements: [call] } as never) as never))).toBe(`${source}\n`);
 		expect(String(runtime.engine.render(runtime.build(call as never) as never))).toBe(source);
 	});
 
 	it('reads a metavariable as its path with its name as the value, and builds the $ back', () => {
-		expect(readFirst('struct S<$t>;\n')).toMatchObject({ $path: 'declaration.type.struct.unit', typeParameters: [{ $path: 'identifier.metavariable', $value: 't' }] });
-		expect(runtime.build({ $path: 'identifier.metavariable', $value: 'x' } as never)).toBeDefined();
-		expect(String(runtime.engine.render(runtime.build({ $path: 'identifier.metavariable', $value: 'x' } as never) as never))).toBe('$x');
-		expect(roundTrip('struct S<$t>;\n')).toBe('struct S<$t>;\n');
+		const source = 'macro_rules! m {\n    ($t:ty) => {$t};\n}\n';
+		expect(readFirst(source)).toMatchObject({ rules: [{ transcriber: { tokens: [{ $path: 'macro.identifier.metavariable', $value: 't' }] } }] });
+		expect(runtime.build({ $path: 'macro.identifier.metavariable', $value: 'x' } as never)).toBeDefined();
+		expect(String(runtime.engine.render(runtime.build({ $path: 'macro.identifier.metavariable', $value: 'x' } as never) as never))).toBe('$x');
+		expect(roundTrip(source)).toBe(source);
 	});
 
 	const visibilities = [
@@ -59,20 +60,20 @@ describe('the portable read', () => {
 		['declaration.member.field', (v: string) => `struct S {\n    ${v} a: u8,\n}`],
 		['statement.import', (v: string) => `${v} use a::b;`]
 	] as const;
-	it.each(holders.flatMap(([path, source]) => visibilities.map(([v, refinement, scope]) => [source(v), `${path}.${refinement}`, scope] as const)))(
+	it.each(holders.flatMap(([path, source]) => visibilities.map(([v, refinement, restriction]) => [source(v), `${path}.${refinement}`, restriction] as const)))(
 		'reads the visibility of %j as %s, and builds it back as written',
-		(source, path, scope) => {
+		(source, path, restriction) => {
 			const read = (runtime.read(runtime.engine.parse(source)) as Read).statements as readonly Read[];
 			const holder = path.startsWith('declaration.member.field') ? ((read[0]!.fields as readonly Read[])[0] as Read) : read[0]!;
 			expect(holder.$path).toBe(path);
-			expect(holder.scope).toEqual(scope);
+			expect(holder.path).toEqual(restriction);
 			expect(roundTrip(source)).toBe(`${source}\n`);
 		}
 	);
 
-	it('reads a function as its most specific path, the flags that hold, its name and one parameter structure', () => {
+	it('reads a function as its most specific path, the modifiers that hold, its name and one parameter structure', () => {
 		const fn = readFirst('pub async fn f(a: u8) {}');
-		expect(fn).toMatchObject({ $path: 'declaration.function.public', $flags: ['async'], name: 'f' });
+		expect(fn).toMatchObject({ $path: 'declaration.function.public', $modifiers: ['async'], name: 'f' });
 		expect(fn.parameters).toEqual([{ $path: 'declaration.parameter', name: 'a', type: 'u8' }]);
 	});
 
@@ -85,11 +86,6 @@ describe('the portable read', () => {
 		expect(roundTrip(source)).toBe(rendered);
 	});
 
-	it('reads a value no path claims as its node, which builds back as it is', () => {
-		const statement = statementsOf('impl !Send for S {}')[0]!;
-		expect((runtime.read(statement) as Read).traitClause).toBe((statement as unknown as { traitClause(): unknown }).traitClause());
-		expect(roundTrip('impl !Send for S {}')).toBe('impl !Send for S {}\n');
-	});
 
 	it('reads a raw string as its path with its content, and builds it back with the shortest hash run its content fits', () => {
 		expect(readFirst('r"x";')).toEqual({ $path: 'literal.string.raw', $value: 'x' });
@@ -99,14 +95,14 @@ describe('the portable read', () => {
 	});
 
 	it('reads an empty list as an empty list, so its form builds back', () => {
-		expect(readFirst('struct S {}')).toEqual({ $path: 'declaration.type.struct', name: 'S', fields: [], typeParameters: [] });
+		expect(readFirst('struct S {}')).toEqual({ $path: 'declaration.type.struct', name: 'S', fields: [], typeParameters: [], bounds: [] });
 		expect(roundTrip('struct S {}')).toBe('struct S {}\n');
 		expect(roundTrip('f();')).toBe('f();\n');
 	});
 
 	it.each([
-		['struct P {\n    x: i32,\n    pub y: u8,\n}\n', { $path: 'declaration.type.struct', name: 'P', fields: [{ $path: 'declaration.member.field', name: 'x', type: 'i32' }, { $path: 'declaration.member.field.public', name: 'y', type: 'u8' }], typeParameters: [] }],
-		['struct T(i32);\n', { $path: 'declaration.type.struct.tuple', name: 'T', fields: [{ $path: 'declaration.member.field', type: 'i32', attributes: [] }], typeParameters: [] }],
+		['struct P {\n    x: i32,\n    pub y: u8,\n}\n', { $path: 'declaration.type.struct', name: 'P', fields: [{ $path: 'declaration.member.field', name: 'x', type: 'i32' }, { $path: 'declaration.member.field.public', name: 'y', type: 'u8' }], typeParameters: [], bounds: [] }],
+		['struct T(i32);\n', { $path: 'declaration.type.struct.tuple', name: 'T', fields: [{ $path: 'declaration.member.field', type: 'i32', attributes: [] }], typeParameters: [], bounds: [] }],
 		['struct U;\n', { $path: 'declaration.type.struct.unit', name: 'U', typeParameters: [] }]
 	] as const)('reads the struct %j with its fields in fields, and builds it back', (source, read) => {
 		expect(readFirst(source)).toEqual(read);
@@ -127,14 +123,14 @@ describe('the portable read', () => {
 	});
 
 	it('reads a list slot no route finds as an empty list, parsed and built alike', () => {
-		expect(readFirst('fn f() {}')).toEqual({ $path: 'declaration.function', name: 'f', parameters: [], statements: [] });
+		expect(readFirst('fn f() {}')).toEqual({ $path: 'declaration.function', name: 'f', parameters: [], statements: [], bounds: [] });
 		const built = runtime.build(readFirst('fn f() {}')) as { readonly $type: number };
 		expect((runtime.read(built) as Read).parameters).toEqual([]);
 		expect(roundTrip('fn f() {}')).toBe('fn f() {}\n');
 		expect(readFirst('fn f(&self, a: u8) {}')).toMatchObject({ parameters: [{ $path: 'declaration.parameter', name: 'a' }], receiver: { $path: 'declaration.parameter.receiver' } });
 	});
 
-	it('reads a receiver and the parameters after it, and a scope through the containers its mount stands in for', () => {
+	it("reads a receiver and the parameters after it, and a restricted visibility's path through the containers its mount stands in for", () => {
 		expect(roundTrip('impl S { fn f(&self, a: u8) {} }')).toBe('impl S {\n    fn f(&self, a: u8) {}\n}\n');
 		expect(roundTrip('pub(in a::b) struct S {}')).toBe('pub(in a::b) struct S {}\n');
 	});
@@ -142,7 +138,7 @@ describe('the portable read', () => {
 	it('reads a `self` parameter with a type as the receiver with no name, and builds the `self` back', () => {
 		const source = 'fn f(self: Box<Self>, x: u8) {}\n';
 		const receiver = readFirst(source).receiver;
-		expect(receiver).toMatchObject({ $path: 'declaration.parameter.receiver', type: { $path: 'type.generic', type: 'Box' } });
+		expect(receiver).toMatchObject({ $path: 'declaration.parameter.receiver', type: { $path: 'type.expression.instantiation', type: 'Box' } });
 		expect(receiver).not.toHaveProperty('name');
 		expect(roundTrip(source)).toBe(source);
 	});
@@ -178,7 +174,7 @@ describe('the portable read', () => {
 		for (const operator of ['...', '..=']) expect(roundTrip(`match x { 1${operator}2 => {} }`)).toBe(`match x {\n    1${operator}2 => {}\n}\n`);
 	});
 
-	it('carries a node whose flags its path cannot build: a byte literal stays a byte', () => {
+	it('carries a node whose modifiers its path cannot build: a byte literal stays a byte', () => {
 		expect(readFirst("let c = b'a';").value).toMatchObject({ $type: rust.kinds.CharLiteralPlain });
 		expect(roundTrip("let c = b'a';")).toBe("let c = b'a';\n");
 	});
@@ -250,12 +246,12 @@ describe('the portable read', () => {
 	it.each([
 		['fn f<T: A + B>() {}', 'typeParameters', ['A', 'B']],
 		['fn f<T: A>() {}', 'typeParameters', ['A']],
-		['fn f() where T: A + B {}', 'whereClause', ['A', 'B']],
+		['fn f() where T: A + B {}', 'bounds', ['A', 'B']],
 		['trait T: A + B {}', 'extends', ['A', 'B']],
 		['trait T: A {}', 'extends', ['A']]
 	])('reads the bounds of %j as a list, one bound or many, and builds them back', (source, slot, bounds) => {
 		const read = readFirst(source);
-		const listed = slot === 'extends' ? read.extends : slot === 'whereClause' ? ((read.whereClause as Read).wherePredicates as readonly Read[])[0]!.bounds : (read.typeParameters as readonly Read[])[0]!.bounds;
+		const listed = slot === 'extends' ? read.extends : slot === 'bounds' ? (read.bounds as readonly Read[])[0]!.bounds : (read.typeParameters as readonly Read[])[0]!.bounds;
 		expect(listed).toEqual(bounds);
 		expect(roundTrip(source)).toBe(`${source}\n`);
 	});
@@ -268,7 +264,7 @@ describe('the portable read', () => {
 
 	it('reads a macro repetition\'s separator as its text, which the separator seat builds back', () => {
 		const source = 'macro_rules! m { ($($x:expr),*) => {}; }';
-		expect(readFirst(source)).toMatchObject({ rules: [{ left: { tokens: [{ $path: 'element.macro.token_repetition.pattern', separator: ',', operator: '*' }] } }] });
+		expect(readFirst(source)).toMatchObject({ rules: [{ matcher: { tokens: [{ $path: 'macro.repetition.zero_or_more', separator: ',' }] } }] });
 		expect(roundTrip(source)).toContain('($($x:expr),*)');
 	});
 
@@ -319,7 +315,7 @@ describe.each(['arena', 'object'] as const)('a receiver seat builds a parameter 
 	});
 });
 
-describe.each(['object', 'arena'] as const)('a function modifier is read by a flag or a route beside the others, in %s storage', (nodeStorage) => {
+describe.each(['object', 'arena'] as const)('a function modifier is read as a modifier or a route beside the others, in %s storage', (nodeStorage) => {
 	const engine = sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage }));
 	const withoutSpace = (text: string): string => text.replace(/\s+/g, '');
 
@@ -330,8 +326,8 @@ describe.each(['object', 'arena'] as const)('a function modifier is read by a fl
 	] as const)('%j reads its flags and builds back', async (source, flags) => {
 		const runtime = await portableRuntime(await engine);
 		const parsed = runtime.engine.parse(source);
-		const read = runtime.read(parsed.statements()[0]!) as Read & { readonly $flags?: readonly string[] };
-		expect([...(read.$flags ?? [])].sort()).toEqual([...flags].sort());
+		const read = runtime.read(parsed.statements()[0]!) as Read & { readonly $modifiers?: readonly string[] };
+		expect([...(read.$modifiers ?? [])].sort()).toEqual([...flags].sort());
 		expect(withoutSpace(String(runtime.engine.render(runtime.build(runtime.read(parsed) as Read) as never)))).toBe(withoutSpace(source));
 	});
 });

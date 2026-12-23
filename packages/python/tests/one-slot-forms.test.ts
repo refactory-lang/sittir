@@ -17,10 +17,10 @@ const engines = await Promise.all(
 describe.each(engines)('a form named after a keyword takes the slot it leaves ($nodeStorage storage, $verifyStructure)', ({ loose, strict }) => {
 	const { build } = loose;
 
-	it('keyword_pattern takes the name', () => {
+	it('keyword_pattern takes the member', () => {
 		expect(String(build.keywordPattern.true('a'))).toBe('a=True');
 		expect(String(build.keywordPattern.wildcardPattern(build.identifier('a')))).toBe('a=_');
-		expect(String(build.keywordPattern.none({ name: 'a' }))).toBe('a=None');
+		expect(String(build.keywordPattern.none({ member: 'a' }))).toBe('a=None');
 		expect(String(strict.build.keywordPattern.false(strict.build.identifier('a')))).toBe('a=False');
 	});
 
@@ -34,7 +34,7 @@ describe.each(engines)('a form named after a keyword takes the slot it leaves ($
 	it('import_from_statement takes the module', () => {
 		const module = build.dottedName({ name: 'a' });
 		expect(String(build.importFromStatement.wildcardImport(module))).toBe('from a import *');
-		expect(String(build.importFromStatement.wildcardImport({ moduleName: module }))).toBe('from a import *');
+		expect(String(build.importFromStatement.wildcardImport({ module }))).toBe('from a import *');
 		expect(String(strict.build.importFromStatement.wildcardImport(strict.build.dottedName({ name: strict.build.identifier('a') })))).toBe('from a import *');
 	});
 });

@@ -13,17 +13,14 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 			parameters: ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: "a",
 				type: ts.build.genericType({
-					name: "Array",
+					type: "Array",
 					typeArguments: "T",
 				}),
 			}), ts.build.requiredParameter({
 				name: "b",
 				type: ts.build.tupleType(ts.kinds.NumberKeyword, ts.kinds.StringKeyword),
 			})),
-			returnType: ts.build.arrayType(ts.build.parenthesizedType(ts.build.unionType({
-				left: ts.kinds.NumberKeyword,
-				right: ts.kinds.StringKeyword,
-			}))),
+			returnType: ts.build.arrayType(ts.build.parenthesizedType(ts.build.orTypeExpression(ts.kinds.NumberKeyword, ts.kinds.StringKeyword))),
 			body: [ts.build.lexicalDeclaration({
 				kind: ts.kinds.ConstKeyword,
 				declarators: [ts.build.variableDeclaratorPlain({
@@ -109,12 +106,12 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 				}),
 			}), ts.build.throwStatement(ts.build.parenthesizedExpressionTyped({
 				expression: ts.build.newExpression({
-					function: "Error",
+					callee: "Error",
 					arguments: ts.build.stringDouble("x"),
 				}),
 			})), ts.build.expressionStatement(ts.build.awaitExpression(ts.build.parenthesizedExpressionTyped({
 				expression: ts.build.callExpressionCall({
-					function: "foo",
+					callee: "foo",
 					arguments: ts.build.arguments(),
 				}),
 			}))), ts.build.expressionStatement(ts.build.unaryExpression({
@@ -123,7 +120,7 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 					expression: "x",
 				}),
 			})), ts.build.expressionStatement(ts.build.newExpression({
-				function: ts.build.parenthesizedExpressionTyped({
+				callee: ts.build.parenthesizedExpressionTyped({
 					expression: "Foo",
 				}),
 				arguments: ts.build.arguments(),
@@ -240,10 +237,10 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 					}),
 				})],
 			}), ts.build.expressionStatement(ts.build.callExpressionCall({
-				function: ts.build.subscriptExpression({
+				callee: ts.build.subscriptExpression({
 					object: ts.build.memberExpression({
 						object: ts.build.callExpressionCall({
-							function: "foo",
+							callee: "foo",
 							arguments: "x",
 						}),
 						operator: ts.kinds.Dot,

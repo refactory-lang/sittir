@@ -54,24 +54,24 @@ describe("C#'s query clause slot keeps the name of the hidden rule it was inline
 });
 
 describe('a rule id resolves to the slot of the kind that owns it, through each alias of that kind too', () => {
-	const shared = 'rule:_import_list:members.0';
-	let nodeMap: Awaited<ReturnType<typeof compileGrammar>>['nodeMap'];
+	const compiled = async (grammar: string) => (await compileGrammar({ package: grammarPackage(grammar) })).nodeMap;
 
-	beforeAll(async () => {
-		({ nodeMap } = await compileGrammar({ package: grammarPackage('python') }));
-	}, FULL_PIPELINE_TIMEOUT);
-
-	it("python's import_list", () => {
+	it("python's import_list", async () => {
+		const nodeMap = await compiled('python');
+		const shared = 'rule:_import_list:members.0';
 		const own = storageNodeOf(nodeMap.nodes.get('import_list')!).slots.find((slot) => slot.sourceRuleIds.includes(shared));
 		expect(own).toBeDefined();
 		expect(nodeMap.slotByRuleId.get('import_list')?.get(shared)).toBe(own);
-	});
+	}, FULL_PIPELINE_TIMEOUT);
 
-	it("python's names, an alias of import_list", () => {
-		const storage = storageNodeOf(nodeMap.nodes.get('names')!);
-		expect(storage).toBe(nodeMap.nodes.get('import_list'));
-		expect(nodeMap.slotByRuleId.get('names')?.get(shared)).toBe(storage.slots.find((slot) => slot.sourceRuleIds.includes(shared)));
-	});
+	it("C#'s element_binding_expression, an alias of bracketed_argument_list", async () => {
+		const nodeMap = await compiled('csharp');
+		const storage = storageNodeOf(nodeMap.nodes.get('element_binding_expression')!);
+		expect(storage).toBe(nodeMap.nodes.get('bracketed_argument_list'));
+		const owned = storage.slots.flatMap((slot) => slot.sourceRuleIds.map((id) => [id, slot] as const));
+		expect(owned.length).toBeGreaterThan(0);
+		for (const [id, slot] of owned) expect(nodeMap.slotByRuleId.get('element_binding_expression')?.get(id), id).toBe(slot);
+	}, FULL_PIPELINE_TIMEOUT);
 });
 
 describe('a fielded expression before a repeated expression group is its own slot', () => {

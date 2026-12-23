@@ -17,8 +17,8 @@ describe('a path that starts at the root is spaced from what comes before it', (
 	});
 
 	it('after the impl keyword', () => {
-		const impl = rs.build.implItemBody({
-			traitClause: { $type: rs.kinds.ImplItemPositiveClause, trait: globalPath() },
+		const impl = rs.build.implItem({
+			trait: { $type: rs.kinds.ImplItemPositiveClause, trait: globalPath() },
 			type: id('X'),
 			body: rs.build.extensionDeclarationBody()
 		});

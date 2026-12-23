@@ -3,24 +3,20 @@ import { loadCorpusEntries } from '../common.ts';
 import { runPortableRoundTrip } from '../portable-round-trip.ts';
 
 const CARRIED_CEILING = {
-	python: 6,
-	rust: 5,
+	python: 4,
+	rust: 2,
 	typescript: 6
 };
 
 const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
 	python: [
 		'float_scientific scalar',
-		'interpolation flags',
-		'key_value_pattern unclaimed',
+		'interpolation modifiers',
 		'string readOnly'
 	],
 	rust: [
-		'char_literal_plain flags',
-		'float_literal scalar',
-		'impl_item_negative_clause unclaimed',
-		'impl_item_positive_clause unclaimed',
-		'method_declaration flags'
+		'char_literal_plain modifiers',
+		'float_literal scalar'
 	],
 	typescript: ['extends_clause_single unclaimed']
 };
@@ -39,12 +35,12 @@ describe('the portable round trip', () => {
 		expect(result).toMatchObject({ total: 1, pass: 1, astMatchPass: 1, carried: [], errors: [], astMismatches: [] });
 	});
 
-	it('counts an entry the read carries a node of whole, with the flags no arm at its path builds', async () => {
+	it('counts an entry the read carries a node of whole, with the modifiers no arm at its path builds', async () => {
 		const result = await runPortableRoundTrip('rust', [{ name: 'byte', source: "let c = b'a';" }]);
 		expect(result).toMatchObject({
 			total: 1,
 			pass: 1,
-			carried: [{ entry: 'byte', carries: [{ reason: 'flags', flags: ['byte'] }] }]
+			carried: [{ entry: 'byte', carries: [{ reason: 'modifiers', modifiers: ['byte'] }] }]
 		});
 	});
 
@@ -53,9 +49,9 @@ describe('the portable round trip', () => {
 		expect(result).toMatchObject({
 			total: 1,
 			carried: [],
-			erred: [{ entry: 'signed literal type', carries: [{ kind: 'literal_type', reason: 'error' }] }],
+			erred: [{ entry: 'signed literal type', carries: [{ kind: 'or_type_expression', reason: 'error' }] }],
 			armless: [],
-			errors: [{ entry: 'signed literal type', stage: 'reparse', rendered: 'let x: 2 | + 4;\n' }]
+			errors: [{ entry: 'signed literal type', stage: 'reparse', rendered: 'let x: 2 | +4;\n' }]
 		});
 	});
 
@@ -73,7 +69,7 @@ describe('the portable round trip', () => {
 });
 
 describe.each(Object.entries(CARRIED_CEILING))('the portable round trip over the %s corpus', (grammar, ceiling) => {
-	it(`carries ${ceiling} entries whole, by a fixed set of kinds and reasons: a new carry or a new carried kind is a regression, and both only shrink as the bindings claim the kinds and flags carried; no node a path claims is carried as unclaimed`, async () => {
+	it(`carries ${ceiling} entries whole, by a fixed set of kinds and reasons: a new carry or a new carried kind is a regression, and both only shrink as the bindings claim the kinds and modifiers carried; no node a path claims is carried as unclaimed`, async () => {
 		const result = await runPortableRoundTrip(grammar);
 		const pairs = [
 			...new Set(

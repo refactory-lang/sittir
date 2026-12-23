@@ -31,13 +31,13 @@ interface StringCase extends Language {
 const PYTHON: Language = {
 	language: python,
 	source: (literal) => `g(${literal})\n`,
-	block: (build, literal) => build.functionDefinition({ name: 'f', parameters: build.parameters(), body: build.block(build.expressionStatement(build.call({ function: 'g', arguments: build.argumentList(literal) }))) }),
+	block: (build, literal) => build.functionDefinition({ name: 'f', parameters: build.parameters(), body: build.block(build.expressionStatement(build.call({ callee: 'g', arguments: build.argumentList(literal) }))) }),
 	before: '\n    g('
 };
 const TYPESCRIPT: Language = {
 	language: typescript,
 	source: (literal) => `g(${literal});\n`,
-	block: (build, literal) => build.statementBlock(build.expressionStatement(build.callExpression.call({ function: 'g', arguments: build.arguments(literal) }))),
+	block: (build, literal) => build.statementBlock(build.expressionStatement(build.callExpression.call({ callee: 'g', arguments: build.arguments(literal) }))),
 	before: '\n  g('
 };
 const RUST: Language = {

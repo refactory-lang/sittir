@@ -22,6 +22,14 @@ describe('a list owner takes every argument list its list takes', () => {
 		expect(rs.build.arguments({ expression: x }).$render()).toBe('(x)');
 	});
 
+	it('seats a config element where the owner spreads a list with no separator options', () => {
+		const bound = (engine: typeof rs | typeof rsStrict) => ({ trait: engine.build.identifier('Fn'), parameters: engine.build.parameters() });
+		expect(rsStrict.build.abstractType(bound(rsStrict)).$render()).toBe('impl Fn()');
+		expect(rsStrict.build.dynamicType(bound(rsStrict), strictX).$render()).toBe('dyn Fn() + x');
+		expect(rs.build.abstractType(bound(rs), x).$render()).toBe('impl Fn() + x');
+		expect(rs.build.dynamicType(x, bound(rs)).$render()).toBe('dyn x + Fn()');
+	});
+
 	it('takes an options bag first on both surfaces', () => {
 		expect(rsStrict.build.arguments({ delimiter: Delimiter.Trailing }, strictX).$render()).toBe('(x,)');
 		expect(rs.build.arguments({ delimiter: Delimiter.Trailing }, x, y).$render()).toBe('(x, y,)');

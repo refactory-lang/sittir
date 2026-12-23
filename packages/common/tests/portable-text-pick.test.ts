@@ -3,7 +3,7 @@ import type { PortableBuildArm, PortableBuildTable, PortableSlotRoute } from '@s
 import python from '@sittir/python';
 import { createEngine } from '../src/create-engine.ts';
 import { portableBuilder } from '../src/portable/build.ts';
-import { classifierOf, factsOf, flagHolders, flagHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
+import { classifierOf, factsOf, modifierHolders, modifierHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
 import { portableReader } from '../src/portable/read.ts';
 import { armsHeld } from '../src/portable/facts.ts';
 import { sharedEngine } from '../src/testing.ts';
@@ -11,12 +11,12 @@ import { sharedEngine } from '../src/testing.ts';
 const METHOD = 1;
 const IDENTIFIER = 2;
 const name: PortableSlotRoute = { name: 'name', steps: [{ key: 'name' }], multiple: false, seats: [{ at: [METHOD, 'name'], kinds: [IDENTIFIER], leaf: 'identifier' }] };
-const arm = (builder: string, when: PortableBuildArm['when']): PortableBuildArm => ({ kind: METHOD, builder, when, slots: [name], presets: [], flags: {} });
+const arm = (builder: string, when: PortableBuildArm['when']): PortableBuildArm => ({ kind: METHOD, builder, when, slots: [name], presets: [], modifiers: {} });
 const table: PortableBuildTable = {
 	builders: { special: 'config', method: 'config', identifier: 'text' },
 	paths: {
 		'declaration.method': { root: true, arms: [arm('special', [{ slot: 'name', texts: ['init', 'new'] }]), arm('method', [])] },
-		identifier: { root: true, arms: [{ kind: IDENTIFIER, builder: 'identifier', when: [], slots: [], presets: [], flags: {} }] }
+		identifier: { root: true, arms: [{ kind: IDENTIFIER, builder: 'identifier', when: [], slots: [], presets: [], modifiers: {} }] }
 	}
 };
 const built = portableBuilder({
@@ -55,13 +55,13 @@ const read = portableReader({
 	kindName: (kind) => engine.trivia.kindName(kind),
 	classify: classifierOf(rows),
 	factsOf: (node, container) => factsOf(rows, node, container),
-	flagHolds: (value, flag) => flagHolds(rows, value, flag),
-	flagsOf: (kind) => Object.keys(rows.flags[kind] ?? {}),
+	modifierHolds: (value, flag) => modifierHolds(rows, value, flag),
+	modifiersOf: (kind) => Object.keys(rows.modifiers[kind] ?? {}),
 	textOf: (value) => portableTextOf(rows, value),
 	slotsOf: (node) => slotsOf(rows, node),
 	readSlots: (node, path, flags) => readSlots(rows, node, path, flags),
 	otherTested: (node, path) => otherTested(rows, node, path),
-	flagHolders: (node, flags) => flagHolders(rows, node, flags)
+	modifierHolders: (node, flags) => modifierHolders(rows, node, flags)
 });
 
 describe('the portable read of arms one of which is picked by the texts of a slot', () => {

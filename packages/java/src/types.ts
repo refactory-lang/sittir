@@ -3104,11 +3104,11 @@ export interface MethodReference {
 	readonly $type: TSKindId.MethodReference;
 	readonly _content: Type | PrimaryExpression | TSKindId.Super | QualifiedSuper;
 	readonly _type_arguments?: TypeArguments;
-	readonly _name: TSKindId.NewKeyword | Identifier;
+	readonly _method: TSKindId.NewKeyword | Identifier;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 		readonly _type_arguments: 'typeArguments';
-		readonly _name: 'name';
+		readonly _method: 'method';
 	};
 	readonly __inputHints__?: {
 		readonly content:
@@ -3143,7 +3143,7 @@ export interface MethodReference {
 			| Type
 			| PrimaryExpression
 			| QualifiedSuper;
-		readonly name: KindEnum<'new', TSKindId.NewKeyword> | Identifier;
+		readonly method: KindEnum<'new', TSKindId.NewKeyword> | Identifier;
 	};
 	readonly __looseHints__?: {
 		readonly type_arguments?: readonly (Type | Wildcard)[];
@@ -3154,7 +3154,7 @@ export interface MethodReference {
 	};
 	readonly __refusedWords__?: {
 		readonly content: _W0;
-		readonly name: _W0;
+		readonly method: _W0;
 	};
 	readonly __shadowedTexts__?: {
 		readonly content: _W1;
@@ -3163,14 +3163,14 @@ export interface MethodReference {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<NonNullable<T.MethodReference.Config>['content']>;
 		readonly typeArguments: SlotHint<T.TypeArguments, true>;
-		readonly name: SlotHint<NonNullable<T.MethodReference.Config>['name']>;
+		readonly method: SlotHint<NonNullable<T.MethodReference.Config>['method']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs>;
 		};
 	};
 	readonly content: () => Type | PrimaryExpression | TSKindId.Super | QualifiedSuper;
 	readonly typeArguments: () => TypeArguments | undefined;
-	readonly name: () => TSKindId.NewKeyword | Identifier;
+	readonly method: () => TSKindId.NewKeyword | Identifier;
 }
 
 export interface TypeArguments {
@@ -4291,28 +4291,28 @@ export interface EnhancedForStatement {
 
 export interface MarkerAnnotation {
 	readonly $type: TSKindId.MarkerAnnotation;
-	readonly _name: Identifier | ScopedIdentifier;
+	readonly _path: Identifier | ScopedIdentifier;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _path: 'path';
 	};
 	readonly __bareNodes__?: {
-		readonly name: never;
+		readonly path: never;
 	};
 	readonly __refusedWords__?: {
-		readonly name: _W0;
+		readonly path: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
+		readonly path: SlotHint<T.Identifier | T.ScopedIdentifier>;
 	};
-	readonly name: () => Identifier | ScopedIdentifier;
+	readonly path: () => Identifier | ScopedIdentifier;
 }
 
 export interface Annotation {
 	readonly $type: TSKindId.Annotation;
-	readonly _name: Identifier | ScopedIdentifier;
+	readonly _path: Identifier | ScopedIdentifier;
 	readonly _arguments: AnnotationArgumentList;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _path: 'path';
 		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
@@ -4338,20 +4338,20 @@ export interface Annotation {
 		)[];
 	};
 	readonly __bareNodes__?: {
-		readonly name: never;
+		readonly path: never;
 		readonly arguments: _N8;
 	};
 	readonly __refusedWords__?: {
-		readonly name: _W0;
+		readonly path: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
+		readonly path: SlotHint<T.Identifier | T.ScopedIdentifier>;
 		readonly arguments: SlotHint<NonNullable<T.Annotation.Config>['arguments']>;
 		readonly $listSlots: {
 			readonly arguments: ListSlotHint<T.AnnotationArgumentList.BuildArgs>;
 		};
 	};
-	readonly name: () => Identifier | ScopedIdentifier;
+	readonly path: () => Identifier | ScopedIdentifier;
 	readonly arguments: () => readonly (
 		| Expression
 		| ElementValueArrayInitializer
@@ -4420,10 +4420,10 @@ export interface AnnotationArgumentList {
 
 export interface ElementValuePair {
 	readonly $type: TSKindId.ElementValuePair;
-	readonly _key: Identifier;
+	readonly _parameter: Identifier;
 	readonly _value: Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation;
 	readonly __slotNames__?: {
-		readonly _key: 'key';
+		readonly _parameter: 'parameter';
 		readonly _value: 'value';
 	};
 	readonly __inputHints__?: {
@@ -4444,14 +4444,14 @@ export interface ElementValuePair {
 		readonly value: _N8;
 	};
 	readonly __refusedWords__?: {
-		readonly key: _W0;
+		readonly parameter: _W0;
 		readonly value: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly key: SlotHint<T.Identifier>;
+		readonly parameter: SlotHint<T.Identifier>;
 		readonly value: SlotHint<NonNullable<T.ElementValuePair.Config>['value']>;
 	};
-	readonly key: () => Identifier;
+	readonly parameter: () => Identifier;
 	readonly value: () => Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation;
 }
 
@@ -5783,6 +5783,7 @@ export interface FieldDeclaration {
 	readonly __bareNodes__?: {
 		readonly modifiers: _N4;
 		readonly type: never;
+		readonly declarator: never;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
@@ -6354,6 +6355,7 @@ export interface ConstantDeclaration {
 	readonly __bareNodes__?: {
 		readonly modifiers: _N4;
 		readonly type: never;
+		readonly declarator: never;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
@@ -6788,6 +6790,7 @@ export interface SpreadParameter {
 		readonly modifiers: _N4;
 		readonly unannotated_type: never;
 		readonly annotations: _N4;
+		readonly variable_declarator: never;
 	};
 	readonly __refusedWords__?: {
 		readonly unannotatedType: _W0;
@@ -6895,6 +6898,7 @@ export interface LocalVariableDeclaration {
 	readonly __bareNodes__?: {
 		readonly modifiers: _N4;
 		readonly type: never;
+		readonly declarator: never;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
@@ -8016,6 +8020,9 @@ export interface FormalParametersReceiver {
 	readonly __slotNames__?: {
 		readonly _receiver_parameter: 'receiverParameter';
 	};
+	readonly __bareNodes__?: {
+		readonly receiver_parameter: never;
+	};
 	readonly __shadowedTexts__?: {
 		readonly receiverParameter: _W1;
 	};
@@ -8034,6 +8041,7 @@ export interface FormalParametersList {
 		readonly _element: 'elements';
 	};
 	readonly __bareNodes__?: {
+		readonly receiver_parameter: never;
 		readonly element: never;
 	};
 	readonly __shadowedTexts__?: {
@@ -13703,7 +13711,7 @@ export interface MarkerAnnotationNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	MarkerAnnotation.Bound,
-	'name',
+	'path',
 	TSKindId.MarkerAnnotation,
 	MarkerAnnotation.Parsed,
 	never

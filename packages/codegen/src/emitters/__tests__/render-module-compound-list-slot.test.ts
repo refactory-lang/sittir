@@ -71,7 +71,7 @@ describe("a compound kind's list slot renders its own separator and delimiters",
 		);
 		const view = listViewOf(emitted, 'member');
 		expect(view).toContain('token: ",",');
-		expect(view).toContain('leading: true,');
+		expect(view).toContain('leading: ::sittir_core::view::Leading::Written,');
 		expect(view).toContain('trailing: ::sittir_core::view::Trailing::No,');
 	});
 
@@ -85,7 +85,7 @@ describe("a compound kind's list slot renders its own separator and delimiters",
 		);
 		const view = listViewOf(emitted, 'label');
 		expect(view).toContain('token: ":",');
-		expect(view).toContain('leading: false,');
+		expect(view).toContain('leading: ::sittir_core::view::Leading::No,');
 		expect(view).toContain('trailing: ::sittir_core::view::Trailing::Always,');
 	});
 
@@ -100,7 +100,7 @@ describe("a compound kind's list slot renders its own separator and delimiters",
 		expect(listViewOf(emitted, 'label')).toContain('token: ":",');
 		const statements = listViewOf(emitted, 'statements');
 		expect(statements).toContain('token: "",');
-		expect(statements).toContain('leading: false,');
+		expect(statements).toContain('leading: ::sittir_core::view::Leading::No,');
 		expect(statements).toContain('trailing: ::sittir_core::view::Trailing::No,');
 	});
 

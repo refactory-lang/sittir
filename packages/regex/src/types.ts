@@ -2,6 +2,7 @@
 import type {
 	ConfigOf,
 	LooseValue,
+	BareNodesAt,
 	NodeNs,
 	KeywordNs,
 	LayoutNs,
@@ -570,6 +571,9 @@ export interface Term {
 	readonly __slotNames__?: {
 		readonly _term_group: 'termGroups';
 	};
+	readonly __bareNodes__?: {
+		readonly term_group: _N0;
+	};
 	readonly __slotHints__?: {
 		readonly termGroups: SlotHint<NonEmptyArray<T.TermGroup>, false, true, T.TermGroup.Config>;
 	};
@@ -669,7 +673,7 @@ export interface CharacterClass {
 		readonly trailing?: BaseBooleanKeyword<'-'>;
 	};
 	readonly __bareNodes__?: {
-		readonly class_atoms: _N0;
+		readonly class_atoms: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly negation: SlotHint<NonNullable<T.CharacterClass.Config>['negation'], true>;
@@ -728,8 +732,8 @@ export interface ClassRange {
 		readonly end: KindEnum<'-', TSKindId.Dash> | ClassCharacter | CharacterClassEscape | ControlEscape;
 	};
 	readonly __bareNodes__?: {
-		readonly start: _N1;
-		readonly end: _N1;
+		readonly start: _N2;
+		readonly end: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly start: SlotHint<NonNullable<T.ClassRange.Config>['start']>;
@@ -1001,7 +1005,7 @@ export interface TermGroup {
 			| InlineFlagsGroup;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N2;
+		readonly content: _N0;
 		readonly quantifier: never;
 	};
 	readonly __slotHints__?: {
@@ -1169,17 +1173,17 @@ export interface InlineFlagsGroupDisable {
 
 type _N0 =
 	| TSKindId.CharacterClassEscapeText1
-	| TSKindId.PosixClassName
-	| TSKindId.UnicodeCharacterEscape
-	| TSKindId.CharacterClassEscapeArm;
-type _N1 = TSKindId.CharacterClassEscapeText1 | TSKindId.UnicodeCharacterEscape | TSKindId.CharacterClassEscapeArm;
-type _N2 =
-	| TSKindId.CharacterClassEscapeText1
 	| TSKindId.LookaheadAssertion
 	| TSKindId.LookbehindAssertion
 	| TSKindId.PosixClassName
 	| TSKindId.UnicodeCharacterEscape
 	| TSKindId.CharacterClassEscapeArm;
+type _N1 =
+	| TSKindId.CharacterClassEscapeText1
+	| TSKindId.PosixClassName
+	| TSKindId.UnicodeCharacterEscape
+	| TSKindId.CharacterClassEscapeArm;
+type _N2 = TSKindId.CharacterClassEscapeText1 | TSKindId.UnicodeCharacterEscape | TSKindId.CharacterClassEscapeArm;
 // Leaf node types
 export type AnyCharacter = TSKindId.AnyCharacter;
 
@@ -2349,15 +2353,30 @@ export namespace Term {
 	export type Loose = LooseFor<TSKindId.Term>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Term>;
 	export type BuildArgs =
-		| [...children: NonEmptyArgs<Admit<T.TermGroup>>]
+		| [...children: NonEmptyArgs<Admit<T.TermGroup> | T.TermGroup.BuildArgs[0]>]
 		| [children: ListItems<NonEmptyArgs<Admit<T.TermGroup>>>];
 	export type LooseArgs =
 		| [
 				...children:
-					| NonEmptyArgs<LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| NonEmptyArgs<
+							| LooseValue<
+									T.TermGroup,
+									T.LeafScalarMap,
+									T.LeafStringMap,
+									T.NamespaceMap,
+									BareNodesAt<T.Term, 'term_group'>
+							  >
+							| T.TermGroup.LooseArgs[0]
+					  >
 					| [Admit<T.Term> | T.Term.LooseConfig]
 		  ]
-		| [children: ListItems<NonEmptyArgs<LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [
+				children: ListItems<
+					NonEmptyArgs<
+						LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap, BareNodesAt<T.Term, 'term_group'>>
+					>
+				>
+		  ];
 	export type Kind = TSKindId.Term;
 	type NonEmptySlots = Proven<
 		[

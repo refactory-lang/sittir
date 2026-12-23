@@ -326,6 +326,26 @@ describe('a groups: entry in a layer', () => {
 			expect(evaluatedGrammarOf(first).stages?.enriched.grammar.bodyPatternZeroMatches).toBeUndefined();
 		});
 	});
+
+	it('whose hidden rule a narrowing copies at every position the final rules hold it is held through the copy', async () => {
+		await withDslGlobals(async () => {
+			const result = layer(
+				upstream({
+					a: () => 'a',
+					b: () => 'b',
+					pair: ($: Symbols) => seq(field('item', seq('(', choice($.a!, $.b!), ')')), ',', field('item', seq('(', choice($.a!, $.b!), ')')))
+				}),
+				{
+					groups: { duo: ($: Symbols) => seq('(', choice($.a!, $.b!), ')') },
+					edits: { pair: { 'item:': narrow.except(match('duo', [match('b')])) } }
+				}
+			);
+			const { rules } = result.grammar;
+			expect(Object.hasOwn(rules, '_duo_pair')).toBe(true);
+			expect(JSON.stringify(rules.pair)).not.toContain('"_duo"');
+			expect(evaluatedGrammarOf(result).bodyPatternZeroMatches).toBeUndefined();
+		});
+	});
 });
 
 describe('an edits key that names no rule', () => {

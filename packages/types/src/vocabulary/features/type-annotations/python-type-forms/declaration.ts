@@ -15,26 +15,4 @@ export namespace Declaration {
 			// p only
 		}
 	}
-	export namespace Parameter {
-		export interface Typed<G extends GrammarMap, K extends Under<'declaration.parameter.typed'> = 'declaration.parameter.typed'> {
-			readonly type: Slot<
-				G,
-				K,
-				'type',
-				| V.Identifier.Any<G>
-				| V.Literal.Any<G>
-				| V.Type.AnyWithExpression<G>
-			>;
-		}
-		export interface TypedDefault<G extends GrammarMap, K extends Under<'declaration.parameter.typed_default'> = 'declaration.parameter.typed_default'> {
-			readonly type: Slot<
-				G,
-				K,
-				'type',
-				| V.Identifier.Any<G>
-				| V.Literal.Any<G>
-				| V.Type.AnyWithExpression<G>
-			>;
-		}
-	}
 }
