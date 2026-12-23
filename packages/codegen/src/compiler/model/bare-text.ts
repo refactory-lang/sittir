@@ -241,10 +241,14 @@ function takesFrom(kind: string, nodeMap: NodeMap): boolean {
 	return nodeMap.nodes.get(kind)?.fromFunctionName !== undefined;
 }
 
+function takesTextThrough(kind: string, nodeMap: NodeMap): boolean {
+	return (nodeMap.nodes.get(kind)?.textLeavesThrough.length ?? 0) > 0 && takesFrom(kind, nodeMap);
+}
+
 function viaKindsAt(leafKinds: readonly string[], branchKinds: readonly string[], ctx: RouteCtx): readonly string[] {
 	const kinds = [...leafKinds, ...branchKinds];
 	if (kinds.length === 1) return branchKinds.length === 1 && takesFrom(branchKinds[0]!, ctx.nodeMap) ? branchKinds : [];
-	const envelopes = kinds.filter((kind) => (ctx.nodeMap.nodes.get(kind)?.textLeavesThrough.length ?? 0) > 0 && takesFrom(kind, ctx.nodeMap));
+	const envelopes = kinds.filter((kind) => takesTextThrough(kind, ctx.nodeMap));
 	return [...new Set([...envelopes, ...branchKinds.filter((kind) => ctx.stringCapable.has(kind))])];
 }
 
@@ -283,9 +287,29 @@ function routeOfText(text: string, leafKinds: readonly string[], branchKinds: re
 	}
 	const keyword = ctx.keywordByText.get(text);
 	if (keyword !== undefined && branchKinds.includes(keyword)) return undefined;
-	const candidates = branchKinds.filter((kind) => ctx.stringCapable.has(kind));
+	return textArmOf(branchKinds, defaultArm, ctx.stringCapable, ctx.nodeMap);
+}
+
+function textArmOf(branchKinds: readonly string[], defaultArm: string | undefined, stringCapable: ReadonlySet<string>, nodeMap: NodeMap): string | undefined {
+	const candidates = branchKinds.filter((kind) => stringCapable.has(kind));
 	const target = candidates.length === 1 && branchKinds.length === 1 ? candidates[0] : defaultArm !== undefined && candidates.includes(defaultArm) ? defaultArm : undefined;
-	return target !== undefined && takesFrom(target, ctx.nodeMap) ? target : undefined;
+	return target !== undefined && takesFrom(target, nodeMap) ? target : undefined;
+}
+
+export interface SlotTextKinds {
+	readonly leaves: readonly string[];
+	readonly keywords: BareTextTables['keywordBranches'];
+	readonly arm: string | undefined;
+}
+
+export function slotTextKinds(slot: AssembledNonterminal, textKinds: ReadonlySet<string>, nodeMap: NodeMap): SlotTextKinds {
+	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
+	const { keywordBranches, stringCapable } = bareTextTables(nodeMap);
+	return {
+		leaves: [...leafKinds, ...branchKinds.filter((kind) => textKinds.has(kind) || takesTextThrough(kind, nodeMap))],
+		keywords: keywordBranches.filter(({ kind, text }) => branchKinds.includes(kind) && slot.reservedWords?.includes(text) !== true),
+		arm: textArmOf(branchKinds, defaultArmKindOf(slot, nodeMap), new Set(stringCapable), nodeMap)
+	};
 }
 
 export function stampBareRoutes(slots: Iterable<AssembledNonterminal>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): void {
