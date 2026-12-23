@@ -241,9 +241,9 @@ describe('createEngine', () => {
 		expect((e.is as unknown as { expression: (id: number) => boolean }).expression(1)).toBe(true);
 	});
 
-	it('rejects the file verb it does not implement', async () => {
+	it('rejects reads on a backend without a native file reader', async () => {
 		const e = await engineOf();
-		await expect(e.read('a')).rejects.toThrow('file verb "read" is not implemented');
+		await expect(e.read('a')).rejects.toThrow('engine.read needs a native file reader');
 	});
 
 	it('does not expose the retired whole-file edit callback', async () => {

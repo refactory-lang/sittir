@@ -41,10 +41,9 @@ pub const fn build_profile(named: Option<&'static str>) -> Option<&'static str> 
     }
 }
 
-/// Text as it crosses to JavaScript from its UTF-8 bytes: a one-byte string
-/// when every byte is ASCII, which V8 copies without decoding it, and
-/// otherwise the string V8 decodes from the bytes, with each sequence that is
-/// not UTF-8 replaced by U+FFFD.
+/// Owned output returned as a JavaScript string. The runtime may keep the
+/// allocation for large ASCII results. Other text is decoded as UTF-8,
+/// replacing invalid sequences with U+FFFD.
 #[cfg(feature = "napi-bindings")]
 pub struct RenderedText(pub Vec<u8>);
 
@@ -52,14 +51,12 @@ pub struct RenderedText(pub Vec<u8>);
 impl ::napi::bindgen_prelude::ToNapiValue for RenderedText {
     unsafe fn to_napi_value(env: ::napi::sys::napi_env, val: Self) -> ::napi::Result<::napi::sys::napi_value> {
         // SAFETY: this fn requires `env` to be live.
-        unsafe { js_string(env, &val.0) }
+        unsafe { crate::output_string::js_string(env, val.0.into()) }
     }
 }
 
-/// The JavaScript string of the UTF-8 bytes `text`, as `RenderedText`
-/// crosses: a one-byte string when every byte is ASCII, which V8 copies
-/// without decoding it, and otherwise the string V8 decodes, each sequence
-/// that is not UTF-8 replaced by U+FFFD.
+/// Copies borrowed bytes into a JavaScript string. ASCII needs no decoding.
+/// Invalid UTF-8 sequences become U+FFFD.
 ///
 /// # Safety
 /// `env` must be live.
@@ -69,18 +66,8 @@ impl ::napi::bindgen_prelude::ToNapiValue for RenderedText {
 /// A text longer than a JavaScript string holds, and what V8 refuses.
 #[cfg(feature = "napi-bindings")]
 pub unsafe fn js_string(env: ::napi::sys::napi_env, text: &[u8]) -> ::napi::Result<::napi::sys::napi_value> {
-    let len = isize::try_from(text.len()).map_err(|_| ::napi::Error::from_reason("a text longer than a JavaScript string holds"))?;
-    let mut out = ::std::ptr::null_mut();
-    // SAFETY: this fn requires `env` to be live, and each call copies the
-    // `len` bytes of `text`, which outlives it.
-    ::napi::check_status!(unsafe {
-        if text.is_ascii() {
-            ::napi::sys::napi_create_string_latin1(env, text.as_ptr().cast(), len, &raw mut out)
-        } else {
-            ::napi::sys::napi_create_string_utf8(env, text.as_ptr().cast(), len, &raw mut out)
-        }
-    })?;
-    Ok(out)
+    // SAFETY: this fn requires `env` to be live.
+    unsafe { crate::output_string::js_string(env, text.into()) }
 }
 
 /// Reads the property `key` of the wire object `obj`: `None` when it is
