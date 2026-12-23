@@ -8,6 +8,20 @@ const kinds = engine.kinds;
 const ir = engine.build;
 const statement = (name: string) => ir.expressionStatement({ expression: { $type: kinds.Identifier, text: name } as never });
 
+type List = Iterable<unknown> & { $with: { items(...items: unknown[]): { $render(): string } } };
+
+describe.each(['object', 'arena'] as const)('a Go statement list rebuilt with its own items (%s storage)', (nodeStorage) => {
+	it.each([
+		['a() /* t\n m */ /* c */\n\n\tb()', 'a() /* t\n m */ /* c */\n\nb()'],
+		['a()\n\n\t// c\n\tb()', 'a()\n\n// c\nb()'],
+		['a()\n\tb()', 'a()\nb()']
+	])('keeps its comments and blank lines: %j', async (statements, expected) => {
+		using separate = await createEngine(go, { nodeStorage });
+		const [list] = separate.parse(`package p\n\nfunc f() {\n\t${statements}\n}\n`).$query().$descendants.ofType(kinds.Statements) as Iterable<List>;
+		expect(list!.$with.items(...list!).$render()).toBe(expected);
+	});
+});
+
 describe('a Go statement list', () => {
 	it('built, writes one newline between statements', () => {
 		expect(ir.statements(statement('a'), statement('b')).$render!()).toBe('a\nb');

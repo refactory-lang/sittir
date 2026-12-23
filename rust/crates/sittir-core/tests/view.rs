@@ -249,8 +249,8 @@ fn a_blank_line_after_an_item_goes_after_its_separator() {
 #[test]
 fn a_separator_after_a_line_comment_and_a_blank_line_starts_its_own_line() {
     let items = [set_apart("a", true), set_apart("b", false)];
-    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, false, false)), "a // c\n\n, b");
-    assert_eq!(rt(&list_of(&items, SPACE, "|", SPACE, false, false)), "a // c\n\n| b");
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, false, false)), "a // c\n,\n\nb");
+    assert_eq!(rt(&list_of(&items, SPACE, "|", SPACE, false, false)), "a // c\n|\n\nb");
 }
 
 #[test]

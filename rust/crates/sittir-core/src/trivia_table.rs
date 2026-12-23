@@ -142,7 +142,7 @@ fn same_row(source: &[u8], a: u32, b: u32) -> bool {
 /// ending at `end` ends on: no line break between them, and the node's text
 /// does not end in one, since a token whose text ends in a line break has
 /// ended its line (go's `\n` terminator takes a whole run of them).
-fn on_row_ending_at(source: &[u8], end: u32, start: u32) -> bool {
+pub(crate) fn on_row_ending_at(source: &[u8], end: u32, start: u32) -> bool {
     let ended = end > 0 && source.get(end as usize - 1) == Some(&b'\n');
     !ended && same_row(source, end, start)
 }
@@ -299,32 +299,44 @@ pub fn owner(before: &[Sibling], entry: Span, extra: KindId, after: &[Sibling], 
 /// unit kind; none for a node the surface does not expose in its place
 /// (`SurfaceKinds::exposes_in_place`), and then `kids` is never asked, and
 /// none for a node with no children, which its listing at the edge finds.
+/// Where no child with a place in the source takes the side, the child the
+/// list keeps as its kind alone there (`Nodes::edge_unit`): a kind the parse
+/// passed the side to may be kept so, and one it passed nothing to holds no
+/// side.
 pub fn edge_item(nodes: &mut dyn Nodes<'_>, list: &Kid, kinds: SurfaceKinds, side: TriviaSide) -> Option<Kid> {
-    edge_item_from(list, kinds, side, || {
-        let leading = side == TriviaSide::Leading;
-        let mut item = nodes.edge(list.index, if leading { crate::options::Side::Before } else { crate::options::Side::After })?;
-        while !item.holder() {
-            item = if leading { nodes.next(item.index) } else { nodes.previous(item.index) }?;
-        }
-        Some(item)
-    })
+    if !passes_edges(list, kinds) {
+        return None;
+    }
+    let leading = side == TriviaSide::Leading;
+    let edge = if leading { crate::options::Side::Before } else { crate::options::Side::After };
+    let placed = nodes.edge(list.index, edge);
+    let mut item = placed;
+    while let Some(passed) = item.filter(|kid| !kid.holder()) {
+        item = if leading { nodes.next(passed.index) } else { nodes.previous(passed.index) };
+    }
+    item.filter(|item| takes_edge_of(item, list, kinds, side)).or_else(|| nodes.edge_unit(list, edge, placed))
 }
 
 /// `edge_item`, the holder nearest the edge on `side` among `kids`, which a
 /// caller already holds listed.
 pub(crate) fn edge_item_of(kids: &[Kid], list: &Kid, kinds: SurfaceKinds, side: TriviaSide) -> Option<Kid> {
-    edge_item_from(list, kinds, side, || {
-        let mut holders = kids.iter().filter(|kid| kid.holder());
-        (if side == TriviaSide::Leading { holders.next() } else { holders.next_back() }).copied()
-    })
-}
-
-fn edge_item_from(list: &Kid, kinds: SurfaceKinds, side: TriviaSide, holder: impl FnOnce() -> Option<Kid>) -> Option<Kid> {
-    if list.entry() || !kinds.exposes_in_place(list.grammar) {
+    if !passes_edges(list, kinds) {
         return None;
     }
-    let item = holder()?;
-    kinds.takes_edge(item.grammar, item.span(), list.span(), side).then_some(item)
+    let mut holders = kids.iter().filter(|kid| kid.holder());
+    let item = if side == TriviaSide::Leading { holders.next() } else { holders.next_back() };
+    item.filter(|item| takes_edge_of(item, list, kinds, side)).copied()
+}
+
+/// Whether `list` passes the extras and `ERROR`s of its sides to its items:
+/// a node the surface exposes in its place (`SurfaceKinds::exposes_in_place`)
+/// that is no entry of a side itself.
+fn passes_edges(list: &Kid, kinds: SurfaceKinds) -> bool {
+    !list.entry() && kinds.exposes_in_place(list.grammar)
+}
+
+fn takes_edge_of(item: &Kid, list: &Kid, kinds: SurfaceKinds, side: TriviaSide) -> bool {
+    kinds.takes_edge(item.grammar, item.span(), list.span(), side)
 }
 
 /// The kinds of a grammar the assignment reads from its surface: the list

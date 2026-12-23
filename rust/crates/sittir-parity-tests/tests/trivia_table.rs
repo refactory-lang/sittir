@@ -1,5 +1,5 @@
 //! The trivia placement: each gap's entries go to a side of the owner's
-//! child beside the gap, held to tree-sitter's trees in three grammars.
+//! child beside the gap, held to tree-sitter's trees in four grammars.
 
 use sittir_core::trivia_table::{is_empty, Assigned, TriviaSide};
 use sittir_core::engine::EngineGrammar;
@@ -75,6 +75,9 @@ fn typescript() -> (Language, sittir_typescript::TypeScriptGrammar) {
 fn python() -> (Language, sittir_python::PythonGrammar) {
     (sittir_python::language(), sittir_python::PythonGrammar)
 }
+fn go() -> (Language, sittir_go::GoGrammar) {
+    (sittir_go::language(), sittir_go::GoGrammar)
+}
 
 #[test]
 fn a_comment_before_the_first_item_leads_it_and_one_after_the_last_trails_it() {
@@ -95,6 +98,14 @@ fn a_source_of_comments_only_is_the_roots_inner() {
 fn a_comment_before_a_separator_trails_the_item_before_it() {
     let case = Case::new(rust(), "fn f() { [a /* x */, b]; }\n");
     case.holds("identifier", "a", Trailing, "block_comment", "/* x */");
+}
+
+#[test]
+fn a_comment_before_a_separator_the_parse_gives_a_node_trails_the_item_before_it() {
+    let case = Case::new(go(), "package p\n\nfunc f() {\n\ta() /* t\n m */ /* c */\n\n\tb()\n}\n");
+    let comments = ["/* t\n m */", "/* c */"].map(|comment| Assigned::Extra(case.at("comment_arm2", comment)));
+    assert_eq!(case.entries(case.at("expression_statement", "a()"), Trailing), comments);
+    assert_eq!(case.table.unowned(), []);
 }
 
 #[test]

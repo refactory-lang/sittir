@@ -448,7 +448,7 @@ impl<L: SlotItems> Render for ListView<'_, L> {
                 None => item.write_slot("", "", w)?,
             }
         }
-        w.drop_blank_seam();
+        w.take_blank_seam();
         match self.trailing {
             Trailing::Always => {
                 self.before.write(w);
