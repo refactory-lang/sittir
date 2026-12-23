@@ -127,6 +127,35 @@ const ERROR_SOURCES: Readonly<Record<string, readonly string[]>> = {
 	]
 };
 
+const STRAY: Readonly<Record<string, readonly string[]>> = {
+	rust: ['$', '?', ')', ',', '='],
+	python: ['$', '?', ')', ',', '='],
+	go: ['$', '?', ')', ',', '='],
+	typescript: ['#', '?', ')', ',', '='],
+	java: ['#', '?', ')', ',', '=']
+};
+
+function brokenSources(grammar: string, count: number): readonly { readonly source: string; readonly stray: string }[] {
+	let state = 7932;
+	const random = (): number => {
+		state = (state * 1103515245 + 12345) & 0x7fffffff;
+		return state / 0x7fffffff;
+	};
+	const corpus = loadCorpusEntries(grammar)
+		.map((entry) => entry.source)
+		.filter((source) => source.length < 2500);
+	const made: { source: string; stray: string }[] = [];
+	while (made.length < count) {
+		const base = corpus[Math.floor(random() * corpus.length)]!;
+		const cuts = [...base.matchAll(/(?<=[\s,;([{])|(?=[\s,;)\]}])/g)].map((found) => found.index);
+		if (cuts.length === 0) continue;
+		const at = cuts[Math.floor(random() * cuts.length)]!;
+		const stray = STRAY[grammar]![Math.floor(random() * STRAY[grammar]!.length)]!;
+		made.push({ source: `${base.slice(0, at)} ${stray} ${base.slice(at)}`, stray });
+	}
+	return made;
+}
+
 const LABELLED_LOOPS = [
 	'b: for (;;) { x; }\n',
 	'b: for (const a of c) { x; }\n',
@@ -180,15 +209,6 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		expect(stdout.split('\n').filter((line) => line.includes('no-unused-vars')).slice(0, 5)).toEqual([]);
 		rmSync(linted, { recursive: true, force: true });
 		expect(status, stdout + stderr).toBe(0);
-	}, 300_000);
-
-	it.each(READ_GRAMMARS)('keeps the erred flag within one reader: no %s route runs a kind reader, and the entry point clears it first', async (grammar) => {
-		const { text } = emitThroughPin('src/portable/project.ts', await inputFor(grammar));
-		const routes = [...text!.matchAll(/^const route\d+ = [\s\S]*?^\};$/gm)].map((found) => found[0]);
-		expect(routes.length).toBeGreaterThan(0);
-		for (const route of routes) expect(route).not.toMatch(/\b(?:read|readNode|read\d+|readContainer\d+)\(/);
-		expect(text).toMatch(/export const project = \([^{]*\): any => \{\s*takeErred\(\);\s*return read\(/);
-		expect(text).toMatch(/export const project = \(node: any, carried\?: /);
 	}, 300_000);
 
 	it('reads a node through the arm its text pick chooses, and every other node through the rest', async () => {
@@ -285,6 +305,39 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		if (differing.size > 0) console.log(`DIFFERING ${grammar}: ${JSON.stringify([...differing])}`);
 		expect([...differing]).toEqual([]);
 	}, 900_000);
+
+	it.each(READ_GRAMMARS)('reads broken %s sources as today does, or keeps text today drops, in both storages', async (grammar) => {
+		const { text } = emitThroughPin('src/portable/project.ts', await inputFor(grammar));
+		writeFileSync(join(dir, `${grammar}-broken-reader.ts`), text!);
+		const { project } = (await import(join(dir, `${grammar}-broken-reader.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		const sources = brokenSources(grammar, 600);
+		const worse: string[] = [];
+		let broken = 0;
+		for (const nodeStorage of ['object', 'arena'] as const) {
+			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+			const runtime = await portableRuntime(engine);
+			for (const { source, stray } of sources) {
+				const root = engine.parse(source);
+				if ((root.$errors?.length ?? 0) === 0) continue;
+				broken += 1;
+				const a = runtime.read(root, () => {});
+				const b = project(root);
+				if (sameRead(a, b)) continue;
+				const strays = (value: unknown): number | undefined => {
+					try {
+						return String(engine.render(runtime.build(value as never) as never)).split(stray).length - 1;
+					} catch {
+						return undefined;
+					}
+				};
+				const [before, after] = [strays(a), strays(b)];
+				const keepsMore = after !== undefined && (before === undefined || after > before);
+				if (!keepsMore) worse.push(`${nodeStorage} ${before}->${after} ${JSON.stringify(source)}`);
+			}
+		}
+		expect(broken).toBeGreaterThan(600);
+		expect(worse.slice(0, 6)).toEqual([]);
+	}, 600_000);
 
 	it.each(READ_GRAMMARS)('reads every %s corpus file as today does, in both storages', async (grammar) => {
 		const input = await inputFor(grammar);

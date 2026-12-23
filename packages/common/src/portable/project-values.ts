@@ -1,7 +1,6 @@
 import { engineOf, isLive } from '../engine-scope.ts';
 import { slotItems } from '../query-holds.ts';
 import { integerValue } from '../number.ts';
-import { treeOfNode } from '../record-view.ts';
 import type { ErrorRegion, NodeTrivia, StepAnchor, UnitSidesWire } from '@sittir/types';
 import { nodeText, parseErrorsOf, sidesOf, sourceTextOf, spanOf, unitSidesOf } from '../node-data.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
@@ -9,6 +8,7 @@ import { isErrorNode } from '../utils.ts';
 import { storedSlotRead } from '../stored-slot.ts';
 import { treeOf } from '../tree-token.ts';
 import { hasKind } from './classify.ts';
+import { engineSlotsOf, treeOfNode } from '../record-view.ts';
 import { spelledMember } from '../spelled.ts';
 
 export interface ReadNode {
@@ -85,14 +85,7 @@ export const presentItems = (value: unknown): readonly unknown[] => asList(value
 export const keywordItems = (value: unknown, keyword: string, kind: number | undefined): readonly PresentKeyword[] =>
 	asList(value).flatMap((item) => (item === true ? [new PresentKeyword(keyword, kind)] : []));
 
-const dropped = (node: unknown, held: unknown): unknown => {
-	if (held === undefined) return node;
-	if (hasKind(node) && erred(node)) markErred(node);
-	return held;
-};
-
-const followed = (at: unknown, read: (node: unknown) => unknown): unknown =>
-	Array.isArray(at) ? at.flatMap((each) => asList(dropped(each, read(each)))) : dropped(at, read(at));
+const followed = (at: unknown, read: (node: unknown) => unknown): unknown => (Array.isArray(at) ? at.flatMap((each) => asList(read(each) ?? each)) : (read(at) ?? at));
 
 export const opened = (item: unknown, first: unknown, many: boolean, ...reads: readonly ((node: unknown) => unknown)[]): unknown =>
 	first === undefined || first === null ? (many ? [] : undefined) : reads.reduce(followed, first);
@@ -134,7 +127,7 @@ export type PortableCarried = (node: { readonly $type: number }, carry: Portable
 
 export const kept = <T extends { readonly $type: number }>(node: T, carry: PortableCarry, carried: PortableCarried | undefined): T => {
 	carried?.(node, carry);
-	return node;
+	return handed(node);
 };
 
 export const keptWhole = <T extends { readonly $type: number }, H extends readonly (readonly [name: string, value: unknown])[]>(
@@ -178,20 +171,32 @@ export const erred = (node: { readonly $type: number }): boolean => {
 	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || (errors !== undefined && holdsMissing(node, errors));
 };
 
-let erredTouch = false;
+const handedOn = new Set<string>();
 
-export const markErred = <T>(held: T): T => {
-	erredTouch = true;
-	return held;
+export const startRead = (): void => handedOn.clear();
+
+export const handed = <T extends { readonly $type: number }>(node: T): T => {
+	const span = spanOf(node);
+	if (span !== undefined) handedOn.add(holderKey(node.$type, span));
+	return node;
 };
 
-export const takeErred = (): boolean => {
-	const held = erredTouch;
-	erredTouch = false;
-	return held;
+const wasHanded = (node: { readonly $type: number }): boolean => {
+	const span = spanOf(node);
+	return span !== undefined && handedOn.has(holderKey(node.$type, span));
 };
 
-export const erredIn = (touched: readonly unknown[]): boolean => touched.some((item) => (Array.isArray(item) ? erredIn(item) : hasKind(item) && erred(item)));
+type ReadThrough = Readonly<Record<number, readonly string[]>>;
+
+const usedUpErred = (node: { readonly $type: number }, readThrough: ReadThrough): boolean =>
+	engineSlotsOf(node)(node.$type).some(([accessor, , keyword, storage, , blank, spellings]) => {
+		const items = keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage);
+		const through = items.length === 1 && readThrough[node.$type]?.includes(accessor) === true;
+		return items.some((item) => hasKind(item) && (through || !wasHanded(item)) && (erred(item) || usedUpErred(item, readThrough)));
+	});
+
+export const settled = (node: { readonly $type: number }, result: unknown, carried: PortableCarried | undefined, readThrough: ReadThrough): unknown =>
+	result === node || parseErrorsOf(node)?.length === 0 || !usedUpErred(node, readThrough) ? result : kept(node, { reason: 'error' }, carried);
 
 export const withHeld = (
 	structure: Readonly<Record<string, unknown>>,
