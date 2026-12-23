@@ -1130,6 +1130,13 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         matches!(self.last, None | Some('\n'))
     }
 
+    /// Whether a gap of `pick` asks for nothing but the line break the output
+    /// already ended with. A gap that asks for more is held whole, since
+    /// `flush_seam` counts that break toward it, once.
+    fn line_already_ended(&self, pick: LayoutKinds) -> bool {
+        self.at_line_start() && pick.breaks() && pick.without_first_break().is_empty()
+    }
+
     /// Where written text goes: the output, or the buffer of a deferred run.
     fn emit(&mut self, s: &[u8]) {
         match self.deferring.as_mut() {
@@ -1259,12 +1266,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             }
             return;
         };
-        if let Some(DeferredRun { end: Some((strength, mut payload, entry)), line_end, .. }) = last {
-            if self.at_line_start() && payload.pick.breaks() {
-                payload.pick = payload.pick.without_first_break();
-                payload.set = payload.pick;
-            }
-            if next.first() != Some(&b'\n') && payload.pick != LayoutKinds::NONE && payload.pick != LayoutKinds::TIGHT {
+        if let Some(DeferredRun { end: Some((strength, payload, entry)), line_end, .. }) = last {
+            if next.first() != Some(&b'\n') && payload.pick != LayoutKinds::NONE && payload.pick != LayoutKinds::TIGHT && !self.line_already_ended(payload.pick) {
                 if self.merge_payload(payload, strength, false) && entry {
                     self.seam_token = Some(SeamToken::Whitespace);
                 }
@@ -1652,12 +1655,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let Some(table) = self.table else {
             return;
         };
-        let Some(mut gap) = table.gap_of(arm) else {
+        let Some(gap) = table.gap_of(arm) else {
             return;
         };
-        if self.last == Some('\n') && gap.breaks() {
-            gap = gap.without_first_break();
-        }
         let end = self.document && side == crate::options::Side::After;
         let floor = self.seam_token == Some(SeamToken::Lexeme) || (!end && self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks());        if !(floor && self.seam.is_some_and(|held| held >= gap.rank())) {
             self.set_payload(Payload { set: gap, pick: gap });
@@ -2233,7 +2233,9 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
 
     fn hold_line_end(&mut self, hold: crate::render::LineHold) {
         if self.at_line_start() {
-            self.take_written_break();
+            if self.seam.is_some() && self.line_already_ended(self.seam_pick) {
+                self.clear_payload();
+            }
             return;
         }
         if !self.held_breaks() {
@@ -2258,8 +2260,16 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
 
     fn take_blank_seam(&mut self) -> Option<crate::render::HeldSeam> {
         let blank = self.seam.is_some() && self.seam_strength == SeamStrength::Trivia && self.seam_pick.rank() >= LayoutKinds::BLANKLINE.rank();
-        if blank { crate::render::RenderSink::take_seam(self) } else { None }
+        if !blank {
+            return None;
+        }
+        let held = crate::render::RenderSink::take_seam(self);
+        if self.line_end_held.is_some() {
+            self.merge_seam_with(LayoutKinds::NEWLINE, SeamStrength::Trivia);
+        }
+        held
     }
+
     fn take_seam(&mut self) -> Option<crate::render::HeldSeam> {
         self.seam.take()?;
         let payload = self.take_payload();
@@ -2274,13 +2284,9 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         })
     }
 
-    fn restore_seam(&mut self, mut held: crate::render::HeldSeam) {
-        if self.at_line_start() && held.pick.breaks() {
-            held.pick = held.pick.without_first_break();
-            held.kinds = held.pick;
-            if held.pick.is_empty() {
-                return;
-            }
+    fn restore_seam(&mut self, held: crate::render::HeldSeam) {
+        if self.line_already_ended(held.pick) {
+            return;
         }
         let held_breaks = held.pick.breaks();
         if crate::render::RenderSink::pending_break(self) && held_breaks {
@@ -3236,6 +3242,85 @@ mod strength_tests {
             w.text("fn").unwrap();
         });
         assert_eq!(out, "#!\nfn");
+    }
+
+    /// The gap `kind` asks for after a text that ended its line, reached each
+    /// way a gap can reach the writer, and the text after it.
+    fn after_a_text_that_ends_its_line(kind: KindId) -> [String; 5] {
+        let gap = TABLE.gap_of(kind).unwrap();
+        [
+            render(|w| {
+                w.text("/// c\n").unwrap();
+                w.trivia_seam(gap);
+                w.text("b").unwrap();
+            }),
+            render(|w| {
+                w.text("/// c\n").unwrap();
+                w.trivia_seam(gap);
+                if let Some(held) = w.take_seam() {
+                    w.restore_seam(held);
+                }
+                w.text("b").unwrap();
+            }),
+            render(|w| {
+                w.text("/// c\n").unwrap();
+                w.site_with(kind, SeamStrength::Declared);
+                w.hold_line_end(crate::render::LineHold::Terminated);
+                w.text("b").unwrap();
+            }),
+            render(|w| {
+                w.defer_trailing(&mut |w| {
+                    w.text("/// c\n")?;
+                    w.trivia_seam(gap);
+                    Ok(())
+                })
+                .unwrap();
+                w.seat_trailing().unwrap();
+                w.text("b").unwrap();
+            }),
+            render(|w| {
+                w.text("/// c\n").unwrap();
+                w.render_flank(crate::options::Side::After, kind, SeamStrength::Declared);
+            }) + "b",
+        ]
+    }
+
+    #[test]
+    fn a_line_break_the_text_before_a_gap_ends_with_counts_once_however_the_gap_is_held() {
+        assert_eq!(after_a_text_that_ends_its_line(KindId(3)), ["/// c\nb"; 5], "a line break");
+        assert_eq!(after_a_text_that_ends_its_line(KindId(4)), ["/// c\n\nb"; 5], "a blank line");
+        let two = render(|w| {
+            w.text("/// c\n").unwrap();
+            w.trivia_seam(LayoutKinds::DOUBLE_BLANKLINE);
+            let held = w.take_blank_seam().unwrap();
+            w.restore_seam(held);
+            w.text("b").unwrap();
+        });
+        assert_eq!(two, "/// c\n\n\nb", "two blank lines");
+    }
+
+    #[test]
+    fn a_blank_line_taken_past_a_token_leaves_the_line_end_a_comment_needs() {
+        let list = |comment: &str, hold: Option<crate::render::LineHold>, item_follows: bool| {
+            render(|w| {
+                w.text(comment).unwrap();
+                if let Some(hold) = hold {
+                    w.hold_line_end(hold);
+                }
+                w.trivia_seam(LayoutKinds::BLANKLINE);
+                let blank = w.take_blank_seam().unwrap();
+                w.text(if item_follows { "," } else { "]" }).unwrap();
+                if item_follows {
+                    w.restore_seam(blank);
+                    w.text("b").unwrap();
+                }
+            })
+        };
+        assert_eq!(list("// c", Some(crate::render::LineHold::Terminated), true), "// c\n,\n\nb");
+        assert_eq!(list("// c", Some(crate::render::LineHold::Terminated), false), "// c\n]");
+        assert_eq!(list("/* c */", None, true), "/* c */,\n\nb");
+        assert_eq!(list("/* c */", None, false), "/* c */]");
+        assert_eq!(list("/// c\n", None, true), "/// c\n,\n\nb");
     }
 
     #[test]
