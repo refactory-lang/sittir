@@ -304,11 +304,11 @@ export function aStrictBuilderReadsTheNodesItIsGiven(): void {
 	ir.restPattern({ $type: kinds.RestPattern, pattern: a });
 }
 
-export function anyInputABuilderTakesBuildsItsKind(
-	lambda: T.LambdaExpression.LooseConfig,
+export function anInputWhoseNodesFitBuildsItsKind(
+	lambda: { readonly parameters?: T.LambdaExpression.LooseConfig['parameters']; readonly body: string | number | T.List.Bound | T.LambdaExpression.Bound },
 	rest: T.RestPattern.Loose,
 	mapRest: T.MapRestPattern.Loose,
-	items: T.BareTuplePattern.LooseArgs,
+	items: readonly [string | T.Identifier.Bound, ...(T.ListPattern.Bound | T.CasePattern.Bound)[]],
 	strictLambda: T.LambdaExpression.Config
 ): void {
 	const built: [T.LambdaExpression.Bound, T.RestPattern.Bound, T.MapRestPattern.Bound, T.BareTuplePattern.Bound] = [
@@ -319,6 +319,17 @@ export function anyInputABuilderTakesBuildsItsKind(
 	];
 	const strict: T.LambdaExpression.Bound = pyStrict.build.lambdaExpression(strictLambda);
 	void [built, strict];
+}
+
+export function anInputThatMayHoldANodeThatDoesNotFitIsNotSaidToBuildItsKind(lambda: T.LambdaExpression.LooseConfig, items: T.BareTuplePattern.LooseArgs): void {
+	const ir = py.build;
+	// @ts-expect-error its body may be lambdas nested deeper than the types follow
+	const wideLambda: T.LambdaExpression.Bound = ir.lambdaExpression(lambda);
+	// @ts-expect-error its items may hold a wildcard rest, which a tuple holds only inside a case pattern
+	const wideTuple: T.BareTuplePattern.Bound = ir.bareTuplePattern(...items);
+	// @ts-expect-error the rest is a wildcard
+	const wildcard: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', ir.restPattern('_'));
+	void [wideLambda, wideTuple, wildcard];
 }
 
 export function anIdentifierNamedUnderscoreNamesARestParameter(param: HeldAs<ReturnType<T.TypedParameter.Bound['name']>, T.RestPattern>): void {

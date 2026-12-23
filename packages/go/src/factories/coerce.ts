@@ -2187,7 +2187,7 @@ export function resolvePointerType_type(value: T.PointerType.LooseConfig['type']
 
 export function coerceToPointerType<const I extends T.PointerType.Loose>(
 	input: I & RefuseUndeclared<I, T.PointerType.Loose>
-): FoldBuilt<FoldGiven<I, TSKindId.PointerType, 'type'>, TSKindId.PointerType, T.FoldFacts>;
+): FoldBuilt<FoldGiven<I, TSKindId.PointerType, 'type', true>, TSKindId.PointerType, T.FoldFacts>;
 export function coerceToPointerType(input: T.PointerType.Loose): ReturnType<typeof F.buildPointerType> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerType))
 		currentHandle()?.admit?.(TSKindId.PointerType, [input], undefined, true);

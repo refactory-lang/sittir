@@ -180,11 +180,17 @@ export function aConfigOfThePathsOwnKindReadsAsThePathItBuilds(): void {
 	expectTrue<Equals<ReturnType<typeof generic.qualifier>, T.BracketedType.Bound>>();
 }
 
-export function anyInputABuilderTakesBuildsItsKind(config: T.QualifiedIdentifier.LooseConfig, strictConfig: T.QualifiedIdentifier.Config): void {
+export function anInputWhoseNodesFitBuildsItsKind(
+	config: { readonly qualifier?: string | T.BracketedType.Bound | T.GenericType.Bound; readonly name: string },
+	strictConfig: T.QualifiedIdentifier.Config,
+	wide: T.QualifiedIdentifier.LooseConfig
+): void {
 	const path = rs.build.qualifiedIdentifier(config);
 	expectTrue<Equals<undefined extends ReturnType<typeof path.qualifier> ? true : false, true>>();
-	const wide: T.QualifiedIdentifier.Bound[] = [path, rsStrict.build.qualifiedIdentifier(strictConfig)];
-	void wide;
+	const built: T.QualifiedIdentifier.Bound[] = [path, rsStrict.build.qualifiedIdentifier(strictConfig)];
+	// @ts-expect-error its qualifier may hold a type path, which no path continues
+	const unknown: T.QualifiedIdentifier.Bound = rs.build.qualifiedIdentifier(wide);
+	void [built, unknown];
 }
 
 export function aStrictPathReadsTheNodesItIsGiven(): void {

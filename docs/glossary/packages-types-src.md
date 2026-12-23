@@ -1035,10 +1035,10 @@ The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a
 A position narrows its slot to the grammar kind it holds, so a fold builder's result has to say exactly what it was given for a position to take it or refuse it. Every fold builder, strict and loose, reads each slot through this one type, whatever form the value came in, so a value reads the same wherever it is given. Three rules decide the read:
 
 - Where the types can tell what a value builds, the read is that kind and no other. A keyword's text is its kind id, other text is the leaf the slot builds from it, a number or boolean is the leaves whose scalar takes it, and a config is the node of its kind.
-- Where they can't, the read is `Read`, what the slot reads on any node of the fold. A position narrower than that then refuses the node, and never takes a node it can't hold.
-- A read is never wider than the slot. A node read off a tree under a wider type reads as the slot's own member of that kind (`FoldHeld`).
+- Where they can't, the read is at least as wide as what may be built: `Read`, what the slot reads on any node of the fold, or any node of a nested config's own fold. A position narrower than that then refuses the node, and never takes a node it can't hold.
+- A node reads as itself, even where the slot holds no such node. A builder takes any node of a kind the slot holds, and a path over a generic type is one, though no path continues it. Reading it as the slot's own member of that kind would hide the misfit, and every position would take the result. As it is, the result is not the fold's bound node either, which is what the build is.
 
-What text and scalars build depends on the grammar and not on the builder, so it is not spelled at each builder: `Facts` is the grammar's one table (the generated `FoldFacts`), and a config nested in a slot is read from the same table as the outer one. `Depth` counts the configs of folds opened on the way down. A fold's loose config holds its own kind again, so without a limit TypeScript would expand it without end; past `MaxFoldDepth` a config reads as the slot holds its kind.
+What text and scalars build depends on the grammar and not on the builder, so it is not spelled at each builder: `Facts` is the grammar's one table (the generated `FoldFacts`), and a config nested in a slot is read from the same table as the outer one. `Depth` counts the configs of folds opened on the way down. A fold's loose config holds its own kind again, so without a limit TypeScript would expand it without end; past `MaxFoldDepth` a config reads as any node of its fold.
 
 A slot whose read is a list goes to `FoldList`, any other to `FoldValue`. Some node types are list-like, so `ListIn` counts only the members with no `$type`. A value typed `any` says nothing about what was given, so it reads as `Read`.
 
@@ -1054,9 +1054,11 @@ What a slot, or one item of a list slot, reads from one value. It distributes ov
 
 The node a config of a fold builds: its kind, and each of the fold's slots read from what the config gives for it. An omitted slot reads as `undefined` given. `FoldBuilt` reads the outer value through it and `FoldValue` a config nested in a slot, so both levels follow the same rules.
 
-### `packages/types/src/node-surface.ts::FoldHeld`
+Its two `[…] extends [infer _]` conditions decide nothing and must stay. They make TypeScript resolve the slots' reads before the node, and the node's accessors before anything that holds it, the order in which nested builder calls resolve. TypeScript compares two types that recurse through the same declaration only three levels down when each level's type is newer than the one above it, and then takes them as assignable. Left to resolve during the comparison, a config two levels deep over a node that doesn't fit was taken by every position. `tests/fold-positions.test.ts` of the rust package holds the depths.
 
-The read of a built or parsed node at a slot: the node's own type when it fits the slot, so what its builder said of it is kept, else the slot's member of that kind. A node may be typed wider than the slot, as one read off a tree is, and a read wider than the slot would make the result unassignable to the fold's own bound node.
+### `packages/types/src/node-surface.ts::FoldReads`
+
+The reads of a fold's slots, from what a config of the fold gives for each: the values `FoldNode` makes accessors of. They are read against the fold's whole node and not against the slot that holds the config, since the builder that makes the nested node knows nothing of where it goes.
 
 ### `packages/types/src/node-surface.ts::FoldText`
 
@@ -1070,6 +1072,10 @@ What a number, bigint or boolean builds at a slot: the slot's leaves whose scala
 
 The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor a number or boolean, nor an array: the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names.
 
+### `packages/types/src/node-surface.ts::FoldSelf`
+
+What a builder over one slot or one list hands back unchanged when it is given alone. For most folds it is a node or config of the fold. A fold that holds its own kind (`SelfHeld`) hands back only the config: go's `pointerType(pointerType('T'))` is a pointer to a pointer, so a node given to it is the slot's value. The generator passes the flag by the test that decides the builder's own check (`emitters/shared.ts::holdsOwnKind`).
+
 ### `packages/types/src/node-surface.ts::FoldItems`
 
 The type-level side of how a generated list builder finds its items: after a leading options object (`AfterOptions`), in one array, or under the list's key in a lone config. It gives a config of the one slot instead of a read, so a list builder's result goes through the same `FoldBuilt` as every other fold builder's. A lone node with a `$type` is an item unless its kind is the fold's own, since the builder hands back a node of its own kind and never reads it as its items. `Keyed` is a parameter because a builder that takes options takes no config under its key.
@@ -1077,6 +1083,8 @@ The type-level side of how a generated list builder finds its items: after a lea
 ### `packages/types/src/node-surface.ts::FoldBuilt`
 
 The return of every fold builder, strict or loose, and the only type a generated builder names for it. The input is first put as a config of the fold's slots (`FoldItems`, `FoldGiven`, or the config the builder takes), so one derivation reads them all. A builder hands back a node of its own kind unchanged, so such an input keeps its own type (`FoldOwn`); the marker tells it from a config with the same `$type`, which is built. An input typed `never` (a cast) says nothing about what was given, so it returns the fold's bound node, where a conditional over it would collapse to `never`.
+
+It takes `Given` through `[Given] extends [infer Known]`, so that a builder called inside another's config is typed from its own argument alone. TypeScript also infers a call's type parameter by matching the return type with what the place expects. With the parameter in sight inside the return type, it unrolled the outer builder's whole input to find a match, and go's `pointerType({ type: pointerType('T') })` failed as excessively deep. Inference doesn't look through the checked side of a condition. `NoInfer` around the parameter would stop it too, but it stays around the value, and a union in it is then no longer read member by member.
 
 ### `packages/types/src/node-surface.ts::FoldOwn`
 

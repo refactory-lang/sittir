@@ -50,7 +50,7 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { arrayTypeOf, optionsTypeOf, DELIMITER_IMPORT, LIST_ROW_TYPES, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMaximum, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
+import { arrayTypeOf, holdsOwnKind, optionsTypeOf, DELIMITER_IMPORT, LIST_ROW_TYPES, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMaximum, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
@@ -1470,6 +1470,7 @@ export function foldBuiltType(node: AssembledNode, input: FoldInput, nodeMap: No
 	if (first === undefined) return undefined;
 	const id = kindDiscriminantExpr(node.kind, nodeMap, kindEntries);
 	const slot = asciiJson(first.propertyName);
+	const selfHeld = holdsOwnKind(node, nodeMap);
 	const given = ((): string => {
 		switch (input.shape) {
 			case 'slots':
@@ -1477,9 +1478,9 @@ export function foldBuiltType(node: AssembledNode, input: FoldInput, nodeMap: No
 			case 'config':
 				return input.param;
 			case 'value':
-				return `FoldGiven<${input.param}, ${id}, ${slot}>`;
+				return `FoldGiven<${input.param}, ${id}, ${slot}${selfHeld ? ', true' : ''}>`;
 			case 'items':
-				return `FoldItems<${input.param}, ${id}, ${slot}, ${input.options}, ${input.keyed}>`;
+				return `FoldItems<${input.param}, ${id}, ${slot}, ${input.options}, ${input.keyed}${selfHeld ? ', true' : ''}>`;
 		}
 	})();
 	return `FoldBuilt<${given}, ${id}, T.FoldFacts>`;

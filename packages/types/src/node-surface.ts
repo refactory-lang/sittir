@@ -218,21 +218,29 @@ type FoldMember<T, K> = K extends keyof T ? T[K] : undefined;
 type FoldGivenAt<Given, P> = Given extends unknown ? FoldMember<Given, P> : never;
 type FoldDepth = readonly 0[];
 type MaxFoldDepth = 4;
-type FoldNode<Given, Id, Node, Facts extends FoldFacts, Depth extends FoldDepth = []> = {
-	readonly [P in '$type' | keyof FoldMember<Facts['slots'], Id>]: P extends '$type'
-		? Id
-		: () => FoldRead<FoldGivenAt<Given, P>, FoldMember<FoldMember<Facts['slots'], Id>, P>, ReadAt<Node, P>, Facts, Depth>;
+type FoldReads<Given, Id, Facts extends FoldFacts, Depth extends FoldDepth> = {
+	readonly [P in keyof FoldMember<Facts['slots'], Id>]: FoldRead<FoldGivenAt<Given, P>, FoldMember<Facts['slots'], Id>[P], ReadAt<FoldMember<Facts['nodes'], Id>, P>, Facts, Depth>;
 };
+type FoldNode<Given, Id, Facts extends FoldFacts, Depth extends FoldDepth = []> =
+	FoldReads<Given, Id, Facts, Depth> extends infer Reads
+		? [Reads[keyof Reads]] extends [infer _]
+			? SupertypeSurface<{ readonly [P in '$type' | keyof Reads]: P extends keyof Reads ? () => Reads[P] : Id }, Facts['nodes']> extends infer Node
+				? [Node[keyof Reads & keyof Node]] extends [infer _]
+					? Node
+					: never
+				: never
+			: never
+		: never;
 type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
 
 /**
  * A fold builder's read of one slot value it was given: the node, kind id or list the slot holds once the value is built.
  *
- * A node reads as itself where it fits the slot, a config as the node it builds, with the slots of a fold read the same
- * way, and text and scalars as the kinds they build. What the types can't tell reads as the slot does on any node of the
- * fold, `Read`: a node or config the slot reads through its wrapper, or a config with no kind. A fold's config more than
- * four configs down reads as the slot holds that kind. Text known only at run time reads as the leaf text builds, though it
- * may spell a keyword.
+ * A node reads as itself, whether or not the slot holds such a node, a config as the node it builds, with the slots of a
+ * fold read the same way, and text and scalars as the kinds they build. What the types can't tell reads as the slot does on
+ * any node of the fold, `Read`: a node or config the slot reads through its wrapper, or a config with no kind. A fold's
+ * config more than four configs down reads as any node of that fold. Text known only at run time reads as the leaf text
+ * builds, though it may spell a keyword.
  *
  * @typeParam V - the value given.
  * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds.
@@ -257,15 +265,13 @@ type FoldValue<V, Slot, Read, Facts extends FoldFacts, Otherwise, Depth extends 
 				? [Extract<Read, { readonly $type: Id }>] extends [never]
 					? Otherwise
 					: V extends NodeMarker
-						? Id extends keyof Facts['slots']
-							? FoldHeld<V, Extract<Read, { readonly $type: Id }>, Facts>
-							: V
-						: Id extends (Depth['length'] extends MaxFoldDepth ? never : keyof Facts['slots'])
-							? FoldNode<V, Id, Extract<Read, { readonly $type: Id }>, Facts, [...Depth, 0]>
+						? V
+						: Id extends keyof Facts['slots']
+							? Depth['length'] extends MaxFoldDepth
+								? FoldMember<Facts['nodes'], Id>
+								: FoldNode<V, Id, Facts, [...Depth, 0]>
 							: Extract<Read, { readonly $type: Id }>
 				: Otherwise;
-
-type FoldHeld<V, Held, Facts extends FoldFacts> = SupertypeSurface<V, Facts['nodes']> extends Held ? V : Held;
 
 type FoldText<V, Slot, Otherwise> = Slot extends { readonly texts: infer Texts; readonly leaf: infer Leaf } ? (V extends keyof Texts ? Texts[V] : OrElse<Leaf, Otherwise>) : Otherwise;
 
@@ -300,9 +306,9 @@ type AfterOptions<A, Options extends boolean> = Options extends false
 			? A
 			: Rest
 		: A;
-type FoldArguments<A, Id, Slot extends PropertyKey, Keyed extends boolean> = A extends readonly [infer Only]
-	? Only extends { readonly $type: infer Kind }
-		? Kind extends Id
+type FoldArguments<A, Id, Slot extends PropertyKey, Keyed extends boolean, SelfHeld extends boolean> = A extends readonly [infer Only]
+	? Only extends { readonly $type: unknown }
+		? Only extends FoldSelf<Id, SelfHeld>
 			? Only
 			: { readonly [P in Slot]: A }
 		: Only extends readonly unknown[]
@@ -313,10 +319,11 @@ type FoldArguments<A, Id, Slot extends PropertyKey, Keyed extends boolean> = A e
 					: { readonly [P in Slot]: A }
 				: { readonly [P in Slot]: A }
 	: { readonly [P in Slot]: A };
-/** What the arguments of a fold builder over a list give, as a config of its one slot `Slot`: past a leading options object when `Options`, the arguments, one array of them, or a lone config holding them when `Keyed`. A lone node or config of the fold `Id` itself is given as it is. */
-export type FoldItems<A, Id, Slot extends PropertyKey, Options extends boolean = false, Keyed extends boolean = false> = FoldArguments<AfterOptions<A, Options>, Id, Slot, Keyed>;
-/** What the one value of a fold builder over one slot `Slot` gives, as a config of that slot. A config that holds the slot, and a node or config of the fold `Id` itself, are given as they are. */
-export type FoldGiven<I, Id, Slot extends PropertyKey> = I extends { readonly $type: Id }
+type FoldSelf<Id, SelfHeld extends boolean> = SelfHeld extends true ? { readonly $type: Id } & { readonly [K in keyof HoldsSource | keyof HoldsTree]?: never } : { readonly $type: Id };
+/** What the arguments of a fold builder over a list give, as a config of its one slot `Slot`: past a leading options object when `Options`, the arguments, one array of them, or a lone config holding them when `Keyed`. A lone node or config of the fold `Id` itself is given as it is; where the fold holds its own kind (`SelfHeld`), such a node is an item. */
+export type FoldItems<A, Id, Slot extends PropertyKey, Options extends boolean = false, Keyed extends boolean = false, SelfHeld extends boolean = false> = FoldArguments<AfterOptions<A, Options>, Id, Slot, Keyed, SelfHeld>;
+/** What the one value of a fold builder over one slot `Slot` gives, as a config of that slot. A config that holds the slot, and a node or config of the fold `Id` itself, are given as they are; where the fold holds its own kind (`SelfHeld`), such a node is the slot's value. */
+export type FoldGiven<I, Id, Slot extends PropertyKey, SelfHeld extends boolean = false> = I extends FoldSelf<Id, SelfHeld>
 	? I
 	: I extends { readonly $type: unknown } | string
 		? { readonly [P in Slot]: I }
@@ -324,9 +331,10 @@ export type FoldGiven<I, Id, Slot extends PropertyKey> = I extends { readonly $t
 			? I
 			: { readonly [P in Slot]: I };
 /** What a fold builder returns for the slots `Given`: the node of the fold `Id` with each slot read as {@link FoldRead} reads it, `Given` itself when it is already such a node, and any node of the fold when nothing is known of the input. */
-export type FoldBuilt<Given, Id, Facts extends FoldFacts> = [Given] extends [never]
+export type FoldBuilt<Given, Id, Facts extends FoldFacts> = [Given] extends [infer Known] ? FoldBuiltFrom<Known, Id, Facts> : never;
+type FoldBuiltFrom<Given, Id, Facts extends FoldFacts> = [Given] extends [never]
 	? FoldMember<Facts['nodes'], Id>
-	: FoldOwn<Extract<Given, FoldedNode<Id>>, Facts> | ([Exclude<Given, FoldedNode<Id>>] extends [never] ? never : SupertypeSurface<FoldNode<Exclude<Given, FoldedNode<Id>>, Id, FoldMember<Facts['nodes'], Id>, Facts>, Facts['nodes']>);
+	: FoldOwn<Extract<Given, FoldedNode<Id>>, Facts> | ([Exclude<Given, FoldedNode<Id>>] extends [never] ? never : FoldNode<Exclude<Given, FoldedNode<Id>>, Id, Facts>);
 type FoldedNode<Id> = NodeMarker & { readonly $type: Id };
 type FoldOwn<Node, Facts extends FoldFacts> = Node extends { $render(): string } ? Node : SupertypeSurface<Node, Facts['nodes']>;
 

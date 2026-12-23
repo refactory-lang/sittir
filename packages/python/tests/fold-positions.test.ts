@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
+import python from '../src/index.ts';
+import type * as T from '../src/types.ts';
+
+const open = (nodeStorage: 'object' | 'arena') => createEngine(python, { nodeStorage, verifyStructure: 'runtime' });
+type Engine = Awaited<ReturnType<typeof open>>;
+
+const places = <P extends string>(put: Record<P, (value: never) => unknown>): Record<P, (value: unknown) => unknown> => put as never;
+
+const FOLDS = {
+	rest: {
+		given: ({ build: ir, kinds: { RestPattern, Underscore } }: Engine) => ({
+			'*a': () => ir.restPattern('a'),
+			'*_': () => ir.restPattern('_'),
+			'*_ by kind id': () => ir.restPattern(Underscore),
+			'* over an identifier named _': () => ir.restPattern(ir.identifier('_')),
+			'*_ as a config of its own kind': () => ir.restPattern({ $type: RestPattern, pattern: '_' })
+		}),
+		places: ({ build: ir }: Engine) =>
+			places({
+				parameter: (value) => ir.typedParameter({ name: value, type: 'int' }),
+				casePattern: (value) => ir.simplePattern(value),
+				expression: (value) => ir.assertStatement({ condition: value })
+			})
+	},
+	tuple: {
+		given: ({ build: ir, kinds: { RestPattern } }: Engine) => ({
+			'a, *b': () => ir.bareTuplePattern('a', ir.restPattern('b')),
+			'a, *_': () => ir.bareTuplePattern('a', ir.restPattern('_')),
+			'a, *b, the rest a config': () => ir.bareTuplePattern('a', { $type: RestPattern, pattern: 'b' }),
+			'two case patterns': () => ir.bareTuplePattern(ir.casePattern(ir.simplePattern(5)), ir.casePattern(ir.simplePattern(6)))
+		}),
+		places: ({ build: ir }: Engine) =>
+			places({
+				target: (value) => ir.forInClause({ target: value, iterables: 'x' }),
+				casePattern: (value) => ir.caseClause({ pattern: value, body: ir.suiteEmpty() as never })
+			})
+	}
+};
+
+interface Places {
+	rest: { parameter: T.TypedParameter.LooseConfig['name']; casePattern: T.SimplePattern.LooseConfig['content']; expression: T.AssertStatement.LooseConfig['condition'] };
+	tuple: { target: T.ForInClause.LooseConfig['target']; casePattern: T.CaseClause.LooseConfig['pattern'] };
+}
+type Given<F extends keyof typeof FOLDS> = ReturnType<(typeof FOLDS)[F]['given']>;
+type Built<Make> = Make extends () => infer Node ? Node : never;
+type Grids = { readonly [F in keyof typeof FOLDS]: { readonly [G in keyof Given<F>]: { readonly [P in keyof Places[F]]: [Built<Given<F>[G]>] extends [Places[F][P]] ? true : false } } };
+
+const GRIDS: Grids = {
+	rest: {
+		'*a': { parameter: true, casePattern: true, expression: true },
+		'*_': { parameter: false, casePattern: true, expression: false },
+		'*_ by kind id': { parameter: false, casePattern: true, expression: false },
+		'* over an identifier named _': { parameter: true, casePattern: true, expression: true },
+		'*_ as a config of its own kind': { parameter: false, casePattern: true, expression: false }
+	},
+	tuple: {
+		'a, *b': { target: true, casePattern: false },
+		'a, *_': { target: false, casePattern: false },
+		'a, *b, the rest a config': { target: true, casePattern: false },
+		'two case patterns': { target: false, casePattern: true }
+	}
+};
+
+const engines = await Promise.all((['object', 'arena'] as const).map(async (nodeStorage) => ({ nodeStorage, engine: await sharedEngine(() => open(nodeStorage)) })));
+
+describe.each(engines)('a node of a fold fits a place in the types exactly where it fits when it is built ($nodeStorage storage)', ({ engine }) => {
+	const fits = (make: () => unknown, place: (value: unknown) => unknown): boolean => {
+		try {
+			place(make());
+			return true;
+		} catch (error) {
+			expect(String(error)).toMatch(/: holds .+, which this \w+ is not: its /);
+			return false;
+		}
+	};
+
+	describe.each(Object.keys(FOLDS) as (keyof typeof FOLDS)[])('%s', (fold) => {
+		const put = Object.entries(FOLDS[fold].places(engine));
+		it.each(Object.entries(FOLDS[fold].given(engine)))('%s', (name, make) => {
+			const built = Object.fromEntries(put.map(([place, placed]) => [place, fits(make, placed)]));
+			expect(built).toEqual((GRIDS[fold] as Record<string, unknown>)[name]);
+		});
+	});
+});
