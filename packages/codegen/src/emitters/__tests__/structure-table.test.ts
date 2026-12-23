@@ -4,7 +4,8 @@ import { compileGrammar } from '../../compiler/compile.ts';
 import { AssembledList, type AssembledNode } from '../../compiler/model/node-map.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { grammarPackage } from '../../grammars.ts';
-import { emitClientUtils } from '../client-utils.ts';
+import { utilsEmitInput } from '../client-utils.ts';
+import type { StructureRow } from '@sittir/types';
 import { compoundStructureRow, listStructureRow } from '../factories.ts';
 import { collectKindEntries, type KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
@@ -103,8 +104,8 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		});
 	});
 
-	it('prints the table into the language utils by kind id', () => {
-		const utils = emitClientUtils({ grammar: 'python', nodeMap, structure: new Map([[7, { kind: 'probe', nonEmpty: [['_items', 'probe.items']] }]]) });
-		expect(utils).toContain('export const structure: StructureTable = Object.freeze({\n    7: {"kind":"probe","nonEmpty":[["_items","probe.items"]]}\n});');
+	it('carries the table into the language utils input by kind id', () => {
+		const row = { kind: 'probe', nonEmpty: [['_items', 'probe.items']] } satisfies StructureRow;
+		expect(utilsEmitInput({ grammar: 'python', nodeMap, structure: new Map([[7, row]]) }).structure).toEqual([[7, row]]);
 	});
 });

@@ -42,3 +42,21 @@ export const buildsOnlyItem = <R extends ListRoute>(route: R): boolean => route.
 
 export const reachApart = (a: { readonly steps: readonly { readonly key: string }[] }, b: { readonly steps: readonly { readonly key: string }[] }): boolean =>
 	a.steps.some((step, i) => i < b.steps.length && step.key !== b.steps[i]!.key);
+
+interface Wrapping {
+	readonly at: readonly [number, string];
+	readonly kinds: readonly number[];
+	readonly many?: boolean;
+	readonly within?: readonly { readonly slots?: readonly unknown[] }[];
+}
+
+const wraps = (seat: Wrapping): boolean => seat.many !== true && (seat.within?.at(-1)?.slots?.length ?? 0) > 0;
+
+export const wrapperSeats = <S extends Wrapping>(seats: readonly S[]) =>
+	seats.flatMap((seat) => (wraps(seat) ? [{ at: seat.at, kinds: [seat.at[0]], within: seat.within!.slice(0, -1) as NonNullable<S['within']> }] : []));
+
+export const kindsWithWrappers = (seats: readonly Wrapping[], kinds: readonly number[]): readonly number[] => [
+	...new Set([...kinds, ...seats.flatMap((seat) => (wraps(seat) && seat.kinds.some((kind) => kinds.includes(kind)) ? [seat.at[0]] : []))])
+];
+
+export const seatsOfBuilt = <S extends Wrapping>(seats: readonly S[]) => [...seats, ...wrapperSeats(seats)];

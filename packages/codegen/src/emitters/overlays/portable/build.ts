@@ -1,4 +1,5 @@
 import { GENERATED_HEADER, asciiJson } from '../../../util/generated-source.ts';
+import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
 import type {
 	PortableBuildArm,
 	PortableBuildPath,
@@ -216,6 +217,32 @@ const unclaimedIn = (table: PortableBuildTable, structural: (kind: number) => st
 		return { code: 'portable-kind-unclaimed', path, kinds: [kind], holder: kind, slot, slots: seated.map(([at, name]) => `${at}.${name}`) };
 	});
 };
+
+export const wrapperSeatsDiffering = (table: PortableBuildTable, kindName: (kind: number) => string = String): PickDiagnostic[] =>
+	Object.entries(table.paths).flatMap(([path, row]) => {
+		const differing = new Set<string>();
+		const report = (slot: string, kind: number): void => void differing.add(JSON.stringify([slot, kind]));
+		for (const arm of row.arms) {
+			for (const route of arm.slots) {
+				const chains = new Map<number, string>();
+				for (const seat of wrapperSeats(route.seats)) {
+					const [kind, chain] = [seat.kinds[0]!, JSON.stringify(seat.within)];
+					if ((chains.get(kind) ?? chain) !== chain) report(route.name, kind);
+					chains.set(kind, chain);
+				}
+			}
+			for (const test of arm.when) {
+				if (!('kinds' in test)) continue;
+				const seats = arm.slots.filter((route) => route.name === test.slot).flatMap((route) => route.seats);
+				const refused = seats.filter((seat) => seat.kinds.some((kind) => !test.kinds.includes(kind)));
+				for (const seat of wrapperSeats(refused)) if (kindsWithWrappers(seats, test.kinds).includes(seat.kinds[0]!)) report(test.slot, seat.kinds[0]!);
+			}
+		}
+		return [...differing].map((key): PickDiagnostic => {
+			const [slot, kind] = JSON.parse(key) as [string, number];
+			return { code: 'portable-wrapper-seats-differ', path, slot, kinds: [kindName(kind)] };
+		});
+	});
 
 function conflicts(a: PortableSlotRoute, b: PortableSlotRoute): boolean {
 	if (takesFirstItem(a, b) || takesFirstItem(b, a)) return false;
@@ -1973,7 +2000,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	}
 	return {
 		table,
-		diagnostics: [...diagnostics, ...unclaimedIn(table, (id) => structuralKinds.get(id))],
+		diagnostics: [...diagnostics, ...unclaimedIn(table, (id) => structuralKinds.get(id)), ...wrapperSeatsDiffering(table, (id) => kindEntries.find((entry) => entry.id === id)?.kind ?? String(id))],
 		presetCarried,
 		totalIntegerReads,
 		freeTextClosedBy,

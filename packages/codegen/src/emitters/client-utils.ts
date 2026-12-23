@@ -1,8 +1,7 @@
-import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
-import type { QuerySlotEntry, StructureRow } from '@sittir/types';
+import type { StructureRow } from '@sittir/types';
+import type { QuerySlotInput, UtilsEmitInput } from './inputs/utils.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { innerRegions, whitespaceTrivia, type InnerSideCtx, type WhitespaceTrivia } from '../compiler/model/trivia.ts';
+import { innerRegions, whitespaceTrivia, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { expandToConcreteParseKinds, type WireRoutes } from './shared.ts';
 import { AssembledSupertype, spelledReadOf, storageNodeOf, valueParseKindsOf, valueParseLabelsOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { storageKeyOf } from '@sittir/model/node-map';
@@ -22,61 +21,22 @@ export interface EmitClientUtilsConfig extends InnerSideCtx {
 	structure?: ReadonlyMap<number, StructureRow>;
 }
 
-export function emitClientUtils(config: EmitClientUtilsConfig): string {
-	const map = grammarTypeMapName(config.grammar);
-	return [
-		GENERATED_HEADER,
-		'',
-		"import type { AnyUntypedNode, QuerySlots, StructureTable, TriviaFacts } from '@sittir/types';",
-		"import { bindRuntime } from '@sittir/common/utils';",
-		`import { KIND_NAMES, type ${map} } from './types.js';`,
-		"import { INNER_SITES } from './consts.js';",
-		"import type { TSKindId } from './kinds.js';",
-		'',
-		...emitTriviaFacts(
-			whitespaceTrivia(config.nodeMap),
-			config.triviaKinds ?? [],
-			rebuildWrapperKindIds(config.nodeMap),
-			listKindIds(config.nodeMap),
-			layoutTriviaKindIds(config.nodeMap),
-			innerRegions(config),
-			namedUnitKindIds(config.nodeMap)
-		),
-		'',
-		...emitQuerySlots(querySlotRows(config.nodeMap)),
-		'',
-		...emitStructure(config.structure ?? new Map()),
-		'',
-		`export const { isNode } = bindRuntime<${map}>();`,
-		''
-	].join('\n');
-}
-
-function emitTriviaFacts(
-	whitespace: WhitespaceTrivia | undefined,
-	triviaKinds: readonly string[],
-	rebuildWrappers: readonly number[],
-	listKinds: readonly number[],
-	layoutKinds: readonly number[],
-	regions: ReadonlyMap<number, readonly string[]>,
-	namedUnits: readonly number[]
-): string[] {
-	const facts = [
-		"    kindName: (type: AnyUntypedNode['$type']) => (typeof type === 'number' ? KIND_NAMES.get(type) : type)",
-		`    kinds: new Set<string>(${asciiJson([...triviaKinds].sort(compareOrdinal))})`,
-		'    innerKinds: INNER_SITES',
-		`    rebuildWrappers: new Set<number>(${asciiJson(rebuildWrappers)})`,
-		`    listKinds: new Set<number>(${asciiJson(listKinds)})`,
-		`    layout: new Set<number>(${asciiJson(layoutKinds)})`,
-		`    innerRegions: new Map<number, readonly string[]>(${asciiJson([...regions])})`,
-		`    namedUnits: new Set<number>(${asciiJson(namedUnits)})`,
-		...(whitespace === undefined
-			? []
-			: [
-					`    whitespace: Object.freeze({ run: ${regexLiteral(whitespace.run)}, kindIdByText: Object.freeze(${asciiJson(Object.fromEntries(whitespace.kindIdByText))}) })`
-				])
-	];
-	return ['export const triviaFacts = Object.freeze({', facts.join(',\n'), '} satisfies TriviaFacts<TSKindId>);'];
+export function utilsEmitInput(config: EmitClientUtilsConfig): UtilsEmitInput {
+	const whitespace = whitespaceTrivia(config.nodeMap);
+	return {
+		typeMap: grammarTypeMapName(config.grammar),
+		trivia: {
+			kinds: [...(config.triviaKinds ?? [])].sort(compareOrdinal),
+			rebuildWrappers: rebuildWrapperKindIds(config.nodeMap),
+			listKinds: listKindIds(config.nodeMap),
+			layout: layoutTriviaKindIds(config.nodeMap),
+			innerRegions: [...innerRegions(config)],
+			namedUnits: namedUnitKindIds(config.nodeMap),
+			...(whitespace === undefined ? {} : { whitespace: { run: { source: whitespace.run.source, flags: whitespace.run.flags }, kindIdByText: [...whitespace.kindIdByText] } })
+		},
+		querySlots: [...querySlotRows(config.nodeMap)],
+		structure: [...(config.structure ?? new Map())].sort(([a], [b]) => a - b)
+	};
 }
 
 const RECORDER_FLAG_KEY = 'is';
@@ -86,8 +46,8 @@ export function queryRoutesOf(slot: AssembledNonterminal, nodeMap: NodeMap): Wir
 	return { fields: valueParseLabelsOf(slot), kinds: expandToConcreteParseKinds(valueParseKindsOf({ values: unlabelled }), nodeMap) };
 }
 
-export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly QuerySlotEntry[]> {
-	const rows = new Map<number, readonly QuerySlotEntry[]>();
+export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly QuerySlotInput[]> {
+	const rows = new Map<number, readonly QuerySlotInput[]>();
 	const collector = new EmitCollector('');
 	for (const node of nodeMap.nodes.values()) {
 		const nodeStorage = storageNodeOf(node);
@@ -95,7 +55,7 @@ export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly Qu
 		const kindId = node.kindId;
 		collector.guard(() => {
 			const numbers = nodeSlotNumbers(node, nodeMap);
-			const row = nodeStorage.slots.map((slot): QuerySlotEntry => {
+			const row = nodeStorage.slots.map((slot): QuerySlotInput => {
 				if (slot.propertyName === RECORDER_FLAG_KEY)
 					throw emitShapeFailure({
 						code: 'reserved-slot-name',
@@ -110,11 +70,15 @@ export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly Qu
 				const keywordKind = keyword?.via === 'kindId' ? keyword.kindId : undefined;
 				const storageKey = storageKeyOf(slot.storageName);
 				const spellings = spelledReadOf(slot)?.spellings;
-				if (spellings !== undefined) return [slot.propertyName, number, keyword?.text, storageKey, keywordKind, hasBlankArm(slot) ? true : undefined, spellings];
-				if (hasBlankArm(slot)) return [slot.propertyName, number, keyword?.text, storageKey, keywordKind, true];
-				return keywordKind === undefined
-					? [slot.propertyName, number, keyword?.text, storageKey]
-					: [slot.propertyName, number, keyword?.text, storageKey, keywordKind];
+				return {
+					accessor: slot.propertyName,
+					slot: number,
+					...(keyword?.text === undefined ? {} : { keyword: keyword.text }),
+					storageKey,
+					...(keywordKind === undefined ? {} : { keywordKind }),
+					...(hasBlankArm(slot) ? { blank: true as const } : {}),
+					...(spellings === undefined ? {} : { spellings })
+				};
 			});
 			const claimed = rows.get(kindId);
 			if (claimed !== undefined && JSON.stringify(claimed) !== JSON.stringify(row)) {
@@ -125,16 +89,6 @@ export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly Qu
 	}
 	collector.assertClear();
 	return new Map([...rows].sort(([a], [b]) => a - b));
-}
-
-function emitStructure(structure: ReadonlyMap<number, StructureRow>): string[] {
-	const entries = [...structure].sort(([a], [b]) => a - b).map(([kindId, row]) => `    ${kindId}: ${asciiJson(row)}`);
-	return ['export const structure: StructureTable = Object.freeze({', entries.join(',\n'), '});'];
-}
-
-function emitQuerySlots(rows: ReadonlyMap<number, readonly QuerySlotEntry[]>): string[] {
-	const entries = [...rows].map(([kindId, row]) => `    ${kindId}: [${row.map((entry) => `[${entry.map((part) => (part === undefined ? 'undefined' : asciiJson(part))).join(', ')}]`).join(', ')}]`);
-	return ['export const querySlots: QuerySlots = Object.freeze({', entries.join(',\n'), '});'];
 }
 
 export function resolveTriviaTypeNames(triviaKinds: readonly string[], nodeMap: NodeMap): string[] {

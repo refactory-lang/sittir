@@ -252,6 +252,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 									? `${path}.${slot}: each of its kinds holds ${kinds[0]} under a different narrowing, so ${kinds.length === 1 ? 'no node of it fits every one, and it goes in as a structure only' : `it takes only what every one admits: ${kinds.slice(1).join(' | ')}`}`
 								: code === 'portable-presence-unflagged'
 									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a modifier builds a presence slot, so claim it as a modifier`
+								: code === 'portable-wrapper-seats-differ'
+									? `${path}.${slot}: a built ${kinds[0]} has no one place, since its seats leave two chains once it is dropped, or an arm admits it though it can hold a kind the arm refuses`
 								: code === 'portable-preset-stepless'
 									? `${path}: the claim on ${kinds[0]} tests its own ${text === undefined ? 'kind' : `text "${text}"`}, so its preset takes no step and no read or build can apply it; test a slot ${kinds[0]} holds, or claim the kind as one path`
 								: `${path}: nothing picks among ${kinds.join(', ')}${holder === undefined ? ', and no holder slot admits them' : ` in ${holder}'s slot ${slot}`}`
@@ -273,7 +275,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			);
 		}
 
-		const [renderEngine, api, backend, consts, options, kinds, types, typesInternal, is] = await Promise.all([
+		const [renderEngine, api, backend, consts, options, kinds, types, typesInternal, is, utils] = await Promise.all([
 			moduleText('src/render-engine.ts', 'render-engine.ts', renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
 			moduleText(
 				'src/api.ts',
@@ -294,7 +296,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			moduleText('src/kinds.ts', 'kinds.ts', emitted.kinds),
 			moduleText('src/types.ts', 'types.ts', emitted.types),
 			moduleText('src/types-internal.ts', 'types-internal.ts', emitted.typesInternal),
-			moduleText('src/is.ts', 'is.ts', emitted.is)
+			moduleText('src/is.ts', 'is.ts', emitted.is),
+			moduleText('src/utils.ts', 'utils.ts', emitted.utils)
 		]);
 
 		const result: GeneratedFiles = {
@@ -311,7 +314,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			factoriesDispatch: emitted.factoriesDispatch,
 			builderNamespaceFiles: emitted.builderNamespaceFiles,
 			wrap: emitted.wrap,
-			utils: emitted.utils,
+			utils,
 			reparseHosts,
 			from: emitted.from,
 			consts,

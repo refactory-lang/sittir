@@ -21,7 +21,7 @@ const withSlot = (field: string) =>
 describe('querySlotRows', () => {
 	it('numbers each slot of a kind by its node field, and names the key the node stores it under', () => {
 		const rows = [...querySlotRows(withSlot('target')).values()];
-		expect(rows).toEqual([[['target', 0, undefined, '_target']]]);
+		expect(rows).toEqual([[{ accessor: 'target', slot: 0, storageKey: '_target' }]]);
 	});
 
 	it('refuses a slot read as `is`, the name a where condition tests a modifier by', () => {

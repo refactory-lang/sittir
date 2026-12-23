@@ -10,6 +10,24 @@ Whether a choice's arms differ: some arm holds or needs a different set of keys 
 
 Whether a choice's arms require a slot: no node an arm admits with the slot filled is admitted by any arm once the slot is cleared. That holds unless some arm A holding the slot and some arm B, the same arm or another, have A's needs other than the slot within B's holds and B's needs within A's holds other than the slot; then A's node filled with both needs, cleared of the slot, is B's. A slot no arm holds is not required. It reads the arms as `[holds, needs]` pairs of any key, so codegen's `armRequiredSlot` asks it over the config keys `exclusiveArmsOf` reads, when it types a setter that takes no empty value, and a caller holding a structure row asks it over the row's `arms`. One rule then decides both.
 
+### `packages/model/src/arms.ts::armAdmits`
+
+Whether an arm admits every node that fills at least `least` and at most `most`: the arm's needed slots are all in `least`, and it holds every slot in `most`. With `least` alone it answers for the one node that fills exactly those slots, as the run-time arm check (`armMisfit`) asks. `armsLostBy` asks it for all the nodes of an arm at once, whatever optional slots they fill.
+
+### `packages/model/src/arms.ts::armsAfter`
+
+The slots a node fills once a setter has set one of them. Emptying a slot takes that slot away. Filling one keeps, of the others, only those some arm holding the slot also holds, so setting a slot of another arm gives that arm. Codegen's `armCrossingClears` reads it for the slots a setter clears, and the run-time `refuseLostArm` for the slots an edited node would fill, so both follow one rule.
+
+### `packages/model/src/arms.ts::armsLostBy`
+
+Whether setting a slot can take a node from an arm to no arm: `emptied` by a value that does not fill it, `filled` by one that does. A node of an arm fills at least the slots the arm needs and at most the slots it holds, so the rule asks whether one arm admits that whole range once the slot is set (`armsAfter`, `armAdmits`). Emptying is safe for an arm that does not need the slot, and filling for an arm that holds it. A setter for which this answers no needs no check. Where several arms admit the range only between them it answers yes, and the setter then has a check that never refuses.
+
+`beside` names the one other slot that tells: every arm holding the slot needs it, and a node of another arm that fills it still has an arm once the slot is set. A node that fills `beside` therefore keeps an arm. go's field declaration keeps an arm on `type` when `names` is filled. It is absent where no one slot tells.
+
+### `packages/model/src/arms.ts::ArmLoss`
+
+What `armsLostBy` answers: `emptied`, `filled` and, for a slot whose filling can lose the arm, `beside`.
+
 ### `packages/model/src/blank-arm.ts::BLANK_KIND_ID`
 
 The id the blank arm stores and crosses as: 0, which no parser kind holds. The builder, the wrap, the options table and the native slot enum all use it, and the render core's `KindId::BLANK` is the same number.
@@ -612,6 +630,18 @@ A compile-time proof that the two value variants' key lists together hold every 
 ### `packages/model/src/portable-seats.ts::readsWhole`
 
 Whether a route that reads only the kinds `reads` lists keeps a seat's values whole. It does at a seat inside a container whose outer container the route reads, or whose outer container's kind isn't stamped (a hidden kind, or a container passed `through`), since the read can't tell that container apart. The read keeps a walked item when the route reads its own kind or the kind seated in it, and at a container seat the walked item is the outer container. Both builds ask it. The interpreter admits a value whose kind such a seat holds, and the generated build leaves such a seat whole and narrows every other seat to the kinds the route reads. Python's `statement.if` reads only `elif_clause` on one route of `alternative`, so that route's `else_clause` seats narrow away and a block given there is refused. Typescript's `clause.import.names` reads `named_imports`, its specifiers seat's outer container, so that seat stays whole.
+
+### `packages/model/src/portable-seats.ts::wrapperSeats`
+
+The seats a built wrapper takes. A seat whose innermost container holds slots of its own (python's decorated definition, typescript's labeled statement, rust's attributed items) says where the wrapper goes: its kind is the seat's holder (`at[0]`) and its chain is the seat's without that container. A list seat (`many`) is no wrapper. Both builds read these only where they place a node already built, so a portable structure never reaches them.
+
+### `packages/model/src/portable-seats.ts::kindsWithWrappers`
+
+A set of kinds an arm test admits, with the wrappers of any of them: a built wrapper counts as what it wraps when a path picks its arm by the kinds in a slot.
+
+### `packages/model/src/portable-seats.ts::seatsOfBuilt`
+
+A slot's seats with its wrapper seats after them, for matching a built node: a kind the slot seats itself is taken where it sits, before any wrapper seat.
 
 ### `packages/model/src/portable-seats.ts::setsOn`
 

@@ -144,6 +144,24 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		expect(second).not.toMatchObject({ $path: path, returnType: expect.anything() });
 	}, 120_000);
 
+	it('carries the container of a carried node where the container holds something beside it', async () => {
+		const path = 'declaration.member.method';
+		const input = await projectionInputOf('typescript', join(REPO_ROOT, 'packages/typescript/src'), join(REPO_ROOT, 'packages/typescript/.sittir'), join(REPO_ROOT, 'packages/typescript/src/wrap.ts'), (table) => ({
+			...table,
+			paths: { ...table.paths, [path]: { ...table.paths[path]!, arms: table.paths[path]!.arms.map((arm) => ({ ...arm, slots: arm.slots.filter((slot) => slot.name !== 'returnType') })) } }
+		}));
+		const { project } = (await import(emitted('typescript-carried', input))) as { project: (node: unknown, carried: (node: unknown, carry: unknown) => void) => unknown };
+		using engine = await createEngine(await languageByName('typescript'), { api: 'strict' });
+		const carriedFrom = (source: string) => {
+			const carries: { text: string; carry: unknown }[] = [];
+			project(engine.parse(source), (node, carry) => carries.push({ text: String(engine.render(node as never)), carry }));
+			return carries;
+		};
+		const carry = { reason: 'unread', slot: 'returnType' };
+		expect(carriedFrom('class C {\n  @dec\n  m(): T {}\n}\n')).toEqual([{ text: expect.stringContaining('@dec'), carry }]);
+		expect(carriedFrom('class C {\n  m(): T {}\n}\n')).toEqual([{ text: 'm(): T {}', carry }]);
+	}, 120_000);
+
 	it('refuses a grammar whose root kind has no file arm', async () => {
 		const input = await inputFor('python');
 		expect(emitThroughPin('src/portable/project.ts', input).diagnostics).toEqual([]);

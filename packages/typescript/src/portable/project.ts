@@ -14,6 +14,7 @@ import {
 	isNode,
 	joinedText,
 	kept,
+	keptWhole,
 	keywordItems,
 	leafText,
 	lostIn,
@@ -33105,22 +33106,21 @@ const readContainer226 = (node: any, carried: ((node: any, carry: any) => unknow
 	const node_label = node.label();
 	const held_label_0 = node_label;
 	return isNode(element) && kinds37(element.$type)
-		? erred(element)
-			? kept(element, { reason: 'error' }, carried)
-			: readNode(
-					element,
-					node,
+		? keptWhole(
+				node,
+				element,
+				[
 					[
-						[
-							'label',
-							presentValue(held_label_0) === undefined
-								? undefined
-								: slotValue(presentValue(held_label_0), seat255, false, false, false)
-						]
-					],
-					carried,
-					1
-				)
+						'label',
+						presentValue(held_label_0) === undefined
+							? undefined
+							: slotValue(presentValue(held_label_0), seat255, false, false, false)
+					]
+				],
+				carried,
+				(inner: any, surroundings: any) =>
+					erred(element) ? kept(element, { reason: 'error' }, inner) : readNode(element, node, surroundings, inner, 1)
+			)
 		: unclaimed(node, carried, mode === 2);
 };
 const unwrap327_0_0 = (value: any): any => {
@@ -33652,22 +33652,21 @@ const readContainer406 = (node: any, carried: ((node: any, carry: any) => unknow
 	const node_decorators = storedRead(node, nativeSlots[406]!.decorators!, 'decorators', '_decorator');
 	const held_attributes_0 = node_decorators;
 	return isNode(element) && kinds39(element.$type)
-		? erred(element)
-			? kept(element, { reason: 'error' }, carried)
-			: readNode(
-					element,
-					node,
+		? keptWhole(
+				node,
+				element,
+				[
 					[
-						[
-							'attributes',
-							presentValue(held_attributes_0) === undefined
-								? undefined
-								: slotValue(presentValue(held_attributes_0), seat315, true, true, false)
-						]
-					],
-					carried,
-					1
-				)
+						'attributes',
+						presentValue(held_attributes_0) === undefined
+							? undefined
+							: slotValue(presentValue(held_attributes_0), seat315, true, true, false)
+					]
+				],
+				carried,
+				(inner: any, surroundings: any) =>
+					erred(element) ? kept(element, { reason: 'error' }, inner) : readNode(element, node, surroundings, inner, 1)
+			)
 		: unclaimed(node, carried, mode === 2);
 };
 const unwrap407_0_0 = (value: any): any => {

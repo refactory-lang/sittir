@@ -21,7 +21,7 @@ import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
 import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, statedTextOf, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind, tooFewError } from './facts.ts';
 import { modifierFormOf } from '@sittir/model/portable-forms';
-import { buildsOnlyItem, modifierSeatsOf, mountHolderOf, reachApart, readsWhole } from '@sittir/model/portable-seats';
+import { buildsOnlyItem, kindsWithWrappers, modifierSeatsOf, mountHolderOf, reachApart, readsWhole, seatsOfBuilt, wrapperSeats } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
 
 export interface PortableBuildContext {
@@ -416,7 +416,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const value = structure[test.slot];
 			if (value === undefined) return true;
 			const slot = arm.slots.find((m) => m.name === test.slot);
-			return slot !== undefined && listOf(value).every((item) => test.kinds.includes(kindOf(item, slot) ?? -1));
+			return slot !== undefined && listOf(value).every((item) => kindsWithWrappers(slot.seats, test.kinds).includes(kindOf(item, slot) ?? -1));
 		};
 		const withoutOwned = (structure: PortableStructure, seat: PortableSeat | undefined): PortableStructure => {
 			const owned = seat === undefined ? undefined : ownedBy(seat);
@@ -634,7 +634,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				return seated(textOf(value, [seat]), within(seat).slice(depth), false);
 			}
 			const kind = hasKind(value) ? value.$type : undefined;
-			const seat = seats.find((s) => seatTakes(s, value)) ?? seats.find((s) => kind !== undefined && seatHolds(s, kind, table.folds)) ?? seats[0]!;
+			const seat = seats.find((s) => seatTakes(s, value)) ?? seatsOfBuilt(seats).find((s) => kind !== undefined && seatHolds(s, kind, table.folds)) ?? seats[0]!;
 			return seated(value, within(seat).slice(depth), false);
 		};
 		const unmounted = (placed: Placed, slot: PortableSlotRoute, path: string): unknown => {
@@ -713,12 +713,12 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				? partIn(offered, item) || pick(item, offered) !== undefined
 				: typeof item === 'string'
 					? tokenKind(item, offered) !== undefined || offered.some((seat) => (seat.leaf !== undefined || (seat.text === true && seat.part === undefined)) && spells(seat, item))
-					: !hasKind(item) || offered.some((seat) => seatHolds(seat, item.$type, table.folds));
+					: !hasKind(item) || seatsOfBuilt(offered).some((seat) => seatHolds(seat, item.$type, table.folds));
 		const readKeeps = (route: PortableSlotRoute, item: unknown): boolean => {
 			const { reads } = route;
 			if (reads === undefined) return true;
 			const kind = kindOf(item, route);
-			return kind !== undefined && (reads.includes(kind) || route.seats.some((seat) => readsWhole(seat, reads) && seatHolds(seat, kind, table.folds)));
+			return kind !== undefined && (reads.includes(kind) || wrapperSeats(route.seats).some((seat) => seatHolds(seat, kind, table.folds)) || route.seats.some((seat) => readsWhole(seat, reads) && seatHolds(seat, kind, table.folds)));
 		};
 		const seats = (route: PortableSlotRoute, item: unknown): boolean => seatsIn(route.seats, item) && readKeeps(route, item);
 		const listFits = (route: PortableSlotRoute, value: readonly unknown[]): boolean =>
@@ -749,7 +749,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const onlyItemFits = (route: PortableSlotRoute, value: unknown): boolean => {
 			if (!Array.isArray(value) || value.length !== 1) return false;
 			const [item] = value;
-			return isStructure(item) ? pick(item, route.seats) !== undefined : hasKind(item) && route.seats.some((seat) => seatHolds(seat, item.$type, table.folds));
+			return isStructure(item) ? pick(item, route.seats) !== undefined : hasKind(item) && seatsOfBuilt(route.seats).some((seat) => seatHolds(seat, item.$type, table.folds));
 		};
 		const ownerFor = (
 			arm: PortableBuildArm,

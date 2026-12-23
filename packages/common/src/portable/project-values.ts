@@ -130,6 +130,22 @@ export const kept = <T extends { readonly $type: number }>(node: T, carry: Porta
 	return node;
 };
 
+export const keptWhole = <T extends { readonly $type: number }, H extends readonly (readonly [name: string, value: unknown])[]>(
+	container: T,
+	element: unknown,
+	held: H,
+	carried: PortableCarried | undefined,
+	read: (carried: PortableCarried | undefined, held: H) => unknown
+): unknown => {
+	if (held.every(([, value]) => value === undefined)) return read(carried, held);
+	let why: PortableCarry | undefined;
+	const result = read((node, carry) => {
+		if (node === element) why = carry;
+		else carried?.(node, carry);
+	}, held);
+	return why === undefined || result !== element ? result : kept(container, why, carried);
+};
+
 const holders = new WeakMap<readonly ErrorRegion[], ReadonlySet<string>>();
 
 const holderKey = (kind: number, span: { readonly start: number; readonly end: number }): string => `${kind}:${span.start}:${span.end}`;

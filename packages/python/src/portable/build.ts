@@ -2863,7 +2863,7 @@ const clause_case_match$161_statements$item = (value: clause_case_match$Slots['s
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -6811,7 +6811,7 @@ const declaration_function$170_statements$item = (value: declaration_function$Sl
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -9479,7 +9479,7 @@ const declaration_function$327_statements$item = (value: declaration_function$32
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -12171,7 +12171,7 @@ const declaration_function$373_statements$item = (value: declaration_function$32
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -13737,7 +13737,7 @@ const declaration_member_accessor_getter$373_statements$item = (
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -16548,7 +16548,7 @@ const declaration_member_accessor_setter$373_statements$item = (
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -19192,7 +19192,7 @@ const declaration_member_constructor$327_statements$item = (
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -21893,7 +21893,7 @@ const declaration_member_method$373_statements$item = (value: declaration_member
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -24089,7 +24089,7 @@ const declaration_member_method_class$373_statements$item = (
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -26803,7 +26803,7 @@ const declaration_member_method_special$373$1_statements$item = (
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -29517,7 +29517,7 @@ const declaration_member_method_special$373_statements$item = (
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -31725,7 +31725,7 @@ const declaration_member_method_static$373_statements$item = (
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -36923,7 +36923,7 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$S
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [156, 159, 162, 163, 164, 167, 179, 327, 373])) return value;
+		if (seated(value, [156, 159, 162, 163, 164, 167, 179, 327, 331, 373])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -87553,7 +87553,7 @@ const file$133_statements = (value: file$Slots['statements']) => {
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -97748,7 +97748,7 @@ const statement_if$156_alternative$item = (value: statement_if$156_157$Slots['al
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -99457,7 +99457,7 @@ const statement_if$156_statements$item = (value: statement_if$156_157$Slots['sta
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -100545,7 +100545,7 @@ const statement_if$157_alternative$item = (value: statement_if$156_157$Slots['al
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -102254,7 +102254,7 @@ const statement_if$157_statements$item = (value: statement_if$156_157$Slots['sta
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -103398,7 +103398,7 @@ const statement_loop_for_each$162_alternative$item = (value: statement_loop_for_
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -105095,7 +105095,7 @@ const statement_loop_for_each$162_statements$item = (value: statement_loop_for_e
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -106264,7 +106264,7 @@ const statement_loop_while$163_alternative$item = (value: statement_loop_while$S
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -107955,7 +107955,7 @@ const statement_loop_while$163_statements$item = (value: statement_loop_while$Sl
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -109708,7 +109708,7 @@ const statement_resource$167_statements$item = (value: statement_resource$Slots[
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -112621,7 +112621,7 @@ const statement_try$164_alternative$item = (value: statement_try$Slots['alternat
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -113707,7 +113707,7 @@ const statement_try$164_finalizer$item = (value: statement_try$Slots['finalizer'
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -114807,7 +114807,7 @@ const statement_try$164_statements$item = (value: statement_try$Slots['statement
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179])) return value;
+		if (seated(value, [134, 156, 159, 162, 163, 164, 167, 170, 179, 183])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [286, 287])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
