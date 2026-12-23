@@ -26,6 +26,7 @@ import type {
 } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { Delimiter } from '@sittir/model/delimiter';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-seats';
 import { builtSlots, builtSteps, containerSlots, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
@@ -637,7 +638,9 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			if (id !== undefined) words[text] = id;
 		}
 		const list = interned(listIndex, slotWords, asciiJson(words), () => words);
-		const site = `${seat.holder.typeName}.${seat.slot.propertyName}`;
+		let named = seat.holder;
+		while (named.splitFrom !== undefined && isParserHiddenName(named.kind)) named = nodeMap.nodes.get(named.splitFrom)!;
+		const site = `${named.typeName}.${seat.slot.propertyName}`;
 		return interned(siteIndex, wordSites, `${site} ${list}`, () => ({ site, words: list }));
 	};
 	const outerKinded = (seat: Seat): readonly PortableContainer[] => {
