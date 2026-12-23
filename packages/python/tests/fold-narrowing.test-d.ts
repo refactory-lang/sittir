@@ -306,12 +306,11 @@ export function aStrictBuilderReadsTheNodesItIsGiven(): void {
 }
 
 export function anInputWhoseNodesFitBuildsItsKind(
-	lambda: { readonly parameters?: T.LambdaExpression.LooseConfig['parameters']; readonly body: string | number | T.List.Bound | T.LambdaExpression.Bound },
+	lambda: { readonly parameters?: readonly (string | T.Identifier.Bound | T.TypedParameter.Bound)[]; readonly body: string | number | T.List.Bound | T.LambdaExpression.Bound },
 	rest: T.RestPattern.Loose,
 	mapRest: T.MapRestPattern.Loose,
 	items: readonly [string | T.Identifier.Bound, ...(T.ListPattern.Bound | T.CasePattern.Bound)[]],
-	strictLambda: T.LambdaExpression.Config,
-	wideLambda: T.LambdaExpression.LooseConfig
+	strictLambda: T.LambdaExpression.Config
 ): void {
 	const built: [T.LambdaExpression.Bound, T.RestPattern.Bound, T.MapRestPattern.Bound, T.BareTuplePattern.Bound] = [
 		py.build.lambdaExpression(lambda),
@@ -319,8 +318,8 @@ export function anInputWhoseNodesFitBuildsItsKind(
 		py.build.mapRestPattern(mapRest),
 		py.build.bareTuplePattern(...items)
 	];
-	const lambdas: T.LambdaExpression.Bound[] = [pyStrict.build.lambdaExpression(strictLambda), py.build.lambdaExpression(wideLambda)];
-	void [built, lambdas];
+	const fromStrict: T.LambdaExpression.Bound = pyStrict.build.lambdaExpression(strictLambda);
+	void [built, fromStrict];
 }
 
 export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(
@@ -364,7 +363,12 @@ export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(
 	void [none, unknown, surrounded];
 }
 
-export function aTupleGivenWhatIsNoItemIsNotSaidToBuildItsKind(unchecked: any): void {
+export function aListGivenWhatIsNoItemIsNotSaidToBuildItsKind(
+	unchecked: any,
+	maybe: 'a' | undefined,
+	wideLambda: T.LambdaExpression.LooseConfig,
+	noParameters: readonly undefined[] & { readonly length: 0 }
+): void {
 	const ir = py.build;
 	const tuple = ir.bareTuplePattern('a');
 	// @ts-expect-error a tuple doesn't hold a tuple
@@ -377,10 +381,21 @@ export function aTupleGivenWhatIsNoItemIsNotSaidToBuildItsKind(unchecked: any): 
 	const absent: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', undefined);
 	// @ts-expect-error nor in an array
 	const listedAbsent: T.BareTuplePattern.Bound = ir.bareTuplePattern([undefined, 'a']);
+	// @ts-expect-error an item that may be undefined may leave a gap
+	const gap: T.BareTuplePattern.Bound = ir.bareTuplePattern(['b', maybe]);
+	// @ts-expect-error the same, as an argument
+	const gapFirst: T.BareTuplePattern.Bound = ir.bareTuplePattern(maybe, 'b');
+	// @ts-expect-error the same, in a slot given as a list
+	const lambda: T.LambdaExpression.Bound = ir.lambdaExpression({ parameters: ['b', maybe], body: 'x' });
+	// @ts-expect-error a lambda's whole input lets undefined in among the parameters
+	const wide: T.LambdaExpression.Bound = ir.lambdaExpression(wideLambda);
+	// @ts-expect-error an unchecked argument doesn't hide the tuple beside it
+	const hidden: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', unchecked, tuple);
+	const without: T.LambdaExpression.Bound = ir.lambdaExpression({ parameters: noParameters, body: 'x' });
 	const alone: T.BareTuplePattern.Bound = ir.bareTuplePattern(unchecked);
 	const beside: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', unchecked);
 	const listed: T.BareTuplePattern.Bound = ir.bareTuplePattern([unchecked]);
-	void [first, last, config, absent, listedAbsent, alone, beside, listed];
+	void [first, last, config, absent, listedAbsent, gap, gapFirst, lambda, wide, hidden, without, alone, beside, listed];
 }
 
 export function anIdentifierNamedUnderscoreNamesARestParameter(param: HeldAs<ReturnType<T.TypedParameter.Bound['name']>, T.RestPattern>): void {

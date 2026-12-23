@@ -1050,7 +1050,7 @@ What a list slot reads from the value given for it. A tuple keeps its length and
 
 ### `packages/types/src/node-surface.ts::FoldItem`
 
-One item of a list slot, read from the value given for it. An item that is `undefined` builds no kind, so it reads as `undefined`, and a slot whose items are nodes doesn't take the list. Only an item known to be `undefined` reads so: the arguments and configs of a list let `undefined` in beside each kind whose one slot may be left out, so an item that may be `undefined` reads as its other kinds. An item typed `any` reads as any item of the list. Any other reads as `FoldValue` reads it.
+One item of a list slot, read from the value given for it. An item that is or may be `undefined` builds no kind then, and the list has a gap in its place, so `undefined` stays in the read and a slot whose items are nodes doesn't take the list. An item typed `any` reads as any item of the list. Any other reads as `FoldValue` reads it.
 
 ### `packages/types/src/node-surface.ts::FoldArray`
 
@@ -1102,7 +1102,7 @@ The type-level side of how a generated list builder finds its items: after a lea
 
 The arguments of a list builder as its items. An argument alone may be no item: a lone array is the items, a lone object without a `$type` is the options, and a lone node of the list's own kind (`Self`) comes back as it is, with what it holds. `FoldArguments` has read a call of one argument already, so here such a node stands among others, where the list doesn't hold it, or in a call that may turn out to have no other. Either way the arguments read as an array of any length, which may be empty (`FoldArray`), and a slot that needs an item doesn't take it.
 
-Where the number of arguments isn't known, the same holds for the other two: a call written `(...names, last)` has one argument when `names` is empty. So the arguments are certainly items only when two of them are always there with the first in place, or when each would be an item on its own (`ItemArgument`). Two arguments at the end only, after a spread, don't count as two: the first of them may be the options. An argument typed `any` tells nothing against the others.
+Where the number of arguments isn't known, the same holds for the other two: a call written `(...names, last)` has one argument when `names` is empty. So the arguments are certainly items only when two of them are always there with the first in place, or when each would be an item on its own (`ItemArgument`). Two arguments at the end only, after a spread, don't count as two: the first of them may be the options. Each argument is looked at in its own place, because one typed `any` would hide the others in a union.
 
 ### `packages/types/src/node-surface.ts::ItemArgument`
 
