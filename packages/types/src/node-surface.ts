@@ -229,7 +229,7 @@ type FoldNode<Given, Id, Facts extends FoldFacts, Held = FoldMember<Facts['nodes
 				{ readonly [P in keyof Reads]: () => FoldSurface<Reads[P], Facts['nodes']> }
 			>
 		: never;
-type FoldSurface<R, ByKindId> = FoldNodeSurface<Exclude<R, ListIn<R>>, ByKindId> | FoldListSurface<ListIn<R>, ByKindId>;
+type FoldSurface<R, ByKindId> = 0 extends 1 & R ? R : FoldNodeSurface<Exclude<R, ListIn<R>>, ByKindId> | FoldListSurface<ListIn<R>, ByKindId>;
 type FoldListSurface<List extends readonly unknown[], ByKindId> = { readonly [I in keyof List]: FoldSurface<List[I], ByKindId> };
 type FoldNodeSurface<R, ByKindId> = R extends unknown ? (ReadsAsBound<R> extends true ? R : Resolve<R, ByKindId>) : never;
 type ReadsAsBound<R> = R extends HoldsTree ? false : R extends HoldsSource & { $render(): string; readonly [NarrowingMember]?: infer N } ? (unknown extends N ? false : true) : false;
@@ -239,12 +239,13 @@ type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
  * A fold builder's read of one slot value it was given: the node, kind id or list the slot holds once the value is built.
  *
  * A node of a kind the slot holds reads as itself, a config as the node it builds, with the slots of a fold read the same
- * way, and text and scalars as the kinds they build. A list item that may be `undefined` reads as `undefined` too, which no
- * list of nodes takes. What the types can't tell reads as the slot does, `Read`: a node or config the slot reads through its
- * wrapper, or a config with no kind. A fold's config more than four configs down reads as the slot's node of that fold; the
- * builder's parameter has already refused one the slot doesn't hold. An array of unknown length may be empty: where the slot may be absent it reads as absent or as the slot's list,
- * and elsewhere as an array of any length, which a slot that needs an item doesn't take. Text known only at run time reads
- * as the leaf text builds, though it may spell a keyword.
+ * way, and text and scalars as the kinds they build. A list item that may be `undefined` reads as `undefined` too, which
+ * no list of nodes takes. What the types can't tell reads as the slot does, `Read`: a node or config the slot reads
+ * through its wrapper, or a config with no kind. A fold's config more than four configs down reads as the slot's node of
+ * that fold; the builder's parameter has already refused one the slot doesn't hold. A value typed `any` reads as `any`,
+ * which passes everywhere. An array of unknown length may be empty: where the slot may be absent it reads as absent or as
+ * the slot's list, and elsewhere as an array of any length, which a slot that needs an item doesn't take. Text known only
+ * at run time reads as the leaf text builds, though it may spell a keyword.
  *
  * @typeParam V - the value given.
  * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds.
@@ -253,7 +254,7 @@ type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
  * @typeParam Depth - the configs of folds already opened on the way to this value.
  */
 export type FoldRead<V, Slot, Read, Facts extends FoldFacts, Depth extends FoldDepth = []> = 0 extends 1 & V
-	? Read
+	? V
 	: [ListIn<Read>] extends [never]
 		? FoldValue<V, Slot, Read, Facts, Read, Depth>
 		: FoldList<V, Slot, Read, ListIn<Read>, Facts, Depth>;
@@ -297,7 +298,7 @@ type FoldList<V, Slot, Read, List extends readonly unknown[], Facts extends Fold
 				: V extends readonly (infer Item)[]
 					? FoldArray<V, List, FoldItem<Item, Slot, List[number], Facts, Depth>, Extract<Read, undefined>>
 					: FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>;
-type FoldItem<V, Slot, Each, Facts extends FoldFacts, Depth extends FoldDepth> = 0 extends 1 & V ? Each : V extends undefined ? V : FoldValue<V, Slot, Each, Facts, Each, Depth>;
+type FoldItem<V, Slot, Each, Facts extends FoldFacts, Depth extends FoldDepth> = 0 extends 1 & V ? V : V extends undefined ? V : FoldValue<V, Slot, Each, Facts, Each, Depth>;
 type FoldArray<V, List extends readonly unknown[], Item, Absent> = [] extends V
 	? [Absent] extends [never]
 		? readonly Item[]
@@ -332,7 +333,7 @@ type FoldArguments<A, Id, Slot extends PropertyKey, Keyed extends boolean, SelfH
 type FoldSpread<A, Self> = A extends readonly unknown[]
 	? [{ [I in keyof A]: 0 extends 1 & A[I] ? never : Extract<A[I], Self> }[number]] extends [never]
 		? number extends A['length']
-			? A extends readonly [unknown, unknown, ...unknown[]] | readonly [unknown, ...unknown[], unknown]
+			? A extends readonly [ItemArgument, ...unknown[]] | readonly [unknown, unknown, ...unknown[]] | readonly [unknown, ...unknown[], unknown]
 				? A
 				: [Exclude<A[number], ItemArgument>] extends [never]
 					? A

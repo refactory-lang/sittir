@@ -434,3 +434,22 @@ export function aCasePatternStillRefusesItsWildcardAsAName(
 	rest.$with.pattern(pattern);
 	rest.$with.pattern(ir.identifier('a'));
 }
+
+export function aValueTypedAnyPassesInAnyPlace(unchecked: any, more: any[]): void {
+	const ir = py.build;
+	const strict = pyStrict.build;
+	const targets: T.ForInClause.LooseConfig['target'][] = [
+		ir.bareTuplePattern('a', unchecked),
+		ir.bareTuplePattern(unchecked, 'a'),
+		ir.bareTuplePattern('a', ...more),
+		ir.bareTuplePattern(['a', unchecked]),
+		strict.bareTuplePattern(unchecked)
+	];
+	const [parameter, casePattern] = [ir.restPattern({ pattern: unchecked }), ir.restPattern({ pattern: unchecked })];
+	ir.typedParameter({ name: parameter, type: 'int' });
+	ir.typedParameter({ name: ir.restPattern(unchecked), type: 'int' });
+	ir.casePattern(casePattern);
+	strict.typedParameter({ name: strict.restPattern(unchecked), type: strict.identifier('int') });
+	strict.simplePattern(strict.restPattern(unchecked));
+	void targets;
+}

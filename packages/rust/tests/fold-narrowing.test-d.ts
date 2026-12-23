@@ -216,3 +216,10 @@ export function aStrictPathReadsTheNodesItIsGiven(): void {
 	// @ts-expect-error the strict surface takes a config of slots, with no tag
 	ir.qualifiedIdentifier({ $type, name: y });
 }
+
+export function aValueTypedAnyPassesInAnyPlace(unchecked: any): void {
+	rs.build.useDeclaration({ argument: rs.build.qualifiedIdentifier({ qualifier: unchecked, name: 'Y' }) });
+	rs.build.fieldDeclaration({ name: 'a', type: rs.build.qualifiedIdentifier({ qualifier: 'x', name: unchecked }) });
+	rsStrict.build.useDeclaration({ argument: rsStrict.build.qualifiedIdentifier({ qualifier: unchecked, name: rsStrict.build.identifier('Y') }) });
+	rsStrict.build.fieldDeclaration({ name: rsStrict.build.identifier('a'), type: rsStrict.build.qualifiedIdentifier({ qualifier: rsStrict.build.identifier('x'), name: unchecked }) });
+}
