@@ -1,4 +1,4 @@
-import { referencedNames, usedImports } from './type-references.ts';
+import { referencesOf, usedImports } from './type-references.ts';
 import { printItem, type DeclaredItem } from './type-items.ts';
 import type { ConstantItem, FunctionItem, ModuleImport, SignatureInput, TextBlockItem, TypesEmitInput } from './inputs/types.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
@@ -31,12 +31,12 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, emptyOverloads, declaredOverload, signatureText, parameterTypeText, isParameterTuple, type Parameter, type TypeText, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
+import { finalSeatOf, emptyOverloads, declaredOverload, signatureText, parameterTypeText, isParameterTuple, type Parameter, type TypeText, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt, LIST_ROW_TYPES } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, fieldElementType, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
+import { admitStatement, fieldElementType, heldArgumentsType, heldNodeCast, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { bareTextTables, defaultArmKindOf, keywordAliasContent, rankedTextChecks } from '../compiler/model/bare-text.ts';
 import { refineDefaultOf } from './refine-emit.ts';
@@ -154,7 +154,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
 
 const RAW_BINDING = 'const F = RawBuilders as PlainBuilders<typeof RawBuilders>;';
 
@@ -682,9 +682,9 @@ function emitBranchFrom(
 			});
 		}
 		const spreadNode = nodeMap.nodes.get(spreadTarget)!;
-		const row = refusingParam('input', looseType(spreadNode.typeName, 'LooseArgs'), { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
+		const row = refusingParam('input', heldArgumentsType(nodeStorage.soleSlot!, spreadNode, 'LooseArgs', nodeMap, kindEntries), { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
 		const prelude = [
-			`  if (args.length > 1) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>)));`,
+			`  if (args.length > 1) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>))${heldNodeCast(nodeStorage.soleSlot!, spreadNode, nodeMap, kindEntries)});`,
 			`  const input = args[0] as ${inputType}${inputOptional ? ' | undefined' : ''};`
 		];
 		declare =
@@ -2119,6 +2119,6 @@ export class FromEmitter implements CodegenEmitter<TypesEmitInput> {
 		const usesArgs = [...lines, ...tail, ...tables.printed()].some((l) => l !== ARGS_HELPER && /\b_Args</.test(l));
 		const interned = tables.mark(internedKindTables(this.#kindTables));
 		const items = tables.items([...(usesArgs ? lines : lines.filter((l) => l !== ARGS_HELPER)), interned, ...tail]);
-		return { items: [...usedImports(IMPORT_CANDIDATES, referencedNames(items)), ...items] };
+		return { items: [...usedImports(IMPORT_CANDIDATES, referencesOf(items)), ...items] };
 	}
 }

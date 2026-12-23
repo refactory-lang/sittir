@@ -163,6 +163,29 @@ const WORD = /(?<![.\w$])[A-Za-z_$][\w$]*/g;
 
 export const wordsOf = (text: string): string[] => text.replaceAll('...', ' ').match(WORD) ?? [];
 
+const QUALIFIER = /(?<![.\w$])[A-Za-z_$][\w$]*(?=\.)/g;
+
+export const qualifiersOf = (text: string): string[] => text.replaceAll('...', ' ').match(QUALIFIER) ?? [];
+
+export function referencedQualifiers(type: TypeExpression): string[] {
+	const own = ((): string[] => {
+		switch (type.kind) {
+			case 'qualifiedIdentifier':
+				return [type.qualifier.split('.')[0]!];
+			case 'typeofType':
+				return [type.name.split('.')[0]!];
+			case 'typeIdentifier':
+			case 'genericType':
+				return type.name.includes('.') ? [type.name.split('.')[0]!] : [];
+			case 'verbatimType':
+				return qualifiersOf(type.text);
+			default:
+				return [];
+		}
+	})();
+	return [...own, ...childTypes(type).flatMap(referencedQualifiers)];
+}
+
 export function referencedTypeNames(type: TypeExpression): string[] {
 	const own = ((): string[] => {
 		switch (type.kind) {

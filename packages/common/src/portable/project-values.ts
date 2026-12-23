@@ -2,7 +2,7 @@ import { engineOf, isLive } from '../engine-scope.ts';
 import { slotItems } from '../query-holds.ts';
 import { integerValue } from '../number.ts';
 import { treeOfNode } from '../record-view.ts';
-import type { ErrorRegion, NodeTrivia, UnitSidesWire } from '@sittir/types';
+import type { ErrorRegion, NodeTrivia, StepAnchor, UnitSidesWire } from '@sittir/types';
 import { nodeText, parseErrorsOf, sidesOf, sourceTextOf, spanOf, unitSidesOf } from '../node-data.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { isErrorNode } from '../utils.ts';
@@ -65,10 +65,10 @@ export const delimitersOf = (item: unknown): readonly number[] => {
 	return typeof stamped === 'number' ? [stamped] : [];
 };
 
-export function anchoredValues<T>(items: readonly T[], anchor: 'first' | 'last' | 'only' | undefined): readonly T[];
-export function anchoredValues<T>(items: T, anchor: 'first' | 'last' | 'only' | undefined): T;
-export function anchoredValues(items: unknown, anchor: 'first' | 'last' | 'only' | undefined): unknown {
-	return !Array.isArray(items) || anchor === undefined ? items : anchor === 'first' ? items.slice(0, 1) : anchor === 'last' ? items.slice(-1) : items.length === 1 ? items : [];
+export function anchoredValues<T>(items: readonly T[], anchor: StepAnchor | undefined): readonly T[];
+export function anchoredValues<T>(items: T, anchor: StepAnchor | undefined): T;
+export function anchoredValues(items: unknown, anchor: StepAnchor | undefined): unknown {
+	return !Array.isArray(items) || anchor === undefined ? items : anchor === 'first' ? items.slice(0, 1) : anchor === 'last' ? items.slice(-1) : anchor === 'rest' ? items.slice(1) : items.length === 1 ? items : [];
 }
 
 export const asList = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : value === undefined || value === null ? [] : [value]);
@@ -128,6 +128,22 @@ export type PortableCarried = (node: { readonly $type: number }, carry: Portable
 export const kept = <T extends { readonly $type: number }>(node: T, carry: PortableCarry, carried: PortableCarried | undefined): T => {
 	carried?.(node, carry);
 	return node;
+};
+
+export const keptWhole = <T extends { readonly $type: number }, H extends readonly (readonly [name: string, value: unknown])[]>(
+	container: T,
+	element: unknown,
+	held: H,
+	carried: PortableCarried | undefined,
+	read: (carried: PortableCarried | undefined, held: H) => unknown
+): unknown => {
+	if (held.every(([, value]) => value === undefined)) return read(carried, held);
+	let why: PortableCarry | undefined;
+	const result = read((node, carry) => {
+		if (node === element) why = carry;
+		else carried?.(node, carry);
+	}, held);
+	return why === undefined || result !== element ? result : kept(container, why, carried);
 };
 
 const holders = new WeakMap<readonly ErrorRegion[], ReadonlySet<string>>();

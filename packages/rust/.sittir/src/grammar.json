@@ -5304,45 +5304,53 @@
       ]
     },
     "range_expression": {
-      "type": "PREC_LEFT",
-      "value": 1,
-      "content": {
-        "type": "CHOICE",
-        "members": [
-          {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PREC_LEFT",
+          "value": 1,
+          "content": {
             "type": "SYMBOL",
             "name": "range_expression_bounded",
             "annotations": {
               "variant": "bounded",
               "variantOf": "range_expression"
             }
-          },
-          {
+          }
+        },
+        {
+          "type": "PREC_LEFT",
+          "value": 1,
+          "content": {
             "type": "SYMBOL",
             "name": "range_expression_lower_bounded",
             "annotations": {
               "variant": "lower_bounded",
               "variantOf": "range_expression"
             }
-          },
-          {
+          }
+        },
+        {
+          "type": "PREC_LEFT",
+          "value": 1,
+          "content": {
             "type": "SYMBOL",
             "name": "range_expression_upper_bounded",
             "annotations": {
               "variant": "upper_bounded",
               "variantOf": "range_expression"
             }
-          },
-          {
-            "type": "SYMBOL",
-            "name": "range_expression_unbounded",
-            "annotations": {
-              "variant": "unbounded",
-              "variantOf": "range_expression"
-            }
           }
-        ]
-      }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "range_expression_unbounded",
+          "annotations": {
+            "variant": "unbounded",
+            "variantOf": "range_expression"
+          }
+        }
+      ]
     },
     "unary_expression": {
       "type": "PREC",
@@ -11076,10 +11084,6 @@
         }
       ]
     },
-    "_range_expression_unbounded": {
-      "type": "STRING",
-      "value": ".."
-    },
     "attributed_element": {
       "type": "SEQ",
       "members": [
@@ -13362,6 +13366,10 @@
         "hoisted": true
       }
     },
+    "_range_expression_unbounded": {
+      "type": "STRING",
+      "value": ".."
+    },
     "range_expression_bounded": {
       "type": "PREC_LEFT",
       "value": 1,
@@ -13416,8 +13424,6 @@
           }
         ],
         "annotations": {
-          "variantOf": "range_expression",
-          "definedBy": "enrich",
           "hoisted": true
         }
       }
@@ -13452,8 +13458,6 @@
           }
         ],
         "annotations": {
-          "variantOf": "range_expression",
-          "definedBy": "enrich",
           "hoisted": true
         }
       }
@@ -13488,8 +13492,6 @@
           }
         ],
         "annotations": {
-          "variantOf": "range_expression",
-          "definedBy": "enrich",
           "hoisted": true
         }
       }
@@ -16677,9 +16679,9 @@
     "_kw_move",
     "_kw_const",
     "_kw_defaultness",
+    "_kw_operator",
     "_kw_trailing_comma",
     "_kw_in",
-    "_kw_operator",
     "_kw_reference",
     "_kw_raw",
     "_declaration_statement_trait_item",
@@ -16701,6 +16703,7 @@
     "_statement",
     "_pattern_no_top_alt",
     "function_type",
+    "range_expression",
     "array_expression",
     "reference_expression",
     "impl_item",
@@ -16708,7 +16711,6 @@
     "mod_item",
     "or_pattern",
     "pointer_type",
-    "range_expression",
     "foreign_mod_item",
     "match_arm",
     "token_tree_pattern",

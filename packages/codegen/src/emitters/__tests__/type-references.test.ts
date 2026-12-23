@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { referencedNames, usedImports } from '../type-references.ts';
+import { referencesOf, usedImports } from '../type-references.ts';
 import { genericType, typeIdentifier, typeofType, wordsOf } from '../type-expression.ts';
 import type { ModuleImport } from '../inputs/types.ts';
+import type { TypeExpression } from '../inputs/type-expression.ts';
 import { callValue, nameValue } from '../value-expression.ts';
 
 describe('the names a types module refers to', () => {
@@ -11,13 +12,13 @@ describe('the names a types module refers to', () => {
 	});
 
 	it('finds a name used only inside the member text of an interface', () => {
-		const names = referencedNames([{ kind: 'interface', name: 'Surface', exported: true, members: [], verbatimMembers: ['readonly rest: [...NonEmptyArray<string>];'] }]);
-		expect(names.has('NonEmptyArray')).toBe(true);
+		const used = referencesOf([{ kind: 'interface', name: 'Surface', exported: true, members: [], verbatimMembers: ['readonly rest: [...NonEmptyArray<string>];'] }]);
+		expect(used.names.has('NonEmptyArray')).toBe(true);
 	});
 
 	it('reads the first segment of a dotted generic name', () => {
-		const names = referencedNames([{ kind: 'typeAlias', name: 'R', exported: true, type: genericType('Overlay.Routes', typeIdentifier('Builders')) }]);
-		expect([...names].sort()).toEqual(['Builders', 'Overlay']);
+		const names = referencesOf([{ kind: 'typeAlias', name: 'R', exported: true, type: genericType('Overlay.Routes', typeIdentifier('Builders')) }]);
+		expect([...names.names].sort()).toEqual(['Builders', 'Overlay']);
 	});
 
 	it('keeps the import of a name the module exports', () => {
@@ -25,7 +26,7 @@ describe('the names a types module refers to', () => {
 			{ kind: 'import', source: './routes.js', typeOnly: true, specifiers: [{ name: 'Routes' }, { name: 'Other' }] },
 			{ kind: 'exportTypes', names: ['Routes'] }
 		];
-		expect(usedImports(candidates, new Set())).toEqual([{ kind: 'import', source: './routes.js', typeOnly: true, specifiers: [{ name: 'Routes' }] }, candidates[1]]);
+		expect(usedImports(candidates, { names: new Set(), qualifiers: new Set() })).toEqual([{ kind: 'import', source: './routes.js', typeOnly: true, specifiers: [{ name: 'Routes' }] }, candidates[1]]);
 	});
 
 	it('keeps the imports whose names are used, and every re-export and export star', () => {
@@ -37,7 +38,7 @@ describe('the names a types module refers to', () => {
 			{ kind: 'namespaceImport', source: './b.js', name: 'F$', typeOnly: true },
 			{ kind: 'exportStar', source: './types.js' }
 		];
-		const kept = usedImports(candidates, new Set(['Used', 'T']));
+		const kept = usedImports(candidates, { names: new Set(['Used', 'T']), qualifiers: new Set(['T']) });
 		expect(kept).toEqual([
 			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: [{ name: 'Used' }] },
 			candidates[2],
@@ -47,9 +48,33 @@ describe('the names a types module refers to', () => {
 	});
 
 	it('reads the names a constant types and computes, and keeps every export from a module', () => {
-		const names = referencedNames([{ kind: 'constant', name: 'ir', exported: true, type: genericType('Ir', typeofType('builders')), value: callValue(nameValue('make'), nameValue('builders')) }]);
-		expect([...names].sort()).toEqual(['Ir', 'builders', 'make']);
+		const names = referencesOf([{ kind: 'constant', name: 'ir', exported: true, type: genericType('Ir', typeofType('builders')), value: callValue(nameValue('make'), nameValue('builders')) }]);
+		expect([...names.names].sort()).toEqual(['Ir', 'builders', 'make']);
 		const exportFrom: ModuleImport = { kind: 'exportFrom', source: './coerce.js', specifiers: [{ name: 'a', local: 'b' }] };
-		expect(usedImports([exportFrom], new Set())).toEqual([exportFrom]);
+		expect(usedImports([exportFrom], { names: new Set(), qualifiers: new Set() })).toEqual([exportFrom]);
+	});
+
+	it('keeps a namespace import for a qualified reference, and not for a type of the same name', () => {
+		const namespace: ModuleImport = { kind: 'namespaceImport', source: './types-internal.js', name: 'T', typeOnly: true };
+		const bare = referencesOf([{ kind: 'typeAlias', name: 'Trivia', exported: true, type: { kind: 'typeIdentifier', name: 'T' } }]);
+		expect(usedImports([namespace], bare)).toEqual([]);
+		const qualified = referencesOf([{ kind: 'typeAlias', name: 'Trivia', exported: true, type: { kind: 'qualifiedIdentifier', qualifier: 'T', name: 'Comment' } }]);
+		expect(usedImports([namespace], qualified)).toEqual([namespace]);
+		const written = referencesOf([{ kind: 'interface', name: 'Surface', exported: true, members: [], verbatimMembers: ['readonly child: T.Comment;'] }]);
+		expect(usedImports([namespace], written)).toEqual([namespace]);
+	});
+
+	it('keeps a namespace import that code names without a dot', () => {
+		const namespace: ModuleImport = { kind: 'namespaceImport', source: './raw.js', name: 'Raw', typeOnly: false };
+		expect(usedImports([namespace], referencesOf([{ kind: 'text', site: 'preamble', text: 'const F = Raw as typeof Raw;' }]))).toEqual([namespace]);
+		expect(usedImports([namespace], referencesOf([{ kind: 'function', name: 'f', writer: 'keyword', overloads: [], implementation: { parameters: [], returnType: { kind: 'predefinedType', name: 'undefined' } }, body: ['  register(Raw);'] }]))).toEqual([namespace]);
+	});
+
+	it('keeps a namespace import for a dotted generic name and for a typeof', () => {
+		const namespace: ModuleImport = { kind: 'namespaceImport', source: './groups.js', name: 'Overlay', typeOnly: true };
+		const aliasOf = (type: TypeExpression) => referencesOf([{ kind: 'typeAlias', name: 'R', exported: true, type }]);
+		expect(usedImports([namespace], aliasOf(genericType('Overlay.Routes', typeIdentifier('B'))))).toEqual([namespace]);
+		expect(usedImports([namespace], aliasOf(typeofType('Overlay')))).toEqual([namespace]);
+		expect(usedImports([namespace], aliasOf(genericType('Overlay', typeIdentifier('B'))))).toEqual([]);
 	});
 });

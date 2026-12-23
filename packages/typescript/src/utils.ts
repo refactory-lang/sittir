@@ -23,12 +23,12 @@ export const triviaFacts = Object.freeze({
 	]),
 	innerKinds: INNER_SITES,
 	rebuildWrappers: new Set<number>([
-		137, 138, 139, 140, 141, 142, 143, 145, 146, 147, 148, 149, 150, 385, 386, 388, 389, 391, 392, 393, 394, 395, 396,
-		405, 407, 408, 411, 412, 413, 414, 415, 416, 417, 419, 420, 421, 422, 424, 425, 426, 427, 428, 429, 430, 431, 432,
-		433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 447, 448, 449, 450, 451, 452, 466, 467, 468, 469, 470,
-		471, 472, 473, 474, 475, 476, 481, 488
+		136, 137, 138, 139, 140, 141, 142, 144, 145, 146, 147, 148, 149, 385, 386, 388, 389, 391, 392, 393, 394, 395, 396,
+		403, 405, 406, 409, 410, 411, 412, 413, 414, 415, 416, 417, 419, 420, 421, 422, 424, 425, 426, 427, 428, 429, 430,
+		431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 447, 448, 449, 450, 451, 452, 466, 467, 468,
+		469, 470, 471, 472, 473, 474, 475, 476, 481, 488
 	]),
-	listKinds: new Set<number>([385, 386, 388, 391, 392, 393, 394, 404]),
+	listKinds: new Set<number>([385, 386, 388, 391, 392, 393, 394, 402]),
 	layout: new Set<number>([181, 182, 183, 184, 185, 186, 187, 188]),
 	innerRegions: new Map<number, readonly string[]>([
 		[191, ['_shebang', '_statements']],
@@ -47,7 +47,7 @@ export const triviaFacts = Object.freeze({
 		[380, ['_tuple_type_members']]
 	]),
 	namedUnits: new Set<number>([
-		53, 109, 174, 179, 198, 228, 256, 280, 281, 282, 283, 284, 328, 365, 409, 410, 418, 445, 446, 454, 517
+		53, 109, 174, 179, 198, 228, 256, 280, 281, 282, 283, 284, 328, 365, 407, 408, 418, 445, 446, 454, 517
 	]),
 	whitespace: Object.freeze({
 		run: /^(?:(?:(?:[\x09-\x0D\x20\p{Zs}\uFEFF\u2028\u2029\u2060\u200B]))+)$/u,
@@ -59,44 +59,44 @@ export const querySlots: QuerySlots = Object.freeze({
 	2: [['content', 0, undefined, '_content']],
 	101: [['content', 0, undefined, '_content']],
 	108: [['content', 0, undefined, '_content']],
+	136: [['content', 0, undefined, '_content']],
 	137: [['content', 0, undefined, '_content']],
-	138: [['content', 0, undefined, '_content']],
-	139: [
+	138: [
 		['radixPrefix', 0, undefined, '_radix_prefix'],
 		['content', 1, undefined, '_content']
 	],
-	140: [
+	139: [
 		['integer', 0, undefined, '_integer'],
 		['fraction', 1, undefined, '_fraction'],
 		['marker', 2, undefined, '_marker'],
 		['exponentSign', 3, undefined, '_exponent_sign'],
 		['exponent', 4, undefined, '_exponent']
 	],
-	141: [
+	140: [
 		['fraction', 0, undefined, '_fraction'],
 		['marker', 1, undefined, '_marker'],
 		['exponentSign', 2, undefined, '_exponent_sign'],
 		['exponent', 3, undefined, '_exponent']
 	],
-	142: [
+	141: [
 		['integer', 0, undefined, '_integer'],
 		['marker', 1, undefined, '_marker'],
 		['exponentSign', 2, undefined, '_exponent_sign'],
 		['exponent', 3, undefined, '_exponent']
 	],
-	143: [['content', 0, undefined, '_content']],
+	142: [['content', 0, undefined, '_content']],
+	144: [
+		['radixPrefix', 0, undefined, '_radix_prefix'],
+		['content', 1, undefined, '_content']
+	],
 	145: [
 		['radixPrefix', 0, undefined, '_radix_prefix'],
 		['content', 1, undefined, '_content']
 	],
-	146: [
-		['radixPrefix', 0, undefined, '_radix_prefix'],
-		['content', 1, undefined, '_content']
-	],
+	146: [['content', 0, undefined, '_content']],
 	147: [['content', 0, undefined, '_content']],
 	148: [['content', 0, undefined, '_content']],
 	149: [['content', 0, undefined, '_content']],
-	150: [['content', 0, undefined, '_content']],
 	191: [
 		['shebang', 0, undefined, '_shebang'],
 		['statements', 1, undefined, '_statements']
@@ -608,36 +608,36 @@ export const querySlots: QuerySlots = Object.freeze({
 		['type', 1, undefined, '_type']
 	],
 	397: [['type', 0, undefined, '_type']],
-	400: [['body', 0, undefined, '_body']],
-	401: [
-		['name', 0, undefined, '_name'],
-		['type', 1, undefined, '_type'],
-		['terminator', 2, undefined, '_terminator', undefined, true]
-	],
-	403: [['name', 0, undefined, '_name']],
-	404: [['items', 0, undefined, '_item']],
-	405: [['value', 0, undefined, '_value']],
-	407: [
+	401: [['name', 0, undefined, '_name']],
+	402: [['items', 0, undefined, '_item']],
+	403: [['value', 0, undefined, '_value']],
+	405: [
 		['left', 0, undefined, '_left'],
 		['right', 1, undefined, '_right']
 	],
-	408: [
+	406: [
 		['left', 0, undefined, '_left'],
 		['operator', 1, undefined, '_operator'],
 		['right', 2, undefined, '_right']
 	],
-	411: [
+	409: [
 		['decorators', 0, undefined, '_decorator'],
 		['methodDefinition', 1, undefined, '_method_definition'],
 		['terminator', 2, undefined, '_terminator', undefined, true]
 	],
-	412: [
+	410: [
 		['methodSignature', 0, undefined, '_method_signature'],
 		['terminator', 1, undefined, '_terminator']
 	],
-	413: [
+	411: [
 		['member', 0, undefined, '_member'],
 		['terminator', 1, undefined, '_terminator']
+	],
+	412: [['body', 0, undefined, '_body']],
+	413: [
+		['name', 0, undefined, '_name'],
+		['type', 1, undefined, '_type'],
+		['terminator', 2, undefined, '_terminator']
 	],
 	414: [
 		['sign', 0, undefined, '_sign'],
@@ -922,19 +922,19 @@ export const structure: StructureTable = Object.freeze({
 		single: [['_content', 'PrivatePropertyIdentifier.content']],
 		config: ['content']
 	},
-	137: {
+	136: {
 		kind: 'comment_line',
 		required: [['_content', 'content']],
 		single: [['_content', 'CommentLine.content']],
 		config: ['content']
 	},
-	138: {
+	137: {
 		kind: 'comment_block',
 		required: [['_content', 'content']],
 		single: [['_content', 'CommentBlock.content']],
 		config: ['content']
 	},
-	139: {
+	138: {
 		kind: 'number_hex',
 		required: [['_content', 'content']],
 		single: [['_content', 'NumberHex.content']],
@@ -942,7 +942,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['radixPrefix', 'content'],
 		options: ['radixPrefix']
 	},
-	140: {
+	139: {
 		kind: 'number_float_point',
 		required: [['_integer', 'integer']],
 		single: [
@@ -957,7 +957,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent'],
 		options: ['marker']
 	},
-	141: {
+	140: {
 		kind: 'number_float_leading_point',
 		required: [['_fraction', 'fraction']],
 		single: [
@@ -971,7 +971,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['fraction', 'marker', 'exponentSign', 'exponent'],
 		options: ['marker']
 	},
-	142: {
+	141: {
 		kind: 'number_float_scientific',
 		required: [
 			['_integer', 'integer'],
@@ -988,13 +988,13 @@ export const structure: StructureTable = Object.freeze({
 		config: ['integer', 'marker', 'exponentSign', 'exponent'],
 		options: ['marker']
 	},
-	143: {
+	142: {
 		kind: 'number_legacy_octal',
 		required: [['_content', 'content']],
 		single: [['_content', 'NumberLegacyOctal.content']],
 		config: ['content']
 	},
-	145: {
+	144: {
 		kind: 'number_binary',
 		required: [['_content', 'content']],
 		single: [['_content', 'NumberBinary.content']],
@@ -1002,7 +1002,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['radixPrefix', 'content'],
 		options: ['radixPrefix']
 	},
-	146: {
+	145: {
 		kind: 'number_octal',
 		required: [['_content', 'content']],
 		single: [['_content', 'NumberOctal.content']],
@@ -1010,25 +1010,25 @@ export const structure: StructureTable = Object.freeze({
 		config: ['radixPrefix', 'content'],
 		options: ['radixPrefix']
 	},
-	147: {
+	146: {
 		kind: 'number_bigint_hex',
 		required: [['_content', 'content']],
 		single: [['_content', 'NumberBigintHex.content']],
 		config: ['content']
 	},
-	148: {
+	147: {
 		kind: 'number_bigint_binary',
 		required: [['_content', 'content']],
 		single: [['_content', 'NumberBigintBinary.content']],
 		config: ['content']
 	},
-	149: {
+	148: {
 		kind: 'number_bigint_octal',
 		required: [['_content', 'content']],
 		single: [['_content', 'NumberBigintOctal.content']],
 		config: ['content']
 	},
-	150: {
+	149: {
 		kind: 'number_bigint_decimal',
 		required: [['_content', 'content']],
 		single: [['_content', 'NumberBigintDecimal.content']],
@@ -1288,7 +1288,7 @@ export const structure: StructureTable = Object.freeze({
 				'_target',
 				'ForInStatement.target',
 				'a built LhsExpression / ParenthesizedExpression / ForDeclaration',
-				[235, 262, 402]
+				[235, 262, 400]
 			],
 			['_iterable', 'ForInStatement.iterable', 'a built Expression / SequenceExpression', [236, 273]],
 			[
@@ -2277,7 +2277,7 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'AmbientDeclaration.content',
 				'a built Declaration / AmbientDeclarationGlobal / AmbientDeclarationModule',
-				[197, 400, 401]
+				[197, 412, 413]
 			]
 		],
 		config: ['content']
@@ -2861,7 +2861,7 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'LiteralType.content',
 				'a built LiteralTypeNegativeNumber / Number / String',
-				[109, 274, 278, 282, 283, 284, 405]
+				[109, 274, 278, 282, 283, 284, 403]
 			]
 		],
 		config: ['content']
@@ -2895,7 +2895,7 @@ export const structure: StructureTable = Object.freeze({
 			['_closing', 'closing']
 		],
 		single: [['_members', 'ObjectType.members']],
-		nodeOnly: [['_members', 'ObjectType.members', 'a built ObjectTypeContent', [404]]],
+		nodeOnly: [['_members', 'ObjectType.members', 'a built ObjectTypeContent', [402]]],
 		kindIds: [
 			['_opening', 'ObjectType.opening', [5, 129]],
 			['_closing', 'ObjectType.closing', [6, 130]]
@@ -2905,7 +2905,7 @@ export const structure: StructureTable = Object.freeze({
 				'members',
 				'ObjectType.members',
 				'a built ObjectTypeContent',
-				[1, 108, 192, 274, 278, 290, 298, 302, 371, 372, 377, 378, 404]
+				[1, 108, 192, 274, 278, 290, 298, 302, 371, 372, 377, 378, 402]
 			]
 		],
 		config: ['opening', 'members', 'closing']
@@ -3185,39 +3185,14 @@ export const structure: StructureTable = Object.freeze({
 		],
 		config: ['type']
 	},
-	400: {
-		kind: 'ambient_declaration_global',
-		required: [['_body', 'body']],
-		single: [['_body', 'AmbientDeclarationGlobal.body']],
-		nodeOnly: [['_body', 'AmbientDeclarationGlobal.body', 'a built StatementBlock', [212]]],
-		config: ['body']
-	},
 	401: {
-		kind: 'ambient_declaration_module',
-		required: [
-			['_name', 'name'],
-			['_type', 'type']
-		],
-		single: [
-			['_name', 'AmbientDeclarationModule.name'],
-			['_type', 'AmbientDeclarationModule.type']
-		],
-		nodeOnly: [
-			['_name', 'AmbientDeclarationModule.name', 'buildIdentifier(\u2026)', [1]],
-			['_type', 'AmbientDeclarationModule.type', 'a built Type', [340]]
-		],
-		kindIds: [['_terminator', 'AmbientDeclarationModule.terminator', [0, 21, 174]]],
-		config: ['name', 'type', 'terminator'],
-		options: ['terminator']
-	},
-	403: {
 		kind: 'for_binding',
 		required: [['_name', 'name']],
 		single: [['_name', 'ForBinding.name']],
 		nodeOnly: [['_name', 'ForBinding.name', 'buildIdentifier(\u2026)', [1, 240, 244]]],
 		config: ['name']
 	},
-	404: {
+	402: {
 		kind: 'object_type_content',
 		nonEmpty: [['_item', 'object_type_content.elements']],
 		nodeOnly: [
@@ -3230,14 +3205,14 @@ export const structure: StructureTable = Object.freeze({
 		],
 		lists: [['items', false, 0]]
 	},
-	405: {
+	403: {
 		kind: 'literal_type_negative_number',
 		required: [['_value', 'value']],
 		single: [['_value', 'LiteralTypeNegativeNumber.value']],
 		nodeOnly: [['_value', 'LiteralTypeNegativeNumber.value', 'a built Number', [278]]],
 		config: ['value']
 	},
-	407: {
+	405: {
 		kind: 'binary_expression_in',
 		required: [
 			['_left', 'left'],
@@ -3253,7 +3228,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		config: ['left', 'right']
 	},
-	408: {
+	406: {
 		kind: 'binary_expression_default',
 		required: [
 			['_left', 'left'],
@@ -3273,14 +3248,14 @@ export const structure: StructureTable = Object.freeze({
 				'_operator',
 				'BinaryExpressionDefault.operator',
 				[
-					3, 73, 97, 98, 104, 127, 128, 131, 132, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164,
-					165
+					3, 73, 97, 98, 104, 127, 128, 131, 132, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163,
+					164
 				]
 			]
 		],
 		config: ['left', 'operator', 'right']
 	},
-	411: {
+	409: {
 		kind: 'class_body_member_method',
 		required: [['_method_definition', 'methodDefinition']],
 		single: [['_method_definition', 'ClassBodyMemberMethod.methodDefinition']],
@@ -3299,7 +3274,7 @@ export const structure: StructureTable = Object.freeze({
 		lists: [['decorators', false, 'key']],
 		options: ['terminator']
 	},
-	412: {
+	410: {
 		kind: 'class_body_member_method_sig',
 		required: [['_method_signature', 'methodSignature']],
 		single: [['_method_signature', 'ClassBodyMemberMethodSig.methodSignature']],
@@ -3308,7 +3283,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['methodSignature', 'terminator'],
 		options: ['terminator']
 	},
-	413: {
+	411: {
 		kind: 'class_body_member_declaration',
 		required: [['_member', 'member']],
 		single: [['_member', 'ClassBodyMemberDeclaration.member']],
@@ -3322,6 +3297,31 @@ export const structure: StructureTable = Object.freeze({
 		],
 		kindIds: [['_terminator', 'ClassBodyMemberDeclaration.terminator', [15, 21, 174]]],
 		config: ['member', 'terminator'],
+		options: ['terminator']
+	},
+	412: {
+		kind: 'ambient_declaration_global',
+		required: [['_body', 'body']],
+		single: [['_body', 'AmbientDeclarationGlobal.body']],
+		nodeOnly: [['_body', 'AmbientDeclarationGlobal.body', 'a built StatementBlock', [212]]],
+		config: ['body']
+	},
+	413: {
+		kind: 'ambient_declaration_module',
+		required: [
+			['_name', 'name'],
+			['_type', 'type']
+		],
+		single: [
+			['_name', 'AmbientDeclarationModule.name'],
+			['_type', 'AmbientDeclarationModule.type']
+		],
+		nodeOnly: [
+			['_name', 'AmbientDeclarationModule.name', 'buildIdentifier(\u2026)', [1]],
+			['_type', 'AmbientDeclarationModule.type', 'a built Type', [340]]
+		],
+		kindIds: [['_terminator', 'AmbientDeclarationModule.terminator', [21, 174]]],
+		config: ['name', 'type', 'terminator'],
 		options: ['terminator']
 	},
 	414: {
@@ -3753,8 +3753,8 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'for_declaration_var_kind',
 		required: [['_declarators', 'declarators']],
 		single: [['_declarators', 'ForDeclarationVarKind.declarators']],
-		nodeOnly: [['_declarators', 'ForDeclarationVarKind.declarators', 'a built ForBinding', [403]]],
-		hoisted: [['declarators', 'ForDeclarationVarKind.declarators', 'a built ForBinding', [1, 240, 244, 403]]],
+		nodeOnly: [['_declarators', 'ForDeclarationVarKind.declarators', 'a built ForBinding', [401]]],
+		hoisted: [['declarators', 'ForDeclarationVarKind.declarators', 'a built ForBinding', [1, 240, 244, 401]]],
 		config: ['declarators']
 	},
 	448: {
@@ -3764,12 +3764,12 @@ export const structure: StructureTable = Object.freeze({
 			['_declarators', 'declarators']
 		],
 		single: [['_declarators', 'ForDeclarationLetConstKind.declarators']],
-		nodeOnly: [['_declarators', 'ForDeclarationLetConstKind.declarators', 'a built ForBinding', [403]]],
+		nodeOnly: [['_declarators', 'ForDeclarationLetConstKind.declarators', 'a built ForBinding', [401]]],
 		kindIds: [
 			['_kind', 'ForDeclarationLetConstKind.kind', [52, 68]],
 			['_terminator', 'ForDeclarationLetConstKind.terminator', [0, 174]]
 		],
-		hoisted: [['declarators', 'ForDeclarationLetConstKind.declarators', 'a built ForBinding', [1, 240, 244, 403]]],
+		hoisted: [['declarators', 'ForDeclarationLetConstKind.declarators', 'a built ForBinding', [1, 240, 244, 401]]],
 		config: ['kind', 'declarators', 'terminator'],
 		options: ['terminator']
 	},
@@ -3777,10 +3777,10 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'for_declaration_using_kind',
 		required: [['_declarators', 'declarators']],
 		single: [['_declarators', 'ForDeclarationUsingKind.declarators']],
-		nodeOnly: [['_declarators', 'ForDeclarationUsingKind.declarators', 'a built ForBinding', [403]]],
+		nodeOnly: [['_declarators', 'ForDeclarationUsingKind.declarators', 'a built ForBinding', [401]]],
 		booleans: [['_async', 'ForDeclarationUsingKind.async']],
 		kindIds: [['_terminator', 'ForDeclarationUsingKind.terminator', [0, 174]]],
-		hoisted: [['declarators', 'ForDeclarationUsingKind.declarators', 'a built ForBinding', [1, 240, 244, 403]]],
+		hoisted: [['declarators', 'ForDeclarationUsingKind.declarators', 'a built ForBinding', [1, 240, 244, 401]]],
 		config: ['async', 'declarators', 'terminator'],
 		options: ['terminator']
 	},
@@ -4305,7 +4305,7 @@ export const structure: StructureTable = Object.freeze({
 			['_closing', 'closing']
 		],
 		single: [['_members', 'InterfaceBody.members']],
-		nodeOnly: [['_members', 'InterfaceBody.members', 'a built ObjectTypeContent', [404]]],
+		nodeOnly: [['_members', 'InterfaceBody.members', 'a built ObjectTypeContent', [402]]],
 		kindIds: [
 			['_opening', 'InterfaceBody.opening', [5, 129]],
 			['_closing', 'InterfaceBody.closing', [6, 130]]
@@ -4315,7 +4315,7 @@ export const structure: StructureTable = Object.freeze({
 				'members',
 				'InterfaceBody.members',
 				'a built ObjectTypeContent',
-				[1, 108, 192, 274, 278, 290, 298, 302, 371, 372, 377, 378, 404]
+				[1, 108, 192, 274, 278, 290, 298, 302, 371, 372, 377, 378, 402]
 			]
 		],
 		config: ['opening', 'members', 'closing']

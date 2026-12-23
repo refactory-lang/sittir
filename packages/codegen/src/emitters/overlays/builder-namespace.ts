@@ -24,7 +24,7 @@ import { genericType, keyofType, lookupType, propertyName, typeIdentifier, typeo
 import type { PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
 import type { ImportSpecifierInput, ModuleImport, TextBlockItem, TypeParameter, TypesEmitInput } from '../inputs/types.ts';
 import type { DeclaredItem } from '../type-items.ts';
-import { referencedNames, usedImports as usedModuleImports } from '../type-references.ts';
+import { referencesOf, usedImports as usedModuleImports } from '../type-references.ts';
 
 interface BuilderNamespaceConfig {
 	readonly nodeMap: NodeMap;
@@ -98,7 +98,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 	});
 	const moduleOf = (candidates: readonly ModuleImport[], items: readonly DeclaredItem[], text?: { readonly site: string; readonly lines: readonly string[] }): TypesEmitInput => {
 		const all: (DeclaredItem | TextBlockItem)[] = text === undefined || text.lines.length === 0 ? [...items] : [...items, { kind: 'text', site: text.site, text: text.lines.join('\n') }];
-		return { items: [...usedModuleImports(candidates, referencedNames(all)), ...all] };
+		return { items: [...usedModuleImports(candidates, referencesOf(all)), ...all] };
 	};
 	const builderParameter = (constrained = true): TypeParameter => ({ name: BUILDERS_TYPE, ...(constrained ? { constraint: typeIdentifier(ANY_BUILDERS_TYPE) } : {}) });
 	const members = (rows: readonly { readonly name: string; readonly type: TypeExpression }[]): PropertySignature[] => rows.map((row) => ({ name: propertyName(row.name), readonly: true, type: row.type }));

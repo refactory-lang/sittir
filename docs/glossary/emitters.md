@@ -6646,7 +6646,8 @@ The one place that decides which slot a kind's coercer guards, and so what every
 
 ```text
 /**
- * Whether any hop of `kind`'s forwarding chain crosses an OPTIONAL slot —
+ * Whether any hop of a node's forwarding chain, taken through what each slot
+ * holds (`forwardedKindsOf`), crosses an OPTIONAL slot —
  * the hop target's surface alone loses that fact, so a form constructor
  * consuming the chain's final surface must re-apply it (and guard the
  * forward call: the target's own overloads need not accept undefined for
@@ -7162,6 +7163,14 @@ The identifier-shaped words of a type text, those not following a `.`. It reads 
 
 The names a type expression refers to: a type identifier or a generic type's own name, the first segment of a qualified identifier, and the words of a verbatim type, over the whole expression.
 
+### `packages/codegen/src/emitters/type-expression.ts::qualifiersOf`
+
+The words of a type text that a `.` follows, those not themselves following one: the namespaces the text reaches into.
+
+### `packages/codegen/src/emitters/type-expression.ts::referencedQualifiers`
+
+The namespaces a type expression reaches into: the first segment of each qualified identifier or dotted type name, the name a `typeof` reads, and the qualifiers of a verbatim type, over the whole expression. A plain type name is not one, so a type that shares its name with a namespace asks for no namespace import.
+
 ### `packages/codegen/src/emitters/type-expression.ts::printPropertyName`
 
 The text of a property name: an identifier as written, a string name in quotes, a computed name in brackets.
@@ -7234,17 +7243,21 @@ Writes a declaration, its line comments being any heading waiting and then its o
 
 The declarations written so far, in output order.
 
-### `packages/codegen/src/emitters/type-references.ts::referencedNames`
+### `packages/codegen/src/emitters/type-references.ts::References`
 
-The names a types module's declarations refer to: the type names of every member, heritage clause, constraint and alias, the words of the member text still held as text, and `TSKindId` for the reader of kind names. The module's imports are derived from this set, so a name is imported exactly when a declaration names it.
+What a types module's declarations refer to: `names`, every type name they use, and `qualifiers`, the names they reach into with a `.`. The two are kept apart because a named import serves either use and a namespace import only the second.
+
+### `packages/codegen/src/emitters/type-references.ts::referencesOf`
+
+The references of a types module's declarations: every member, heritage clause, constraint and alias, the member text still held as text, each function's signatures and body, each builder declaration's and constant's value, and `TSKindId` for the reader of kind names. A value's names and the words of code held as text count as qualifiers too, since code that names a namespace uses it. The module's imports are derived from these, so a name is imported exactly when a declaration uses it.
 
 ### `packages/codegen/src/emitters/type-references.ts::signatureTypes`
 
-Every type a signature holds: each type parameter's constraint and default, each parameter's type and the return type. The pinned renderer reads the verbatim texts among them, and `referencedNames` the names they refer to.
+Every type a signature holds: each type parameter's constraint and default, each parameter's type and the return type. The pinned renderer reads the verbatim texts among them, and `referencesOf` what they refer to.
 
 ### `packages/codegen/src/emitters/type-references.ts::usedImports`
 
-The candidate imports of a types module cut to the names it uses: a named import keeps the specifiers whose local name is used and goes when none is, a namespace import goes when its name is unused, and a re-export or an export star stays.
+The candidate imports of a types module cut to what it refers to: a named import keeps the specifiers whose local name is used and goes when none is, a namespace import goes unless its name qualifies a reference, and a re-export or an export star stays.
 
 ### `packages/codegen/src/emitters/pinned/type-expression.ts::typeNodeOf`
 
@@ -9100,7 +9113,7 @@ A node with registered slots takes an options argument. It trails a direct value
 
 ### `packages/codegen/src/emitters/factories.ts::forwardedConstruction`
 
-The overload list of a forwarding strict builder, as a value: the kind's own parameters, then each parameter list the target's constructor declares (`constructorSurface`; a target with no constructor surface forwards the target builder's own arguments), with an empty list first. It carries the list twice, in the two spellings the two readers need: `overloads` for the builder's declarations in `raw.ts`, and `rows` as tuples for `types.ts`, where a target with no constructor surface is named by its row (`T.<Target>.BuildArgs`) because the types module does not see the factories. `emitFieldCarryingFactory` writes the declarations from it and `fieldCarryingBuiltTypeSurface` writes `BuildArgs` as the union of its rows, so a strict row cannot omit an overload the builder declares. `null` when the kind forwards nothing. Each of `overloads` carries its type parameters, so a forwarding builder refuses an untyped node as its target does; `rows` stay the plain lists.
+The overload list of a forwarding strict builder, as a value: the kind's own parameters, then each parameter list the target's constructor declares (`constructorSurface`; a target with no constructor surface forwards the target builder's own arguments), with an empty list first. It carries the list twice, in the two spellings the two readers need: `overloads` for the builder's declarations in `raw.ts`, and `rows` as tuples for `types.ts`, where a target with no constructor surface is named by its row (`heldArgumentsType`) because the types module does not see the factories. Where the slot holds copies that narrow the target (`kindsHeldAs`), the parameter lists are each copy's in turn, and the builder that runs is still the target's. `emitFieldCarryingFactory` writes the declarations from it and `fieldCarryingBuiltTypeSurface` writes `BuildArgs` as the union of its rows, so a strict row cannot omit an overload the builder declares. `null` when the kind forwards nothing. Each of `overloads` carries its type parameters, so a forwarding builder refuses an untyped node as its target does; `rows` stay the plain lists.
 
 A node with registered slots does not offer a spread target's own forms (`restForwardTarget`): its options argument trails its value, so it cannot also take the target's items, and its loose builder takes no spread either (`listSpreadTarget`). It still forwards, so it still builds from no argument when its target can be empty.
 
@@ -9114,17 +9127,18 @@ Reads a `RowParam` off a kind's factory surface: the row types as `paramsToTuple
 
 ### `packages/codegen/src/emitters/factories.ts::fieldCarryingBuiltTypeSurface`
 
-The construction surface of a field-carrying kind, from its factory surface: the `$with` setters, and the `BuildArgs` / `LooseArgs` tuples from the surface's row parameters. The `BuildArgs` of a kind whose strict builder forwards to its child's constructor is the union of that builder's overloads (`forwardedConstruction`): the child itself, the child's config, the child's content, or the child's elements, each typed by the child's strict types. An own-text leaf (`ownTextLeaf`) has one row for both, `ownTextArgs`, and takes at most two arguments. A kind with a `listSpreadTarget` unions its tuples with the target's own (`… | T.<Target>.BuildArgs`), by name, so the spread form is the list's derivation rather than a copy; its `maxArgs` is then unbounded.
+The construction surface of a field-carrying kind, from its factory surface: the `$with` setters, and the `BuildArgs` / `LooseArgs` tuples from the surface's row parameters. The `BuildArgs` of a kind whose strict builder forwards to its child's constructor is the union of that builder's overloads (`forwardedConstruction`): the child itself, the child's config, the child's content, or the child's elements, each typed by the child's strict types. An own-text leaf (`ownTextLeaf`) has one row for both, `ownTextArgs`, and takes at most two arguments. A kind with a `listSpreadTarget` unions its tuples with the target's own as its slot holds it (`heldArgumentsType`): `… | T.<Target>.BuildArgs` by name, or the rows of the copies that narrow the target; its `maxArgs` is then unbounded.
 
 A repeat-slot spread kind also accepts a single readonly array on its loose surface. This row uses the same loose element types and cardinality as its spread parameters. Leading options apply to both the spread and array forms.
 
 ### `packages/codegen/src/emitters/factories.ts::constructorSurface`
 
 ```text
-/** The parameters a form constructor declares for `kind` — the target
- *  factory's own surface. An enum-of-literals target takes
- *  `value: <member-id union>` (`enumMemberDiscriminant`): there is no enum
- *  factory to forward text to. */
+/** The parameters a form constructor declares for `target` and how it
+ *  forwards them — the target factory's own surface. `from` is the kind the
+ *  chain to `target` starts at, which says whether a hop is optional. An enum-of-literals
+ *  target takes `value: <member-id union>` (`enumMemberDiscriminant`):
+ *  there is no enum factory to forward text to. */
 ```
 
 #### body
@@ -9237,7 +9251,7 @@ A compound target whose builder takes leading options declares both forms as `pa
 
 ### `packages/codegen/src/emitters/factories.ts::listBuiltTypeSurface`
 
-The construction surface of a separated list. Its `BuildArgs` / `LooseArgs` are every argument list the list's public call takes, spelled once here by `listRestParamType`; the coercer takes the `LooseArgs` row by name. The forms are the elements alone, and the options bag first when the list has options. An element is the list's own element type, on the loose row also the list's own `Loose` (the list itself or its config, which the coercer unwraps), or, when the list seats a hoisted group (`emittedElementsSeats`), that group's config (`T.<Group>.BuildArgs[0]` / `.LooseArgs[0]`), by name. A kind that forwards to the list unions these rows into its own (`fieldCarryingBuiltTypeSurface`), so an owner's row takes whatever its list's row takes without a second spelling.
+The construction surface of a separated list. Its `BuildArgs` / `LooseArgs` are every argument list the list's public call takes, spelled once here by `listRestParamType`; the coercer takes the `LooseArgs` row by name. The forms are the elements alone, and the options bag first when the list has options. An element is the list's own element type, on the loose row also the list's own loose type (`looseNodeOf`: the list itself or its config, which the coercer unwraps), or, when the list seats a hoisted group (`emittedElementsSeats`), that group's config (`T.<Group>.BuildArgs[0]` / `.LooseArgs[0]`), by name. A kind that forwards to the list unions these rows into its own (`fieldCarryingBuiltTypeSurface`), so an owner's row takes whatever its list's row takes without a second spelling.
 
 ### `packages/codegen/src/emitters/factories.ts::builtTypeSurfaceOf`
 
@@ -12612,11 +12626,11 @@ The options a separated list's factory takes, each with the expression a list ow
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotTargets`
 
-The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, or whose wrapper chain leads to such a kind (`hoistedListKind`). Each is paired with that kind, the wrappers around it, and whether a wrapper above it is optional (`empty`). A chain whose items are already wrapped in a list further up is not a target.
+The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, or whose wrapper chain leads to such a kind (`hoistedListKind`). Each is paired with that kind, the slot that holds it, the wrappers around it, and whether a wrapper above it is optional (`empty`). A chain whose items are already wrapped in a list further up is not a target.
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotHints`
 
-The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, and whether the empty call is allowed. `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the kind's `BuildArgs`, adding `| []` when the empty call is allowed), which gives the slot's setter the kind's builder arguments.
+The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, the slot that holds that kind (`holder`: the slot itself, or the last one on its wrapper chain above the list), and whether the empty call is allowed. `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the arguments `heldArgumentsType` gives for the kind in `holder`, adding `| []` when the empty call is allowed), so the slot's setter takes the kind's builder arguments, narrowed where the slot holds a copy that narrows the list.
 
 ### `packages/codegen/src/emitters/factories.ts::ListViewFacts`
 
@@ -13497,7 +13511,7 @@ The fold positions among a slot's values: for each fold the values reference, th
 
 ### `packages/codegen/src/emitters/types.ts::foldNarrowingsOf`
 
-The narrowing of each kind under a fold: for a slot-bearing kind folded into a slot-bearing display, by accessor, the read type of each of the display's slots where the kind's own slot, read through the display's accessor, differs from the display's (`narrowedSlotsOf`; a slot the kind lacks reads `undefined`). A node of the fold is always read through the display's accessors, so a slot the display reads through a wrapper reads the wrapper's items whichever kind holds it: python's `lambda` and `lambda_within_for_in_clause` hold the same `lambda_parameters`, so neither narrows `parameters`. A kind whose reads all equal the display's has none. The reads count the narrowings themselves (a slot holding a narrowed kind reads its narrowing), so the set is settled to a fixed point: a kind left with no narrowed slot drops out and the rest are read again. It is cached per node map, and a slot type asked for while the set is being settled throws, since that caller must pass the narrowing being settled through. `emitFoldNarrowings` writes a `merge` member's as an internal type named for the kind (`narrowingTypeText`: the fold's `$type` and each narrowed accessor's read); a folded copy's is written inline at each position instead (`foldMemberTypeText`).
+The narrowing of each kind under a fold: for a slot-bearing kind folded into a slot-bearing display, by accessor, the read type of each of the display's slots where the kind's own slot, read through the display's accessor, differs from the display's (`narrowedSlotsOf`; a slot the kind lacks reads `undefined`). A node of the fold is always read through the display's accessors, so a slot the display reads through a wrapper reads the wrapper's items whichever kind holds it: python's `lambda` and `lambda_within_for_in_clause` hold the same `lambda_parameters`, so neither narrows `parameters`. A kind that holds a copy of the wrapper reads the copy's items there (`compiler/model/wrapper-chain.ts::chainHeldBy`), so it narrows the accessor when the copy's items do. A copy that folds whole narrows nothing and is left out. A kind whose reads all equal the display's has none. The reads count the narrowings themselves (a slot holding a narrowed kind reads its narrowing), so the set is settled to a fixed point: a kind left with no narrowed slot drops out and the rest are read again. It is cached per node map, and a slot type asked for while the set is being settled throws, since that caller must pass the narrowing being settled through. `emitFoldNarrowings` writes a `merge` member's as an internal type named for the kind (`narrowingTypeText`: the fold's `$type` and each narrowed accessor's read); a folded copy's is written inline at each position instead (`foldMemberTypeText`).
 
 ### `packages/codegen/src/emitters/types.ts::foldMemberType`
 
@@ -14315,6 +14329,10 @@ An arm is known by its grammar kind, also where a fold shows it. So a slot's hol
 
 A path builds at the root through an arm every holder slot of the path takes. Where each arm is missing from some slot, it builds through the one whose built slots include every other arm's, in two cases: no pick test tells the arms apart, or every other arm is a fixed word, so any other text is that arm's. Rust's `identifier` is the second: its `super`, `crate` and `self` arms stay with their holders. Arms their slots tell apart keep theirs, and the path has no root build. The slots an arm is taken at are counted once each, though a list with a last seat of its own lists its slot twice.
 
+### `packages/codegen/src/emitters/overlays/portable/build.ts::wrapperSeatsDiffering`
+
+The table's check that a built wrapper has one place. Within each arm, the seats of a slot that reach a wrapper kind leave one chain once the wrapper is dropped; and a wrapper that an arm's kind test admits can hold no kind the test refuses, since neither build looks inside a wrapper. A build takes the first seat that holds a node's kind, so where the first fails it would be choosing, and where the second fails it would take a node the arm refuses bare; each failure is `portable-wrapper-seats-differ`, which stops generation.
+
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::emitPortableBuild`
 
 Emits the portable build module source, with the diagnostics it raised.
@@ -14385,7 +14403,7 @@ The type of a list slot: an array of the element type, or, when the slot has a f
 
 ### `packages/codegen/src/emitters/shared.ts::slotListType`
 
-The type expression behind `slotListTypeOf`: the same choice between an array and a tuple with a final value, over elements that are already type expressions. `slotListTypeOf` is its printer for the producers that hold element text.
+The type expression behind `slotListTypeOf`: the same choice between an array and a tuple with a final value, over elements that are already type expressions. A list held to one item (`node-map.ts::slotMaximum`) is a tuple of one, or that or an empty one where it may be empty. `slotListTypeOf` is its printer for the producers that hold element text.
 
 ### `packages/codegen/src/emitters/shared.ts::spelledReadExpr`
 
@@ -14519,17 +14537,25 @@ The name of the type parameter a refusing parameter infers its value as: `A` for
 
 Writes one kind under a fold where a supertype copy includes it (`narrowedTypeText`). The types and factories emitters pass `types.ts::foldMemberTypeText` bound to their kind table, fold narrowings and prefix, so the supertype copy and a slot holding the copy directly write the same narrowing.
 
+### `packages/codegen/src/emitters/shared.ts::LIST_ROW_TYPES`
+
+The `@sittir/types` names a list's argument rows are written with. Every generated module that can hold such a row (the types, the factories and the loose coercers) lists them among its imports, and `pruneUnusedImports` drops the ones a grammar doesn't use.
+
 ### `packages/codegen/src/emitters/shared.ts::itemsTypeOf`
 
 The items type of a list's rest parameter for its minimum item count: `TwoOrMoreArgs<E>` for a list whose rule needs two items, `NonEmptyArgs<E>` for a never-empty list, else `E[]`. The one-array form wraps the same type in `ListItems`.
 
 ### `packages/codegen/src/emitters/shared.ts::slotItemsTypeOf`
 
-The items type of a repeated slot's rest parameter: `itemsTypeOf` by the slot's cardinality, unless the slot has a final seat, whose fixed last position `slotListTypeOf` spells as a tuple. A builder's children and the records setter that rebuilds them through `$set` both type the items here.
+The items type of a repeated slot's rest parameter: `itemsTypeOf` by the slot's cardinality, unless the slot has a final seat, whose fixed last position `slotListTypeOf` spells as a tuple, or is held to one item, a tuple too. A builder's children and the records setter that rebuilds them through `$set` both type the items here.
 
 ### `packages/codegen/src/emitters/shared.ts::listRows`
 
 Spells a list's argument tuples from its item forms, the rest form and the one-array form. It gives each form alone and then each led by the options, or only the options-led forms when the options are required. `listRestParamType` passes it both forms, so a row, the builder's overloads and the setter's arguments all come from one list.
+
+### `packages/codegen/src/emitters/shared.ts::optionsTypeOf`
+
+The name of a kind's options type, `T.<Kind>.Options`. A kind folded into another is built by that kind's builder and has no namespace, so it names that kind's.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isNamelessCopy`
 
@@ -14601,7 +14627,7 @@ Type-checks a probe with tsrs and returns its diagnostics, through `tsrsDiagnost
 
 ### `packages/codegen/src/emitters/factories.ts::hoistedListKind`
 
-The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the one kind among the chain's last slot's kinds that does, and the slot's other kinds are forms seated as they are. It also returns the wrappers around that kind and whether a wrapper slot above the list is optional (`empty`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when two of the last slot's kinds build from items: the items would build either, and no grammar fact picks one, so the slot takes a node.
+The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the one kind among the chain's last slot's kinds that does, and the slot's other kinds are forms seated as they are. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind and whether a wrapper slot above the list is optional (`empty`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when two of the last slot's kinds build from items: the items would build either, and no grammar fact picks one, so the slot takes a node.
 
 ### `packages/codegen/src/emitters/factories.ts::chainItemsAt`
 
@@ -14625,11 +14651,15 @@ Whether any kind of the grammar has a present and an absent shape (`hasShapes`).
 
 ### `packages/codegen/src/emitters/factories.ts::armCrossingClears`
 
-The slots a setter clears when it sets `slot` on a kind that is a required choice of arms: every slot some arm holds that no arm holding `slot` holds. Setting a slot only another arm holds so gives that arm and drops the old arm's slots; a slot every arm holds clears nothing. Empty for a kind without arms and for a slot no arm holds. The built setters (objects and records) and the parsed setters emit it only for a defined value; clearing a slot with `undefined` clears that slot alone. `clearedSlotEntries` writes what each cleared slot becomes.
+The slots a setter clears when it sets `slot` on a kind that is a required choice of arms: every slot some arm holds that no arm holding `slot` holds (`armsAfter`). Setting a slot only another arm holds so gives that arm and drops the old arm's slots; a slot every arm holds clears nothing. Empty for a kind without arms and for a slot no arm holds. `setAcrossArms` clears them only for a value that fills the slot; `clearedSlotEntries` writes what each cleared slot becomes.
+
+### `packages/codegen/src/emitters/factories.ts::setAcrossArms`
+
+The body of a setter on a kind that is a required choice of arms, written from `set`, which gives the rebuild for the slots it is told to clear. A value that fills the slot (`arm-check.ts::fillsSlot`) clears the slots of the other arms (`armCrossingClears`); `undefined` or an empty list clears the slot alone. Where one of the two can leave the node in no arm (`armsLostBy`), that path first runs `refuseLostArm`. On the filling path it first reads the one slot that tells, through `held`, and runs the check only where the node does not fill that slot, so an edit within the arm costs one property read. `held` reads the value the setter already has (the node's config, or a parsed node's data); a record's setter that copies the record has neither and reads the stored slot (`storedSlotRead`). A slot the builder filled by default may be missing there, and the check then finds it on the node. A setter that cannot lose the arm gets no check, and one that also clears nothing is `set`'s rebuild unchanged. The built setters (objects and records) and the parsed setters all take their body from it.
 
 ### `packages/codegen/src/emitters/factories.ts::armRequiredSlot`
 
-Whether a slot's setter takes no `undefined`: clearing the slot from any node an arm admits leaves a node no arm admits (`armsRequireSlot`, over `exclusiveArmsOf`'s arms), so it is a type error. When some node's clearing is admitted, by an arm that needs nothing or one that needs only what remains, the setter keeps the clearing form, and the run-time arm check refuses a clearing that leaves no arm. The setter's input is made non-nullable (the config's optional property would otherwise let `undefined` through) and it loses its zero-argument form.
+Whether a slot's setter takes no `undefined`: clearing the slot from any node an arm admits leaves a node no arm admits (`armsRequireSlot`, over `exclusiveArmsOf`'s arms), so it is a type error. When some node's clearing is admitted, by an arm that needs nothing or one that needs only what remains, the setter keeps the clearing form, and the setter itself refuses a clearing that leaves no arm (`refuseLostArm`). The setter's input is made non-nullable (the config's optional property would otherwise let `undefined` through) and it loses its zero-argument form.
 
 ### `packages/codegen/src/emitters/factories.ts::armClearsOfNode`
 
@@ -14689,7 +14719,7 @@ What a slot holds of each fold it reaches, directly or through the supertypes am
 
 ### `packages/codegen/src/emitters/factories.ts::foldReadsUnder`
 
-The run-time reads of one narrowing record: for each accessor it narrows, the kind ids the grammar kind's own slot admits (its node kinds and, for a slot stored as kind ids, those ids) and whether that slot is required. A fold slot the grammar kind lacks reads as no kinds and not required, so it must be absent. A slot whose kinds cannot all be resolved to ids is left out, unchecked, rather than refusing what it may admit. These are the kinds a slot stores, and the run-time check reads the fold's accessor, so they agree only where the accessor returns the stored node: a narrowed accessor the fold reads through a wrapper (`surface/wrapper-chain.ts::wrapperChainFor`), which returns the wrapper's items, stops generation instead of emitting a check that compares the wrong values. When the grammar kind's slot holds a narrowed fold that the fold's slot of that name does not hold alike (`foldsHeldBy` of each), the read lists it in its fourth element, one `[fold, held]` for each such fold, and the run-time check places each node of a listed fold the read holds through that fold's row (`common/src/verify-structure.ts::placementMisfit`). A copy holding another copy of its source is checked so at every depth, and so is a merge's member: python's merged `lambda` reads `body` with `[[lambda_expression, ['lambda']]]`, since a lambda nested in a plain lambda's body is the plain form, while `lambda_within_for_in_clause` shares its kind id. A fold both slots hold alike needs no element, since the fold's own row places it on every node of the fold.
+The run-time reads of one narrowing record: for each accessor it narrows, the kind ids the grammar kind's own slot admits (its node kinds and, for a slot stored as kind ids, those ids) and whether that slot is required. A fold slot the grammar kind lacks reads as no kinds and not required, so it must be absent. A slot whose kinds cannot all be resolved to ids is left out, unchecked, rather than refusing what it may admit. The run-time check reads the fold's accessor, so the kinds are those of the slot whose values the accessor returns: where the fold reads through a wrapper (`compiler/model/wrapper-chain.ts::wrapperChainFor`), the last slot of that chain as the grammar kind's slot holds it (`readThroughSlots`), required only when every slot on the way is. A list held to fewer items than the fold's (`node-map.ts::slotMaximum`) gives the most it holds in the read's fifth element. When the grammar kind's slot holds a narrowed fold that the fold's slot of that name does not hold alike (`foldsHeldBy` of each), the read lists it in its fourth element, one `[fold, held]` for each such fold, and the run-time check places each node of a listed fold the read holds through that fold's row (`common/src/verify-structure.ts::placementMisfit`). A copy holding another copy of its source is checked so at every depth, and so is a merge's member: python's merged `lambda` reads `body` with `[[lambda_expression, ['lambda']]]`, since a lambda nested in a plain lambda's body is the plain form, while `lambda_within_for_in_clause` shares its kind id. A fold both slots hold alike needs no element, since the fold's own row places it on every node of the fold.
 
 ### `packages/codegen/src/emitters/factories.ts::AdmittedSlot`
 
@@ -14701,7 +14731,7 @@ The `AdmittedSlot` of one model slot: its property name and its storage key.
 
 ### `packages/codegen/src/emitters/factories.ts::narrowingNameOf`
 
-The name a fold member goes by in the structure table, as the holder's `folds` entry lists it and the fold's `narrowings` row keys it, and as the run-time refusal prints it (`common/src/verify-structure.ts::placementMisfit`). A `merge` member is its grammar kind's name. A copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`) has no name the user ever meets, so it is named by what it holds, from the same reads the row records (`foldReadsUnder`): `a pointer_type whose type is identifier / generic_type / qualified_type`, kinds in id order, `or absent` after an optional read. A read that holds narrowed folds names each one's kind by the narrowings of it the read holds, in parentheses (`a pair whose left is word / (a pair whose left is word)`), so two copies that differ only in what they hold nested are not given one name. A kind id with no kind entry throws, since the read could not be named.
+The name a fold member goes by in the structure table, as the holder's `folds` entry lists it and the fold's `narrowings` row keys it, and as the run-time refusal prints it (`common/src/verify-structure.ts::placementMisfit`). A `merge` member is its grammar kind's name. A copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`) has no name the user ever meets, so it is named by what it holds, from the same reads the row records (`foldReadsUnder`): `a pointer_type whose type is identifier / generic_type / qualified_type`, kinds in id order, `one` before them where the read is a list held to one item, `or absent` after an optional read. A read that holds narrowed folds names each one's kind by the narrowings of it the read holds, in parentheses (`a pair whose left is word / (a pair whose left is word)`), so two copies that differ only in what they hold nested are not given one name. A kind id with no kind entry throws, since the read could not be named.
 
 ### `packages/codegen/src/emitters/factories.ts::checkedSlotInput`
 
@@ -14786,6 +14816,38 @@ The slot a kind's builder fills with its items and the option keys the builder t
 ### `packages/codegen/src/emitters/factories.ts::leadingOptionsSet`
 
 A setter body that takes the options a builder takes before its items. When the arguments lead with an options object for `keys` (a plain object, neither an array nor a node, every key one of `keys`), the items after it are set and the options applied over the result with `withOptions`, so an option not given keeps the list's own; otherwise the items are set as given. `set` renders the body for an items expression and `param` names the rest parameter. With no keys it is `set` of all the arguments. The test is written inline, by the function that writes a builder's own (`leadingOptionsSplit`), so a setter and its builder split the same arguments alike with no call.
+
+### `packages/codegen/src/emitters/factories.ts::heldArgumentsType`
+
+The arguments a builder or a setter takes for the kind a slot holds, on the strict (`BuildArgs`) or the loose (`LooseArgs`) row. Where the slot holds the whole kind, that is the kind's own row by name (`T.<Kind>.BuildArgs`). Where it holds only copies that narrow the kind, it is the row each copy's own surface gives (`builtTypeSurfaceOf`), joined: a list held to one item takes one item, and a list held with fewer kinds takes those kinds. A copy has no namespace of its own, so its row is written out.
+
+Every place that offers a held kind's arguments reads this one: a list setter (`slotHintMembers`), the strict and loose rows of a builder that takes its list's items (`fieldCarryingBuiltTypeSurface`), a forwarded row with no constructor surface (`forwardedConstruction`), and the coercer's spread overload.
+
+### `packages/codegen/src/emitters/factories.ts::heldArgumentsText`
+
+`heldArgumentsType` printed, for the rows and signatures that are written as text.
+
+### `packages/codegen/src/emitters/factories.ts::heldNodeCast`
+
+The cast a coercer puts on a node it built with the kind's own coercer before handing it to the strict builder, where the slot holds only copies that narrow the kind. The coercer's result is typed as the whole kind and the strict builder takes only the narrowed one; the coercer's declared arguments are what keep the value inside it. Empty where the slot holds the whole kind.
+
+### `packages/codegen/src/emitters/factories.ts::kindsHeldAs`
+
+The nodes whose arguments stand for a kind in one slot: the copies the slot holds, where it holds nothing but copies that narrow the kind (`foldPositionsOf`), and otherwise the kind itself.
+
+The builder that runs is always the kind's own, so a copy stands in only where that builder takes items or forwards its arguments, and only where the copy's builder would have the same shape (`classifyFactoryShape`). A copy left with a single kind in its one slot would forward to that kind on its own; the kind's builder does not, so such a slot takes the kind's arguments. Those admit more than the slot holds, and the structure check refuses the rest at run time.
+
+### `packages/codegen/src/emitters/factories.ts::constructorKindsOf`
+
+The nodes at the end of a forwarding chain, whose constructors give the arguments: `constructorTargetKind` with each step taken through what the slot holds (`kindsHeldAs`), so a copy further down the chain keeps its narrowing.
+
+### `packages/codegen/src/emitters/factories.ts::looseNodeOf`
+
+The loose type of a node passed whole: the kind's `T.<Kind>.Loose`, or for a kind folded into another, which has no namespace, the loose form of its narrowed type (`foldMemberTypeText`).
+
+### `packages/codegen/src/emitters/factories.ts::forwardedKindsOf`
+
+The nodes a forwarding builder hands its arguments to: its `forwardedTargetKind` as its one slot holds it (`kindsHeldAs`). Empty when it forwards nothing.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

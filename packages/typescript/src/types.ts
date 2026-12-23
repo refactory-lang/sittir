@@ -35,8 +35,8 @@ import type {
 	BoundOf,
 	ParsedOf,
 	Admit,
-	ListOptions,
 	ListItems,
+	ListOptions,
 	NonEmptyArgs,
 	SupertypeSurface,
 	WithNode,
@@ -201,7 +201,6 @@ export type LeafStringMap = {
 	[TSKindId.Pipe]: '|';
 	[TSKindId.Amp]: '&';
 	[TSKindId.Comma]: ',';
-	[TSKindId.GlobalKeyword]: 'global';
 	[TSKindId.AmpAmp]: '&&';
 	[TSKindId.PipePipe]: '||';
 	[TSKindId.GtGt]: '>>';
@@ -218,6 +217,7 @@ export type LeafStringMap = {
 	[TSKindId.GtEq]: '>=';
 	[TSKindId.QmarkQmark]: '??';
 	[TSKindId.InstanceofKeyword]: 'instanceof';
+	[TSKindId.GlobalKeyword]: 'global';
 	[TSKindId.FromKeyword]: 'from';
 	[TSKindId.ExportKeyword]: 'export';
 	[TSKindId.Dquote]: '"';
@@ -380,36 +380,36 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[133, 'abstract_keyword'],
 	[134, 'accessor_keyword'],
 	[135, 'of_keyword'],
-	[136, 'global_keyword'],
-	[137, 'comment_line'],
-	[138, 'comment_block'],
-	[139, 'number_hex'],
-	[140, 'number_float_point'],
-	[141, 'number_float_leading_point'],
-	[142, 'number_float_scientific'],
-	[143, 'number_legacy_octal'],
-	[144, 'number_decimal'],
-	[145, 'number_binary'],
-	[146, 'number_octal'],
-	[147, 'number_bigint_hex'],
-	[148, 'number_bigint_binary'],
-	[149, 'number_bigint_octal'],
-	[150, 'number_bigint_decimal'],
-	[151, 'amp_amp'],
-	[152, 'pipe_pipe'],
-	[153, 'gt_gt'],
-	[154, 'gt_gt_gt'],
-	[155, 'lt_lt'],
-	[156, 'caret'],
-	[157, 'percent'],
-	[158, 'star_star'],
-	[159, 'lt_eq'],
-	[160, 'eq_eq'],
-	[161, 'eq_eq_eq'],
-	[162, 'bang_eq'],
-	[163, 'bang_eq_eq'],
-	[164, 'gt_eq'],
-	[165, 'qmark_qmark'],
+	[136, 'comment_line'],
+	[137, 'comment_block'],
+	[138, 'number_hex'],
+	[139, 'number_float_point'],
+	[140, 'number_float_leading_point'],
+	[141, 'number_float_scientific'],
+	[142, 'number_legacy_octal'],
+	[143, 'number_decimal'],
+	[144, 'number_binary'],
+	[145, 'number_octal'],
+	[146, 'number_bigint_hex'],
+	[147, 'number_bigint_binary'],
+	[148, 'number_bigint_octal'],
+	[149, 'number_bigint_decimal'],
+	[150, 'amp_amp'],
+	[151, 'pipe_pipe'],
+	[152, 'gt_gt'],
+	[153, 'gt_gt_gt'],
+	[154, 'lt_lt'],
+	[155, 'caret'],
+	[156, 'percent'],
+	[157, 'star_star'],
+	[158, 'lt_eq'],
+	[159, 'eq_eq'],
+	[160, 'eq_eq_eq'],
+	[161, 'bang_eq'],
+	[162, 'bang_eq_eq'],
+	[163, 'gt_eq'],
+	[164, 'qmark_qmark'],
+	[165, 'global_keyword'],
 	[166, 'dquote'],
 	[167, 'dquote2'],
 	[168, 'squote'],
@@ -645,20 +645,20 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[397, '_get_accessor_signature'],
 	[398, '_set_accessor_signature'],
 	[399, '_for_initializer'],
-	[400, 'ambient_declaration_global'],
-	[401, 'ambient_declaration_module'],
-	[402, 'for_declaration'],
-	[403, 'for_binding'],
-	[404, 'object_type_content'],
-	[405, 'literal_type_negative_number'],
-	[406, 'number_bigint'],
-	[407, 'binary_expression_in'],
-	[408, 'binary_expression_default'],
-	[409, 'default_case_label'],
-	[410, 'empty_member'],
-	[411, 'class_body_member_method'],
-	[412, 'class_body_member_method_sig'],
-	[413, 'class_body_member_declaration'],
+	[400, 'for_declaration'],
+	[401, 'for_binding'],
+	[402, 'object_type_content'],
+	[403, 'literal_type_negative_number'],
+	[404, 'number_bigint'],
+	[405, 'binary_expression_in'],
+	[406, 'binary_expression_default'],
+	[407, 'default_case_label'],
+	[408, 'empty_member'],
+	[409, 'class_body_member_method'],
+	[410, 'class_body_member_method_sig'],
+	[411, 'class_body_member_declaration'],
+	[412, 'ambient_declaration_global'],
+	[413, 'ambient_declaration_module'],
 	[414, 'index_signature_colon'],
 	[415, 'index_signature_mapped_type_clause'],
 	[416, 'import_statement_clause_from'],
@@ -892,36 +892,36 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[133, 'abstract'],
 	[134, 'accessor'],
 	[135, 'of'],
-	[136, 'global'],
-	[137, 'comment_line'],
-	[138, 'comment_block'],
-	[139, 'number_hex'],
-	[140, 'number_float_point'],
-	[141, 'number_float_leading_point'],
-	[142, 'number_float_scientific'],
-	[143, 'number_legacy_octal'],
-	[144, 'number_decimal'],
-	[145, 'number_binary'],
-	[146, 'number_octal'],
-	[147, 'number_bigint_hex'],
-	[148, 'number_bigint_binary'],
-	[149, 'number_bigint_octal'],
-	[150, 'number_bigint_decimal'],
-	[151, '&&'],
-	[152, '||'],
-	[153, '>>'],
-	[154, '>>>'],
-	[155, '<<'],
-	[156, '^'],
-	[157, '%'],
-	[158, '**'],
-	[159, '<='],
-	[160, '=='],
-	[161, '==='],
-	[162, '!='],
-	[163, '!=='],
-	[164, '>='],
-	[165, '??'],
+	[136, 'comment_line'],
+	[137, 'comment_block'],
+	[138, 'number_hex'],
+	[139, 'number_float_point'],
+	[140, 'number_float_leading_point'],
+	[141, 'number_float_scientific'],
+	[142, 'number_legacy_octal'],
+	[143, 'number_decimal'],
+	[144, 'number_binary'],
+	[145, 'number_octal'],
+	[146, 'number_bigint_hex'],
+	[147, 'number_bigint_binary'],
+	[148, 'number_bigint_octal'],
+	[149, 'number_bigint_decimal'],
+	[150, '&&'],
+	[151, '||'],
+	[152, '>>'],
+	[153, '>>>'],
+	[154, '<<'],
+	[155, '^'],
+	[156, '%'],
+	[157, '**'],
+	[158, '<='],
+	[159, '=='],
+	[160, '==='],
+	[161, '!='],
+	[162, '!=='],
+	[163, '>='],
+	[164, '??'],
+	[165, 'global'],
 	[166, '"'],
 	[167, '"'],
 	[168, "'"],
@@ -1157,20 +1157,20 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[397, '_get_accessor_signature'],
 	[398, '_set_accessor_signature'],
 	[399, '_for_initializer'],
-	[400, 'ambient_declaration_global'],
-	[401, 'ambient_declaration_module'],
-	[402, 'for_declaration'],
-	[403, 'for_binding'],
-	[404, 'object_type_content'],
-	[405, 'literal_type_negative_number'],
-	[406, 'number_bigint'],
-	[407, 'binary_expression_in'],
-	[408, 'binary_expression_default'],
-	[409, 'default_case_label'],
-	[410, 'empty_member'],
-	[411, 'class_body_member_method'],
-	[412, 'class_body_member_method_sig'],
-	[413, 'class_body_member_declaration'],
+	[400, 'for_declaration'],
+	[401, 'for_binding'],
+	[402, 'object_type_content'],
+	[403, 'literal_type_negative_number'],
+	[404, 'number_bigint'],
+	[405, 'binary_expression_in'],
+	[406, 'binary_expression_default'],
+	[407, 'default_case_label'],
+	[408, 'empty_member'],
+	[409, 'class_body_member_method'],
+	[410, 'class_body_member_method_sig'],
+	[411, 'class_body_member_declaration'],
+	[412, 'ambient_declaration_global'],
+	[413, 'ambient_declaration_module'],
 	[414, 'index_signature_colon'],
 	[415, 'index_signature_mapped_type_clause'],
 	[416, 'import_statement_clause_from'],
@@ -1546,8 +1546,6 @@ export function kindIdFromName(kindName: string): TSKindId | 454 {
 			return TSKindId.AccessorKeyword;
 		case 'of_keyword':
 			return TSKindId.OfKeyword;
-		case 'global_keyword':
-			return TSKindId.GlobalKeyword;
 		case 'comment_line':
 			return TSKindId.CommentLine;
 		case 'comment_block':
@@ -1606,6 +1604,8 @@ export function kindIdFromName(kindName: string): TSKindId | 454 {
 			return TSKindId.GtEq;
 		case 'qmark_qmark':
 			return TSKindId.QmarkQmark;
+		case 'global_keyword':
+			return TSKindId.GlobalKeyword;
 		case 'dquote':
 			return TSKindId.Dquote;
 		case 'dquote2':
@@ -2074,10 +2074,6 @@ export function kindIdFromName(kindName: string): TSKindId | 454 {
 			return TSKindId._SetAccessorSignature;
 		case '_for_initializer':
 			return TSKindId.ForInitializer;
-		case 'ambient_declaration_global':
-			return TSKindId.AmbientDeclarationGlobal;
-		case 'ambient_declaration_module':
-			return TSKindId.AmbientDeclarationModule;
 		case 'for_declaration':
 			return TSKindId.ForDeclaration;
 		case 'for_binding':
@@ -2102,6 +2098,10 @@ export function kindIdFromName(kindName: string): TSKindId | 454 {
 			return TSKindId.ClassBodyMemberMethodSig;
 		case 'class_body_member_declaration':
 			return TSKindId.ClassBodyMemberDeclaration;
+		case 'ambient_declaration_global':
+			return TSKindId.AmbientDeclarationGlobal;
+		case 'ambient_declaration_module':
+			return TSKindId.AmbientDeclarationModule;
 		case 'index_signature_colon':
 			return TSKindId.IndexSignatureColon;
 		case 'index_signature_mapped_type_clause':
@@ -2510,8 +2510,6 @@ export function kindIdFromName(kindName: string): TSKindId | 454 {
 			return TSKindId.AccessorKeyword;
 		case 'of':
 			return TSKindId.OfKeyword;
-		case 'global':
-			return TSKindId.GlobalKeyword;
 		case '&&':
 			return TSKindId.AmpAmp;
 		case '||':
@@ -2542,6 +2540,8 @@ export function kindIdFromName(kindName: string): TSKindId | 454 {
 			return TSKindId.GtEq;
 		case '??':
 			return TSKindId.QmarkQmark;
+		case 'global':
+			return TSKindId.GlobalKeyword;
 		case '"':
 			return TSKindId.Dquote;
 		case "'":
@@ -9338,84 +9338,6 @@ export interface GetAccessorSignature {
 	readonly type: () => TypeAnnotation | AssertsAnnotation | TypePredicateAnnotation | undefined;
 }
 
-export interface AmbientDeclarationGlobal {
-	readonly $type: TSKindId.AmbientDeclarationGlobal;
-	readonly _body: StatementBlock;
-	readonly __slotNames__?: {
-		readonly _body: 'body';
-	};
-	readonly __looseHints__?: {
-		readonly body: readonly Statement[];
-	};
-	readonly __slotHints__?: {
-		readonly body: SlotHint<T.StatementBlock>;
-		readonly $listSlots: {
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
-		};
-	};
-	readonly body: () => StatementBlock;
-}
-
-export interface AmbientDeclarationModule {
-	readonly $type: TSKindId.AmbientDeclarationModule;
-	readonly _name: Identifier;
-	readonly _type: Type;
-	readonly _terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | 0;
-	readonly __slotNames__?: {
-		readonly _name: 'name';
-		readonly _type: 'type';
-		readonly _terminator: 'terminator';
-	};
-	readonly __inputHints__?: {
-		readonly type:
-			| KindEnum<
-					| 'any'
-					| 'number'
-					| 'boolean'
-					| 'string'
-					| 'symbol'
-					| 'unique symbol'
-					| 'void'
-					| 'unknown'
-					| 'never'
-					| 'object'
-					| 'this'
-					| '*'
-					| 'const',
-					| TSKindId.AnyKeyword
-					| TSKindId.NumberKeyword
-					| TSKindId.BooleanKeyword
-					| TSKindId.StringKeyword
-					| TSKindId.SymbolKeyword
-					| TSKindId.Unique
-					| TSKindId.VoidKeyword
-					| TSKindId.UnknownKeyword
-					| TSKindId.NeverKeyword
-					| TSKindId.ObjectKeyword
-					| TSKindId.ThisKeyword
-					| TSKindId.Star
-					| TSKindId.ConstKeyword
-			  >
-			| Type;
-		readonly terminator?: KindEnum<'\n' | ';', TSKindId.AutomaticSemicolon | TSKindId.Semi>;
-	};
-	readonly __refusedWords__?: {
-		readonly name: _W0;
-		readonly type: _W0;
-	};
-	readonly __shadowedTexts__?: {
-		readonly type: _W2;
-	};
-	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier>;
-		readonly type: SlotHint<NonNullable<T.AmbientDeclarationModule.Config>['type']>;
-		readonly terminator: SlotHint<NonNullable<T.AmbientDeclarationModule.Options>['terminator'], true>;
-	};
-	readonly name: () => Identifier;
-	readonly type: () => Type;
-	readonly terminator: () => NonNullable<T.AmbientDeclarationModule.Options>['terminator'] | undefined;
-}
-
 export interface ForBinding {
 	readonly $type: TSKindId.ForBinding;
 	readonly _name: Identifier | ObjectPattern | ArrayPattern;
@@ -9974,6 +9896,84 @@ export interface ClassBodyMemberDeclaration {
 	};
 	readonly member: () => AbstractMethodSignature | IndexSignature | MethodSignature | PublicFieldDefinition;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.Comma;
+}
+
+export interface AmbientDeclarationGlobal {
+	readonly $type: TSKindId.AmbientDeclarationGlobal;
+	readonly _body: StatementBlock;
+	readonly __slotNames__?: {
+		readonly _body: 'body';
+	};
+	readonly __looseHints__?: {
+		readonly body: readonly Statement[];
+	};
+	readonly __slotHints__?: {
+		readonly body: SlotHint<T.StatementBlock>;
+		readonly $listSlots: {
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+		};
+	};
+	readonly body: () => StatementBlock;
+}
+
+export interface AmbientDeclarationModule {
+	readonly $type: TSKindId.AmbientDeclarationModule;
+	readonly _name: Identifier;
+	readonly _type: Type;
+	readonly _terminator: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	readonly __slotNames__?: {
+		readonly _name: 'name';
+		readonly _type: 'type';
+		readonly _terminator: 'terminator';
+	};
+	readonly __inputHints__?: {
+		readonly type:
+			| KindEnum<
+					| 'any'
+					| 'number'
+					| 'boolean'
+					| 'string'
+					| 'symbol'
+					| 'unique symbol'
+					| 'void'
+					| 'unknown'
+					| 'never'
+					| 'object'
+					| 'this'
+					| '*'
+					| 'const',
+					| TSKindId.AnyKeyword
+					| TSKindId.NumberKeyword
+					| TSKindId.BooleanKeyword
+					| TSKindId.StringKeyword
+					| TSKindId.SymbolKeyword
+					| TSKindId.Unique
+					| TSKindId.VoidKeyword
+					| TSKindId.UnknownKeyword
+					| TSKindId.NeverKeyword
+					| TSKindId.ObjectKeyword
+					| TSKindId.ThisKeyword
+					| TSKindId.Star
+					| TSKindId.ConstKeyword
+			  >
+			| Type;
+		readonly terminator: KindEnum<'\n' | ';', TSKindId.AutomaticSemicolon | TSKindId.Semi>;
+	};
+	readonly __refusedWords__?: {
+		readonly name: _W0;
+		readonly type: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
+	readonly __slotHints__?: {
+		readonly name: SlotHint<T.Identifier>;
+		readonly type: SlotHint<NonNullable<T.AmbientDeclarationModule.Config>['type']>;
+		readonly terminator: SlotHint<NonNullable<T.AmbientDeclarationModule.Options>['terminator']>;
+	};
+	readonly name: () => Identifier;
+	readonly type: () => Type;
+	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
 }
 
 export interface IndexSignatureColon {
@@ -12923,8 +12923,6 @@ export interface OptionsHintMap {
 	importClauseGroup: ImportClauseGroup.Hints;
 	catchClauseGroup: CatchClauseGroup.Hints;
 	getAccessorSignature: GetAccessorSignature.Hints;
-	ambientDeclarationGlobal: AmbientDeclarationGlobal.Hints;
-	ambientDeclarationModule: AmbientDeclarationModule.Hints;
 	objectTypeContent: ObjectTypeContent.Hints;
 	literalTypeNegativeNumber: LiteralTypeNegativeNumber.Hints;
 	binaryExpressionIn: BinaryExpressionIn.Hints;
@@ -12932,6 +12930,8 @@ export interface OptionsHintMap {
 	classBodyMemberMethod: ClassBodyMemberMethod.Hints;
 	classBodyMemberMethodSig: ClassBodyMemberMethodSig.Hints;
 	classBodyMemberDeclaration: ClassBodyMemberDeclaration.Hints;
+	ambientDeclarationGlobal: AmbientDeclarationGlobal.Hints;
+	ambientDeclarationModule: AmbientDeclarationModule.Hints;
 	indexSignatureColon: IndexSignatureColon.Hints;
 	indexSignatureMappedTypeClause: IndexSignatureMappedTypeClause.Hints;
 	importStatementClauseFrom: ImportStatementClauseFrom.Hints;
@@ -16567,42 +16567,6 @@ export namespace GetAccessorSignature {
 	}
 }
 
-export namespace AmbientDeclarationGlobal {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly globalKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-		};
-	}
-}
-
-export namespace AmbientDeclarationModule {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly colon?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-			readonly dot?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-			readonly moduleKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-			readonly semi?: {
-				readonly before?: LayoutKindId;
-			};
-			readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | null;
-		};
-	}
-}
-
 export namespace ObjectTypeContent {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -16747,6 +16711,42 @@ export namespace ClassBodyMemberDeclaration {
 				readonly before?: LayoutKindId;
 			};
 			readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.Comma;
+		};
+	}
+}
+
+export namespace AmbientDeclarationGlobal {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly globalKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+		};
+	}
+}
+
+export namespace AmbientDeclarationModule {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly colon?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly moduleKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 		};
 	}
 }
@@ -20240,36 +20240,6 @@ export interface GetAccessorSignatureNs extends NodeNs<
 	readonly LooseArgs: GetAccessorSignature.LooseArgs;
 }
 
-export interface AmbientDeclarationGlobalNs extends NodeNs<
-	AmbientDeclarationGlobal,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	AmbientDeclarationGlobal.Bound,
-	'body',
-	TSKindId.AmbientDeclarationGlobal,
-	AmbientDeclarationGlobal.Parsed,
-	never
-> {
-	readonly BuildArgs: AmbientDeclarationGlobal.BuildArgs;
-	readonly LooseArgs: AmbientDeclarationGlobal.LooseArgs;
-}
-
-export interface AmbientDeclarationModuleNs extends NodeNs<
-	AmbientDeclarationModule,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	AmbientDeclarationModule.Bound,
-	never,
-	TSKindId.AmbientDeclarationModule,
-	AmbientDeclarationModule.Parsed,
-	never
-> {
-	readonly BuildArgs: AmbientDeclarationModule.BuildArgs;
-	readonly LooseArgs: AmbientDeclarationModule.LooseArgs;
-}
-
 export interface ForBindingNs extends NodeNs<
 	ForBinding,
 	LeafScalarMap,
@@ -20591,6 +20561,36 @@ export interface ClassBodyMemberDeclarationNs extends NodeNs<
 > {
 	readonly BuildArgs: ClassBodyMemberDeclaration.BuildArgs;
 	readonly LooseArgs: ClassBodyMemberDeclaration.LooseArgs;
+}
+
+export interface AmbientDeclarationGlobalNs extends NodeNs<
+	AmbientDeclarationGlobal,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	AmbientDeclarationGlobal.Bound,
+	'body',
+	TSKindId.AmbientDeclarationGlobal,
+	AmbientDeclarationGlobal.Parsed,
+	never
+> {
+	readonly BuildArgs: AmbientDeclarationGlobal.BuildArgs;
+	readonly LooseArgs: AmbientDeclarationGlobal.LooseArgs;
+}
+
+export interface AmbientDeclarationModuleNs extends NodeNs<
+	AmbientDeclarationModule,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	AmbientDeclarationModule.Bound,
+	never,
+	TSKindId.AmbientDeclarationModule,
+	AmbientDeclarationModule.Parsed,
+	never
+> {
+	readonly BuildArgs: AmbientDeclarationModule.BuildArgs;
+	readonly LooseArgs: AmbientDeclarationModule.LooseArgs;
 }
 
 export interface IndexSignatureColonNs extends NodeNs<
@@ -21686,8 +21686,6 @@ export interface NamespaceMap {
 	[TSKindId.ImportClauseGroup]: ImportClauseGroupNs;
 	[TSKindId.CatchClauseGroup]: CatchClauseGroupNs;
 	[TSKindId.GetAccessorSignature]: GetAccessorSignatureNs;
-	[TSKindId.AmbientDeclarationGlobal]: AmbientDeclarationGlobalNs;
-	[TSKindId.AmbientDeclarationModule]: AmbientDeclarationModuleNs;
 	[TSKindId.ForBinding]: ForBindingNs;
 	[TSKindId.ObjectTypeContent]: ObjectTypeContentNs;
 	[TSKindId.CommentLine]: CommentLineNs;
@@ -21709,6 +21707,8 @@ export interface NamespaceMap {
 	[TSKindId.ClassBodyMemberMethod]: ClassBodyMemberMethodNs;
 	[TSKindId.ClassBodyMemberMethodSig]: ClassBodyMemberMethodSigNs;
 	[TSKindId.ClassBodyMemberDeclaration]: ClassBodyMemberDeclarationNs;
+	[TSKindId.AmbientDeclarationGlobal]: AmbientDeclarationGlobalNs;
+	[TSKindId.AmbientDeclarationModule]: AmbientDeclarationModuleNs;
 	[TSKindId.IndexSignatureColon]: IndexSignatureColonNs;
 	[TSKindId.IndexSignatureMappedTypeClause]: IndexSignatureMappedTypeClauseNs;
 	[TSKindId.ImportStatementClauseFrom]: ImportStatementClauseFromNs;
@@ -21964,8 +21964,6 @@ export interface BoundByKindId {
 	[TSKindId.ImportClauseGroup]: ImportClauseGroup.Bound;
 	[TSKindId.CatchClauseGroup]: CatchClauseGroup.Bound;
 	[TSKindId.GetAccessorSignature]: GetAccessorSignature.Bound;
-	[TSKindId.AmbientDeclarationGlobal]: AmbientDeclarationGlobal.Bound;
-	[TSKindId.AmbientDeclarationModule]: AmbientDeclarationModule.Bound;
 	[TSKindId.ForBinding]: ForBinding.Bound;
 	[TSKindId.ObjectTypeContent]: ObjectTypeContent.Bound;
 	[TSKindId.CommentLine]: CommentLine.Bound;
@@ -21987,6 +21985,8 @@ export interface BoundByKindId {
 	[TSKindId.ClassBodyMemberMethod]: ClassBodyMemberMethod.Bound;
 	[TSKindId.ClassBodyMemberMethodSig]: ClassBodyMemberMethodSig.Bound;
 	[TSKindId.ClassBodyMemberDeclaration]: ClassBodyMemberDeclaration.Bound;
+	[TSKindId.AmbientDeclarationGlobal]: AmbientDeclarationGlobal.Bound;
+	[TSKindId.AmbientDeclarationModule]: AmbientDeclarationModule.Bound;
 	[TSKindId.IndexSignatureColon]: IndexSignatureColon.Bound;
 	[TSKindId.IndexSignatureMappedTypeClause]: IndexSignatureMappedTypeClause.Bound;
 	[TSKindId.ImportStatementClauseFrom]: ImportStatementClauseFrom.Bound;
@@ -22213,8 +22213,6 @@ export interface ParsedByKindId {
 	[TSKindId.ImportClauseGroup]: ImportClauseGroup.Parsed;
 	[TSKindId.CatchClauseGroup]: CatchClauseGroup.Parsed;
 	[TSKindId.GetAccessorSignature]: GetAccessorSignature.Parsed;
-	[TSKindId.AmbientDeclarationGlobal]: AmbientDeclarationGlobal.Parsed;
-	[TSKindId.AmbientDeclarationModule]: AmbientDeclarationModule.Parsed;
 	[TSKindId.ForBinding]: ForBinding.Parsed;
 	[TSKindId.ObjectTypeContent]: ObjectTypeContent.Parsed;
 	[TSKindId.CommentLine]: CommentLine.Parsed;
@@ -22236,6 +22234,8 @@ export interface ParsedByKindId {
 	[TSKindId.ClassBodyMemberMethod]: ClassBodyMemberMethod.Parsed;
 	[TSKindId.ClassBodyMemberMethodSig]: ClassBodyMemberMethodSig.Parsed;
 	[TSKindId.ClassBodyMemberDeclaration]: ClassBodyMemberDeclaration.Parsed;
+	[TSKindId.AmbientDeclarationGlobal]: AmbientDeclarationGlobal.Parsed;
+	[TSKindId.AmbientDeclarationModule]: AmbientDeclarationModule.Parsed;
 	[TSKindId.IndexSignatureColon]: IndexSignatureColon.Parsed;
 	[TSKindId.IndexSignatureMappedTypeClause]: IndexSignatureMappedTypeClause.Parsed;
 	[TSKindId.ImportStatementClauseFrom]: ImportStatementClauseFrom.Parsed;
@@ -22449,7 +22449,6 @@ export type FixedTextKindId =
 	| TSKindId.Pipe
 	| TSKindId.Amp
 	| TSKindId.Comma
-	| TSKindId.GlobalKeyword
 	| TSKindId.AmpAmp
 	| TSKindId.PipePipe
 	| TSKindId.GtGt
@@ -22466,6 +22465,7 @@ export type FixedTextKindId =
 	| TSKindId.GtEq
 	| TSKindId.QmarkQmark
 	| TSKindId.InstanceofKeyword
+	| TSKindId.GlobalKeyword
 	| TSKindId.FromKeyword
 	| TSKindId.ExportKeyword
 	| TSKindId.Dquote
@@ -22638,8 +22638,6 @@ export interface TypeKeyOf {
 	[TSKindId.ImportClauseGroup]: 'importClauseGroup';
 	[TSKindId.CatchClauseGroup]: 'catchClauseGroup';
 	[TSKindId.GetAccessorSignature]: 'getAccessorSignature';
-	[TSKindId.AmbientDeclarationGlobal]: 'ambientDeclarationGlobal';
-	[TSKindId.AmbientDeclarationModule]: 'ambientDeclarationModule';
 	[TSKindId.ForBinding]: 'forBinding';
 	[TSKindId.ObjectTypeContent]: 'objectTypeContent';
 	[TSKindId.CommentLine]: 'commentLine';
@@ -22661,6 +22659,8 @@ export interface TypeKeyOf {
 	[TSKindId.ClassBodyMemberMethod]: 'classBodyMemberMethod';
 	[TSKindId.ClassBodyMemberMethodSig]: 'classBodyMemberMethodSig';
 	[TSKindId.ClassBodyMemberDeclaration]: 'classBodyMemberDeclaration';
+	[TSKindId.AmbientDeclarationGlobal]: 'ambientDeclarationGlobal';
+	[TSKindId.AmbientDeclarationModule]: 'ambientDeclarationModule';
 	[TSKindId.IndexSignatureColon]: 'indexSignatureColon';
 	[TSKindId.IndexSignatureMappedTypeClause]: 'indexSignatureMappedTypeClause';
 	[TSKindId.ImportStatementClauseFrom]: 'importStatementClauseFrom';
@@ -27742,64 +27742,6 @@ export namespace GetAccessorSignature {
 	export type Kind = TSKindId.GetAccessorSignature;
 }
 
-export namespace AmbientDeclarationGlobal {
-	export type Config = ConfigFor<TSKindId.AmbientDeclarationGlobal>;
-	export interface Bound extends BoundOf<T.AmbientDeclarationGlobal, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.AmbientDeclarationGlobal['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.AmbientDeclarationGlobal, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.AmbientDeclarationGlobal['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.AmbientDeclarationGlobal['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.AmbientDeclarationGlobal>;
-	export type LooseConfig = LooseConfigFor<TSKindId.AmbientDeclarationGlobal>;
-	export type BuildArgs = [value?: Admit<T.StatementBlock>] | T.StatementBlock.BuildArgs;
-	export type LooseArgs = [value?: T.AmbientDeclarationGlobal.Loose] | T.StatementBlock.LooseArgs;
-	export type Kind = TSKindId.AmbientDeclarationGlobal;
-}
-
-export namespace AmbientDeclarationModule {
-	export type Config = OmitEach<ConfigFor<TSKindId.AmbientDeclarationModule>, 'terminator'>;
-	export type Options = {
-		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | null;
-	};
-	export interface Bound extends BoundOf<T.AmbientDeclarationModule, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.AmbientDeclarationModule['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.AmbientDeclarationModule, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.AmbientDeclarationModule['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.AmbientDeclarationModule['$type']>;
-	}
-	export type Loose = OmitEach<LooseFor<TSKindId.AmbientDeclarationModule>, 'terminator'> | LooseConfig;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.AmbientDeclarationModule>, 'terminator'> & Options;
-	export type BuildArgs = [
-		config: OmitRegistered<ConfigOf<T.AmbientDeclarationModule>, 'terminator'>,
-		options?: T.AmbientDeclarationModule.Options
-	];
-	export type LooseArgs = [config: T.AmbientDeclarationModule.Loose, options?: T.AmbientDeclarationModule.Options];
-	export type Kind = TSKindId.AmbientDeclarationModule;
-}
-
 export namespace ForBinding {
 	export type Config = ConfigFor<TSKindId.ForBinding>;
 	export interface Bound extends BoundOf<T.ForBinding, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28798,6 +28740,64 @@ export namespace ClassBodyMemberDeclaration {
 	];
 	export type LooseArgs = [value: T.ClassBodyMemberDeclaration.Loose, options?: T.ClassBodyMemberDeclaration.Options];
 	export type Kind = TSKindId.ClassBodyMemberDeclaration;
+}
+
+export namespace AmbientDeclarationGlobal {
+	export type Config = ConfigFor<TSKindId.AmbientDeclarationGlobal>;
+	export interface Bound extends BoundOf<T.AmbientDeclarationGlobal, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.AmbientDeclarationGlobal['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.AmbientDeclarationGlobal, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.AmbientDeclarationGlobal['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.AmbientDeclarationGlobal['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.AmbientDeclarationGlobal>;
+	export type LooseConfig = LooseConfigFor<TSKindId.AmbientDeclarationGlobal>;
+	export type BuildArgs = [value?: Admit<T.StatementBlock>] | T.StatementBlock.BuildArgs;
+	export type LooseArgs = [value?: T.AmbientDeclarationGlobal.Loose] | T.StatementBlock.LooseArgs;
+	export type Kind = TSKindId.AmbientDeclarationGlobal;
+}
+
+export namespace AmbientDeclarationModule {
+	export type Config = OmitEach<ConfigFor<TSKindId.AmbientDeclarationModule>, 'terminator'>;
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
+	export interface Bound extends BoundOf<T.AmbientDeclarationModule, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.AmbientDeclarationModule['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.AmbientDeclarationModule, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.AmbientDeclarationModule['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.AmbientDeclarationModule['$type']>;
+	}
+	export type Loose = OmitEach<LooseFor<TSKindId.AmbientDeclarationModule>, 'terminator'> | LooseConfig;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.AmbientDeclarationModule>, 'terminator'> & Options;
+	export type BuildArgs = [
+		config: OmitRegistered<ConfigOf<T.AmbientDeclarationModule>, 'terminator'>,
+		options?: T.AmbientDeclarationModule.Options
+	];
+	export type LooseArgs = [config: T.AmbientDeclarationModule.Loose, options?: T.AmbientDeclarationModule.Options];
+	export type Kind = TSKindId.AmbientDeclarationModule;
 }
 
 export namespace IndexSignatureColon {

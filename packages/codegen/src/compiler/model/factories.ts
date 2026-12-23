@@ -7,6 +7,7 @@ import { type AssembledNode, type AssembledNonterminal, AbstractAssembledCompoun
 import { factoryTakesSpreadChildren, soleSlotFacts, type SoleSlotFacts } from './shared.ts';
 import { registeredSlots } from './shared.ts';
 import { classifyFactoryShape, forwardedTargetKind, resolveDirectFactorySlot } from './shared.ts';
+import { heldSlotOf } from './wrapper-chain.ts';
 
 export type FieldCarryingNode = AuthoredCompound;
 
@@ -125,9 +126,17 @@ export function listSpreadTarget(
 	return registeredSlots(storageNodeOf(node)).length > 0 ? null : restForwardTarget(node, nodeMap, kindEntries);
 }
 
+export function forwardedDirectKind(node: AssembledNode, nodeMap: NodeMap): string | null {
+	return isAuthoredCompound(node) && takesDirectParam(node, nodeMap) ? forwardedTargetKind(node, nodeMap) : null;
+}
+
+export function constructorHolderOf(holder: AssembledNonterminal, kind: AssembledNode, nodeMap: NodeMap): { readonly holder: AssembledNonterminal; readonly kind: AssembledNode } {
+	const target = forwardedDirectKind(kind, nodeMap);
+	return target === null ? { holder, kind } : constructorHolderOf(heldSlotOf(holder, soleSlotFacts(kind, nodeMap)!.slot, nodeMap), nodeMap.nodes.get(target)!, nodeMap);
+}
+
 export function constructorTargetKind(kind: string, nodeMap: NodeMap): string {
 	const node = nodeMap.nodes.get(kind);
-	if (node === undefined || !isAuthoredCompound(node)) return kind;
-	const target = takesDirectParam(node, nodeMap) ? forwardedTargetKind(node, nodeMap) : null;
+	const target = node === undefined ? null : forwardedDirectKind(node, nodeMap);
 	return target === null ? kind : constructorTargetKind(target, nodeMap);
 }

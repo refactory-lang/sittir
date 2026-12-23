@@ -110,8 +110,8 @@ describe('a statement block forwarded by a finally clause or an ambient global (
 		const [statement] = [...ts.parse('a;').$query().$descendants.ofType(ts.kinds.ExpressionStatement)];
 		expect(ts.build.finallyClause({}, statement!).$render()).toBe('finally {\n  a;\n}');
 		expect(ts.build.finallyClause({ terminator: ts.kinds.AutomaticSemicolon }, statement!).$render()).toBe('finally {\n  a;\n}\n');
-		expect(ts.build.ambientDeclarationGlobal({}, statement!).$render()).toBe('global {\n  a;\n}');
-		expect(ts.build.ambientDeclarationGlobal({ terminator: ts.kinds.AutomaticSemicolon }, statement!).$render()).toBe('global {\n  a;\n}\n');
+		expect(ts.build.ambientDeclaration.global({}, statement!).$render()).toBe('declare global {\n  a;\n}');
+		expect(ts.build.ambientDeclaration.global({ terminator: ts.kinds.AutomaticSemicolon }, statement!).$render()).toBe('declare global {\n  a;\n}\n');
 	});
 
 	it('builds a nested block when the first argument is a block statement', async () => {
@@ -135,8 +135,8 @@ describe('a statement block forwarded by a finally clause or an ambient global (
 		const [statement] = [...ts.parse('a;').$query().$descendants.ofType(ts.kinds.ExpressionStatement)];
 		expect(ts.build.finallyClause({}, statement!).$render()).toBe('finally {\n  a;\n}');
 		expect(ts.build.finallyClause({ terminator: ts.kinds.AutomaticSemicolon }, statement!).$render()).toBe('finally {\n  a;\n}\n');
-		expect(ts.build.ambientDeclarationGlobal({}, statement!).$render()).toBe('global {\n  a;\n}');
-		expect(ts.build.ambientDeclarationGlobal({ terminator: ts.kinds.AutomaticSemicolon }, statement!).$render()).toBe('global {\n  a;\n}\n');
+		expect(ts.build.ambientDeclaration.global({}, statement!).$render()).toBe('declare global {\n  a;\n}');
+		expect(ts.build.ambientDeclaration.global({ terminator: ts.kinds.AutomaticSemicolon }, statement!).$render()).toBe('declare global {\n  a;\n}\n');
 	});
 
 	it('builds a nested block when the first argument is a block statement', async () => {

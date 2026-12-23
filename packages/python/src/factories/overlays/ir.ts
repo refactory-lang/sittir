@@ -122,7 +122,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeParamsItems: Builders['buildTypeParamsItems'];
 	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
 	readonly tupleElements: Builders['buildTupleElements'];
-	readonly exceptClauseExceptionAs: Builders['buildExceptClauseExceptionAs'];
 	readonly caseTuplePattern: Builders['buildCaseTuplePattern'];
 	readonly caseListPattern: Builders['buildCaseListPattern'];
 	readonly printArguments: Builders['buildPrintArguments'];
@@ -2527,7 +2526,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeParamsItems: $at('buildTypeParamsItems'),
 		tuplePatternElements: $at('buildTuplePatternElements'),
 		tupleElements: $at('buildTupleElements'),
-		exceptClauseExceptionAs: $at('buildExceptClauseExceptionAs'),
 		caseTuplePattern: $at('buildCaseTuplePattern'),
 		caseListPattern: $at('buildCaseListPattern'),
 		printArguments: $at('buildPrintArguments'),

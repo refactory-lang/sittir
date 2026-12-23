@@ -68,7 +68,7 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 ### `packages/common/src/engine-scope.ts::EngineHandle`
 
-The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`).
+The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `structure` is the language's structure table, present in every verify mode; `refuseLostArm` reads it when a setter may have left a node in no arm. `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`).
 
 `records` and `builtArena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`).
 
@@ -1695,6 +1695,10 @@ Returns the portable builder for a structure, built from the build context. Give
 
 Whether `seat` takes `item` as it is: a number on a count seat. The interpreter passes a bare number through to a slot only where some seat takes it, and places it on the first such seat.
 
+### `packages/common/src/portable/build.ts::respelled`
+
+The input a build reads once the flags that spell a slot's text are applied, in the one reading both builds share. For each flag with a template (python's `privateName`, `__${string}` on the name): where the structure sets it, the slot is spelled from the template's holes, which are dropped, and the spelled text must match the template's `match`; where it does not set it, a slot text that already matches is refused, since it would read back with the flag. It returns a copy and leaves the structure alone.
+
 ### `packages/common/src/portable/build.ts::noFormBuildsError`
 
 The refusal of a structure that no form of a path builds, in the one wording both builds raise: `portable build: no <language> form of <path> builds this structure (<what it states>)`, then `; it needs <slots>`. What it states is its `$value`, its slot keys (`no slots` when it states neither) and its `$flags`. A text, which a generated build's text path takes at its root, states it as the value. The needed slots come from the presence tests passed in: for each test whose absent slots the structure leaves out, the required slots it leaves out too, so rust's construction pattern given neither list needs `fields, or arguments`. The interpreter passes the presence tests of the arms whose other tests the structure passes. The generated root raise passes every arm's, each arm with other tests only when they hold. Both leave out the slots that read empty when absent (`readsEmptyWhenAbsent`).
@@ -1774,6 +1778,26 @@ The value a read states for a member an arm's `spelled` test names: the test's w
 ### `packages/common/src/portable/facts.ts::spelledValueIs`
 
 Whether a structure states a member as an arm's `spelled` test spells it: the word itself, or, for a test stamped `list`, a list holding that word and nothing else. Both builds pick a spelled arm with it, the interpreter's pick test and the generated build's, so `labels: ['default']` builds typescript's `default:` while `'default'`, `[]` and `['default', 'default']` take no spelled arm.
+
+### `packages/common/src/portable/facts.ts::textIsOneOf`
+
+Whether the text a slot's value states is one of `texts`. The value is a string, a structure stating `$value`, or a built node stating `$text`, so a name given in any of the three forms picks the same arm. Both builds and both reads call it.
+
+### `packages/common/src/portable/facts.ts::TextPick`
+
+The pick test that chooses an arm by the text of one of its slots, `{ slot, texts }`.
+
+### `packages/common/src/portable/facts.ts::textPickOf`
+
+An arm's text pick, or `undefined` for an arm chosen without one.
+
+### `packages/common/src/portable/facts.ts::armsHeld`
+
+The arms of one kind on one path that a node is read through, when some are picked by a slot's text and others are not: the picked arms whose test holds, and otherwise the rest. Arms that disagree on a slot's route or preset must not be read together; a combined `__len__` would take the whole parameter list beside the arm that writes `self` itself. Where no arm is picked, or every one is and no test holds, all of them are returned.
+
+### `packages/common/src/portable/facts.ts::respelledFlags`
+
+The flags that only respell a slot's text, one entry per kind and flag, as python's `privateName` writes `__m` for the name `m`. A path that declares such a flag reads the text without the spelling and sets the flag. A path that does not declare it reads the text whole, which loses nothing, so the node is not carried for it.
 
 ### `packages/common/src/portable/facts.ts::seatHolds`
 
@@ -1973,6 +1997,10 @@ The hop that ends a hoisted read at a list view: the list's stored elements, raw
 
 `wrap(value)` for a hoisted slot's value, `undefined` when the slot was left out, and the value itself when it already is a node of the wrapper kind.
 
+### `packages/common/src/utils.ts::wholeOr`
+
+A list setter's arguments, or the one argument itself where it is a node of one of `kinds`: the list the items go in, or a wrapper between it and the slot. The chain's wrap (`chainWrapExpr`) then takes that node as it is instead of making it an item.
+
 ### `packages/common/src/utils.ts::wrapHoistedEach`
 
 `wrapHoisted` over each item of a list slot's value; one item is a one-item list.
@@ -2067,15 +2095,21 @@ The run-time half of a fold position: why a node of the fold `[fold, held]` name
 
 ### `packages/common/src/verify-structure.ts::readMisfit`
 
-Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, an empty list is refused where it does, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds. A read that names folds of its own (its fourth element, a list of `[fold, held]`) also places each node of them it holds (`placementMisfit`), so a narrowing whose slot holds another narrowing of a fold is checked at every depth.
+Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, an empty list is refused where it does, a list of more items than the read's fifth element gives is refused, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds. A read that names folds of its own (its fourth element, a list of `[fold, held]`) also places each node of them it holds (`placementMisfit`), so a narrowing whose slot holds another narrowing of a fold is checked at every depth.
 
-### `packages/common/src/verify-structure.ts::checkArms`
+### `packages/common/src/arm-check.ts::checkArms`
 
 A structure row's `arms` checked against one node's stored values: every slot the node fills (`fillsSlot`) is held by one arm, and that arm's needed slots are among them. Otherwise it throws, naming the kind, the slots filled (or, when none is, every slot the arms hold) and each arm's held and needed slots. It is the runtime side of the `ArmRows` build types: a build that fills two arms of a choice, or no arm of a choice whose every arm needs a slot, is refused as a missing required slot is. `checkRow` runs it last.
 
-### `packages/common/src/verify-structure.ts::fillsSlot`
+### `packages/common/src/arm-check.ts::fillsSlot`
 
-Whether a stored value fills its slot, for `checkArms`: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm.
+Whether a value fills its slot: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm. `checkArms` and `refuseLostArm` read it on stored values. A generated setter reads it on the value it is given: only a value that fills the slot clears the slots of the other arms.
+
+### `packages/common/src/arm-check.ts::refuseLostArm`
+
+Refuses to set a slot where that takes a node from an arm of its choice to no arm, with `checkArms`' message. `fills` says whether the given value fills the slot (`fillsSlot`). It decides before the rebuild, from the slots the node fills and what setting the slot makes of them (`armsAfter`), so a refused edit builds nothing. A node that had no arm before the edit, as one read from broken source may have none, can still be edited. It reads each slot as it is stored (`storedSlotRead`), so an object node, a record and a parsed node answer alike. A node no engine built has no structure table to read and is not checked.
+
+A generated setter calls it in every `verifyStructure` mode, because the types let some of these edits through (`armRequiredSlot`) and the result renders as nothing. `setAcrossArms` writes the call only in the setters that can lose the arm, on the path that can lose it.
 
 ### `packages/common/src/verify-structure.ts::NarrowingRead`
 
@@ -2269,6 +2303,10 @@ Whether any of the nodes a read touched, lists flattened, is erred. A read that 
 
 A node a read leaves as the node, with the reason it did, told to the carried callback when the caller gave one.
 
+### `packages/common/src/portable/project-values.ts::keptWhole`
+
+Reads a node held by a container. Where the container holds something beside the node, such as python's decorators, typescript's labels or rust's attributes, and the node comes back carried, the container is carried in its place with the same reason: the carried node alone would render without what surrounds it.
+
 ### `packages/common/src/portable/project-values.ts::unclaimed`
 
 The read of a node no arm claims: its text when the position spells text and the node has some, else the node itself, kept as unclaimed.
@@ -2352,3 +2390,11 @@ A node as a generated reader sees it: its kind id and any accessor, each typed `
 ### `packages/common/src/portable/project-values.ts::isNode`
 
 Whether a value is a node, narrowing it to `ReadNode`, so that a generated reader calls a node's accessors after it. It is `hasKind` itself, at run time one function.
+
+### `packages/common/src/portable/facts.ts::statedTextOf`
+
+The text a slot's value states, however it is given: a string as it is, a structure by its `$value`, a built node by its `$text()`. Every check that reads a slot's text goes through it, so a name given as a node is picked, spelled and refused as the same name given as text.
+
+### `packages/common/src/portable/facts.ts::takesOneAfterFirst`
+
+Whether a slot route holds the one item after a preset first item: it ends in a `rest` step and the slot is neither a list nor repeated. A build places the value behind the preset in the same list, where a lone value would replace it.

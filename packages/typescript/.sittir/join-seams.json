@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "69b00c4b7cda111befca125f25b5d2b89dc99410e933e84078dffbc9133e842e",
-		"wasm": "3d84878bea5616b056a05c26cf3daeb0d0cb08f9ad53dc333b2163a9f450fe4c"
+		"source": "61dbadde476c888490e999800e9813128339cfa65c5d400a390280c79e957b4e",
+		"wasm": "454042b83d0969be4f96e14941d6542489f98e1107228ee0e851a28203c5562f"
 	},
-	"inputs": "4e08d9148621f3a0b7f0f8c3124ed1a1aca4af3f5cd748bf420206ef05db0a9d",
+	"inputs": "4ecc1e9f20e708a6a8f689884a036d03fa8117bc73d98149c1b7372bc9d0da1d",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven"},
 		{"seam":"_expressions:members.1","next":"proven"},
@@ -255,9 +255,6 @@
 		"_augmented_assignment_lhs",
 		"_call_signature",
 		"_call_signature_get_accessor_signature",
-		"_case_clause_declaration",
-		"_case_clause_statement",
-		"_declaration_without_using",
 		"_enum_body_element",
 		"_for_initializer",
 		"_formal_parameter",
@@ -274,8 +271,6 @@
 		"abstract_method_signature_getter",
 		"abstract_method_signature_plain",
 		"adding_type_annotation",
-		"ambient_declaration",
-		"ambient_declaration_module",
 		"amp",
 		"arrow_function",
 		"as_expression",
@@ -298,14 +293,9 @@
 		"construct_signature",
 		"constructor_type",
 		"dash",
-		"declaration",
 		"default_type",
 		"enum_assignment",
 		"enum_body_elements",
-		"export_statement",
-		"export_statement_default",
-		"export_statement_default_declaration",
-		"export_statement_default_declaration_default_kw",
 		"expression",
 		"extends_clause",
 		"extends_clause_single",
@@ -350,7 +340,6 @@
 		"plus",
 		"primary_expression",
 		"primary_type",
-		"program",
 		"property_signature",
 		"public_field_definition",
 		"public_field_definition_accessor",
@@ -368,9 +357,6 @@
 		"slash",
 		"slash2",
 		"spread_element",
-		"statement",
-		"switch_case",
-		"switch_default",
 		"ternary_expression",
 		"tuple_parameter",
 		"tuple_type_members",
@@ -398,9 +384,9 @@
 		"yield_expression_delegate"
 	],
 	"blocked": [
-		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,212,233,234,235,236,237,241],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
-		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,212,233,234,235,236,237,241],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
-		{"seam":"regex:members.1","pair":"/=","states":[2,3,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,139,147,157,164,166,167,170,171,567,568,570,571],"reasons":["the tight text does not parse as built"]}
+		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,212,232,234,235,236,237,242],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
+		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,212,232,234,235,236,237,242],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
+		{"seam":"regex:members.1","pair":"/=","states":[2,3,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,141,162,165,166,170,171,172,567,569,571,572],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},

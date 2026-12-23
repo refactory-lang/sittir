@@ -1,6 +1,7 @@
 import type { NodeMap } from '../types.ts';
 import type { RenderRule } from '@sittir/model/rule';
 import { guaranteesOne, isRepeatedMultiplicity } from '@sittir/model/multiplicity';
+import { slotKindNames } from './slot-kinds.ts';
 import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import {
 	storageNodeOf,
@@ -11,6 +12,8 @@ import {
 	AssembledList,
 	AssembledPolymorph,
 	AssembledPunctuation,
+	dedupeValues,
+	foldedKindOf,
 	isMultiple,
 	isNodeRef,
 	isNonEmpty,
@@ -158,6 +161,38 @@ function canBeEmpty(slot: AssembledNonterminal): boolean {
 	return !isRequired(slot) || (multiple && !nonEmpty);
 }
 
+export function heldSlotsOf(holder: AssembledNonterminal, inner: AssembledNonterminal, nodeMap: NodeMap): readonly AssembledNonterminal[] {
+	const kinds = new Set(holder.values.map((value) => (isNodeRef(value) ? foldedKindOf(value, nodeMap) : undefined)));
+	const held = [...kinds].flatMap((kind) => (kind === undefined ? [] : (storageNodeOf(kind).slots.find((slot) => slot.name === inner.name) ?? [])));
+	return held.length === 0 || held.length < kinds.size || held.includes(inner) ? [inner] : held;
+}
+
+export function heldSlotOf(holder: AssembledNonterminal, inner: AssembledNonterminal, nodeMap: NodeMap): AssembledNonterminal {
+	const [first, ...others] = heldSlotsOf(holder, inner, nodeMap);
+	return others.length === 0 ? first! : first!.with({ values: dedupeValues([first!, ...others].flatMap((slot) => slot.values)) });
+}
+
+export function chainHeldBy(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): WrapperChain {
+	const slots: AssembledNonterminal[] = [];
+	for (const inner of chain.slots) slots.push(heldSlotOf(slots[slots.length - 1] ?? slot, inner, nodeMap));
+	return { ...chain, slots };
+}
+
+export function heldListItems(nodeMap: NodeMap, chain: WrapperChain): { readonly list: AssembledNode; readonly itemSlot: AssembledNonterminal } | undefined {
+	const last = chain.slots[chain.slots.length - 1];
+	if (last === undefined || isMultiple(last) || slotKindNames(last).length !== 1) return undefined;
+	const list = nodeMap.nodes.get(slotKindNames(last)[0] ?? '');
+	const listStorage = list === undefined ? undefined : storageNodeOf(list);
+	const itemSlot = listStorage instanceof AssembledList ? listStorage.slots.find((slot) => isMultiple(slot)) : undefined;
+	return itemSlot === undefined ? undefined : { list: list!, itemSlot: heldSlotOf(last, itemSlot, nodeMap) };
+}
+
+export function readThroughSlots(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): readonly AssembledNonterminal[] {
+	const held = chainHeldBy(nodeMap, chain, slot);
+	const items = heldListItems(nodeMap, held);
+	return [slot, ...held.slots, ...(items === undefined ? [] : [items.itemSlot])];
+}
+
 export function wrapperChainOf(nodeMap: NodeMap, holder: AssembledNode, slot: AssembledNonterminal): WrapperChain | undefined {
 	if (holder.kind.startsWith('_') || holder.foldedInto !== undefined) return undefined;
 	const wrappers: string[] = [];
@@ -181,7 +216,7 @@ export function wrapperChainOf(nodeMap: NodeMap, holder: AssembledNode, slot: As
 	}
 	if (wrappers.length === 0) return undefined;
 	if (empty && !isRequired(slot)) return undefined;
-	return { holder: holder.kind, slot: slot.name, accessor: slot.propertyName, wrappers, storage, slots };
+	return chainHeldBy(nodeMap, { holder: holder.kind, slot: slot.name, accessor: slot.propertyName, wrappers, storage, slots }, slot);
 }
 
 function heldChainsOf(nodeMap: NodeMap): readonly (readonly [AssembledNonterminal, WrapperChain])[] {
@@ -234,9 +269,16 @@ function isListHop(nodeMap: NodeMap, chain: WrapperChain, hop: number): boolean 
 	return storageNodeOf(nodeMap.nodes.get(chain.storage[hop]!)) instanceof AssembledList || isMultiple(chain.slots[hop]!);
 }
 
+export function wholeHops(chain: WrapperChain, nodeMap: NodeMap, from = 0): readonly number[] {
+	const list = chain.storage.findIndex((_, hop) => hop >= from && isListHop(nodeMap, chain, hop));
+	return chain.storage.flatMap((_, hop) => (hop > from && (list < 0 || hop <= list) ? [hop] : []));
+}
+
 export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, factoryScope = '', holderOptional = false, from = 0): string {
 	const builder = (kind: string): string => `${factoryScope}${nodeMap.nodes.get(kind)!.rawFactoryName}`;
+	const kindId = (hop: number): string => `TSKindId.${nodeMap.nodes.get(chain.storage[hop]!)!.typeName}`;
 	const rest = chain.storage.some((_, hop) => hop >= from && isListHop(nodeMap, chain, hop));
+	const givenWhole = new Set(wholeHops(chain, nodeMap, from));
 	const wrapped = (from: number, seed: string, listed: boolean): string => {
 		let expr = seed;
 		let list = listed;
@@ -246,8 +288,9 @@ export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, factoryScop
 				expr = `(${make} as unknown as (...items: never[]) => never)(...(${expr} as never[]))`;
 				list = false;
 			} else {
-				expr = list ? `${expr}.map((item) => wrapHoisted(item, ${make}, TSKindId.${nodeMap.nodes.get(chain.storage[hop]!)!.typeName}))` : `${make}(${expr})`;
+				expr = list ? `${expr}.map((item) => wrapHoisted(item, ${make}, ${kindId(hop)}))` : `${make}(${expr})`;
 			}
+			if (givenWhole.has(hop)) expr = `(isNodeOfKind(v, ${kindId(hop)}) ? (v as never) : ${expr})`;
 		}
 		return expr;
 	};

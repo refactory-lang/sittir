@@ -141,7 +141,6 @@ export const buildTypeParams = dispatched(() => backend().buildTypeParams);
 export const buildTypeParamsItems = dispatched(() => backend().buildTypeParamsItems);
 export const buildTuplePatternElements = dispatched(() => backend().buildTuplePatternElements);
 export const buildTupleElements = dispatched(() => backend().buildTupleElements);
-export const buildExceptClauseExceptionAs = dispatched(() => backend().buildExceptClauseExceptionAs);
 export const buildCaseTuplePattern = dispatched(() => backend().buildCaseTuplePattern);
 export const buildCaseListPattern = dispatched(() => backend().buildCaseListPattern);
 export const buildPrintArguments = dispatched(() => backend().buildPrintArguments);
@@ -173,6 +172,7 @@ export const buildEscapeSequenceSimple = dispatched(() => backend().buildEscapeS
 export const buildEscapeSequenceNamed = dispatched(() => backend().buildEscapeSequenceNamed);
 export const buildLineContinuationNewline = dispatched(() => backend().buildLineContinuationNewline);
 export const buildSimplePatternNegative = dispatched(() => backend().buildSimplePatternNegative);
+export const buildExceptClauseExceptionAs = dispatched(() => backend().buildExceptClauseExceptionAs);
 export const buildExceptClauseExceptionList = dispatched(() => backend().buildExceptClauseExceptionList);
 export const buildExceptClauseException = dispatched(() => backend().buildExceptClauseException);
 export const buildParenthesizedImportList = dispatched(() => backend().buildParenthesizedImportList);
@@ -351,7 +351,6 @@ export const _factoryMap = {
 	type_params_items: buildTypeParamsItems,
 	tuple_pattern_elements: buildTuplePatternElements,
 	tuple_elements: buildTupleElements,
-	except_clause_exception_as: buildExceptClauseExceptionAs,
 	case_tuple_pattern: buildCaseTuplePattern,
 	case_list_pattern: buildCaseListPattern,
 	print_arguments: buildPrintArguments,
@@ -383,6 +382,7 @@ export const _factoryMap = {
 	escape_sequence_named: buildEscapeSequenceNamed,
 	line_continuation_newline: buildLineContinuationNewline,
 	simple_pattern_negative: buildSimplePatternNegative,
+	except_clause_exception_as: buildExceptClauseExceptionAs,
 	except_clause_exception_list: buildExceptClauseExceptionList,
 	except_clause_exception: buildExceptClauseException,
 	parenthesized_import_list: buildParenthesizedImportList,

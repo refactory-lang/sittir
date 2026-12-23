@@ -527,18 +527,8 @@
 			}
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "terminator",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "terminator"
-						}
-					]
-				}
-			]
+			"kind": "slot",
+			"name": "terminator"
 		},
 		{
 			"kind": "seam",

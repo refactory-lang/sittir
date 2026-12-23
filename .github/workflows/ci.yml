@@ -17,10 +17,12 @@ on:
 env:
   CARGO_NET_RETRY: "10"
   CARGO_HTTP_MULTIPLEXING: "false"
+  # The join seam derivation, which the coverage shards leave out.
+  JOIN_SEAMS_TEST: packages/codegen/src/__tests__/join-seams-fresh.test.ts
 
 jobs:
   # Builds the packages and native addons once, hands the build to the test
-  # shards, then runs the checks that need only the build while the shards run.
+  # shards, then runs the checks that need only the build.
   build:
     name: build (24.x)
     runs-on: ubuntu-latest
@@ -156,8 +158,10 @@ jobs:
       - name: Install the wasm toolchain once
         run: npx tsx -e "import { ensureWasmToolchain } from './packages/codegen/src/transpile/tree-sitter-cli.ts'; ensureWasmToolchain();"
 
+      # `generated output drift` runs the join seam derivation. Coverage makes
+      # it four times slower, which doubles the time of the shard it lands in.
       - name: Test
-        run: pnpm exec vitest run --coverage --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=default --reporter=blob
+        run: pnpm exec vitest run --coverage --exclude "$JOIN_SEAMS_TEST" --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=default --reporter=blob
 
       - name: Upload the blob report
         if: ${{ !cancelled() }}
@@ -609,6 +613,10 @@ jobs:
         run: pnpm run build:packages
       - name: Every published entry point loads on this Node
         run: node scripts/ci/import-published.mjs
+      # Generation reads each grammar's join seams from a committed file stamped
+      # with its parser, so the regeneration above does not derive them again.
+      - name: The committed join seams equal a fresh derivation
+        run: pnpm exec vitest run "$JOIN_SEAMS_TEST"
 
   # The napi-build legs, as rows of the release target table
   # (packages/tools/src/native-targets.ts). A tag run builds every target.

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { PortableRows, QuerySlots } from '@sittir/types';
 import { classifierOf } from '../src/portable/classify.ts';
+import { anchoredValues } from '../src/portable/project-values.ts';
+import { anchored } from '../src/query-holds.ts';
 
 const FUNCTION = 1;
 const DECORATED = 2;
@@ -227,6 +229,13 @@ describe('classifierOf conditions through a list', () => {
 	it('reads a step anchored as only when its slot holds exactly one node', () => {
 		expect(read(method(PLAIN))).toBe('method.only');
 		expect(read(method(PLAIN, PLAIN))).not.toBe('method.only');
+	});
+
+	it('reads a step anchored as rest as every node of its slot after the first', () => {
+		expect(anchored(['self', 'a', 'b'], 'rest')).toEqual(['a', 'b']);
+		expect(anchored(['self'], 'rest')).toEqual([]);
+		expect(anchoredValues(['self', 'a'], 'rest')).toEqual(['a']);
+		expect(anchoredValues([], 'rest')).toEqual([]);
 	});
 
 	it('tests a negated plan against every node the steps reach, so it holds only when none matches', () => {
