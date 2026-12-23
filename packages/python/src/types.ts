@@ -3194,6 +3194,9 @@ export interface DecoratedDefinition {
 	readonly __wrapperHints__?: {
 		readonly decorator: Decorator;
 	};
+	readonly __looseHints__?: {
+		readonly decorator: NonEmptyArray<Expression | Decorator>;
+	};
 	readonly __slotHints__?: {
 		readonly decorators: SlotHint<
 			NonEmptyArray<
@@ -5209,6 +5212,9 @@ export interface WithClauseWithItems {
 	readonly __wrapperHints__?: {
 		readonly item: WithItem;
 	};
+	readonly __looseHints__?: {
+		readonly item: NonEmptyArray<Expression | WithItem>;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.WithItem>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
@@ -5234,6 +5240,11 @@ export interface Types {
 	};
 	readonly __wrapperHints__?: {
 		readonly item: Type;
+	};
+	readonly __looseHints__?: {
+		readonly item: NonEmptyArray<
+			Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | Type
+		>;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Type>, false, true>;
@@ -5289,6 +5300,9 @@ export interface ListPatternCasePatterns {
 	};
 	readonly __wrapperHints__?: {
 		readonly item: CasePattern;
+	};
+	readonly __looseHints__?: {
+		readonly item: NonEmptyArray<CaseAsPattern | KeywordPattern | SimplePattern | CasePattern>;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.CasePattern>, false, true>;
@@ -6257,6 +6271,9 @@ export interface WithClauseBare {
 	readonly __wrapperHints__?: {
 		readonly item: WithItem;
 	};
+	readonly __looseHints__?: {
+		readonly item: NonEmptyArray<Expression | WithItem>;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.WithItem>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
@@ -6716,6 +6733,9 @@ export interface DecoratedDefinitionClassDeclaration {
 	};
 	readonly __wrapperHints__?: {
 		readonly decorator: Decorator;
+	};
+	readonly __looseHints__?: {
+		readonly decorator: NonEmptyArray<Expression | Decorator>;
 	};
 	readonly __slotHints__?: {
 		readonly decorators: SlotHint<

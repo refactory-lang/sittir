@@ -7286,6 +7286,9 @@ export interface ShorthandFieldInitializer {
 	readonly __wrapperHints__?: {
 		readonly attributes: AttributeItem;
 	};
+	readonly __looseHints__?: {
+		readonly attributes?: readonly (Attribute | AttributeItem)[];
+	};
 	readonly __slotHints__?: {
 		readonly attributes: SlotHint<
 			Extract<NonNullable<NonNullable<T.ShorthandFieldInitializer.Config>['attributes']>, readonly unknown[]>[number][],
@@ -7316,6 +7319,9 @@ export interface FieldInitializer {
 	};
 	readonly __wrapperHints__?: {
 		readonly attributes: AttributeItem;
+	};
+	readonly __looseHints__?: {
+		readonly attributes?: readonly (Attribute | AttributeItem)[];
 	};
 	readonly __shadowedTexts__?: {
 		readonly value: _W3;
@@ -8821,6 +8827,9 @@ export interface AttributedElement {
 	};
 	readonly __wrapperHints__?: {
 		readonly attributes: AttributeItem;
+	};
+	readonly __looseHints__?: {
+		readonly attributes: NonEmptyArray<Attribute | AttributeItem>;
 	};
 	readonly __shadowedTexts__?: {
 		readonly expression: _W3;
@@ -11184,6 +11193,9 @@ export interface AttributedFieldDeclaration {
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
 	};
+	readonly __looseHints__?: {
+		readonly attribute_item?: readonly (Attribute | AttributeItem)[];
+	};
 	readonly __slotHints__?: {
 		readonly attributeItems: SlotHint<
 			Extract<
@@ -11212,6 +11224,9 @@ export interface AttributedEnumVariant {
 	};
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
+	};
+	readonly __looseHints__?: {
+		readonly attribute_item?: readonly (Attribute | AttributeItem)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeItems: SlotHint<
@@ -11308,6 +11323,9 @@ export interface AttributedTypeParameter {
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
 	};
+	readonly __looseHints__?: {
+		readonly attribute_item?: readonly (Attribute | AttributeItem)[];
+	};
 	readonly __slotHints__?: {
 		readonly attributeItems: SlotHint<
 			Extract<
@@ -11339,6 +11357,9 @@ export interface Argument {
 	};
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
+	};
+	readonly __looseHints__?: {
+		readonly attribute_item?: readonly (Attribute | AttributeItem)[];
 	};
 	readonly __shadowedTexts__?: {
 		readonly expression: _W3;
@@ -11414,6 +11435,7 @@ export interface AttributedOrderedField {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
+		readonly attribute_item?: readonly (Attribute | AttributeItem)[];
 		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 	};
 	readonly __shadowedTexts__?: {

@@ -6899,6 +6899,9 @@ export interface Resources {
 	readonly __wrapperHints__?: {
 		readonly item: Resource;
 	};
+	readonly __looseHints__?: {
+		readonly item: NonEmptyArray<ResourceArm | Identifier | FieldAccess | Resource>;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Resource>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;

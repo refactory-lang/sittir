@@ -1416,8 +1416,12 @@ function hoistedItemsHint(
 	const items = hoistedItemsType(chain, field, nodeMap, kindEntries, narrowing, true);
 	if (items !== undefined) return unionType([items, fieldType(chain.slots[chain.slots.length - 1]!, nodeMap, narrowing, kindEntries)]);
 	const listKind = chain.storage.map((name) => nodeMap.nodes.get(name)).find((node) => node !== undefined && storageNodeOf(node) instanceof AssembledList);
+	if (listKind === undefined) {
+		const last = chain.slots[chain.slots.length - 1]!;
+		return isListStorage(field, nodeMap) ? slotListType(field, (slot) => holedType(slot, unionType([storageElementType(last), storageElementType(slot)])), 'readonly') : undefined;
+	}
 	const loose = fieldLooseHintType(field, nodeMap, kindEntries, narrowing, storageElementType);
-	return listKind === undefined ? undefined : unionType([...(loose === undefined ? [] : [loose]), typeIdentifier(listKind.typeName)]);
+	return unionType([...(loose === undefined ? [] : [loose]), typeIdentifier(listKind.typeName)]);
 }
 
 function hoistedReadItemsType(

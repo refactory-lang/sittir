@@ -4377,6 +4377,13 @@ export interface Class {
 		readonly body: ClassBody;
 	};
 	readonly __looseHints__?: {
+		readonly decorator?: readonly (
+			| Identifier
+			| DecoratorMemberExpression
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+			| Decorator
+		)[];
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly body: readonly ClassBodyMember[];
 	};
@@ -4450,6 +4457,13 @@ export interface ClassDeclaration {
 		readonly body: ClassBody;
 	};
 	readonly __looseHints__?: {
+		readonly decorator?: readonly (
+			| Identifier
+			| DecoratorMemberExpression
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+			| Decorator
+		)[];
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly body: readonly ClassBodyMember[];
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
@@ -6198,6 +6212,13 @@ export interface AbstractClassDeclaration {
 		readonly body: ClassBody;
 	};
 	readonly __looseHints__?: {
+		readonly decorator?: readonly (
+			| Identifier
+			| DecoratorMemberExpression
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+			| Decorator
+		)[];
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly body: readonly ClassBodyMember[];
 	};
@@ -6611,6 +6632,13 @@ export interface RequiredParameter {
 		readonly type: TypeAnnotation;
 	};
 	readonly __looseHints__?: {
+		readonly decorator?: readonly (
+			| Identifier
+			| DecoratorMemberExpression
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+			| Decorator
+		)[];
 		readonly override?: 'override' | 'override';
 	};
 	readonly __refusedWords__?: {
@@ -6700,6 +6728,13 @@ export interface OptionalParameter {
 		readonly type: TypeAnnotation;
 	};
 	readonly __looseHints__?: {
+		readonly decorator?: readonly (
+			| Identifier
+			| DecoratorMemberExpression
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+			| Decorator
+		)[];
 		readonly override?: 'override' | 'override';
 	};
 	readonly __refusedWords__?: {
@@ -9887,6 +9922,13 @@ export interface ClassBodyMemberMethod {
 		readonly decorator: Decorator;
 	};
 	readonly __looseHints__?: {
+		readonly decorator?: readonly (
+			| Identifier
+			| DecoratorMemberExpression
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+			| Decorator
+		)[];
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | 0 | null;
 	};
 	readonly __slotHints__?: {
@@ -10754,6 +10796,15 @@ export interface ExportStatementDefaultDeclaration {
 	readonly __wrapperHints__?: {
 		readonly decorator: Decorator;
 	};
+	readonly __looseHints__?: {
+		readonly decorator?: readonly (
+			| Identifier
+			| DecoratorMemberExpression
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+			| Decorator
+		)[];
+	};
 	readonly __slotHints__?: {
 		readonly decorators: SlotHint<
 			Extract<
@@ -11145,6 +11196,13 @@ export interface SetterParameter {
 		readonly type: TypeAnnotation;
 	};
 	readonly __looseHints__?: {
+		readonly decorator?: readonly (
+			| Identifier
+			| DecoratorMemberExpression
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+			| Decorator
+		)[];
 		readonly override?: 'override' | 'override';
 	};
 	readonly __shadowedTexts__?: {
@@ -11795,6 +11853,13 @@ export interface PublicFieldDefinitionPlain {
 		readonly type: TypeAnnotation;
 	};
 	readonly __looseHints__?: {
+		readonly decorator?: readonly (
+			| Identifier
+			| DecoratorMemberExpression
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+			| Decorator
+		)[];
 		readonly override?: 'override' | 'override';
 	};
 	readonly __refusedWords__?: {
@@ -11900,6 +11965,13 @@ export interface PublicFieldDefinitionAccessor {
 		readonly type: TypeAnnotation;
 	};
 	readonly __looseHints__?: {
+		readonly decorator?: readonly (
+			| Identifier
+			| DecoratorMemberExpression
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+			| Decorator
+		)[];
 		readonly override?: 'override' | 'override';
 	};
 	readonly __refusedWords__?: {
@@ -12039,6 +12111,13 @@ export interface ReceiverParameterDeclaration {
 		readonly type: TypeAnnotation;
 	};
 	readonly __looseHints__?: {
+		readonly decorator?: readonly (
+			| Identifier
+			| DecoratorMemberExpression
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+			| Decorator
+		)[];
 		readonly override?: 'override' | 'override';
 	};
 	readonly __refusedWords__?: {

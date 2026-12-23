@@ -68,3 +68,17 @@ describe.each(engines)('an array where an else clause goes ($nodeStorage storage
 		expect(String(loop)).toBe(String(build.whileStatement({ condition: 'x', body: build.suiteBlock(...statements), alternative: build.elseClause(build.suiteBlock(...statements)) })));
 	});
 });
+
+describe.each(engines)("an array where a with statement's resources go ($nodeStorage storage)", ({ engine }) => {
+	const { build } = engine;
+	const body = [build.returnStatement('z')];
+	const a = build.withItem('a');
+	const b = build.withItem({ $type: engine.kinds.AsPattern, expression: 'b', alias: 'c' });
+
+	it('takes each resource as its node or as what the node holds', () => {
+		for (const resources of [[a, b], [a, 'b'], ['a']] as const) {
+			expect(String(build.withStatement({ resources, body }))).toBe(String(build.withStatement({ resources: build.withClauseBare({ items: resources }), body })));
+		}
+		expect(String(build.withStatement({ resources: [a, b], body }))).toBe('with a, b as c:\n    return z\n');
+	});
+});
