@@ -4050,7 +4050,7 @@
             "name": "name",
             "content": {
               "type": "SYMBOL",
-              "name": "identifier"
+              "name": "_identifier_name"
             },
             "annotations": {
               "fieldSource": "override"
@@ -8434,7 +8434,7 @@
             "name": "name",
             "content": {
               "type": "SYMBOL",
-              "name": "_type_identifier"
+              "name": "_identifier_name"
             }
           }
         ]
@@ -9939,7 +9939,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "identifier"
+                "name": "_identifier_name"
               }
             ]
           }
@@ -18795,6 +18795,55 @@
       },
       "context_name": "properties"
     },
+    "_import_alias_nested_identifier": {
+      "type": "PREC",
+      "value": "member",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "qualifier",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "identifier"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_import_alias_nested_identifier"
+                  },
+                  "named": true,
+                  "value": "qualified_identifier"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "."
+          },
+          {
+            "type": "FIELD",
+            "name": "name",
+            "content": {
+              "type": "SYMBOL",
+              "name": "identifier"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      }
+    },
     "_kw_accessor_kind_star": {
       "type": "STRING",
       "value": "*"
@@ -19573,7 +19622,7 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "nested_identifier"
+                  "name": "_import_alias_nested_identifier"
                 },
                 "named": true,
                 "value": "qualified_identifier"

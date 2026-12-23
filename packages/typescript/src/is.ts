@@ -451,7 +451,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[490]:
+	[491]:
 		| TSKindId.MethodDefinitionPlain
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.MethodDefinitionGetter
@@ -6852,11 +6852,11 @@ export interface IsGuards {
 
 const _supertype_exportStatement_ids = new Set<number>([430, 431, 418, 419]);
 const _supertype_declaration_ids = new Set<number>([
-	247, 249, 244, 206, 205, 207, 300, 310, 311, 312, 321, 318, 316, 474, 475, 309
+	247, 249, 244, 206, 205, 207, 300, 310, 311, 312, 321, 318, 316, 475, 476, 309
 ]);
 const _supertype_importSpecifier_ids = new Set<number>([413, 414]);
 const _supertype_statement_ids = new Set<number>([
-	430, 431, 418, 419, 196, 222, 204, 247, 249, 244, 206, 205, 207, 300, 310, 311, 312, 321, 318, 316, 474, 475, 309,
+	430, 431, 418, 419, 196, 222, 204, 247, 249, 244, 206, 205, 207, 300, 310, 311, 312, 321, 318, 316, 475, 476, 309,
 	209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226
 ]);
 const _supertype_variableDeclarator_ids = new Set<number>([437, 438]);
@@ -6878,17 +6878,17 @@ const _supertype_comment_ids = new Set<number>([129, 130]);
 const _supertype_number_ids = new Set<number>([131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142]);
 const _supertype_metaProperty_ids = new Set<number>([439, 440]);
 const _supertype_pattern_ids = new Set<number>([259, 289]);
-const _supertype_methodDefinition_ids = new Set<number>([468, 469, 470]);
-const _supertype_publicFieldDefinition_ids = new Set<number>([479, 480, 481]);
-const _supertype_methodSignature_ids = new Set<number>([471, 472, 473]);
-const _supertype_abstractMethodSignature_ids = new Set<number>([476, 477, 478]);
-const _supertype_importAlias_ids = new Set<number>([474, 475]);
+const _supertype_methodDefinition_ids = new Set<number>([469, 470, 471]);
+const _supertype_publicFieldDefinition_ids = new Set<number>([480, 481, 482]);
+const _supertype_methodSignature_ids = new Set<number>([472, 473, 474]);
+const _supertype_abstractMethodSignature_ids = new Set<number>([477, 478, 479]);
+const _supertype_importAlias_ids = new Set<number>([475, 476]);
 const _supertype_type_ids = new Set<number>([
-	242, 528, 353, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 342, 356, 365, 366, 348, 349, 351, 350, 341, 339, 449,
+	242, 529, 353, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 342, 356, 365, 366, 348, 349, 351, 350, 341, 339, 449,
 	447, 12, 395, 390, 370, 367, 336, 340
 ]);
 const _supertype_primaryType_ids = new Set<number>([
-	242, 528, 353, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 342, 356, 365, 366, 348, 349, 351, 350, 341, 339, 449,
+	242, 529, 353, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 342, 356, 365, 366, 348, 349, 351, 350, 341, 339, 449,
 	447, 12, 395, 390
 ]);
 const _supertype_unionType_ids = new Set<number>([447]);
@@ -6904,8 +6904,8 @@ const _supertype_457_ids = new Set<number>([
 	219, 220, 221, 223, 224, 225, 226
 ]);
 const _supertype_458_ids = new Set<number>([247, 249, 244, 206, 205, 300, 310, 311, 312, 321, 318, 316, 309]);
-const _supertype_459_ids = new Set<number>([247, 249, 244, 206, 205, 300, 310, 311, 312, 321, 318, 316, 474, 475, 309]);
-const _supertype_460_ids = new Set<number>([247, 249, 244, 206, 205, 300, 310, 311, 312, 321, 318, 316, 474, 475]);
+const _supertype_459_ids = new Set<number>([247, 249, 244, 206, 205, 300, 310, 311, 312, 321, 318, 316, 475, 476, 309]);
+const _supertype_460_ids = new Set<number>([247, 249, 244, 206, 205, 300, 310, 311, 312, 321, 318, 316, 475, 476]);
 const _supertype_461_ids = new Set<number>([247, 249, 244, 300, 310, 316]);
 const _supertype_462_ids = new Set<number>([
 	222, 204, 247, 249, 244, 205, 300, 310, 318, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226
@@ -6918,7 +6918,7 @@ const _supertype_465_ids = new Set<number>([
 	222, 204, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226
 ]);
 const _supertype_layout_ids = new Set<number>([178, 179, 180, 181, 182, 183, 184, 185]);
-const _supertype_490_ids = new Set<number>([468, 488, 469, 470]);
+const _supertype_491_ids = new Set<number>([469, 489, 470, 471]);
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ExportStatement, _supertype_exportStatement_ids],
 	[TSKindId.Declaration, _supertype_declaration_ids],
@@ -6959,7 +6959,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[463, _supertype_463_ids],
 	[464, _supertype_464_ids],
 	[465, _supertype_465_ids],
-	[490, _supertype_490_ids],
+	[491, _supertype_491_ids],
 	[TSKindId.AccessibilityModifier, new Set<number>([52, 53, 54])],
 	[TSKindId.PredefinedType, new Set<number>([58, 59, 60, 61, 62, 123, 39, 124, 125, 63])]
 ]);

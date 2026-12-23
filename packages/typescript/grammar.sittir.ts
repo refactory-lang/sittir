@@ -354,6 +354,9 @@ const TYPE_QUERY_IMPORT_SUBSCRIPT_WITNESSES = [
 const TYPE_QUERY_IMPORT_INSTANTIATION_WITNESSES = [
 	{ text: 'export let a: typeof import<string>;\n', form: ['typeof', { symbol: 'import' }, { symbol: 'type_arguments' }], kind: 'type_query', production: IMPORT_TYPE }
 ] as const;
+const DOTTED_NAME_WITNESSES = [{ text: 'namespace a.default {}\n', form: [{ symbol: 'identifier' }, '.', 'default'], kind: 'nested_identifier' }] as const;
+const DOTTED_TYPE_NAME_WITNESSES = [{ text: 'let a: A.default;\n', form: [{ symbol: 'identifier' }, '.', 'default'], kind: 'nested_type_identifier' }] as const;
+const TYPE_QUERY_MEMBER_NAME_WITNESSES = [{ text: 'let a: typeof b.default;\n', form: ['typeof', { symbol: 'identifier' }, '.', 'default'], kind: 'type_query' }] as const;
 const DECORATOR_NAME_WITNESSES = [
 	{ text: '@a.b class C {}\n', form: ['@', { symbol: 'nested_identifier' }], kind: 'nested_identifier', read: 'member_expression' }
 ] as const;
@@ -1071,7 +1074,7 @@ export default grammar(enrich(base), wire({
 
 		import_alias: reauthored('rejects-valid-syntax', EXPORTED_IMPORT_REQUIRE_WITNESSES, ($, original) =>
 			choice(
-				variant('entity_name', edit(original, { 1: field('name'), 3: field('value'), 4: field('terminator') })),
+				variant('entity_name', edit(original, { 1: field('name'), 3: field('value', choice($.identifier, alias($._import_alias_nested_identifier, $.nested_identifier))), 4: field('terminator') })),
 				variant(
 					'external_module_reference',
 					seq('import', optional(field('type_keyword', 'type')), field('name', $.identifier), '=', 'require', '(', field('source', $.string), ')', field('terminator', $._semicolon))
@@ -1139,8 +1142,12 @@ export default grammar(enrich(base), wire({
 			)
 		),
 		type_query: reauthored('accepts-invalid-syntax', TYPE_QUERY_CALL_WITNESSES, ($, original) => replace(original, '1/2', $.import_type)),
-		_type_query_member_expression: reauthored('accepts-invalid-syntax', TYPE_QUERY_IMPORT_MEMBER_WITNESSES, ($, original) =>
-			edit(original, { 'object:': typeQueryObject($) })
+		_type_query_member_expression: reauthored(
+			[
+				['accepts-invalid-syntax', TYPE_QUERY_IMPORT_MEMBER_WITNESSES],
+				['rejects-valid-syntax', TYPE_QUERY_MEMBER_NAME_WITNESSES]
+			],
+			($, original) => edit(original, { 'object:': typeQueryObject($), 'property:': choice($.private_property_identifier, $._identifier_name) })
 		),
 		_type_query_subscript_expression: reauthored('accepts-invalid-syntax', TYPE_QUERY_IMPORT_SUBSCRIPT_WITNESSES, ($, original) =>
 			edit(original, { 'object:': typeQueryObject($) })
@@ -1221,6 +1228,14 @@ export default grammar(enrich(base), wire({
 
 		_property_name: reauthored('rejects-valid-syntax', MEMBER_NAMED_AS_MODIFIER_WITNESSES, (_$, original) => edit(original, { '.': withMemberModifierNames })),
 		_identifier_name: vocabulary(($) => reserved('properties', choice($.identifier, ...IDENTIFIER_NAME_WORDS.map((word) => alias(word, $.identifier))))),
+		nested_identifier: reauthored('rejects-valid-syntax', DOTTED_NAME_WITNESSES, ($, original) => edit(original, { 'property:': $._identifier_name })),
+		nested_type_identifier: reauthored('rejects-valid-syntax', DOTTED_TYPE_NAME_WITNESSES, ($, original) => edit(original, { 'name:': $._identifier_name })),
+		_import_alias_nested_identifier: vocabulary(($) =>
+			edit(copy('nested_identifier', { name: '_import_alias_nested_identifier' }), {
+				'object:': choice($.identifier, alias($._import_alias_nested_identifier, $.nested_identifier)),
+				'property:': $.identifier
+			})
+		),
 		member_expression: reauthored(
 			'rejects-valid-syntax',
 			[

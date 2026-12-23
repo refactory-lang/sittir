@@ -126,6 +126,7 @@ export default grammar(
 			_for_header_arm1_for_declaration: { "1": field("declarators") },
 			_for_header_arm2_for_declaration: { "1": field("declarators") },
 			_for_header_arm3_for_declaration: { "0/0/0": field("async"), "0/1": field("disposable"), "1": field("declarators") },
+			_import_alias_nested_identifier: { "0": field("qualifier"), "2": field("name") },
 			_number: { "1": field("value") },
 			_parameter_name: { "0/0": field("attributes"), "4": field("name") },
 			abstract_class_declaration: { "0/0": field("attributes"), "1": field("abstract") },

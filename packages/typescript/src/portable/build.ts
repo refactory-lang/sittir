@@ -121,20 +121,20 @@ type clause_import_attributes_legacy$Slots = {
 	readonly elements: clause_import_attributes_legacy$202_elements$item$Item;
 };
 type declaration_member_constructor$Slots = {
-	readonly parameters: declaration_member_constructor$488_parameters$item$Item;
-	readonly statements: declaration_member_constructor$488_statements$item$Item;
+	readonly parameters: declaration_member_constructor$489_parameters$item$Item;
+	readonly statements: declaration_member_constructor$489_statements$item$Item;
 };
 type declaration_member_constructor_private$Slots = {
-	readonly parameters: declaration_member_constructor_private$488_parameters$item$Item;
-	readonly statements: declaration_member_constructor_private$488_statements$item$Item;
+	readonly parameters: declaration_member_constructor_private$489_parameters$item$Item;
+	readonly statements: declaration_member_constructor_private$489_statements$item$Item;
 };
 type declaration_member_constructor_protected$Slots = {
-	readonly parameters: declaration_member_constructor_protected$488_parameters$item$Item;
-	readonly statements: declaration_member_constructor_protected$488_statements$item$Item;
+	readonly parameters: declaration_member_constructor_protected$489_parameters$item$Item;
+	readonly statements: declaration_member_constructor_protected$489_statements$item$Item;
 };
 type declaration_member_constructor_public$Slots = {
-	readonly parameters: declaration_member_constructor_public$488_parameters$item$Item;
-	readonly statements: declaration_member_constructor_public$488_statements$item$Item;
+	readonly parameters: declaration_member_constructor_public$489_parameters$item$Item;
+	readonly statements: declaration_member_constructor_public$489_statements$item$Item;
 };
 type declaration_member_enum_member$Slots = {
 	readonly name: declaration_member_enum_member$320_name$Item | declaration_member_enum_member$375_name$Item;
@@ -240,9 +240,9 @@ type declaration_parameter_public$325_324$Slots = {
 	readonly type: declaration_parameter_public$324_type$Item | declaration_parameter_public$325_type$Item;
 };
 type declaration_parameter_receiver$Slots = {
-	readonly attributes: declaration_parameter_receiver$492_attributes$Item;
-	readonly default: declaration_parameter_receiver$492_default$Item;
-	readonly type: declaration_parameter_receiver$492_type$Item;
+	readonly attributes: declaration_parameter_receiver$493_attributes$Item;
+	readonly default: declaration_parameter_receiver$493_default$Item;
+	readonly type: declaration_parameter_receiver$493_type$Item;
 };
 type declaration_type_enum$Slots = {
 	readonly members: declaration_type_enum$318_members$item$Item;
@@ -2727,7 +2727,7 @@ const attribute$283_typeArguments$item = (value: attribute$Slots['typeArguments'
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -2765,7 +2765,7 @@ const attribute$283_typeArguments$item = (value: attribute$Slots['typeArguments'
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -4411,7 +4411,7 @@ const clause_case_switch$228_statements = (value: clause_case_switch$Slots['stat
 			)
 		)
 			return b.expressionStatement(value);
-		if (seated(value, [314, 409, 474, 475])) return b.ambientDeclaration(value);
+		if (seated(value, [314, 409, 475, 476])) return b.ambientDeclaration(value);
 		return unseated('clause.case.switch.statements', value);
 	}
 	switch (value.$path) {
@@ -4425,12 +4425,12 @@ const clause_case_switch$228_statements = (value: clause_case_switch$Slots['stat
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient'))
 					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
-				return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
+				return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
 			}
 			{
 				if (!(value.$modifiers ?? []).includes('ambient'))
 					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
-				return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 			}
 		case 'module':
 		case 'declaration.module': {
@@ -5533,7 +5533,7 @@ const clause_case_switch$229_statements = (value: clause_case_switch$Slots['stat
 			)
 		)
 			return b.expressionStatement(value);
-		if (seated(value, [314, 409, 474, 475])) return b.ambientDeclaration(value);
+		if (seated(value, [314, 409, 475, 476])) return b.ambientDeclaration(value);
 		return unseated('clause.case.switch.statements', value);
 	}
 	switch (value.$path) {
@@ -5547,12 +5547,12 @@ const clause_case_switch$229_statements = (value: clause_case_switch$Slots['stat
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient'))
 					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
-				return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
+				return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
 			}
 			{
 				if (!(value.$modifiers ?? []).includes('ambient'))
 					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
-				return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 			}
 		case 'module':
 		case 'declaration.module': {
@@ -6447,7 +6447,7 @@ const clause_implements$308_types = (value: clause_implements$Slots['types']) =>
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -6485,7 +6485,7 @@ const clause_implements$308_types = (value: clause_implements$Slots['types']) =>
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -6684,11 +6684,11 @@ const clause_import_attributes_legacy$202_elements$item = (
 	}
 	return element_pair$466(value);
 };
-type declaration_import_alias$474_name$Item =
+type declaration_import_alias$475_name$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-const declaration_import_alias$474_name = (value: declaration_import_alias$474_name$Item) => {
+const declaration_import_alias$475_name = (value: declaration_import_alias$475_name$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -6712,14 +6712,12 @@ const declaration_import_alias$474_name = (value: declaration_import_alias$474_n
 			return unbuilt('declaration.import.alias.name', value);
 	}
 };
-type declaration_import_alias$474_path$Item =
+type declaration_import_alias$475_path$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
-	| PathInput<TypeScriptMap, 'identifier.qualified'>
-	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified'];
-const declaration_import_alias$474_path = (value: declaration_import_alias$474_path$Item) => {
+	| Unmapped<'typescript:_import_alias_nested_identifier'>;
+const declaration_import_alias$475_path = (value: declaration_import_alias$475_path$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -6733,24 +6731,20 @@ const declaration_import_alias$474_path = (value: declaration_import_alias$474_p
 		return unnumbered('declaration.import.alias.path', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 242])) return value;
+		if (seated(value, [1, 468])) return value;
 		return unseated('declaration.import.alias.path', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
-		case undefined:
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$242(value);
 		default:
 			return unbuilt('declaration.import.alias.path', value);
 	}
 };
-type declaration_import_alias$475_module$Item =
+type declaration_import_alias$476_module$Item =
 	| PathInput<TypeScriptMap, 'literal.string'>
 	| TypeScriptMap['nodes']['literal.string'];
-const declaration_import_alias$475_module = (value: declaration_import_alias$475_module$Item) => {
+const declaration_import_alias$476_module = (value: declaration_import_alias$476_module$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.import.alias.module', value);
 	}
@@ -6765,11 +6759,11 @@ const declaration_import_alias$475_module = (value: declaration_import_alias$475
 		return literal_string$423(value);
 	return literal_string$424(value);
 };
-type declaration_import_alias$475_name$Item =
+type declaration_import_alias$476_name$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-const declaration_import_alias$475_name = (value: declaration_import_alias$475_name$Item) => {
+const declaration_import_alias$476_name = (value: declaration_import_alias$476_name$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -6921,7 +6915,7 @@ const declaration_import_specifier$414_name = (value: declaration_import_specifi
 			return unbuilt('declaration.import.specifier.name', value);
 	}
 };
-type declaration_member_constructor$488_parameters$item$Item =
+type declaration_member_constructor$489_parameters$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -6954,7 +6948,7 @@ type declaration_member_constructor$488_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor$488_parameters$item = (
+const declaration_member_constructor$489_parameters$item = (
 	value: declaration_member_constructor$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -7008,7 +7002,7 @@ const declaration_member_constructor$488_parameters$item = (
 			return unbuilt('declaration.member.constructor.parameters', value);
 	}
 };
-type declaration_member_constructor$488_statements$item$Item =
+type declaration_member_constructor$489_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -7599,7 +7593,7 @@ type declaration_member_constructor$488_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor$488_statements$item = (
+const declaration_member_constructor$489_statements$item = (
 	value: declaration_member_constructor$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -7645,7 +7639,7 @@ const declaration_member_constructor$488_statements$item = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -7673,15 +7667,15 @@ const declaration_member_constructor$488_statements$item = (
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -8190,7 +8184,7 @@ const declaration_member_constructor$488_statements$item = (
 			return unbuilt('declaration.member.constructor.statements', value);
 	}
 };
-type declaration_member_constructor_private$488_parameters$item$Item =
+type declaration_member_constructor_private$489_parameters$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -8223,7 +8217,7 @@ type declaration_member_constructor_private$488_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor_private$488_parameters$item = (
+const declaration_member_constructor_private$489_parameters$item = (
 	value: declaration_member_constructor_private$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -8280,7 +8274,7 @@ const declaration_member_constructor_private$488_parameters$item = (
 			return unbuilt('declaration.member.constructor.private.parameters', value);
 	}
 };
-type declaration_member_constructor_private$488_statements$item$Item =
+type declaration_member_constructor_private$489_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -8871,7 +8865,7 @@ type declaration_member_constructor_private$488_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_private$488_statements$item = (
+const declaration_member_constructor_private$489_statements$item = (
 	value: declaration_member_constructor_private$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -8917,7 +8911,7 @@ const declaration_member_constructor_private$488_statements$item = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -8945,15 +8939,15 @@ const declaration_member_constructor_private$488_statements$item = (
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -9462,7 +9456,7 @@ const declaration_member_constructor_private$488_statements$item = (
 			return unbuilt('declaration.member.constructor.private.statements', value);
 	}
 };
-type declaration_member_constructor_protected$488_parameters$item$Item =
+type declaration_member_constructor_protected$489_parameters$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -9495,7 +9489,7 @@ type declaration_member_constructor_protected$488_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor_protected$488_parameters$item = (
+const declaration_member_constructor_protected$489_parameters$item = (
 	value: declaration_member_constructor_protected$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -9552,7 +9546,7 @@ const declaration_member_constructor_protected$488_parameters$item = (
 			return unbuilt('declaration.member.constructor.protected.parameters', value);
 	}
 };
-type declaration_member_constructor_protected$488_statements$item$Item =
+type declaration_member_constructor_protected$489_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -10143,7 +10137,7 @@ type declaration_member_constructor_protected$488_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_protected$488_statements$item = (
+const declaration_member_constructor_protected$489_statements$item = (
 	value: declaration_member_constructor_protected$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -10189,7 +10183,7 @@ const declaration_member_constructor_protected$488_statements$item = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -10217,15 +10211,15 @@ const declaration_member_constructor_protected$488_statements$item = (
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -10734,7 +10728,7 @@ const declaration_member_constructor_protected$488_statements$item = (
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 	}
 };
-type declaration_member_constructor_public$488_parameters$item$Item =
+type declaration_member_constructor_public$489_parameters$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -10767,7 +10761,7 @@ type declaration_member_constructor_public$488_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor_public$488_parameters$item = (
+const declaration_member_constructor_public$489_parameters$item = (
 	value: declaration_member_constructor_public$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -10824,7 +10818,7 @@ const declaration_member_constructor_public$488_parameters$item = (
 			return unbuilt('declaration.member.constructor.public.parameters', value);
 	}
 };
-type declaration_member_constructor_public$488_statements$item$Item =
+type declaration_member_constructor_public$489_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -11415,7 +11409,7 @@ type declaration_member_constructor_public$488_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_public$488_statements$item = (
+const declaration_member_constructor_public$489_statements$item = (
 	value: declaration_member_constructor_public$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -11461,7 +11455,7 @@ const declaration_member_constructor_public$488_statements$item = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -11489,15 +11483,15 @@ const declaration_member_constructor_public$488_statements$item = (
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -14828,7 +14822,7 @@ const declaration_member_signature_construct$363_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -14870,7 +14864,7 @@ const declaration_member_signature_construct$363_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -15281,7 +15275,7 @@ const declaration_member_signature_index$364_indexType = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -15319,7 +15313,7 @@ const declaration_member_signature_index$364_indexType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -15735,7 +15729,7 @@ const declaration_member_signature_index$364_type = (value: declaration_member_s
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -15777,7 +15771,7 @@ const declaration_member_signature_index$364_type = (value: declaration_member_s
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -16579,7 +16573,7 @@ const declaration_member_static_block$287_statements$item = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -16607,15 +16601,15 @@ const declaration_member_static_block$287_statements$item = (
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -17801,7 +17795,7 @@ const declaration_module$312_statements$item = (value: declaration_module$Slots[
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -17829,15 +17823,15 @@ const declaration_module$312_statements$item = (value: declaration_module$Slots[
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -19023,7 +19017,7 @@ const declaration_module_external$311_statements$item = (value: declaration_modu
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -19051,15 +19045,15 @@ const declaration_module_external$311_statements$item = (value: declaration_modu
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -20203,7 +20197,7 @@ const declaration_module_global$409$309_statements$item = (value: declaration_mo
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -20231,15 +20225,15 @@ const declaration_module_global$409$309_statements$item = (value: declaration_mo
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -21898,7 +21892,7 @@ const declaration_parameter$324_type = (value: declaration_parameter$325_324$Slo
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -21940,7 +21934,7 @@ const declaration_parameter$324_type = (value: declaration_parameter$325_324$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -23260,7 +23254,7 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_324$Slo
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -23302,7 +23296,7 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_324$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -24619,7 +24613,7 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -24661,7 +24655,7 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -25983,7 +25977,7 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -26025,7 +26019,7 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -27344,7 +27338,7 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -27386,7 +27380,7 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -28710,7 +28704,7 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -28752,7 +28746,7 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -30069,7 +30063,7 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -30111,7 +30105,7 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -31433,7 +31427,7 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -31475,7 +31469,7 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -31640,10 +31634,10 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 			return unbuilt('declaration.parameter.public.type', value);
 	}
 };
-type declaration_parameter_receiver$492_attributes$Item =
+type declaration_parameter_receiver$493_attributes$Item =
 	| ArmInput<PathInput<TypeScriptMap, 'attribute'>, attribute$Slots>
 	| TypeScriptMap['nodes']['attribute'];
-const declaration_parameter_receiver$492_attributes = (value: declaration_parameter_receiver$Slots['attributes']) => {
+const declaration_parameter_receiver$493_attributes = (value: declaration_parameter_receiver$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.receiver.attributes', value);
 	}
@@ -31656,7 +31650,7 @@ const declaration_parameter_receiver$492_attributes = (value: declaration_parame
 	}
 	return attribute$283(value);
 };
-type declaration_parameter_receiver$492_default$Item =
+type declaration_parameter_receiver$493_default$Item =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -32131,7 +32125,7 @@ type declaration_parameter_receiver$492_default$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_parameter_receiver$492_default = (value: declaration_parameter_receiver$Slots['default']) => {
+const declaration_parameter_receiver$493_default = (value: declaration_parameter_receiver$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -32485,7 +32479,7 @@ const declaration_parameter_receiver$492_default = (value: declaration_parameter
 			return unbuilt('declaration.parameter.receiver.default', value);
 	}
 };
-type declaration_parameter_receiver$492_type$Item =
+type declaration_parameter_receiver$493_type$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -32688,7 +32682,7 @@ type declaration_parameter_receiver$492_type$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_parameter_receiver$492_type = (value: declaration_parameter_receiver$Slots['type']) => {
+const declaration_parameter_receiver$493_type = (value: declaration_parameter_receiver$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -32708,7 +32702,7 @@ const declaration_parameter_receiver$492_type = (value: declaration_parameter_re
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -32750,7 +32744,7 @@ const declaration_parameter_receiver$492_type = (value: declaration_parameter_re
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -33183,7 +33177,7 @@ const declaration_type_parameter$360_bounds = (value: declaration_type_parameter
 			case 'symbol':
 				return b.constraint(62);
 			case 'this':
-				return b.constraint(528);
+				return b.constraint(529);
 			case 'unique symbol':
 				return b.constraint(123);
 			case 'unknown':
@@ -33221,7 +33215,7 @@ const declaration_type_parameter$360_bounds = (value: declaration_type_parameter
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -33617,7 +33611,7 @@ const declaration_type_parameter$360_default = (value: declaration_type_paramete
 			case 'symbol':
 				return b.defaultType(62);
 			case 'this':
-				return b.defaultType(528);
+				return b.defaultType(529);
 			case 'unique symbol':
 				return b.defaultType(123);
 			case 'unknown':
@@ -33655,7 +33649,7 @@ const declaration_type_parameter$360_default = (value: declaration_type_paramete
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -34117,7 +34111,7 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -34155,7 +34149,7 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -34638,7 +34632,7 @@ const declaration_variable$437_type = (value: declaration_variable$438_437$Slots
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -34680,7 +34674,7 @@ const declaration_variable$437_type = (value: declaration_variable$438_437$Slots
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -35925,7 +35919,7 @@ const declaration_variable$438_type = (value: declaration_variable$438_437$Slots
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -35967,7 +35961,7 @@ const declaration_variable$438_type = (value: declaration_variable$438_437$Slots
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -36638,7 +36632,7 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -36680,7 +36674,7 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -39889,7 +39883,7 @@ const element_template_substitution$338_type = (value: element_template_substitu
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -39927,7 +39921,7 @@ const element_template_substitution$338_type = (value: element_template_substitu
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 337, 339, 340, 341, 342, 348, 349, 350, 353, 354, 356,
-					365, 366, 368, 369, 390, 395, 447, 449, 528
+					365, 366, 368, 369, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -40341,7 +40335,7 @@ const element_tuple_member$331_type = (value: element_tuple_member$Slots['type']
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -40383,7 +40377,7 @@ const element_tuple_member$331_type = (value: element_tuple_member$Slots['type']
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -40799,7 +40793,7 @@ const element_tuple_member_optional$332_type = (value: element_tuple_member_opti
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -40841,7 +40835,7 @@ const element_tuple_member_optional$332_type = (value: element_tuple_member_opti
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -100353,7 +100347,7 @@ const expression_call$420_typeArguments$item = (value: expression_call$Slots['ty
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -100391,7 +100385,7 @@ const expression_call$420_typeArguments$item = (value: expression_call$Slots['ty
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -102732,7 +102726,7 @@ const expression_call$422_typeArguments$item = (value: expression_call$Slots['ty
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -102770,7 +102764,7 @@ const expression_call$422_typeArguments$item = (value: expression_call$Slots['ty
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -104273,7 +104267,7 @@ const expression_call_construct$255_typeArguments$item = (value: expression_call
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -104311,7 +104305,7 @@ const expression_call_construct$255_typeArguments$item = (value: expression_call
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -104980,7 +104974,7 @@ const expression_call_construct_bare$255_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -105018,7 +105012,7 @@ const expression_call_construct_bare$255_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -106542,7 +106536,7 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$Slo
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -106580,7 +106574,7 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -107801,7 +107795,7 @@ const expression_cast_assertion_angle_bracket$302_type = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -107839,7 +107833,7 @@ const expression_cast_assertion_angle_bracket$302_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -109885,7 +109879,7 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$Slo
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -109923,7 +109917,7 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -110996,7 +110990,7 @@ const expression_collection_object$236_properties$item = (value: expression_coll
 		return unnumbered('expression.collection.object.properties', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 265, 290, 291, 468, 469, 470])) return value;
+		if (seated(value, [1, 265, 290, 291, 469, 470, 471])) return value;
 		return unseated('expression.collection.object.properties', value);
 	}
 	switch (value.$path) {
@@ -114600,7 +114594,7 @@ const expression_instantiation$305_typeArguments$item = (value: expression_insta
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -114638,7 +114632,7 @@ const expression_instantiation$305_typeArguments$item = (value: expression_insta
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -115101,7 +115095,7 @@ const expression_instantiation$347_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -115139,7 +115133,7 @@ const expression_instantiation$347_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -117191,7 +117185,7 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$Slots
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -117233,7 +117227,7 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$Slots
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -130610,7 +130604,7 @@ const file$188_statements = (value: file$Slots['statements']) => {
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -130638,15 +130632,15 @@ const file$188_statements = (value: file$Slots['statements']) => {
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -134281,7 +134275,7 @@ const statement_block$209_statements = (value: statement_block$Slots['statements
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -134309,15 +134303,15 @@ const statement_block$209_statements = (value: statement_block$Slots['statements
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -135812,7 +135806,7 @@ const statement_export$431_declaration = (value: statement_export$Slots['declara
 		return unnumbered('statement.export.declaration', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [205, 206, 244, 247, 249, 300, 310, 311, 312, 316, 318, 321, 474, 475])) return value;
+		if (seated(value, [205, 206, 244, 247, 249, 300, 310, 311, 312, 316, 318, 321, 475, 476])) return value;
 		if (seated(value, [314, 409])) return b.ambientDeclaration(value);
 		return unseated('statement.export.declaration', value);
 	}
@@ -135826,15 +135820,15 @@ const statement_export$431_declaration = (value: statement_export$Slots['declara
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of declaration's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of declaration's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of declaration's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -136542,7 +136536,7 @@ const statement_if$211_alternative$item = (value: statement_if$Slots['alternativ
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -136570,15 +136564,15 @@ const statement_if$211_alternative$item = (value: statement_if$Slots['alternativ
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of alternative's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of alternative's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of alternative's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -137763,7 +137757,7 @@ const statement_if$211_statements$item = (value: statement_if$Slots['statements'
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -137791,15 +137785,15 @@ const statement_if$211_statements$item = (value: statement_if$Slots['statements'
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -142538,7 +142532,7 @@ const statement_loop_counted$213_statements$item = (value: statement_loop_counte
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -142566,15 +142560,15 @@ const statement_loop_counted$213_statements$item = (value: statement_loop_counte
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -143769,7 +143763,7 @@ const statement_loop_do_while$217_statements$item = (value: statement_loop_do_wh
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -143797,15 +143791,15 @@ const statement_loop_do_while$217_statements$item = (value: statement_loop_do_wh
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -145812,7 +145806,7 @@ const statement_loop_for_each$214_statements$item = (value: statement_loop_for_e
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -145840,15 +145834,15 @@ const statement_loop_for_each$214_statements$item = (value: statement_loop_for_e
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -147983,7 +147977,7 @@ const statement_loop_for_each_enumerate$214_statements$item = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -148011,15 +148005,15 @@ const statement_loop_for_each_enumerate$214_statements$item = (
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -149340,7 +149334,7 @@ const statement_loop_while$216_statements$item = (value: statement_loop_while$Sl
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -149368,15 +149362,15 @@ const statement_loop_while$216_statements$item = (value: statement_loop_while$Sl
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -153278,7 +153272,7 @@ const statement_try$218_finalizer$item = (value: statement_try$Slots['finalizer'
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -153306,15 +153300,15 @@ const statement_try$218_finalizer$item = (value: statement_try$Slots['finalizer'
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of finalizer's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of finalizer's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of finalizer's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -154482,7 +154476,7 @@ const statement_try$218_statements$item = (value: statement_try$Slots['statement
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 474, 475
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 417, 418, 419, 430, 431, 475, 476
 				]
 			)
 		)
@@ -154510,15 +154504,15 @@ const statement_try$218_statements$item = (value: statement_try$Slots['statement
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -155250,7 +155244,7 @@ const type_declaration_type_parameter$340_bounds = (value: type_declaration_type
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -155288,7 +155282,7 @@ const type_declaration_type_parameter$340_bounds = (value: type_declaration_type
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -155704,7 +155698,7 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -155742,7 +155736,7 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -156158,7 +156152,7 @@ const type_expression_binary_logical_and$449_types = (value: type_expression_bin
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -156196,7 +156190,7 @@ const type_expression_binary_logical_and$449_types = (value: type_expression_bin
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -156584,7 +156578,7 @@ const type_expression_binary_logical_or$447_types = (value: type_expression_bina
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -156622,7 +156616,7 @@ const type_expression_binary_logical_or$447_types = (value: type_expression_bina
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -157081,7 +157075,7 @@ const type_expression_call_import$390_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -157119,7 +157113,7 @@ const type_expression_call_import$390_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -157489,7 +157483,7 @@ const type_expression_collection_list$365_element = (value: type_expression_coll
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -157527,7 +157521,7 @@ const type_expression_collection_list$365_element = (value: type_expression_coll
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 337, 339, 341, 342, 348, 349, 350, 353, 354, 356, 365,
-					366, 368, 369, 390, 395, 447, 449, 528
+					366, 368, 369, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -157799,7 +157793,7 @@ const type_expression_collection_object$356_members$item = (
 		return unnumbered('type.expression.collection.object.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [189, 298, 357, 358, 363, 364, 417, 418, 419, 430, 431, 471, 472, 473])) return value;
+		if (seated(value, [189, 298, 357, 358, 363, 364, 417, 418, 419, 430, 431, 472, 473, 474])) return value;
 		return unseated('type.expression.collection.object.members', value);
 	}
 	switch (value.$path) {
@@ -158171,7 +158165,7 @@ const type_expression_collection_tuple$366_elements$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -158209,7 +158203,7 @@ const type_expression_collection_tuple$366_elements$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 331, 332, 333, 334, 336, 337, 339, 340, 341, 342,
-					348, 349, 350, 353, 354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					348, 349, 350, 353, 354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -158608,7 +158602,7 @@ const type_expression_conditional$341_alternative = (value: type_expression_cond
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -158646,7 +158640,7 @@ const type_expression_conditional$341_alternative = (value: type_expression_cond
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -159034,7 +159028,7 @@ const type_expression_conditional$341_checkType = (value: type_expression_condit
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -159072,7 +159066,7 @@ const type_expression_conditional$341_checkType = (value: type_expression_condit
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -159460,7 +159454,7 @@ const type_expression_conditional$341_consequence = (value: type_expression_cond
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -159498,7 +159492,7 @@ const type_expression_conditional$341_consequence = (value: type_expression_cond
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -159886,7 +159880,7 @@ const type_expression_conditional$341_extendsType = (value: type_expression_cond
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -159924,7 +159918,7 @@ const type_expression_conditional$341_extendsType = (value: type_expression_cond
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -160349,7 +160343,7 @@ const type_expression_instantiation$342_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -160387,7 +160381,7 @@ const type_expression_instantiation$342_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -160775,7 +160769,7 @@ const type_expression_parenthesized$353_type = (value: type_expression_parenthes
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -160813,7 +160807,7 @@ const type_expression_parenthesized$353_type = (value: type_expression_parenthes
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -161201,7 +161195,7 @@ const type_expression_subscript$350_indexType = (value: type_expression_subscrip
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -161239,7 +161233,7 @@ const type_expression_subscript$350_indexType = (value: type_expression_subscrip
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -161609,7 +161603,7 @@ const type_expression_subscript$350_objectType = (value: type_expression_subscri
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -161647,7 +161641,7 @@ const type_expression_subscript$350_objectType = (value: type_expression_subscri
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 337, 339, 341, 342, 348, 349, 350, 353, 354, 356, 365,
-					366, 368, 369, 390, 395, 447, 449, 528
+					366, 368, 369, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -162017,7 +162011,7 @@ const type_expression_unary_keyof$349_type = (value: type_expression_unary_keyof
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -162055,7 +162049,7 @@ const type_expression_unary_keyof$349_type = (value: type_expression_unary_keyof
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 337, 339, 340, 341, 342, 348, 349, 350, 353, 354, 356,
-					365, 366, 367, 368, 369, 390, 395, 447, 449, 528
+					365, 366, 367, 368, 369, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -162437,7 +162431,7 @@ const type_expression_unary_readonly$367_type = (value: type_expression_unary_re
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -162475,7 +162469,7 @@ const type_expression_unary_readonly$367_type = (value: type_expression_unary_re
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -162917,7 +162911,7 @@ const type_mapped$395_nameType = (value: type_mapped$Slots['nameType']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -162955,7 +162949,7 @@ const type_mapped$395_nameType = (value: type_mapped$Slots['nameType']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -163343,7 +163337,7 @@ const type_mapped$395_type = (value: type_mapped$Slots['type']) => {
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -163385,7 +163379,7 @@ const type_mapped$395_type = (value: type_mapped$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -163789,7 +163783,7 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$Slots['name
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -163827,7 +163821,7 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$Slots['name
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -164215,7 +164209,7 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$Slots['type']) 
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -164257,7 +164251,7 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$Slots['type']) 
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -164661,7 +164655,7 @@ const type_mapped_mutable_optional$395_nameType = (value: type_mapped_mutable_op
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -164699,7 +164693,7 @@ const type_mapped_mutable_optional$395_nameType = (value: type_mapped_mutable_op
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -165087,7 +165081,7 @@ const type_mapped_mutable_optional$395_type = (value: type_mapped_mutable_option
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -165129,7 +165123,7 @@ const type_mapped_mutable_optional$395_type = (value: type_mapped_mutable_option
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -165533,7 +165527,7 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -165571,7 +165565,7 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -165959,7 +165953,7 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -166001,7 +165995,7 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -166405,7 +166399,7 @@ const type_mapped_optional$395_nameType = (value: type_mapped_optional$Slots['na
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -166443,7 +166437,7 @@ const type_mapped_optional$395_nameType = (value: type_mapped_optional$Slots['na
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -166831,7 +166825,7 @@ const type_mapped_optional$395_type = (value: type_mapped_optional$Slots['type']
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -166873,7 +166867,7 @@ const type_mapped_optional$395_type = (value: type_mapped_optional$Slots['type']
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -167277,7 +167271,7 @@ const type_mapped_readonly$395_nameType = (value: type_mapped_readonly$Slots['na
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -167315,7 +167309,7 @@ const type_mapped_readonly$395_nameType = (value: type_mapped_readonly$Slots['na
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -167703,7 +167697,7 @@ const type_mapped_readonly$395_type = (value: type_mapped_readonly$Slots['type']
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -167745,7 +167739,7 @@ const type_mapped_readonly$395_type = (value: type_mapped_readonly$Slots['type']
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -168149,7 +168143,7 @@ const type_mapped_readonly_optional$395_nameType = (value: type_mapped_readonly_
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -168187,7 +168181,7 @@ const type_mapped_readonly_optional$395_nameType = (value: type_mapped_readonly_
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -168575,7 +168569,7 @@ const type_mapped_readonly_optional$395_type = (value: type_mapped_readonly_opti
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -168617,7 +168611,7 @@ const type_mapped_readonly_optional$395_type = (value: type_mapped_readonly_opti
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -169023,7 +169017,7 @@ const type_mapped_readonly_required$395_nameType = (value: type_mapped_readonly_
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -169061,7 +169055,7 @@ const type_mapped_readonly_required$395_nameType = (value: type_mapped_readonly_
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -169449,7 +169443,7 @@ const type_mapped_readonly_required$395_type = (value: type_mapped_readonly_requ
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -169491,7 +169485,7 @@ const type_mapped_readonly_required$395_type = (value: type_mapped_readonly_requ
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -169897,7 +169891,7 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$Slots['na
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -169935,7 +169929,7 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$Slots['na
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -170323,7 +170317,7 @@ const type_mapped_required$395_type = (value: type_mapped_required$Slots['type']
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(528);
+				return b.typeAnnotation(529);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -170365,7 +170359,7 @@ const type_mapped_required$395_type = (value: type_mapped_required$Slots['type']
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -170769,7 +170763,7 @@ const type_optional$333_type = (value: type_optional$Slots['type']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -170807,7 +170801,7 @@ const type_optional$333_type = (value: type_optional$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -171250,7 +171244,7 @@ const type_predicate$328_type = (value: type_predicate$Slots['type']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -171288,7 +171282,7 @@ const type_predicate$328_type = (value: type_predicate$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -171751,7 +171745,7 @@ const type_predicate$343_type = (value: type_predicate$Slots['type']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -171789,7 +171783,7 @@ const type_predicate$343_type = (value: type_predicate$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -172177,7 +172171,7 @@ const type_rest$334_type = (value: type_rest$Slots['type']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 528;
+				return 529;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -172215,7 +172209,7 @@ const type_rest$334_type = (value: type_rest$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 529
 				]
 			)
 		)
@@ -172609,7 +172603,7 @@ const comment_line$129 = (input: PathInput<TypeScriptMap, 'comment.line'>): Retu
 	const text = input.$value;
 	return b.commentLine(text);
 };
-const declaration_import_alias$474 = (
+const declaration_import_alias$475 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 ): ReturnType<typeof b.importAliasEntityName> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'path']);
@@ -172617,25 +172611,25 @@ const declaration_import_alias$474 = (
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.import.alias', 'ambient');
 	if ((input.$modifiers ?? []).includes('typeOnly')) return unflagged('declaration.import.alias', 'typeOnly');
 	return b.importAliasEntityName({
-		name: declaration_import_alias$474_name(input.name),
+		name: declaration_import_alias$475_name(input.name),
 		path:
 			input.path === undefined
 				? missing('declaration.import.alias.path')
-				: declaration_import_alias$474_path(input.path)
+				: declaration_import_alias$475_path(input.path)
 	});
 };
-const declaration_import_alias$475 = (
+const declaration_import_alias$476 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 ): ReturnType<typeof b.importAliasExternalModuleReference> => {
 	const unroutedSlot = unroutedIn(input, ['module', 'name']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.import.alias', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.import.alias', 'ambient');
 	return b.importAliasExternalModuleReference({
-		name: declaration_import_alias$475_name(input.name),
+		name: declaration_import_alias$476_name(input.name),
 		module:
 			input.module === undefined
 				? missing('declaration.import.alias.module')
-				: declaration_import_alias$475_module(input.module),
+				: declaration_import_alias$476_module(input.module),
 		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
@@ -172674,7 +172668,7 @@ const declaration_import_specifier$414 = (
 		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
-const declaration_member_constructor$488 = (
+const declaration_member_constructor$489 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor', 'constructor'>,
 		declaration_member_constructor$Slots
@@ -172692,20 +172686,20 @@ const declaration_member_constructor$488 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor$488_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor$488_parameters$item)
+							declaration_member_constructor$489_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor$489_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor$488_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor$488_statements$item)
+						declaration_member_constructor$489_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor$489_statements$item)
 					)
 	});
 };
-const declaration_member_constructor_private$488 = (
+const declaration_member_constructor_private$489 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.private', 'constructor.private'>,
 		declaration_member_constructor_private$Slots
@@ -172723,21 +172717,21 @@ const declaration_member_constructor_private$488 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_private$488_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_private$488_parameters$item)
+							declaration_member_constructor_private$489_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_private$489_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_private$488_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_private$488_statements$item)
+						declaration_member_constructor_private$489_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_private$489_statements$item)
 					),
 		accessibilityModifier: 53
 	});
 };
-const declaration_member_constructor_protected$488 = (
+const declaration_member_constructor_protected$489 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.protected', 'constructor.protected'>,
 		declaration_member_constructor_protected$Slots
@@ -172755,21 +172749,21 @@ const declaration_member_constructor_protected$488 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_protected$488_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_protected$488_parameters$item)
+							declaration_member_constructor_protected$489_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_protected$489_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_protected$488_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_protected$488_statements$item)
+						declaration_member_constructor_protected$489_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_protected$489_statements$item)
 					),
 		accessibilityModifier: 54
 	});
 };
-const declaration_member_constructor_public$488 = (
+const declaration_member_constructor_public$489 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.public', 'constructor.public'>,
 		declaration_member_constructor_public$Slots
@@ -172787,16 +172781,16 @@ const declaration_member_constructor_public$488 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_public$488_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_public$488_parameters$item)
+							declaration_member_constructor_public$489_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_public$489_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_public$488_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_public$488_statements$item)
+						declaration_member_constructor_public$489_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_public$489_statements$item)
 					),
 		accessibilityModifier: 52
 	});
@@ -173102,7 +173096,7 @@ const declaration_parameter_public$325 = (
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
-const declaration_parameter_receiver$492 = (
+const declaration_parameter_receiver$493 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>,
 		declaration_parameter_receiver$Slots
@@ -173111,9 +173105,9 @@ const declaration_parameter_receiver$492 = (
 	const unroutedSlot = unroutedIn(input, ['attributes', 'default', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.receiver', unroutedSlot);
 	return b.receiverParameterDeclaration({
-		attributes: (input.attributes ?? []).map(declaration_parameter_receiver$492_attributes),
-		type: input.type === undefined ? undefined : declaration_parameter_receiver$492_type(input.type),
-		value: input.default === undefined ? undefined : declaration_parameter_receiver$492_default(input.default),
+		attributes: (input.attributes ?? []).map(declaration_parameter_receiver$493_attributes),
+		type: input.type === undefined ? undefined : declaration_parameter_receiver$493_type(input.type),
+		value: input.default === undefined ? undefined : declaration_parameter_receiver$493_default(input.default),
 		override: (input.$modifiers ?? []).includes('override'),
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
@@ -175865,10 +175859,10 @@ const type_primitive_void$39 = (input: PathInput<TypeScriptMap, 'type.primitive.
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.void', unroutedSlot);
 	return 39;
 };
-const type_receiver$528 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
+const type_receiver$529 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.receiver', unroutedSlot);
-	return 528;
+	return 529;
 };
 const type_rest$334 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.rest', 'rest'>, type_rest$Slots>
@@ -175935,14 +175929,14 @@ const comment_line = (input: PathInput<TypeScriptMap, 'comment.line'>) => {
 };
 const declaration_import_alias = (input: PathInput<TypeScriptMap, 'declaration.import.alias'>) => {
 	if (input.name !== undefined && input.path !== undefined && input.module === undefined) {
-		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(input);
+		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(input);
 		if ((input.$modifiers ?? []).includes('ambient'))
-			return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(input, ['ambient'])));
+			return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(input, ['ambient'])));
 		throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
 	}
-	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(input);
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$476(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(input, ['ambient'])));
+		return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
 };
 const declaration_import_namespace = (input: PathInput<TypeScriptMap, 'declaration.import.namespace'>) => {
@@ -175956,7 +175950,7 @@ const declaration_member_constructor = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 ) => {
 	if (input.attributes !== undefined) return unrouted('declaration.member.constructor', 'attributes');
-	return declaration_member_constructor$488(input);
+	return declaration_member_constructor$489(input);
 };
 const declaration_member_constructor_private = (
 	input: ArmInput<
@@ -175965,7 +175959,7 @@ const declaration_member_constructor_private = (
 	>
 ) => {
 	if (input.attributes !== undefined) return unrouted('declaration.member.constructor.private', 'attributes');
-	return declaration_member_constructor_private$488(input);
+	return declaration_member_constructor_private$489(input);
 };
 const declaration_member_constructor_protected = (
 	input: ArmInput<
@@ -175974,7 +175968,7 @@ const declaration_member_constructor_protected = (
 	>
 ) => {
 	if (input.attributes !== undefined) return unrouted('declaration.member.constructor.protected', 'attributes');
-	return declaration_member_constructor_protected$488(input);
+	return declaration_member_constructor_protected$489(input);
 };
 const declaration_member_constructor_public = (
 	input: ArmInput<
@@ -175983,7 +175977,7 @@ const declaration_member_constructor_public = (
 	>
 ) => {
 	if (input.attributes !== undefined) return unrouted('declaration.member.constructor.public', 'attributes');
-	return declaration_member_constructor_public$488(input);
+	return declaration_member_constructor_public$489(input);
 };
 const declaration_member_enum_member = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
@@ -176038,7 +176032,7 @@ const declaration_module_global = (
 const declaration_parameter_receiver = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ) => {
-	return declaration_parameter_receiver$492(input);
+	return declaration_parameter_receiver$493(input);
 };
 const declaration_type_enum = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
@@ -176939,7 +176933,7 @@ const type_primitive_void = (input: PathInput<TypeScriptMap, 'type.primitive.voi
 	return type_primitive_void$39(input);
 };
 const type_receiver = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
-	return type_receiver$528(input);
+	return type_receiver$529(input);
 };
 const type_rest = (input: ArmInput<PathInput<TypeScriptMap, 'type.rest'>, type_rest$Slots>) => {
 	return type_rest$334(input);

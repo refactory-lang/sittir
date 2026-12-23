@@ -1191,7 +1191,7 @@
           "'as'",
           "identifier",
           "'.'",
-          "identifier"
+          "_identifier_name"
         ],
         "lookahead": "'.'",
         "interpretations": [
