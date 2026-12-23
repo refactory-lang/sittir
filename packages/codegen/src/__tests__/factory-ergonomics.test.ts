@@ -24,21 +24,6 @@ describe('factory ergonomics', () => {
 			expect(content).toMatch(/case ['"]parameters['"]:[\s\S]*?F\.buildParameters\(/);
 		});
 
-		it('_resolveOneBranch handles arrays by wrapping with children', async () => {
-			const { readFileSync } = await import('node:fs');
-			const { resolve } = await import('node:path');
-			const content = readFileSync(resolve(import.meta.dirname, '../../../rust/src/factories/coerce.ts'), 'utf-8');
-			expect(content).toMatch(/Array\.isArray\(v\).*_wrapWithChildren/s);
-		});
-	});
-
-	describe('Gap 4: single value at wrapper position auto-wraps', () => {
-		it('_resolveOneBranch wraps non-matching UntypedNode as single child', async () => {
-			const { readFileSync } = await import('node:fs');
-			const { resolve } = await import('node:path');
-			const content = readFileSync(resolve(import.meta.dirname, '../../../rust/src/factories/coerce.ts'), 'utf-8');
-			expect(content).toMatch(/isNodeValue\(v\).*\$type.*_wrapWithChildren/s);
-		});
 	});
 
 	describe('Gap 5: single-field factory signatures', () => {

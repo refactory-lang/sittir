@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { looseResolvers, type LooseResolverTables } from '../src/loose-resolvers.ts';
+import { SOURCE } from '../src/source-stamp.ts';
+import { Source } from '../src/source.ts';
 
 const IDENT = 1;
 const POINT = 2;
@@ -63,5 +65,46 @@ describe('looseResolvers', () => {
 			tables({ wrapKindIds: { outer: 10, inner: 11 }, wrapElementKinds: { outer: 'inner' }, wrapDirectKinds: new Set(['outer']) })
 		);
 		expect(wrapArray('outer', [1])).toEqual({ kind: 'outer', children: [{ kind: 'inner', children: [1] }] });
+	});
+
+	it('sends a bare value that fits several arms to the declared default, and refuses it where none is declared', () => {
+		const two = { alpha: (rest: unknown) => ({ alpha: rest }), beta: (rest: unknown) => ({ beta: rest }) };
+		const { resolveOne } = looseResolvers(tables({ stringCapableBranches: new Set(['alpha', 'beta']) }) as never as LooseResolverTables<typeof two>);
+		const { resolveOne: bound } = looseResolvers<typeof two>({ ...(tables({ stringCapableBranches: new Set(['alpha', 'beta']) }) as never as LooseResolverTables<typeof two>), fromMap: two });
+		expect(bound('Q', [], ['alpha', 'beta'], 'beta')).toEqual({ beta: 'Q' });
+		expect(() => resolveOne('Q', [], ['alpha', 'beta'])).toThrow('declare the arm (defaultArm())');
+	});
+
+	it('builds the only branch of an array slot through its wrappers', () => {
+		const { resolveOneBranch } = looseResolvers<FromMap>(tables({ wrapKindIds: { outer: 10 } }));
+		expect(resolveOneBranch([1, 2], 'outer')).toEqual({ kind: 'outer', children: [1, 2] });
+	});
+
+	it('wraps a node of another kind, and passes its own kind and an alternate one through', () => {
+		const { resolveOneBranch } = looseResolvers<FromMap>(tables({ wrapKindIds: { outer: 10 } }));
+		const node = ($type: number) => ({ $type, [SOURCE]: Source.Factory });
+		expect(resolveOneBranch(node(IDENT), 'outer')).toEqual({ kind: 'outer', children: [node(IDENT)] });
+		expect(resolveOneBranch(node(10), 'outer')).toEqual(node(10));
+		expect(resolveOneBranch(node(IDENT), 'outer', [IDENT])).toEqual(node(IDENT));
+	});
+
+	it('admits a member id where the slot names one of the enums holding it', () => {
+		const { resolveOne } = looseResolvers<FromMap>(
+			tables({ kindIdStored: new Set([3]), kindNames: new Map([[3, 'string_keyword']]), enumsOfMember: { 3: ['predefined_type'] } })
+		);
+		expect(resolveOne(3, ['predefined_type'], [])).toBe(3);
+		expect(() => resolveOne(3, ['identifier'], [])).toThrow('cannot resolve value to any of [identifier]: 3');
+	});
+
+	it('keeps a number on a mixed-enum slot only when the slot stores that id', () => {
+		const { resolveKindEnum } = looseResolvers<FromMap>(tables());
+		expect(resolveKindEnum(3, [3], () => 'resolved')).toBe(3);
+		expect(resolveKindEnum(4, [3], () => 'resolved')).toBe('resolved');
+	});
+
+	it('refuses a $type tag that is not the id of a kind the slot takes, and reads no `kind` key', () => {
+		const { resolveOne, splitTag } = looseResolvers<FromMap>(tables());
+		expect(() => resolveOne({ $type: POINT }, [], ['other'])).toThrow('the $type tag 2 is not a kind id of [other]');
+		expect(splitTag({ kind: 'point' })).toBeUndefined();
 	});
 });

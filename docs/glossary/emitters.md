@@ -1893,113 +1893,6 @@ factory-bearing pattern leaf has one; a leaf with a factory and no pattern is an
 
 A stored leaf's row carries `word: F.<builder>` when the kind is a word kind (`wordMakerOf`). `_buildGuardedText` and `_resolveBareText` make the word with it, after the site's lookup, only when a resolver passed a site; without one the row's guarded `factory` runs.
 
-### `packages/codegen/src/emitters/from.ts::emitResolveByKindHelper`
-
-```text
-/**
- * Emits the `_resolveByKind` generic helper into generated from.ts.
- *
- * @remarks
- * Generic over the kind literal so the return type is the precise
- * `ReturnType<_FromMap[K]>` — each per-kind factory's output flows through,
- * not a widened `AnyUntypedNode` union. Callers pass a narrow kind (string-
- * literal from the field's content types or narrowed via an `in`-check
- * against `_fromMap`) to get the specific return shape back. The internal
- * sideways cast routes around per-slot parameter variance without going
- * through `unknown` / `any`.
- *
- * @param lines - Output lines array to push into.
- */
-```
-
-A bag's `$type` tag is a kind id, never a name and never a supertype: the tag always names the kind that is built, and the key is the node's own discriminant, so a grammar slot named `kind` is always plain data.
-
-#### body
-
-```text
-// Type guard for keyof _FromMap so `kind in _fromMap` checks elsewhere
-// narrow the string parameter without an unchecked cast.
-```
-
-It emits `_fromOfTag(tag, candidates)`, the one reading of a `$type` tag: a numeric tag that is the id of a kind with a from() coercer, and that the slot admits, names that kind. The slot admits a tag exactly when it would admit the node the tag builds: the tag is a candidate itself, or its id is in `_BARE_ACCEPTS[candidate]`, the table `bareAcceptClosure` derives for bare routing (a candidate's bare-input slot kinds, expanded through enum members and followed down every admitted kind). Any other tag throws `the $type tag <tag> is not a kind id of [<candidates>]`, at every resolver site: `_resolveOne`, `_resolveOneBranch`, `_resolveOneLeaf` and `_listElements` (which passes the wrapper and the element slot's leaf and branch kinds as `tagKinds`). `_splitTag` is the one test for a tagged bag: a plain object that is neither a node (`isNode`) nor a coordinate (`isCoordinate`) and has a `$type` key, split into the tag and the rest. A coordinate also carries `$type`, so without the second test an unread child of a parsed node would be split into its kind and a bag holding only its handle and span.
-
-Bare-accept closure per grammar (kinds with a closure row, largest closure, and resolver call sites `_resolveOne` / `_resolveMany` / `_resolveOneBranch` / `_resolveOneLeaf` / `_listElements`): rust 88 rows, largest 114, sites 215/45/183/39/18; typescript 73 rows, largest 122, sites 281/37/142/50/8; python 71 rows, largest 89, sites 171/31/93/22/20; regex 12 rows, largest 3, sites 22/2/17/19/0; scm 5 rows, largest 9, sites 19/14/8/11/0.
-
-`_resolveByKind` takes a leaf kind's bag as `{ $type, text }`: `_splitTag` has already removed the `$type` tag, so for a kind in
-the leaf registry the remaining payload hands its `text` to the leaf's
-resolver, and one without a string `text` throws naming the shape. Bare
-strings, numbers and built nodes pass through unchanged.
-
-### `packages/codegen/src/emitters/from.ts::emitResolveOneHelper`
-
-A value names its own kind when it is a node or a coordinate (`isNodeValue`, the one test every coercer asks before reading a value as a config, a tag or a scalar): a coordinate is a node of its `$type` that the read left unread, so a parsed node's shallow child reaches `from()` as one, and `_resolveOne` admits it by that `$type` and returns it as stored, never hydrated (`from()` holds no tree to read it with). A coordinate whose kind the slot does not list goes through the same arm search as a node, and is returned as it is when no single arm takes it.
-
-A bare string that none of the slot's kinds builds is refused. Once every route has failed (the text kinds by rank, a sole leaf, a keyword branch, a tag, a string-capable or declared default arm), `_resolveOne` throws, naming the slot's text kinds, or every kind it admits where it has none. A string is returned as it is only where the slot admits no kind, as an affixed kind's own content does.
-
-The order of the three kind-route branches is load-bearing. A value that
-already carries a `$type` is a finished node, so it short-circuits and is
-returned as-is BEFORE the several-arms error: only a value with no identity of
-its own can sensibly be routed into an arm, and a typed node that happens to
-fit two arms is not ambiguous, it is done. Single-arm wrapping still runs
-first, so a bare `identifier` node passed where an arm is expected is still
-lifted into that arm.
-
-```text
-/**
- * Emits the `_resolveOne` generic helper into generated from.ts.
- *
- * @remarks
- * Resolvers are emitted with a `<T>` type parameter so the call site can
- * name the expected slot shape (`_resolveOne<FunctionItem>`); no `extends`
- * constraint because the factory-emitted node interfaces don't all
- * structurally satisfy `AnyUntypedNode` (they omit the `named` property), and
- * adding such a constraint would force every call site to re-widen. The
- * input is the closed `_FromFieldInput` union so no caller has to cast
- * anything loose.
- *
- * @param lines - Output lines array to push into.
- */
-```
-
-#### body
-
-```text
-// Generic <T> reflects the caller-supplied slot shape. Body branches
-// produce either a factory output, a scalar leaf, a resolved branch,
-// or pass the input through unchanged. Each branch tail asserts to T —
-// the runtime guarantees agree with the assertion: factory outputs
-// satisfy the slot's UntypedNode shape; scalar/leaf factories produce
-// Terminal<kind, text> matching the leaf interface; resolveByKind
-// dispatches through `_FromMap` whose return type is the slot's
-// factory output. Single-site cast keeps the helper readable; per-call
-// assertions would clutter every consumer.
-```
-
-#### body
-
-```text
-// Gap B: an unresolved object/array would otherwise pass through raw and
-// get embedded in the tree, surfacing only later as a confusing node
-// error. Scalars (string/number/boolean) are excluded — some call sites
-// deliberately rely on scalar passthrough to coerceKindEnumStorage.
-```
-
-#### kind-tagged config
-
-A `$type` config builds its named kind and then goes back through the same routing as any built node, so a config naming a kind the slot admits only through a wrapper or list (a `field_declaration` at an enum variant's body) is seated by the bare-accept tables instead of being stored unwrapped.
-
-#### `_listElements`
-
-`_listElements(input, wrapperKind, resolve, tagKinds, bagKinds?)`: the loose list
-call's elements, resolved. Every argument is an element: the coercer splits
-a leading options object off with `leadingOptionsSplit` before calling it. When the list's content is one
-transparent wrapper (`wrapperKind`), a kind-less plain object among the
-elements is that wrapper's own config and builds through the wrapper's
-coercer before the slot resolver sees it, since the element slot is the
-wrapper's content and a kind-less config there would have no single kind to
-take it; every other element goes to `resolve`, the element slot's resolver
-supplied by `emitSeparatedListFrom`.
-
 ### `packages/codegen/src/emitters/from.ts::soleElementKindOf`
 
 ```text
@@ -9914,24 +9807,7 @@ ids at wrapper-only slots until arrays started resolving per element.
 
 What a grammar's scalar resolver can resolve: the true and false members of its boolean kind (found in the kind entries, so a boolean kind whose members are missing resolves nothing), the numeric leaf kinds it tries by pattern, and `resolves`, true when either exists. It is the one fact behind every scalar emission: `_resolveScalar` is emitted only when `resolves`, and so is the scalar branch in `_resolveOne` and `_resolveOneLeaf`, so a grammar with no scalars (scm) carries neither, and a scalar falls through unchanged (`return v`), as it did when the resolver answered nothing.
 
-### `packages/codegen/src/emitters/from.ts::emitScalarFallthrough`
-
-The scalar branch of `_resolveOne` and `_resolveOneLeaf`: a boolean, number or bigint is offered to `_resolveScalar`, and a defined answer is the value. Emitted from one place so the two resolvers cannot drift.
-
 ### `packages/codegen/src/emitters/from.ts::emitResolverHelpers`
-
-In `_resolveOne`, a value that is neither a config object nor kinded data hoists into a branch arm only when that arm is the slot's sole branch kind or its declared default arm; a string additionally needs the arm to be string-capable. A bare string never picks an arm by elimination among several — which kind it names is not decided by its text — so a string no leaf accepts throws when any arm could take it.
-
-`_resolveBareText` tests the slot's text leaves in lexical-rank order, counting an envelope arm's leaves (`_ENVELOPE_TEXT_LEAVES`, from `transparentEnvelopeTextLeaves`) as the slot's own. A text reached through an envelope is passed as text to the envelope's coercer, which runs its own keyword extraction and rank, so `left: 'result'` builds the same `_lhs_expression` envelope the strict surface spells and `left: 'async'` builds the envelope around the keyword arm.
-
-`_resolveByKind` builds a kind-tagged value by its shape. A tag naming a kind built from text (`builtFromText`) with a string `text` takes the registry's checked text path (`_buildGuardedText`); a kind with slots takes any other object as its config (`{ $type, content: 'n' }`); a slotless kind (`_SLOTLESS_TEXT_KINDS`, the `fixed` and `stored` forms) has no config, so a tag without its text is refused naming the shape. The node reviver builds through it, so JSON writes such kinds by their slots.
-
-`_resolveKindEnum` and `_resolveKindEnumItems` serve a mixed-enum slot, one that stores some kinds as their id and the rest as nodes. They take the slot's stored kind ids (`kindEnumMemberDiscriminants`) and keep a number only when it is one of them; any other number is a value for the slot's resolver, which reads it as a numeric leaf or builds the token it names. The grammar-wide `_KIND_ID_STORED` is not the test: `rs.kinds.Comma` among a token tree's items is a token to build, since that slot stores only `$` as an id. `_resolveKindEnumItems` applies the test to each item of a list, so a revived list keeps its stored ids and resolves the rest.
-
-`_listElements` passes an element that is already the list's wrapper kind through untouched and resolves only the others to the wrapper's content; resolving a built wrapper toward an alias content kind would nest it inside that alias.
-
-The node resolvers (`_resolveOne`, `_resolveMany`, `_resolveOneLeaf`, `_resolveOneBranch`, `_resolveManyLeaf`, `_resolveManyBranch`, `_wrapArray`) take the slot's kinds as the type argument `T` and return `Admit<T>`: what they produce is a node of one of those kinds, built or passed through, and the builders they feed admit nodes by kind.
-
 #### body
 
 ```text
@@ -10015,10 +9891,6 @@ The node resolvers (`_resolveOne`, `_resolveMany`, `_resolveOneLeaf`, `_resolveO
 // `true` input doesn't get misrouted through `_resolveScalar` into
 // a `boolean_literal` factory call.
 ```
-
-#### _TEXT_KINDS_BY_RANK
-
-A mixed-enum slot resolves a bare string by keyword extraction first, then lexical rank, as tree-sitter does. `_keywordOf(v, [[text, kindId], …])` (table from `keywordArmTextMapExpr`) returns the kind id of the slot's keyword arm whose text equals the string, and only a string that is no keyword arm goes on to the resolver below; a slot with no keyword arm emits no `_keywordOf`. An array slot applies the same rule per element: each element is `_keywordOf(e, …) ?? <the slot's scalar resolution of e>`, so an element that is a keyword arm's text is stored as the arm's kind id before the element resolver could build a leaf or a scalar from it. The array goes through `listStorage` with that element resolution as its item function, the helper every list slot stores through, so an element that resolves to `undefined` is dropped and an absent element never reaches the node. Non-keyword fixed-text arms keep going through the rank. The emitted from-module lists every registered text kind in `lexicalRank` order. `_resolveBareText(v, kinds)` walks that list, skips kinds the slot does not admit, and builds the first kind whose row accepts the text; the runtime never ranks anything itself. When a slot admits text kinds and none accepts, `_resolveOne` throws `"<text>" matches none of [<kinds>]`. `_resolveOneLeaf` builds a single-leaf slot through `_buildGuardedText`, which throws `"<text>" is not the text of <kind>` when a fixed-text kind's `values` do not hold the text; a pattern or lexed kind's text is refused by the builder it calls (the leaf guard, or the interior projection), so the text is checked once. The keyword-text table (`_KEYWORD_BRANCH_BY_TEXT`) keeps exact identity and is asserted unique at codegen: one keyword text building two branches is an error.
 
 ### `packages/codegen/src/emitters/from.ts::FromEmitter`
 

@@ -93,15 +93,9 @@ describe('a wrapper over an enum-bearing slot accepts the enum members bare (rul
 		expect(emitted).toContain('type_annotation: new Set([1, 2, 3])');
 	});
 
-	it("the _ENUMS_OF_MEMBER table names each member id's enums, so a member id is admitted where one of them is", () => {
+	it("the _ENUMS_OF_MEMBER table names each member id's enums", () => {
 		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
 		expect(emitted).toContain('const _ENUMS_OF_MEMBER: Record<number, readonly (string)[] | undefined> = {');
 		expect(emitted).toContain("1: ['predefined_type'], 2: ['predefined_type']");
-		expect(emitted).toContain('(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e))');
-	});
-
-	it('a number at a kind-enum slot is the discriminant only when it is a kind id the slot stores', () => {
-		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
-		expect(emitted).toContain('return typeof v === "number" && stored.includes(v) ? (v as T) : resolve();');
 	});
 });

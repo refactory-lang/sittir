@@ -98,18 +98,4 @@ describe('arm.default reaches the emitted resolver as a hoist target', () => {
 		expect(set).toContain("'_impl_positive'");
 		expect(set).toContain("'_impl_negative'");
 	});
-
-	it('hoists a bare, kindless value into the default inline — no shared arm-picking helper exists', () => {
-		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(true, kindEntries))});
-
-		expect(src).not.toContain('function _pickArm(');
-		expect(src).toContain('typeof v === "object" && !Array.isArray(v)');
-		expect(src).toContain('candidates.includes(defaultArm)');
-	});
-
-	it('emits a clear ambiguity error when no default is declared', () => {
-		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(false, kindEntries))});
-
-		expect(src).toContain('declare the arm (defaultArm())');
-	});
 });

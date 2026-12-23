@@ -62,25 +62,12 @@ function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 	return makeNodeMapWith(nodes);
 }
 
-describe('_wrapArray builds a nested list envelope from an array (rule 4)', () => {
+describe('the wrap tables of a nested list envelope (rule 4)', () => {
 	const emitted = emitFrom({ grammar: 'synth', nodeMap: withIdTables((kindEntries) => makeNodeMap(kindEntries), ID_TABLES).nodeMap, generatedIdTables: ID_TABLES });
 
 	it('marks the envelope direct and its list target as its wrap element', () => {
 		expect(emitted).toContain('const _wrapDirectKinds: ReadonlySet<string> = new Set([');
 		expect(emitted).toContain("['type_arguments']");
 		expect(emitted).toContain("type_arguments: 'type_arguments_elements'");
-	});
-
-	it('recurses into the list target before wrapping the envelope, never collapsing to one element', () => {
-		expect(emitted).toContain('function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {');
-		expect(emitted).toContain(
-			'if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {'
-		);
-		expect(emitted).toContain('return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;');
-	});
-
-	it('routes the single-kind array branch through _wrapArray, not an inline duplicate', () => {
-		expect(emitted).toContain('return _wrapArray(kind, v) as Admit<T>;');
-		expect(emitted).not.toContain('const resolved = v.map(e => {');
 	});
 });
