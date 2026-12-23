@@ -24,6 +24,8 @@ const code: FrameCode<string, string> = {
 	build: (builder, ...args) => `${builder}(${given(args)})`,
 	config: (entries) => `{ ${entries.map(([key, value]) => `${key}: ${value}`).join(', ')} }`,
 	list: (...items) => `[${given(items)}]`,
+	fixed: (value) => `${value} as const`,
+	filled: (key, items) => `filled(${key}, ${items})`,
 	choose: (condition, stated, otherwise) => `(${condition} ? ${stated} : ${otherwise})`,
 	every: (conditions) => conditions.join(' && '),
 	not: (condition) => `!${condition}`,
@@ -161,6 +163,21 @@ describe('what an absent slot leaves out', () => {
 		expect(writeFrame(code, arm)).toBe('arm({ a: (l === undefined && !flag ? undefined : holder({ left: (l === undefined ? undefined : l), right: (flag ? r : undefined) })) })');
 	});
 
+	it('is decided by the slot the others are only stated beside', () => {
+		const arm = armOf();
+		put(arm, [deep[0]!, { key: 'receiver' }], { value: 'r', slot: 'receiver', presence: { absent: 'r === undefined' } });
+		put(arm, [deep[0]!, { key: 'rest' }], { value: 'p', slot: 'parameters', needs: [['receiver']], presence: { absent: 'p === undefined' } });
+		expect(writeFrame(code, arm)).toBe('arm({ a: (r === undefined ? undefined : holder({ receiver: r, rest: (p === undefined ? undefined : p) })) })');
+	});
+
+	it('is asked of one of two slots that are only stated together', () => {
+		const arm = armOf();
+		put(arm, [deep[0]!, { key: 'from' }], { value: 'x', slot: 'x', needs: [['y']], presence: { absent: 'x === undefined' } });
+		put(arm, [deep[0]!, { key: 'to' }], { value: 'y', slot: 'y', needs: [['x']], presence: { absent: 'y === undefined' } });
+		put(arm, [deep[0]!, { key: 'by' }], { value: 'z', slot: 'z', needs: [['x', 'w']], presence: { absent: 'z === undefined' } });
+		expect(writeFrame(code, arm)).toContain('arm({ a: (y === undefined && z === undefined ? undefined : holder({ from:');
+	});
+
 	it('is nothing where no slot on its way may be left out: the value says it is missing', () => {
 		const arm = armOf();
 		put(arm, [{ key: 'a', builder: 'holder' }, { key: 'b' }], { value: 'x', presence: absent, missing: 'missing()' });
@@ -189,9 +206,9 @@ describe('the parts of one key', () => {
 		const at: readonly PortableSlotStep[] = [{ key: 'modifiers', builder: 'spread', optional: true }, { key: 'elements' }];
 		put(arm, at, { items: [{ spread: 'xs' }], presence: { absent: 'xs.length === 0' } });
 		put(arm, at, { value: '119', from: 'modifier', presence: { stated: 'final' } });
-		expect(writeFrame(code, arm)).toBe('arm({ modifiers: (xs.length === 0 && !final ? undefined : spread(...(final ? [119] : []), ...(xs.length === 0 ? [] : xs))) })');
+		expect(writeFrame(code, arm)).toBe('arm({ modifiers: (xs.length === 0 && !final ? undefined : spread(...filled(elements, [...(final ? [119] as const : []), ...xs]))) })');
 		put(arm, at, { value: '140', from: 'preset' });
-		expect(writeFrame(code, arm)).toBe('arm({ modifiers: spread(140, ...(final ? [119] : []), ...(xs.length === 0 ? [] : xs)) })');
+		expect(writeFrame(code, arm)).toBe('arm({ modifiers: spread(140, ...(final ? [119] as const : []), ...xs) })');
 	});
 
 	it('are the slot where it is stated and the preset where it is not, when the key holds one value', () => {
@@ -202,7 +219,7 @@ describe('the parts of one key', () => {
 	});
 
 	it('write a text given to the slot through the builder a modifier or a preset names there, and anything else as it is', () => {
-		const text = { given: 'typeof n === "string"', value: 'n' };
+		const text = { given: 'typeof n === "string"', through: (builder: string) => `${builder}(n)` };
 		const arm = armOf();
 		place(arm, 'name', { value: 'f(n)', text });
 		buildText(arm, 'name', { builder: 'one', stated: 'computed' });
@@ -233,7 +250,9 @@ describe('a mount that may be left out', () => {
 		put(arm, [mounted, { key: 'value' }], { value: 'v', presence: { absent: 'v === undefined' } });
 		expect(writeFrame(code, arm)).toBe('(v === undefined ? holder({ path: p }) : holder.pub({ path: p, value: v }))');
 		put(arm, [mounted, { key: 'tokens' }], { value: 't', presence: { absent: 't === undefined' } });
-		expect(writeFrame(code, arm)).toBe('(v === undefined && t === undefined ? holder({ path: p }) : holder.pub({ path: p, value: (v === undefined ? undefined : v), tokens: (t === undefined ? undefined : t) }))');
+		expect(writeFrame(code, arm)).toBe(
+			'(v === undefined ? (t === undefined ? holder({ path: p }) : holder.pub({ path: p, value: (v === undefined ? undefined : v), tokens: t })) : holder.pub({ path: p, value: v, tokens: (t === undefined ? undefined : t) }))'
+		);
 	});
 
 	it('is always entered where a preset names it, whatever its step says', () => {
@@ -241,6 +260,23 @@ describe('a mount that may be left out', () => {
 		descend(arm, [mounted], true);
 		put(arm, [mounted, { key: 'value' }], { value: 'v' });
 		expect(writeFrame(code, arm)).toBe('holder.pub({ value: v })');
+	});
+
+	it('is left out over a mount already entered, and that one stays', () => {
+		const arm = armOf('holder');
+		const pub: PortableSlotStep = { key: 'content', builder: 'holder.pub', mounted: { call: 'child', key: 'content' } };
+		put(arm, [pub, { key: 'name' }], { value: 'n' });
+		put(arm, [pub, { key: 'scope', builder: 'holder.pub.as', optional: true, mounted: { call: 'keyed', key: 'scope', seats: 'direct' } }, { key: 'items' }], { items: ['x', { spread: 'xs' }], presence: { absent: 'x === undefined' } });
+		expect(writeFrame(code, arm)).toBe('(x === undefined ? holder.pub({ name: n }) : holder.pub.as({ name: n, scope: [x, ...xs] }))');
+	});
+
+	it('is a flattened group too, which fills its keys in the holder or leaves them all out', () => {
+		const arm = armOf();
+		place(arm, 'body', { value: 'b' });
+		const group: PortableSlotStep = { key: 'group', flatten: true, optional: true };
+		put(arm, [group, { key: 'parameter' }], { value: 'p', slot: 'name', presence: { absent: 'p === undefined' } });
+		put(arm, [group, { key: 'type' }], { value: 't', slot: 'type', needs: [['name']], presence: { absent: 't === undefined' } });
+		expect(writeFrame(code, arm)).toBe('(p === undefined ? arm({ body: b }) : arm({ body: b, parameter: p, type: (t === undefined ? undefined : t) }))');
 	});
 
 	it('takes a deeper mount over the same key, which is left out with it', () => {

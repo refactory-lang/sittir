@@ -331,12 +331,12 @@ describe('a lambda, whose block body holds statements and whose expression body 
 	});
 
 	it.each([
-		['|| { g(); 1 }', false],
-		['|| { a; 1 }', true],
-		['|| {}', true],
-		['|| 1', true],
-		['|| -> i32 { 1 }', true]
-	] as const)('rust: %s builds the closure kind its text parses to', async (text, generates) => {
+		['|| { g(); 1 }'],
+		['|| { a; 1 }'],
+		['|| {}'],
+		['|| 1'],
+		['|| -> i32 { 1 }']
+	] as const)('rust: %s builds the closure kind its text parses to', async (text) => {
 		using engine = await createEngine(await languageByName('rust'), { api: 'strict' });
 		const runtime = await portableRuntime(engine);
 		const generated = scopeBuilders(engine, (await generatedBuild('rust')) as object);
@@ -354,8 +354,7 @@ describe('a lambda, whose block body holds statements and whose expression body 
 		const lambda = lambdaIn(runtime, engine, source);
 		expect(parsed).toBeDefined();
 		expect((runtime.build(lambda) as { readonly $type: number }).$type).toBe(parsed);
-		if (generates) expect((run(lambda) as { readonly $type: number }).$type).toBe(parsed);
-		else expect(() => run(lambda)).toThrow(NOT_GENERATED);
+		expect((run(lambda) as { readonly $type: number }).$type).toBe(parsed);
 	});
 });
 
@@ -609,16 +608,8 @@ describe('a path the generated build leaves out names the cause it meets', () =>
 			?.message.slice(path.length + 2);
 
 	it.each([
-		['rust', 'modifier.visibility.public.internal', 'a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot'],
-		['rust', 'modifier.visibility.public.restricted', "path's step at visibilityModifierPubScope is mounted, not a plain slot"],
-		['java', 'declaration.member.field.private', "modifier static's preset is not one keyword"],
 		['python', 'clause.catch', 'arm ExceptClause builds type through more than one form'],
-		['typescript', 'expression.lambda', 'arm ArrowFunction builds parameters through more than one form'],
-		['python', 'element.resource', 'a container at content with no builder of its own'],
-		['rust', 'declaration.function', 'a container at content with no builder of its own'],
-		['typescript', 'declaration.member.method.signature.public', 'a seat at name with modifier-built contents'],
-		['typescript', 'type.expression.function', "parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"],
-		['typescript', 'statement.export', "exportClause's step at content is mounted, not a plain slot"]
+		['typescript', 'expression.lambda', 'arm ArrowFunction builds parameters through more than one form']
 	] as const)('%s: %s', async (grammar, path, cause) => {
 		const { kinds } = await languageByName(grammar);
 		expect(unfitCauseOf(grammar, path)).toBe(cause.replace(/^arm (\w+)/, (_, kind: string) => `arm ${(kinds as Readonly<Record<string, unknown>>)[kind]}`));
@@ -731,6 +722,27 @@ describe('a list slot whose rule needs two items', () => {
 	it.each(['or', 'and'] as const)('typescript: a %s type takes one, since its fold has a form for one item', async (operator) => {
 		const [interpreted, generated] = await bothBuilds('typescript', { $path: `type.expression.binary.logical.${operator}`, types: ['B'] } as never);
 		expect([interpreted, generated]).toEqual(Array.from({ length: 2 }, () => (operator === 'or' ? '| B' : '& B')));
+	});
+});
+
+describe('slots held by two alternatives of one choice', () => {
+	it('are never routed by one form of an arm', async () => {
+		const { build } = (await import('../../../rust/src/portable/table.ts')) as { readonly build: { readonly paths: Readonly<Record<string, { readonly arms: readonly { readonly slots: readonly { readonly name: string }[]; readonly owners?: readonly (readonly number[])[] }[] }>> } };
+		const [arm] = build.paths['attribute']!.arms;
+		expect(arm!.owners!.map((owner) => owner.map((i) => arm!.slots[i]!.name))).toEqual([['path', 'value'], ['path', 'tokens']]);
+	});
+
+	it("rust: both builds build an attribute's value or its tokens, and refuse the two together", async () => {
+		const { tokens } = (await readAt('rust', '#[derive(Debug)]\nstruct S;\n', 'attribute')) as unknown as { readonly tokens: unknown };
+		const value = 'x';
+		const attribute = (slots: object): PortableStructure => ({ $path: 'attribute', path: 'doc', ...slots }) as unknown as PortableStructure;
+		expect(await bothBuilds('rust', attribute({ value }))).toEqual(['doc= x', 'doc= x']);
+		expect(await bothBuilds('rust', attribute({ tokens }))).toEqual(['doc(Debug)', 'doc(Debug)']);
+		using engine = await createEngine(await languageByName('rust'), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = functionAt(scopeBuilders(engine, (await generatedBuild('rust')) as object), 'attribute') as PathFunction;
+		expect(() => runtime.build(attribute({ value, tokens }))).toThrow('takes path, value, tokens together');
+		expect(() => generated(attribute({ value, tokens }))).toThrow('takes the slots it states together');
 	});
 });
 

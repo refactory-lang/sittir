@@ -5473,7 +5473,7 @@ The compile-time proof, inside a kind's namespace, that each of its non-empty li
 
 ### `packages/codegen/src/emitters/types.ts::aliasContentType`
 
-The content type of an AssembledAlias with one slot and no storage kind (an alias envelope over a storage kind has no content type, so no `__aliasContent__` brand and no `.Types`): the slot's storage type, except that a kind-enum slot names its member ids (`TSKindId.X | …`) rather than `number`. `<Alias>.Types` in the alias's namespace is this type resolved to its `.Bound` forms through `SupertypeSurface` over the `.Bound` map (a kind id passes through), so the public name never names a storage interface; it is referenced by the interface's `__aliasContent__` brand and by every construction input that admits the alias's content.
+The content type of an AssembledAlias with one slot and no storage kind (an alias envelope over a storage kind has no content type, so no `__aliasContent__` brand and no `.Types`): the slot's storage type, except that a kind-enum slot names its member ids (`TSKindId.X | …`) rather than `number`. `<Alias>.Types` in the alias's namespace is this type as a builder's input admits it (`Admit`; a kind id passes through), which is what the alias's own builder takes, so built and parsed content are admitted alike and the public name never names a storage interface; it is referenced by the interface's `__aliasContent__` brand and by every construction input that admits the alias's content.
 
 ### `packages/codegen/src/emitters/types.ts::formNamespaces`
 
@@ -11196,6 +11196,7 @@ The method behind a tuple seat: destructure the slot, spread it into the
 child, hand the rest to the parent. An array in that slot is the seated form
 and anything else is the parent's own input, which is what keeps the nested
 call (`fields: ir.structPatternElements.strict(a, b)`) working alongside it.
+Where the slot is optional, the seated form takes `undefined` as well.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::composeSeats`
 

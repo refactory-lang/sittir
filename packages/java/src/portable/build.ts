@@ -5,6 +5,7 @@ import type { JavaMap } from './map.js';
 import {
 	admittedStructure,
 	admittedWord,
+	atLeast,
 	noFormBuildsError,
 	spelledValueIs,
 	statesOnly
@@ -836,7 +837,8 @@ const argument_named$238_value = (value: argument_named$Slots['value']) => {
 	switch (value.$path) {
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$235(value);
-			return attribute$236(value);
+			if (value.arguments !== undefined && value.path !== undefined) return attribute$236(value);
+			return unbuilt('argument.named.value', value);
 		case 'assignment':
 		case 'expression.assignment':
 			return unbuilt('argument.named.value', value);
@@ -1416,7 +1418,8 @@ const attribute$236_arguments$item = (value: attribute$Slots['arguments']) => {
 			return argument_named$238(value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$235(value);
-			return attribute$236(value);
+			if (value.arguments !== undefined && value.path !== undefined) return attribute$236(value);
+			return unbuilt('attribute.arguments', value);
 		case 'assignment':
 		case 'expression.assignment':
 			return unbuilt('attribute.arguments', value);
@@ -1680,6 +1683,382 @@ const clause_import_wildcard$253_path = (value: clause_import_wildcard$253_path$
 			return unbuilt('clause.import.wildcard.path', value);
 		default:
 			return unbuilt('clause.import.wildcard.path', value);
+	}
+};
+type declaration_member_field$274_declarators$Item = Unmapped<'java:variable_declarator'>;
+const declaration_member_field$274_declarators = (value: declaration_member_field$274_declarators$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.field.declarators', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.member.field.declarators', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [285])) return value;
+		return unseated('declaration.member.field.declarators', value);
+	}
+	throw new Error('declaration.member.field.declarators takes no structure');
+};
+type declaration_member_field$274_type$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation'];
+const declaration_member_field$274_type = (value: declaration_member_field$274_type$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.member.field.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295])) return value;
+		return unseated('declaration.member.field.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords0, 'FieldDeclaration.type'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('declaration.member.field.type', value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return unbuilt('declaration.member.field.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
+		default:
+			return unbuilt('declaration.member.field.type', value);
+	}
+};
+type declaration_member_field_private$274_declarators$Item = Unmapped<'java:variable_declarator'>;
+const declaration_member_field_private$274_declarators = (
+	value: declaration_member_field_private$274_declarators$Item
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.field.private.declarators', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.field.private.declarators',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [285])) return value;
+		return unseated('declaration.member.field.private.declarators', value);
+	}
+	throw new Error('declaration.member.field.private.declarators takes no structure');
+};
+type declaration_member_field_private$274_type$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation'];
+const declaration_member_field_private$274_type = (value: declaration_member_field_private$274_type$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.member.field.private.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295])) return value;
+		return unseated('declaration.member.field.private.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords0, 'FieldDeclaration.type'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('declaration.member.field.private.type', value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return unbuilt('declaration.member.field.private.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
+		default:
+			return unbuilt('declaration.member.field.private.type', value);
+	}
+};
+type declaration_member_field_protected$274_declarators$Item = Unmapped<'java:variable_declarator'>;
+const declaration_member_field_protected$274_declarators = (
+	value: declaration_member_field_protected$274_declarators$Item
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.field.protected.declarators', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.field.protected.declarators',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [285])) return value;
+		return unseated('declaration.member.field.protected.declarators', value);
+	}
+	throw new Error('declaration.member.field.protected.declarators takes no structure');
+};
+type declaration_member_field_protected$274_type$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation'];
+const declaration_member_field_protected$274_type = (value: declaration_member_field_protected$274_type$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.member.field.protected.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295])) return value;
+		return unseated('declaration.member.field.protected.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords0, 'FieldDeclaration.type'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('declaration.member.field.protected.type', value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return unbuilt('declaration.member.field.protected.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
+		default:
+			return unbuilt('declaration.member.field.protected.type', value);
+	}
+};
+type declaration_member_field_public$274_declarators$Item = Unmapped<'java:variable_declarator'>;
+const declaration_member_field_public$274_declarators = (
+	value: declaration_member_field_public$274_declarators$Item
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.field.public.declarators', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.member.field.public.declarators', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [285])) return value;
+		return unseated('declaration.member.field.public.declarators', value);
+	}
+	throw new Error('declaration.member.field.public.declarators takes no structure');
+};
+type declaration_member_field_public$274_type$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation'];
+const declaration_member_field_public$274_type = (value: declaration_member_field_public$274_type$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+				return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.member.field.public.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295])) return value;
+		return unseated('declaration.member.field.public.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords0, 'FieldDeclaration.type'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('declaration.member.field.public.type', value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return unbuilt('declaration.member.field.public.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
+		default:
+			return unbuilt('declaration.member.field.public.type', value);
 	}
 };
 type declaration_variable$205_name$Item =
@@ -28697,7 +29076,8 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 	switch (value.$path) {
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$235(value);
-			return attribute$236(value);
+			if (value.arguments !== undefined && value.path !== undefined) return attribute$236(value);
+			return unbuilt('expression.collection.list.elements', value);
 		case 'assignment':
 		case 'expression.assignment':
 			return unbuilt('expression.collection.list.elements', value);
@@ -34768,6 +35148,98 @@ const comment_line$117 = (input: PathInput<JavaMap, 'comment.line'>): ReturnType
 	const text = input.$value;
 	return b.lineComment(text);
 };
+const declaration_member_field$274 = (
+	input: PathInput<JavaMap, 'declaration.member.field'>
+): ReturnType<typeof b.fieldDeclaration> => {
+	const unroutedSlot = unroutedIn(input, ['declarators', 'type']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.member.field', unroutedSlot);
+	return b.fieldDeclaration({
+		type:
+			input.type === undefined
+				? missing('declaration.member.field.type')
+				: declaration_member_field$274_type(input.type),
+		declarators: atLeast(
+			'declaration.member.field.declarators',
+			1,
+			(input.declarators ?? []).map(declaration_member_field$274_declarators)
+		),
+		modifiers:
+			!(input.$modifiers ?? []).includes('static') && !(input.$modifiers ?? []).includes('readonly')
+				? undefined
+				: b.modifiers(
+						...atLeast('elements', 1, [
+							...((input.$modifiers ?? []).includes('static') ? ([88] as const) : []),
+							...((input.$modifiers ?? []).includes('readonly') ? ([119] as const) : [])
+						])
+					)
+	});
+};
+const declaration_member_field_private$274 = (
+	input: PathInput<JavaMap, 'declaration.member.field.private'>
+): ReturnType<typeof b.fieldDeclaration> => {
+	const unroutedSlot = unroutedIn(input, ['declarators', 'type']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.member.field.private', unroutedSlot);
+	return b.fieldDeclaration({
+		type:
+			input.type === undefined
+				? missing('declaration.member.field.private.type')
+				: declaration_member_field_private$274_type(input.type),
+		declarators: atLeast(
+			'declaration.member.field.private.declarators',
+			1,
+			(input.declarators ?? []).map(declaration_member_field_private$274_declarators)
+		),
+		modifiers: b.modifiers(
+			140,
+			...((input.$modifiers ?? []).includes('static') ? ([88] as const) : []),
+			...((input.$modifiers ?? []).includes('readonly') ? ([119] as const) : [])
+		)
+	});
+};
+const declaration_member_field_protected$274 = (
+	input: PathInput<JavaMap, 'declaration.member.field.protected'>
+): ReturnType<typeof b.fieldDeclaration> => {
+	const unroutedSlot = unroutedIn(input, ['declarators', 'type']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.member.field.protected', unroutedSlot);
+	return b.fieldDeclaration({
+		type:
+			input.type === undefined
+				? missing('declaration.member.field.protected.type')
+				: declaration_member_field_protected$274_type(input.type),
+		declarators: atLeast(
+			'declaration.member.field.protected.declarators',
+			1,
+			(input.declarators ?? []).map(declaration_member_field_protected$274_declarators)
+		),
+		modifiers: b.modifiers(
+			139,
+			...((input.$modifiers ?? []).includes('static') ? ([88] as const) : []),
+			...((input.$modifiers ?? []).includes('readonly') ? ([119] as const) : [])
+		)
+	});
+};
+const declaration_member_field_public$274 = (
+	input: PathInput<JavaMap, 'declaration.member.field.public'>
+): ReturnType<typeof b.fieldDeclaration> => {
+	const unroutedSlot = unroutedIn(input, ['declarators', 'type']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.member.field.public', unroutedSlot);
+	return b.fieldDeclaration({
+		type:
+			input.type === undefined
+				? missing('declaration.member.field.public.type')
+				: declaration_member_field_public$274_type(input.type),
+		declarators: atLeast(
+			'declaration.member.field.public.declarators',
+			1,
+			(input.declarators ?? []).map(declaration_member_field_public$274_declarators)
+		),
+		modifiers: b.modifiers(
+			138,
+			...((input.$modifiers ?? []).includes('static') ? ([88] as const) : []),
+			...((input.$modifiers ?? []).includes('readonly') ? ([119] as const) : [])
+		)
+	});
+};
 const declaration_variable$205 = (
 	input: PathInput<JavaMap, 'declaration.variable', 'variable'>
 ): ReturnType<typeof b.typePattern> => {
@@ -35768,7 +36240,11 @@ const argument_named = (input: ArmInput<PathInput<JavaMap, 'argument.named'>, ar
 };
 const attribute = (input: ArmInput<PathInput<JavaMap, 'attribute'>, attribute$Slots>) => {
 	if (input.path !== undefined && input.arguments === undefined) return attribute$235(input);
-	return attribute$236(input);
+	if (input.arguments !== undefined && input.path !== undefined) return attribute$236(input);
+	throw noFormBuildsError('java', 'attribute', input, [
+		{ absent: ['arguments'], required: ['path'] },
+		{ absent: [], required: ['arguments', 'path'] }
+	]);
 };
 const clause_import_wildcard = (input: PathInput<JavaMap, 'clause.import.wildcard'>) => {
 	return clause_import_wildcard$253(input);
@@ -35781,6 +36257,18 @@ const comment_block_doc = (input: PathInput<JavaMap, 'comment.block.doc'>) => {
 };
 const comment_line = (input: PathInput<JavaMap, 'comment.line'>) => {
 	return comment_line$117(input);
+};
+const declaration_member_field = (input: PathInput<JavaMap, 'declaration.member.field'>) => {
+	return declaration_member_field$274(input);
+};
+const declaration_member_field_private = (input: PathInput<JavaMap, 'declaration.member.field.private'>) => {
+	return declaration_member_field_private$274(input);
+};
+const declaration_member_field_protected = (input: PathInput<JavaMap, 'declaration.member.field.protected'>) => {
+	return declaration_member_field_protected$274(input);
+};
+const declaration_member_field_public = (input: PathInput<JavaMap, 'declaration.member.field.public'>) => {
+	return declaration_member_field_public$274(input);
 };
 const expression_assignment_compound_add = (
 	input: ArmInput<PathInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
@@ -36145,6 +36633,15 @@ export const portableBuild = {
 	attribute: attribute,
 	clause: { import: { wildcard: clause_import_wildcard } },
 	comment: { block: Object.assign(comment_block, { doc: comment_block_doc }), line: comment_line },
+	declaration: {
+		member: {
+			field: Object.assign(declaration_member_field, {
+				private: declaration_member_field_private,
+				protected: declaration_member_field_protected,
+				public: declaration_member_field_public
+			})
+		}
+	},
 	expression: {
 		assignment: {
 			compound: {

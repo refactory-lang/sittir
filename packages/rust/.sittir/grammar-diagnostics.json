@@ -1244,22 +1244,6 @@
   {
     "scope": "grammar",
     "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "attribute: value's step at input is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.bounds.higher_ranked: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
@@ -1295,14 +1279,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.import.wildcard: path's step at useWildcardGroup is flattened, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "comment.block.doc: arm 337's content slot places its text inside a container"
   },
   {
@@ -1319,7 +1295,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "comment.line: a preset at content that is not one keyword or text"
+    "message": "comment.line: lineComment.extraSlashes takes a text input"
   },
   {
     "scope": "grammar",
@@ -1343,7 +1319,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
+    "message": "declaration.extension: a modifier enters the mount implItem.negativeClause"
   },
   {
     "scope": "grammar",
@@ -1351,7 +1327,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public: a preset at visibilityModifier.content that is not one keyword or text"
+    "message": "declaration.function: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1359,7 +1335,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
+    "message": "declaration.function.private: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1367,7 +1343,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
+    "message": "declaration.function.public: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1375,7 +1351,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public.restricted: path's step at content is mounted, not a plain slot"
+    "message": "declaration.function.public.internal: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1383,7 +1359,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.extension: a container at content with no builder of its own"
+    "message": "declaration.function.public.parent: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1391,7 +1367,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function: a container at content with no builder of its own"
+    "message": "declaration.function.public.restricted: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1399,7 +1375,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.private: a container at content with no builder of its own"
+    "message": "declaration.function.signature: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1407,7 +1383,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.public: a container at content with no builder of its own"
+    "message": "declaration.function.signature.private: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1415,7 +1391,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.public.internal: a container at content with no builder of its own"
+    "message": "declaration.function.signature.public: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1423,7 +1399,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.public.parent: a container at content with no builder of its own"
+    "message": "declaration.function.signature.public.internal: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1431,7 +1407,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.public.restricted: a container at content with no builder of its own"
+    "message": "declaration.function.signature.public.parent: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1439,223 +1415,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.signature: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.function.signature.private: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.function.signature.public: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.function.signature.public.internal: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.function.signature.public.parent: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.function.signature.public.restricted: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.import.package.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.import.package.public: a preset at visibilityModifier.content that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.import.package.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.import.package.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.import.package.public.restricted: path's step at content is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.public: a preset at visibilityModifier.content that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.public.restricted: path's step at content is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.struct: a container at fieldDeclaration with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.struct.private: a container at fieldDeclaration with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.struct.public: a container at fieldDeclaration with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.struct.public.internal: a container at fieldDeclaration with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.struct.public.parent: a container at fieldDeclaration with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.struct.public.restricted: path's step at content is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.tuple: a preset at body that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.public: a preset at visibilityModifier.content that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.public.restricted: path's step at content is mounted, not a plain slot"
+    "message": "declaration.function.signature.public.restricted: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1671,7 +1431,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: a container at content with no builder of its own"
+    "message": "declaration.member.method.private: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1679,7 +1439,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: a container at content with no builder of its own"
+    "message": "declaration.member.method.public: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1687,7 +1447,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.internal: a container at content with no builder of its own"
+    "message": "declaration.member.method.public.internal: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1695,7 +1455,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.parent: a container at content with no builder of its own"
+    "message": "declaration.member.method.public.parent: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1703,7 +1463,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.restricted: a container at content with no builder of its own"
+    "message": "declaration.member.method.public.restricted: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1711,7 +1471,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1719,7 +1479,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature.private: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1727,7 +1487,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature.public: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1735,7 +1495,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.internal: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature.public.internal: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1743,7 +1503,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.parent: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature.public.parent: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1751,7 +1511,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.restricted: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature.public.restricted: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1759,7 +1519,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.static: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature.static: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1767,7 +1527,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.static.private: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature.static.private: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1775,7 +1535,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.static.public: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature.static.public: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1783,7 +1543,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.static.public.internal: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature.static.public.internal: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1791,7 +1551,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.static.public.parent: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature.static.public.parent: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1799,7 +1559,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.static.public.restricted: a container at content with no builder of its own"
+    "message": "declaration.member.method.signature.static.public.restricted: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1807,7 +1567,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.static: a container at content with no builder of its own"
+    "message": "declaration.member.method.static: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1815,7 +1575,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.static.private: a container at content with no builder of its own"
+    "message": "declaration.member.method.static.private: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1823,7 +1583,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.static.public: a container at content with no builder of its own"
+    "message": "declaration.member.method.static.public: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1831,7 +1591,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.static.public.internal: a container at content with no builder of its own"
+    "message": "declaration.member.method.static.public.internal: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1839,7 +1599,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.static.public.parent: a container at content with no builder of its own"
+    "message": "declaration.member.method.static.public.parent: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -1847,287 +1607,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.static.public.restricted: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.module.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.module.public: a preset at visibilityModifier.content that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.module.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.module.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.module.public.restricted: path's step at content is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.private: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.public: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.public.internal: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.public.parent: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.public.restricted: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.interface.trait: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.interface.trait.private: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.interface.trait.public: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.interface.trait.public.internal: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.interface.trait.public.parent: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.interface.trait.public.restricted: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.private: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.public: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.public.internal: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.public.parent: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.public.restricted: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.tuple: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.tuple.private: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.tuple.public: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.tuple.public.internal: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.tuple.public.parent: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.tuple.public.restricted: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.unit: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.unit.private: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.unit.public: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.unit.public.internal: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.unit.public.parent: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.struct.unit.public.restricted: a container at content with no builder of its own"
+    "message": "declaration.member.method.static.public.restricted: a flattened container at content"
   },
   {
     "scope": "grammar",
@@ -2191,102 +1671,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type.union: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.union.private: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.union.public: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.union.public.internal: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.union.public.parent: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.union.public.restricted: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.public: a preset at visibilityModifier.content that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.public.restricted: path's step at content is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "element.predicate: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "element.type_argument: arm 435 builds through its holder"
   },
   {
@@ -2295,118 +1679,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call: a container at expression with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.member: a container at expression with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.qualified: a container at expression with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "literal.character: arm 146's builder takes its text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "modifier.visibility.private: a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "modifier.visibility.public.internal: a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "modifier.visibility.public.parent: a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "modifier.visibility.public.restricted: path's step at visibilityModifierPubScope is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.public: a preset at visibilityModifier.content that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.public.restricted: path's step at content is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.match: arms's step at matchBlockArms is seated, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.expression.function: a container at content with no builder of its own"
   }
 ]

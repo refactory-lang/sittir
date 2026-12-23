@@ -9,6 +9,8 @@ export interface FrameCode<E, C> {
 	readonly build: (builder: string, ...args: readonly Given<E>[]) => E;
 	readonly config: (entries: readonly (readonly [key: string, value: E])[]) => E;
 	readonly list: (...items: readonly Given<E>[]) => E;
+	readonly fixed: (value: E) => E;
+	readonly filled: (key: string, items: E) => E;
 	readonly choose: (condition: C, stated: E, otherwise: E) => E;
 	readonly every: (conditions: readonly [C, ...C[]]) => C;
 	readonly not: (condition: C) => C;
@@ -24,7 +26,9 @@ export type Part<E, C> = ({ readonly value: E } | { readonly items: readonly Giv
 	readonly from?: Source;
 	readonly presence?: Presence<C>;
 	readonly missing?: E;
-	readonly text?: { readonly given: C; readonly value: E };
+	readonly text?: { readonly given: C; readonly through: (builder: string) => E };
+	readonly slot?: string;
+	readonly needs?: readonly (readonly string[])[];
 };
 
 export interface Delimiting<C> {
@@ -50,6 +54,7 @@ export class Frame<E, C> {
 	mount: string | undefined;
 	optionalMount: Frame<E, C> | undefined;
 	kept = false;
+	group = false;
 	constructor(
 		public builder: string | undefined,
 		readonly step: FrameStep = {},
@@ -71,10 +76,12 @@ const mountOf = <E, C>(host: Frame<E, C>): string | undefined => host.optionalMo
 function mountOnto<E, C>(host: Frame<E, C>, builder: string, optional: boolean, nested: boolean): Frame<E, C> {
 	const held = mountOf(host);
 	if (host.form !== undefined || (held !== undefined && !nests(held, builder) && !nests(builder, held))) return refuse(`${builder} and ${held ?? host.form?.key} are both mounts on one holder`);
-	if (optional && !nested && host.mount === undefined) host.optionalMount ??= new Frame<E, C>(undefined, { optional: true });
-	const at = host.optionalMount ?? host;
+	if (host.mount !== undefined && nests(host.mount, builder)) return host;
+	const within = host.optionalMount?.mount !== undefined && nests(builder, host.optionalMount.mount);
+	if (optional && !nested) host.optionalMount ??= new Frame<E, C>(undefined, { optional: true });
+	else if (within && !nested) host.optionalMount!.kept = true;
+	const at = (optional && !nested) || within ? host.optionalMount! : host;
 	if (at.mount === undefined || nests(builder, at.mount)) at.builder = at.mount = builder;
-	if (!optional && !nested && at !== host) at.kept = true;
 	return at;
 }
 
@@ -87,7 +94,7 @@ function enter<E, C>(frame: Frame<E, C>, builder: string, mounted: PortableMount
 		host = host.holder;
 	}
 	const at = mountOnto(host, builder, optional, formed.length > 0);
-	const deepest = at.mount === builder;
+	const deepest = (at.mount ?? host.mount) === builder;
 	if (deepest) for (const [form, outer] of formed) form.form = outer;
 	const inner = formed.length === 0 ? at : frame;
 	if (!keyed(mounted)) return inner;
@@ -113,9 +120,19 @@ function step<E, C>(frame: Frame<E, C>, at: PortableSlotStep): Frame<E, C> {
 	return held;
 }
 
+function pass<E, C>(frame: Frame<E, C>, optional: boolean): Frame<E, C> {
+	if (!optional || frame.group) return frame;
+	if (frame.optionalMount !== undefined && !frame.optionalMount.group) return refuse(`a group that may be left out sits beside the mount ${frame.optionalMount.mount}`);
+	if (frame.optionalMount === undefined) {
+		frame.optionalMount = new Frame<E, C>(undefined, { optional: true });
+		frame.optionalMount.group = true;
+	}
+	return frame.optionalMount;
+}
+
 export function descend<E, C>(frame: Frame<E, C>, steps: readonly PortableSlotStep[], certain = false): Frame<E, C> {
 	return steps.reduce((held, at) => {
-		if (at.flatten === true) return held;
+		if (at.flatten === true) return pass(held, at.optional === true && !certain);
 		if (at.mounted !== undefined) return enter(held, at.builder!, at.mounted, at.optional === true && !certain);
 		const next = step(held, at);
 		if (certain) next.kept = true;
@@ -159,26 +176,36 @@ export const leavesOut = (steps: readonly PortableSlotStep[]): boolean => steps.
 const absenceOf = <E, C>(code: FrameCode<E, C>, { presence }: Part<E, C>): C | undefined =>
 	presence === undefined ? undefined : 'absent' in presence ? presence.absent : code.not(presence.stated);
 
-const heldIn = <E, C>(entry: Filling<E, C> | Frame<E, C>): readonly (Filling<E, C> | Frame<E, C>)[] =>
-	entry instanceof Frame ? [...entry.entries.values(), ...(entry.optionalMount === undefined ? [] : [entry.optionalMount])] : [];
+type Entered<E, C> = Filling<E, C> | Frame<E, C>;
 
-const alone = <E, C>(entry: Filling<E, C> | Frame<E, C>): Presence<C> | undefined => {
-	if (!(entry instanceof Frame)) return entry.parts.length === 1 ? entry.parts[0]!.presence : undefined;
-	const [only, ...others] = heldIn(entry);
-	return entry.kept || only === undefined || others.length > 0 ? undefined : alone(only);
-};
+const heldIn = <E, C>(frame: Frame<E, C>): readonly Entered<E, C>[] => [...frame.entries.values(), ...(frame.optionalMount === undefined ? [] : [frame.optionalMount])];
 
-function absence<E, C>(code: FrameCode<E, C>, entry: Filling<E, C> | Frame<E, C>): C | undefined {
-	const [first, ...rest] = entry instanceof Frame ? (entry.kept ? [] : heldIn(entry).map((held) => absence(code, held))) : entry.parts.map((part) => absenceOf(code, part));
-	return first === undefined || rest.includes(undefined) ? undefined : code.every([first, ...(rest as C[])]);
+const partsIn = <E, C>(entry: Entered<E, C>): readonly Part<E, C>[] => (entry instanceof Frame ? heldIn(entry).flatMap(partsIn) : entry.parts);
+
+const always = <E, C>(entry: Entered<E, C>): boolean =>
+	entry instanceof Frame ? entry.kept || heldIn(entry).some(always) : entry.parts.length === 0 || entry.parts.some((part) => part.presence === undefined);
+
+interface Condition<E, C> {
+	readonly presence: Presence<C>;
+	readonly part?: Part<E, C>;
 }
 
-const presenceOf = <E, C>(code: FrameCode<E, C>, entry: Filling<E, C> | Frame<E, C>): Presence<C> | undefined => {
-	const only = alone(entry);
-	if (only !== undefined) return only;
-	const absent = absence(code, entry);
-	return absent === undefined ? undefined : { absent };
+const leadingIn = <E, C>(entries: readonly Entered<E, C>[]): readonly Part<E, C>[] => {
+	const parts = entries.flatMap(partsIn);
+	return parts.reduce<readonly Part<E, C>[]>((left, part) => {
+		const others = left.filter((other) => other !== part);
+		const slots = new Set(others.map((other) => other.slot));
+		return part.needs?.some((group) => group.every((name) => slots.has(name))) === true ? others : left;
+	}, parts);
 };
+
+function conditionOf<E, C>(code: FrameCode<E, C>, entries: readonly Entered<E, C>[]): Condition<E, C> | undefined {
+	const leading = leadingIn(entries);
+	const [first, ...rest] = leading;
+	if (first === undefined || entries.some(always)) return undefined;
+	if (rest.length === 0) return { presence: first.presence!, part: first };
+	return { presence: { absent: code.every([absenceOf(code, first)!, ...rest.map((part) => absenceOf(code, part)!)]) } };
+}
 
 const guarded = <E, C>(code: FrameCode<E, C>, presence: Presence<C>, value: E, otherwise: E): E =>
 	'absent' in presence ? code.choose(presence.absent, otherwise, value) : code.choose(presence.stated, value, otherwise);
@@ -204,11 +231,11 @@ function throughText<E, C>(code: FrameCode<E, C>, part: Part<E, C>, textBuilders
 	if (!('value' in part)) return refuse('a list is filled through a builder that takes a text');
 	if (textBuilders.length === 0) return part.value;
 	if (part.text === undefined) return refuse('a builder that takes a text is given none');
-	const { given, value } = part.text;
-	return code.choose(given, textBuilders.reduceRight<E>((rest, { builder, stated }) => (stated === undefined ? code.build(builder, value) : code.choose(stated, code.build(builder, value), rest)), part.value), part.value);
+	const { given, through } = part.text;
+	return code.choose(given, textBuilders.reduceRight<E>((rest, { builder, stated }) => (stated === undefined ? through(builder) : code.choose(stated, through(builder), rest)), part.value), part.value);
 }
 
-function writeFilling<E, C>(code: FrameCode<E, C>, { parts, textBuilders }: Filling<E, C>, certain: boolean): Written<E, C> {
+function writeFilling<E, C>(code: FrameCode<E, C>, key: string, { parts, textBuilders }: Filling<E, C>, lists: boolean, sure: Part<E, C> | undefined): Written<E, C> {
 	const ordered = [...parts].sort((a, b) => ORDER[a.from ?? 'slot'] - ORDER[b.from ?? 'slot']);
 	const slot = ordered.find((part) => (part.from ?? 'slot') === 'slot');
 	if (ordered.length === 0) {
@@ -216,33 +243,48 @@ function writeFilling<E, C>(code: FrameCode<E, C>, { parts, textBuilders }: Fill
 		return { value: values.reduceRight<E>((rest, [stated, value]) => (stated === undefined ? value : code.choose(stated, value, rest)), code.absent) };
 	}
 	if (ordered.length > 1 && (slot === undefined || 'items' in slot)) {
+		if (slot === undefined && !lists) return refuse(`${key} is filled twice`);
 		if (textBuilders.length > 0) return refuse('a list is filled through a builder that takes a text');
-		const items = ordered.flatMap((part): readonly Given<E>[] => (part.presence === undefined ? itemsOf(part) : [{ spread: guarded(code, part.presence, listOf(code, itemsOf(part)), code.list()) }]));
-		return { value: code.list(...items), items };
+		const items = ordered.flatMap((part): readonly Given<E>[] => {
+			if (part.presence === undefined || part === sure) return itemsOf(part);
+			if ('items' in part && 'absent' in part.presence && part.items.every(spreads)) return part.items;
+			const held = listOf(code, itemsOf(part));
+			return [{ spread: guarded(code, part.presence, part.from === 'modifier' ? code.fixed(held) : held, code.list()) }];
+		});
+		if (!lists || ordered.some((part) => part.presence === undefined || part === sure)) return { value: code.list(...items), items };
+		const held = code.filled(key, code.list(...items));
+		return { value: held, items: [{ spread: held }] };
 	}
 	const part = slot ?? ordered[0]!;
 	const beneath = slot === undefined ? undefined : ordered.find((held) => held !== slot);
 	const items = 'items' in part ? part.items : undefined;
 	const value = items === undefined ? throughText(code, part, textBuilders) : listOf(code, items);
-	if (certain || part.presence === undefined) return { value, ...(items === undefined ? {} : { items }) };
+	if (part === sure || part.presence === undefined) return { value, ...(items === undefined ? {} : { items }) };
 	if (beneath !== undefined && beneath.presence !== undefined) return refuse('a modifier and a slot fill one place');
 	const otherwise = beneath === undefined ? (part.missing ?? code.absent) : 'value' in beneath ? beneath.value : listOf(code, beneath.items);
 	return { value: guarded(code, part.presence, value, otherwise), ...(items === undefined ? {} : { items, absent: { presence: part.presence, otherwise: part.missing } }) };
 }
 
-function writeEntry<E, C>(code: FrameCode<E, C>, entry: Filling<E, C> | Frame<E, C>, certain: boolean): Written<E, C> {
-	if (!(entry instanceof Frame)) return writeFilling(code, entry, certain);
+function writeEntry<E, C>(code: FrameCode<E, C>, key: string, entry: Filling<E, C> | Frame<E, C>, lists: boolean, sure: Part<E, C> | undefined): Written<E, C> {
+	if (!(entry instanceof Frame)) return writeFilling(code, key, entry, lists, sure);
 	const { optional, empty, many } = entry.step;
-	const only = alone(entry);
-	const presence = presenceOf(code, entry);
-	const one = (value: E): Written<E, C> => (many === true ? { value: code.list(value), items: [value] } : { value });
-	if (certain || presence === undefined || (optional !== true && empty === undefined)) return one(writeFrame(code, entry, certain && only !== undefined));
-	const { value, items } = one(writeFrame(code, entry, only !== undefined));
+	const condition = conditionOf(code, [entry]);
+	const whole = (known: Part<E, C> | undefined): Written<E, C> => {
+		if (many !== true && entry.builder === undefined && entry.optionalMount === undefined) return writeInput(code, entry, entriesIn(code, entry, false, known));
+		const value = writeFrame(code, entry, known);
+		return many === true ? { value: code.list(value), items: [value] } : { value };
+	};
+	if (condition === undefined || (condition.part !== undefined && condition.part === sure) || (optional !== true && empty === undefined)) return whole(sure);
+	const { value, items } = whole(condition.part);
 	const otherwise = optional === true ? undefined : code.build(empty!);
+	const { presence } = condition;
 	return { value: guarded(code, presence, value, otherwise ?? code.absent), ...(items === undefined ? {} : { items, absent: { presence, otherwise } }) };
 }
 
 type Entry<E, C> = readonly [key: string, written: Written<E, C>];
+
+const entriesIn = <E, C>(code: FrameCode<E, C>, frame: Frame<E, C>, lists: boolean, known: Part<E, C> | undefined): Entry<E, C>[] =>
+	[...frame.entries].map(([key, entry]) => [key, writeEntry(code, key, entry, lists, known)]);
 
 const configOf = <E, C>(code: FrameCode<E, C>, entries: readonly Entry<E, C>[]): E => code.config(entries.map(([key, { value }]) => [key, value] as const));
 
@@ -268,28 +310,39 @@ function writeCall<E, C>(code: FrameCode<E, C>, builder: string, entries: readon
 		return written?.absent === undefined ? listed : guarded(code, written.absent.presence, listed, written.absent.otherwise ?? code.build(builder));
 	}
 	if (shape === 'direct') return code.build(builder, ...given.map(([, { value }]) => value));
-	if (shape === 'forwarded') return code.build(builder, ...given.flatMap(([, { value, items, absent }]) => (absent === undefined && items?.every((item) => !spreads(item)) === true ? items : [value])));
+	if (shape === 'forwarded') {
+		const [written] = given.map(([, held]) => held);
+		if (written === undefined) return code.build(builder);
+		const { value, items = [value], absent } = written;
+		const built = code.build(builder, ...items);
+		return absent === undefined ? built : guarded(code, absent.presence, built, absent.otherwise ?? code.build(builder));
+	}
 	return refuse(`${builder} takes a ${shape} input`);
 }
 
-function writeInput<E, C>(code: FrameCode<E, C>, frame: Frame<E, C>, entries: readonly Entry<E, C>[]): E {
+function writeInput<E, C>(code: FrameCode<E, C>, frame: Frame<E, C>, entries: readonly Entry<E, C>[]): Written<E, C> {
 	const shape = frame.form?.seats ?? frame.step.seated;
 	const [only, ...others] = entries;
-	const input = shape === 'config' || others.length > 0 ? configOf(code, entries) : only?.[1].value;
-	if (shape === undefined || frame.form?.call === 'keyed') return input ?? code.absent;
-	const items = shape === 'config' ? undefined : only?.[1].items;
-	const { absent } = only?.[1] ?? {};
-	const listed = code.list(...(items ?? (input === undefined ? [] : [input])));
-	return items === undefined || absent === undefined ? listed : guarded(code, absent.presence, listed, absent.otherwise ?? code.list());
+	const beside = shape !== 'config' && others.length > 0 ? conditionOf(code, [...frame.entries.values()].slice(1)) : undefined;
+	const whole = shape === 'config' || others.length > 0 ? configOf(code, entries) : only?.[1].value;
+	const input = beside === undefined ? whole : guarded(code, beside.presence, whole!, only![1].value);
+	if (shape === undefined || frame.form?.call === 'keyed') return { value: input ?? code.absent };
+	const { items = input === undefined ? [] : [input], absent } = shape === 'config' ? {} : (only?.[1] ?? {});
+	const listed = code.list(...items);
+	return absent === undefined ? { value: listed, items } : { value: guarded(code, absent.presence, listed, absent.otherwise ?? code.list()) };
 }
 
-export function writeFrame<E, C>(code: FrameCode<E, C>, frame: Frame<E, C>, certain = false): E {
-	const written = (held: Frame<E, C>, sure: boolean): Entry<E, C>[] => [...held.entries].map(([key, entry]) => [key, writeEntry(code, entry, sure)]);
-	const own = written(frame, certain);
-	const callOf = (builder: string | undefined, entries: readonly Entry<E, C>[]): E => (builder === undefined ? writeInput(code, frame, entries) : writeCall(code, builder, entries, frame.delimiters));
+export function writeFrame<E, C>(code: FrameCode<E, C>, frame: Frame<E, C>, sure?: Part<E, C>): E {
+	const shape = frame.builder === undefined ? undefined : code.shapeOf(frame.builder);
+	const lists = shape === 'spread' || shape === 'elements';
+	const written = (held: Frame<E, C>, known: Part<E, C> | undefined): Entry<E, C>[] => entriesIn(code, held, lists, known);
+	const callOf = (builder: string | undefined, entries: readonly Entry<E, C>[]): E => (builder === undefined ? writeInput(code, frame, entries).value : writeCall(code, builder, entries, frame.delimiters));
 	const { optionalMount: mount } = frame;
-	if (mount === undefined) return callOf(frame.builder, own);
-	const presence = certain ? undefined : presenceOf(code, mount);
-	const through = callOf(mount.builder, [...own, ...written(mount, certain || (presence !== undefined && alone(mount) !== undefined))]);
-	return presence === undefined ? through : guarded(code, presence, through, callOf(frame.builder, own));
+	const own = (): Entry<E, C>[] => written(frame, sure);
+	if (mount === undefined) return callOf(frame.builder, own());
+	const through = (known?: Part<E, C>): E => callOf(mount.builder ?? frame.builder, [...own(), ...written(mount, known)]);
+	const leading = conditionOf(code, [mount]) === undefined ? [] : leadingIn([mount]);
+	if (leading.length === 0) return through();
+	if (sure !== undefined && leading.includes(sure)) return through(sure);
+	return leading.reduceRight<E>((rest, part) => guarded(code, part.presence!, through(part), rest), callOf(frame.builder, own()));
 }

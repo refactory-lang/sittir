@@ -11105,6 +11105,7 @@ export const build: PortableBuildTable = {
 							]
 						}
 					],
+					owners: [[0, 1], [2]],
 					presets: [],
 					modifiers: {},
 					when: []

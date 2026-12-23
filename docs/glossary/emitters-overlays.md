@@ -92,7 +92,9 @@ Each seated entry point is a function: one refusing overload, generic over its w
  * The method behind a tuple seat. The child's whole argument list rides the
  * parent's slot as an array, so a separated list keeps both its options bag
  * and its elements. An already-built child still passes through: an array in
- * that slot is the seated form, anything else is the parent's own input.
+ * that slot is the seated form, anything else is the parent's own input. Where
+ * the slot is optional the seated form takes `undefined` too, so an input that
+ * states the list only sometimes is one input.
  */
 ```
 
@@ -447,11 +449,11 @@ A route with `reads` places only what its read keeps, as the interpreter's build
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::Frame`
 
-One holder of an arm's build as the emitter writes it: its builder, and by key what fills it, a `Filling` or another `Frame`. The tree of an arm is made while its function is generated and is gone once the calls are written; the generated code holds only calls and conditions. It is the generation-time counterpart of the frames the run-time build fills, with expressions where that one has values. `mount` is the deepest mount a step entered on the holder, and it is the builder then; `optionalMount` holds what goes through a mount that may be left out, so the holder is built through it only where something in it is present. A frame with a `form` stands for the input a keyed mount takes under its key, and `holder` is the frame it was entered from. `kept` marks a holder that is built whatever its slots hold, since a preset is in it. `step` keeps what the step that made the frame says of its key: that it may be left out, the builder of the form that holds nothing, that its kind gives its holder arguments, that it is one item of a list.
+One holder of an arm's build as the emitter writes it: its builder, and by key what fills it, a `Filling` or another `Frame`. The tree of an arm is made while its function is generated and is gone once the calls are written; the generated code holds only calls and conditions. It is the generation-time counterpart of the frames the run-time build fills, with expressions where that one has values. `mount` is the deepest mount a step entered on the holder, and it is the builder then; `optionalMount` holds what goes through a mount that may be left out, so the holder is built through it only where something in it is present. An optional group whose slots lie flat in its holder is held there too and marked `group`: it has no builder of its own, and its keys are filled together or not at all. A frame with a `form` stands for the input a keyed mount takes under its key, and `holder` is the frame it was entered from. `kept` marks a holder that is built whatever its slots hold, since a preset is in it. `step` keeps what the step that made the frame says of its key: that it may be left out, the builder of the form that holds nothing, that its kind gives its holder arguments, that it is one item of a list.
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::descend`
 
-Walks an arm's steps from a frame to the one that holds the last step's key, making the frames it lacks. Every route, preset and modifier takes this walk, so each kind of step has one case: a flattened step is passed by, a mounted one makes the holder build through the mount (`enter`), and any other goes to the frame at its key. `certain` says the walk is a preset's, which keeps every holder on its way. Two routes meet in one frame where they name the same builder there or the frame is already built through a mount; anything else is two builders for one key and is refused.
+Walks an arm's steps from a frame to the one that holds the last step's key, making the frames it lacks. Every route, preset and modifier takes this walk, so each kind of step has one case: a flattened step is passed by, or enters the holder's `group` where it may be left out, a mounted one makes the holder build through the mount (`enter`), and any other goes to the frame at its key. `certain` says the walk is a preset's, which keeps every holder on its way. A mount outside the one already entered goes to the holder that is built through that one, and one inside it takes over. Two routes meet in one frame where they name the same builder there or the frame is already built through a mount; anything else is two builders for one key and is refused.
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::place`
 
@@ -459,7 +461,7 @@ Adds a part to a key of a frame, and refuses a second slot at one key.
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::Part`
 
-What one source puts at a key: an expression or the items of a list, the condition it is present under (`Presence`; none when it always is), the expression that takes its place when it is absent and its key may not be left out (`missing`), and, for a slot, its text as given and the test that it is one (`text`), which a `TextBuilder` at the key builds from.
+What one source puts at a key: an expression or the items of a list, the condition it is present under (`Presence`; none when it always is), the expression that takes its place when it is absent and its key may not be left out (`missing`), and, for a slot, the test that it is given a text and what builds that text through a named builder (`text`), which a `TextBuilder` at the key uses. `slot` is the slot it comes from, and `needs` the groups of slots its route is only stated beside, one of each.
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::Presence`
 
@@ -475,11 +477,11 @@ The containers around a list as steps from the key that holds the outermost, whi
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::writeFrame`
 
-Writes a frame as its builder's call. It holds the one rule for what an absent slot leaves out: a frame whose entries are all absent is left out where its key may be, or built in the form that holds nothing where its step names one (`empty`); the outermost such frame decides, which is the first optional slot on the way. Where the key can't be left out, the frame is written and its absent parts say so (`missing`). An `emptyContainer` route is no case of its own: its part is absent only when the slot is, never for an empty list, so the empty container is kept. A frame with a single part is guarded once, outside, and its inner calls take the part as present, which is what lets the guard narrow the type. A list that may be absent guards the whole call, not its arguments: an array literal inside a conditional argument would widen the kind ids in it to `number`.
+Writes a frame as its builder's call. It holds the one rule for what an absent slot leaves out: a frame whose entries are all absent is left out where its key may be, or built in the form that holds nothing where its step names one (`empty`); the outermost such frame decides, which is the first optional slot on the way. Where the key can't be left out, the frame is written and its absent parts say so (`missing`). An `emptyContainer` route is no case of its own: its part is absent only when the slot is, never for an empty list, so the empty container is kept. Whether anything in a frame is present is asked of its leading slots only, those not stated beside another slot in it. A frame with one leading slot is guarded once, outside, and its inner calls take that part as present, which is what lets the guard narrow the type. A holder with an optional mount is written once per leading slot of the mount, each under that slot's guard, and once more without it, so every call has a type of its own. A list that may be absent guards the whole call, not its arguments: an array literal inside a conditional argument would widen the kind ids in it to `number`.
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::FrameCode`
 
-What the tree needs to write code, and all it knows of the language it writes: a builder call, an object, an array, a conditional, a conjunction, a negation, and the shapes and options of the builders. The emitter gives it the pinned builders' nodes; a test gives it strings.
+What the tree needs to write code, and all it knows of the language it writes: a builder call, an object, an array, a list whose items keep their literal types (`fixed`), a list that is known to hold one item where a condition says so (`filled`), a conditional, a conjunction, a negation, and the shapes and options of the builders. The emitter gives it the pinned builders' nodes; a test gives it strings.
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::Given`
 

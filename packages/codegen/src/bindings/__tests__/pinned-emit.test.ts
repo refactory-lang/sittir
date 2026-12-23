@@ -262,8 +262,8 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain("b.string({ prefix: 'f' })");
 	}, 60_000);
 
-	it('refuses a preset whose steps pass through a step that is not a plain slot', async () => {
-		const { diagnostics } = await emitBuild({
+	it('builds a preset through the mount its steps enter', async () => {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -298,11 +298,12 @@ describe('the pinned child emits a portable build module', () => {
 				decided: {},
 			narrowings: {}
 		});
-		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', message: 'a preset at child.flat.value passes the step at child, which is mounted, not a plain slot', path: 'element.mounted' }]);
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain("b.holder({ value: b.leaf('abc') })");
 	}, 60_000);
 
-	it('refuses a preset whose steps pass through one item of a list', async () => {
-		const { diagnostics } = await emitBuild({
+	it('builds a preset in the one item of a list its steps pass through', async () => {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -337,7 +338,8 @@ describe('the pinned child emits a portable build module', () => {
 				decided: {},
 			narrowings: {}
 		});
-		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', message: 'a preset at items.flat.value is one item of a list', path: 'element.listed' }]);
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain("b.root({ items: [b.holder({ value: b.leaf('abc') })] })");
 	}, 60_000);
 
 	it.each([
@@ -1210,8 +1212,8 @@ describe('the pinned child emits a portable build module', () => {
 	it('builds an arm whose forms seat one slot apart through the form its value seats in, each by its own route', async () => {
 		const { text, diagnostics } = await formsOf([body, { ...body, seats: [{ at: [1, 'body'], kinds: [5] }] }], [[0], [1]]);
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain("[7].includes(typeof input.body === 'number' ? input.body : input.body.$type))))) return b.functionDefinition({ body: declaration_function$1_body(input.body) });");
-		expect(text).toContain("[5].includes(typeof input.body === 'number' ? input.body : input.body.$type))))) return b.functionDefinition({ body: declaration_function$1_body$1(input.body) });");
+		expect(text).toContain("sitsIn(input.body, ['statement.block', undefined], [7]))))) return b.functionDefinition({ body: declaration_function$1_body(input.body) });");
+		expect(text).toContain("sitsIn(input.body, ['literal.string'], [5]))))) return b.functionDefinition({ body: declaration_function$1_body$1(input.body) });");
 		expect(text).toContain('if (seated(value, [5])) return value;');
 	}, 60_000);
 

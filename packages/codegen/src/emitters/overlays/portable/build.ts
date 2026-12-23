@@ -279,8 +279,8 @@ export function unreadListItems(
 	return undefined;
 }
 
-function ownersOf(slots: readonly PortableSlotRoute[]): readonly (readonly number[])[] {
-	const fit = (i: number, j: number): boolean => !conflicts(slots[i]!, slots[j]!);
+function ownersOf(slots: readonly PortableSlotRoute[], apart: (i: number, j: number) => boolean): readonly (readonly number[])[] {
+	const fit = (i: number, j: number): boolean => !conflicts(slots[i]!, slots[j]!) && !apart(i, j);
 	const owners: number[][] = [];
 	const grow = (owner: readonly number[], open: readonly number[], closed: readonly number[]): void => {
 		if (open.length === 0) {
@@ -376,6 +376,15 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const node = nodeOf(owner);
 		return node === undefined ? undefined : storageNodeOf(node).slots.find((s) => s.name === slot);
 	};
+	const inApartArms = (a: readonly SlotStep[], b: readonly SlotStep[]): boolean => {
+		const at = a.findIndex((step, i) => b[i] === undefined || !sameStep(step, b[i]!));
+		const [x, y] = [a[at], b[at]];
+		if (x === undefined || y === undefined || x.owner !== y.owner) return false;
+		const [held, other] = [slotOf(x.owner, x.slot)?.arms, slotOf(y.owner, y.slot)?.arms];
+		return held !== undefined && other !== undefined && held.choice === other.choice && !held.held.some(({ arm }) => other.held.some((own) => own.arm === arm));
+	};
+	const formsOf = (fills: readonly { readonly slot: PortableSlotRoute; readonly site: { readonly path: readonly SlotStep[] } }[]): readonly (readonly number[])[] =>
+		ownersOf(fills.map((fill) => fill.slot), (i, j) => inApartArms(fills[i]!.site.path, fills[j]!.site.path));
 	const storageName = (kind: string): string => modelNode(model, kind)?.kind ?? kind;
 	const flagSites = new Map<string, Set<string> | 'any'>();
 	for (const slots of routes.slots.values())
@@ -995,7 +1004,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	};
 	const tiedForms = <F extends { readonly slot: PortableSlotRoute; readonly site: { readonly path: readonly SlotStep[] } }>(fills: readonly F[]): ReadonlySet<F> => {
 		const slots = fills.map((fill) => fill.slot);
-		const owners = ownersOf(slots);
+		const owners = formsOf(fills);
 		const covers = (i: number, j: number): boolean =>
 			slots[i]!.name === slots[j]!.name &&
 			JSON.stringify(slots[i]!.requires ?? []) === JSON.stringify(slots[j]!.requires ?? []) &&
@@ -1507,7 +1516,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const valued = completed.find(({ slot }) => slot.name === VALUE)?.slot;
 			const building = completed.filter((fill) => fill.slot !== valued && fill.readOnly !== true);
 			const tied = tiedForms(building);
-			const armSlots = building.flatMap((fill) => (tied.has(fill) ? [] : [fill.slot]));
+			const armFills = building.filter((fill) => !tied.has(fill));
+			const armSlots = armFills.map((fill) => fill.slot);
 			const readOnly = completed.flatMap((fill) => (fill.readOnly === true || tied.has(fill) ? [fill.slot] : []));
 			const lexed =
 				valued === undefined && contentSlot !== undefined && storageNodeOf(node) instanceof AssembledLexedPattern && armSlots.length === 0 && shape === undefined && builder !== undefined && builders.get(builder) === 'direct'
@@ -1522,7 +1532,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const unread = unreadListItems(completed.map((fill) => fill.slot), heldAt);
 			if (unread !== undefined)
 				throw new Error(`portable build: ${kind}'s ${unread.route.name} reads only some of the items its step ${unread.route.steps[unread.step]!.key} holds, and no other route of ${entry.vocab} reads the rest; route the other items, or read their holder whole`);
-			const owners = ownersOf(armSlots);
+			const owners = formsOf(armFills);
 			const anchoring = anchoredIn([...armSlots, ...readOnly]);
 			const anchoredSlots = armSlots.map(anchoring);
 			const splitting = splitIn(anchoredSlots, owners, entry.vocab, declares);
