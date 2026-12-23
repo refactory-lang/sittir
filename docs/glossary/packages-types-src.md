@@ -1096,7 +1096,7 @@ What a number, bigint or boolean builds at a slot: the slot's leaves whose scala
 
 ### `packages/types/src/node-surface.ts::AfterOptions`
 
-The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor a number or boolean, nor an array: the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names.
+The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor a number or boolean, nor an array, nor `undefined`: the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names.
 
 ### `packages/types/src/node-surface.ts::FoldSelf`
 

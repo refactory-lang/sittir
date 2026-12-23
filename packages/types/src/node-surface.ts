@@ -313,7 +313,7 @@ type ItemArgument = { readonly $type: unknown } | string | number | bigint | boo
 type AfterOptions<A, Options extends boolean> = Options extends false
 	? A
 	: A extends readonly [infer Head, ...infer Rest]
-		? Head extends ItemArgument | readonly unknown[]
+		? Head extends ItemArgument | readonly unknown[] | undefined
 			? readonly [Head, ...Rest]
 			: Rest
 		: A;

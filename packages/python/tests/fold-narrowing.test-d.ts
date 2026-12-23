@@ -9,6 +9,9 @@
 import python from '../src/index.ts';
 import { buildBareTuplePattern } from '../src/factories/raw.ts';
 import type * as T from '../src/types.ts';
+import type { TSKindId } from '../src/types.ts';
+import type { FoldFacts } from '../src/types-internal.ts';
+import type { FoldBuilt } from '@sittir/types';
 import { createEngine } from '@sittir/common';
 import { Delimiter } from '@sittir/common/utils';
 
@@ -451,4 +454,13 @@ export function aValueTypedAnyPassesInAnyPlace(unchecked: any, more: any[]): voi
 	strict.typedParameter({ name: strict.spreadPattern(unchecked), type: strict.identifier('int') });
 	strict.simplePattern(strict.spreadPattern(unchecked));
 	void targets;
+}
+
+type Same<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
+type OpenLambda = FoldBuilt<{ readonly parameters: {} | undefined; readonly body: T.Identifier.Bound }, TSKindId.LambdaExpression, FoldFacts>;
+
+export function aSlotStatedAsOpenReadsAsTheKindReadsIt(): void {
+	const parameters: Same<ReturnType<OpenLambda['parameters']>, ReturnType<T.LambdaExpression.Bound['parameters']>> = true;
+	const body: Same<ReturnType<OpenLambda['body']>, ReturnType<T.LambdaExpression.Bound['body']>> = false;
+	void [parameters, body];
 }
