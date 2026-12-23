@@ -353,10 +353,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Attribute.path'
-									},
+									wordSite: 17,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -1273,10 +1270,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UseAsClause.name'
-									},
+									wordSite: 3,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -1351,10 +1345,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 225, 226, 227, 228, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UseClauses.items'
-									},
+									wordSite: 4,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -1404,10 +1395,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ScopedUseList.path'
-									},
+									wordSite: 5,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -1477,10 +1465,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UseWildcardGroup.path'
-									},
+									wordSite: 6,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -1806,10 +1791,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 1,
-										site: 'WherePredicate.left'
-									},
+									wordSite: 2,
 									tokens: {
 										bool: 73,
 										char: 75,
@@ -3255,10 +3237,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -7842,10 +7821,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -11439,10 +11415,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -12895,10 +12868,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -14022,10 +13992,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -15020,10 +14987,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -16378,10 +16342,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -16568,10 +16529,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -20454,10 +20412,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -23984,10 +23939,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -25602,10 +25554,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -25808,10 +25757,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -27809,10 +27755,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -29708,10 +29651,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -31550,10 +31490,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -32798,10 +32735,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -33746,10 +33680,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -35371,10 +35302,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -36907,10 +36835,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -38565,10 +38490,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -39018,10 +38940,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -39228,10 +39147,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -39438,10 +39354,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -39600,10 +39513,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -39761,10 +39671,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -39927,10 +39834,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -40088,10 +39992,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -40252,10 +40153,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -40417,10 +40315,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -40581,10 +40476,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -40750,10 +40642,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -40914,10 +40803,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -41078,10 +40964,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -41239,10 +41122,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -41400,10 +41280,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -41562,10 +41439,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -41723,10 +41597,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -41889,10 +41760,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -42050,10 +41918,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -42211,10 +42076,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 2,
-										site: 'NonSpecialToken.content'
-									},
+									wordSite: 7,
 									tokens: {
 										'!': 30,
 										'!=': 82,
@@ -45851,10 +45713,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 3,
-										site: 'CallExpression.function'
-									},
+									wordSite: 8,
 									tokens: {
 										'()': 280,
 										self: 128
@@ -49208,10 +49067,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 246, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ScopedTypeIdentifierInExpressionPosition.qualifier'
-									},
+									wordSite: 16,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -49281,10 +49137,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 236, 246, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ScopedIdentifier.qualifier'
-									},
+									wordSite: 9,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -49312,10 +49165,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 4,
-										site: 'ScopedIdentifier.name'
-									},
+									wordSite: 10,
 									tokens: {
 										super: 129
 									},
@@ -49449,10 +49299,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 236, 245, 246, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ScopedTypeIdentifier.qualifier'
-									},
+									wordSite: 15,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -50816,10 +50663,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -51446,10 +51290,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RangePatternLowerBounded.start'
-									},
+									wordSite: 13,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -51505,10 +51346,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RangePatternLowerBounded.start'
-									},
+									wordSite: 13,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -51559,10 +51397,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RangePatternUpperBounded.end'
-									},
+									wordSite: 14,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -51622,10 +51457,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RangePatternBounded.start'
-									},
+									wordSite: 11,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -51662,10 +51494,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RangePatternBounded.end'
-									},
+									wordSite: 12,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -51730,10 +51559,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RangePatternUpperBounded.end'
-									},
+									wordSite: 14,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -51793,10 +51619,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RangePatternBounded.start'
-									},
+									wordSite: 11,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -51833,10 +51656,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RangePatternBounded.end'
-									},
+									wordSite: 12,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -51901,10 +51721,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RangePatternBounded.start'
-									},
+									wordSite: 11,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -51941,10 +51758,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RangePatternBounded.end'
-									},
+									wordSite: 12,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -53678,10 +53492,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 225, 226, 227, 228, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UseDeclaration.argument'
-									},
+									wordSite: 1,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -54246,10 +54057,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -54334,10 +54142,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 225, 226, 227, 228, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UseDeclaration.argument'
-									},
+									wordSite: 1,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -54418,10 +54223,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 225, 226, 227, 228, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UseDeclaration.argument'
-									},
+									wordSite: 1,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -54487,10 +54289,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 225, 226, 227, 228, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UseDeclaration.argument'
-									},
+									wordSite: 1,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -54571,10 +54370,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 225, 226, 227, 228, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UseDeclaration.argument'
-									},
+									wordSite: 1,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -54655,10 +54451,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 225, 226, 227, 228, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UseDeclaration.argument'
-									},
+									wordSite: 1,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -54718,10 +54511,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 129, 130, 131, 262, 479],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'VisibilityModifierPubScopeInPath.path'
-									},
+									wordSite: 0,
 									tokens: {
 										crate: 130,
 										self: 479,
@@ -57578,88 +57368,162 @@ export const build: PortableBuildTable = {
 	folds: {
 		'262': [263, 264]
 	},
-	refusedWords: [
+	wordSites: [
 		{
-			self: "is this slot's keyword",
-			super: "is this slot's keyword",
-			crate: "is this slot's keyword"
+			site: 'VisibilityModifierPubScopeInPath.path',
+			words: 0
 		},
 		{
-			u8: "is this slot's keyword",
-			i8: "is this slot's keyword",
-			u16: "is this slot's keyword",
-			i16: "is this slot's keyword",
-			u32: "is this slot's keyword",
-			i32: "is this slot's keyword",
-			u64: "is this slot's keyword",
-			i64: "is this slot's keyword",
-			u128: "is this slot's keyword",
-			i128: "is this slot's keyword",
-			isize: "is this slot's keyword",
-			usize: "is this slot's keyword",
-			f32: "is this slot's keyword",
-			f64: "is this slot's keyword",
-			bool: "is this slot's keyword",
-			str: "is this slot's keyword",
-			char: "is this slot's keyword"
+			site: 'UseDeclaration.argument',
+			words: 0
 		},
 		{
-			mut: "is this slot's keyword",
-			self: "is this slot's keyword",
-			super: "is this slot's keyword",
-			crate: "is this slot's keyword",
-			u8: "is this slot's keyword",
-			i8: "is this slot's keyword",
-			u16: "is this slot's keyword",
-			i16: "is this slot's keyword",
-			u32: "is this slot's keyword",
-			i32: "is this slot's keyword",
-			u64: "is this slot's keyword",
-			i64: "is this slot's keyword",
-			u128: "is this slot's keyword",
-			i128: "is this slot's keyword",
-			isize: "is this slot's keyword",
-			usize: "is this slot's keyword",
-			f32: "is this slot's keyword",
-			f64: "is this slot's keyword",
-			bool: "is this slot's keyword",
-			str: "is this slot's keyword",
-			char: "is this slot's keyword",
-			_: "is this slot's keyword",
-			as: "is this slot's keyword",
-			async: "is this slot's keyword",
-			await: "is this slot's keyword",
-			break: "is this slot's keyword",
-			const: "is this slot's keyword",
-			continue: "is this slot's keyword",
-			default: "is this slot's keyword",
-			enum: "is this slot's keyword",
-			fn: "is this slot's keyword",
-			for: "is this slot's keyword",
-			gen: "is this slot's keyword",
-			if: "is this slot's keyword",
-			impl: "is this slot's keyword",
-			let: "is this slot's keyword",
-			loop: "is this slot's keyword",
-			match: "is this slot's keyword",
-			mod: "is this slot's keyword",
-			pub: "is this slot's keyword",
-			return: "is this slot's keyword",
-			static: "is this slot's keyword",
-			struct: "is this slot's keyword",
-			trait: "is this slot's keyword",
-			type: "is this slot's keyword",
-			union: "is this slot's keyword",
-			unsafe: "is this slot's keyword",
-			use: "is this slot's keyword",
-			where: "is this slot's keyword",
-			while: "is this slot's keyword"
+			site: 'WherePredicate.left',
+			words: 1
 		},
 		{
-			self: "is this slot's keyword"
+			site: 'UseAsClause.name',
+			words: 0
 		},
 		{
-			super: "is this slot's keyword"
+			site: 'UseClauses.items',
+			words: 0
+		},
+		{
+			site: 'ScopedUseList.path',
+			words: 0
+		},
+		{
+			site: 'UseWildcardGroup.path',
+			words: 0
+		},
+		{
+			site: 'NonSpecialToken.content',
+			words: 2
+		},
+		{
+			site: 'CallExpression.function',
+			words: 3
+		},
+		{
+			site: 'ScopedIdentifier.qualifier',
+			words: 0
+		},
+		{
+			site: 'ScopedIdentifier.name',
+			words: 4
+		},
+		{
+			site: 'RangePatternBounded.start',
+			words: 0
+		},
+		{
+			site: 'RangePatternBounded.end',
+			words: 0
+		},
+		{
+			site: 'RangePatternLowerBounded.start',
+			words: 0
+		},
+		{
+			site: 'RangePatternUpperBounded.end',
+			words: 0
+		},
+		{
+			site: 'ScopedTypeIdentifier.qualifier',
+			words: 0
+		},
+		{
+			site: 'ScopedTypeIdentifierInExpressionPosition.qualifier',
+			words: 0
+		},
+		{
+			site: 'Attribute.path',
+			words: 0
+		}
+	],
+	slotWords: [
+		{
+			self: 479,
+			super: 129,
+			crate: 130
+		},
+		{
+			u8: 59,
+			i8: 60,
+			u16: 61,
+			i16: 62,
+			u32: 63,
+			i32: 64,
+			u64: 65,
+			i64: 66,
+			u128: 67,
+			i128: 68,
+			isize: 69,
+			usize: 70,
+			f32: 71,
+			f64: 72,
+			bool: 73,
+			str: 74,
+			char: 75
+		},
+		{
+			mut: 58,
+			self: 128,
+			super: 129,
+			crate: 130,
+			u8: 59,
+			i8: 60,
+			u16: 61,
+			i16: 62,
+			u32: 63,
+			i32: 64,
+			u64: 65,
+			i64: 66,
+			u128: 67,
+			i128: 68,
+			isize: 69,
+			usize: 70,
+			f32: 71,
+			f64: 72,
+			bool: 73,
+			str: 74,
+			char: 75,
+			_: 136,
+			as: 48,
+			async: 113,
+			await: 111,
+			break: 108,
+			const: 36,
+			continue: 109,
+			default: 51,
+			enum: 34,
+			fn: 39,
+			for: 42,
+			gen: 52,
+			if: 102,
+			impl: 56,
+			let: 45,
+			loop: 106,
+			match: 104,
+			mod: 138,
+			pub: 139,
+			return: 99,
+			static: 132,
+			struct: 140,
+			trait: 41,
+			type: 37,
+			union: 33,
+			unsafe: 112,
+			use: 46,
+			where: 40,
+			while: 105
+		},
+		{
+			self: 128
+		},
+		{
+			super: 129
 		}
 	]
 };

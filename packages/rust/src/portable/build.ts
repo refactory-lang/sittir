@@ -9,14 +9,7 @@ import type {
 	ScopedTypeIdentifier,
 	ScopedTypeIdentifierInExpressionPosition
 } from '../types-internal.js';
-import {
-	admittedStructure,
-	admittedWord,
-	literalValueIs,
-	noFormBuildsError,
-	partIs,
-	spelledValueIs
-} from '@sittir/common/portable/utils';
+import { literalValueIs, noFormBuildsError, partIs, spelledValueIs } from '@sittir/common/portable/utils';
 import type { RustNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is RustNode => isAnyNode(value);
@@ -108,83 +101,6 @@ const nonEmpty = <T>(owner: string, items: ReadonlyArray<T>): readonly [T, ...T[
 	if (first === undefined) throw new Error(owner + ' requires at least one element');
 	return [first, ...items.slice(1)];
 };
-const refusedWords0 = {
-	self: "is this slot's keyword",
-	super: "is this slot's keyword",
-	crate: "is this slot's keyword"
-};
-const refusedWords1 = {
-	u8: "is this slot's keyword",
-	i8: "is this slot's keyword",
-	u16: "is this slot's keyword",
-	i16: "is this slot's keyword",
-	u32: "is this slot's keyword",
-	i32: "is this slot's keyword",
-	u64: "is this slot's keyword",
-	i64: "is this slot's keyword",
-	u128: "is this slot's keyword",
-	i128: "is this slot's keyword",
-	isize: "is this slot's keyword",
-	usize: "is this slot's keyword",
-	f32: "is this slot's keyword",
-	f64: "is this slot's keyword",
-	bool: "is this slot's keyword",
-	str: "is this slot's keyword",
-	char: "is this slot's keyword"
-};
-const refusedWords2 = {
-	mut: "is this slot's keyword",
-	self: "is this slot's keyword",
-	super: "is this slot's keyword",
-	crate: "is this slot's keyword",
-	u8: "is this slot's keyword",
-	i8: "is this slot's keyword",
-	u16: "is this slot's keyword",
-	i16: "is this slot's keyword",
-	u32: "is this slot's keyword",
-	i32: "is this slot's keyword",
-	u64: "is this slot's keyword",
-	i64: "is this slot's keyword",
-	u128: "is this slot's keyword",
-	i128: "is this slot's keyword",
-	isize: "is this slot's keyword",
-	usize: "is this slot's keyword",
-	f32: "is this slot's keyword",
-	f64: "is this slot's keyword",
-	bool: "is this slot's keyword",
-	str: "is this slot's keyword",
-	char: "is this slot's keyword",
-	_: "is this slot's keyword",
-	as: "is this slot's keyword",
-	async: "is this slot's keyword",
-	await: "is this slot's keyword",
-	break: "is this slot's keyword",
-	const: "is this slot's keyword",
-	continue: "is this slot's keyword",
-	default: "is this slot's keyword",
-	enum: "is this slot's keyword",
-	fn: "is this slot's keyword",
-	for: "is this slot's keyword",
-	gen: "is this slot's keyword",
-	if: "is this slot's keyword",
-	impl: "is this slot's keyword",
-	let: "is this slot's keyword",
-	loop: "is this slot's keyword",
-	match: "is this slot's keyword",
-	mod: "is this slot's keyword",
-	pub: "is this slot's keyword",
-	return: "is this slot's keyword",
-	static: "is this slot's keyword",
-	struct: "is this slot's keyword",
-	trait: "is this slot's keyword",
-	type: "is this slot's keyword",
-	union: "is this slot's keyword",
-	unsafe: "is this slot's keyword",
-	use: "is this slot's keyword",
-	where: "is this slot's keyword",
-	while: "is this slot's keyword"
-};
-const refusedWords4 = { super: "is this slot's keyword" };
 type clause_bounds_removed$Slots = {
 	readonly type: clause_bounds_removed$217_type$Item;
 };
@@ -854,9 +770,16 @@ const clause_import_alias$227_name = (value: clause_import_alias$Slots['name']) 
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'UseAsClause.name'));
-				return b.identifier(admittedWord(value, refusedWords0, 'UseAsClause.name'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -871,7 +794,13 @@ const clause_import_alias$227_name = (value: clause_import_alias$Slots['name']) 
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'UseAsClause.name'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -943,9 +872,16 @@ const clause_import_list$226_useClauses$item = (value: clause_import_list$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'UseClauses.items'));
-				return b.identifier(admittedWord(value, refusedWords0, 'UseClauses.items'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -972,7 +908,13 @@ const clause_import_list$226_useClauses$item = (value: clause_import_list$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'UseClauses.items'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -1024,9 +966,16 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'ScopedUseList.path'));
-				return b.identifier(admittedWord(value, refusedWords0, 'ScopedUseList.path'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -1041,7 +990,13 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'ScopedUseList.path'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -3885,9 +3840,44 @@ const clause_where_predicate$211_left = (value: clause_where_predicate$Slots['le
 			case 'usize':
 				return 70;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords1, 'WherePredicate.left'));
-				return b.identifier(admittedWord(value, refusedWords1, 'WherePredicate.left'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'u8') return 59;
+					if (value === 'i8') return 60;
+					if (value === 'u16') return 61;
+					if (value === 'i16') return 62;
+					if (value === 'u32') return 63;
+					if (value === 'i32') return 64;
+					if (value === 'u64') return 65;
+					if (value === 'i64') return 66;
+					if (value === 'u128') return 67;
+					if (value === 'i128') return 68;
+					if (value === 'isize') return 69;
+					if (value === 'usize') return 70;
+					if (value === 'f32') return 71;
+					if (value === 'f64') return 72;
+					if (value === 'bool') return 73;
+					if (value === 'str') return 74;
+					if (value === 'char') return 75;
+					return b.identifier(value);
+				}
+				if (value === 'u8') return 59;
+				if (value === 'i8') return 60;
+				if (value === 'u16') return 61;
+				if (value === 'i16') return 62;
+				if (value === 'u32') return 63;
+				if (value === 'i32') return 64;
+				if (value === 'u64') return 65;
+				if (value === 'i64') return 66;
+				if (value === 'u128') return 67;
+				if (value === 'i128') return 68;
+				if (value === 'isize') return 69;
+				if (value === 'usize') return 70;
+				if (value === 'f32') return 71;
+				if (value === 'f64') return 72;
+				if (value === 'bool') return 73;
+				if (value === 'str') return 74;
+				if (value === 'char') return 75;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -3911,7 +3901,41 @@ const clause_where_predicate$211_left = (value: clause_where_predicate$Slots['le
 		case 'clause.bounds.higher_ranked':
 			return unbuilt('clause.where.predicate.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'WherePredicate.left'));
+			return value.$value === 'u8'
+				? 59
+				: value.$value === 'i8'
+					? 60
+					: value.$value === 'u16'
+						? 61
+						: value.$value === 'i16'
+							? 62
+							: value.$value === 'u32'
+								? 63
+								: value.$value === 'i32'
+									? 64
+									: value.$value === 'u64'
+										? 65
+										: value.$value === 'i64'
+											? 66
+											: value.$value === 'u128'
+												? 67
+												: value.$value === 'i128'
+													? 68
+													: value.$value === 'isize'
+														? 69
+														: value.$value === 'usize'
+															? 70
+															: value.$value === 'f32'
+																? 71
+																: value.$value === 'f64'
+																	? 72
+																	: value.$value === 'bool'
+																		? 73
+																		: value.$value === 'str'
+																			? 74
+																			: value.$value === 'char'
+																				? 75
+																				: identifier$1(value);
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$238(value);
@@ -11988,9 +12012,110 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -12038,7 +12163,117 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -12536,9 +12771,110 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -12589,7 +12925,117 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -13034,9 +13480,110 @@ const element_macro_token_tree$408_tokens = (value: element_macro_token_tree$408
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13084,7 +13631,117 @@ const element_macro_token_tree$408_tokens = (value: element_macro_token_tree$408
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -13529,9 +14186,110 @@ const element_macro_token_tree$409_tokens = (value: element_macro_token_tree$409
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13579,7 +14337,117 @@ const element_macro_token_tree$409_tokens = (value: element_macro_token_tree$409
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -14024,9 +14892,110 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14074,7 +15043,117 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -14519,9 +15598,110 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14569,7 +15749,117 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -15014,9 +16304,110 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15064,7 +16455,117 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -15506,9 +17007,110 @@ const element_macro_token_tree_delimited$411_tokens = (value: element_macro_toke
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15553,7 +17155,117 @@ const element_macro_token_tree_delimited$411_tokens = (value: element_macro_toke
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -15990,9 +17702,110 @@ const element_macro_token_tree_delimited$412_tokens = (value: element_macro_toke
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16037,7 +17850,117 @@ const element_macro_token_tree_delimited$412_tokens = (value: element_macro_toke
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -16474,9 +18397,110 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16521,7 +18545,117 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -16960,9 +19094,110 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17007,7 +19242,117 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -17446,9 +19791,110 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17493,7 +19939,117 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -17932,9 +20488,110 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17979,7 +20636,117 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -18419,9 +21186,110 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -18469,7 +21337,117 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -18917,9 +21895,110 @@ const element_macro_token_tree_pattern$405_tokens = (value: element_macro_token_
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -18970,7 +22049,117 @@ const element_macro_token_tree_pattern$405_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -19418,9 +22607,110 @@ const element_macro_token_tree_pattern$406_tokens = (value: element_macro_token_
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -19471,7 +22761,117 @@ const element_macro_token_tree_pattern$406_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -19919,9 +23319,110 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -19972,7 +23473,117 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -20422,9 +24033,110 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -20475,7 +24187,117 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -20925,9 +24747,110 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -20978,7 +24901,117 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -21428,9 +25461,110 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
-				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
+				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
 	if (typeof value === 'number') {
@@ -21481,7 +25615,117 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(admittedStructure(value, refusedWords2, 'NonSpecialToken.content')));
+			return b.nonSpecialToken(
+				value.$value === 'mut'
+					? 58
+					: value.$value === 'self'
+						? 128
+						: value.$value === 'super'
+							? 129
+							: value.$value === 'crate'
+								? 130
+								: value.$value === 'u8'
+									? 59
+									: value.$value === 'i8'
+										? 60
+										: value.$value === 'u16'
+											? 61
+											: value.$value === 'i16'
+												? 62
+												: value.$value === 'u32'
+													? 63
+													: value.$value === 'i32'
+														? 64
+														: value.$value === 'u64'
+															? 65
+															: value.$value === 'i64'
+																? 66
+																: value.$value === 'u128'
+																	? 67
+																	: value.$value === 'i128'
+																		? 68
+																		: value.$value === 'isize'
+																			? 69
+																			: value.$value === 'usize'
+																				? 70
+																				: value.$value === 'f32'
+																					? 71
+																					: value.$value === 'f64'
+																						? 72
+																						: value.$value === 'bool'
+																							? 73
+																							: value.$value === 'str'
+																								? 74
+																								: value.$value === 'char'
+																									? 75
+																									: value.$value === '_'
+																										? 136
+																										: value.$value === 'as'
+																											? 48
+																											: value.$value === 'async'
+																												? 113
+																												: value.$value === 'await'
+																													? 111
+																													: value.$value === 'break'
+																														? 108
+																														: value.$value === 'const'
+																															? 36
+																															: value.$value === 'continue'
+																																? 109
+																																: value.$value === 'default'
+																																	? 51
+																																	: value.$value === 'enum'
+																																		? 34
+																																		: value.$value === 'fn'
+																																			? 39
+																																			: value.$value === 'for'
+																																				? 42
+																																				: value.$value === 'gen'
+																																					? 52
+																																					: value.$value === 'if'
+																																						? 102
+																																						: value.$value === 'impl'
+																																							? 56
+																																							: value.$value === 'let'
+																																								? 45
+																																								: value.$value === 'loop'
+																																									? 106
+																																									: value.$value === 'match'
+																																										? 104
+																																										: value.$value === 'mod'
+																																											? 138
+																																											: value.$value === 'pub'
+																																												? 139
+																																												: value.$value === 'return'
+																																													? 99
+																																													: value.$value === 'static'
+																																														? 132
+																																														: value.$value === 'struct'
+																																															? 140
+																																															: value.$value === 'trait'
+																																																? 41
+																																																: value.$value ===
+																																																	  'type'
+																																																	? 37
+																																																	: value.$value ===
+																																																		  'union'
+																																																		? 33
+																																																		: value.$value ===
+																																																			  'unsafe'
+																																																			? 112
+																																																			: value.$value ===
+																																																				  'use'
+																																																				? 46
+																																																				: value.$value ===
+																																																					  'where'
+																																																					? 40
+																																																					: value.$value ===
+																																																						  'while'
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -92747,9 +96991,12 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords4, 'ScopedIdentifier.name'));
-				return b.identifier(admittedWord(value, refusedWords4, 'ScopedIdentifier.name'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'super') return 129;
+					return b.identifier(value);
+				}
+				if (value === 'super') return 129;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -92762,7 +97009,7 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
-			return identifier$1(admittedStructure(value, refusedWords4, 'ScopedIdentifier.name'));
+			return value.$value === 'super' ? 129 : identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -92796,9 +97043,16 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262_264$
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'ScopedIdentifier.qualifier'));
-				return b.identifier(admittedWord(value, refusedWords0, 'ScopedIdentifier.qualifier'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -92813,7 +97067,13 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262_264$
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'ScopedIdentifier.qualifier'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -92882,9 +97142,16 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263$Slot
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.qualifier'));
-				return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.qualifier'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -92899,9 +97166,13 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263$Slot
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(
-				admittedStructure(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.qualifier')
-			);
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -92973,9 +97244,16 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$262_264$
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifier.qualifier'));
-				return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifier.qualifier'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -92990,7 +97268,13 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$262_264$
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'ScopedTypeIdentifier.qualifier'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -95391,9 +99675,16 @@ const pattern_range$421_start = (value: pattern_range$Slots['start']) => {
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternLowerBounded.start'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternLowerBounded.start'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -95424,7 +99715,13 @@ const pattern_range$421_start = (value: pattern_range$Slots['start']) => {
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'RangePatternLowerBounded.start'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -95588,9 +99885,16 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternUpperBounded.end'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternUpperBounded.end'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -95621,7 +99925,13 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'RangePatternUpperBounded.end'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -95785,9 +100095,16 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -95818,7 +100135,13 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'RangePatternBounded.end'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -95982,9 +100305,16 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -96015,7 +100345,13 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'RangePatternBounded.start'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96179,9 +100515,16 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternLowerBounded.start'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternLowerBounded.start'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -96212,7 +100555,13 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'RangePatternLowerBounded.start'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96376,9 +100725,16 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternUpperBounded.end'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternUpperBounded.end'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -96409,7 +100765,13 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'RangePatternUpperBounded.end'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96573,9 +100935,16 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -96606,7 +100975,13 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'RangePatternBounded.end'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96770,9 +101145,16 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -96803,7 +101185,13 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'RangePatternBounded.start'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96967,9 +101355,16 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -97000,7 +101395,13 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'RangePatternBounded.end'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -97164,9 +101565,16 @@ const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -97197,7 +101605,13 @@ const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'RangePatternBounded.start'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -113960,9 +118374,16 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'UseDeclaration.argument'));
-				return b.identifier(admittedWord(value, refusedWords0, 'UseDeclaration.argument'));
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
+				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -113989,7 +118410,13 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(admittedStructure(value, refusedWords0, 'UseDeclaration.argument'));
+			return value.$value === 'self'
+				? 479
+				: value.$value === 'super'
+					? 129
+					: value.$value === 'crate'
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');

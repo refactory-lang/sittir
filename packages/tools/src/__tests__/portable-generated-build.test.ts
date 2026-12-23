@@ -1150,3 +1150,40 @@ describe.each(STORAGES)('python: a reserved word as a name, in %s storage', (nod
 		expect(() => (functionAt(generated, changed.$path) as PathFunction)(changed)).toThrow("Attribute.object: 'class' is a reserved word");
 	});
 });
+
+describe.each(STORAGES)("a slot's own keyword stated as a name, in %s storage", (nodeStorage) => {
+	const cases: readonly (readonly ['rust' | 'typescript' | 'python', string, string, string])[] = [
+		['rust', 'fn f() { zz(); }\n', 'self', 'self()'],
+		['rust', 'fn f<T>() where zz: Clone {}\n', 'u8', 'u8: Clone'],
+		['rust', 'fn f() { zz::b(); }\n', 'crate', 'crate::b()'],
+		['rust', 'fn f(x: zz) {}\n', 'u8', 'x: u8'],
+		['typescript', 'zz = 1;\n', 'undefined', 'undefined = 1'],
+		['typescript', 'let x: typeof zz.b;\n', 'this', 'typeof this.b'],
+		['python', 'match a:\n    case [*zz]:\n        pass\n', '_', '[*_]']
+	];
+
+	it.each(cases.flatMap(([grammar, source, word, written]) => [[grammar, source, word, written, 'text'] as const, [grammar, source, word, written, 'an identifier structure'] as const]))(
+		'%s builds %s with %s as %s, stated as %s, in both builds',
+		async (grammar, source, word, written, form) => {
+			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+			const runtime = await portableRuntime(engine);
+			const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+			const stated = form === 'text' ? word : { $path: 'identifier', $value: word };
+			const swap = (value: unknown): unknown =>
+				value === 'zz'
+					? stated
+					: Array.isArray(value)
+						? value.map(swap)
+						: isStructure(value)
+							? value.$value === 'zz'
+								? stated
+								: Object.fromEntries(Object.entries(value).map(([key, member]) => [key, key.startsWith('$') ? member : swap(member)]))
+							: value;
+			const changed = swap(runtime.read(engine.parse(source))) as PortableStructure;
+			expect(engine.render(runtime.build(changed) as never).toString()).toContain(written);
+			const built = outcomeOf(() => engine.render((functionAt(generated, changed.$path) as PathFunction)(changed) as never).toString());
+			if ('text' in built) expect(built.text).toContain(written);
+			else expect(built.error).toMatch(NOT_GENERATED);
+		}
+	);
+});

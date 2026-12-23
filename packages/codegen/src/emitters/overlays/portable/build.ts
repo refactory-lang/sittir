@@ -51,9 +51,9 @@ import type { PatternDfa } from '@sittir/model/pattern-automaton';
 import { slotResolverKinds } from '../../../compiler/model/from.ts';
 import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
 import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';
-import { leafReDeclaration, wordSiteOf } from '../../factories.ts';
+import { leafReDeclaration, takenKeywordEntries, wordSiteOf } from '../../factories.ts';
 import { wordLeafKinds } from '../../../compiler/model/reserved-wordsets.ts';
-import { fixedTextKinds } from '../../kind-discriminant.ts';
+import { fixedTextKinds, kindDiscriminantExprForId } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { membershipKindsOf } from '../../membership.ts';
 import { finalSeatOf } from '../../shared.ts';
@@ -617,16 +617,28 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const holes = new Map<string, readonly [holder: number, key: string]>();
 	const presenceDiagnostics = new Map<string, PickDiagnostic>();
 	const textChoices: Record<string, readonly string[]> = {};
-	const refusedWords: Readonly<Record<string, string>>[] = [];
-	const refusedIndex = new Map<string, number>();
+	const slotWords: Readonly<Record<string, string | number>>[] = [];
+	const wordSites: { readonly site: string; readonly words: number }[] = [];
+	const listIndex = new Map<string, number>();
+	const siteIndex = new Map<string, number>();
 	const wordKinds = new Set(wordLeafKinds(nodeMap));
-	const refusedAt = (seat: Seat, leafKind: string): PortableSeat['refused'] => {
+	const kindIdOfExpr = new Map(kindEntries.map((entry) => [kindDiscriminantExprForId(entry.id, kindEntries), entry.id] as const));
+	const interned = <T>(index: Map<string, number>, list: T[], key: string, value: () => T): number => {
+		const at = index.get(key) ?? list.push(value()) - 1;
+		index.set(key, at);
+		return at;
+	};
+	const wordSiteAt = (seat: Seat, leafKind: string): number | undefined => {
 		const refused = wordKinds.has(leafKind) ? wordSiteOf(seat.slot, nodeMap, kindEntries) : undefined;
 		if (refused === undefined) return undefined;
-		const key = asciiJson([...refused]);
-		const words = refusedIndex.get(key) ?? refusedWords.push(Object.fromEntries(refused)) - 1;
-		refusedIndex.set(key, words);
-		return { words, site: `${seat.holder.typeName}.${seat.slot.propertyName}` };
+		const words: Record<string, string | number> = Object.fromEntries(refused);
+		for (const { text, discriminant } of takenKeywordEntries(seat.slot, nodeMap, kindEntries)) {
+			const id = kindIdOfExpr.get(discriminant);
+			if (id !== undefined) words[text] = id;
+		}
+		const list = interned(listIndex, slotWords, asciiJson(words), () => words);
+		const site = `${seat.holder.typeName}.${seat.slot.propertyName}`;
+		return interned(siteIndex, wordSites, `${site} ${list}`, () => ({ site, words: list }));
 	};
 	const outerKinded = (seat: Seat): readonly PortableContainer[] => {
 		const [outer, ...rest] = seat.within;
@@ -648,13 +660,13 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const guard = leaf === undefined ? interior?.regex : leaf.pattern;
 		if (interior?.values !== undefined) textChoices[`${seat.holder.kindId!} ${seat.key}`] = interior.values;
 		const contents = contentsOf(seat);
-		const refused = leaf === undefined ? undefined : refusedAt(seat, leaf.kind);
+		const wordSite = leaf === undefined ? undefined : wordSiteAt(seat, leaf.kind);
 		return {
 		at: [seat.holder.kindId!, seat.key],
 		kinds: sortedIds([...seat.kinds].flatMap((kind) => typeOf(kind) ?? [])),
 		...(seat.refined.size === 0 ? {} : { refined: sortedIds([...seat.refined].flatMap((kind) => typeOf(kind) ?? [])) }),
 		...(leaf === undefined ? {} : { leaf: leaf.leaf, texts: leaf.texts }),
-		...(refused === undefined ? {} : { refused }),
+		...(wordSite === undefined ? {} : { wordSite }),
 		...(interior === undefined ? {} : { text: true as const }),
 		...(part === undefined ? {} : { part }),
 		...(tokens === undefined ? {} : { tokens }),
@@ -1959,7 +1971,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		...(delimiters.length === 0 ? {} : { delimiters: Object.fromEntries(delimiters) }),
 		features,
 		...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) }),
-		...(refusedWords.length === 0 ? {} : { refusedWords })
+		...(wordSites.length === 0 ? {} : { wordSites, slotWords })
 	};
 	const structuralKinds = new Map<number, string>();
 	for (const node of nodeMap.nodes.values()) {

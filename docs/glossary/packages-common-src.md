@@ -1801,7 +1801,7 @@ The flags that only respell a slot's text, one entry per kind and flag, as pytho
 
 ### `packages/common/src/portable/facts.ts::admittedWord`
 
-The text a portable build may give a leaf builder at a slot that refuses some words, or an error naming the slot, the word and the reason, worded as the loose builder words it. The portable builds turn text into a leaf themselves, through the bare builder, which does not know the slot, so they ask here first. The words and reasons are the ones the loose builder's resolver is given, carried on the build table as `refusedWords`. A leaf already built is not asked, as the loose builder does not ask it.
+The text a portable build may give a leaf builder at a slot that refuses some words, or an error naming the slot, the word and the reason, worded as the loose builder words it. The portable builds turn text into a leaf themselves, through the bare builder, which does not know the slot, so they ask here first. The words and reasons are the ones the loose builder's resolver is given, carried on the build table as `slotWords`, one list per slot through `wordSites`. A keyword the slot takes as its own kind is listed there with that kind id, and each build places the id instead of building a leaf, as the loose builder does with the text. A leaf already built is not asked, as the loose builder does not ask it.
 
 ### `packages/common/src/portable/facts.ts::admittedStructure`
 

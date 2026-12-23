@@ -393,7 +393,13 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const leaf = leafSeatOf(value, seats)?.leaf;
 			return leaf === undefined ? value : leafOf(leaf, value);
 		};
-		const admittedAt = (text: string, seat: PortableSeat): string => (seat.refused === undefined ? text : admittedWord(text, table.refusedWords![seat.refused.words]!, seat.refused.site));
+		const wordAt = (text: string, seat: PortableSeat): string | number => {
+			if (seat.wordSite === undefined) return text;
+			const { site, words } = table.wordSites![seat.wordSite]!;
+			const listed = table.slotWords![words]!;
+			const taken = Object.hasOwn(listed, text) ? listed[text] : undefined;
+			return typeof taken === 'number' ? taken : admittedWord(text, listed, site);
+		};
 		const kindOf = (value: unknown, slot: PortableSlotRoute): number | undefined => {
 			if (isNumber(value) || typeof value === 'boolean') {
 				const scalar = taken(value, slot);
@@ -614,9 +620,13 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		};
 		const element = (value: unknown, slot: PortableSlotRoute, seats: readonly PortableSeat[], depth: number): Placed => {
 			if (isStructure(value)) {
-				const chosen = pick(value, seats);
-				const leaf = chosen?.seat;
-				if (leaf !== undefined && chosen!.arm.builder === leaf.leaf && typeof value.$value === 'string') admittedAt(value.$value, leaf);
+				const text = value.$value;
+				if (typeof text === 'string' && seats.some((seat) => seat.wordSite !== undefined)) {
+					const chosen = pick(value, seats);
+					const leaf = chosen?.seat;
+					const word = leaf !== undefined && chosen!.arm.builder === leaf.leaf ? wordAt(text, leaf) : text;
+					if (typeof word === 'number') return seated(word, within(leaf!).slice(depth), false);
+				}
 				const built = build(value, seats);
 				if (built.holder === 'host') return { value: undefined, host: { structure: value, seats } };
 				const containers = within(built.seat ?? seats[0]!).slice(depth);
@@ -630,7 +640,8 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			}
 			if (typeof value === 'string') {
 				const seat = leafSeatOf(value, seats) ?? seats[0]!;
-				return seated(textOf(admittedAt(value, seat), [seat]), within(seat).slice(depth), false);
+				const word = wordAt(value, seat);
+				return seated(typeof word === 'number' ? word : textOf(word, [seat]), within(seat).slice(depth), false);
 			}
 			const kind = hasKind(value) ? value.$type : undefined;
 			const seat = seats.find((s) => seatTakes(s, value)) ?? seatsOfBuilt(seats).find((s) => kind !== undefined && seatHolds(s, kind, table.folds)) ?? seats[0]!;

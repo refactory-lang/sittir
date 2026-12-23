@@ -658,7 +658,15 @@ export function keywordArmTextMapExpr(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): string {
-	return textMapExpr(keywordArmTextEntries(f, nodeMap, kindEntries));
+	return textMapExpr(takenKeywordEntries(f, nodeMap, kindEntries));
+}
+
+export function takenKeywordEntries(
+	f: AssembledNonterminal,
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[]
+): KindEnumTextEntry[] {
+	return resolveFieldStorageInfo(f, nodeMap).kind === 'mixedEnum' ? keywordArmTextEntries(f, nodeMap, kindEntries) : [];
 }
 
 function keywordArmTextEntries(

@@ -237,10 +237,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'KeywordArgument.name'
-									},
+									wordSite: 53,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -267,10 +264,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'KeywordArgument.value'
-									},
+									wordSite: 54,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -382,10 +376,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'IfClause.condition'
-									},
+									wordSite: 45,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -474,10 +465,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -530,10 +518,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -630,10 +615,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -720,10 +702,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExceptClauseExceptionAs.value'
-									},
+									wordSite: 42,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -783,10 +762,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExceptClauseExceptionAs.alias'
-									},
+									wordSite: 43,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -835,10 +811,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExceptClauseExceptionList.values'
-									},
+									wordSite: 44,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -945,10 +918,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1001,10 +971,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -1101,10 +1068,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1178,10 +1142,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ForInClause.target'
-									},
+									wordSite: 49,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1209,10 +1170,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ForInClause.iterables'
-									},
+									wordSite: 50,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1296,10 +1254,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'IfClause.condition'
-									},
+									wordSite: 45,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1364,10 +1319,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AliasedImport.rename'
-									},
+									wordSite: 51,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1516,10 +1468,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssignmentEq.name'
-									},
+									wordSite: 16,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1546,10 +1495,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssignmentEq.value'
-									},
+									wordSite: 17,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1602,10 +1548,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssignmentType.name'
-									},
+									wordSite: 20,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1637,10 +1580,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1699,10 +1639,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssignmentTyped.name'
-									},
+									wordSite: 18,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1734,10 +1671,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1777,10 +1711,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssignmentTyped.value'
-									},
+									wordSite: 19,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1838,10 +1769,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'FunctionDefinition.name'
-									},
+									wordSite: 2,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1901,10 +1829,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ParametersElements.items'
-									},
+									wordSite: 3,
 									tokens: {
 										'*': 264,
 										'/': 263
@@ -1953,10 +1878,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2051,10 +1973,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2107,10 +2026,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -2194,10 +2110,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2276,10 +2189,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2391,10 +2301,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ParametersElements.items'
-									},
+									wordSite: 3,
 									tokens: {
 										'*': 264,
 										'/': 263
@@ -2443,10 +2350,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2541,10 +2445,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2597,10 +2498,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -2697,10 +2595,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2775,10 +2670,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'MethodDeclaration.name'
-									},
+									wordSite: 7,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2838,10 +2730,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ParametersElements.items'
-									},
+									wordSite: 3,
 									tokens: {
 										'*': 264,
 										'/': 263
@@ -2890,10 +2779,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2988,10 +2874,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3044,10 +2927,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -3131,10 +3011,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3213,10 +3090,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3338,10 +3212,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'MethodDeclaration.name'
-									},
+									wordSite: 7,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3401,10 +3272,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ParametersElements.items'
-									},
+									wordSite: 3,
 									tokens: {
 										'*': 264,
 										'/': 263
@@ -3453,10 +3321,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3551,10 +3416,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3607,10 +3469,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -3694,10 +3553,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3776,10 +3632,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3898,10 +3751,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'MethodDeclaration.name'
-									},
+									wordSite: 7,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3967,10 +3817,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4065,10 +3912,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4121,10 +3965,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -4208,10 +4049,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4290,10 +4128,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4426,10 +4261,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'MethodDeclaration.name'
-									},
+									wordSite: 7,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4490,10 +4322,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ParametersElements.items'
-									},
+									wordSite: 3,
 									tokens: {
 										'*': 264,
 										'/': 263
@@ -4542,10 +4371,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4640,10 +4466,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4696,10 +4519,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -4783,10 +4603,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4865,10 +4682,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4983,10 +4797,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 202],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'DefaultParameter.name'
-									},
+									wordSite: 9,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5013,10 +4824,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'DefaultParameter.default'
-									},
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5065,10 +4873,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 206, 207],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'TypedParameter.name'
-									},
+									wordSite: 8,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5100,10 +4905,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5158,10 +4960,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'TypedDefaultParameter.name'
-									},
+									wordSite: 11,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5193,10 +4992,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5236,10 +5032,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'TypedDefaultParameter.default'
-									},
+									wordSite: 12,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5288,10 +5081,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ClassDefinition.name'
-									},
+									wordSite: 5,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5355,10 +5145,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ArgumentListElements.items'
-									},
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5459,10 +5246,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5515,10 +5299,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -5602,10 +5383,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5684,10 +5462,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5746,10 +5521,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'TypeAliasStatement.name'
-									},
+									wordSite: 21,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5814,10 +5586,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5872,10 +5641,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'TypeParamTypeVar.name'
-									},
+									wordSite: 13,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5908,10 +5674,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5967,10 +5730,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'TypeParamParamSpec.name'
-									},
+									wordSite: 15,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6012,10 +5772,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'TypeParamTypeVarTuple.name'
-									},
+									wordSite: 14,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6057,10 +5814,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssignmentEq.name'
-									},
+									wordSite: 16,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6087,10 +5841,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssignmentEq.value'
-									},
+									wordSite: 17,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6134,10 +5885,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssignmentType.name'
-									},
+									wordSite: 20,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6169,10 +5917,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6222,10 +5967,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssignmentTyped.name'
-									},
+									wordSite: 18,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6257,10 +5999,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6300,10 +6039,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssignmentTyped.value'
-									},
+									wordSite: 19,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6360,10 +6096,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6425,10 +6158,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6490,10 +6220,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6555,10 +6282,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6620,10 +6344,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6685,10 +6406,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6750,10 +6468,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6815,10 +6530,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6880,10 +6592,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6945,10 +6654,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7010,10 +6716,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7075,10 +6778,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Pair.key'
-									},
+									wordSite: 55,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7112,10 +6812,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Pair.value'
-									},
+									wordSite: 56,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7168,10 +6865,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'WithItem.value'
-									},
+									wordSite: 46,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7214,10 +6908,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AsPattern.expression'
-									},
+									wordSite: 47,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7261,10 +6952,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AsPatternTarget.content'
-									},
+									wordSite: 48,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7324,10 +7012,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ListSplat.expression'
-									},
+									wordSite: 57,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7380,10 +7065,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'DictionarySplat.expression'
-									},
+									wordSite: 58,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7467,10 +7149,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'NamedExpression.left'
-									},
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7497,10 +7176,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'NamedExpression.right'
-									},
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7553,10 +7229,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7583,10 +7256,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7644,10 +7314,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7674,10 +7341,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7735,10 +7399,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7765,10 +7426,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7826,10 +7484,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7856,10 +7511,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7917,10 +7569,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7947,10 +7596,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8008,10 +7654,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8038,10 +7681,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8099,10 +7739,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8129,10 +7766,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8190,10 +7824,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8220,10 +7851,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8281,10 +7909,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8311,10 +7936,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8372,10 +7994,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8402,10 +8021,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8463,10 +8079,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8493,10 +8106,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8554,10 +8164,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8584,10 +8191,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8645,10 +8249,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.left'
-									},
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8675,10 +8276,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AugmentedAssignment.right'
-									},
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8740,10 +8338,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Await.expression'
-									},
+									wordSite: 83,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8800,10 +8395,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8837,10 +8429,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8902,10 +8491,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8939,10 +8525,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9004,10 +8587,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9041,10 +8621,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9106,10 +8683,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9143,10 +8717,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9208,10 +8779,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9245,10 +8813,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9310,10 +8875,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9347,10 +8909,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9412,10 +8971,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9449,10 +9005,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9514,10 +9067,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9551,10 +9101,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9616,10 +9163,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9653,10 +9197,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9718,10 +9259,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9755,10 +9293,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9820,10 +9355,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9894,10 +9426,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9936,10 +9465,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10005,10 +9531,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10047,10 +9570,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10116,10 +9636,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10158,10 +9675,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10227,10 +9741,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10269,10 +9780,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10338,10 +9846,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10380,10 +9885,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10449,10 +9951,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10491,10 +9990,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10560,10 +10056,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10602,10 +10095,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10671,10 +10161,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10713,10 +10200,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10782,10 +10266,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10824,10 +10305,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10897,10 +10375,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BooleanOperator.left'
-									},
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10934,10 +10409,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BooleanOperator.right'
-									},
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10999,10 +10471,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BooleanOperator.left'
-									},
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11036,10 +10505,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BooleanOperator.right'
-									},
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11101,10 +10567,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11138,10 +10601,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11203,10 +10663,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11245,10 +10702,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11314,10 +10768,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperator.left'
-									},
+									wordSite: 64,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11356,10 +10807,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ComparisonOperatorComparator.primaryExpression'
-									},
+									wordSite: 65,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11425,10 +10873,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11462,10 +10907,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11527,10 +10969,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.left'
-									},
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11564,10 +11003,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'BinaryOperator.right'
-									},
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11628,10 +11064,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Call.function'
-									},
+									wordSite: 59,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11668,10 +11101,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ArgumentListElements.items'
-									},
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11755,10 +11185,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ArgumentListElements.items'
-									},
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11838,10 +11265,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'CollectionElements.items'
-									},
+									wordSite: 92,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11945,10 +11369,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'CollectionElements.items'
-									},
+									wordSite: 92,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12014,10 +11435,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'TupleElements.items'
-									},
+									wordSite: 93,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12073,10 +11491,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Subjects.elements'
-									},
+									wordSite: 29,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12149,10 +11564,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatementTuple.elements'
-									},
+									wordSite: 35,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12220,10 +11632,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionList.elements'
-									},
+									wordSite: 94,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12286,10 +11695,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Subscripts.elements'
-									},
+									wordSite: 78,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12362,10 +11768,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'GeneratorExpression.body'
-									},
+									wordSite: 90,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12447,10 +11850,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ListComprehension.body'
-									},
+									wordSite: 88,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12596,10 +11996,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'SetComprehension.body'
-									},
+									wordSite: 89,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12681,10 +12078,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ConditionalExpression.consequence'
-									},
+									wordSite: 72,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12718,10 +12112,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ConditionalExpression.condition'
-									},
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12755,10 +12146,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ConditionalExpression.alternative'
-									},
+									wordSite: 74,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12811,10 +12199,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Interpolation.expression'
-									},
+									wordSite: 86,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12919,10 +12304,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'FormatExpression.expression'
-									},
+									wordSite: 87,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13091,10 +12473,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ParametersElements.items'
-									},
+									wordSite: 3,
 									tokens: {
 										'*': 264,
 										'/': 263
@@ -13136,10 +12515,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Lambda.body'
-									},
+									wordSite: 82,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13195,10 +12571,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ParametersElements.items'
-									},
+									wordSite: 3,
 									tokens: {
 										'*': 264,
 										'/': 263
@@ -13240,10 +12613,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'LambdaWithinForInClause.body'
-									},
+									wordSite: 52,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13308,10 +12678,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Attribute.object'
-									},
+									wordSite: 75,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13341,10 +12708,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Attribute.property'
-									},
+									wordSite: 76,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13401,10 +12765,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ParenthesizedExpression.expression'
-									},
+									wordSite: 91,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13458,10 +12819,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Slice.start'
-									},
+									wordSite: 79,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13496,10 +12854,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Slice.stop'
-									},
+									wordSite: 80,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13538,10 +12893,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'SliceGroup.expression'
-									},
+									wordSite: 81,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13596,10 +12948,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Subscript.object'
-									},
+									wordSite: 77,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13639,10 +12988,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Subscripts.elements'
-									},
+									wordSite: 78,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13705,10 +13051,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UnaryOperator.argument'
-									},
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13770,10 +13113,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UnaryOperator.argument'
-									},
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13835,10 +13175,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'NotOperator.argument'
-									},
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13891,10 +13228,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'UnaryOperator.argument'
-									},
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13957,10 +13291,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Yield.content'
-									},
+									wordSite: 85,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14017,10 +13348,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'YieldFromClause.expression'
-									},
+									wordSite: 84,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14131,10 +13459,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14187,10 +13512,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -14288,10 +13610,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'DottedName.name'
-									},
+									wordSite: 107,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14355,10 +13674,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14394,10 +13710,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'MemberType.name'
-									},
+									wordSite: 105,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16542,10 +15855,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'CaseAsPattern.identifier'
-									},
+									wordSite: 103,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16906,10 +16216,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Patterns.items'
-									},
+									wordSite: 97,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17187,10 +16494,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ListSplatPattern.pattern'
-									},
+									wordSite: 98,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17311,10 +16615,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 89],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 1,
-										site: 'SplatPatternList.pattern'
-									},
+									wordSite: 100,
 									tokens: {
 										_: 89
 									},
@@ -17367,10 +16668,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'DictionarySplatPattern.pattern'
-									},
+									wordSite: 99,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17411,10 +16709,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 89],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 1,
-										site: 'SplatPatternDictionary.pattern'
-									},
+									wordSite: 101,
 									tokens: {
 										_: 89
 									},
@@ -17467,10 +16762,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'KeywordPattern.name'
-									},
+									wordSite: 102,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17548,10 +16840,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'TuplePatternElements.items'
-									},
+									wordSite: 95,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17712,10 +17001,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'PatternList.elements'
-									},
+									wordSite: 96,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17879,10 +17165,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssertStatement.condition'
-									},
+									wordSite: 30,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17917,10 +17200,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'AssertStatement.message'
-									},
+									wordSite: 31,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18049,10 +17329,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18105,10 +17382,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -18221,10 +17495,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18277,10 +17548,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -18384,10 +17652,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18494,10 +17759,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'DeleteStatement.expressions'
-									},
+									wordSite: 32,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18558,10 +17820,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 253],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExecStatement.code'
-									},
+									wordSite: 39,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18589,10 +17848,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExecStatement.inClauses'
-									},
+									wordSite: 40,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18643,10 +17899,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'GlobalStatement.names'
-									},
+									wordSite: 33,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18693,10 +17946,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'IfStatement.condition'
-									},
+									wordSite: 22,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18829,10 +18079,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18885,10 +18132,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -19002,10 +18246,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19058,10 +18299,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -19158,10 +18396,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19252,10 +18487,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19317,10 +18549,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ElifClause.condition'
-									},
+									wordSite: 41,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19453,10 +18682,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19509,10 +18735,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -19626,10 +18849,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19682,10 +18902,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -19782,10 +18999,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19876,10 +19090,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20146,10 +19357,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ForStatement.target'
-									},
+									wordSite: 23,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20176,10 +19384,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ForStatement.iterable'
-									},
+									wordSite: 24,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20268,10 +19473,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20324,10 +19526,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -20441,10 +19640,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20497,10 +19693,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -20597,10 +19790,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20691,10 +19881,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20773,10 +19960,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'WhileStatement.condition'
-									},
+									wordSite: 25,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20865,10 +20049,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20921,10 +20102,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -21038,10 +20216,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21094,10 +20269,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -21194,10 +20366,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21288,10 +20457,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21360,10 +20526,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Subjects.elements'
-									},
+									wordSite: 29,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21448,10 +20611,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'NonlocalStatement.names'
-									},
+									wordSite: 34,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21504,10 +20664,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'PrintArguments.items'
-									},
+									wordSite: 36,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21579,10 +20736,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'PrintChevronArguments.items'
-									},
+									wordSite: 37,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21628,10 +20782,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Chevron.expression'
-									},
+									wordSite: 38,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21795,10 +20946,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21851,10 +20999,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -21951,10 +21096,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22034,10 +21176,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ReturnStatement.expressions'
-									},
+									wordSite: 26,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22086,10 +21225,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RaiseStatement.expressions'
-									},
+									wordSite: 27,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22124,10 +21260,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'RaiseStatement.cause'
-									},
+									wordSite: 28,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22254,10 +21387,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22310,10 +21440,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -22427,10 +21554,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22483,10 +21607,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -22594,10 +21715,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22650,10 +21768,7 @@ export const build: PortableBuildTable = {
 															],
 															leaf: 'identifier',
 															texts: [1],
-															refused: {
-																words: 0,
-																site: 'Decorator.expression'
-															},
+															wordSite: 0,
 															pattern: {
 																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 																flags: 'u'
@@ -22755,10 +21870,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22849,10 +21961,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22938,10 +22047,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'ExpressionStatement.content'
-									},
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23004,10 +22110,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23052,10 +22155,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23110,10 +22210,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'GenericType.name'
-									},
+									wordSite: 104,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23162,10 +22259,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23242,10 +22336,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23328,10 +22419,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 233],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'SplatType.type'
-									},
+									wordSite: 106,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23382,10 +22470,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23430,10 +22515,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									refused: {
-										words: 0,
-										site: 'Type.content'
-									},
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23638,7 +22720,441 @@ export const build: PortableBuildTable = {
 		'219': [220],
 		'223': [281]
 	},
-	refusedWords: [
+	wordSites: [
+		{
+			site: 'Decorator.expression',
+			words: 0
+		},
+		{
+			site: 'ExpressionStatement.content',
+			words: 0
+		},
+		{
+			site: 'FunctionDefinition.name',
+			words: 0
+		},
+		{
+			site: 'ParametersElements.items',
+			words: 0
+		},
+		{
+			site: 'Type.content',
+			words: 0
+		},
+		{
+			site: 'ClassDefinition.name',
+			words: 0
+		},
+		{
+			site: 'ArgumentListElements.items',
+			words: 0
+		},
+		{
+			site: 'MethodDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'TypedParameter.name',
+			words: 0
+		},
+		{
+			site: 'DefaultParameter.name',
+			words: 0
+		},
+		{
+			site: 'DefaultParameter.default',
+			words: 0
+		},
+		{
+			site: 'TypedDefaultParameter.name',
+			words: 0
+		},
+		{
+			site: 'TypedDefaultParameter.default',
+			words: 0
+		},
+		{
+			site: 'TypeParamTypeVar.name',
+			words: 0
+		},
+		{
+			site: 'TypeParamTypeVarTuple.name',
+			words: 0
+		},
+		{
+			site: 'TypeParamParamSpec.name',
+			words: 0
+		},
+		{
+			site: 'AssignmentEq.name',
+			words: 0
+		},
+		{
+			site: 'AssignmentEq.value',
+			words: 0
+		},
+		{
+			site: 'AssignmentTyped.name',
+			words: 0
+		},
+		{
+			site: 'AssignmentTyped.value',
+			words: 0
+		},
+		{
+			site: 'AssignmentType.name',
+			words: 0
+		},
+		{
+			site: 'TypeAliasStatement.name',
+			words: 0
+		},
+		{
+			site: 'IfStatement.condition',
+			words: 0
+		},
+		{
+			site: 'ForStatement.target',
+			words: 0
+		},
+		{
+			site: 'ForStatement.iterable',
+			words: 0
+		},
+		{
+			site: 'WhileStatement.condition',
+			words: 0
+		},
+		{
+			site: 'ReturnStatement.expressions',
+			words: 0
+		},
+		{
+			site: 'RaiseStatement.expressions',
+			words: 0
+		},
+		{
+			site: 'RaiseStatement.cause',
+			words: 0
+		},
+		{
+			site: 'Subjects.elements',
+			words: 0
+		},
+		{
+			site: 'AssertStatement.condition',
+			words: 0
+		},
+		{
+			site: 'AssertStatement.message',
+			words: 0
+		},
+		{
+			site: 'DeleteStatement.expressions',
+			words: 0
+		},
+		{
+			site: 'GlobalStatement.names',
+			words: 0
+		},
+		{
+			site: 'NonlocalStatement.names',
+			words: 0
+		},
+		{
+			site: 'ExpressionStatementTuple.elements',
+			words: 0
+		},
+		{
+			site: 'PrintArguments.items',
+			words: 0
+		},
+		{
+			site: 'PrintChevronArguments.items',
+			words: 0
+		},
+		{
+			site: 'Chevron.expression',
+			words: 0
+		},
+		{
+			site: 'ExecStatement.code',
+			words: 0
+		},
+		{
+			site: 'ExecStatement.inClauses',
+			words: 0
+		},
+		{
+			site: 'ElifClause.condition',
+			words: 0
+		},
+		{
+			site: 'ExceptClauseExceptionAs.value',
+			words: 0
+		},
+		{
+			site: 'ExceptClauseExceptionAs.alias',
+			words: 0
+		},
+		{
+			site: 'ExceptClauseExceptionList.values',
+			words: 0
+		},
+		{
+			site: 'IfClause.condition',
+			words: 0
+		},
+		{
+			site: 'WithItem.value',
+			words: 0
+		},
+		{
+			site: 'AsPattern.expression',
+			words: 0
+		},
+		{
+			site: 'AsPatternTarget.content',
+			words: 0
+		},
+		{
+			site: 'ForInClause.target',
+			words: 0
+		},
+		{
+			site: 'ForInClause.iterables',
+			words: 0
+		},
+		{
+			site: 'AliasedImport.rename',
+			words: 0
+		},
+		{
+			site: 'LambdaWithinForInClause.body',
+			words: 0
+		},
+		{
+			site: 'KeywordArgument.name',
+			words: 0
+		},
+		{
+			site: 'KeywordArgument.value',
+			words: 0
+		},
+		{
+			site: 'Pair.key',
+			words: 0
+		},
+		{
+			site: 'Pair.value',
+			words: 0
+		},
+		{
+			site: 'ListSplat.expression',
+			words: 0
+		},
+		{
+			site: 'DictionarySplat.expression',
+			words: 0
+		},
+		{
+			site: 'Call.function',
+			words: 0
+		},
+		{
+			site: 'BinaryOperator.left',
+			words: 0
+		},
+		{
+			site: 'BinaryOperator.right',
+			words: 0
+		},
+		{
+			site: 'BooleanOperator.left',
+			words: 0
+		},
+		{
+			site: 'BooleanOperator.right',
+			words: 0
+		},
+		{
+			site: 'ComparisonOperator.left',
+			words: 0
+		},
+		{
+			site: 'ComparisonOperatorComparator.primaryExpression',
+			words: 0
+		},
+		{
+			site: 'UnaryOperator.argument',
+			words: 0
+		},
+		{
+			site: 'NotOperator.argument',
+			words: 0
+		},
+		{
+			site: 'AugmentedAssignment.left',
+			words: 0
+		},
+		{
+			site: 'AugmentedAssignment.right',
+			words: 0
+		},
+		{
+			site: 'NamedExpression.left',
+			words: 0
+		},
+		{
+			site: 'NamedExpression.right',
+			words: 0
+		},
+		{
+			site: 'ConditionalExpression.consequence',
+			words: 0
+		},
+		{
+			site: 'ConditionalExpression.condition',
+			words: 0
+		},
+		{
+			site: 'ConditionalExpression.alternative',
+			words: 0
+		},
+		{
+			site: 'Attribute.object',
+			words: 0
+		},
+		{
+			site: 'Attribute.property',
+			words: 0
+		},
+		{
+			site: 'Subscript.object',
+			words: 0
+		},
+		{
+			site: 'Subscripts.elements',
+			words: 0
+		},
+		{
+			site: 'Slice.start',
+			words: 0
+		},
+		{
+			site: 'Slice.stop',
+			words: 0
+		},
+		{
+			site: 'SliceGroup.expression',
+			words: 0
+		},
+		{
+			site: 'Lambda.body',
+			words: 0
+		},
+		{
+			site: 'Await.expression',
+			words: 0
+		},
+		{
+			site: 'YieldFromClause.expression',
+			words: 0
+		},
+		{
+			site: 'Yield.content',
+			words: 0
+		},
+		{
+			site: 'Interpolation.expression',
+			words: 0
+		},
+		{
+			site: 'FormatExpression.expression',
+			words: 0
+		},
+		{
+			site: 'ListComprehension.body',
+			words: 0
+		},
+		{
+			site: 'SetComprehension.body',
+			words: 0
+		},
+		{
+			site: 'GeneratorExpression.body',
+			words: 0
+		},
+		{
+			site: 'ParenthesizedExpression.expression',
+			words: 0
+		},
+		{
+			site: 'CollectionElements.items',
+			words: 0
+		},
+		{
+			site: 'TupleElements.items',
+			words: 0
+		},
+		{
+			site: 'ExpressionList.elements',
+			words: 0
+		},
+		{
+			site: 'TuplePatternElements.items',
+			words: 0
+		},
+		{
+			site: 'PatternList.elements',
+			words: 0
+		},
+		{
+			site: 'Patterns.items',
+			words: 0
+		},
+		{
+			site: 'ListSplatPattern.pattern',
+			words: 0
+		},
+		{
+			site: 'DictionarySplatPattern.pattern',
+			words: 0
+		},
+		{
+			site: 'SplatPatternList.pattern',
+			words: 1
+		},
+		{
+			site: 'SplatPatternDictionary.pattern',
+			words: 1
+		},
+		{
+			site: 'KeywordPattern.name',
+			words: 0
+		},
+		{
+			site: 'CaseAsPattern.identifier',
+			words: 0
+		},
+		{
+			site: 'GenericType.name',
+			words: 0
+		},
+		{
+			site: 'MemberType.name',
+			words: 0
+		},
+		{
+			site: 'SplatType.type',
+			words: 0
+		},
+		{
+			site: 'DottedName.name',
+			words: 0
+		}
+	],
+	slotWords: [
 		{
 			False: 'is a reserved word',
 			await: 'is a reserved word',
@@ -23712,7 +23228,7 @@ export const build: PortableBuildTable = {
 			if: 'is a reserved word',
 			or: 'is a reserved word',
 			yield: 'is a reserved word',
-			_: "is this slot's keyword"
+			_: 89
 		}
 	]
 };
