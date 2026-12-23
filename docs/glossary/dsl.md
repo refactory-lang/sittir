@@ -9329,3 +9329,7 @@ A rule writer: returns the rule without a label naming `kind` as its own variant
 ### `packages/codegen/src/dsl/annotations.ts::withEmptyChoicesWithin`
 
 A rule with empty-choice records added at given nodes within it: `records` maps a node of the rule (by identity) to the records it gains (`withEmptyChoices`). Only the path from the root to each such node is copied; every other node is shared with the input. It is the counterpart of `clearedEmptyChoicesWithin`, and `wire/wire.ts::wireRegisterMintedRule` uses it to place a second mint's records on the nodes of the kept rule that match theirs.
+
+### `packages/codegen/src/dsl/shared-punctuation.ts::sharedPunctuation`
+
+The punctuation spacing that C#, Java and Go share: a `_` list each of their grammars spreads into its `options` block, with its own rows beside it. It holds only tokens all three grammars have and their formatters space the same way, and states only where there is no space, since a space is the default. A token two of them share stays in those two, so no grammar declares an address it has not got.

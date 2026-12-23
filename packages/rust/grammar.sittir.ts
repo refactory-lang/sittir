@@ -11,6 +11,7 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { SymbolRule } from '@sittir/model/grammar-json';
 
+import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import {
 	field,
 	alias,
@@ -231,29 +232,20 @@ export default grammar(enrich(base), wire({
 		field_initializer_list_elements: { 'item:/delimiter': preference('Delimiter.None') },
 
 		_: {
+			...sharedPunctuation,
 			'item:/delimiter': preference('Delimiter.TrailingIfBroken'),
 			'_/separator/"+"/before': preference('space'),
 			'_/separator/"+"/after': preference('space'),
-			'"("/before': preference('tight'),
-			'"("/after': preference('tight'),
-			'")"/before': preference('tight'),
 			'"["/before': preference('tight'),
-			'"["/after': preference('tight'),
-			'"]"/before': preference('tight'),
 			'"{"/after': preference('tight'),
 			'"}"/before': preference('tight'),
-			'"."/before': preference('tight'),
-			'"."/after': preference('tight'),
 			'".."/before': preference('tight'),
 			'".."/after': preference('tight'),
 			'"..="/before': preference('tight'),
 			'"..="/after': preference('tight'),
 			'"..."/before': preference('tight'),
 			'"..."/after': preference('tight'),
-			'","/before': preference('tight'),
-			'_/separator/","/before': preference('tight'),
 			'_/separator/";"/before': preference('tight'),
-			'";"/before': preference('tight'),
 			'":"/before': preference('tight'),
 			'":"/after': preference('space'),
 			'"::"/before': preference('tight'),
