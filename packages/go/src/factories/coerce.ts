@@ -1799,7 +1799,7 @@ export function resolveFunctionDeclaration_returnType(
 		value,
 		_K9,
 		_K10,
-		undefined,
+		'parameter_list',
 		_S0,
 		'FunctionDeclaration.returnType'
 	);
@@ -1861,7 +1861,14 @@ export function resolveMethodDeclaration_parameters(
 export function resolveMethodDeclaration_returnType(
 	value: T.MethodDeclaration.LooseConfig['returnType']
 ): Admit<T.MethodDeclaration['_return_type']> {
-	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10, undefined, _S0, 'MethodDeclaration.returnType');
+	return _resolveOne<T.ParameterList | T.SimpleType>(
+		value,
+		_K9,
+		_K10,
+		'parameter_list',
+		_S0,
+		'MethodDeclaration.returnType'
+	);
 }
 
 export function resolveMethodDeclaration_body(
@@ -2514,7 +2521,7 @@ export function resolveMethodElem_parameters(
 export function resolveMethodElem_returnType(
 	value: T.MethodElem.LooseConfig['returnType']
 ): Admit<T.MethodElem['_return_type']> {
-	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10, undefined, _S0, 'MethodElem.returnType');
+	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10, 'parameter_list', _S0, 'MethodElem.returnType');
 }
 
 export function coerceToMethodElem<const I extends T.MethodElem.Loose>(
@@ -2582,7 +2589,7 @@ export function resolveFunctionType_parameters(
 export function resolveFunctionType_result(
 	value: T.FunctionType.LooseConfig['result']
 ): Admit<T.FunctionType['_result']> {
-	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10, undefined, _S0, 'FunctionType.result');
+	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10, 'parameter_list', _S0, 'FunctionType.result');
 }
 
 export function coerceToFunctionType<const I extends T.FunctionType.Loose | undefined>(
@@ -4147,7 +4154,7 @@ export function resolveFuncLiteral_parameters(
 export function resolveFuncLiteral_returnType(
 	value: T.FuncLiteral.LooseConfig['returnType']
 ): Admit<T.FuncLiteral['_return_type']> {
-	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10, undefined, _S0, 'FuncLiteral.returnType');
+	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10, 'parameter_list', _S0, 'FuncLiteral.returnType');
 }
 
 export function resolveFuncLiteral_body(

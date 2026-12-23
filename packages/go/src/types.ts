@@ -1903,6 +1903,7 @@ export interface FunctionDeclaration {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameterDeclaration> | TypeParameterDeclarations;
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
+		readonly return_type?: BareArray<ParameterList>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -1955,6 +1956,7 @@ export interface MethodDeclaration {
 	readonly __looseHints__?: {
 		readonly receiver: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
+		readonly return_type?: BareArray<ParameterList>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -2519,6 +2521,7 @@ export interface MethodElem {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
+		readonly return_type?: BareArray<ParameterList>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -2588,6 +2591,7 @@ export interface FunctionType {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
+		readonly result?: BareArray<ParameterList>;
 	};
 	readonly __refusedWords__?: {
 		readonly result: _W0;
@@ -3758,6 +3762,7 @@ export interface FuncLiteral {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
+		readonly return_type?: BareArray<ParameterList>;
 	};
 	readonly __refusedWords__?: {
 		readonly returnType: _W0;

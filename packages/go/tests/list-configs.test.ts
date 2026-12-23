@@ -68,3 +68,37 @@ describe.each(engines)('an array where a declaration takes its specs ($nodeStora
 		expect(String(build.varDeclaration({ content: build.varSpec.arm({ names: ['x'], type: 'T' }) }))).toBe('var x T');
 	});
 });
+
+describe.each(engines)('an array where a function takes its results ($nodeStorage storage)', ({ engine }) => {
+	const { build, kinds } = engine;
+	const parameters = build.parameterList();
+	const a = build.parameterDeclaration({ type: 'a' });
+	const b = build.parameterDeclaration({ type: 'b' });
+
+	it('is the list in parentheses', () => {
+		for (const [given, results] of [
+			[[], build.parameterList()],
+			[[a], build.parameterList(a)],
+			[[a, b], build.parameterList(a, b)]
+		] as const) {
+			const made = build.functionDeclaration({ name: 'f', parameters, returnType: given });
+			expect(made.returnType()?.$type).toBe(kinds.ParameterList);
+			expect(String(made)).toBe(String(build.functionDeclaration({ name: 'f', parameters, returnType: results })));
+			expect(String(build.functionType({ parameters, result: given }))).toBe(String(build.functionType({ parameters, result: results })));
+			expect(String(build.funcLiteral({ parameters, returnType: given, body: build.block() }))).toBe(String(build.funcLiteral({ parameters, returnType: results, body: build.block() })));
+			expect(String(build.methodElem({ name: 'f', parameters, returnType: given }))).toBe(String(build.methodElem({ name: 'f', parameters, returnType: results })));
+			const method = { receiver: parameters, name: 'f', parameters } as const;
+			expect(String(build.methodDeclaration({ ...method, returnType: given }))).toBe(String(build.methodDeclaration({ ...method, returnType: results })));
+		}
+	});
+
+	it('leaves one type without them', () => {
+		expect(String(build.functionDeclaration({ name: 'f', parameters, returnType: 'int' }))).toBe('func f ( ) int');
+	});
+
+	it('is refused with a field of a struct in it', () => {
+		const field = build.fieldDeclaration({ names: ['i'], type: 'int' });
+		// @ts-expect-error a field is no parameter
+		expect(() => String(build.functionDeclaration({ name: 'f', parameters, returnType: [field] }))).toThrow(/unknown kind id \d+ \(field_declaration/);
+	});
+});

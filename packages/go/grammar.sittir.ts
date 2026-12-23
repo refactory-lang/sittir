@@ -60,6 +60,11 @@ export default grammar(enrich(base), wire({
 				return field('type', choice(replace(copy($.pointer_type), 'type:', type.content), type.content));
 			}
 		},
+		func_literal: { 'result:/(parameter_list)': arm.default },
+		function_declaration: { 'result:/(parameter_list)': arm.default },
+		function_type: { 'result:/(parameter_list)': arm.default },
+		method_declaration: { 'result:/(parameter_list)': arm.default },
+		method_elem: { 'result:/(parameter_list)': arm.default },
 		rune_literal: {
 			0: variant('plain', { default: true }),
 			1: variant('escaped'),

@@ -551,7 +551,10 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "parameter_list"
+                      "name": "parameter_list",
+                      "annotations": {
+                        "default": true
+                      }
                     },
                     {
                       "type": "SYMBOL",
@@ -632,7 +635,10 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "parameter_list"
+                      "name": "parameter_list",
+                      "annotations": {
+                        "default": true
+                      }
                     },
                     {
                       "type": "SYMBOL",
@@ -1628,7 +1634,10 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "parameter_list"
+                    "name": "parameter_list",
+                    "annotations": {
+                      "default": true
+                    }
                   },
                   {
                     "type": "SYMBOL",
@@ -1789,7 +1798,10 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "parameter_list"
+                      "name": "parameter_list",
+                      "annotations": {
+                        "default": true
+                      }
                     },
                     {
                       "type": "SYMBOL",
@@ -3890,7 +3902,10 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "parameter_list"
+                    "name": "parameter_list",
+                    "annotations": {
+                      "default": true
+                    }
                   },
                   {
                     "type": "SYMBOL",
