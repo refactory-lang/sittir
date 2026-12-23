@@ -23,6 +23,12 @@ describe.each(engines)('a config for a rest or a tuple held as a narrower patter
 		expect(tokens(engine.build.typedParameter({ name: { $type: MapRestPattern, pattern: 'kwargs' }, type: 'T' }))).toBe('**kwargs:T');
 	});
 
+	it('builds a rest named _ from an identifier', () => {
+		const name = engine.build.identifier('_');
+		expect(tokens(engine.build.typedParameter({ name: engine.build.restPattern(name), type: 'int' }))).toBe('*_:int');
+		expect(tokens(engine.build.typedParameter({ name: engine.build.mapRestPattern(name), type: 'int' }))).toBe('**_:int');
+	});
+
 	it('builds a rest as an item of a target tuple', () => {
 		const target = engine.build.bareTuplePattern('a', engine.build.restPattern('b'));
 		expect(tokens(engine.build.forStatement({ target, iterable: 'y', body: body() }))).toBe('fora,*biny:pass');

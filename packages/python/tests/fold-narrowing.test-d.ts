@@ -36,6 +36,8 @@ export function aConfigForARestParameterNamesOne(): void {
 	const { RestPattern, MapRestPattern, Underscore } = py.kinds;
 	typedParameter({ name: { $type: RestPattern, pattern: 'args' }, type: 'int' });
 	typedParameter({ name: { $type: MapRestPattern, pattern: 'kwargs' }, type: 'int' });
+	typedParameter({ name: py.build.restPattern(py.build.identifier('_')), type: 'int' });
+	typedParameter({ name: py.build.mapRestPattern(py.build.identifier('_')), type: 'int' });
 	// @ts-expect-error a rest of _ names no parameter
 	typedParameter({ name: { $type: RestPattern, pattern: '_' }, type: 'int' });
 	// @ts-expect-error a rest of _ names no parameter
