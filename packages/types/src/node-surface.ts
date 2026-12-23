@@ -295,11 +295,13 @@ type FoldList<V, Slot, Read, List extends readonly unknown[], Facts extends Fold
 			: V extends readonly []
 				? OrElse<Extract<Read, undefined>, readonly []>
 				: V extends readonly (infer Item)[]
-					? FoldArray<List, FoldValue<Item, Slot, List[number], Facts, List[number], Depth>, Extract<Read, undefined>>
+					? FoldArray<V, List, FoldValue<Item, Slot, List[number], Facts, List[number], Depth>, Extract<Read, undefined>>
 					: FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>;
-type FoldArray<List extends readonly unknown[], Item, Absent> = [Absent] extends [never]
-	? readonly Item[]
-	: (List extends readonly [unknown, ...unknown[]] ? readonly [Item, ...Item[]] : readonly Item[]) | Absent;
+type FoldArray<V, List extends readonly unknown[], Item, Absent> = [] extends V
+	? [Absent] extends [never]
+		? readonly Item[]
+		: (List extends readonly [unknown, ...unknown[]] ? readonly [Item, ...Item[]] : readonly Item[]) | Absent
+	: readonly [Item, ...Item[]];
 type FoldLone<Item, Otherwise> = [Item] extends [never] ? Otherwise : readonly [Item];
 
 /** A fold builder's read of a slot that reads through its wrapper, from a text table and leaf of its own; {@link FoldRead} reads such a slot as it does any other. */

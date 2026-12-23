@@ -1216,17 +1216,21 @@ type WidenKindId<I, NsMap> = I extends keyof NsMap ? (NsMap[I] extends { readonl
 type WidenScalarKindId<I, Scalars> = I extends keyof Scalars ? Scalars[I] : never;
 type WidenStringKindId<I, Strings> = I extends keyof Strings ? Strings[I] : never;
 
-/** Widen a child slot type for the loose-config surface (applies WidenValue to arrays and single values). */
+/** Widen a child slot type for the loose-config surface: each member of a union on its own, without the kinds the slot holds
+ *  only in the narrower form of another member. */
 type WidenChildSlot<
 	T,
 	Scalars = {},
 	Strings = {},
 	Depth extends number[] = [],
 	NsMap = {},
-	Visited extends number[] = []
+	Visited extends number[] = [],
+	Narrowed = NarrowedKindsOf<T>
 > = T extends readonly unknown[]
 	? WidenArrayMembers<T, Scalars, Strings, Depth, NsMap, Visited>
-	: WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>;
+	: [Exclude<Narrowed, KindsOf<T>>] extends [never]
+		? WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>
+		: ExceptKinds<WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>, Exclude<Narrowed, KindsOf<T>>>;
 
 // ---------------------------------------------------------------------------
 // NodeNs<T> — single computed base per-kind namespace

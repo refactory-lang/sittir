@@ -210,6 +210,7 @@ describe('FoldRead', () => {
 		type Items = readonly [Param.Bound, ...Param.Bound[]];
 		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, Items, Facts>>().toEqualTypeOf<readonly Param.Bound[]>();
 		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, Items | undefined, Facts>>().toEqualTypeOf<Items | undefined>();
+		expectTypeOf<FoldRead<[...Param.Bound[], Param.Bound], SuperSlot, Items, Facts>>().toEqualTypeOf<Items>();
 		expectTypeOf<FoldRead<[], SuperSlot, Items, Facts>>().toEqualTypeOf<readonly []>();
 		expectTypeOf<FoldRead<[], SuperSlot, Items | undefined, Facts>>().toEqualTypeOf<undefined>();
 	});

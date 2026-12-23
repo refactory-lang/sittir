@@ -322,16 +322,7 @@ export function anInputWhoseNodesFitBuildsItsKind(
 	void [built, lambdas];
 }
 
-export function anInputThatMayHoldANodeThatDoesNotFitIsNotSaidToBuildItsKind(items: T.BareTuplePattern.LooseArgs): void {
-	const ir = py.build;
-	// @ts-expect-error its items may hold a wildcard rest, which a tuple holds only inside a case pattern
-	const wideTuple: T.BareTuplePattern.Bound = ir.bareTuplePattern(...items);
-	// @ts-expect-error the rest is a wildcard
-	const wildcard: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', ir.restPattern('_'));
-	void [wideTuple, wildcard];
-}
-
-export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(ids: T.Identifier.Bound[], words: string[]): void {
+export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(ids: T.Identifier.Bound[], words: string[], wide: T.BareTuplePattern.LooseArgs): void {
 	const ir = py.build;
 	const target = (value: T.ForInClause.LooseConfig['target']): void => void value;
 	// @ts-expect-error a tuple holds an item
@@ -340,13 +331,14 @@ export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(ids: T.Identifier
 	target(ir.bareTuplePattern(ids));
 	// @ts-expect-error the array may be empty
 	target(ir.bareTuplePattern(words));
-	// @ts-expect-error the array may be empty
-	target(ir.bareTuplePattern({ elements: ids }));
 	// @ts-expect-error a tuple holds an item
 	const none: T.BareTuplePattern.Bound = ir.bareTuplePattern([]);
+	// @ts-expect-error an array given alone is the items, and may be empty
+	const unknown: T.BareTuplePattern.Bound = ir.bareTuplePattern(...wide);
 	target(ir.bareTuplePattern(['a']));
 	target(ir.bareTuplePattern('a', ...ids));
-	void none;
+	target(ir.bareTuplePattern(...ids, 'a'));
+	void [none, unknown];
 }
 
 export function anIdentifierNamedUnderscoreNamesARestParameter(param: HeldAs<ReturnType<T.TypedParameter.Bound['name']>, T.RestPattern>): void {

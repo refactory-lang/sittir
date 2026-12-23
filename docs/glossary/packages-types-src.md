@@ -1050,7 +1050,7 @@ What a list slot reads from the value given for it. A tuple keeps its length and
 
 ### `packages/types/src/node-surface.ts::FoldArray`
 
-What a list slot reads from an array of unknown length, which may turn out empty. Where the slot may be absent (`Absent` is `undefined`) an empty array leaves it so, and any other gives the slot's list, with at least one item where the list always has one. Where the slot is always there, nothing tells an empty array from another, so it reads as an array of any length: a slot that needs an item doesn't take it, as it doesn't take the empty array the caller may be holding.
+What a list slot reads from an array of unknown length (`V`). One that has an item at its end, as `[...names, 'last']` does, is never empty, and reads as a list with at least one. Any other may turn out empty. Where the slot may be absent (`Absent` is `undefined`) an empty array leaves it so, and any other gives the slot's list, with at least one item where the list always has one. Where the slot is always there, nothing tells an empty array from another, so it reads as an array of any length: a slot that needs an item doesn't take it, as it doesn't take the empty array the caller may be holding.
 
 ### `packages/types/src/node-surface.ts::FoldValue`
 
@@ -3365,3 +3365,7 @@ An array is left whole. It goes to a list kind, and that kind's own slot says wh
 ### `packages/types/src/index.ts::NarrowedKindsOf`
 
 The kinds a slot holds only in a narrower form than the kind's own. They are the ones `ExceptKinds` leaves out of a slot's bare arms: for any other kind the slot holds, a value taken through a bare arm is one the slot takes anyway. It is asked before the arms are made, so a grammar without folds does none of the work.
+
+### `packages/types/src/index.ts::WidenChildSlot`
+
+The loose input of a list's items where a builder takes them as arguments (`LooseValue`). Each member of the item's union is widened on its own, so one member's widening doesn't see that another holds a kind in a narrower form. `Narrowed` is asked of the whole union first and hands each member the kinds it must leave out, by the rule of `ExceptKinds`: python's case pattern takes a wildcard rest bare, but as an item of a tuple the builder places the rest itself, which no parse gives.

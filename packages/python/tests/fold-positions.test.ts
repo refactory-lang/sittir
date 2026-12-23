@@ -28,7 +28,6 @@ const FOLDS = {
 	tuple: {
 		given: ({ build: ir, kinds: { RestPattern } }: Engine) => ({
 			'a, *b': () => ir.bareTuplePattern('a', ir.restPattern('b')),
-			'a, *_': () => ir.bareTuplePattern('a', ir.restPattern('_')),
 			'a, *b, the rest a config': () => ir.bareTuplePattern('a', { $type: RestPattern, pattern: 'b' }),
 			'two case patterns': () => ir.bareTuplePattern(ir.casePattern(ir.simplePattern(5)), ir.casePattern(ir.simplePattern(6)))
 		}),
@@ -58,11 +57,21 @@ const GRIDS: Grids = {
 	},
 	tuple: {
 		'a, *b': { target: true, casePattern: false },
-		'a, *_': { target: false, casePattern: false },
 		'a, *b, the rest a config': { target: true, casePattern: false },
 		'two case patterns': { target: false, casePattern: true }
 	}
 };
+
+const tuplesNoPlaceHolds = ({ build: ir, kinds: { RestPattern } }: Engine) => ({
+	// @ts-expect-error a wildcard rest is an item of a tuple only inside a case pattern
+	'a wildcard rest': () => ir.bareTuplePattern('a', ir.restPattern('_')),
+	// @ts-expect-error nor is one given as a config
+	'a wildcard rest as a config': () => ir.bareTuplePattern('a', { $type: RestPattern, pattern: '_' }),
+	// @ts-expect-error nor one in an array
+	'a wildcard rest in an array': () => ir.bareTuplePattern(['a', ir.restPattern('_')]),
+	// @ts-expect-error nor one beside a case pattern
+	'a wildcard rest beside a case pattern': () => ir.bareTuplePattern(ir.casePattern(ir.simplePattern(5)), ir.restPattern('_'))
+});
 
 const engines = await Promise.all((['object', 'arena'] as const).map(async (nodeStorage) => ({ nodeStorage, engine: await sharedEngine(() => open(nodeStorage)) })));
 
@@ -83,5 +92,11 @@ describe.each(engines)('a node of a fold fits a place in the types exactly where
 			const built = Object.fromEntries(put.map(([place, placed]) => [place, fits(make, placed)]));
 			expect(built).toEqual((GRIDS[fold] as Record<string, unknown>)[name]);
 		});
+	});
+});
+
+describe.each(engines)('a tuple holds no bare wildcard rest, in the types and when it is built ($nodeStorage storage)', ({ engine }) => {
+	it.each(Object.entries(tuplesNoPlaceHolds(engine)))('%s', (_name, make) => {
+		expect(make).toThrow(/bare_tuple_pattern.elements: holds list_splat_pattern, which this rest_pattern is not: its pattern holds underscore/);
 	});
 });
