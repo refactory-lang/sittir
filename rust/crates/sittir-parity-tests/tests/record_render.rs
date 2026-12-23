@@ -431,7 +431,7 @@ fn a_node_s_inside_is_its_own_and_its_first_item_keeps_its_leading_comment_while
 
 #[test]
 fn a_list_child_renders_with_the_extras_and_errors_its_edge_items_hold() {
-    for (source, edited) in [("(e, f=g)", "(e, f =g)"), ("(a:str=\"x\", b=c)", "(a:str= \"x\", b =c)")] {
+    for (source, edited) in [("(e, f=g)", "(e, f =g)"), ("(a:\"x\", b=c)", "(a: \"x\", b =c)")] {
         renders_as(&python(), source, "tuple", source, &[source, edited]);
     }
     renders_as(&rust(), "error(\"was {:?}\", first_char(.0))", "arguments", "(.0)", &["(.0)", "(. 0)"]);
