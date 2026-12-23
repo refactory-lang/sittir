@@ -126,9 +126,12 @@ The [Phase 1 calls](2026-12-22-project-phase1-calls.md) define the public answer
 | --- | --- |
 | `project.find(name, { in?, namespace? })` | All matching declaration nodes in contribution and traversal order, one per declaring occurrence. Scope and namespace filters are optional. |
 | `node.$reference` | Opaque address on a declaration, its name or a resolved usage. An unbound name carries `undefined`. Select a specific declarator for a multi-name holder. |
+| `project.findDeclarations(usage)` · proposed | Follow a current resolved usage to its symbol's declaration sites. Intersect contributing roles with the usage's roles. Deduplicate by site in contribution and traversal order. |
 | `project.findReferences(node, { in? })` | The selected declaration or usage node supplies the symbol and namespace roles. Return a read-only sequence of `Usage` records with `at`, `reads` and `writes`. |
 | `project.freeNames(subtree)` | Usages inside the selection depending on outside declarations. Include writes to a symbol declared both inside and outside. |
 | `project.unresolved(node?)` | Unsettled occurrences in the selected syntax or project. Candidate declaration nodes can be incomplete. Keep unresolved diagnostics separate from resolved usages. |
+
+The [navigation proposal](2026-12-22-project-phase1-calls.md#from-a-usage-to-its-declarations-proposal) reads the recorded edge directly, including when another declaration now hides the original spelling. An import points to the local alias. A symbol with no admitted declaration gives an empty list. Require a live usage and a defined address. Leave spelling search and remote module following separate.
 
 **Selection.** Search the reverse index by the current node’s address and intersect its applicable roles with each occurrence’s namespaces. Include a matching starting usage. A pure declaration is excluded. A declaration that also writes can occur in both results. Deduplicate by occurrence and order by contribution then tree traversal. `in` on `findReferences` limits the returned occurrences to the given node and its actual descendants, even if the starting node is outside that tree. `in` on `find` selects the direct semantic scope. Reject an unresolved, stale, foreign or multi-name starting node and a bare address. A valid target with no matching usages returns an empty array.
 

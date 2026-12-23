@@ -16,6 +16,7 @@ A **usage** is a reference to a name at a specific place in the program. `projec
 | `node.$reference` | A read-only data field containing one project address, or `undefined` at an unresolved name. |
 | `a.$reference === b.$reference` | Whether two current nodes with **defined** addresses refer to the same target. |
 | `project.find(name, { in?, namespace? })` | All matching declaration nodes, including separate declarations that share an address. |
+| `project.findDeclarations(usage)` · proposed | A read-only list of actual declaration nodes for the resolved usage's symbol and namespace roles. |
 | `project.findReferences(node, { in? })` | A `readonly Usage[]` for a declaration, declaration name or usage node. |
 | `project.freeNames(node)` | A `readonly Usage[]` of references inside the subtree that depend on names declared outside it, including writes. |
 | `project.unresolved(node?)` | Every unresolved usage, in the node or in the whole project, with its reason. |
@@ -115,6 +116,21 @@ project.findReferences(last!, { in: root }).length; // 2
 ```
 
 Both calls find the read in `x * 2` and the last call's argument. The second declaration itself contributes no usage.
+
+### From a usage to its declarations (proposal)
+
+Keep `find(name)` for spelling searches. Given the last argument from the Rust example, the proposed `findDeclarations` follows the address and role already recorded on the usage.
+
+```ts
+const declarations = project.findDeclarations(last!);
+declarations.length; // 1, the second let
+declarations[0]!.$reference === second!.$reference; // true
+project.findReferences(declarations[0]!).length; // 2
+```
+
+Pass a usage node directly or the `at` from a search result. Return every contributing declaration in contribution and traversal order, once per site. An overloaded function or merged interface can have several. A built-in with no declaration in the project gives an empty list. An import usage leads to its local alias. Reject a string, bare address, declaration-only node or unresolved usage. A declaration that also writes qualifies as a usage.
+
+Keeping this call separate means `project.findReferences(decl).length === 0` still tests whether the declaration has no usages.
 
 ### A closure, and a name nothing declares (Python)
 
@@ -220,6 +236,7 @@ project.findReferences(type!).length; // 2, the annotation and the export
 project.findReferences(value!).length; // 2, the initializer and the export
 const exported = project.findReferences(type!).at(-1)!.at;
 project.findReferences(exported).length; // 3, the export counted once
+project.findDeclarations(exported).length; // proposed, 2 declarations of one symbol
 ```
 
 TypeScript combines the constant and type into one symbol. Their declaration nodes share an address. The starting node's role chooses the type side, value side or both. The export spans both, so the search takes their union and counts each occurrence once. Address equality alone cannot select a side. `export type { Shape }` selects only the type.
@@ -357,7 +374,6 @@ An unsettled name gives a reason. Invalid operations throw an error naming the o
 
 ## Left for later phases
 
-- **Navigation.** The call for navigating from a usage to its declaration remains open. `find` searches by spelling and `findReferences` returns usages.
 - **Paths.** Phase 1 takes no source path. A logical scope can span contributions. Where separate modules need context that the project lacks, report it and defer linking and following import targets to the module phase.
 - **Environment.** Supply host declarations through later project configuration. Once the configured environment rules a name out and no declaration is visible, report `undeclared`.
 - **Line numbers.** Public name answers identify nodes. A tool reporting original positions needs the corresponding live read or saved coordinates.
