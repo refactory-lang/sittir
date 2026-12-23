@@ -145,6 +145,15 @@ describe('checkCodeCeilings', () => {
 	});
 });
 
+describe('checkCodeCeilings outside the stable grammars', () => {
+	it('holds a grammar outside the stable ones to no ceiling, a fatal row excepted', () => {
+		const rows = report([entry('go', 'a'), entry('go', 'a'), entry('rust', 'a')]);
+		expect(checkCodeCeilings(rows, {}, ['go', 'rust']).violations).toEqual([{ grammar: 'rust', code: 'a', count: 1, ceiling: 0 }]);
+		const fatal = report([{ ...entry('go', 'b'), severity: 'fail' as const }]);
+		expect(checkCodeCeilings(fatal, {}, ['go']).violations).toEqual([{ grammar: 'go', code: 'b', count: 1, ceiling: 0 }]);
+	});
+});
+
 describe('committed diagnostic ratchet', () => {
 	it('the committed validation-report.json stays within the committed diagnostic-ceilings.json', () => {
 		const toolsRoot = fileURLToPath(new URL('../../..', import.meta.url));
