@@ -1064,11 +1064,11 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean,
+	emptyIsAbsent?: boolean,
 	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
-	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
+	if (emptyIsAbsent === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
@@ -1787,9 +1787,7 @@ export function resolveFunctionDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameterList>(
 				value,
-				'type_parameter_list',
-				undefined,
-				true
+				'type_parameter_list'
 			)) as unknown as T.FunctionDeclaration.Config['typeParameters'];
 }
 
@@ -2100,9 +2098,7 @@ export function resolveTypeAlias_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameterList>(
 				value,
-				'type_parameter_list',
-				undefined,
-				true
+				'type_parameter_list'
 			)) as unknown as T.TypeAlias.Config['typeParameters'];
 }
 
@@ -2161,9 +2157,7 @@ export function resolveTypeSpec_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameterList>(
 				value,
-				'type_parameter_list',
-				undefined,
-				true
+				'type_parameter_list'
 			)) as unknown as T.TypeSpec.Config['typeParameters'];
 }
 
@@ -5839,9 +5833,7 @@ export function resolveCallExpressionArm2_typeArguments(
 		? F.buildTypeArguments(coerceToTypeElems(...(value as unknown as Parameters<typeof coerceToTypeElems>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments',
-				undefined,
-				true
+				'type_arguments'
 			)) as unknown as T.CallExpressionArm2.Config['typeArguments'];
 }
 

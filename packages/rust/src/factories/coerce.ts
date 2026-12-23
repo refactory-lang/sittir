@@ -1655,11 +1655,11 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean,
+	emptyIsAbsent?: boolean,
 	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
-	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
+	if (emptyIsAbsent === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
@@ -4011,18 +4011,13 @@ export function resolveUnionItem_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(
-				value,
-				'type_parameters',
-				undefined,
-				true
-			)) as unknown as T.UnionItem.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.UnionItem.Config['typeParameters'];
 }
 
 export function resolveUnionItem_whereClause(
 	value: T.UnionItem.LooseConfig['whereClause']
 ): Admit<T.UnionItem['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function resolveUnionItem_body(value: T.UnionItem.LooseConfig['body']): T.UnionItem.Config['body'] {
@@ -4076,18 +4071,13 @@ export function resolveEnumItem_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(
-				value,
-				'type_parameters',
-				undefined,
-				true
-			)) as unknown as T.EnumItem.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.EnumItem.Config['typeParameters'];
 }
 
 export function resolveEnumItem_whereClause(
 	value: T.EnumItem.LooseConfig['whereClause']
 ): Admit<T.EnumItem['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function resolveEnumItem_body(value: T.EnumItem.LooseConfig['body']): T.EnumItem.Config['body'] {
@@ -4536,18 +4526,13 @@ export function resolveTypeItem_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(
-				value,
-				'type_parameters',
-				undefined,
-				true
-			)) as unknown as T.TypeItem.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.TypeItem.Config['typeParameters'];
 }
 
 export function resolveTypeItem_whereClause(
 	value: T.TypeItem.LooseConfig['whereClause']
 ): Admit<T.TypeItem['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function resolveTypeItem_value(value: T.TypeItem.LooseConfig['value']): Admit<T.TypeItem['_value']> {
@@ -4562,7 +4547,7 @@ export function resolveTypeItem_value(value: T.TypeItem.LooseConfig['value']): A
 export function resolveTypeItem_trailingWhereClause(
 	value: T.TypeItem.LooseConfig['trailingWhereClause']
 ): Admit<T.TypeItem['_trailing_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function coerceToTypeItem<const I extends T.TypeItem.Loose>(
@@ -4616,7 +4601,7 @@ export function resolveFunctionItem_unsafe(
 export function resolveFunctionItem_extern(
 	value: T.FunctionItem.LooseConfig['extern']
 ): Admit<T.FunctionItem['_extern']> {
-	return _resolveOneBranch<T.ExternModifier>(value, 'extern_modifier', undefined, true);
+	return _resolveOneBranch<T.ExternModifier>(value, 'extern_modifier');
 }
 
 export function resolveFunctionItem_name(value: T.FunctionItem.LooseConfig['name']): Admit<T.FunctionItem['_name']> {
@@ -4632,9 +4617,7 @@ export function resolveFunctionItem_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.FunctionItem.Config['typeParameters'];
 }
 
@@ -4662,7 +4645,7 @@ export function resolveFunctionItem_returnType(
 export function resolveFunctionItem_whereClause(
 	value: T.FunctionItem.LooseConfig['whereClause']
 ): Admit<T.FunctionItem['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function resolveFunctionItem_body(value: T.FunctionItem.LooseConfig['body']): Admit<T.FunctionItem['_body']> {
@@ -4731,7 +4714,7 @@ export function resolveFunctionSignatureItem_unsafe(
 export function resolveFunctionSignatureItem_extern(
 	value: T.FunctionSignatureItem.LooseConfig['extern']
 ): Admit<T.FunctionSignatureItem['_extern']> {
-	return _resolveOneBranch<T.ExternModifier>(value, 'extern_modifier', undefined, true);
+	return _resolveOneBranch<T.ExternModifier>(value, 'extern_modifier');
 }
 
 export function resolveFunctionSignatureItem_name(
@@ -4749,9 +4732,7 @@ export function resolveFunctionSignatureItem_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.FunctionSignatureItem.Config['typeParameters'];
 }
 
@@ -4779,7 +4760,7 @@ export function resolveFunctionSignatureItem_returnType(
 export function resolveFunctionSignatureItem_whereClause(
 	value: T.FunctionSignatureItem.LooseConfig['whereClause']
 ): Admit<T.FunctionSignatureItem['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function coerceToFunctionSignatureItem<const I extends T.FunctionSignatureItem.Loose>(
@@ -4859,12 +4840,7 @@ export function resolveImplItem_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(
-				value,
-				'type_parameters',
-				undefined,
-				true
-			)) as unknown as T.ImplItem.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.ImplItem.Config['typeParameters'];
 }
 
 export function resolveImplItem_trait(value: T.ImplItem.LooseConfig['trait']): Admit<T.ImplItem['_trait']> {
@@ -4888,7 +4864,7 @@ export function resolveImplItem_type(value: T.ImplItem.LooseConfig['type']): Adm
 export function resolveImplItem_whereClause(
 	value: T.ImplItem.LooseConfig['whereClause']
 ): Admit<T.ImplItem['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function resolveImplItem_body(value: T.ImplItem.LooseConfig['body']): T.ImplItem.Config['body'] {
@@ -4943,12 +4919,7 @@ export function resolveTraitItem_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(
-				value,
-				'type_parameters',
-				undefined,
-				true
-			)) as unknown as T.TraitItem.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.TraitItem.Config['typeParameters'];
 }
 
 export function resolveTraitItem_bounds(value: T.TraitItem.LooseConfig['bounds']): T.TraitItem.Config['bounds'] {
@@ -4965,7 +4936,7 @@ export function resolveTraitItem_bounds(value: T.TraitItem.LooseConfig['bounds']
 export function resolveTraitItem_whereClause(
 	value: T.TraitItem.LooseConfig['whereClause']
 ): Admit<T.TraitItem['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function resolveTraitItem_body(value: T.TraitItem.LooseConfig['body']): T.TraitItem.Config['body'] {
@@ -5012,9 +4983,7 @@ export function resolveAssociatedType_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.AssociatedType.Config['typeParameters'];
 }
 
@@ -5034,7 +5003,7 @@ export function resolveAssociatedType_bounds(
 export function resolveAssociatedType_whereClause(
 	value: T.AssociatedType.LooseConfig['whereClause']
 ): Admit<T.AssociatedType['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function coerceToAssociatedType<const I extends T.AssociatedType.Loose>(
@@ -6192,12 +6161,7 @@ export function resolveTypeBinding_typeArguments(
 		? F.buildTypeArguments(
 				coerceToTypeArgumentsElements(...(value as unknown as Parameters<typeof coerceToTypeArgumentsElements>))
 			)
-		: _resolveOneBranch<T.TypeArguments>(
-				value,
-				'type_arguments',
-				undefined,
-				true
-			)) as unknown as T.TypeBinding.Config['typeArguments'];
+		: _resolveOneBranch<T.TypeArguments>(value, 'type_arguments')) as unknown as T.TypeBinding.Config['typeArguments'];
 }
 
 export function resolveTypeBinding_type(value: T.TypeBinding.LooseConfig['type']): Admit<T.TypeBinding['_type']> {
@@ -11330,9 +11294,7 @@ export function resolveFunctionTypeFnForm_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.FunctionTypeFnForm.Config['typeParameters'];
 }
 
@@ -11345,7 +11307,7 @@ export function resolveFunctionTypeFnForm_unsafe(
 export function resolveFunctionTypeFnForm_extern(
 	value: T.FunctionTypeFnForm.LooseConfig['extern']
 ): Admit<T.FunctionTypeFnForm['_extern']> {
-	return _resolveOneBranch<T.ExternModifier>(value, 'extern_modifier', undefined, true);
+	return _resolveOneBranch<T.ExternModifier>(value, 'extern_modifier');
 }
 
 export function resolveFunctionTypeFnForm_parameters(
@@ -11429,9 +11391,7 @@ export function resolveWherePredicateTypeBound_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.WherePredicateTypeBound.Config['typeParameters'];
 }
 
@@ -12622,16 +12582,14 @@ export function resolveStructItemBrace_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.StructItemBrace.Config['typeParameters'];
 }
 
 export function resolveStructItemBrace_whereClause(
 	value: T.StructItemBrace.LooseConfig['whereClause']
 ): Admit<T.StructItemBrace['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function resolveStructItemBrace_body(
@@ -12692,9 +12650,7 @@ export function resolveStructItemTuple_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.StructItemTuple.Config['typeParameters'];
 }
 
@@ -12716,7 +12672,7 @@ export function resolveStructItemTuple_body(
 export function resolveStructItemTuple_whereClause(
 	value: T.StructItemTuple.LooseConfig['whereClause']
 ): Admit<T.StructItemTuple['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function coerceToStructItemTuple<const I extends T.StructItemTuple.Loose>(
@@ -12762,9 +12718,7 @@ export function resolveStructItemUnit_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.StructItemUnit.Config['typeParameters'];
 }
 
@@ -13654,12 +13608,7 @@ export function resolveParametersElementsReceiver_receiver(
 export function resolveParametersElementsReceiver_parametersElementsReceiverGroup(
 	value: T.ParametersElementsReceiver.LooseConfig['parametersElementsReceiverGroup']
 ): Admit<T.ParametersElementsReceiver['_parameters_elements_receiver_group']> {
-	return _resolveOneBranch<T.ParametersElementsReceiverGroup>(
-		value,
-		'parameters_elements_receiver_group',
-		undefined,
-		true
-	);
+	return _resolveOneBranch<T.ParametersElementsReceiverGroup>(value, 'parameters_elements_receiver_group');
 }
 
 export function coerceToParametersElementsReceiver<const I extends T.ParametersElementsReceiver.Loose>(
@@ -14043,7 +13992,7 @@ export function resolveMethodDeclaration_unsafe(
 export function resolveMethodDeclaration_extern(
 	value: T.MethodDeclaration.LooseConfig['extern']
 ): Admit<T.MethodDeclaration['_extern']> {
-	return _resolveOneBranch<T.ExternModifier>(value, 'extern_modifier', undefined, true);
+	return _resolveOneBranch<T.ExternModifier>(value, 'extern_modifier');
 }
 
 export function resolveMethodDeclaration_name(
@@ -14061,9 +14010,7 @@ export function resolveMethodDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.MethodDeclaration.Config['typeParameters'];
 }
 
@@ -14091,7 +14038,7 @@ export function resolveMethodDeclaration_returnType(
 export function resolveMethodDeclaration_whereClause(
 	value: T.MethodDeclaration.LooseConfig['whereClause']
 ): Admit<T.MethodDeclaration['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function resolveMethodDeclaration_body(
@@ -14164,7 +14111,7 @@ export function resolveSignatureMethodDeclaration_unsafe(
 export function resolveSignatureMethodDeclaration_extern(
 	value: T.SignatureMethodDeclaration.LooseConfig['extern']
 ): Admit<T.SignatureMethodDeclaration['_extern']> {
-	return _resolveOneBranch<T.ExternModifier>(value, 'extern_modifier', undefined, true);
+	return _resolveOneBranch<T.ExternModifier>(value, 'extern_modifier');
 }
 
 export function resolveSignatureMethodDeclaration_name(
@@ -14182,9 +14129,7 @@ export function resolveSignatureMethodDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.SignatureMethodDeclaration.Config['typeParameters'];
 }
 
@@ -14215,7 +14160,7 @@ export function resolveSignatureMethodDeclaration_returnType(
 export function resolveSignatureMethodDeclaration_whereClause(
 	value: T.SignatureMethodDeclaration.LooseConfig['whereClause']
 ): Admit<T.SignatureMethodDeclaration['_where_clause']> {
-	return _resolveOneBranch<T.WhereClause>(value, 'where_clause', undefined, true);
+	return _resolveOneBranch<T.WhereClause>(value, 'where_clause');
 }
 
 export function coerceToSignatureMethodDeclaration<const I extends T.SignatureMethodDeclaration.Loose>(

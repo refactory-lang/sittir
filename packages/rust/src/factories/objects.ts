@@ -3347,6 +3347,7 @@ function buildFunctionItem$with(node: Held, setter: string, args: readonly unkno
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -3699,6 +3700,7 @@ function buildFunctionSignatureItem$with(node: Held, setter: string, args: reado
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -10152,7 +10154,7 @@ function buildMatchExpression$with(node: Held, setter: string, args: readonly un
 				'_body',
 				'matchBlockArms',
 				false,
-				{ kind: TSKindId.MatchBlockArms as const, optional: false, make: buildMatchBlockArms },
+				{ kind: TSKindId.MatchBlockArms as const, optional: false, emptyIsAbsent: true, make: buildMatchBlockArms },
 				handle,
 				restItems(args),
 				(args) =>
@@ -18455,6 +18457,7 @@ function buildFunctionTypeTraitForm$with(node: Held, setter: string, args: reado
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -18657,6 +18660,7 @@ function buildFunctionTypeFnForm$with(node: Held, setter: string, args: readonly
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -25284,6 +25288,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -25638,6 +25643,7 @@ function buildSignatureMethodDeclaration$with(node: Held, setter: string, args: 
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],

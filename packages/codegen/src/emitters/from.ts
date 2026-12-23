@@ -1188,7 +1188,7 @@ function buildSingleKindFastPath(
 	altKindExprs: readonly string[],
 	fieldMultiple: boolean,
 	elementType?: string,
-	optionalSlot = false,
+	emptyIsAbsent = false,
 	site?: string
 ): string | undefined {
 	const total = leafKinds.length + branchKinds.length;
@@ -1205,7 +1205,7 @@ function buildSingleKindFastPath(
 	const tArg = elementType ? `<${elementType}>` : '';
 	const altArg = !isLeaf && altKindExprs.length > 0 ? `, [${altKindExprs.join(', ')}]` : '';
 	const optionalArg =
-		specialized === '_resolveOneBranch' && optionalSlot ? `${altArg === '' ? ', undefined' : ''}, true` : '';
+		specialized === '_resolveOneBranch' && emptyIsAbsent ? `${altArg === '' ? ', undefined' : ''}, true` : '';
 	const siteArg = isLeaf && site !== undefined ? `, ${site}` : '';
 	return `${specialized}${tArg}(${prop}, ${asciiJson(kindName)}${altArg}${optionalArg}${siteArg})`;
 }
@@ -1318,6 +1318,7 @@ function storedFieldCall(
 	const elementType =
 		elementTypeOverride ?? ('name' in field ? fieldElementType(field as AssembledNonterminal, nodeMap, kindEntries) : undefined);
 
+	const emptyIsAbsent = slot !== undefined && emptyArrayIsAbsent(slot, nodeMap, kindEntries);
 	const callFor = (value: string): string =>
 		buildSingleKindFastPath(
 			value,
@@ -1332,11 +1333,11 @@ function storedFieldCall(
 			],
 			fieldMultiple,
 			elementType,
-			'name' in field && !isRequired(field as AssembledNonterminal),
+			emptyIsAbsent,
 			site
 		) ??
 		buildInternedArrayResolverCall(
-			'name' in field && emptyArrayIsAbsent(field as AssembledNonterminal, nodeMap, kindEntries) ? `_filled(${value})` : value,
+			emptyIsAbsent ? `_filled(${value})` : value,
 			leafKinds,
 			branchKinds,
 			fieldMultiple,
@@ -2003,10 +2004,10 @@ function emitResolverHelpers(
 	emitWrapWithChildrenTable(lines, nodeMap, kindEntries, marks);
 
 	lines.push(
-		'function _resolveOneBranch<T>(v: _LooseFieldInput, kind: string, altKinds?: readonly (string | number)[], optionalSlot?: boolean, options?: object): Admit<T> {'
+		'function _resolveOneBranch<T>(v: _LooseFieldInput, kind: string, altKinds?: readonly (string | number)[], emptyIsAbsent?: boolean, options?: object): Admit<T> {'
 	);
 	lines.push('  if (v === undefined || v === null) return v as Admit<T>;');
-	lines.push(`  if (optionalSlot === true && ${emptyOptionalListTest('v')}) return undefined as Admit<T>;`);
+	lines.push(`  if (emptyIsAbsent === true && ${emptyOptionalListTest('v')}) return undefined as Admit<T>;`);
 	// A `kind:` config naming a DIFFERENT concrete kind than this branch is
 	// itself the value a wrap-children kind's sole slot admits (rule 5): build
 	// it eagerly and run it through the SAME UntypedNode wrap-or-passthrough

@@ -1481,11 +1481,11 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean,
+	emptyIsAbsent?: boolean,
 	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
-	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
+	if (emptyIsAbsent === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
@@ -3411,9 +3411,7 @@ export function resolveFunctionDefinition_typeParameters(
 		? F.buildTypeParams(coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>)))
 		: _resolveOneBranch<T.TypeParams>(
 				value,
-				'type_params',
-				undefined,
-				true
+				'type_params'
 			)) as unknown as T.FunctionDefinition.Config['typeParameters'];
 }
 
@@ -3721,9 +3719,7 @@ export function resolveTypeAliasStatement_typeParameters(
 		? F.buildTypeParams(coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>)))
 		: _resolveOneBranch<T.TypeParams>(
 				value,
-				'type_params',
-				undefined,
-				true
+				'type_params'
 			)) as unknown as T.TypeAliasStatement.Config['typeParameters'];
 }
 
@@ -3761,18 +3757,13 @@ export function resolveClassDefinition_typeParameters(
 ): T.ClassDefinition.Config['typeParameters'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildTypeParams(coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>)))
-		: _resolveOneBranch<T.TypeParams>(
-				value,
-				'type_params',
-				undefined,
-				true
-			)) as unknown as T.ClassDefinition.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParams>(value, 'type_params')) as unknown as T.ClassDefinition.Config['typeParameters'];
 }
 
 export function resolveClassDefinition_bases(
 	value: T.ClassDefinition.LooseConfig['bases']
 ): Admit<T.ClassDefinition['_bases']> {
-	return _resolveOneBranch<T.ArgumentList>(value, 'argument_list', undefined, true);
+	return _resolveOneBranch<T.ArgumentList>(value, 'argument_list');
 }
 
 export function resolveClassDefinition_body(
@@ -10033,9 +10024,7 @@ export function resolveConstructorDeclaration_typeParameters(
 		? F.buildTypeParams(coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>)))
 		: _resolveOneBranch<T.TypeParams>(
 				value,
-				'type_params',
-				undefined,
-				true
+				'type_params'
 			)) as unknown as T.ConstructorDeclaration.Config['typeParameters'];
 }
 
@@ -10378,9 +10367,7 @@ export function resolveLambdaExpression_parameters(
 			)
 		: _resolveOneBranch<T.LambdaParameters>(
 				value,
-				'lambda_parameters',
-				undefined,
-				true
+				'lambda_parameters'
 			)) as unknown as T.LambdaExpression.Config['parameters'];
 }
 
@@ -10478,12 +10465,7 @@ export function resolveMethodDeclaration_typeParameters(
 ): T.MethodDeclaration.Config['typeParameters'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildTypeParams(coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>)))
-		: _resolveOneBranch<T.TypeParams>(
-				value,
-				'type_params',
-				undefined,
-				true
-			)) as unknown as T.MethodDeclaration.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParams>(value, 'type_params')) as unknown as T.MethodDeclaration.Config['typeParameters'];
 }
 
 export function resolveMethodDeclaration_parameters(

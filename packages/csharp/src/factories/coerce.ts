@@ -1676,11 +1676,11 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean,
+	emptyIsAbsent?: boolean,
 	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
-	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
+	if (emptyIsAbsent === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
@@ -6382,9 +6382,7 @@ export function resolveVariableDeclarator_bracketedArgumentList(
 		? F.buildBracketedArgumentList(coerceToArguments(...(value as unknown as Parameters<typeof coerceToArguments>)))
 		: _resolveOneBranch<T.BracketedArgumentList>(
 				value,
-				'bracketed_argument_list',
-				undefined,
-				true
+				'bracketed_argument_list'
 			)) as unknown as T.VariableDeclarator.Config['bracketedArgumentList'];
 }
 
@@ -7951,7 +7949,7 @@ export function resolveTryStatement_catchClauses(
 export function resolveTryStatement_finallyClause(
 	value: T.TryStatement.LooseConfig['finallyClause']
 ): Admit<T.TryStatement['_finally_clause']> {
-	return _resolveOneBranch<T.FinallyClause>(value, 'finally_clause', undefined, true);
+	return _resolveOneBranch<T.FinallyClause>(value, 'finally_clause');
 }
 
 export function coerceToTryStatement<const I extends T.TryStatement.Loose | undefined>(
@@ -9041,7 +9039,7 @@ export function resolveRecursivePattern_positionalPatternClause(
 export function resolveRecursivePattern_propertyPatternClause(
 	value: T.RecursivePattern.LooseConfig['propertyPatternClause']
 ): Admit<T.RecursivePattern['_property_pattern_clause']> {
-	return _resolveOneBranch<T.PropertyPatternClause>(value, 'property_pattern_clause', undefined, true);
+	return _resolveOneBranch<T.PropertyPatternClause>(value, 'property_pattern_clause');
 }
 
 export function resolveRecursivePattern_variableDesignation(
@@ -11049,7 +11047,7 @@ export function resolveObjectCreationExpression_arguments(
 export function resolveObjectCreationExpression_initializer(
 	value: T.ObjectCreationExpression.LooseConfig['initializer']
 ): Admit<T.ObjectCreationExpression['_initializer']> {
-	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression', undefined, true);
+	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression');
 }
 
 export function coerceToObjectCreationExpression<const I extends T.ObjectCreationExpression.Loose>(
@@ -11249,7 +11247,7 @@ export function resolveArrayCreationExpression_type(
 export function resolveArrayCreationExpression_initializerExpression(
 	value: T.ArrayCreationExpression.LooseConfig['initializerExpression']
 ): Admit<T.ArrayCreationExpression['_initializer_expression']> {
-	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression', undefined, true);
+	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression');
 }
 
 export function coerceToArrayCreationExpression<const I extends T.ArrayCreationExpression.Loose>(
@@ -11431,7 +11429,7 @@ export function resolveImplicitObjectCreationExpression_argumentList(
 export function resolveImplicitObjectCreationExpression_initializerExpression(
 	value: T.ImplicitObjectCreationExpression.LooseConfig['initializerExpression']
 ): Admit<T.ImplicitObjectCreationExpression['_initializer_expression']> {
-	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression', undefined, true);
+	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression');
 }
 
 export function coerceToImplicitObjectCreationExpression<
@@ -12141,7 +12139,7 @@ export function resolveStackallocExpression_type(
 export function resolveStackallocExpression_initializerExpression(
 	value: T.StackallocExpression.LooseConfig['initializerExpression']
 ): Admit<T.StackallocExpression['_initializer_expression']> {
-	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression', undefined, true);
+	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression');
 }
 
 export function coerceToStackallocExpression<const I extends T.StackallocExpression.Loose>(

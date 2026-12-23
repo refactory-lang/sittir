@@ -2371,6 +2371,7 @@ function wrapFunctionItem$with(node: Held, setter: string, args: readonly unknow
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -2658,6 +2659,7 @@ function wrapFunctionSignatureItem$with(node: Held, setter: string, args: readon
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -7661,7 +7663,7 @@ function wrapMatchExpression$with(node: Held, setter: string, args: readonly unk
 				'_body',
 				'matchBlockArms',
 				false,
-				{ kind: TSKindId.MatchBlockArms as const, optional: false, make: RAW.buildMatchBlockArms },
+				{ kind: TSKindId.MatchBlockArms as const, optional: false, emptyIsAbsent: true, make: RAW.buildMatchBlockArms },
 				handle,
 				restItems(args),
 				(args) =>
@@ -14023,6 +14025,7 @@ function wrapFunctionTypeTraitForm$with(node: Held, setter: string, args: readon
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -14208,6 +14211,7 @@ function wrapFunctionTypeFnForm$with(node: Held, setter: string, args: readonly 
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -19388,6 +19392,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -19681,6 +19686,7 @@ function wrapSignatureMethodDeclaration$with(node: Held, setter: string, args: r
 				{
 					kind: TSKindId.ParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],

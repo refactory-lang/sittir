@@ -3622,6 +3622,7 @@ function wrapFunctionExpression$with(node: Held, setter: string, args: readonly 
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -3818,6 +3819,7 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -4024,6 +4026,7 @@ function wrapGeneratorFunction$with(node: Held, setter: string, args: readonly u
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -4220,6 +4223,7 @@ function wrapGeneratorFunctionDeclaration$with(node: Held, setter: string, args:
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -6052,6 +6056,7 @@ function wrapFunctionSignature$with(node: Held, setter: string, args: readonly u
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -8399,6 +8404,7 @@ function wrapConstructorType$with(node: Held, setter: string, args: readonly unk
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -9629,6 +9635,7 @@ function wrapCallSignature$with(node: Held, setter: string, args: readonly unkno
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -10244,6 +10251,7 @@ function wrapConstructSignature$with(node: Held, setter: string, args: readonly 
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -10721,6 +10729,7 @@ function wrapFunctionType$with(node: Held, setter: string, args: readonly unknow
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -16918,6 +16927,7 @@ function wrapMethodDefinitionPlain$with(node: Held, setter: string, args: readon
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -17433,6 +17443,7 @@ function wrapMethodSignaturePlain$with(node: Held, setter: string, args: readonl
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -18037,6 +18048,7 @@ function wrapAbstractMethodSignaturePlain$with(node: Held, setter: string, args:
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -19156,6 +19168,7 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 				{
 					kind: TSKindId.FormalParametersElements as const,
 					optional: false,
+					emptyIsAbsent: true,
 					make: RAW.buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},

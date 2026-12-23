@@ -1568,11 +1568,11 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean,
+	emptyIsAbsent?: boolean,
 	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
-	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
+	if (emptyIsAbsent === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
@@ -3847,12 +3847,7 @@ export function resolveTryStatement_finalizer(
 ): T.TryStatement.Config['finalizer'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildFinallyClause(coerceToStatementBlock(...(value as unknown as Parameters<typeof coerceToStatementBlock>)))
-		: _resolveOneBranch<T.FinallyClause>(
-				value,
-				'finally_clause',
-				undefined,
-				true
-			)) as unknown as T.TryStatement.Config['finalizer'];
+		: _resolveOneBranch<T.FinallyClause>(value, 'finally_clause')) as unknown as T.TryStatement.Config['finalizer'];
 }
 
 export function coerceToTryStatement<const I extends T.TryStatement.Loose | undefined>(
@@ -4585,12 +4580,7 @@ export function resolveClass_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(
-				value,
-				'type_parameters',
-				undefined,
-				true
-			)) as unknown as T.Class.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.Class.Config['typeParameters'];
 }
 
 export function resolveClass_heritage(value: T.Class.LooseConfig['heritage']): T.Class.Config['heritage'] {
@@ -4648,9 +4638,7 @@ export function resolveClassDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.ClassDeclaration.Config['typeParameters'];
 }
 
@@ -4752,9 +4740,7 @@ export function resolveFunctionExpression_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.FunctionExpression.Config['typeParameters'];
 }
 
@@ -4826,9 +4812,7 @@ export function resolveFunctionDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.FunctionDeclaration.Config['typeParameters'];
 }
 
@@ -4914,9 +4898,7 @@ export function resolveGeneratorFunction_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.GeneratorFunction.Config['typeParameters'];
 }
 
@@ -4988,9 +4970,7 @@ export function resolveGeneratorFunctionDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.GeneratorFunctionDeclaration.Config['typeParameters'];
 }
 
@@ -5113,9 +5093,7 @@ export function resolveNewExpression_typeArguments(
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments',
-				undefined,
-				true
+				'type_arguments'
 			)) as unknown as T.NewExpression.Config['typeArguments'];
 }
 
@@ -5926,9 +5904,7 @@ export function resolveDecoratorCallExpression_typeArguments(
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments',
-				undefined,
-				true
+				'type_arguments'
 			)) as unknown as T.DecoratorCallExpression.Config['typeArguments'];
 }
 
@@ -6275,9 +6251,7 @@ export function resolveFunctionSignature_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.FunctionSignature.Config['typeParameters'];
 }
 
@@ -6571,9 +6545,7 @@ export function resolveExtendsClauseSingle_typeArguments(
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments',
-				undefined,
-				true
+				'type_arguments'
 			)) as unknown as T.ExtendsClauseSingle.Config['typeArguments'];
 }
 
@@ -6672,9 +6644,7 @@ export function resolveAbstractClassDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.AbstractClassDeclaration.Config['typeParameters'];
 }
 
@@ -6792,9 +6762,7 @@ export function resolveInterfaceDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.InterfaceDeclaration.Config['typeParameters'];
 }
 
@@ -6989,9 +6957,7 @@ export function resolveTypeAliasDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.TypeAliasDeclaration.Config['typeParameters'];
 }
 
@@ -7482,9 +7448,7 @@ export function resolveConstructorType_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.ConstructorType.Config['typeParameters'];
 }
 
@@ -8377,9 +8341,7 @@ export function resolveCallSignature_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.CallSignature.Config['typeParameters'];
 }
 
@@ -8691,9 +8653,7 @@ export function resolveConstructSignature_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.ConstructSignature.Config['typeParameters'];
 }
 
@@ -8929,9 +8889,7 @@ export function resolveFunctionType_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.FunctionType.Config['typeParameters'];
 }
 
@@ -9528,7 +9486,7 @@ export function resolveImportType_source(value: T.ImportType.LooseConfig['source
 export function resolveImportType_attributes(
 	value: T.ImportType.LooseConfig['attributes']
 ): Admit<T.ImportType['_attributes']> {
-	return _resolveOneBranch<T.ImportTypeAttributes>(value, 'import_type_attributes', undefined, true);
+	return _resolveOneBranch<T.ImportTypeAttributes>(value, 'import_type_attributes');
 }
 
 export function resolveImportType_qualifier(
@@ -9542,12 +9500,7 @@ export function resolveImportType_typeArguments(
 ): T.ImportType.Config['typeArguments'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
-		: _resolveOneBranch<T.TypeArguments>(
-				value,
-				'type_arguments',
-				undefined,
-				true
-			)) as unknown as T.ImportType.Config['typeArguments'];
+		: _resolveOneBranch<T.TypeArguments>(value, 'type_arguments')) as unknown as T.ImportType.Config['typeArguments'];
 }
 
 export function coerceToImportType<const I extends T.ImportType.Loose>(
@@ -11456,9 +11409,7 @@ export function resolveCallExpressionCall_typeArguments(
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments',
-				undefined,
-				true
+				'type_arguments'
 			)) as unknown as T.CallExpressionCall.Config['typeArguments'];
 }
 
@@ -11550,9 +11501,7 @@ export function resolveCallExpressionMember_typeArguments(
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments',
-				undefined,
-				true
+				'type_arguments'
 			)) as unknown as T.CallExpressionMember.Config['typeArguments'];
 }
 
@@ -12599,9 +12548,7 @@ export function resolveMethodDefinitionPlain_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.MethodDefinitionPlain.Config['typeParameters'];
 }
 
@@ -12867,9 +12814,7 @@ export function resolveMethodSignaturePlain_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.MethodSignaturePlain.Config['typeParameters'];
 }
 
@@ -13200,9 +13145,7 @@ export function resolveAbstractMethodSignaturePlain_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters',
-				undefined,
-				true
+				'type_parameters'
 			)) as unknown as T.AbstractMethodSignaturePlain.Config['typeParameters'];
 }
 
@@ -13956,12 +13899,7 @@ export function resolveFormalParametersElementsReceiver_receiver(
 export function resolveFormalParametersElementsReceiver_formalParametersElementsReceiverGroup(
 	value: T.FormalParametersElementsReceiver.LooseConfig['formalParametersElementsReceiverGroup']
 ): Admit<T.FormalParametersElementsReceiver['_formal_parameters_elements_receiver_group']> {
-	return _resolveOneBranch<T.FormalParametersElementsReceiverGroup>(
-		value,
-		'formal_parameters_elements_receiver_group',
-		undefined,
-		true
-	);
+	return _resolveOneBranch<T.FormalParametersElementsReceiverGroup>(value, 'formal_parameters_elements_receiver_group');
 }
 
 export function coerceToFormalParametersElementsReceiver<

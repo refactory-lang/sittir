@@ -779,8 +779,12 @@ export function isWrapChildrenKind(
 
 export function defaultArrayKind(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): AssembledNode | undefined {
 	const kind = defaultArmKindOf(slot, nodeMap);
-	const node = kind === undefined ? undefined : nodeMap.nodes.get(kind);
-	if (kind === undefined || node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries) || fromBareInput(node, nodeMap) === null) return undefined;
+	return kind === undefined ? undefined : arrayKindOf(slot, kind, nodeMap, kindEntries);
+}
+
+function arrayKindOf(slot: AssembledNonterminal, kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): AssembledNode | undefined {
+	const node = nodeMap.nodes.get(kind);
+	if (node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries) || fromBareInput(node, nodeMap) === null) return undefined;
 	const target = storageNodeOf(constructorHolderOf(slot, node, nodeMap).kind);
 	return target instanceof AssembledList || (isSlotBearingCompound(target) && target.slots.some(isMultiple)) ? node : undefined;
 }
@@ -813,8 +817,15 @@ export function bareNodeKindsAt(owner: string, slot: AssembledNonterminal, nodeM
 
 export function emptyArrayIsAbsent(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {
 	if (isRequired(slot) || isMultiple(slot)) return false;
-	const list = storageNodeOf(defaultArrayKind(slot, nodeMap, kindEntries));
-	return list instanceof AssembledList ? list.minimum > 0 : list !== undefined && isSlotBearingCompound(list) && list.slots.some(isNonEmpty);
+	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
+	const sole = leafKinds.length === 0 && branchKinds.length === 1 ? branchKinds[0] : undefined;
+	const kind = sole === undefined ? defaultArrayKind(slot, nodeMap, kindEntries) : arrayKindOf(slot, sole, nodeMap, kindEntries);
+	return kind === undefined ? sole !== undefined : needsItem(kind);
+}
+
+export function needsItem(kind: AssembledNode): boolean {
+	const list = storageNodeOf(kind);
+	return list instanceof AssembledList ? list.minimum > 0 : isSlotBearingCompound(list) && list.slots.some(isNonEmpty);
 }
 
 export type WrapEmission = 'emit' | Exclude<ParserSymbolEmission, 'emit'> | 'skip-folded-kind';

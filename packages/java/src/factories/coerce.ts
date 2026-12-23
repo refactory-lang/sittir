@@ -1271,11 +1271,11 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean,
+	emptyIsAbsent?: boolean,
 	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
-	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
+	if (emptyIsAbsent === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
@@ -4270,7 +4270,7 @@ export function resolveTryWithResourcesStatement_catchClauses(
 export function resolveTryWithResourcesStatement_finallyClause(
 	value: T.TryWithResourcesStatement.LooseConfig['finallyClause']
 ): Admit<T.TryWithResourcesStatement['_finally_clause']> {
-	return _resolveOneBranch<T.FinallyClause>(value, 'finally_clause', undefined, true);
+	return _resolveOneBranch<T.FinallyClause>(value, 'finally_clause');
 }
 
 export function coerceToTryWithResourcesStatement<const I extends T.TryWithResourcesStatement.Loose>(
@@ -5099,9 +5099,7 @@ export function resolveEnumDeclaration_interfaces(
 		? F.buildSuperInterfaces(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
 		: _resolveOneBranch<T.SuperInterfaces>(
 				value,
-				'super_interfaces',
-				undefined,
-				true
+				'super_interfaces'
 			)) as unknown as T.EnumDeclaration.Config['interfaces'];
 }
 
@@ -5281,9 +5279,7 @@ export function resolveClassDeclaration_implements(
 		? F.buildSuperInterfaces(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
 		: _resolveOneBranch<T.SuperInterfaces>(
 				value,
-				'super_interfaces',
-				undefined,
-				true
+				'super_interfaces'
 			)) as unknown as T.ClassDeclaration.Config['implements'];
 }
 
@@ -5292,12 +5288,7 @@ export function resolveClassDeclaration_permits(
 ): T.ClassDeclaration.Config['permits'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildPermits(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
-		: _resolveOneBranch<T.Permits>(
-				value,
-				'permits',
-				undefined,
-				true
-			)) as unknown as T.ClassDeclaration.Config['permits'];
+		: _resolveOneBranch<T.Permits>(value, 'permits')) as unknown as T.ClassDeclaration.Config['permits'];
 }
 
 export function resolveClassDeclaration_body(
@@ -5947,9 +5938,7 @@ export function resolveRecordDeclaration_implements(
 		? F.buildSuperInterfaces(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
 		: _resolveOneBranch<T.SuperInterfaces>(
 				value,
-				'super_interfaces',
-				undefined,
-				true
+				'super_interfaces'
 			)) as unknown as T.RecordDeclaration.Config['implements'];
 }
 
@@ -6155,9 +6144,7 @@ export function resolveInterfaceDeclaration_extendsInterfaces(
 		? F.buildExtendsInterfaces(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
 		: _resolveOneBranch<T.ExtendsInterfaces>(
 				value,
-				'extends_interfaces',
-				undefined,
-				true
+				'extends_interfaces'
 			)) as unknown as T.InterfaceDeclaration.Config['extendsInterfaces'];
 }
 
@@ -6166,12 +6153,7 @@ export function resolveInterfaceDeclaration_permits(
 ): T.InterfaceDeclaration.Config['permits'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildPermits(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
-		: _resolveOneBranch<T.Permits>(
-				value,
-				'permits',
-				undefined,
-				true
-			)) as unknown as T.InterfaceDeclaration.Config['permits'];
+		: _resolveOneBranch<T.Permits>(value, 'permits')) as unknown as T.InterfaceDeclaration.Config['permits'];
 }
 
 export function resolveInterfaceDeclaration_body(
