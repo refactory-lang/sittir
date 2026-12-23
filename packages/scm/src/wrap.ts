@@ -256,7 +256,7 @@ function wrapString$with(node: Held, setter: string, args: readonly unknown[]): 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -330,7 +330,7 @@ function wrapImmediateString$with(node: Held, setter: string, args: readonly unk
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -892,7 +892,7 @@ function wrapPredicate$with(node: Held, setter: string, args: readonly unknown[]
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>

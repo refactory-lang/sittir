@@ -440,7 +440,7 @@ function buildExportClause$with(node: Held, setter: string, args: readonly unkno
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -888,7 +888,7 @@ function buildNamedImports$with(node: Held, setter: string, args: readonly unkno
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -983,7 +983,7 @@ function buildImportAttribute$with(node: Held, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1766,7 +1766,7 @@ function buildSwitchStatement$with(node: Held, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3739,7 +3739,7 @@ function buildClass$with(node: Held, setter: string, args: readonly unknown[]): 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(
 						args,
@@ -3767,7 +3767,7 @@ function buildClass$with(node: Held, setter: string, args: readonly unknown[]): 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3841,7 +3841,7 @@ function buildClass$with(node: Held, setter: string, args: readonly unknown[]): 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4022,7 +4022,7 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(
 						args,
@@ -4051,7 +4051,7 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4125,7 +4125,7 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4355,7 +4355,7 @@ function buildFunctionExpression$with(node: Held, setter: string, args: readonly
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4603,7 +4603,7 @@ function buildFunctionDeclaration$with(node: Held, setter: string, args: readonl
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4847,7 +4847,7 @@ function buildGeneratorFunction$with(node: Held, setter: string, args: readonly 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5095,7 +5095,7 @@ function buildGeneratorFunctionDeclaration$with(node: Held, setter: string, args
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5402,7 +5402,7 @@ function buildNewExpression$with(node: Held, setter: string, args: readonly unkn
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7056,7 +7056,7 @@ function buildDecoratorCallExpression$with(node: Held, setter: string, args: rea
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7090,7 +7090,7 @@ function buildDecoratorCallExpression$with(node: Held, setter: string, args: rea
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7771,7 +7771,7 @@ function buildFunctionSignature$with(node: Held, setter: string, args: readonly 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8008,7 +8008,7 @@ function buildTypeAssertion$with(node: Held, setter: string, args: readonly unkn
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8264,7 +8264,7 @@ function buildInstantiationExpression$with(node: Held, setter: string, args: rea
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8498,7 +8498,7 @@ function buildExtendsClauseSingle$with(node: Held, setter: string, args: readonl
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8752,7 +8752,7 @@ function buildAbstractClassDeclaration$with(node: Held, setter: string, args: re
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(
 						args,
@@ -8784,7 +8784,7 @@ function buildAbstractClassDeclaration$with(node: Held, setter: string, args: re
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8858,7 +8858,7 @@ function buildAbstractClassDeclaration$with(node: Held, setter: string, args: re
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9244,7 +9244,7 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9283,7 +9283,7 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9471,7 +9471,7 @@ function buildEnumDeclaration$with(node: Held, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9636,7 +9636,7 @@ function buildEnumBody$with(node: Held, setter: string, args: readonly unknown[]
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9831,7 +9831,7 @@ function buildTypeAliasDeclaration$with(node: Held, setter: string, args: readon
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9993,7 +9993,7 @@ function buildRequiredParameter$with(node: Held, setter: string, args: readonly 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(
 						args,
@@ -10191,7 +10191,7 @@ function buildOptionalParameter$with(node: Held, setter: string, args: readonly 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(
 						args,
@@ -10655,7 +10655,7 @@ function buildTypeQueryCallExpressionInTypeAnnotation$with(
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -11190,7 +11190,7 @@ function buildConstructorType$with(node: Held, setter: string, args: readonly un
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -11625,7 +11625,7 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -12084,7 +12084,7 @@ function buildTypeQueryCallExpression$with(node: Held, setter: string, args: rea
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -12192,7 +12192,7 @@ function buildTypeQueryInstantiationExpression$with(node: Held, setter: string, 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -12805,7 +12805,7 @@ function buildTypeArguments$with(node: Held, setter: string, args: readonly unkn
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -12911,7 +12911,7 @@ function buildObjectType$with(node: Held, setter: string, args: readonly unknown
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13007,7 +13007,7 @@ function buildObjectTypeCurly$with(node: Held, setter: string, args: readonly un
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (value?: Admit<NonNullable<T.ObjectType.Curly.Config>['members']>) =>
 						rebuilt(node, handle, () => buildObjectTypeCurly({ ...config, members: value }))
@@ -13083,7 +13083,7 @@ function buildObjectTypeFlow$with(node: Held, setter: string, args: readonly unk
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (value?: Admit<NonNullable<T.ObjectType.Flow.Config>['members']>) =>
 						rebuilt(node, handle, () => buildObjectTypeFlow({ ...config, members: value }))
@@ -13182,7 +13182,7 @@ function buildCallSignature$with(node: Held, setter: string, args: readonly unkn
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13559,7 +13559,7 @@ function buildTypeParameters$with(node: Held, setter: string, args: readonly unk
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13915,7 +13915,7 @@ function buildConstructSignature$with(node: Held, setter: string, args: readonly
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -14203,7 +14203,7 @@ function buildTupleType$with(node: Held, setter: string, args: readonly unknown[
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -14490,7 +14490,7 @@ function buildFunctionType$with(node: Held, setter: string, args: readonly unkno
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -17579,7 +17579,7 @@ function buildClassBodyMemberMethod$with(node: Held, setter: string, args: reado
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(
 						args,
@@ -18709,7 +18709,7 @@ function buildParenthesizedExpressionSequence$with(node: Held, setter: string, a
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -18994,7 +18994,7 @@ function buildCallExpressionCall$with(node: Held, setter: string, args: readonly
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19028,7 +19028,7 @@ function buildCallExpressionCall$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19148,7 +19148,7 @@ function buildCallExpressionTemplateCall$with(node: Held, setter: string, args: 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19279,7 +19279,7 @@ function buildCallExpressionMember$with(node: Held, setter: string, args: readon
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19313,7 +19313,7 @@ function buildCallExpressionMember$with(node: Held, setter: string, args: readon
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19716,7 +19716,7 @@ function buildClassHeritageExtendsClause$with(node: Held, setter: string, args: 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19745,7 +19745,7 @@ function buildClassHeritageExtendsClause$with(node: Held, setter: string, args: 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -20078,7 +20078,7 @@ function buildExportStatementDefaultDeclaration$with(node: Held, setter: string,
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(
 						args,
@@ -20341,7 +20341,7 @@ function buildExportStatementDefaultFromClauseFrom$with(node: Held, setter: stri
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -21466,7 +21466,7 @@ function buildSetterParameter$with(node: Held, setter: string, args: readonly un
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(
 						args,
@@ -21728,7 +21728,7 @@ function buildMethodDefinitionPlain$with(node: Held, setter: string, args: reado
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -22359,7 +22359,7 @@ function buildMethodSignaturePlain$with(node: Held, setter: string, args: readon
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -22901,7 +22901,7 @@ function buildAbstractMethodSignaturePlain$with(node: Held, setter: string, args
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -23400,7 +23400,7 @@ function buildPublicFieldDefinitionPlain$with(node: Held, setter: string, args: 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(
 						args,
@@ -23657,7 +23657,7 @@ function buildPublicFieldDefinitionAccessor$with(node: Held, setter: string, arg
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(
 						args,
@@ -24130,7 +24130,7 @@ function buildReceiverParameterDeclaration$with(node: Held, setter: string, args
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(
 						args,
@@ -24469,7 +24469,7 @@ function buildFormalParametersElementsReceiverGroup$with(
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -24729,7 +24729,7 @@ function buildInterfaceBody$with(node: Held, setter: string, args: readonly unkn
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -24825,7 +24825,7 @@ function buildInterfaceBodyCurly$with(node: Held, setter: string, args: readonly
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (value?: Admit<NonNullable<T.InterfaceBody.Curly.Config>['members']>) =>
 						rebuilt(node, handle, () => buildInterfaceBodyCurly({ ...config, members: value }))
@@ -24901,7 +24901,7 @@ function buildInterfaceBodyFlow$with(node: Held, setter: string, args: readonly 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (value?: Admit<NonNullable<T.InterfaceBody.Flow.Config>['members']>) =>
 						rebuilt(node, handle, () => buildInterfaceBodyFlow({ ...config, members: value }))

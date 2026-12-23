@@ -1259,7 +1259,7 @@ function withFunctionDeclaration(node: object, setter: string, args: readonly un
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1293,7 +1293,7 @@ function withFunctionDeclaration(node: object, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1581,7 +1581,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1619,7 +1619,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1750,7 +1750,7 @@ function withTypeParameterList(node: object, setter: string, args: readonly unkn
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1896,7 +1896,7 @@ function withTypeParameterDeclaration(node: object, setter: string, args: readon
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2013,7 +2013,7 @@ function withParameterList(node: object, setter: string, args: readonly unknown[
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2397,7 +2397,7 @@ function withTypeAlias(node: object, setter: string, args: readonly unknown[]): 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2616,7 +2616,7 @@ function withTypeSpec(node: object, setter: string, args: readonly unknown[]): u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2859,7 +2859,7 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2973,7 +2973,7 @@ function withTypeArguments(node: object, setter: string, args: readonly unknown[
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3862,7 +3862,7 @@ function withMethodElem(node: object, setter: string, args: readonly unknown[]):
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4155,7 +4155,7 @@ function withFunctionType(node: object, setter: string, args: readonly unknown[]
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4776,7 +4776,7 @@ function withAssignmentStatement(node: object, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4808,7 +4808,7 @@ function withAssignmentStatement(node: object, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4948,7 +4948,7 @@ function withShortVarDeclaration(node: object, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4976,7 +4976,7 @@ function withShortVarDeclaration(node: object, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5332,7 +5332,7 @@ function withReturnStatement(node: object, setter: string, args: readonly unknow
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6260,7 +6260,7 @@ function withExpressionCase(node: object, setter: string, args: readonly unknown
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6557,7 +6557,7 @@ function withTypeSwitchStatement(node: object, setter: string, args: readonly un
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7208,7 +7208,7 @@ function withArgumentList(node: object, setter: string, args: readonly unknown[]
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7968,7 +7968,7 @@ function withTypeInstantiationExpression(node: object, setter: string, args: rea
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8138,7 +8138,7 @@ function withCompositeLiteral(node: object, setter: string, args: readonly unkno
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8255,7 +8255,7 @@ function withLiteralValue(node: object, setter: string, args: readonly unknown[]
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8754,7 +8754,7 @@ function withFuncLiteral(node: object, setter: string, args: readonly unknown[])
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13100,7 +13100,7 @@ function withCallExpressionArm2(node: object, setter: string, args: readonly unk
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13134,7 +13134,7 @@ function withCallExpressionArm2(node: object, setter: string, args: readonly unk
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13763,7 +13763,7 @@ function withImportSpecListGroup(node: object, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -14051,7 +14051,7 @@ function withConstSpecGroup(node: object, setter: string, args: readonly unknown
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -14183,7 +14183,7 @@ function withVarSpecArm(node: object, setter: string, args: readonly unknown[]):
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -14326,7 +14326,7 @@ function withTypeDeclarationGroup(node: object, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -14570,7 +14570,7 @@ function withFieldDeclarationListGroup(node: object, setter: string, args: reado
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -14789,7 +14789,7 @@ function withInterfaceTypeGroup(node: object, setter: string, args: readonly unk
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -15044,7 +15044,7 @@ function withStatementListArm(node: object, setter: string, args: readonly unkno
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -15181,7 +15181,7 @@ function withReceiveStatementGroup(node: object, setter: string, args: readonly 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>

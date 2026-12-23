@@ -3,7 +3,7 @@ import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isRequired, type AssembledAlias, type AssembledList, type AssembledNonterminal, type AuthoredCompound } from '../compiler/model/node-map.ts';
-import { chainWrapExpr, wholeHops, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
+import { chainWrapExpr, hoistedCardinality, wholeHops, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
 import { kindDiscriminantExpr } from './kind-discriminant.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { spelledReadExpr } from './shared.ts';
@@ -21,6 +21,7 @@ export interface HoistSet {
 	readonly storage: string;
 	readonly slot: string;
 	readonly optional: boolean;
+	readonly multiple: boolean;
 	readonly list?: string;
 	readonly wrap: string;
 	readonly inner?: string;
@@ -94,7 +95,7 @@ export function withHoists(setters: readonly SetterEntry[], node: { readonly kin
 	return setters.map((entry) => {
 		const slot = slots.find((candidate) => candidate.propertyName === entry.name);
 		const chain = slot === undefined ? undefined : wrapperChainFor(nodeMap, node.kind, slot.name);
-		return slot === undefined || chain === undefined ? entry : { ...entry, hoist: { storage: slot.storageKey, slot: chain.slots[0]!.propertyName, optional: !isRequired(slot), wrap: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot), ...(chain.storage.length > 1 && wrapperChainFor(nodeMap, chain.storage[0]!, chain.slots[0]!.name) === undefined ? { inner: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot, 1) } : {}), kind: kindDiscriminantExpr(chain.storage[0]!, nodeMap, kindEntries) } };
+		return slot === undefined || chain === undefined ? entry : { ...entry, hoist: { storage: slot.storageKey, slot: chain.slots[0]!.propertyName, optional: !isRequired(slot), multiple: hoistedCardinality(chain, slot, nodeMap).multiple, wrap: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot), ...(chain.storage.length > 1 && wrapperChainFor(nodeMap, chain.storage[0]!, chain.slots[0]!.name) === undefined ? { inner: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot, 1) } : {}), kind: kindDiscriminantExpr(chain.storage[0]!, nodeMap, kindEntries) } };
 	});
 }
 
@@ -152,7 +153,7 @@ function appliedSetter(entry: SetterEntry): string {
 	const { placed } = entry.hoist;
 	const placedApplied = (list: string) => `applySetter(${list}, (${placed!.params}) => rebuilt(node, handle, () => ${placed!.body}))`;
 	const place = placed === undefined ? '' : `, (value) => ${placedApplied('[value]')}`;
-	return `hoistedWith(node, ${asciiJson(entry.name)}, ${asciiJson(entry.hoist.storage)}, ${asciiJson(entry.hoist.slot)}, ${entry.hoist.optional}, ${entry.hoist.list === undefined ? 'undefined' : `{ ${entry.hoist.list} }`}, handle, args, (args) => ${placed === undefined ? applied('args') : `args.length === 0 ? ${placedApplied('args')} : ${entry.hoist.listPlaced === undefined ? applied('args') : `applySetter(args, (${entry.hoist.listPlaced.params}) => rebuilt(node, handle, () => ${entry.hoist.listPlaced.body}))`}`}${entry.hoist.list === undefined ? `${place === '' ? ', undefined' : place}, ${entry.hoist.wrap}, ${entry.hoist.kind}${entry.hoist.inner === undefined ? '' : `, ${entry.hoist.inner}`}` : `${place === '' ? ', undefined' : place}, undefined, ${entry.hoist.kind}`})`;
+	return `hoistedWith(node, ${asciiJson(entry.name)}, ${asciiJson(entry.hoist.storage)}, ${asciiJson(entry.hoist.slot)}, ${entry.hoist.optional}, ${entry.hoist.list === undefined ? 'undefined' : `{ ${entry.hoist.list} }`}, handle, ${entry.hoist.multiple ? 'restItems(args)' : 'args'}, (args) => ${placed === undefined ? applied('args') : `args.length === 0 ? ${placedApplied('args')} : ${entry.hoist.listPlaced === undefined ? applied('args') : `applySetter(args, (${entry.hoist.listPlaced.params}) => rebuilt(node, handle, () => ${entry.hoist.listPlaced.body}))`}`}${entry.hoist.list === undefined ? `${place === '' ? ', undefined' : place}, ${entry.hoist.wrap}, ${entry.hoist.kind}${entry.hoist.inner === undefined ? '' : `, ${entry.hoist.inner}`}` : `${place === '' ? ', undefined' : place}, undefined, ${entry.hoist.kind}`})`;
 }
 
 function withLines(name: string, kind: string, nodeType: string, prelude: readonly string[], setters: readonly SetterEntry[], caseLines: (entry: SetterEntry) => readonly string[] = () => []): string[] {

@@ -1987,7 +1987,7 @@ The kind a refusal message names: a name as given, or an id resolved through the
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
-The `$with` setter of a hoisted slot. A whole wrapper (a value of the wrapper kind) replaces what the slot holds through `place`. Any other value sets through the existing wrapper's own slot, so the wrapper's facts stay, and builds the chain only when the holder has none. The structure table admits each value first, and a refusal rethrows naming the three things the setter takes: the slot's items, its list node, or a wrapper on its chain.
+The `$with` setter of a hoisted slot. A whole wrapper (a value of the wrapper kind) replaces what the slot holds through `place`. Any other value sets through the existing wrapper's own slot, so the wrapper's facts stay, and builds the chain only when the holder has none. `args` are the slot's items: the caller has already spread a lone array given for a slot that holds many. The structure table admits each value first, and a refusal rethrows naming the three things the setter takes: the slot's items, its list node, or a wrapper on its chain.
 
 ### `packages/common/src/utils.ts::listElementsHop`
 
