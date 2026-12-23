@@ -1,10 +1,16 @@
-import type { ModuleImport, NamespaceMember, TypesItem } from './inputs/types.ts';
+import type { ModuleImport, NamespaceMember, SignatureInput, TypesItem } from './inputs/types.ts';
+import type { TypeExpression } from './inputs/type-expression.ts';
 import { kindRefType } from './kind-discriminant.ts';
 import { referencedTypeNames, wordsOf } from './type-expression.ts';
 import { referencedValueNames } from './value-expression.ts';
 import { ANY_BUILDERS_TYPE } from './overlays/module.ts';
 
 type Declared = Exclude<TypesItem, ModuleImport> | NamespaceMember;
+
+export function signatureTypes({ typeParameters, parameters, returnType }: SignatureInput): TypeExpression[] {
+	const bounds = (typeParameters ?? []).flatMap((parameter) => [parameter.constraint, parameter.default].filter((type) => type !== undefined));
+	return [...bounds, ...parameters.map((parameter) => parameter.type), returnType];
+}
 
 export function referencedNames(items: readonly Declared[]): ReadonlySet<string> {
 	const names = new Set<string>();
@@ -25,6 +31,10 @@ export function referencedNames(items: readonly Declared[]): ReadonlySet<string>
 			case 'kindNameReader':
 				names.add('TSKindId');
 				for (const entry of item.cases) referencedTypeNames(kindRefType(entry.ref)).forEach((name) => names.add(name));
+				return;
+			case 'function':
+				for (const signature of [...item.overloads, item.implementation]) signatureTypes(signature).forEach((type) => referencedTypeNames(type).forEach((name) => names.add(name)));
+				item.body.flatMap(wordsOf).forEach((name) => names.add(name));
 				return;
 			case 'builderNamespace':
 				names.add(item.interface);

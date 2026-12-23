@@ -7040,7 +7040,19 @@ An `export type` (or, unexported, `type`) declaration of a types module: its nam
 
 ### `packages/codegen/src/emitters/inputs/types.ts::TypeParameter`
 
-A type parameter of an alias: its name and, when it has one, the type it extends.
+A type parameter of an alias, an interface or a function signature: its name, the type it extends when it has one, whether it is `const`, and its default.
+
+### `packages/codegen/src/emitters/inputs/types.ts::SignatureParameter`
+
+One parameter of a function signature: its name, its type, and whether it is optional or a rest parameter.
+
+### `packages/codegen/src/emitters/inputs/types.ts::SignatureInput`
+
+A function signature: type parameters, parameters and return type.
+
+### `packages/codegen/src/emitters/inputs/types.ts::FunctionItem`
+
+An exported function: its overload signatures, its implementation signature and its body lines, still text. `writer` names the helper that wrote the signatures, so the type texts a signature still carries can be counted per helper.
 
 ### `packages/codegen/src/emitters/inputs/types.ts::EnumMemberItem`
 
@@ -7225,6 +7237,10 @@ The declarations written so far, in output order.
 ### `packages/codegen/src/emitters/type-references.ts::referencedNames`
 
 The names a types module's declarations refer to: the type names of every member, heritage clause, constraint and alias, the words of the member text still held as text, and `TSKindId` for the reader of kind names. The module's imports are derived from this set, so a name is imported exactly when a declaration names it.
+
+### `packages/codegen/src/emitters/type-references.ts::signatureTypes`
+
+Every type a signature holds: each type parameter's constraint and default, each parameter's type and the return type. The pinned renderer reads the verbatim texts among them, and `referencedNames` the names they refer to.
 
 ### `packages/codegen/src/emitters/type-references.ts::usedImports`
 
@@ -14434,6 +14450,10 @@ One parameter of an emitted signature, held as data: label, optional marker, res
 ### `packages/codegen/src/emitters/shared.ts::parameterListText`
 
 The text of a parameter list, without the parentheses. An empty list is empty text.
+
+### `packages/codegen/src/emitters/shared.ts::parameterTypeText`
+
+The text of a parameter's type: a tuple of parameters is printed as one, and a refusal is intersected with it.
 
 ### `packages/codegen/src/emitters/shared.ts::declaredParameters`
 

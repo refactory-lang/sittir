@@ -1007,9 +1007,14 @@ export interface Parameter {
 	readonly initializer?: string;
 }
 
-function parameterText({ label, optional, rest, type, refusal, initializer }: Parameter): string {
+export function parameterTypeText({ type, refusal }: Parameter): string {
 	const typed = typeof type === 'string' ? type : `[${parameterListText(type)}]`;
-	return `${rest ? '...' : ''}${label}${optional ? '?' : ''}: ${typed}${refusal === undefined ? '' : ` & ${refusal}`}${initializer === undefined ? '' : ` = ${initializer}`}`;
+	return `${typed}${refusal === undefined ? '' : ` & ${refusal}`}`;
+}
+
+function parameterText(parameter: Parameter): string {
+	const { label, optional, rest, initializer } = parameter;
+	return `${rest ? '...' : ''}${label}${optional ? '?' : ''}: ${parameterTypeText(parameter)}${initializer === undefined ? '' : ` = ${initializer}`}`;
 }
 
 export function parameterListText(parameters: readonly Parameter[]): string {

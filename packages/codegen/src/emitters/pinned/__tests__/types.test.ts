@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypeExpression } from '../../inputs/type-expression.ts';
-import type { InterfaceItem, TypesEmitInput } from '../../inputs/types.ts';
+import type { FunctionItem, InterfaceItem, TypesEmitInput } from '../../inputs/types.ts';
 import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType, keyofType, typeofType, indexedObjectType } from '../../type-expression.ts';
 import { callValue, dottedValue, nameValue, objectValue, stringValue, verbatimValue, numberValue } from '../../value-expression.ts';
 import { TypesLines, printItem } from '../../type-items.ts';
@@ -58,6 +58,34 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 
 	it('writes nothing for an input with no items', async () => {
 		expect(await written('src/types.ts', { items: [] })).toBe('');
+	});
+
+	it('writes a function as its overload signatures and then its implementation, as the text printer does', async () => {
+		const returnType = typeIdentifier('X');
+		const item: FunctionItem = {
+			kind: 'function',
+			name: 'fromX',
+			writer: 'test',
+			overloads: [
+				{
+					typeParameters: [
+						{ name: 'I', const: true, constraint: verbatimType('T.A.Loose | undefined') },
+						{ name: 'O', const: true, constraint: unionType([typeIdentifier('P'), predefinedType('undefined')]), default: predefinedType('undefined') }
+					],
+					parameters: [{ name: 'input', type: genericType('R', typeIdentifier('I')) }, { name: 'options', optional: true, type: typeIdentifier('O') }],
+					returnType
+				},
+				{ parameters: [{ name: 'input', optional: true, type: predefinedType('undefined') }], returnType }
+			],
+			implementation: { parameters: [{ name: 'args', rest: true, type: arrayType(predefinedType('unknown')) }], returnType },
+			body: ['  // first', '  return args[0] as X;']
+		};
+		const expected =
+			'export function fromX<const I extends T.A.Loose | undefined, const O extends P | undefined = undefined>(input: R<I>, options?: O): X;\n' +
+			'export function fromX(input?: undefined): X;\n' +
+			'export function fromX(...args: unknown[]): X {\n  // first\n  return args[0] as X;\n}';
+		expect(printItem(item)).toBe(expected);
+		expect(await written('src/types.ts', { items: [item] })).toBe(await written('src/types.ts', { items: [{ kind: 'text', site: 'test', text: expected }] }));
 	});
 
 	it('writes aliases, with each type expression kind, an exported namespace and a string enum', async () => {

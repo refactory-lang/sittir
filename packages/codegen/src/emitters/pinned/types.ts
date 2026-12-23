@@ -1,4 +1,4 @@
-import type { BuilderNamespaceItem, EnumItem, ConstantItem, ExportFromItem, ExportStarItem, ExportTypesItem, ImportItem, ImportSpecifierInput, InterfaceItem, NamespaceImportItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesEmitInput, TypesItem } from '../inputs/types.ts';
+import type { BuilderNamespaceItem, EnumItem, ConstantItem, ExportFromItem, ExportStarItem, ExportTypesItem, FunctionItem, ImportItem, ImportSpecifierInput, InterfaceItem, NamespaceImportItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, SignatureInput, SignatureParameter, TypeAliasItem, TypeParameter, TypesEmitInput, TypesItem } from '../inputs/types.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import { codeKit, pinnedGapsOf, stringOf, type B } from './code.ts';
@@ -8,6 +8,7 @@ import { genericType, keyofType, literalType, lookupType, objectType, typeIdenti
 import { signatureOf, typeNodeOf, type OperandPosition, type VerbatimTypes } from './type-expression.ts';
 import { valueNodeOf } from './value-expression.ts';
 import { verbatimValueTexts } from '../value-expression.ts';
+import { signatureTypes } from '../type-references.ts';
 import { ANY_BUILDERS_TYPE, BUILDERS_ACCESS, BUILDERS_PARAM, BUILDERS_TYPE } from '../overlays/module.ts';
 
 type Statements = NonNullable<Parameters<B['program']>[0]>['statements'];
@@ -27,6 +28,8 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 				return item.decls.map((decl) => decl.type);
 			case 'constant':
 				return [item.type];
+			case 'function':
+				return [...item.overloads, item.implementation].flatMap(signatureTypes);
 			default:
 				return [];
 		}
@@ -64,7 +67,14 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	};
 	const exportedWhen = <N>(exported: boolean, declaration: N) => (exported ? t.exportStatementDefaultDeclaration({ content: declaration as never }) : declaration);
 	const typeParametersOf = (parameters: readonly TypeParameter[]) => {
-		const [first, ...rest] = parameters.map((parameter) => t.typeParameter({ name: parameter.name, ...(parameter.constraint === undefined ? {} : { constraint: t.constraint(typeNodeOf(t, parameter.constraint, verbatim) as never) }) }));
+		const [first, ...rest] = parameters.map((parameter) =>
+			t.typeParameter({
+				name: parameter.name,
+				...(parameter.const === true ? { const: true as const } : {}),
+				...(parameter.constraint === undefined ? {} : { constraint: t.constraint(typeNodeOf(t, parameter.constraint, verbatim) as never) }),
+				...(parameter.default === undefined ? {} : { default: t.defaultType(typeNodeOf(t, parameter.default, verbatim) as never) })
+			})
+		);
 		return t.typeParameters(first!, ...rest);
 	};
 	const alias = (item: TypeAliasItem) =>
@@ -167,8 +177,31 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 			})
 		});
 	};
+	const parameterOf = (parameter: SignatureParameter) => {
+		const type = t.typeAnnotation(typeNodeOf(t, parameter.type, verbatim) as never);
+		const name = parameter.rest === true ? t.restPattern(id(parameter.name)) : parameter.name;
+		return parameter.optional === true ? t.optionalParameter({ name, type }) : t.requiredParameter({ name, type });
+	};
+	const signatureSlots = (name: string, signature: SignatureInput) => {
+		const [first, ...rest] = signature.parameters.map(parameterOf);
+		return {
+			name,
+			...(signature.typeParameters === undefined || signature.typeParameters.length === 0 ? {} : { typeParameters: typeParametersOf(signature.typeParameters) }),
+			parameters: first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first as never, ...(rest as never[]))),
+			returnType: t.typeAnnotation(typeNodeOf(t, signature.returnType, verbatim) as never)
+		};
+	};
+	const functionOf = (item: FunctionItem, preface: readonly ReturnType<B['comment']['line']>[]) => {
+		const overloads = item.overloads.map((signature) => t.exportStatementDefaultDeclaration({ content: t.functionSignature({ ...signatureSlots(item.name, signature), terminator: ';' }) as never }));
+		const [declared] = read(`function _() {\n${item.body.join('\n')}\n}`) as readonly { body(): unknown }[];
+		const implementation = t.exportStatementDefaultDeclaration({ content: t.functionDeclaration({ ...signatureSlots(item.name, item.implementation), body: declared!.body() as never }) });
+		const [first, ...rest] = [...overloads, implementation];
+		return [leading(first as never, item.comment, undefined, preface), ...rest];
+	};
 	const statementsOf = (item: TypesItem, preface: readonly ReturnType<B['comment']['line']>[]): readonly unknown[] => {
 		switch (item.kind) {
+			case 'function':
+				return functionOf(item, preface);
 			case 'import':
 				return importOf(item, preface);
 			case 'namespaceImport':

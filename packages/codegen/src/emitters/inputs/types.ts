@@ -31,6 +31,31 @@ export interface ExportStarItem {
 export interface TypeParameter {
 	readonly name: string;
 	readonly constraint?: TypeExpression;
+	readonly const?: boolean;
+	readonly default?: TypeExpression;
+}
+
+export interface SignatureParameter {
+	readonly name: string;
+	readonly type: TypeExpression;
+	readonly optional?: boolean;
+	readonly rest?: boolean;
+}
+
+export interface SignatureInput {
+	readonly typeParameters?: readonly TypeParameter[];
+	readonly parameters: readonly SignatureParameter[];
+	readonly returnType: TypeExpression;
+}
+
+export interface FunctionItem {
+	readonly kind: 'function';
+	readonly name: string;
+	readonly writer: string;
+	readonly overloads: readonly SignatureInput[];
+	readonly implementation: SignatureInput;
+	readonly body: readonly string[];
+	readonly comment?: readonly string[];
 }
 
 export interface TypeAliasItem {
@@ -142,7 +167,7 @@ export interface TextBlockItem {
 	readonly text: string;
 }
 
-export type TypesItem = ModuleImport | TextBlockItem | TypeAliasItem | InterfaceItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem | BuilderNamespaceItem | ConstantItem;
+export type TypesItem = ModuleImport | TextBlockItem | TypeAliasItem | InterfaceItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem | BuilderNamespaceItem | ConstantItem | FunctionItem;
 
 export interface TypesEmitInput {
 	readonly items: readonly TypesItem[];

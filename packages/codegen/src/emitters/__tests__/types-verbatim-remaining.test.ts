@@ -4,6 +4,7 @@ import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { InterfaceItem, NamespaceMember, TypesEmitInput, TypesItem } from '../inputs/types.ts';
+import { signatureTypes } from '../type-references.ts';
 import { builderNamespaceFiles } from '../overlays/builder-namespace.ts';
 import { collectPolymorphWires } from '../../compiler/model/polymorphs.ts';
 import { verbatimValueTexts } from '../value-expression.ts';
@@ -95,7 +96,7 @@ function verbatimSites(items: readonly (TypesItem | NamespaceMember)[], depth = 
 	});
 }
 
-const ITEM_KINDS: ReadonlySet<string> = new Set(['import', 'namespaceImport', 'exportStar', 'typeAlias', 'interface', 'enum', 'namespace', 'lookupTable', 'kindNameReader', 'builderNamespace', 'exportTypes', 'exportFrom', 'constant', 'text']);
+const ITEM_KINDS: ReadonlySet<string> = new Set(['import', 'namespaceImport', 'exportStar', 'typeAlias', 'interface', 'enum', 'namespace', 'lookupTable', 'kindNameReader', 'builderNamespace', 'exportTypes', 'exportFrom', 'constant', 'text', 'function']);
 
 describe('the types module input', async () => {
 	const grammars = ['rust', 'typescript'];
@@ -219,6 +220,12 @@ function coerceTextSites(input: TypesEmitInput): string[] {
 	});
 }
 
+function coercerLeaves(input: TypesEmitInput): [writer: string, leaves: number][] {
+	return input.items.flatMap((item): [string, number][] => (item.kind === 'function' ? [[item.writer, [...item.overloads, item.implementation].flatMap(signatureTypes).flatMap(verbatimTypeTexts).length]] : []));
+}
+
+const COERCER_VERBATIM_LEAVES = { branch: 2003, keyword: 0, 'leaf text': 105, 'rest param': 328 };
+
 describe('the coercer module input', async () => {
 	const inputs = await Promise.all(
 		['rust', 'typescript'].map(async (grammar) => {
@@ -237,5 +244,11 @@ describe('the coercer module input', async () => {
 			found.forEach((site) => all.add(site));
 		}
 		expect([...all].sort()).toEqual([...COERCE_TEXT_SITES].sort());
+	});
+
+	it('holds each coercer signature as an item, with the type texts each helper still writes only falling', () => {
+		const leaves: Record<string, number> = {};
+		for (const [writer, count] of inputs.flatMap(coercerLeaves)) leaves[writer] = (leaves[writer] ?? 0) + count;
+		expect(leaves).toEqual(COERCER_VERBATIM_LEAVES);
 	});
 }, FULL_PIPELINE_TIMEOUT);
