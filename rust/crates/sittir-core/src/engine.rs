@@ -2368,7 +2368,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
                 self.apart.extend(routed.children.iter().map(|child| (child.index, None)));
                 for (item, kind) in crate::list_slots::list_items(&routed, tree.source().as_bytes()) {
                     let mut at = item;
-                    while let Some(inner) = self.edge_item(at, TriviaSide::Trailing) {
+                    for inner in self.edge_items(item, TriviaSide::Trailing) {
                         self.apart.entry(at).or_insert(None);
                         at = inner;
                     }
@@ -2430,24 +2430,17 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
 
     /// What `SideLookup::leading_start` answers: the first byte of the source
     /// extras and `ERROR`s seated on the leading side of the node at `index`
-    /// and of each edge item it passes that side to (`edge_item`), as its
+    /// and of each edge item it passes that side to (`edge_items`), as its
     /// render frames them (`frame_levels`), the sides' layout left
     /// unmeasured; none on a side a write gave it, whose entries a snapshot
     /// does not measure.
     fn leading_start(&mut self, index: NodeIndex) -> Option<u32> {
-        let (mut at, mut first): (Option<NodeIndex>, Option<u32>) = (Some(index), None);
-        while let Some(node) = at {
-            let own = self.seated(node, TriviaSide::Leading, false).iter().filter_map(|entry| match entry {
-                SideEntry::Source { span, .. } => Some(span.start),
-                SideEntry::Layout(_) | SideEntry::Written(_) => None,
-            }).min();
-            first = match (first, own) {
-                (Some(first), Some(own)) => Some(first.min(own)),
-                (first, own) => first.or(own),
-            };
-            at = self.edge_item(node, TriviaSide::Leading);
-        }
-        first
+        let passed = self.edge_items(index, TriviaSide::Leading);
+        let starts = |entry: SideEntry<G::Trivia>| match entry {
+            SideEntry::Source { span, .. } => Some(span.start),
+            SideEntry::Layout(_) | SideEntry::Written(_) => None,
+        };
+        std::iter::once(index).chain(passed).flat_map(|node| self.seated(node, TriviaSide::Leading, false)).filter_map(starts).min()
     }
 
     /// The first and last child of the node at `index`, extras and `ERROR`s
@@ -2470,7 +2463,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// `entries` gives each node's, outermost first, each frame's leading,
     /// trailing and inner sides: the node's own, then a frame for each item
     /// a list at its start or its end passes the extras and `ERROR`s of that
-    /// edge to (`trivia_table::edge_item`), holding that one side, as the item
+    /// edge to (`edge_items`), holding that one side, as the item
     /// frames itself where the list is read as a node. The coordinate's bytes
     /// hold each item's. A node no entry can be within reads no side
     /// (`Backing::entry_starts`, through the call's cursor): its one frame
@@ -2484,14 +2477,20 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         }
         let mut levels = vec![[entries(self, index, TriviaSide::Leading), entries(self, index, TriviaSide::Trailing), entries(self, index, TriviaSide::Inner)]];
         for side in [TriviaSide::Leading, TriviaSide::Trailing] {
-            let mut item = self.edge_item(index, side);
-            while let Some(at) = item {
-                let held = entries(self, at, side);
+            for item in self.edge_items(index, side) {
+                let held = entries(self, item, side);
                 levels.push(if side == TriviaSide::Leading { [held, Vec::new(), Vec::new()] } else { [Vec::new(), held, Vec::new()] });
-                item = self.edge_item(at, side);
             }
         }
         levels
+    }
+
+    /// Each item the extras and `ERROR`s at the node at `index`'s edge on
+    /// `side` pass to, outermost first: a list's there (`edge_item`), then,
+    /// where that item is a list or a wrapper, its own.
+    fn edge_items(&mut self, index: NodeIndex, side: TriviaSide) -> Vec<NodeIndex> {
+        let first = self.edge_item(index, side);
+        std::iter::successors(first, |&item| self.edge_item(item, side)).collect()
     }
 
     /// The item of a list at the node at `index`'s edge on `side` that the
@@ -2566,6 +2565,9 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         let mut holes = Vec::new();
         for (index, unit, side, offset) in replaced {
             if let Some(unit) = unit {
+                if framed.iter().any(|&(item, edge)| edge == side && self.tree.node_names().and_then(|names| names.name(item)) == Some(unit)) {
+                    continue;
+                }
                 if index == holder.index || self.tree.under(&mut self.nodes, holder.index, index) {
                     holes.extend(self.unit_hole(holder, index, unit, side, offset).map(|hole| (index, hole)));
                 }
@@ -2610,15 +2612,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// start passes that edge's entries to, and the trailing side of each at
     /// its end.
     fn framed_items(&mut self, index: NodeIndex) -> Vec<(NodeIndex, TriviaSide)> {
-        let mut framed = Vec::new();
-        for side in [TriviaSide::Leading, TriviaSide::Trailing] {
-            let mut item = self.edge_item(index, side);
-            while let Some(at) = item {
-                framed.push((at, side));
-                item = self.edge_item(at, side);
-            }
-        }
-        framed
+        [TriviaSide::Leading, TriviaSide::Trailing].into_iter().flat_map(|side| self.edge_items(index, side).into_iter().map(move |item| (item, side))).collect()
     }
 
     /// The node at `index` as an entry that renders it through its template:

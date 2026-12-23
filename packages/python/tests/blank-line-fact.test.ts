@@ -30,6 +30,14 @@ describe.each(['object', 'arena'] as const)('a rebuilt list writes the blank lin
 		expect(root.$with.statements(...order.map((at) => statements[at]!)).$render()).toBe(expected);
 	});
 
+	it.each(['x = 1 \\\n\ny = 2\n', 'x = 1 \\\r\n\r\ny = 2\r\n'])('a blank line under a line continuation is kept, so %j stays two statements', async (source) => {
+		using engine = await createEngine(python, { nodeStorage });
+		const root = engine.parse(source);
+		const again = engine.parse(root.$with.statements(...root.statements()).$render());
+		expect(again.$errors).toEqual([]);
+		expect(again.statements()).toHaveLength(2);
+	});
+
 	it('an item the source set apart, rendered alone, opens with no blank line', async () => {
 		using engine = await createEngine(python, { nodeStorage });
 		expect(engine.parse('a = 1\n\nb = 2\n').statements()[1]!.$render()).toBe('b = 2');
