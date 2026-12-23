@@ -4,12 +4,14 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { run, type EmitFactorySourceOptions } from '../../src/emit/factory-source.ts';
+import { disposeNativeEngines } from '../../src/validate/common.ts';
 
 const ROOT = resolve(import.meta.dirname, '../../../..');
 const CLI = join(ROOT, 'packages/cli/src/cli.ts');
 const SNIPPET = 'fn main() {}\n';
 const scratch = mkdtempSync(join(tmpdir(), 'factory-source-routes-'));
 afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+afterAll(disposeNativeEngines);
 
 let outputs = 0;
 
