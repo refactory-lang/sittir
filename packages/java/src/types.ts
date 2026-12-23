@@ -8401,17 +8401,12 @@ type _N11 =
 	| TSKindId.ParenthesizedExpression
 	| TSKindId.ClassLiteral
 	| TSKindId.ObjectCreationExpression
-	| TSKindId.UnqualifiedObjectCreationExpression
 	| TSKindId.FieldAccess
 	| TSKindId.TemplateExpression
 	| TSKindId.ArrayAccess
 	| TSKindId.MethodInvocation
 	| TSKindId.MethodReference
 	| TSKindId.SwitchExpression
-	| TSKindId.ScopedTypeIdentifier
-	| TSKindId.GenericType
-	| TSKindId.ArrayType
-	| TSKindId.ObjectCreationExpressionArm
 	| TSKindId.QualifiedThis
 	| TSKindId.StringLiteralLine
 	| TSKindId.StringLiteralTextBlock
@@ -8450,17 +8445,12 @@ type _N12 =
 	| TSKindId.ParenthesizedExpression
 	| TSKindId.ClassLiteral
 	| TSKindId.ObjectCreationExpression
-	| TSKindId.UnqualifiedObjectCreationExpression
 	| TSKindId.FieldAccess
 	| TSKindId.TemplateExpression
 	| TSKindId.ArrayAccess
 	| TSKindId.MethodInvocation
 	| TSKindId.MethodReference
 	| TSKindId.SwitchExpression
-	| TSKindId.ScopedTypeIdentifier
-	| TSKindId.GenericType
-	| TSKindId.ArrayType
-	| TSKindId.ObjectCreationExpressionArm
 	| TSKindId.QualifiedThis
 	| TSKindId.StringLiteralLine
 	| TSKindId.StringLiteralTextBlock

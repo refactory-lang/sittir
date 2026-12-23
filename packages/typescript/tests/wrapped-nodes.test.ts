@@ -16,4 +16,11 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		expect(signature.parameters()).toMatchObject({ $type: kinds.FormalParametersElements });
 		expect(String(signature)).toBe('function f(x: T);');
 	});
+
+	it('takes no node that only a kind deeper down could hold in several ways', () => {
+		const negated = build.unaryExpression({ operator: '-', argument: 'a' });
+		// @ts-expect-error `-a` is no assignment target
+		void (() => build.assignmentExpression({ left: negated, right: 'b' }));
+		expect(String(build.assignmentExpression({ left: build.identifier('a'), right: 'b' }))).toBe('a = b');
+	});
 });

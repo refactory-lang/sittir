@@ -1232,6 +1232,10 @@ What `ItemOf` gives a list's items when the list's declared type is not a list: 
 
 The one-array form of a list's items. `Readonly<A>` admits a list read back, which is readonly, as well as a fresh array. The absent `$type` closes it to nodes, so a list node passed alone stays that node, as `restItems` reads it at run time. Every list builder, strict and loose, and every list setter has this form beside its rest form, each with and without the leading options. The array is typed by the same items type as the rest (`NonEmptyArgs<E>` or `E[]`), so a never-empty list refuses `[]` and an array of unknown length.
 
+### `packages/types/src/node-surface.ts::NoNode`
+
+The part of `ListItems` that closes an array to nodes. It is a type of its own so that `WidenElements` can take a marked array apart: TypeScript infers the array from `infer Items & NoNode` only when both sides name the same type. A mapped type over the marked array itself would map its methods too, and lose the item count.
+
 ### `packages/types/src/node-surface.ts::RestItems`
 
 The items type of a repeated slot's own setter: a `NonEmptyArray` rest becomes `NonEmptyArgs`, so the setter takes an item appended or prepended to a spread read, and any other rest stays as it is. `ValueSetter` takes these items spread (`AdmitsEach`) or as one array (`AdmitsOne` over `ListItems`).
@@ -3937,6 +3941,10 @@ The kinds a slot holds only in a narrower form than the kind's own. They are the
 ### `packages/types/src/index.ts::ExceptBagsAndArrays`
 
 The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: `_resolveOne` reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
+
+### `packages/types/src/index.ts::BareNodesAt`
+
+The generated types carry the ids per slot (`__bareNodes__`), because the type system can't count which of a slot's kinds take a node. The loose value of a slot keeps only the nodes and tagged configs with these ids among what its kinds take bare, and among the items of its arrays. A lone kind among the slot's kinds is not filtered: it takes what its own slot takes, and that slot has its own ids.
 
 ### `packages/types/src/index.ts::BareArray`
 

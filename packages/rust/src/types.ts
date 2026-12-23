@@ -13677,7 +13677,6 @@ type _N0 =
 	| TSKindId.LoopExpression
 	| TSKindId.ForExpression
 	| TSKindId.ConstBlock
-	| TSKindId.Label
 	| TSKindId.BreakExpression
 	| TSKindId.ContinueExpression
 	| TSKindId.IndexExpression
@@ -13690,9 +13689,6 @@ type _N0 =
 	| TSKindId.Block
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
-	| TSKindId.AttributedElement
-	| TSKindId.ArrayExpressionListElements
-	| TSKindId.TupleExpressionElements
 	| TSKindId.ClosureExpressionBlock
 	| TSKindId.ClosureExpressionExpr
 	| TSKindId.ReferenceExpressionRawConst
@@ -13734,7 +13730,6 @@ type _N1 =
 	| TSKindId.ParenthesizedExpression
 	| TSKindId.TupleExpression
 	| TSKindId.StructExpression
-	| TSKindId.Label
 	| TSKindId.BreakExpression
 	| TSKindId.ContinueExpression
 	| TSKindId.IndexExpression
@@ -13742,9 +13737,6 @@ type _N1 =
 	| TSKindId.FieldExpression
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
-	| TSKindId.AttributedElement
-	| TSKindId.ArrayExpressionListElements
-	| TSKindId.TupleExpressionElements
 	| TSKindId.ClosureExpressionBlock
 	| TSKindId.ClosureExpressionExpr
 	| TSKindId.ReferenceExpressionRawConst
@@ -13786,11 +13778,7 @@ type _N4 =
 	| TSKindId.QualifiedIdentifier
 	| TSKindId.FieldDeclarationListElements
 	| TSKindId.OrderedFieldDeclarationListElements
-	| TSKindId.DynamicTypeElements
-	| TSKindId.AbstractTypeElements
-	| TSKindId.BoundedTypeElements
 	| TSKindId.ParenthesizedType
-	| TSKindId.TupleTypeElements
 	| TSKindId.SliceType
 	| TSKindId.FunctionTypeTraitForm
 	| TSKindId.FunctionTypeFnForm
@@ -13811,11 +13799,7 @@ type _N5 =
 	| TSKindId.AbstractType
 	| TSKindId.DynamicType
 	| TSKindId.QualifiedIdentifier
-	| TSKindId.DynamicTypeElements
-	| TSKindId.AbstractTypeElements
-	| TSKindId.BoundedTypeElements
 	| TSKindId.ParenthesizedType
-	| TSKindId.TupleTypeElements
 	| TSKindId.SliceType
 	| TSKindId.FunctionTypeTraitForm
 	| TSKindId.FunctionTypeFnForm
@@ -13831,12 +13815,8 @@ type _N7 =
 	| TSKindId.AbstractType
 	| TSKindId.DynamicType
 	| TSKindId.UseBoundsElements
-	| TSKindId.DynamicTypeElements
-	| TSKindId.AbstractTypeElements
 	| TSKindId.ParenthesizedType
-	| TSKindId.TupleTypeElements
 	| TSKindId.SliceType
-	| TSKindId.FunctionTypeFnForm
 	| TSKindId.PointerTypeConst
 	| TSKindId.PointerTypeMut
 	| TSKindId.MacroType;
@@ -13874,7 +13854,6 @@ type _N8 =
 	| TSKindId.LoopExpression
 	| TSKindId.ForExpression
 	| TSKindId.ConstBlock
-	| TSKindId.Label
 	| TSKindId.BreakExpression
 	| TSKindId.ContinueExpression
 	| TSKindId.IndexExpression
@@ -13887,9 +13866,6 @@ type _N8 =
 	| TSKindId.Block
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
-	| TSKindId.AttributedElement
-	| TSKindId.ArrayExpressionListElements
-	| TSKindId.TupleExpressionElements
 	| TSKindId.ClosureExpressionBlock
 	| TSKindId.ClosureExpressionExpr
 	| TSKindId.ReferenceExpressionRawConst
@@ -13916,7 +13892,6 @@ type _N9 =
 	| TSKindId.CharLiteralEscapedHex
 	| TSKindId.FloatLiteral
 	| TSKindId.QualifiedIdentifier
-	| TSKindId.Block
 	| TSKindId.GenericPattern
 	| TSKindId.TuplePattern
 	| TSKindId.SlicePattern
@@ -13929,15 +13904,12 @@ type _N9 =
 	| TSKindId.NegativeLiteral
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
-	| TSKindId.Patterns
-	| TSKindId.OrPatternElements
 	| TSKindId.RangePatternUpperBounded
 	| TSKindId.RangePatternBounded
 	| TSKindId.RangePatternLowerBounded
 	| TSKindId.ParenthesizedPattern
 	| TSKindId.OrPatternList
 	| TSKindId.OrPatternPrefix
-	| TSKindId.TuplePatternElements
 	| TSKindId.ConstPattern
 	| TSKindId.MacroPattern;
 type _N10 = TSKindId.Identifier | TSKindId.QualifiedIdentifier;

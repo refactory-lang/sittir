@@ -16,4 +16,19 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		expect(loop.alternative()).toMatchObject({ $type: kinds.SuiteInline });
 		expect(String(loop)).toBe(`while x:\n    return z\n${String(build.elseClause(assertion))}`);
 	});
+
+	it("takes the statements of a line through the body's own builder", () => {
+		const line = engine.parse('a; b\n').statements()[0];
+		if (line === undefined || !python.is.simpleStatements(line)) throw new Error('the line did not parse as simple statements');
+		// @ts-expect-error a body holds a line, and is not one
+		void (() => build.whileStatement({ condition: 'x', body: line }));
+		expect(String(build.whileStatement({ condition: 'x', body: build.suiteInline(line) }))).toBe('while x: a; b\n');
+	});
+
+	it('takes no list in place of an array of its items', () => {
+		const pair = build.expressionList('a', 'b');
+		// @ts-expect-error an expression list is no argument, and no array of arguments
+		void (() => build.call({ callee: 'f', arguments: pair }));
+		expect(String(build.call({ callee: 'f', arguments: pair.elements() }))).toBe('f(a, b)');
+	});
 });

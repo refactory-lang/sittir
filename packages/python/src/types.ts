@@ -5043,7 +5043,7 @@ export interface ListComprehension {
 	};
 	readonly __bareNodes__?: {
 		readonly body: never;
-		readonly clauses: _N16;
+		readonly clauses: _N15;
 	};
 	readonly __refusedWords__?: {
 		readonly body: _W0;
@@ -5078,7 +5078,7 @@ export interface DictionaryComprehension {
 	};
 	readonly __bareNodes__?: {
 		readonly body: _N15;
-		readonly clauses: _N16;
+		readonly clauses: _N15;
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.Pair | T.DictionarySplat>;
@@ -5114,7 +5114,7 @@ export interface SetComprehension {
 	};
 	readonly __bareNodes__?: {
 		readonly body: never;
-		readonly clauses: _N16;
+		readonly clauses: _N15;
 	};
 	readonly __refusedWords__?: {
 		readonly body: _W0;
@@ -5153,7 +5153,7 @@ export interface GeneratorExpression {
 	};
 	readonly __bareNodes__?: {
 		readonly body: never;
-		readonly clauses: _N16;
+		readonly clauses: _N15;
 	};
 	readonly __refusedWords__?: {
 		readonly body: _W0;
@@ -5634,7 +5634,7 @@ export interface ListPatternCasePatterns {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N17;
+		readonly item: _N16;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.CasePattern | T.SplatPatternList>, false, true>;
@@ -5864,7 +5864,7 @@ export interface CaseTuplePatternElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N17;
+		readonly item: _N16;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.CasePattern | T.SplatPatternList>, false, true>;
@@ -6041,7 +6041,7 @@ export interface ComprehensionClauses {
 		readonly _content: 'contents';
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N16;
+		readonly content: _N15;
 	};
 	readonly __slotHints__?: {
 		readonly contents: SlotHint<NonEmptyArray<T.ForInClause | T.IfClause>, false, true>;
@@ -6927,7 +6927,7 @@ export interface CaseListPattern {
 		readonly elements?: NonEmptyArray<CasePattern | SplatPatternList> | ListPatternCasePatterns;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N17;
+		readonly elements: _N16;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -6963,7 +6963,7 @@ export interface CaseTuplePattern {
 		readonly elements?: NonEmptyArray<CasePattern | SplatPatternList> | CaseTuplePatternElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N17;
+		readonly elements: _N16;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -7367,7 +7367,7 @@ export interface BareTuplePattern {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N18;
+		readonly elements: _N17;
 	};
 	readonly __refusedWords__?: {
 		readonly elements: _W0;
@@ -7652,71 +7652,22 @@ type _W0 =
 	| 'or'
 	| 'yield';
 type _N0 =
-	| TSKindId.Identifier
-	| TSKindId.IntegerHexLong
-	| TSKindId.IntegerHexPlain
-	| TSKindId.IntegerOctalLong
-	| TSKindId.IntegerOctalPlain
-	| TSKindId.IntegerBinaryLong
-	| TSKindId.IntegerBinaryPlain
-	| TSKindId.IntegerLegacyOctalLong
-	| TSKindId.IntegerLegacyOctalPlain
-	| TSKindId.IntegerDecimalLong
-	| TSKindId.IntegerDecimalImaginary
-	| TSKindId.IntegerDecimalPlain
-	| TSKindId.FloatPoint
-	| TSKindId.FloatLeadingPoint
-	| TSKindId.FloatScientific
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
 	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.PrintStatement
 	| TSKindId.AssertStatement
 	| TSKindId.ExpressionStatement
-	| TSKindId.NamedExpression
 	| TSKindId.ReturnStatement
 	| TSKindId.DeleteStatement
 	| TSKindId.RaiseStatement
-	| TSKindId.ListSplat
-	| TSKindId.DictionarySplat
 	| TSKindId.GlobalStatement
 	| TSKindId.NonlocalStatement
 	| TSKindId.ExecStatement
 	| TSKindId.TypeAliasStatement
-	| TSKindId.ParenthesizedListSplat
-	| TSKindId.ExpressionList
-	| TSKindId.DottedName
-	| TSKindId.NotOperator
-	| TSKindId.BooleanOperator
-	| TSKindId.BinaryOperator
-	| TSKindId.UnaryOperator
-	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
 	| TSKindId.AugmentedAssignment
-	| TSKindId.Yield
-	| TSKindId.Attribute
-	| TSKindId.Subscript
-	| TSKindId.Call
-	| TSKindId.List
-	| TSKindId.Set
-	| TSKindId.Tuple
-	| TSKindId.Dictionary
-	| TSKindId.Pair
-	| TSKindId.ListComprehension
-	| TSKindId.DictionaryComprehension
-	| TSKindId.SetComprehension
-	| TSKindId.GeneratorExpression
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.CollectionElements
-	| TSKindId.ConditionalExpression
-	| TSKindId.ConcatenatedString
-	| TSKindId.String
-	| TSKindId.Await
 	| TSKindId.SimpleStatementsElements
-	| TSKindId.DictionaryElements
-	| TSKindId.TupleElements
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
@@ -7726,11 +7677,9 @@ type _N0 =
 	| TSKindId.AssignmentTyped
 	| TSKindId.ExpressionStatementTuple
 	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.YieldFromClause
 	| TSKindId.Names;
 type _N1 =
 	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.AugmentedAssignment
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
@@ -7759,17 +7708,12 @@ type _N2 =
 	| TSKindId.FloatLeadingPoint
 	| TSKindId.FloatScientific
 	| TSKindId.NamedExpression
-	| TSKindId.ListSplat
-	| TSKindId.DictionarySplat
-	| TSKindId.ParenthesizedListSplat
-	| TSKindId.ExpressionList
 	| TSKindId.NotOperator
 	| TSKindId.BooleanOperator
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
 	| TSKindId.LambdaExpression
-	| TSKindId.Yield
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -7777,88 +7721,34 @@ type _N2 =
 	| TSKindId.Set
 	| TSKindId.Tuple
 	| TSKindId.Dictionary
-	| TSKindId.Pair
 	| TSKindId.ListComprehension
 	| TSKindId.DictionaryComprehension
 	| TSKindId.SetComprehension
 	| TSKindId.GeneratorExpression
 	| TSKindId.ParenthesizedExpression
-	| TSKindId.CollectionElements
 	| TSKindId.ConditionalExpression
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
 	| TSKindId.Await
-	| TSKindId.DictionaryElements
-	| TSKindId.TupleElements
-	| TSKindId.PrintArguments
-	| TSKindId.YieldFromClause;
+	| TSKindId.PrintArguments;
 type _N3 =
-	| TSKindId.Identifier
-	| TSKindId.IntegerHexLong
-	| TSKindId.IntegerHexPlain
-	| TSKindId.IntegerOctalLong
-	| TSKindId.IntegerOctalPlain
-	| TSKindId.IntegerBinaryLong
-	| TSKindId.IntegerBinaryPlain
-	| TSKindId.IntegerLegacyOctalLong
-	| TSKindId.IntegerLegacyOctalPlain
-	| TSKindId.IntegerDecimalLong
-	| TSKindId.IntegerDecimalImaginary
-	| TSKindId.IntegerDecimalPlain
-	| TSKindId.FloatPoint
-	| TSKindId.FloatLeadingPoint
-	| TSKindId.FloatScientific
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
 	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.PrintStatement
 	| TSKindId.AssertStatement
 	| TSKindId.ExpressionStatement
-	| TSKindId.NamedExpression
 	| TSKindId.ReturnStatement
 	| TSKindId.DeleteStatement
 	| TSKindId.RaiseStatement
-	| TSKindId.ListSplat
-	| TSKindId.DictionarySplat
 	| TSKindId.GlobalStatement
 	| TSKindId.NonlocalStatement
 	| TSKindId.ExecStatement
 	| TSKindId.TypeAliasStatement
-	| TSKindId.ParenthesizedListSplat
 	| TSKindId.Block
-	| TSKindId.ExpressionList
-	| TSKindId.DottedName
-	| TSKindId.NotOperator
-	| TSKindId.BooleanOperator
-	| TSKindId.BinaryOperator
-	| TSKindId.UnaryOperator
-	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
 	| TSKindId.AugmentedAssignment
-	| TSKindId.Yield
-	| TSKindId.Attribute
-	| TSKindId.Subscript
-	| TSKindId.Call
-	| TSKindId.List
-	| TSKindId.Set
-	| TSKindId.Tuple
-	| TSKindId.Dictionary
-	| TSKindId.Pair
-	| TSKindId.ListComprehension
-	| TSKindId.DictionaryComprehension
-	| TSKindId.SetComprehension
-	| TSKindId.GeneratorExpression
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.CollectionElements
-	| TSKindId.ConditionalExpression
-	| TSKindId.ConcatenatedString
-	| TSKindId.String
-	| TSKindId.Await
 	| TSKindId.SimpleStatementsElements
-	| TSKindId.DictionaryElements
-	| TSKindId.TupleElements
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
@@ -7868,75 +7758,25 @@ type _N3 =
 	| TSKindId.AssignmentTyped
 	| TSKindId.ExpressionStatementTuple
 	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.YieldFromClause
 	| TSKindId.Names;
 type _N4 =
-	| TSKindId.Identifier
-	| TSKindId.IntegerHexLong
-	| TSKindId.IntegerHexPlain
-	| TSKindId.IntegerOctalLong
-	| TSKindId.IntegerOctalPlain
-	| TSKindId.IntegerBinaryLong
-	| TSKindId.IntegerBinaryPlain
-	| TSKindId.IntegerLegacyOctalLong
-	| TSKindId.IntegerLegacyOctalPlain
-	| TSKindId.IntegerDecimalLong
-	| TSKindId.IntegerDecimalImaginary
-	| TSKindId.IntegerDecimalPlain
-	| TSKindId.FloatPoint
-	| TSKindId.FloatLeadingPoint
-	| TSKindId.FloatScientific
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
 	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.PrintStatement
 	| TSKindId.AssertStatement
 	| TSKindId.ExpressionStatement
-	| TSKindId.NamedExpression
 	| TSKindId.ReturnStatement
 	| TSKindId.DeleteStatement
 	| TSKindId.RaiseStatement
-	| TSKindId.ListSplat
-	| TSKindId.DictionarySplat
 	| TSKindId.GlobalStatement
 	| TSKindId.NonlocalStatement
 	| TSKindId.ExecStatement
 	| TSKindId.TypeAliasStatement
-	| TSKindId.ParenthesizedListSplat
 	| TSKindId.Block
-	| TSKindId.ExpressionList
-	| TSKindId.DottedName
-	| TSKindId.NotOperator
-	| TSKindId.BooleanOperator
-	| TSKindId.BinaryOperator
-	| TSKindId.UnaryOperator
-	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
 	| TSKindId.AugmentedAssignment
-	| TSKindId.Yield
-	| TSKindId.Attribute
-	| TSKindId.Subscript
-	| TSKindId.Call
-	| TSKindId.List
-	| TSKindId.Set
-	| TSKindId.Tuple
-	| TSKindId.Dictionary
-	| TSKindId.Pair
-	| TSKindId.ListComprehension
-	| TSKindId.DictionaryComprehension
-	| TSKindId.SetComprehension
-	| TSKindId.GeneratorExpression
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.CollectionElements
-	| TSKindId.ConditionalExpression
-	| TSKindId.ConcatenatedString
-	| TSKindId.String
-	| TSKindId.Await
 	| TSKindId.SimpleStatementsElements
-	| TSKindId.DictionaryElements
-	| TSKindId.TupleElements
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
@@ -7949,15 +7789,12 @@ type _N4 =
 	| TSKindId.SuiteBlock
 	| TSKindId.SuiteEmpty
 	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.YieldFromClause
 	| TSKindId.Names;
 type _N5 =
-	| TSKindId.Patterns
 	| TSKindId.TuplePattern
 	| TSKindId.ListPattern
 	| TSKindId.Attribute
 	| TSKindId.Subscript
-	| TSKindId.TuplePatternElements
 	| TSKindId.ParenthesizedPattern;
 type _N6 =
 	| TSKindId.IntegerHexLong
@@ -7980,88 +7817,34 @@ type _N6 =
 	| TSKindId.CaseAsPattern
 	| TSKindId.UnionPattern
 	| TSKindId.DictPattern
-	| TSKindId.KeyValuePattern
 	| TSKindId.KeywordPattern
 	| TSKindId.ClassPattern
 	| TSKindId.ComplexPattern
-	| TSKindId.MapSpreadPattern
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
-	| TSKindId.ListPatternCasePatterns
-	| TSKindId.DictPatternElements
-	| TSKindId.CaseTuplePatternElements
 	| TSKindId.SimplePatternNegative
 	| TSKindId.CaseListPattern
 	| TSKindId.CaseTuplePattern
 	| TSKindId.CaseParenthesizedPattern;
 type _N7 = TSKindId.WithClauseWithItems;
-type _N8 = TSKindId.Patterns | TSKindId.ListPattern | TSKindId.TuplePatternElements | TSKindId.ParenthesizedPattern;
+type _N8 = TSKindId.ListPattern | TSKindId.TuplePatternElements | TSKindId.ParenthesizedPattern;
 type _N9 =
-	| TSKindId.Identifier
-	| TSKindId.IntegerHexLong
-	| TSKindId.IntegerHexPlain
-	| TSKindId.IntegerOctalLong
-	| TSKindId.IntegerOctalPlain
-	| TSKindId.IntegerBinaryLong
-	| TSKindId.IntegerBinaryPlain
-	| TSKindId.IntegerLegacyOctalLong
-	| TSKindId.IntegerLegacyOctalPlain
-	| TSKindId.IntegerDecimalLong
-	| TSKindId.IntegerDecimalImaginary
-	| TSKindId.IntegerDecimalPlain
-	| TSKindId.FloatPoint
-	| TSKindId.FloatLeadingPoint
-	| TSKindId.FloatScientific
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
 	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.PrintStatement
 	| TSKindId.AssertStatement
 	| TSKindId.ExpressionStatement
-	| TSKindId.NamedExpression
 	| TSKindId.ReturnStatement
 	| TSKindId.DeleteStatement
 	| TSKindId.RaiseStatement
-	| TSKindId.ListSplat
-	| TSKindId.DictionarySplat
 	| TSKindId.GlobalStatement
 	| TSKindId.NonlocalStatement
 	| TSKindId.ExecStatement
 	| TSKindId.TypeAliasStatement
-	| TSKindId.ParenthesizedListSplat
-	| TSKindId.ExpressionList
-	| TSKindId.DottedName
-	| TSKindId.NotOperator
-	| TSKindId.BooleanOperator
-	| TSKindId.BinaryOperator
-	| TSKindId.UnaryOperator
-	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
 	| TSKindId.AugmentedAssignment
-	| TSKindId.Yield
-	| TSKindId.Attribute
-	| TSKindId.Subscript
-	| TSKindId.Call
-	| TSKindId.List
-	| TSKindId.Set
-	| TSKindId.Tuple
-	| TSKindId.Dictionary
-	| TSKindId.Pair
-	| TSKindId.ListComprehension
-	| TSKindId.DictionaryComprehension
-	| TSKindId.SetComprehension
-	| TSKindId.GeneratorExpression
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.CollectionElements
-	| TSKindId.ConditionalExpression
-	| TSKindId.ConcatenatedString
-	| TSKindId.String
-	| TSKindId.Await
 	| TSKindId.SimpleStatementsElements
-	| TSKindId.DictionaryElements
-	| TSKindId.TupleElements
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
@@ -8071,11 +7854,9 @@ type _N9 =
 	| TSKindId.AssignmentTyped
 	| TSKindId.ExpressionStatementTuple
 	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.YieldFromClause
 	| TSKindId.Names
 	| TSKindId.BlockClassDeclaration;
 type _N10 =
-	| TSKindId.Identifier
 	| TSKindId.IntegerHexLong
 	| TSKindId.IntegerHexPlain
 	| TSKindId.IntegerOctalLong
@@ -8091,26 +7872,18 @@ type _N10 =
 	| TSKindId.FloatLeadingPoint
 	| TSKindId.FloatScientific
 	| TSKindId.DottedName
-	| TSKindId.CasePattern
 	| TSKindId.UnionPattern
 	| TSKindId.DictPattern
-	| TSKindId.KeyValuePattern
 	| TSKindId.ClassPattern
 	| TSKindId.ComplexPattern
-	| TSKindId.SpreadPattern
-	| TSKindId.MapSpreadPattern
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
-	| TSKindId.ListPatternCasePatterns
-	| TSKindId.DictPatternElements
-	| TSKindId.CaseTuplePatternElements
 	| TSKindId.SimplePatternNegative
 	| TSKindId.CaseListPattern
 	| TSKindId.CaseTuplePattern
 	| TSKindId.CaseParenthesizedPattern;
 type _N11 = TSKindId.Identifier | TSKindId.Attribute | TSKindId.Subscript;
 type _N12 =
-	| TSKindId.Patterns
 	| TSKindId.ListPattern
 	| TSKindId.SpreadPattern
 	| TSKindId.Attribute
@@ -8124,19 +7897,12 @@ type _N13 =
 	| TSKindId.CaseAsPattern
 	| TSKindId.UnionPattern
 	| TSKindId.DictPattern
-	| TSKindId.KeyValuePattern
 	| TSKindId.KeywordPattern
 	| TSKindId.ClassPattern
 	| TSKindId.ComplexPattern
-	| TSKindId.Patterns
 	| TSKindId.TuplePattern
 	| TSKindId.ListPattern
 	| TSKindId.SpreadPattern
-	| TSKindId.MapSpreadPattern
-	| TSKindId.ListPatternCasePatterns
-	| TSKindId.DictPatternElements
-	| TSKindId.TuplePatternElements
-	| TSKindId.CaseTuplePatternElements
 	| TSKindId.SimplePatternNegative
 	| TSKindId.CaseListPattern
 	| TSKindId.CaseTuplePattern
@@ -8162,14 +7928,12 @@ type _N14 =
 	| TSKindId.ListSplat
 	| TSKindId.DictionarySplat
 	| TSKindId.ParenthesizedListSplat
-	| TSKindId.ExpressionList
 	| TSKindId.NotOperator
 	| TSKindId.BooleanOperator
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
 	| TSKindId.LambdaExpression
-	| TSKindId.Yield
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -8178,20 +7942,15 @@ type _N14 =
 	| TSKindId.Set
 	| TSKindId.Tuple
 	| TSKindId.Dictionary
-	| TSKindId.Pair
 	| TSKindId.ListComprehension
 	| TSKindId.DictionaryComprehension
 	| TSKindId.SetComprehension
 	| TSKindId.ParenthesizedExpression
-	| TSKindId.CollectionElements
 	| TSKindId.ConditionalExpression
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
 	| TSKindId.Await
-	| TSKindId.ArgumentListElements
-	| TSKindId.DictionaryElements
-	| TSKindId.TupleElements
-	| TSKindId.YieldFromClause;
+	| TSKindId.ArgumentListElements;
 type _N15 =
 	| TSKindId.Identifier
 	| TSKindId.IntegerHexLong
@@ -8209,16 +7968,12 @@ type _N15 =
 	| TSKindId.FloatLeadingPoint
 	| TSKindId.FloatScientific
 	| TSKindId.NamedExpression
-	| TSKindId.ListSplat
-	| TSKindId.ParenthesizedListSplat
-	| TSKindId.ExpressionList
 	| TSKindId.NotOperator
 	| TSKindId.BooleanOperator
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
 	| TSKindId.LambdaExpression
-	| TSKindId.Yield
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -8231,16 +7986,11 @@ type _N15 =
 	| TSKindId.SetComprehension
 	| TSKindId.GeneratorExpression
 	| TSKindId.ParenthesizedExpression
-	| TSKindId.CollectionElements
 	| TSKindId.ConditionalExpression
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
-	| TSKindId.Await
-	| TSKindId.DictionaryElements
-	| TSKindId.TupleElements
-	| TSKindId.YieldFromClause;
+	| TSKindId.Await;
 type _N16 =
-	| TSKindId.Identifier
 	| TSKindId.IntegerHexLong
 	| TSKindId.IntegerHexPlain
 	| TSKindId.IntegerOctalLong
@@ -8255,39 +8005,22 @@ type _N16 =
 	| TSKindId.FloatPoint
 	| TSKindId.FloatLeadingPoint
 	| TSKindId.FloatScientific
-	| TSKindId.NamedExpression
-	| TSKindId.ListSplat
-	| TSKindId.DictionarySplat
-	| TSKindId.ParenthesizedListSplat
-	| TSKindId.ExpressionList
-	| TSKindId.NotOperator
-	| TSKindId.BooleanOperator
-	| TSKindId.BinaryOperator
-	| TSKindId.UnaryOperator
-	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
-	| TSKindId.Yield
+	| TSKindId.DottedName
+	| TSKindId.SimplePattern
+	| TSKindId.CaseAsPattern
+	| TSKindId.UnionPattern
+	| TSKindId.DictPattern
+	| TSKindId.KeywordPattern
+	| TSKindId.ClassPattern
+	| TSKindId.ComplexPattern
 	| TSKindId.Attribute
 	| TSKindId.Subscript
-	| TSKindId.Call
-	| TSKindId.List
-	| TSKindId.Set
-	| TSKindId.Tuple
-	| TSKindId.Dictionary
-	| TSKindId.Pair
-	| TSKindId.ListComprehension
-	| TSKindId.DictionaryComprehension
-	| TSKindId.SetComprehension
-	| TSKindId.GeneratorExpression
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.CollectionElements
-	| TSKindId.ConditionalExpression
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
-	| TSKindId.Await
-	| TSKindId.DictionaryElements
-	| TSKindId.TupleElements
-	| TSKindId.YieldFromClause;
+	| TSKindId.SimplePatternNegative
+	| TSKindId.CaseListPattern
+	| TSKindId.CaseTuplePattern
+	| TSKindId.CaseParenthesizedPattern;
 type _N17 =
 	| TSKindId.IntegerHexLong
 	| TSKindId.IntegerHexPlain
@@ -8308,52 +8041,11 @@ type _N17 =
 	| TSKindId.CaseAsPattern
 	| TSKindId.UnionPattern
 	| TSKindId.DictPattern
-	| TSKindId.KeyValuePattern
 	| TSKindId.KeywordPattern
 	| TSKindId.ClassPattern
 	| TSKindId.ComplexPattern
-	| TSKindId.MapSpreadPattern
-	| TSKindId.Attribute
-	| TSKindId.Subscript
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
-	| TSKindId.ListPatternCasePatterns
-	| TSKindId.DictPatternElements
-	| TSKindId.CaseTuplePatternElements
-	| TSKindId.SimplePatternNegative
-	| TSKindId.CaseListPattern
-	| TSKindId.CaseTuplePattern
-	| TSKindId.CaseParenthesizedPattern;
-type _N18 =
-	| TSKindId.IntegerHexLong
-	| TSKindId.IntegerHexPlain
-	| TSKindId.IntegerOctalLong
-	| TSKindId.IntegerOctalPlain
-	| TSKindId.IntegerBinaryLong
-	| TSKindId.IntegerBinaryPlain
-	| TSKindId.IntegerLegacyOctalLong
-	| TSKindId.IntegerLegacyOctalPlain
-	| TSKindId.IntegerDecimalLong
-	| TSKindId.IntegerDecimalImaginary
-	| TSKindId.IntegerDecimalPlain
-	| TSKindId.FloatPoint
-	| TSKindId.FloatLeadingPoint
-	| TSKindId.FloatScientific
-	| TSKindId.DottedName
-	| TSKindId.SimplePattern
-	| TSKindId.CaseAsPattern
-	| TSKindId.UnionPattern
-	| TSKindId.DictPattern
-	| TSKindId.KeyValuePattern
-	| TSKindId.KeywordPattern
-	| TSKindId.ClassPattern
-	| TSKindId.ComplexPattern
-	| TSKindId.MapSpreadPattern
-	| TSKindId.ConcatenatedString
-	| TSKindId.String
-	| TSKindId.ListPatternCasePatterns
-	| TSKindId.DictPatternElements
-	| TSKindId.CaseTuplePatternElements
 	| TSKindId.SimplePatternNegative
 	| TSKindId.CaseListPattern
 	| TSKindId.CaseTuplePattern

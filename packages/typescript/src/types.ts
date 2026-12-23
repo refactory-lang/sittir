@@ -8439,7 +8439,7 @@ export interface ObjectType {
 			| ObjectTypeContent;
 	};
 	readonly __bareNodes__?: {
-		readonly members: _N8;
+		readonly members: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly members: SlotHint<
@@ -9665,7 +9665,7 @@ export interface MappedType {
 	readonly __bareNodes__?: {
 		readonly name_type: never;
 		readonly type: never;
-		readonly members: _N8;
+		readonly members: _N6;
 	};
 	readonly __refusedWords__?: {
 		readonly nameType: _W1;
@@ -9731,7 +9731,7 @@ export interface ObjectTypeContent {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N8;
+		readonly item: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
@@ -11139,7 +11139,7 @@ export interface ExportStatementDefaultDeclarationDefaultKw {
 		readonly _content: 'content';
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N16;
+		readonly content: _N24;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<
@@ -11458,7 +11458,7 @@ export interface SetterParameters {
 		readonly trailing_comma?: TSKindId.Comma | 0 | null;
 	};
 	readonly __bareNodes__?: {
-		readonly parameter: _N24;
+		readonly parameter: _N14;
 	};
 	readonly __slotHints__?: {
 		readonly parameter: SlotHint<T.SetterParameter>;
@@ -11516,7 +11516,7 @@ export interface SetterParameter {
 	};
 	readonly __bareNodes__?: {
 		readonly decorator: _N8;
-		readonly pattern: _N24;
+		readonly pattern: _N14;
 		readonly type: never;
 	};
 	readonly __shadowedTexts__?: {
@@ -11747,7 +11747,7 @@ export interface MethodDefinitionSetter {
 	};
 	readonly __bareNodes__?: {
 		readonly name: _N17;
-		readonly parameter: _N24;
+		readonly parameter: _N14;
 		readonly body: _N0;
 	};
 	readonly __slotHints__?: {
@@ -11950,7 +11950,7 @@ export interface MethodSignatureSetter {
 	};
 	readonly __bareNodes__?: {
 		readonly name: _N17;
-		readonly parameter: _N24;
+		readonly parameter: _N14;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -12197,7 +12197,7 @@ export interface AbstractMethodSignatureSetter {
 	};
 	readonly __bareNodes__?: {
 		readonly name: _N17;
-		readonly parameter: _N24;
+		readonly parameter: _N14;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -12867,7 +12867,7 @@ export interface InterfaceBody {
 			| ObjectTypeContent;
 	};
 	readonly __bareNodes__?: {
-		readonly members: _N8;
+		readonly members: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly members: SlotHint<
@@ -13125,62 +13125,12 @@ type _N4 =
 	| TSKindId.ImportAliasEntityName
 	| TSKindId.ImportAliasExternalModuleReference;
 type _N5 =
-	| TSKindId.NumberHex
-	| TSKindId.NumberFloatPoint
-	| TSKindId.NumberFloatLeadingPoint
-	| TSKindId.NumberFloatScientific
-	| TSKindId.NumberLegacyOctal
-	| TSKindId.NumberDecimal
-	| TSKindId.NumberBinary
-	| TSKindId.NumberOctal
-	| TSKindId.NumberBigintHex
-	| TSKindId.NumberBigintBinary
-	| TSKindId.NumberBigintOctal
-	| TSKindId.NumberBigintDecimal
-	| TSKindId.YieldExpression
-	| TSKindId.Object
 	| TSKindId.ObjectAssignmentPattern
-	| TSKindId.Array
-	| TSKindId.Class
-	| TSKindId.FunctionExpression
-	| TSKindId.GeneratorFunction
-	| TSKindId.ArrowFunction
-	| TSKindId.NewExpression
-	| TSKindId.AwaitExpression
 	| TSKindId.MemberExpression
 	| TSKindId.SubscriptExpression
-	| TSKindId.AssignmentExpression
-	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.SpreadElement
-	| TSKindId.TernaryExpression
-	| TSKindId.UnaryExpression
-	| TSKindId.SequenceExpression
-	| TSKindId.TemplateString
-	| TSKindId.Regex
 	| TSKindId.RestPattern
-	| TSKindId.Pair
 	| TSKindId.PairPattern
 	| TSKindId.NonNullExpression
-	| TSKindId.TypeAssertion
-	| TSKindId.AsExpression
-	| TSKindId.SatisfiesExpression
-	| TSKindId.InstantiationExpression
-	| TSKindId.BinaryExpressionIn
-	| TSKindId.BinaryExpressionDefault
-	| TSKindId.YieldExpressionDelegate
-	| TSKindId.ParenthesizedExpressionTyped
-	| TSKindId.ParenthesizedExpressionSequence
-	| TSKindId.CallExpressionCall
-	| TSKindId.CallExpressionTemplateCall
-	| TSKindId.CallExpressionMember
-	| TSKindId.StringDouble
-	| TSKindId.StringSingle
-	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.MethodDefinitionPlain
-	| TSKindId.MethodDefinitionGetter
-	| TSKindId.MethodDefinitionSetter
-	| TSKindId.ObjectProperties
 	| TSKindId.ObjectPatternProperties;
 type _N6 =
 	| TSKindId.NumberHex
@@ -13210,7 +13160,6 @@ type _N6 =
 	| TSKindId.AugmentedAssignmentExpression
 	| TSKindId.TernaryExpression
 	| TSKindId.UnaryExpression
-	| TSKindId.SequenceExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
 	| TSKindId.NonNullExpression
@@ -13220,7 +13169,6 @@ type _N6 =
 	| TSKindId.InstantiationExpression
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
-	| TSKindId.YieldExpressionDelegate
 	| TSKindId.ParenthesizedExpressionTyped
 	| TSKindId.ParenthesizedExpressionSequence
 	| TSKindId.CallExpressionCall
@@ -13229,64 +13177,13 @@ type _N6 =
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.ObjectProperties;
+	| TSKindId.UpdateExpressionPrefix;
 type _N7 =
-	| TSKindId.NumberHex
-	| TSKindId.NumberFloatPoint
-	| TSKindId.NumberFloatLeadingPoint
-	| TSKindId.NumberFloatScientific
-	| TSKindId.NumberLegacyOctal
-	| TSKindId.NumberDecimal
-	| TSKindId.NumberBinary
-	| TSKindId.NumberOctal
-	| TSKindId.NumberBigintHex
-	| TSKindId.NumberBigintBinary
-	| TSKindId.NumberBigintOctal
-	| TSKindId.NumberBigintDecimal
-	| TSKindId.YieldExpression
-	| TSKindId.Object
 	| TSKindId.ObjectPattern
-	| TSKindId.Array
 	| TSKindId.ArrayPattern
-	| TSKindId.Class
-	| TSKindId.FunctionExpression
-	| TSKindId.GeneratorFunction
-	| TSKindId.ArrowFunction
-	| TSKindId.NewExpression
-	| TSKindId.AwaitExpression
 	| TSKindId.MemberExpression
 	| TSKindId.SubscriptExpression
-	| TSKindId.AssignmentExpression
-	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.SpreadElement
-	| TSKindId.TernaryExpression
-	| TSKindId.UnaryExpression
-	| TSKindId.SequenceExpression
-	| TSKindId.TemplateString
-	| TSKindId.Regex
-	| TSKindId.Pair
 	| TSKindId.NonNullExpression
-	| TSKindId.TypeAssertion
-	| TSKindId.AsExpression
-	| TSKindId.SatisfiesExpression
-	| TSKindId.InstantiationExpression
-	| TSKindId.BinaryExpressionIn
-	| TSKindId.BinaryExpressionDefault
-	| TSKindId.YieldExpressionDelegate
-	| TSKindId.ParenthesizedExpressionTyped
-	| TSKindId.ParenthesizedExpressionSequence
-	| TSKindId.CallExpressionCall
-	| TSKindId.CallExpressionTemplateCall
-	| TSKindId.CallExpressionMember
-	| TSKindId.StringDouble
-	| TSKindId.StringSingle
-	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.MethodDefinitionPlain
-	| TSKindId.MethodDefinitionGetter
-	| TSKindId.MethodDefinitionSetter
-	| TSKindId.ObjectProperties
 	| TSKindId.ObjectPatternProperties;
 type _N8 =
 	| TSKindId.NumberHex
@@ -13314,13 +13211,11 @@ type _N8 =
 	| TSKindId.SubscriptExpression
 	| TSKindId.AssignmentExpression
 	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.SpreadElement
 	| TSKindId.TernaryExpression
 	| TSKindId.UnaryExpression
 	| TSKindId.SequenceExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
-	| TSKindId.Pair
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
 	| TSKindId.AsExpression
@@ -13328,7 +13223,6 @@ type _N8 =
 	| TSKindId.InstantiationExpression
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
-	| TSKindId.YieldExpressionDelegate
 	| TSKindId.ParenthesizedExpressionTyped
 	| TSKindId.ParenthesizedExpressionSequence
 	| TSKindId.CallExpressionCall
@@ -13337,11 +13231,7 @@ type _N8 =
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.MethodDefinitionPlain
-	| TSKindId.MethodDefinitionGetter
-	| TSKindId.MethodDefinitionSetter
-	| TSKindId.ObjectProperties;
+	| TSKindId.UpdateExpressionPrefix;
 type _N9 =
 	| TSKindId.StatementBlock
 	| TSKindId.IndexSignature
@@ -13354,33 +13244,14 @@ type _N9 =
 type _N10 = TSKindId.RequiredParameter | TSKindId.OptionalParameter;
 type _N11 =
 	| TSKindId.Identifier
-	| TSKindId.NumberHex
-	| TSKindId.NumberFloatPoint
-	| TSKindId.NumberFloatLeadingPoint
-	| TSKindId.NumberFloatScientific
-	| TSKindId.NumberLegacyOctal
-	| TSKindId.NumberDecimal
-	| TSKindId.NumberBinary
-	| TSKindId.NumberOctal
-	| TSKindId.NumberBigintHex
-	| TSKindId.NumberBigintBinary
-	| TSKindId.NumberBigintOctal
-	| TSKindId.NumberBigintDecimal
 	| TSKindId.QualifiedIdentifier
 	| TSKindId.Asserts
-	| TSKindId.TupleParameter
-	| TSKindId.OptionalTupleParameter
-	| TSKindId.OptionalType
-	| TSKindId.RestType
 	| TSKindId.ConstructorType
 	| TSKindId.TemplateLiteralType
 	| TSKindId.InferType
 	| TSKindId.ConditionalType
 	| TSKindId.GenericType
 	| TSKindId.TypePredicate
-	| TSKindId.TypeQueryMemberExpression
-	| TSKindId.TypeQuerySubscriptExpression
-	| TSKindId.TypeQueryInstantiationExpression
 	| TSKindId.TypeQuery
 	| TSKindId.IndexTypeQuery
 	| TSKindId.LookupType
@@ -13391,12 +13262,8 @@ type _N11 =
 	| TSKindId.TupleType
 	| TSKindId.ReadonlyType
 	| TSKindId.FunctionType
-	| TSKindId.TupleTypeMembers
 	| TSKindId.ImportType
 	| TSKindId.MappedType
-	| TSKindId.LiteralTypeNegativeNumber
-	| TSKindId.StringDouble
-	| TSKindId.StringSingle
 	| TSKindId.OrTypeExpression
 	| TSKindId.AndTypeExpression;
 type _N12 = TSKindId.Identifier;
@@ -13407,61 +13274,14 @@ type _N13 =
 	| TSKindId.ObjectPatternProperties;
 type _N14 =
 	| TSKindId.Identifier
-	| TSKindId.NumberHex
-	| TSKindId.NumberFloatPoint
-	| TSKindId.NumberFloatLeadingPoint
-	| TSKindId.NumberFloatScientific
-	| TSKindId.NumberLegacyOctal
-	| TSKindId.NumberDecimal
-	| TSKindId.NumberBinary
-	| TSKindId.NumberOctal
-	| TSKindId.NumberBigintHex
-	| TSKindId.NumberBigintBinary
-	| TSKindId.NumberBigintOctal
-	| TSKindId.NumberBigintDecimal
-	| TSKindId.YieldExpression
-	| TSKindId.Object
 	| TSKindId.ObjectPattern
 	| TSKindId.ObjectAssignmentPattern
-	| TSKindId.Array
 	| TSKindId.ArrayPattern
-	| TSKindId.Class
-	| TSKindId.FunctionExpression
-	| TSKindId.GeneratorFunction
-	| TSKindId.ArrowFunction
-	| TSKindId.NewExpression
-	| TSKindId.AwaitExpression
 	| TSKindId.MemberExpression
 	| TSKindId.SubscriptExpression
-	| TSKindId.AssignmentExpression
-	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.SpreadElement
-	| TSKindId.TernaryExpression
-	| TSKindId.UnaryExpression
-	| TSKindId.TemplateString
-	| TSKindId.Regex
 	| TSKindId.RestPattern
-	| TSKindId.Pair
 	| TSKindId.PairPattern
 	| TSKindId.NonNullExpression
-	| TSKindId.TypeAssertion
-	| TSKindId.AsExpression
-	| TSKindId.SatisfiesExpression
-	| TSKindId.InstantiationExpression
-	| TSKindId.BinaryExpressionIn
-	| TSKindId.BinaryExpressionDefault
-	| TSKindId.YieldExpressionDelegate
-	| TSKindId.CallExpressionCall
-	| TSKindId.CallExpressionTemplateCall
-	| TSKindId.CallExpressionMember
-	| TSKindId.StringDouble
-	| TSKindId.StringSingle
-	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.MethodDefinitionPlain
-	| TSKindId.MethodDefinitionGetter
-	| TSKindId.MethodDefinitionSetter
-	| TSKindId.ObjectProperties
 	| TSKindId.ObjectPatternProperties;
 type _N15 =
 	| TSKindId.NumberHex
@@ -13487,30 +13307,23 @@ type _N15 =
 	| TSKindId.AwaitExpression
 	| TSKindId.AssignmentExpression
 	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.SpreadElement
 	| TSKindId.TernaryExpression
 	| TSKindId.UnaryExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
-	| TSKindId.Pair
 	| TSKindId.TypeAssertion
 	| TSKindId.AsExpression
 	| TSKindId.SatisfiesExpression
 	| TSKindId.InstantiationExpression
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
-	| TSKindId.YieldExpressionDelegate
 	| TSKindId.CallExpressionCall
 	| TSKindId.CallExpressionTemplateCall
 	| TSKindId.CallExpressionMember
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.MethodDefinitionPlain
-	| TSKindId.MethodDefinitionGetter
-	| TSKindId.MethodDefinitionSetter
-	| TSKindId.ObjectProperties;
+	| TSKindId.UpdateExpressionPrefix;
 type _N16 =
 	| TSKindId.Identifier
 	| TSKindId.NumberHex
@@ -13538,13 +13351,11 @@ type _N16 =
 	| TSKindId.SubscriptExpression
 	| TSKindId.AssignmentExpression
 	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.SpreadElement
 	| TSKindId.TernaryExpression
 	| TSKindId.UnaryExpression
 	| TSKindId.SequenceExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
-	| TSKindId.Pair
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
 	| TSKindId.AsExpression
@@ -13552,7 +13363,6 @@ type _N16 =
 	| TSKindId.InstantiationExpression
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
-	| TSKindId.YieldExpressionDelegate
 	| TSKindId.ParenthesizedExpressionTyped
 	| TSKindId.ParenthesizedExpressionSequence
 	| TSKindId.CallExpressionCall
@@ -13561,11 +13371,7 @@ type _N16 =
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.MethodDefinitionPlain
-	| TSKindId.MethodDefinitionGetter
-	| TSKindId.MethodDefinitionSetter
-	| TSKindId.ObjectProperties;
+	| TSKindId.UpdateExpressionPrefix;
 type _N17 =
 	| TSKindId.YieldExpression
 	| TSKindId.Object
@@ -13580,13 +13386,10 @@ type _N17 =
 	| TSKindId.SubscriptExpression
 	| TSKindId.AssignmentExpression
 	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.SpreadElement
 	| TSKindId.TernaryExpression
 	| TSKindId.UnaryExpression
-	| TSKindId.SequenceExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
-	| TSKindId.Pair
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
 	| TSKindId.AsExpression
@@ -13594,18 +13397,13 @@ type _N17 =
 	| TSKindId.InstantiationExpression
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
-	| TSKindId.YieldExpressionDelegate
 	| TSKindId.ParenthesizedExpressionTyped
 	| TSKindId.ParenthesizedExpressionSequence
 	| TSKindId.CallExpressionCall
 	| TSKindId.CallExpressionTemplateCall
 	| TSKindId.CallExpressionMember
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.MethodDefinitionPlain
-	| TSKindId.MethodDefinitionGetter
-	| TSKindId.MethodDefinitionSetter
-	| TSKindId.ObjectProperties;
+	| TSKindId.UpdateExpressionPrefix;
 type _N18 = TSKindId.StatementBlock;
 type _N19 =
 	| TSKindId.Identifier
@@ -13635,13 +13433,10 @@ type _N19 =
 	| TSKindId.SubscriptExpression
 	| TSKindId.AssignmentExpression
 	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.SpreadElement
 	| TSKindId.TernaryExpression
 	| TSKindId.UnaryExpression
-	| TSKindId.SequenceExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
-	| TSKindId.Pair
 	| TSKindId.ComputedPropertyName
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
@@ -13650,7 +13445,6 @@ type _N19 =
 	| TSKindId.InstantiationExpression
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
-	| TSKindId.YieldExpressionDelegate
 	| TSKindId.ParenthesizedExpressionTyped
 	| TSKindId.ParenthesizedExpressionSequence
 	| TSKindId.CallExpressionCall
@@ -13659,97 +13453,24 @@ type _N19 =
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.MethodDefinitionPlain
-	| TSKindId.MethodDefinitionGetter
-	| TSKindId.MethodDefinitionSetter
-	| TSKindId.ObjectProperties;
+	| TSKindId.UpdateExpressionPrefix;
 type _N20 =
-	| TSKindId.NumberHex
-	| TSKindId.NumberFloatPoint
-	| TSKindId.NumberFloatLeadingPoint
-	| TSKindId.NumberFloatScientific
-	| TSKindId.NumberLegacyOctal
-	| TSKindId.NumberDecimal
-	| TSKindId.NumberBinary
-	| TSKindId.NumberOctal
-	| TSKindId.NumberBigintHex
-	| TSKindId.NumberBigintBinary
-	| TSKindId.NumberBigintOctal
-	| TSKindId.NumberBigintDecimal
-	| TSKindId.YieldExpression
-	| TSKindId.Object
 	| TSKindId.ObjectPattern
 	| TSKindId.ObjectAssignmentPattern
-	| TSKindId.Array
 	| TSKindId.ArrayPattern
-	| TSKindId.Class
-	| TSKindId.FunctionExpression
-	| TSKindId.GeneratorFunction
-	| TSKindId.ArrowFunction
-	| TSKindId.NewExpression
-	| TSKindId.AwaitExpression
 	| TSKindId.MemberExpression
 	| TSKindId.SubscriptExpression
-	| TSKindId.AssignmentExpression
-	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.SpreadElement
-	| TSKindId.TernaryExpression
-	| TSKindId.UnaryExpression
-	| TSKindId.SequenceExpression
-	| TSKindId.TemplateString
-	| TSKindId.Regex
-	| TSKindId.Pair
 	| TSKindId.PairPattern
 	| TSKindId.NonNullExpression
-	| TSKindId.TypeAssertion
-	| TSKindId.AsExpression
-	| TSKindId.SatisfiesExpression
-	| TSKindId.InstantiationExpression
-	| TSKindId.BinaryExpressionIn
-	| TSKindId.BinaryExpressionDefault
-	| TSKindId.YieldExpressionDelegate
-	| TSKindId.ParenthesizedExpressionTyped
-	| TSKindId.ParenthesizedExpressionSequence
-	| TSKindId.CallExpressionCall
-	| TSKindId.CallExpressionTemplateCall
-	| TSKindId.CallExpressionMember
-	| TSKindId.StringDouble
-	| TSKindId.StringSingle
-	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.MethodDefinitionPlain
-	| TSKindId.MethodDefinitionGetter
-	| TSKindId.MethodDefinitionSetter
-	| TSKindId.ObjectProperties
 	| TSKindId.ObjectPatternProperties;
 type _N21 =
 	| TSKindId.Identifier
-	| TSKindId.NumberHex
-	| TSKindId.NumberFloatPoint
-	| TSKindId.NumberFloatLeadingPoint
-	| TSKindId.NumberFloatScientific
-	| TSKindId.NumberLegacyOctal
-	| TSKindId.NumberDecimal
-	| TSKindId.NumberBinary
-	| TSKindId.NumberOctal
-	| TSKindId.NumberBigintHex
-	| TSKindId.NumberBigintBinary
-	| TSKindId.NumberBigintOctal
-	| TSKindId.NumberBigintDecimal
 	| TSKindId.QualifiedIdentifier
-	| TSKindId.TupleParameter
-	| TSKindId.OptionalTupleParameter
-	| TSKindId.OptionalType
-	| TSKindId.RestType
 	| TSKindId.ConstructorType
 	| TSKindId.TemplateLiteralType
 	| TSKindId.InferType
 	| TSKindId.ConditionalType
 	| TSKindId.GenericType
-	| TSKindId.TypeQueryMemberExpression
-	| TSKindId.TypeQuerySubscriptExpression
-	| TSKindId.TypeQueryInstantiationExpression
 	| TSKindId.TypeQuery
 	| TSKindId.IndexTypeQuery
 	| TSKindId.LookupType
@@ -13760,12 +13481,8 @@ type _N21 =
 	| TSKindId.TupleType
 	| TSKindId.ReadonlyType
 	| TSKindId.FunctionType
-	| TSKindId.TupleTypeMembers
 	| TSKindId.ImportType
 	| TSKindId.MappedType
-	| TSKindId.LiteralTypeNegativeNumber
-	| TSKindId.StringDouble
-	| TSKindId.StringSingle
 	| TSKindId.OrTypeExpression
 	| TSKindId.AndTypeExpression;
 type _N22 = TSKindId.StringDouble | TSKindId.StringSingle;
@@ -13797,13 +13514,10 @@ type _N23 =
 	| TSKindId.SubscriptExpression
 	| TSKindId.AssignmentExpression
 	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.SpreadElement
 	| TSKindId.TernaryExpression
 	| TSKindId.UnaryExpression
-	| TSKindId.SequenceExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
-	| TSKindId.Pair
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
 	| TSKindId.AsExpression
@@ -13812,7 +13526,6 @@ type _N23 =
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
 	| TSKindId.AmbientDeclarationGlobal
-	| TSKindId.YieldExpressionDelegate
 	| TSKindId.ParenthesizedExpressionTyped
 	| TSKindId.ParenthesizedExpressionSequence
 	| TSKindId.CallExpressionCall
@@ -13822,11 +13535,7 @@ type _N23 =
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
 	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.ExportStatementDefaultDeclarationDefaultKwValue
-	| TSKindId.MethodDefinitionPlain
-	| TSKindId.MethodDefinitionGetter
-	| TSKindId.MethodDefinitionSetter
-	| TSKindId.ObjectProperties;
+	| TSKindId.ExportStatementDefaultDeclarationDefaultKwValue;
 type _N24 =
 	| TSKindId.Identifier
 	| TSKindId.NumberHex
@@ -13843,10 +13552,7 @@ type _N24 =
 	| TSKindId.NumberBigintDecimal
 	| TSKindId.YieldExpression
 	| TSKindId.Object
-	| TSKindId.ObjectPattern
-	| TSKindId.ObjectAssignmentPattern
 	| TSKindId.Array
-	| TSKindId.ArrayPattern
 	| TSKindId.Class
 	| TSKindId.FunctionExpression
 	| TSKindId.GeneratorFunction
@@ -13857,15 +13563,10 @@ type _N24 =
 	| TSKindId.SubscriptExpression
 	| TSKindId.AssignmentExpression
 	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.SpreadElement
 	| TSKindId.TernaryExpression
 	| TSKindId.UnaryExpression
-	| TSKindId.SequenceExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
-	| TSKindId.RestPattern
-	| TSKindId.Pair
-	| TSKindId.PairPattern
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
 	| TSKindId.AsExpression
@@ -13873,7 +13574,6 @@ type _N24 =
 	| TSKindId.InstantiationExpression
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
-	| TSKindId.YieldExpressionDelegate
 	| TSKindId.ParenthesizedExpressionTyped
 	| TSKindId.ParenthesizedExpressionSequence
 	| TSKindId.CallExpressionCall
@@ -13882,12 +13582,7 @@ type _N24 =
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.MethodDefinitionPlain
-	| TSKindId.MethodDefinitionGetter
-	| TSKindId.MethodDefinitionSetter
-	| TSKindId.ObjectProperties
-	| TSKindId.ObjectPatternProperties;
+	| TSKindId.UpdateExpressionPrefix;
 // Leaf node types
 export type Import = TSKindId.Import;
 

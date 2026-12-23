@@ -66,7 +66,7 @@ export type {
 	PortableTemplate,
 	StepAnchor
 } from './portable.ts';
-import type { Admit, HoldsSource, WithRefusedWords } from './node-surface.ts';
+import type { Admit, HoldsSource, ListItems, NoNode, WithRefusedWords } from './node-surface.ts';
 import type { ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
 export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
@@ -817,7 +817,15 @@ export type WidenSlots<C, W, E = {}> = {
 	[P in keyof C]: P extends keyof W ? C[P] | W[P] : P extends keyof E ? WidenElements<C[P], E[P]> : C[P];
 };
 
-type WidenElements<A, X> = A extends readonly unknown[] ? { readonly [I in keyof A]: A[I] | X } : A;
+type WidenElements<A, X> = A extends readonly unknown[]
+	? '$type' extends keyof A
+		? A extends infer Items & NoNode
+			? Items extends readonly unknown[]
+				? ListItems<{ readonly [I in keyof Items]: Items[I] | X }>
+				: never
+			: never
+		: { readonly [I in keyof A]: A[I] | X }
+	: A;
 
 type NumericRefusal<M extends string, V> = { readonly [K in M]: V };
 
@@ -906,11 +914,11 @@ type LooseConfigBody<
 	: {}) & {
 	readonly [K in keyof FieldsOf<T> as K extends Exclude<RequiredKeys<FieldsOf<T>>, OmittableKeys<T> | DefaultFormKeys<T>>
 		? SlotKey<T, K & string>
-		: never]: WithRefusedWords<Exclude<WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Visited>, undefined>, T, SlotKey<T, K & string>>;
+		: never]: ArraysOfItems<WithRefusedWords<Exclude<WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Visited>, undefined>, T, SlotKey<T, K & string>>>;
 } & {
 	readonly [K in keyof FieldsOf<T> as K extends OptionalKeys<FieldsOf<T>> | OmittableKeys<T>
 		? SlotKey<T, K & string>
-		: never]?: WithRefusedWords<WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Visited>, T, SlotKey<T, K & string>>;
+		: never]?: ArraysOfItems<WithRefusedWords<WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Visited>, T, SlotKey<T, K & string>>>;
 } & ([DefaultFormKeys<T>] extends [never]
 		? {}
 		:
@@ -921,6 +929,10 @@ type LooseConfigBody<
 				readonly children?: WidenValue<C, Scalars, Strings, [...Depth, 0], NsMap, Visited>;
 			}
 		: {});
+
+/** @internal — `V` with each array in it one of items ({@link ListItems}). A list's node reads as an array of its items, so
+ *  without this it would pass for one, and the resolver takes it as the node it is. */
+type ArraysOfItems<V> = V extends { readonly $type: unknown } ? V : V extends readonly unknown[] ? ListItems<{ readonly [I in keyof V]: ArraysOfItems<V[I]> }> : V;
 
 /** @internal — slot-level widen that projects boolean-keyword / bitflag
  * brands to their Config surface BEFORE delegating to WidenValue for
@@ -1210,7 +1222,7 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 	:
 			| TagEachArm<T, Scalars, Strings, Depth, NsMap, Visited>
 			| (IsSingleType<T> extends true
-					? WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited>, Nodes> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
+					? BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
 					: ExceptBagsAndArrays<WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited>, Nodes>>);
 
 /** @internal — `V` with only those nodes and tagged bags whose kind is one of `Nodes` ({@link BareNodesAt}). */

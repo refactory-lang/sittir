@@ -5511,12 +5511,9 @@ type _N5 =
 	| TSKindId.SliceType
 	| TSKindId.StructType
 	| TSKindId.NegatedType
-	| TSKindId.FieldDeclarationList
 	| TSKindId.InterfaceType
 	| TSKindId.MapType
 	| TSKindId.FunctionType
-	| TSKindId.FieldDeclarationListGroup
-	| TSKindId.InterfaceTypeGroup
 	| TSKindId.ChannelTypeBidirectional
 	| TSKindId.ChannelTypeSendOnly
 	| TSKindId.ChannelTypeReceiveOnly;
@@ -5537,7 +5534,6 @@ type _N7 =
 type _N8 = TSKindId.Identifier | TSKindId.StatementList | TSKindId.EmptyLabeledStatement | TSKindId.StatementListArm;
 type _N9 =
 	| TSKindId.Identifier
-	| TSKindId.RawStringLiteralContent
 	| TSKindId.IntLiteralArm1
 	| TSKindId.IntLiteralArm3
 	| TSKindId.IntLiteralArm4
@@ -5580,8 +5576,6 @@ type _N9 =
 	| TSKindId.BinaryExpression
 	| TSKindId.RawStringLiteral
 	| TSKindId.InterpretedStringLiteral
-	| TSKindId.CallExpressionArm1
-	| TSKindId.CallExpressionArm2
 	| TSKindId.LiteralValueElements;
 type _N10 = TSKindId.LiteralElement | TSKindId.KeyedElement | TSKindId.LiteralValueElements;
 // Leaf node types

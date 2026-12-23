@@ -7928,6 +7928,10 @@ projects it through the token interior.
 The slot a kind's bare input fills: the sole slot for a direct/forwarded
 compound, the element slot for a list, nothing for anything else.
 
+### `packages/codegen/src/compiler/model/from.ts::bareNodeKindsOf`
+
+The node kinds a slot of several kinds takes besides those it holds: each that exactly one of the slot's kinds takes bare (`bareAccepts`) and that ends in a place which holds it. The builder routes such a node to that one kind, whose own slot then routes it again, so both steps are asked here: a node that two kinds take, or that the one kind can't place in turn, is left out. TypeScript's assignment target is the second case, since a unary expression could go into an object pattern or a non-null expression, both of which a target may be. `undefined` for a slot of one kind, which wraps whatever its kind's own slot takes.
+
 ### `packages/codegen/src/compiler/model/from.ts::bareAcceptClosure`
 
 For every from-emitted kind that takes a bare input, the kind NAMES that input

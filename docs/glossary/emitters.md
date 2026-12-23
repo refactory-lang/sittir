@@ -2125,7 +2125,8 @@ supplied by `emitSeparatedListFrom`.
 from-coercer to that coercer, laundered through `(...args: unknown[]) =>
 unknown` the way the strict-factory array call already was, so children given
 as an array resolve through the kind's element slot exactly as a direct call
-would. A `'direct'` kind still takes `children[0]` into its strict factory.
+would. A `'direct'` kind hands `children[0]` to its coercer as well, so a node given where a wrapper goes is placed as
+the wrapper's own loose builder places it.
 `_wrapArray` therefore carries no element resolution of its own: it hands the
 array of a direct kind to that kind's coercer, which reads it as its child's
 slot does, and any other to `_wrapWithChildren`. One element resolver per
@@ -6781,6 +6782,14 @@ there, not by the hoisted flag here.
 ### `packages/codegen/src/emitters/shared.ts::defaultArrayKind`
 
 The kind an array at the slot builds, where the slot's default (`bare-text.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default. A default with no bare slot (rust's token trees, a quoted string) is left out: its coercer takes an array, and the types refuse it.
+
+### `packages/codegen/src/emitters/shared.ts::soleWrappedKindOf`
+
+What a one-kind slot's value is built from: the slot that holds the kind whose builder takes the input (`constructorHolderOf` follows the wrappers above it), that kind's slots, and the first of them that repeats, if any. `undefined` where the slot repeats, holds several kinds, or holds one whose builder takes no children.
+
+### `packages/codegen/src/emitters/shared.ts::bareNodeKindsAt`
+
+The node kinds the slot takes besides its own (`from.ts::bareNodeKindsOf`), for the slot the input really goes to: the last slot of the wrapper chain, and there the repeated slot of its one kind. A list whose item sits in a wrapper also takes the wrapper's content as an item, as C#'s arguments take an expression, so the wrapper's content slot answers for it.
 
 ### `packages/codegen/src/emitters/shared.ts::emptyArrayIsAbsent`
 
@@ -13414,6 +13423,7 @@ Returns an interface's input-hint members, each present only when some slot has 
 - `__inputHints__`: the strict config input, keyed by raw field name.
 - `__wrapperHints__`: the wrapper a hoisted slot also admits.
 - `__looseHints__`: the loose widening. An option is always here, as an optional entry: the node always holds a value for it, and a loose config may leave it out wherever it stands. The one field a default form pins is here for the same reason.
+- `__bareNodes__`: for each slot that holds several kinds, the ids of the nodes it takes besides its own kinds (`bareNodeKindsAt`), or `never`. A slot of one kind has no entry. The type `BareNodesAt` reads it.
 - `__refusedWords__`: the node's words table, each word slot's key mapped to the interned union of the words it refuses.
 - `__foldKeywords__`: on a fold, the keywords only some kinds under it refuse (`foldKeywordEntries`), each text with its kind id.
 - `__shadowedTexts__`: the member texts each slot shadows (`shadowedSlotTexts`).

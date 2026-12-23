@@ -16452,28 +16452,7 @@ type _W7 =
 	| 'Thiscall'
 	| 'Fastcall';
 type _N0 =
-	| TSKindId.CharacterLiteralContent
-	| TSKindId.VerbatimStringLiteral
-	| TSKindId.IntegerLiteralArm1
-	| TSKindId.IntegerLiteralArm2
-	| TSKindId.IntegerLiteralArm3
-	| TSKindId.RealLiteralArm1
-	| TSKindId.RealLiteralArm2
-	| TSKindId.RealLiteralArm3
-	| TSKindId.RealLiteralArm4
-	| TSKindId.EscapeSequenceArm1
-	| TSKindId.EscapeSequenceArm2
-	| TSKindId.EscapeSequenceArm3
-	| TSKindId.EscapeSequenceArm4
-	| TSKindId.Argument
 	| TSKindId.Block
-	| TSKindId.ArrayType
-	| TSKindId.NullableType
-	| TSKindId.PointerType
-	| TSKindId.FunctionPointerType
-	| TSKindId.RefType
-	| TSKindId.ScopedType
-	| TSKindId.TupleType
 	| TSKindId.CheckedStatement
 	| TSKindId.DoStatement
 	| TSKindId.ExpressionStatement
@@ -16493,65 +16472,8 @@ type _N0 =
 	| TSKindId.WhileStatement
 	| TSKindId.LocalDeclarationStatement
 	| TSKindId.LocalFunctionStatement
-	| TSKindId.AssignmentExpression
-	| TSKindId.BinaryExpression
-	| TSKindId.PostfixUnaryExpression
-	| TSKindId.PrefixUnaryExpression
-	| TSKindId.PointerIndirectionExpression
-	| TSKindId.QueryExpression
-	| TSKindId.ConditionalExpression
-	| TSKindId.ConditionalAccessExpression
-	| TSKindId.AsExpression
-	| TSKindId.IsExpression
-	| TSKindId.IsPatternExpression
-	| TSKindId.CastExpression
-	| TSKindId.CheckedExpression
-	| TSKindId.InvocationExpression
-	| TSKindId.SwitchExpression
-	| TSKindId.AwaitExpression
-	| TSKindId.ThrowExpression
-	| TSKindId.ElementAccessExpression
-	| TSKindId.InterpolatedStringExpression
-	| TSKindId.MemberAccessExpression
-	| TSKindId.ObjectCreationExpression
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.ParenthesizedLvalueExpression
-	| TSKindId.LambdaExpression
-	| TSKindId.ArrayCreationExpression
-	| TSKindId.AnonymousMethodExpression
-	| TSKindId.AnonymousObjectCreationExpression
-	| TSKindId.ImplicitArrayCreationExpression
-	| TSKindId.ImplicitObjectCreationExpression
-	| TSKindId.ImplicitStackallocExpression
-	| TSKindId.CollectionExpression
-	| TSKindId.CollectionElement
-	| TSKindId.ExpressionElement
-	| TSKindId.SpreadElement
-	| TSKindId.InitializerExpression
-	| TSKindId.DeclarationExpression
-	| TSKindId.DefaultExpression
-	| TSKindId.WithExpression
-	| TSKindId.SizeofExpression
-	| TSKindId.TypeofExpression
-	| TSKindId.MakerefExpression
-	| TSKindId.RefExpression
-	| TSKindId.ReftypeExpression
-	| TSKindId.RefvalueExpression
-	| TSKindId.StackallocExpression
-	| TSKindId.RangeExpression
-	| TSKindId.TupleExpression
-	| TSKindId.CharacterLiteral
-	| TSKindId.StringLiteral
-	| TSKindId.RawStringLiteral
-	| TSKindId.PreprocIfInExpression
-	| TSKindId.Arguments
-	| TSKindId.AnonymousObjectMemberDeclarators
-	| TSKindId.CollectionElements
-	| TSKindId.Expressions
-	| TSKindId.AnonymousObjectMemberDeclaratorArm
 	| TSKindId.SwitchStatementParenthesized
-	| TSKindId.SwitchStatementTuple
-	| TSKindId.ElementBindingExpression;
+	| TSKindId.SwitchStatementTuple;
 type _N1 = TSKindId.DeclarationList;
 type _N2 =
 	| TSKindId.Identifier
@@ -16567,7 +16489,6 @@ type _N2 =
 	| TSKindId.TupleType;
 type _N3 =
 	| TSKindId.Identifier
-	| TSKindId.CharacterLiteralContent
 	| TSKindId.VerbatimStringLiteral
 	| TSKindId.IntegerLiteralArm1
 	| TSKindId.IntegerLiteralArm2
@@ -16576,21 +16497,7 @@ type _N3 =
 	| TSKindId.RealLiteralArm2
 	| TSKindId.RealLiteralArm3
 	| TSKindId.RealLiteralArm4
-	| TSKindId.EscapeSequenceArm1
-	| TSKindId.EscapeSequenceArm2
-	| TSKindId.EscapeSequenceArm3
-	| TSKindId.EscapeSequenceArm4
-	| TSKindId.Argument
-	| TSKindId.AliasQualifiedName
-	| TSKindId.QualifiedName
 	| TSKindId.GenericName
-	| TSKindId.ArrayType
-	| TSKindId.NullableType
-	| TSKindId.PointerType
-	| TSKindId.FunctionPointerType
-	| TSKindId.RefType
-	| TSKindId.ScopedType
-	| TSKindId.TupleType
 	| TSKindId.AssignmentExpression
 	| TSKindId.BinaryExpression
 	| TSKindId.PostfixUnaryExpression
@@ -16622,11 +16529,7 @@ type _N3 =
 	| TSKindId.ImplicitObjectCreationExpression
 	| TSKindId.ImplicitStackallocExpression
 	| TSKindId.CollectionExpression
-	| TSKindId.CollectionElement
-	| TSKindId.ExpressionElement
-	| TSKindId.SpreadElement
 	| TSKindId.InitializerExpression
-	| TSKindId.DeclarationExpression
 	| TSKindId.DefaultExpression
 	| TSKindId.WithExpression
 	| TSKindId.SizeofExpression
@@ -16642,16 +16545,9 @@ type _N3 =
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
 	| TSKindId.PreprocIfInExpression
-	| TSKindId.Arguments
-	| TSKindId.AnonymousObjectMemberDeclarators
-	| TSKindId.CollectionElements
-	| TSKindId.Expressions
-	| TSKindId.AnonymousObjectMemberDeclaratorArm
 	| TSKindId.ElementBindingExpression;
 type _N4 =
-	| TSKindId.Argument
 	| TSKindId.AssignmentExpression
-	| TSKindId.PointerIndirectionExpression
 	| TSKindId.QueryExpression
 	| TSKindId.ConditionalExpression
 	| TSKindId.ConditionalAccessExpression
@@ -16663,9 +16559,7 @@ type _N4 =
 	| TSKindId.SwitchExpression
 	| TSKindId.AwaitExpression
 	| TSKindId.ThrowExpression
-	| TSKindId.ElementAccessExpression
 	| TSKindId.ObjectCreationExpression
-	| TSKindId.ParenthesizedLvalueExpression
 	| TSKindId.LambdaExpression
 	| TSKindId.ArrayCreationExpression
 	| TSKindId.AnonymousMethodExpression
@@ -16674,11 +16568,7 @@ type _N4 =
 	| TSKindId.ImplicitObjectCreationExpression
 	| TSKindId.ImplicitStackallocExpression
 	| TSKindId.CollectionExpression
-	| TSKindId.CollectionElement
-	| TSKindId.ExpressionElement
-	| TSKindId.SpreadElement
 	| TSKindId.InitializerExpression
-	| TSKindId.DeclarationExpression
 	| TSKindId.WithExpression
 	| TSKindId.MakerefExpression
 	| TSKindId.RefExpression
@@ -16686,16 +16576,8 @@ type _N4 =
 	| TSKindId.RefvalueExpression
 	| TSKindId.StackallocExpression
 	| TSKindId.RangeExpression
-	| TSKindId.PreprocIfInExpression
-	| TSKindId.Arguments
-	| TSKindId.AnonymousObjectMemberDeclarators
-	| TSKindId.CollectionElements
-	| TSKindId.Expressions
-	| TSKindId.AnonymousObjectMemberDeclaratorArm
-	| TSKindId.ElementBindingExpression;
+	| TSKindId.PreprocIfInExpression;
 type _N5 =
-	| TSKindId.Identifier
-	| TSKindId.CharacterLiteralContent
 	| TSKindId.VerbatimStringLiteral
 	| TSKindId.IntegerLiteralArm1
 	| TSKindId.IntegerLiteralArm2
@@ -16704,26 +16586,10 @@ type _N5 =
 	| TSKindId.RealLiteralArm2
 	| TSKindId.RealLiteralArm3
 	| TSKindId.RealLiteralArm4
-	| TSKindId.EscapeSequenceArm1
-	| TSKindId.EscapeSequenceArm2
-	| TSKindId.EscapeSequenceArm3
-	| TSKindId.EscapeSequenceArm4
-	| TSKindId.Argument
-	| TSKindId.AliasQualifiedName
-	| TSKindId.QualifiedName
-	| TSKindId.GenericName
-	| TSKindId.ArrayType
-	| TSKindId.NullableType
-	| TSKindId.PointerType
-	| TSKindId.FunctionPointerType
-	| TSKindId.RefType
-	| TSKindId.ScopedType
-	| TSKindId.TupleType
 	| TSKindId.AssignmentExpression
 	| TSKindId.BinaryExpression
 	| TSKindId.PostfixUnaryExpression
 	| TSKindId.PrefixUnaryExpression
-	| TSKindId.PointerIndirectionExpression
 	| TSKindId.QueryExpression
 	| TSKindId.ConditionalExpression
 	| TSKindId.AsExpression
@@ -16735,7 +16601,6 @@ type _N5 =
 	| TSKindId.ThrowExpression
 	| TSKindId.InterpolatedStringExpression
 	| TSKindId.ObjectCreationExpression
-	| TSKindId.ParenthesizedLvalueExpression
 	| TSKindId.LambdaExpression
 	| TSKindId.ArrayCreationExpression
 	| TSKindId.AnonymousMethodExpression
@@ -16744,11 +16609,7 @@ type _N5 =
 	| TSKindId.ImplicitObjectCreationExpression
 	| TSKindId.ImplicitStackallocExpression
 	| TSKindId.CollectionExpression
-	| TSKindId.CollectionElement
-	| TSKindId.ExpressionElement
-	| TSKindId.SpreadElement
 	| TSKindId.InitializerExpression
-	| TSKindId.DeclarationExpression
 	| TSKindId.DefaultExpression
 	| TSKindId.WithExpression
 	| TSKindId.SizeofExpression
@@ -16759,19 +16620,11 @@ type _N5 =
 	| TSKindId.RefvalueExpression
 	| TSKindId.StackallocExpression
 	| TSKindId.RangeExpression
-	| TSKindId.TupleExpression
 	| TSKindId.CharacterLiteral
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
-	| TSKindId.PreprocIfInExpression
-	| TSKindId.Arguments
-	| TSKindId.AnonymousObjectMemberDeclarators
-	| TSKindId.CollectionElements
-	| TSKindId.Expressions
-	| TSKindId.AnonymousObjectMemberDeclaratorArm
-	| TSKindId.ElementBindingExpression;
+	| TSKindId.PreprocIfInExpression;
 type _N6 =
-	| TSKindId.CharacterLiteralContent
 	| TSKindId.VerbatimStringLiteral
 	| TSKindId.IntegerLiteralArm1
 	| TSKindId.IntegerLiteralArm2
@@ -16780,20 +16633,7 @@ type _N6 =
 	| TSKindId.RealLiteralArm2
 	| TSKindId.RealLiteralArm3
 	| TSKindId.RealLiteralArm4
-	| TSKindId.EscapeSequenceArm1
-	| TSKindId.EscapeSequenceArm2
-	| TSKindId.EscapeSequenceArm3
-	| TSKindId.EscapeSequenceArm4
 	| TSKindId.Argument
-	| TSKindId.AliasQualifiedName
-	| TSKindId.QualifiedName
-	| TSKindId.ArrayType
-	| TSKindId.NullableType
-	| TSKindId.PointerType
-	| TSKindId.FunctionPointerType
-	| TSKindId.RefType
-	| TSKindId.ScopedType
-	| TSKindId.TupleType
 	| TSKindId.AssignmentExpression
 	| TSKindId.BinaryExpression
 	| TSKindId.PostfixUnaryExpression
@@ -16825,9 +16665,6 @@ type _N6 =
 	| TSKindId.ImplicitObjectCreationExpression
 	| TSKindId.ImplicitStackallocExpression
 	| TSKindId.CollectionExpression
-	| TSKindId.CollectionElement
-	| TSKindId.ExpressionElement
-	| TSKindId.SpreadElement
 	| TSKindId.InitializerExpression
 	| TSKindId.DeclarationExpression
 	| TSKindId.DefaultExpression
@@ -16845,11 +16682,7 @@ type _N6 =
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
 	| TSKindId.PreprocIfInExpression
-	| TSKindId.Arguments
-	| TSKindId.AnonymousObjectMemberDeclarators
-	| TSKindId.CollectionElements
-	| TSKindId.Expressions
-	| TSKindId.AnonymousObjectMemberDeclaratorArm;
+	| TSKindId.Arguments;
 type _N7 = TSKindId.EnumMemberDeclaration;
 type _N8 = TSKindId.AttributeList;
 // Leaf node types

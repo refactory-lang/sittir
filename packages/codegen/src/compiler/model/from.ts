@@ -23,12 +23,27 @@ export function bareNodeKindsOf(slot: { values: readonly NodeOrTerminal[] }, nod
 	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
 	const own = new Set([...leafKinds, ...branchKinds]);
 	if (own.size < 2) return undefined;
-	const takers = new Map<string, number>();
-	for (const branch of branchKinds) for (const kind of nodeMap.nodes.get(branch)?.bareAccepts ?? []) takers.set(kind, (takers.get(kind) ?? 0) + 1);
-	return [...takers].flatMap(([kind, count]) => {
+	const bare = new Set(branchKinds.flatMap((branch) => [...(nodeMap.nodes.get(branch)?.bareAccepts ?? [])]));
+	return [...bare].filter((kind) => {
 		const node = nodeMap.nodes.get(kind);
-		return count > 1 || own.has(kind) || node === undefined || storageNodeOf(node).storage === 'kindId' ? [] : [kind];
+		if (own.has(kind) || node === undefined || storageNodeOf(node).storage === 'kindId') return false;
+		const taker = soleTakerOf(kind, branchKinds, nodeMap);
+		return taker !== undefined && placesNode(taker, kind, nodeMap, new Set());
 	});
+}
+
+function soleTakerOf(kind: string, branches: readonly string[], nodeMap: NodeMap): string | undefined {
+	const takers = branches.filter((branch) => nodeMap.nodes.get(branch)?.bareAccepts?.has(kind) === true);
+	return takers.length === 1 ? takers[0] : undefined;
+}
+
+function placesNode(holder: string, kind: string, nodeMap: NodeMap, entered: ReadonlySet<string>): boolean {
+	const own = bareSlotKinds(holder, nodeMap) ?? [];
+	if (own.includes(kind)) return true;
+	if (entered.has(holder)) return false;
+	const { branchKinds, leafKinds } = classifyKindsForResolver([...own], nodeMap);
+	const next = branchKinds.length === 1 && leafKinds.length === 0 ? branchKinds[0] : soleTakerOf(kind, branchKinds, nodeMap);
+	return next !== undefined && placesNode(next, kind, nodeMap, new Set([...entered, holder]));
 }
 
 export function bareSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
