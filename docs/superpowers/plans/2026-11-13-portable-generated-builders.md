@@ -268,7 +268,7 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
 
 ### Task 6: The portable engine and the removals
 
-**Status:** started on 2026-12-23. Executor: sittir-tooling, at the front of its queue (the user, 2026-12-23: "The portable build is supposed to use a concrete build function at that path - not a path parameter - and there isn't supposed to be a runtime build table", and to the order: "Yes, tooling starts now"). It was sittir-engine-api's. The generated build must leave no path out first. On `master` on 2026-12-23 it leaves out 409 (`portable-emit-unfit-slot` rows: python 43, rust 132, typescript 73, go 95, java 66; 414 on 2026-12-14), and no package exports the generated functions. First a census of the 409 by cause, on the vocabulary branch, whose paths differ; sittir-brainstorm reads it before any code. 112 of the 414, in Go and Java, were claims on a slot the vocabulary doesn't declare, which sittir-design settles with the Go and Java claim coverage.
+**Status:** started on 2026-12-23. Executor: sittir-tooling, at the front of its queue (the user, 2026-12-23: "The portable build is supposed to use a concrete build function at that path - not a path parameter - and there isn't supposed to be a runtime build table", and to the order: "Yes, tooling starts now"). It was sittir-engine-api's. The generated build must leave no path out first. On `master` on 2026-12-23 it leaves out 409 (`portable-emit-unfit-slot` rows: python 43, rust 132, typescript 73, go 95, java 66; 414 on 2026-12-14), and no package exports the generated functions. The census by cause, on the vocabulary branch on 2026-12-23, counts 438 paths (rust 143, go 95, typescript 89, java 68, python 43): 273 need only the generator; 152, all in Go and Java, need claims first, in the [Go and Java conformance plan](2026-12-03-go-java-conformance.md); 13 have no root function by the spec's rule, since their arms are reached only from a holder (rust's `argument` and `element.type_argument`, python's 11 `element.comparator` paths). 303 of the 438 never occur in the corpus, so the diagnostic count gates beside the corpus count. It lands as two PRs: the generator's coverage first, then the engine, the removals and Task 7.
 
 **Files:**
 - Modify: `packages/common/src/create-engine.ts` (`api: 'portable'`), the generated descriptor's portable entry
@@ -400,7 +400,7 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 
 ### Task 11: An expression that can't stand bare in its place
 
-**Status:** not started. It follows Task 6, which leaves one portable build. Its executor is named then. The rule and its mechanism: `specs/2026-12-10-portable-transforms-design.md`, call 11 (the user, 2026-12-23).
+**Status:** not started, tracked as issue 1553. It follows Task 6, which leaves one portable build, and the grammar patches of issue 1550, since the table repeats what our parser reads. Its executor is named then. The rule and its mechanism: `specs/2026-12-10-portable-transforms-design.md`, call 11 (the user, 2026-12-23).
 
 **Files:**
 - Create: the oracle beside `packages/codegen/src/compiler/model/join-seams/`, on that module's instances and parse oracle, and its record in `.sittir/` with the parser's stamp

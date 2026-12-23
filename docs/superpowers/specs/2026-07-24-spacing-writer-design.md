@@ -62,7 +62,11 @@ sink's seven methods, and the writer decides what reaches the output:
   next line is paid at. Indentation is deferred: a newline arms it, and
   the first non-newline text pays it at the depth current at that moment,
   so a dedent between the newline and a closing delimiter puts the
-  delimiter at the outer depth. A `dedent` that arrives while its `indent`
+  delimiter at the outer depth. Text joined to the text before it pays
+  nothing: a template writes the two with a tight gap, or the text admits
+  no whitespace before it, as the pieces of a string do. A line break such
+  a text ends in is content, so the text after it is indented only where
+  its own gap asks for a line break. A `dedent` that arrives while its `indent`
   has had no text written **cancels** both the depth move and the held
   seam payload — an empty body renders as its bare delimiters — and
   returns `false` so the caller's own seam call for that dedent is skipped

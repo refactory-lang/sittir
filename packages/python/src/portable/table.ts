@@ -12432,7 +12432,7 @@ export const build: PortableBuildTable = {
 									leaf: 'formatSpecifierText',
 									texts: [65],
 									pattern: {
-										source: '^(?:(?:[^{}\\n]+))$',
+										source: '^(?:(?:[^{}]+))$',
 										flags: 'u'
 									},
 									many: true
