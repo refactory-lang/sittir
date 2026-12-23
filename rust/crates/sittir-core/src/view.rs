@@ -8,6 +8,7 @@
 //! template with no `{}` is written whole when the slot is present, which is
 //! how a boolean primitive renders its keyword.
 
+use crate::layout_kinds::LayoutKinds;
 use crate::output::ListPlace;
 use crate::spacing::SeamStrength;
 use crate::render::{Render, RenderResult, RenderSink};
@@ -284,6 +285,10 @@ pub struct SeparatorSpacing {
 }
 
 impl SeparatorSpacing {
+    fn is_absent(self) -> bool {
+        self.stamped.is_none() && self.site.is_none()
+    }
+
     fn write(self, w: &mut dyn RenderSink) {
         match (self.stamped, self.site) {
             (Some(arm), _) => w.site_with(arm, SeamStrength::Named),
@@ -408,6 +413,12 @@ impl<L: SlotItems> ListView<'_, L> {
     pub fn is_present(&self) -> bool {
         self.items.count() > 0
     }
+
+    /// Whether the grammar admits nothing between two items: the list has no
+    /// separator and neither side of its gap has a stamp or a spacing site.
+    fn admits_no_gap(&self) -> bool {
+        self.token.is_empty() && self.before.is_absent() && self.after.is_absent()
+    }
 }
 
 impl<L: SlotItems> Render for ListView<'_, L> {
@@ -429,6 +440,7 @@ impl<L: SlotItems> Render for ListView<'_, L> {
             w.text(self.token)?;
             self.after.write(w);
         }
+        let no_gap = self.admits_no_gap();
         for (i, item) in (0..self.items.count()).filter_map(|i| Some((i, self.items.item(i)?))) {
             if i > 0 {
                 let blank = w.take_blank_seam();
@@ -442,11 +454,17 @@ impl<L: SlotItems> Render for ListView<'_, L> {
                     w.restore_seam(blank);
                 }
             }
+            if no_gap {
+                w.leaf_edges(LayoutKinds::TIGHT, LayoutKinds::ALL);
+            }
             w.join_arm(self.join);
             match self.units {
                 Some((slot, units)) => units.frame_unit(slot, item_index(i)?, w, &mut |w| item.write_slot("", "", w))?,
                 None => item.write_slot("", "", w)?,
             }
+        }
+        if no_gap {
+            w.leaf_edges(LayoutKinds::ALL, LayoutKinds::ALL);
         }
         w.take_blank_seam();
         match self.trailing {
