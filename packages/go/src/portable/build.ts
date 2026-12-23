@@ -4,7 +4,7 @@ import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/t
 import type { GoMap } from './map.js';
 import type { NarrowingMember } from '@sittir/types';
 import type { PointerType as Built$PointerType } from '../types.js';
-import { literalValueIs, partIs } from '@sittir/common/portable/utils';
+import { admittedWord, literalValueIs, partIs } from '@sittir/common/portable/utils';
 import type { GoNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is GoNode => isAnyNode(value);
@@ -85,6 +85,33 @@ const nonEmpty = <T>(owner: string, items: ReadonlyArray<T>): readonly [T, ...T[
 	if (first === undefined) throw new Error(owner + ' requires at least one element');
 	return [first, ...items.slice(1)];
 };
+const refusedWords0 = {
+	break: 'is a reserved word',
+	default: 'is a reserved word',
+	func: 'is a reserved word',
+	interface: 'is a reserved word',
+	select: 'is a reserved word',
+	case: 'is a reserved word',
+	defer: 'is a reserved word',
+	go: 'is a reserved word',
+	map: 'is a reserved word',
+	struct: 'is a reserved word',
+	chan: 'is a reserved word',
+	else: 'is a reserved word',
+	goto: 'is a reserved word',
+	package: 'is a reserved word',
+	switch: 'is a reserved word',
+	const: 'is a reserved word',
+	fallthrough: 'is a reserved word',
+	if: 'is a reserved word',
+	range: 'is a reserved word',
+	type: 'is a reserved word',
+	continue: 'is a reserved word',
+	for: 'is a reserved word',
+	import: 'is a reserved word',
+	return: 'is a reserved word',
+	var: 'is a reserved word'
+};
 type clause_import_wildcard$135_path$Item =
 	| PathInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
@@ -121,8 +148,9 @@ type declaration_parameter$149_names$Item =
 	| GoMap['nodes']['identifier'];
 const declaration_parameter$149_names = (value: declaration_parameter$149_names$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'ParameterDeclaration.names'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ParameterDeclaration.names'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.names', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -167,183 +195,393 @@ type declaration_parameter$149_type$Item =
 	| Unmapped<'go:map_type'>;
 const declaration_parameter$149_type = (value: declaration_parameter$149_type$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.identifier(value));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
+			return b.identifier(admittedWord(value, refusedWords0, 'ParameterDeclaration.type'));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+				b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.identifier(value));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.identifier(value));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.negatedType(b.identifier(value));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		return b.identifier(admittedWord(value, refusedWords0, 'ParameterDeclaration.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -393,8 +631,9 @@ type declaration_parameter_variadic$150_name$Item =
 	| GoMap['nodes']['identifier'];
 const declaration_parameter_variadic$150_name = (value: declaration_parameter_variadic$150_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'VariadicParameterDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'VariadicParameterDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.variadic.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -439,183 +678,393 @@ type declaration_parameter_variadic$150_type$Item =
 	| Unmapped<'go:map_type'>;
 const declaration_parameter_variadic$150_type = (value: declaration_parameter_variadic$150_type$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.identifier(value));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
+			return b.identifier(admittedWord(value, refusedWords0, 'VariadicParameterDeclaration.type'));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+				b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.identifier(value));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.identifier(value));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.negatedType(b.identifier(value));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		return b.identifier(admittedWord(value, refusedWords0, 'VariadicParameterDeclaration.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.variadic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -687,8 +1136,9 @@ type declaration_type_parameter$147_names$Item =
 	| GoMap['nodes']['identifier'];
 const declaration_type_parameter$147_names = (value: declaration_type_parameter$147_names$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'TypeParameterDeclaration.names'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypeParameterDeclaration.names'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.names', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -952,8 +1402,9 @@ type statement_break$188_label$Item =
 	| GoMap['nodes']['identifier'];
 const statement_break$188_label = (value: statement_break$188_label$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'BreakStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'BreakStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.break.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -975,8 +1426,9 @@ type statement_continue$189_label$Item =
 	| GoMap['nodes']['identifier'];
 const statement_continue$189_label = (value: statement_continue$189_label$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'ContinueStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ContinueStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.continue.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -1021,183 +1473,393 @@ type type_array$162_element$Item =
 	| Unmapped<'go:map_type'>;
 const type_array$162_element = (value: type_array$162_element$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.identifier(value));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
+			return b.identifier(admittedWord(value, refusedWords0, 'SliceType.element'));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+				b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.identifier(value));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.identifier(value));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.negatedType(b.identifier(value));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		return b.identifier(admittedWord(value, refusedWords0, 'SliceType.element'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.array.element', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -1250,8 +1912,9 @@ type type_generic$157_type$Item =
 	| GoMap['nodes']['identifier.qualified'];
 const type_generic$157_type = (value: type_generic$157_type$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'GenericType.type'));
+		return b.identifier(admittedWord(value, refusedWords0, 'GenericType.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -1300,196 +1963,533 @@ type type_generic$157_typeArguments$item$Item =
 	| Unmapped<'go:map_type'>;
 const type_generic$157_typeArguments$item = (value: type_generic$157_typeArguments$item$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.typeElem(b.identifier(value));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeBidirectional(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+			return b.typeElem(b.identifier(admittedWord(value, refusedWords0, 'TypeElem.types')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value)))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value)))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value)))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value)))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value)))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(
+							b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+						)
+					)
+				)
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value)))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value)))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value)))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value)))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value)))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(
+						b.negatedType(
+							b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+						)
+					)
+				)
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value)))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value)))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value)))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value)))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value)))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value)))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value)))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value)))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value)))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(
+						b.negatedType(
+							b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+						)
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value)))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value)))))
+				b.channelTypeBidirectional(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value)))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value)))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value)))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value)))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeSendOnly(
+							b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+						)
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value)))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value)))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.typeElem(b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value)))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value)))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeReceiveOnly(
+							b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+						)
+					)
+				)
 			);
-		return b.typeElem(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(
+							b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(
+							b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(
+						b.negatedType(
+							b.channelTypeBidirectional(
+								b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+							)
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeReceiveOnly(
+							b.channelTypeBidirectional(
+								b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+							)
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(
+							b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(
+						b.negatedType(
+							b.channelTypeBidirectional(
+								b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+							)
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeSendOnly(
+							b.channelTypeBidirectional(
+								b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+							)
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(
+							b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(
+							b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(
+							b.channelTypeBidirectional(
+								b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+							)
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.typeElem(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(
+							b.channelTypeBidirectional(
+								b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+							)
+						)
+					)
+				)
+			);
+		return b.typeElem(b.identifier(admittedWord(value, refusedWords0, 'TypeElem.types')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -1565,183 +2565,393 @@ type type_parenthesized$155_type$Item =
 	| Unmapped<'go:map_type'>;
 const type_parenthesized$155_type = (value: type_parenthesized$155_type$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.identifier(value));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
+			return b.identifier(admittedWord(value, refusedWords0, 'ParenthesizedType.type'));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+				b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.identifier(value));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.identifier(value));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.negatedType(b.identifier(value));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		return b.identifier(admittedWord(value, refusedWords0, 'ParenthesizedType.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.parenthesized.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -1814,183 +3024,393 @@ type type_pointer$159_type$Item =
 	| Unmapped<'go:map_type'>;
 const type_pointer$159_type = (value: type_pointer$159_type$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.identifier(value));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
+			return b.identifier(admittedWord(value, refusedWords0, 'PointerType.type'));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+				b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeBidirectional(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.identifier(value));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeSendOnly(
-				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
 			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.identifier(value));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.negatedType(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.channelTypeReceiveOnly(
-				b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.negatedType(b.identifier(value));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.identifier(value)));
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type'))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(
+					b.negatedType(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.identifier(admittedWord(value, refusedWords0, 'NegatedType.type')));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeSendOnly(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+				b.channelTypeBidirectional(
+					b.channelTypeReceiveOnly(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
 			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+				b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
 			);
-		return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(
+					b.channelTypeReceiveOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeReceiveOnly.value')))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeBidirectional(
+						b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+					)
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeSendOnly.value')))
+				)
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(
+					b.channelTypeSendOnly(
+						b.channelTypeBidirectional(
+							b.identifier(admittedWord(value, refusedWords0, 'ChannelTypeBidirectional.value'))
+						)
+					)
+				)
+			);
+		return b.identifier(admittedWord(value, refusedWords0, 'PointerType.type'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.pointer.type', Number.isSafeInteger(value) ? 'integer' : 'float');

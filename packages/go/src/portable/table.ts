@@ -158,6 +158,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeConstraint.types'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -180,6 +184,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -211,6 +219,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -250,6 +262,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -297,6 +313,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -352,6 +372,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -399,6 +423,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -454,6 +482,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -493,6 +525,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -540,6 +576,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -595,6 +635,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -642,6 +686,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -697,6 +745,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -736,6 +788,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -783,6 +839,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -838,6 +898,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -885,6 +949,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -940,6 +1008,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -971,6 +1043,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1010,6 +1086,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1057,6 +1137,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1112,6 +1196,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1159,6 +1247,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1214,6 +1306,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1253,6 +1349,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1300,6 +1400,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1355,6 +1459,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1402,6 +1510,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1457,6 +1569,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1496,6 +1612,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1543,6 +1663,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1598,6 +1722,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1645,6 +1773,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1700,6 +1832,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1731,6 +1867,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1770,6 +1910,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1817,6 +1961,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1872,6 +2020,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1919,6 +2071,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1974,6 +2130,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2013,6 +2173,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2060,6 +2224,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2115,6 +2283,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2162,6 +2334,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2217,6 +2393,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2256,6 +2436,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2303,6 +2487,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2358,6 +2546,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2405,6 +2597,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2460,6 +2656,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2491,6 +2691,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2530,6 +2734,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2577,6 +2785,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2632,6 +2844,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2679,6 +2895,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2734,6 +2954,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2773,6 +2997,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2820,6 +3048,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2875,6 +3107,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2922,6 +3158,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -2977,6 +3217,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3016,6 +3260,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3063,6 +3311,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3118,6 +3370,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3165,6 +3421,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3266,6 +3526,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'EmptyLabeledStatement.label'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3321,6 +3585,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -3371,6 +3639,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'EmptyLabeledStatement.label'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3418,6 +3690,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeCase.types'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3440,6 +3716,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3471,6 +3751,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3510,6 +3794,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3557,6 +3845,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3612,6 +3904,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3659,6 +3955,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3714,6 +4014,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3753,6 +4057,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3800,6 +4108,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3855,6 +4167,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3902,6 +4218,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3957,6 +4277,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -3996,6 +4320,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4043,6 +4371,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4098,6 +4430,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4145,6 +4481,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4200,6 +4540,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4231,6 +4575,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4270,6 +4618,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4317,6 +4669,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4372,6 +4728,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4419,6 +4779,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4474,6 +4838,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4513,6 +4881,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4560,6 +4932,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4615,6 +4991,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4662,6 +5042,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4717,6 +5101,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4756,6 +5144,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4803,6 +5195,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4858,6 +5254,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4905,6 +5305,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4960,6 +5364,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4991,6 +5399,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5030,6 +5442,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5077,6 +5493,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5132,6 +5552,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5179,6 +5603,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5234,6 +5662,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5273,6 +5705,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5320,6 +5756,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5375,6 +5815,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5422,6 +5866,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5477,6 +5925,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5516,6 +5968,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5563,6 +6019,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5618,6 +6078,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5665,6 +6129,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5720,6 +6188,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5751,6 +6223,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5790,6 +6266,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5837,6 +6317,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5892,6 +6376,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5939,6 +6427,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5994,6 +6486,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6033,6 +6529,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6080,6 +6580,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6135,6 +6639,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6182,6 +6690,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6237,6 +6749,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6276,6 +6792,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6323,6 +6843,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6378,6 +6902,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6425,6 +6953,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6507,6 +7039,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'EmptyLabeledStatement.label'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6612,6 +7148,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 1,
+										site: 'ImportSpec.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6788,6 +7328,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeSpec.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6841,6 +7385,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 157, 159, 160, 162, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeSpec.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6851,6 +7399,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6882,6 +7434,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6921,6 +7477,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6968,6 +7528,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7023,6 +7587,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7070,6 +7638,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7125,6 +7697,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7164,6 +7740,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7211,6 +7791,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7266,6 +7850,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7313,6 +7901,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7368,6 +7960,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7407,6 +8003,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7454,6 +8054,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7509,6 +8113,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7556,6 +8164,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7611,6 +8223,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7642,6 +8258,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7681,6 +8301,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7728,6 +8352,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7783,6 +8411,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7830,6 +8462,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7885,6 +8521,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7924,6 +8564,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7971,6 +8615,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8026,6 +8674,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8073,6 +8725,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8128,6 +8784,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8167,6 +8827,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8214,6 +8878,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8269,6 +8937,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8316,6 +8988,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8371,6 +9047,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8402,6 +9082,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8441,6 +9125,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8488,6 +9176,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8543,6 +9235,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8590,6 +9286,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8645,6 +9345,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8684,6 +9388,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8731,6 +9439,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8786,6 +9498,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8833,6 +9549,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8888,6 +9608,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8927,6 +9651,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8974,6 +9702,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9029,6 +9761,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9076,6 +9812,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9131,6 +9871,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9162,6 +9906,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9201,6 +9949,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9248,6 +10000,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9303,6 +10059,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9350,6 +10110,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9405,6 +10169,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9444,6 +10212,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9491,6 +10263,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9546,6 +10322,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9593,6 +10373,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9648,6 +10432,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9687,6 +10475,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9734,6 +10526,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9789,6 +10585,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9836,6 +10636,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9923,6 +10727,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ConstSpec.names'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9982,6 +10790,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ConstSpec.names'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10041,6 +10853,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ConstSpec.names'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10099,6 +10915,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FunctionDeclaration.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10187,6 +11007,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FunctionDeclaration.returnType'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10224,6 +11048,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10255,6 +11083,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10294,6 +11126,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10341,6 +11177,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10396,6 +11236,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10443,6 +11287,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10498,6 +11346,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10537,6 +11389,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10584,6 +11440,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10639,6 +11499,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10686,6 +11550,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10741,6 +11609,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10780,6 +11652,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10827,6 +11703,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10882,6 +11762,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10929,6 +11813,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10984,6 +11872,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11015,6 +11907,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11054,6 +11950,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11101,6 +12001,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11156,6 +12060,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11203,6 +12111,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11258,6 +12170,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11297,6 +12213,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11344,6 +12264,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11399,6 +12323,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11446,6 +12374,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11501,6 +12433,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11540,6 +12476,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11587,6 +12527,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11642,6 +12586,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11689,6 +12637,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11744,6 +12696,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11775,6 +12731,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11814,6 +12774,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11861,6 +12825,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11916,6 +12884,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11963,6 +12935,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12018,6 +12994,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12057,6 +13037,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12104,6 +13088,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12159,6 +13147,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12206,6 +13198,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12261,6 +13257,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12300,6 +13300,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12347,6 +13351,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12402,6 +13410,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12449,6 +13461,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12504,6 +13520,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12535,6 +13555,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12574,6 +13598,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12621,6 +13649,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12676,6 +13708,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12723,6 +13759,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12778,6 +13818,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12817,6 +13861,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12864,6 +13912,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12919,6 +13971,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12966,6 +14022,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13021,6 +14081,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13060,6 +14124,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13107,6 +14175,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13162,6 +14234,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13209,6 +14285,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13310,6 +14390,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FunctionDeclaration.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13398,6 +14482,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FunctionDeclaration.returnType'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13435,6 +14523,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13466,6 +14558,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13505,6 +14601,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13552,6 +14652,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13607,6 +14711,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13654,6 +14762,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13709,6 +14821,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13748,6 +14864,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13795,6 +14915,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13850,6 +14974,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13897,6 +15025,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13952,6 +15084,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13991,6 +15127,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14038,6 +15178,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14093,6 +15237,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14140,6 +15288,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14195,6 +15347,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14226,6 +15382,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14265,6 +15425,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14312,6 +15476,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14367,6 +15535,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14414,6 +15586,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14469,6 +15645,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14508,6 +15688,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14555,6 +15739,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14610,6 +15798,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14657,6 +15849,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14712,6 +15908,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14751,6 +15951,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14798,6 +16002,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14853,6 +16061,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14900,6 +16112,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14955,6 +16171,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -14986,6 +16206,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15025,6 +16249,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15072,6 +16300,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15127,6 +16359,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15174,6 +16410,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15229,6 +16469,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15268,6 +16512,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15315,6 +16563,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15370,6 +16622,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15417,6 +16673,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15472,6 +16732,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15511,6 +16775,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15558,6 +16826,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15613,6 +16885,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15660,6 +16936,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15715,6 +16995,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15746,6 +17030,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15785,6 +17073,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15832,6 +17124,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15887,6 +17183,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15934,6 +17234,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -15989,6 +17293,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16028,6 +17336,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16075,6 +17387,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16130,6 +17446,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16177,6 +17497,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16232,6 +17556,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16271,6 +17599,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16318,6 +17650,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16373,6 +17709,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16420,6 +17760,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16522,6 +17866,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FunctionDeclaration.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16610,6 +17958,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FunctionDeclaration.returnType'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16647,6 +17999,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16678,6 +18034,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16717,6 +18077,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16764,6 +18128,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16819,6 +18187,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16866,6 +18238,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16921,6 +18297,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16960,6 +18340,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17007,6 +18391,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17062,6 +18450,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17109,6 +18501,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17164,6 +18560,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17203,6 +18603,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17250,6 +18654,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17305,6 +18713,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17352,6 +18764,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17407,6 +18823,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17438,6 +18858,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17477,6 +18901,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17524,6 +18952,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17579,6 +19011,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17626,6 +19062,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17681,6 +19121,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17720,6 +19164,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17767,6 +19215,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17822,6 +19274,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17869,6 +19325,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17924,6 +19384,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17963,6 +19427,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18010,6 +19478,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18065,6 +19537,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18112,6 +19588,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18167,6 +19647,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18198,6 +19682,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18237,6 +19725,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18284,6 +19776,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18339,6 +19835,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18386,6 +19886,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18441,6 +19945,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18480,6 +19988,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18527,6 +20039,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18582,6 +20098,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18629,6 +20149,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18684,6 +20208,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18723,6 +20251,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18770,6 +20302,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18825,6 +20361,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18872,6 +20412,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18927,6 +20471,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18958,6 +20506,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18997,6 +20549,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19044,6 +20600,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19099,6 +20659,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19146,6 +20710,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19201,6 +20769,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19240,6 +20812,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19287,6 +20863,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19342,6 +20922,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19389,6 +20973,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19444,6 +21032,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19483,6 +21075,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19530,6 +21126,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19585,6 +21185,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19632,6 +21236,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19734,6 +21342,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FunctionDeclaration.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19823,6 +21435,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FunctionDeclaration.returnType'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19860,6 +21476,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19891,6 +21511,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19930,6 +21554,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -19977,6 +21605,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20032,6 +21664,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20079,6 +21715,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20134,6 +21774,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20173,6 +21817,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20220,6 +21868,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20275,6 +21927,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20322,6 +21978,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20377,6 +22037,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20416,6 +22080,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20463,6 +22131,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20518,6 +22190,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20565,6 +22241,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20620,6 +22300,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20651,6 +22335,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20690,6 +22378,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20737,6 +22429,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20792,6 +22488,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20839,6 +22539,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20894,6 +22598,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20933,6 +22641,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -20980,6 +22692,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21035,6 +22751,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21082,6 +22802,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21137,6 +22861,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21176,6 +22904,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21223,6 +22955,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21278,6 +23014,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21325,6 +23065,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21380,6 +23124,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21411,6 +23159,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21450,6 +23202,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21497,6 +23253,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21552,6 +23312,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21599,6 +23363,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21654,6 +23422,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21693,6 +23465,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21740,6 +23516,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21795,6 +23575,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21842,6 +23626,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21897,6 +23685,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21936,6 +23728,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -21983,6 +23779,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22038,6 +23838,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22085,6 +23889,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22140,6 +23948,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22171,6 +23983,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22210,6 +24026,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22257,6 +24077,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22312,6 +24136,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22359,6 +24187,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22414,6 +24246,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22453,6 +24289,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22500,6 +24340,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22555,6 +24399,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22602,6 +24450,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22657,6 +24509,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22696,6 +24552,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22743,6 +24603,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22798,6 +24662,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22845,6 +24713,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22932,6 +24804,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FieldDeclaration.names'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22956,6 +24832,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FieldDeclaration.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22977,6 +24857,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23008,6 +24892,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23047,6 +24935,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23094,6 +24986,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23149,6 +25045,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23196,6 +25096,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23251,6 +25155,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23290,6 +25198,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23337,6 +25249,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23392,6 +25308,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23439,6 +25359,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23494,6 +25418,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23533,6 +25461,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23580,6 +25512,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23635,6 +25571,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23682,6 +25622,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23737,6 +25681,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23768,6 +25716,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23807,6 +25759,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23854,6 +25810,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23909,6 +25869,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -23956,6 +25920,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24011,6 +25979,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24050,6 +26022,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24097,6 +26073,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24152,6 +26132,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24199,6 +26183,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24254,6 +26242,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24293,6 +26285,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24340,6 +26336,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24395,6 +26395,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24442,6 +26446,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24497,6 +26505,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24528,6 +26540,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24567,6 +26583,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24614,6 +26634,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24669,6 +26693,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24716,6 +26744,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24771,6 +26803,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24810,6 +26846,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24857,6 +26897,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24912,6 +26956,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -24959,6 +27007,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25014,6 +27066,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25053,6 +27109,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25100,6 +27160,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25155,6 +27219,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25202,6 +27270,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25257,6 +27329,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25288,6 +27364,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25327,6 +27407,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25374,6 +27458,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25429,6 +27517,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25476,6 +27568,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25531,6 +27627,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25570,6 +27670,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25617,6 +27721,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25672,6 +27780,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25719,6 +27831,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25774,6 +27890,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25813,6 +27933,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25860,6 +27984,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25915,6 +28043,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -25962,6 +28094,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26076,6 +28212,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FieldDeclaration.names'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26100,6 +28240,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FieldDeclaration.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26121,6 +28265,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26152,6 +28300,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26191,6 +28343,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26238,6 +28394,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26293,6 +28453,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26340,6 +28504,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26395,6 +28563,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26434,6 +28606,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26481,6 +28657,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26536,6 +28716,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26583,6 +28767,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26638,6 +28826,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26677,6 +28869,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26724,6 +28920,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26779,6 +28979,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26826,6 +29030,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26881,6 +29089,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26912,6 +29124,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26951,6 +29167,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -26998,6 +29218,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27053,6 +29277,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27100,6 +29328,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27155,6 +29387,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27194,6 +29430,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27241,6 +29481,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27296,6 +29540,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27343,6 +29591,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27398,6 +29650,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27437,6 +29693,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27484,6 +29744,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27539,6 +29803,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27586,6 +29854,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27641,6 +29913,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27672,6 +29948,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27711,6 +29991,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27758,6 +30042,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27813,6 +30101,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27860,6 +30152,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27915,6 +30211,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -27954,6 +30254,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28001,6 +30305,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28056,6 +30364,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28103,6 +30415,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28158,6 +30474,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28197,6 +30517,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28244,6 +30568,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28299,6 +30627,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28346,6 +30678,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28401,6 +30737,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28432,6 +30772,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28471,6 +30815,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28518,6 +30866,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28573,6 +30925,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28620,6 +30976,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28675,6 +31035,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28714,6 +31078,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28761,6 +31129,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28816,6 +31188,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28863,6 +31239,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28918,6 +31298,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -28957,6 +31341,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29004,6 +31392,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29059,6 +31451,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29106,6 +31502,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29225,6 +31625,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FieldDeclaration.names'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29249,6 +31653,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FieldDeclaration.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29270,6 +31678,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29301,6 +31713,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29340,6 +31756,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29387,6 +31807,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29442,6 +31866,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29489,6 +31917,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29544,6 +31976,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29583,6 +32019,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29630,6 +32070,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29685,6 +32129,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29732,6 +32180,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29787,6 +32239,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29826,6 +32282,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29873,6 +32333,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29928,6 +32392,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -29975,6 +32443,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30030,6 +32502,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30061,6 +32537,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30100,6 +32580,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30147,6 +32631,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30202,6 +32690,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30249,6 +32741,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30304,6 +32800,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30343,6 +32843,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30390,6 +32894,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30445,6 +32953,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30492,6 +33004,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30547,6 +33063,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30586,6 +33106,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30633,6 +33157,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30688,6 +33216,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30735,6 +33267,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30790,6 +33326,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30821,6 +33361,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30860,6 +33404,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30907,6 +33455,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -30962,6 +33514,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31009,6 +33565,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31064,6 +33624,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31103,6 +33667,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31150,6 +33718,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31205,6 +33777,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31252,6 +33828,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31307,6 +33887,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31346,6 +33930,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31393,6 +33981,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31448,6 +34040,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31495,6 +34091,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31550,6 +34150,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31581,6 +34185,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31620,6 +34228,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31667,6 +34279,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31722,6 +34338,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31769,6 +34389,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31824,6 +34448,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31863,6 +34491,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31910,6 +34542,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -31965,6 +34601,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32012,6 +34652,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32067,6 +34711,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32106,6 +34754,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32153,6 +34805,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32208,6 +34864,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32255,6 +34915,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32407,6 +35071,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'MethodDeclaration.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32463,6 +35131,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'MethodDeclaration.returnType'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32500,6 +35172,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32531,6 +35207,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32570,6 +35250,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32617,6 +35301,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32672,6 +35360,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32719,6 +35411,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32774,6 +35470,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32813,6 +35513,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32860,6 +35564,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32915,6 +35623,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -32962,6 +35674,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33017,6 +35733,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33056,6 +35776,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33103,6 +35827,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33158,6 +35886,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33205,6 +35937,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33260,6 +35996,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33291,6 +36031,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33330,6 +36074,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33377,6 +36125,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33432,6 +36184,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33479,6 +36235,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33534,6 +36294,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33573,6 +36337,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33620,6 +36388,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33675,6 +36447,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33722,6 +36498,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33777,6 +36557,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33816,6 +36600,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33863,6 +36651,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33918,6 +36710,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -33965,6 +36761,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34020,6 +36820,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34051,6 +36855,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34090,6 +36898,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34137,6 +36949,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34192,6 +37008,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34239,6 +37059,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34294,6 +37118,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34333,6 +37161,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34380,6 +37212,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34435,6 +37271,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34482,6 +37322,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34537,6 +37381,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34576,6 +37424,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34623,6 +37475,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34678,6 +37534,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34725,6 +37585,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34780,6 +37644,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34811,6 +37679,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34850,6 +37722,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34897,6 +37773,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34952,6 +37832,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -34999,6 +37883,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35054,6 +37942,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35093,6 +37985,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35140,6 +38036,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35195,6 +38095,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35242,6 +38146,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35297,6 +38205,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35336,6 +38248,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35383,6 +38299,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35438,6 +38358,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35485,6 +38409,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35621,6 +38549,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'MethodDeclaration.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35677,6 +38609,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'MethodDeclaration.returnType'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35714,6 +38650,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35745,6 +38685,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35784,6 +38728,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35831,6 +38779,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35886,6 +38838,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35933,6 +38889,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -35988,6 +38948,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36027,6 +38991,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36074,6 +39042,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36129,6 +39101,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36176,6 +39152,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36231,6 +39211,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36270,6 +39254,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36317,6 +39305,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36372,6 +39364,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36419,6 +39415,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36474,6 +39474,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36505,6 +39509,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36544,6 +39552,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36591,6 +39603,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36646,6 +39662,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36693,6 +39713,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36748,6 +39772,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36787,6 +39815,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36834,6 +39866,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36889,6 +39925,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36936,6 +39976,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -36991,6 +40035,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37030,6 +40078,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37077,6 +40129,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37132,6 +40188,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37179,6 +40239,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37234,6 +40298,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37265,6 +40333,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37304,6 +40376,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37351,6 +40427,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37406,6 +40486,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37453,6 +40537,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37508,6 +40596,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37547,6 +40639,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37594,6 +40690,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37649,6 +40749,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37696,6 +40800,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37751,6 +40859,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37790,6 +40902,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37837,6 +40953,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37892,6 +41012,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37939,6 +41063,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -37994,6 +41122,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38025,6 +41157,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38064,6 +41200,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38111,6 +41251,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38166,6 +41310,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38213,6 +41361,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38268,6 +41420,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38307,6 +41463,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38354,6 +41514,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38409,6 +41573,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38456,6 +41624,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38511,6 +41683,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38550,6 +41726,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38597,6 +41777,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38652,6 +41836,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38699,6 +41887,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38835,6 +42027,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'MethodDeclaration.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38891,6 +42087,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'MethodDeclaration.returnType'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38928,6 +42128,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38959,6 +42163,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -38998,6 +42206,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39045,6 +42257,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39100,6 +42316,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39147,6 +42367,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39202,6 +42426,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39241,6 +42469,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39288,6 +42520,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39343,6 +42579,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39390,6 +42630,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39445,6 +42689,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39484,6 +42732,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39531,6 +42783,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39586,6 +42842,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39633,6 +42893,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39688,6 +42952,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39719,6 +42987,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39758,6 +43030,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39805,6 +43081,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39860,6 +43140,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39907,6 +43191,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -39962,6 +43250,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40001,6 +43293,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40048,6 +43344,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40103,6 +43403,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40150,6 +43454,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40205,6 +43513,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40244,6 +43556,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40291,6 +43607,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40346,6 +43666,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40393,6 +43717,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40448,6 +43776,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40479,6 +43811,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40518,6 +43854,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40565,6 +43905,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40620,6 +43964,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40667,6 +44015,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40722,6 +44074,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40761,6 +44117,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40808,6 +44168,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40863,6 +44227,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40910,6 +44278,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -40965,6 +44337,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41004,6 +44380,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41051,6 +44431,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41106,6 +44490,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41153,6 +44541,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41208,6 +44600,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41239,6 +44635,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41278,6 +44678,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41325,6 +44729,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41380,6 +44788,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41427,6 +44839,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41482,6 +44898,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41521,6 +44941,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41568,6 +44992,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41623,6 +45051,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41670,6 +45102,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41725,6 +45161,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41764,6 +45204,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41811,6 +45255,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41866,6 +45314,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -41913,6 +45365,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42016,6 +45472,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'MethodElem.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42072,6 +45532,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'MethodElem.returnType'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42109,6 +45573,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42140,6 +45608,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42179,6 +45651,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42226,6 +45702,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42281,6 +45761,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42328,6 +45812,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42383,6 +45871,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42422,6 +45914,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42469,6 +45965,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42524,6 +46024,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42571,6 +46075,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42626,6 +46134,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42665,6 +46177,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42712,6 +46228,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42767,6 +46287,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42814,6 +46338,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42869,6 +46397,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42900,6 +46432,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42939,6 +46475,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -42986,6 +46526,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43041,6 +46585,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43088,6 +46636,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43143,6 +46695,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43182,6 +46738,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43229,6 +46789,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43284,6 +46848,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43331,6 +46899,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43386,6 +46958,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43425,6 +47001,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43472,6 +47052,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43527,6 +47111,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43574,6 +47162,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43629,6 +47221,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43660,6 +47256,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43699,6 +47299,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43746,6 +47350,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43801,6 +47409,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43848,6 +47460,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43903,6 +47519,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43942,6 +47562,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -43989,6 +47613,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44044,6 +47672,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44091,6 +47723,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44146,6 +47782,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44185,6 +47825,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44232,6 +47876,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44287,6 +47935,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44334,6 +47986,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44389,6 +48045,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44420,6 +48080,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44459,6 +48123,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44506,6 +48174,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44561,6 +48233,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44608,6 +48284,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44663,6 +48343,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44702,6 +48386,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44749,6 +48437,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44804,6 +48496,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44851,6 +48547,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44906,6 +48606,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44945,6 +48649,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -44992,6 +48700,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45047,6 +48759,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45094,6 +48810,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45182,6 +48902,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ParameterDeclaration.names'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45205,6 +48929,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ParameterDeclaration.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45226,6 +48954,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45257,6 +48989,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45296,6 +49032,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45343,6 +49083,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45398,6 +49142,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45445,6 +49193,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45500,6 +49252,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45539,6 +49295,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45586,6 +49346,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45641,6 +49405,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45688,6 +49456,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45743,6 +49515,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45782,6 +49558,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45829,6 +49609,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45884,6 +49668,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45931,6 +49719,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -45986,6 +49778,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46017,6 +49813,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46056,6 +49856,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46103,6 +49907,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46158,6 +49966,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46205,6 +50017,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46260,6 +50076,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46299,6 +50119,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46346,6 +50170,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46401,6 +50229,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46448,6 +50280,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46503,6 +50339,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46542,6 +50382,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46589,6 +50433,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46644,6 +50492,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46691,6 +50543,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46746,6 +50602,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46777,6 +50637,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46816,6 +50680,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46863,6 +50731,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46918,6 +50790,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -46965,6 +50841,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47020,6 +50900,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47059,6 +50943,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47106,6 +50994,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47161,6 +51053,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47208,6 +51104,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47263,6 +51163,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47302,6 +51206,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47349,6 +51257,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47404,6 +51316,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47451,6 +51367,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47506,6 +51426,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47537,6 +51461,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47576,6 +51504,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47623,6 +51555,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47678,6 +51614,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47725,6 +51665,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47780,6 +51724,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47819,6 +51767,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47866,6 +51818,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47921,6 +51877,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -47968,6 +51928,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48023,6 +51987,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48062,6 +52030,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48109,6 +52081,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48164,6 +52140,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48211,6 +52191,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48298,6 +52282,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'VariadicParameterDeclaration.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48320,6 +52308,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'VariadicParameterDeclaration.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48341,6 +52333,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48372,6 +52368,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48411,6 +52411,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48458,6 +52462,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48513,6 +52521,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48560,6 +52572,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48615,6 +52631,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48654,6 +52674,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48701,6 +52725,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48756,6 +52784,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48803,6 +52835,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48858,6 +52894,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48897,6 +52937,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48944,6 +52988,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -48999,6 +53047,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49046,6 +53098,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49101,6 +53157,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49132,6 +53192,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49171,6 +53235,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49218,6 +53286,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49273,6 +53345,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49320,6 +53396,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49375,6 +53455,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49414,6 +53498,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49461,6 +53549,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49516,6 +53608,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49563,6 +53659,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49618,6 +53718,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49657,6 +53761,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49704,6 +53812,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49759,6 +53871,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49806,6 +53922,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49861,6 +53981,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49892,6 +54016,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49931,6 +54059,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -49978,6 +54110,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50033,6 +54169,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50080,6 +54220,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50135,6 +54279,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50174,6 +54322,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50221,6 +54373,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50276,6 +54432,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50323,6 +54483,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50378,6 +54542,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50417,6 +54585,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50464,6 +54636,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50519,6 +54695,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50566,6 +54746,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50621,6 +54805,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50652,6 +54840,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50691,6 +54883,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50738,6 +54934,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50793,6 +54993,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50840,6 +55044,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50895,6 +55103,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50934,6 +55146,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -50981,6 +55197,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51036,6 +55256,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51083,6 +55307,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51138,6 +55366,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51177,6 +55409,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51224,6 +55460,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51279,6 +55519,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51326,6 +55570,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51412,6 +55660,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeSpec.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51521,6 +55773,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeSpec.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51619,6 +55875,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeSpec.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51673,6 +55933,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeSpec.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51694,6 +55958,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51725,6 +55993,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51764,6 +56036,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51811,6 +56087,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51866,6 +56146,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51913,6 +56197,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -51968,6 +56256,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52007,6 +56299,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52054,6 +56350,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52109,6 +56409,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52156,6 +56460,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52211,6 +56519,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52250,6 +56562,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52297,6 +56613,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52352,6 +56672,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52399,6 +56723,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52454,6 +56782,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52485,6 +56817,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52524,6 +56860,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52571,6 +56911,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52626,6 +56970,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52673,6 +57021,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52728,6 +57080,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52767,6 +57123,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52814,6 +57174,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52869,6 +57233,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52916,6 +57284,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -52971,6 +57343,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53010,6 +57386,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53057,6 +57437,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53112,6 +57496,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53159,6 +57547,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53214,6 +57606,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53245,6 +57641,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53284,6 +57684,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53331,6 +57735,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53386,6 +57794,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53433,6 +57845,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53488,6 +57904,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53527,6 +57947,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53574,6 +57998,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53629,6 +58057,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53676,6 +58108,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53731,6 +58167,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53770,6 +58210,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53817,6 +58261,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53872,6 +58320,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53919,6 +58371,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -53974,6 +58430,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54005,6 +58465,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54044,6 +58508,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54091,6 +58559,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54146,6 +58618,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54193,6 +58669,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54248,6 +58728,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54287,6 +58771,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54334,6 +58822,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54389,6 +58881,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54436,6 +58932,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54491,6 +58991,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54530,6 +59034,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54577,6 +59085,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54632,6 +59144,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54679,6 +59195,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54774,6 +59294,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeSpec.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54828,6 +59352,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeSpec.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54849,6 +59377,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54880,6 +59412,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54919,6 +59455,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -54966,6 +59506,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55021,6 +59565,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55068,6 +59616,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55123,6 +59675,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55162,6 +59718,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55209,6 +59769,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55264,6 +59828,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55311,6 +59879,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55366,6 +59938,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55405,6 +59981,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55452,6 +60032,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55507,6 +60091,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55554,6 +60142,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55609,6 +60201,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55640,6 +60236,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55679,6 +60279,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55726,6 +60330,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55781,6 +60389,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55828,6 +60440,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55883,6 +60499,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55922,6 +60542,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -55969,6 +60593,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56024,6 +60652,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56071,6 +60703,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56126,6 +60762,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56165,6 +60805,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56212,6 +60856,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56267,6 +60915,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56314,6 +60966,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56369,6 +61025,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56400,6 +61060,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56439,6 +61103,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56486,6 +61154,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56541,6 +61213,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56588,6 +61264,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56643,6 +61323,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56682,6 +61366,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56729,6 +61417,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56784,6 +61476,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56831,6 +61527,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56886,6 +61586,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56925,6 +61629,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -56972,6 +61680,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57027,6 +61739,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57074,6 +61790,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57129,6 +61849,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57160,6 +61884,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57199,6 +61927,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57246,6 +61978,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57301,6 +62037,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57348,6 +62088,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57403,6 +62147,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57442,6 +62190,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57489,6 +62241,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57544,6 +62300,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57591,6 +62351,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57646,6 +62410,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57685,6 +62453,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57732,6 +62504,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57787,6 +62563,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57834,6 +62614,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57929,6 +62713,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeAlias.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -57983,6 +62771,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeAlias.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58004,6 +62796,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58035,6 +62831,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58074,6 +62874,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58121,6 +62925,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58176,6 +62984,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58223,6 +63035,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58278,6 +63094,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58317,6 +63137,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58364,6 +63188,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58419,6 +63247,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58466,6 +63298,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58521,6 +63357,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58560,6 +63400,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58607,6 +63451,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58662,6 +63510,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58709,6 +63561,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58764,6 +63620,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58795,6 +63655,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58834,6 +63698,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58881,6 +63749,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58936,6 +63808,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -58983,6 +63859,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59038,6 +63918,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59077,6 +63961,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59124,6 +64012,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59179,6 +64071,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59226,6 +64122,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59281,6 +64181,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59320,6 +64224,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59367,6 +64275,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59422,6 +64334,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59469,6 +64385,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59524,6 +64444,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59555,6 +64479,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59594,6 +64522,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59641,6 +64573,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59696,6 +64632,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59743,6 +64683,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59798,6 +64742,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59837,6 +64785,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59884,6 +64836,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59939,6 +64895,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -59986,6 +64946,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60041,6 +65005,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60080,6 +65048,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60127,6 +65099,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60182,6 +65158,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60229,6 +65209,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60284,6 +65268,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60315,6 +65303,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60354,6 +65346,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60401,6 +65397,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60456,6 +65456,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60503,6 +65507,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60558,6 +65566,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60597,6 +65609,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60644,6 +65660,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60699,6 +65719,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60746,6 +65770,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60801,6 +65829,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60840,6 +65872,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60887,6 +65923,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60942,6 +65982,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -60989,6 +66033,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61075,6 +66123,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeAlias.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61129,6 +66181,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeAlias.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61150,6 +66206,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61181,6 +66241,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61220,6 +66284,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61267,6 +66335,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61322,6 +66394,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61369,6 +66445,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61424,6 +66504,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61463,6 +66547,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61510,6 +66598,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61565,6 +66657,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61612,6 +66708,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61667,6 +66767,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61706,6 +66810,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61753,6 +66861,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61808,6 +66920,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61855,6 +66971,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61910,6 +67030,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61941,6 +67065,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -61980,6 +67108,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62027,6 +67159,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62082,6 +67218,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62129,6 +67269,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62184,6 +67328,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62223,6 +67371,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62270,6 +67422,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62325,6 +67481,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62372,6 +67532,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62427,6 +67591,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62466,6 +67634,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62513,6 +67685,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62568,6 +67744,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62615,6 +67795,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62670,6 +67854,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62701,6 +67889,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62740,6 +67932,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62787,6 +67983,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62842,6 +68042,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62889,6 +68093,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62944,6 +68152,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -62983,6 +68195,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63030,6 +68246,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63085,6 +68305,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63132,6 +68356,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63187,6 +68415,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63226,6 +68458,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63273,6 +68509,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63328,6 +68568,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63375,6 +68619,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63430,6 +68678,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63461,6 +68713,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63500,6 +68756,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63547,6 +68807,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63602,6 +68866,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63649,6 +68917,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63704,6 +68976,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63743,6 +69019,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63790,6 +69070,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63845,6 +69129,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63892,6 +69180,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63947,6 +69239,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -63986,6 +69282,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64033,6 +69333,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64088,6 +69392,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64135,6 +69443,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64221,6 +69533,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeAlias.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64275,6 +69591,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeAlias.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64296,6 +69616,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64327,6 +69651,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64366,6 +69694,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64413,6 +69745,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64468,6 +69804,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64515,6 +69855,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64570,6 +69914,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64609,6 +69957,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64656,6 +70008,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64711,6 +70067,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64758,6 +70118,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64813,6 +70177,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64852,6 +70220,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64899,6 +70271,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -64954,6 +70330,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65001,6 +70381,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65056,6 +70440,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65087,6 +70475,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65126,6 +70518,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65173,6 +70569,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65228,6 +70628,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65275,6 +70679,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65330,6 +70738,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65369,6 +70781,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65416,6 +70832,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65471,6 +70891,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65518,6 +70942,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65573,6 +71001,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65612,6 +71044,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65659,6 +71095,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65714,6 +71154,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65761,6 +71205,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65816,6 +71264,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65847,6 +71299,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65886,6 +71342,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65933,6 +71393,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -65988,6 +71452,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66035,6 +71503,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66090,6 +71562,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66129,6 +71605,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66176,6 +71656,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66231,6 +71715,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66278,6 +71766,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66333,6 +71825,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66372,6 +71868,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66419,6 +71919,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66474,6 +71978,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66521,6 +72029,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66576,6 +72088,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66607,6 +72123,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66646,6 +72166,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66693,6 +72217,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66748,6 +72276,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66795,6 +72327,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66850,6 +72386,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66889,6 +72429,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66936,6 +72480,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -66991,6 +72539,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -67038,6 +72590,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -67093,6 +72649,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -67132,6 +72692,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -67179,6 +72743,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -67234,6 +72802,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -67281,6 +72853,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -67368,6 +72944,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeParameterDeclaration.names'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -67430,6 +73010,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'VarSpec.names'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -67461,6 +73045,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -67523,6 +73111,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -67567,6 +73159,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -67633,6 +73229,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'VarSpec.names'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -67664,6 +73264,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -67720,6 +73324,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'VarSpec.names'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -67751,6 +73359,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -67815,6 +73427,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'LiteralElement.content'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -67878,6 +73494,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'LiteralElement.content'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -67955,6 +73575,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'VariadicArgument.expression'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68012,6 +73636,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68086,6 +73714,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68150,6 +73782,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68195,6 +73831,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68268,6 +73908,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68313,6 +73957,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68386,6 +74034,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68431,6 +74083,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68504,6 +74160,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68549,6 +74209,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68622,6 +74286,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68667,6 +74335,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68740,6 +74412,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68785,6 +74461,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68858,6 +74538,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68903,6 +74587,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -68976,6 +74664,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69021,6 +74713,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69094,6 +74790,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69139,6 +74839,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69212,6 +74916,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69257,6 +74965,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69324,6 +75036,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69393,6 +75109,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69444,6 +75164,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69476,6 +75200,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69536,6 +75264,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69568,6 +75300,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69628,6 +75364,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69660,6 +75400,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69720,6 +75464,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69752,6 +75500,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69812,6 +75564,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69844,6 +75600,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69904,6 +75664,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69936,6 +75700,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -69996,6 +75764,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70028,6 +75800,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70088,6 +75864,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70120,6 +75900,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70180,6 +75964,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70212,6 +76000,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70272,6 +76064,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70304,6 +76100,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70364,6 +76164,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70396,6 +76200,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70456,6 +76264,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70488,6 +76300,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70548,6 +76364,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70580,6 +76400,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70640,6 +76464,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70672,6 +76500,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70732,6 +76564,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70764,6 +76600,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70824,6 +76664,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70856,6 +76700,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70915,6 +76763,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -70946,6 +76798,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -71005,6 +76861,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.left'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -71036,6 +76896,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BinaryExpression.right'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -71134,6 +76998,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeAssertionExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -71161,6 +77029,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeAssertionExpression.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71182,6 +77054,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71213,6 +77089,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71252,6 +77132,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71299,6 +77183,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71354,6 +77242,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71401,6 +77293,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71456,6 +77352,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71495,6 +77395,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71542,6 +77446,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71597,6 +77505,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71644,6 +77556,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71699,6 +77615,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71738,6 +77658,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71785,6 +77709,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71840,6 +77768,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71887,6 +77819,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71942,6 +77878,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -71973,6 +77913,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72012,6 +77956,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72059,6 +78007,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72114,6 +78066,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72161,6 +78117,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72216,6 +78176,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72255,6 +78219,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72302,6 +78270,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72357,6 +78329,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72404,6 +78380,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72459,6 +78439,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72498,6 +78482,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72545,6 +78533,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72600,6 +78592,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72647,6 +78643,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72702,6 +78702,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72733,6 +78737,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72772,6 +78780,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72819,6 +78831,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72874,6 +78890,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72921,6 +78941,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -72976,6 +79000,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73015,6 +79043,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73062,6 +79094,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73117,6 +79153,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73164,6 +79204,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73219,6 +79263,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73258,6 +79306,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73305,6 +79357,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73360,6 +79416,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73407,6 +79467,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73462,6 +79526,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73493,6 +79561,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73532,6 +79604,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73579,6 +79655,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73634,6 +79714,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73681,6 +79765,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73736,6 +79824,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73775,6 +79867,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73822,6 +79918,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73877,6 +79977,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73924,6 +80028,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -73979,6 +80087,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74018,6 +80130,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74065,6 +80181,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74120,6 +80240,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74167,6 +80291,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74253,6 +80381,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeConversionExpression.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74274,6 +80406,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74305,6 +80441,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74344,6 +80484,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74391,6 +80535,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74446,6 +80594,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74493,6 +80645,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74548,6 +80704,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74587,6 +80747,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74634,6 +80798,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74689,6 +80857,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74736,6 +80908,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74791,6 +80967,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74830,6 +81010,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74877,6 +81061,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74932,6 +81120,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -74979,6 +81171,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75034,6 +81230,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75065,6 +81265,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75104,6 +81308,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75151,6 +81359,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75206,6 +81418,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75253,6 +81469,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75308,6 +81528,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75347,6 +81571,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75394,6 +81622,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75449,6 +81681,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75496,6 +81732,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75551,6 +81791,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75590,6 +81834,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75637,6 +81885,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75692,6 +81944,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75739,6 +81995,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75794,6 +82054,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75825,6 +82089,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75864,6 +82132,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75911,6 +82183,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75966,6 +82242,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76013,6 +82293,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76068,6 +82352,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76107,6 +82395,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76154,6 +82446,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76209,6 +82505,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76256,6 +82556,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76311,6 +82615,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76350,6 +82658,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76397,6 +82709,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76452,6 +82768,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76499,6 +82819,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76554,6 +82878,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76585,6 +82913,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76624,6 +82956,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76671,6 +83007,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76726,6 +83066,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76773,6 +83117,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76828,6 +83176,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76867,6 +83219,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76914,6 +83270,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -76969,6 +83329,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77016,6 +83380,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77071,6 +83439,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77110,6 +83482,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77157,6 +83533,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77212,6 +83592,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77259,6 +83643,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77329,6 +83717,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeConversionExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -77436,6 +83828,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'LiteralElement.content'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -77547,6 +83943,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'LiteralElement.content'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -77608,6 +84008,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 157, 163, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'CompositeLiteral.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77654,6 +84058,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'LiteralElement.content'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -77759,6 +84167,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FuncLiteral.returnType'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77796,6 +84208,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77827,6 +84243,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77866,6 +84286,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77913,6 +84337,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -77968,6 +84396,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78015,6 +84447,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78070,6 +84506,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78109,6 +84549,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78156,6 +84600,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78211,6 +84659,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78258,6 +84710,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78313,6 +84769,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78352,6 +84812,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78399,6 +84863,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78454,6 +84922,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78501,6 +84973,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78556,6 +85032,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78587,6 +85067,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78626,6 +85110,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78673,6 +85161,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78728,6 +85220,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78775,6 +85271,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78830,6 +85330,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78869,6 +85373,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78916,6 +85424,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78971,6 +85483,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79018,6 +85534,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79073,6 +85593,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79112,6 +85636,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79159,6 +85687,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79214,6 +85746,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79261,6 +85797,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79316,6 +85856,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79347,6 +85891,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79386,6 +85934,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79433,6 +85985,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79488,6 +86044,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79535,6 +86095,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79590,6 +86154,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79629,6 +86197,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79676,6 +86248,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79731,6 +86307,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79778,6 +86358,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79833,6 +86417,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79872,6 +86460,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79919,6 +86511,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79974,6 +86570,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80021,6 +86621,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80076,6 +86680,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80107,6 +86715,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80146,6 +86758,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80193,6 +86809,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80248,6 +86868,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80295,6 +86919,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80350,6 +86978,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80389,6 +87021,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80436,6 +87072,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80491,6 +87131,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80538,6 +87182,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80593,6 +87241,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80632,6 +87284,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80679,6 +87335,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80734,6 +87394,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80781,6 +87445,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80882,6 +87550,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeInstantiationExpression.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80903,6 +87575,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80934,6 +87610,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -80973,6 +87653,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81020,6 +87704,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81075,6 +87763,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81122,6 +87814,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81177,6 +87873,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81216,6 +87916,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81263,6 +87967,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81318,6 +88026,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81365,6 +88077,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81420,6 +88136,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81459,6 +88179,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81506,6 +88230,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81561,6 +88289,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81608,6 +88340,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81663,6 +88399,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81694,6 +88434,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81733,6 +88477,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81780,6 +88528,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81835,6 +88587,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81882,6 +88638,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81937,6 +88697,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -81976,6 +88740,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82023,6 +88791,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82078,6 +88850,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82125,6 +88901,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82180,6 +88960,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82219,6 +89003,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82266,6 +89054,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82321,6 +89113,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82368,6 +89164,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82423,6 +89223,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82454,6 +89258,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82493,6 +89301,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82540,6 +89352,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82595,6 +89411,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82642,6 +89462,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82697,6 +89521,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82736,6 +89564,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82783,6 +89615,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82838,6 +89674,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82885,6 +89725,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82940,6 +89784,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82979,6 +89827,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83026,6 +89878,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83081,6 +89937,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83128,6 +89988,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83183,6 +90047,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83214,6 +90082,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83253,6 +90125,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83300,6 +90176,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83355,6 +90235,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83402,6 +90286,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83457,6 +90345,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83496,6 +90388,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83543,6 +90439,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83598,6 +90498,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83645,6 +90549,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83700,6 +90608,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83739,6 +90651,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83786,6 +90702,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83841,6 +90761,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83888,6 +90812,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83960,6 +90888,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'Types.items'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -83992,6 +90924,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84031,6 +90967,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84078,6 +91018,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84133,6 +91077,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84196,6 +91144,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84251,6 +91203,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84314,6 +91270,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84361,6 +91321,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84416,6 +91380,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84479,6 +91447,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84534,6 +91506,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84597,6 +91573,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84644,6 +91624,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84699,6 +91683,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84762,6 +91750,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84817,6 +91809,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84880,6 +91876,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84919,6 +91919,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -84966,6 +91970,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85021,6 +92029,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85084,6 +92096,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85139,6 +92155,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85202,6 +92222,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85249,6 +92273,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85304,6 +92332,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85367,6 +92399,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85422,6 +92458,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85485,6 +92525,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85532,6 +92576,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85587,6 +92635,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85650,6 +92702,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85705,6 +92761,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85768,6 +92828,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85807,6 +92871,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85854,6 +92922,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85909,6 +92981,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85972,6 +93048,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86027,6 +93107,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86090,6 +93174,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86137,6 +93225,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86192,6 +93284,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86255,6 +93351,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86310,6 +93410,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86373,6 +93477,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86420,6 +93528,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86475,6 +93587,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86538,6 +93654,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86593,6 +93713,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86656,6 +93780,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86695,6 +93823,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86742,6 +93874,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86797,6 +93933,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86860,6 +94000,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86915,6 +94059,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -86978,6 +94126,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -87025,6 +94177,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -87080,6 +94236,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -87143,6 +94303,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -87198,6 +94362,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -87261,6 +94429,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -87308,6 +94480,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -87363,6 +94539,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -87426,6 +94606,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -87481,6 +94665,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -87578,6 +94766,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'SelectorExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -87605,6 +94797,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'SelectorExpression.field'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -87650,6 +94846,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ParenthesizedExpression.expression'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -87700,6 +94900,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'UnaryExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -87760,6 +94964,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'SliceExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -87793,6 +95001,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'SliceExpression.start'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -87825,6 +95037,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'SliceExpression.end'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -87858,6 +95074,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'SliceExpression.capacity'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -87908,6 +95128,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'IndexExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -87940,6 +95164,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'IndexExpression.index'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -88014,6 +95242,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'UnaryExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -88064,6 +95296,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'UnaryExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -88123,6 +95359,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'UnaryExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -88182,6 +95422,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'UnaryExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -88241,6 +95485,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'UnaryExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -88300,6 +95548,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'UnaryExpression.operand'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -88359,6 +95611,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'DecStatement.expression'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -88410,6 +95666,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'IncStatement.expression'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -88479,6 +95739,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'PackageClause.identifier'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -88538,6 +95802,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'QualifiedType.package'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -88560,6 +95828,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'QualifiedType.name'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -89818,6 +97090,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'EmptyLabeledStatement.label'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -89865,6 +97141,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'BreakStatement.label'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -89902,6 +97182,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ContinueStatement.label'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -89959,6 +97243,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionStatement.expression'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -89997,6 +97285,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'IfStatement.condition'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -90122,6 +97414,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'LabeledStatement.label'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -90226,6 +97522,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionStatement.expression'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -90249,6 +97549,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'GoStatement.expression'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -90272,6 +97576,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'DeferStatement.expression'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -90303,6 +97611,10 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'GotoStatement.identifier'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -90357,6 +97669,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ForStatement.content'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -90530,6 +97846,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -90588,6 +97908,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionStatement.expression'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -90627,6 +97951,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionSwitchStatement.value'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -90695,6 +98023,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionStatement.expression'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -90738,6 +98070,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ExpressionList.expressions'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -90777,6 +98113,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeSwitchStatement.value'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -90841,6 +98181,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'SliceType.element'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -90862,6 +98206,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -90893,6 +98241,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -90932,6 +98284,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -90979,6 +98335,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91034,6 +98394,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91081,6 +98445,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91136,6 +98504,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91175,6 +98547,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91222,6 +98598,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91277,6 +98657,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91324,6 +98708,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91379,6 +98767,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91418,6 +98810,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91465,6 +98861,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91520,6 +98920,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91567,6 +98971,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91622,6 +99030,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91653,6 +99065,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91692,6 +99108,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91739,6 +99159,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91794,6 +99218,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91841,6 +99269,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91896,6 +99328,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91935,6 +99371,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -91982,6 +99422,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92037,6 +99481,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92084,6 +99532,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92139,6 +99591,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92178,6 +99634,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92225,6 +99685,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92280,6 +99744,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92327,6 +99795,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92382,6 +99854,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92413,6 +99889,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92452,6 +99932,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92499,6 +99983,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92554,6 +100042,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92601,6 +100093,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92656,6 +100152,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92695,6 +100195,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92742,6 +100246,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92797,6 +100305,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92844,6 +100356,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92899,6 +100415,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92938,6 +100458,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -92985,6 +100509,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93040,6 +100568,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93087,6 +100619,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93142,6 +100678,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93173,6 +100713,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93212,6 +100756,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93259,6 +100807,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93314,6 +100866,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93361,6 +100917,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93416,6 +100976,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93455,6 +101019,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93502,6 +101070,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93557,6 +101129,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93604,6 +101180,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93659,6 +101239,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93698,6 +101282,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93745,6 +101333,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93800,6 +101392,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93847,6 +101443,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93961,6 +101561,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ImplicitLengthArrayType.element'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -93982,6 +101586,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94013,6 +101621,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94052,6 +101664,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94099,6 +101715,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94154,6 +101774,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94201,6 +101825,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94256,6 +101884,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94295,6 +101927,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94342,6 +101978,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94397,6 +102037,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94444,6 +102088,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94499,6 +102147,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94538,6 +102190,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94585,6 +102241,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94640,6 +102300,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94687,6 +102351,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94742,6 +102410,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94773,6 +102445,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94812,6 +102488,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94859,6 +102539,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94914,6 +102598,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -94961,6 +102649,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95016,6 +102708,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95055,6 +102751,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95102,6 +102802,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95157,6 +102861,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95204,6 +102912,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95259,6 +102971,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95298,6 +103014,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95345,6 +103065,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95400,6 +103124,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95447,6 +103175,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95502,6 +103234,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95533,6 +103269,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95572,6 +103312,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95619,6 +103363,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95674,6 +103422,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95721,6 +103473,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95776,6 +103532,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95815,6 +103575,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95862,6 +103626,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95917,6 +103685,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -95964,6 +103736,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96019,6 +103795,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96058,6 +103838,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96105,6 +103889,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96160,6 +103948,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96207,6 +103999,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96262,6 +104058,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96293,6 +104093,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96332,6 +104136,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96379,6 +104187,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96434,6 +104246,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96481,6 +104297,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96536,6 +104356,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96575,6 +104399,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96622,6 +104450,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96677,6 +104509,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96724,6 +104560,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96779,6 +104619,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96818,6 +104662,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96865,6 +104713,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96920,6 +104772,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -96967,6 +104823,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97053,6 +104913,10 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ArrayType.length'
+									},
 									tokens: {
 										iota: 73
 									},
@@ -97081,6 +104945,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ArrayType.element'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97102,6 +104970,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97133,6 +105005,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97172,6 +105048,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97219,6 +105099,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97274,6 +105158,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97321,6 +105209,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97376,6 +105268,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97415,6 +105311,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97462,6 +105362,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97517,6 +105421,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97564,6 +105472,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97619,6 +105531,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97658,6 +105574,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97705,6 +105625,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97760,6 +105684,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97807,6 +105735,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97862,6 +105794,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97893,6 +105829,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97932,6 +105872,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -97979,6 +105923,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98034,6 +105982,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98081,6 +106033,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98136,6 +106092,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98175,6 +106135,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98222,6 +106186,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98277,6 +106245,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98324,6 +106296,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98379,6 +106355,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98418,6 +106398,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98465,6 +106449,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98520,6 +106508,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98567,6 +106559,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98622,6 +106618,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98653,6 +106653,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98692,6 +106696,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98739,6 +106747,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98794,6 +106806,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98841,6 +106857,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98896,6 +106916,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98935,6 +106959,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -98982,6 +107010,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99037,6 +107069,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99084,6 +107120,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99139,6 +107179,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99178,6 +107222,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99225,6 +107273,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99280,6 +107332,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99327,6 +107383,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99382,6 +107442,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99413,6 +107477,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99452,6 +107520,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99499,6 +107571,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99554,6 +107630,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99601,6 +107681,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99656,6 +107740,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99695,6 +107783,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99742,6 +107834,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99797,6 +107893,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99844,6 +107944,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99899,6 +108003,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99938,6 +108046,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -99985,6 +108097,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100040,6 +108156,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100087,6 +108207,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100206,6 +108330,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'FunctionType.result'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100243,6 +108371,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100274,6 +108406,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100313,6 +108449,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100360,6 +108500,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100415,6 +108559,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100462,6 +108610,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100517,6 +108669,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100556,6 +108712,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100603,6 +108763,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100658,6 +108822,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100705,6 +108873,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100760,6 +108932,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100799,6 +108975,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100846,6 +109026,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100901,6 +109085,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -100948,6 +109136,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101003,6 +109195,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101034,6 +109230,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101073,6 +109273,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101120,6 +109324,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101175,6 +109383,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101222,6 +109434,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101277,6 +109493,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101316,6 +109536,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101363,6 +109587,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101418,6 +109646,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101465,6 +109697,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101520,6 +109756,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101559,6 +109799,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101606,6 +109850,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101661,6 +109909,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101708,6 +109960,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101763,6 +110019,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101794,6 +110054,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101833,6 +110097,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101880,6 +110148,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101935,6 +110207,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -101982,6 +110258,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102037,6 +110317,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102076,6 +110360,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102123,6 +110411,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102178,6 +110470,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102225,6 +110521,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102280,6 +110580,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102319,6 +110623,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102366,6 +110674,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102421,6 +110733,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102468,6 +110784,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102523,6 +110843,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102554,6 +110878,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102593,6 +110921,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102640,6 +110972,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102695,6 +111031,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102742,6 +111082,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102797,6 +111141,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102836,6 +111184,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102883,6 +111235,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102938,6 +111294,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102985,6 +111345,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103040,6 +111404,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103079,6 +111447,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103126,6 +111498,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103181,6 +111557,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103228,6 +111608,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103314,6 +111698,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'GenericType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103357,6 +111745,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'TypeElem.types'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103405,6 +111797,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103460,6 +111856,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103523,6 +111923,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103594,6 +111998,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103673,6 +112081,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103744,6 +112156,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103823,6 +112239,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103886,6 +112306,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -103957,6 +112381,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104036,6 +112464,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104107,6 +112539,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104186,6 +112622,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104249,6 +112689,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104320,6 +112764,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104399,6 +112847,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104470,6 +112922,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104549,6 +113005,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104604,6 +113064,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104667,6 +113131,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104738,6 +113206,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104817,6 +113289,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104888,6 +113364,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -104967,6 +113447,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105030,6 +113514,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105101,6 +113589,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105180,6 +113672,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105251,6 +113747,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105330,6 +113830,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105393,6 +113897,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105464,6 +113972,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105543,6 +114055,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105614,6 +114130,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105693,6 +114213,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105748,6 +114272,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105811,6 +114339,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105882,6 +114414,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105961,6 +114497,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106032,6 +114572,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106111,6 +114655,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106174,6 +114722,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106245,6 +114797,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106324,6 +114880,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106395,6 +114955,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106474,6 +115038,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106537,6 +115105,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106608,6 +115180,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106687,6 +115263,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106758,6 +115338,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106837,6 +115421,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106892,6 +115480,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -106955,6 +115547,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107026,6 +115622,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107105,6 +115705,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107176,6 +115780,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107255,6 +115863,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107318,6 +115930,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107389,6 +116005,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107468,6 +116088,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107539,6 +116163,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107618,6 +116246,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107681,6 +116313,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107752,6 +116388,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107831,6 +116471,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -107902,6 +116546,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108053,6 +116701,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ParenthesizedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108074,6 +116726,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108105,6 +116761,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108144,6 +116804,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108191,6 +116855,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108246,6 +116914,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108293,6 +116965,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108348,6 +117024,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108387,6 +117067,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108434,6 +117118,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108489,6 +117177,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108536,6 +117228,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108591,6 +117287,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108630,6 +117330,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108677,6 +117381,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108732,6 +117440,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108779,6 +117491,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108834,6 +117550,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108865,6 +117585,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108904,6 +117628,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -108951,6 +117679,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109006,6 +117738,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109053,6 +117789,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109108,6 +117848,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109147,6 +117891,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109194,6 +117942,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109249,6 +118001,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109296,6 +118052,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109351,6 +118111,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109390,6 +118154,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109437,6 +118205,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109492,6 +118264,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109539,6 +118315,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109594,6 +118374,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109625,6 +118409,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109664,6 +118452,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109711,6 +118503,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109766,6 +118562,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109813,6 +118613,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109868,6 +118672,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109907,6 +118715,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -109954,6 +118766,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110009,6 +118825,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110056,6 +118876,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110111,6 +118935,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110150,6 +118978,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110197,6 +119029,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110252,6 +119088,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110299,6 +119139,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110354,6 +119198,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110385,6 +119233,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110424,6 +119276,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110471,6 +119327,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110526,6 +119386,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110573,6 +119437,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110628,6 +119496,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110667,6 +119539,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110714,6 +119590,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110769,6 +119649,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110816,6 +119700,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110871,6 +119759,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110910,6 +119802,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110957,6 +119853,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111012,6 +119912,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111059,6 +119963,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111145,6 +120053,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 157, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'PointerTypeFieldDeclarationArm.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111186,6 +120098,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'PointerType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111207,6 +120123,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111238,6 +120158,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111277,6 +120201,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111324,6 +120252,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111379,6 +120311,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111426,6 +120362,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111481,6 +120421,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111520,6 +120464,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111567,6 +120515,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111622,6 +120574,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111669,6 +120625,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111724,6 +120684,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111763,6 +120727,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111810,6 +120778,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111865,6 +120837,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111912,6 +120888,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111967,6 +120947,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -111998,6 +120982,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112037,6 +121025,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112084,6 +121076,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112139,6 +121135,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112186,6 +121186,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112241,6 +121245,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112280,6 +121288,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112327,6 +121339,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112382,6 +121398,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112429,6 +121449,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112484,6 +121508,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112523,6 +121551,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112570,6 +121602,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112625,6 +121661,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112672,6 +121712,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112727,6 +121771,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112758,6 +121806,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112797,6 +121849,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112844,6 +121900,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112899,6 +121959,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -112946,6 +122010,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113001,6 +122069,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113040,6 +122112,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113087,6 +122163,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113142,6 +122222,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113189,6 +122273,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113244,6 +122332,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113283,6 +122375,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113330,6 +122426,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113385,6 +122485,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113432,6 +122536,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113487,6 +122595,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'NegatedType.type'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113518,6 +122630,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113557,6 +122673,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113604,6 +122724,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113659,6 +122783,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113706,6 +122834,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113761,6 +122893,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113800,6 +122936,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113847,6 +122987,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113902,6 +123046,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113949,6 +123097,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -114004,6 +123156,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeReceiveOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -114043,6 +123199,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -114090,6 +123250,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -114145,6 +123309,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeSendOnly.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -114192,6 +123360,10 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
 									leaf: 'identifier',
 									texts: [1],
+									refused: {
+										words: 0,
+										site: 'ChannelTypeBidirectional.value'
+									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -114365,5 +123537,62 @@ export const build: PortableBuildTable = {
 	],
 	folds: {
 		'159': [268]
-	}
+	},
+	refusedWords: [
+		{
+			break: 'is a reserved word',
+			default: 'is a reserved word',
+			func: 'is a reserved word',
+			interface: 'is a reserved word',
+			select: 'is a reserved word',
+			case: 'is a reserved word',
+			defer: 'is a reserved word',
+			go: 'is a reserved word',
+			map: 'is a reserved word',
+			struct: 'is a reserved word',
+			chan: 'is a reserved word',
+			else: 'is a reserved word',
+			goto: 'is a reserved word',
+			package: 'is a reserved word',
+			switch: 'is a reserved word',
+			const: 'is a reserved word',
+			fallthrough: 'is a reserved word',
+			if: 'is a reserved word',
+			range: 'is a reserved word',
+			type: 'is a reserved word',
+			continue: 'is a reserved word',
+			for: 'is a reserved word',
+			import: 'is a reserved word',
+			return: 'is a reserved word',
+			var: 'is a reserved word'
+		},
+		{
+			break: 'is a reserved word',
+			default: 'is a reserved word',
+			func: 'is a reserved word',
+			interface: 'is a reserved word',
+			select: 'is a reserved word',
+			case: 'is a reserved word',
+			defer: 'is a reserved word',
+			go: 'is a reserved word',
+			map: 'is a reserved word',
+			struct: 'is a reserved word',
+			chan: 'is a reserved word',
+			else: 'is a reserved word',
+			goto: 'is a reserved word',
+			package: 'is a reserved word',
+			switch: 'is a reserved word',
+			const: 'is a reserved word',
+			fallthrough: 'is a reserved word',
+			if: 'is a reserved word',
+			range: 'is a reserved word',
+			type: 'is a reserved word',
+			continue: 'is a reserved word',
+			for: 'is a reserved word',
+			import: 'is a reserved word',
+			return: 'is a reserved word',
+			var: 'is a reserved word',
+			_: "is this slot's keyword"
+		}
+	]
 };

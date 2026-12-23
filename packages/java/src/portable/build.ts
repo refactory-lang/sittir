@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { ArmInput, BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { JavaMap } from './map.js';
-import { noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
+import { admittedWord, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
 import type { JavaNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is JavaNode => isAnyNode(value);
@@ -77,6 +77,112 @@ const untexted = (owner: string, value: string): never => {
 };
 const unnumbered = (owner: string, scalar: string): never => {
 	throw new Error(owner + ' builds no ' + scalar + ' number');
+};
+const refusedWords0 = {
+	abstract: 'is a reserved word',
+	assert: 'is a reserved word',
+	boolean: 'is a reserved word',
+	break: 'is a reserved word',
+	byte: 'is a reserved word',
+	case: 'is a reserved word',
+	catch: 'is a reserved word',
+	char: 'is a reserved word',
+	class: 'is a reserved word',
+	continue: 'is a reserved word',
+	default: 'is a reserved word',
+	do: 'is a reserved word',
+	double: 'is a reserved word',
+	else: 'is a reserved word',
+	enum: 'is a reserved word',
+	extends: 'is a reserved word',
+	final: 'is a reserved word',
+	finally: 'is a reserved word',
+	float: 'is a reserved word',
+	for: 'is a reserved word',
+	if: 'is a reserved word',
+	implements: 'is a reserved word',
+	import: 'is a reserved word',
+	instanceof: 'is a reserved word',
+	int: 'is a reserved word',
+	interface: 'is a reserved word',
+	long: 'is a reserved word',
+	native: 'is a reserved word',
+	new: 'is a reserved word',
+	package: 'is a reserved word',
+	private: 'is a reserved word',
+	protected: 'is a reserved word',
+	public: 'is a reserved word',
+	return: 'is a reserved word',
+	short: 'is a reserved word',
+	static: 'is a reserved word',
+	strictfp: 'is a reserved word',
+	super: 'is a reserved word',
+	switch: 'is a reserved word',
+	synchronized: 'is a reserved word',
+	this: 'is a reserved word',
+	throw: 'is a reserved word',
+	throws: 'is a reserved word',
+	transient: 'is a reserved word',
+	try: 'is a reserved word',
+	void: 'is a reserved word',
+	volatile: 'is a reserved word',
+	while: 'is a reserved word',
+	true: 'is a reserved word',
+	false: 'is a reserved word',
+	null: 'is a reserved word'
+};
+const refusedWords2 = {
+	abstract: 'is a reserved word',
+	assert: 'is a reserved word',
+	boolean: 'is a reserved word',
+	break: 'is a reserved word',
+	byte: 'is a reserved word',
+	case: 'is a reserved word',
+	catch: 'is a reserved word',
+	char: 'is a reserved word',
+	class: 'is a reserved word',
+	continue: 'is a reserved word',
+	default: 'is a reserved word',
+	do: 'is a reserved word',
+	double: 'is a reserved word',
+	else: 'is a reserved word',
+	enum: 'is a reserved word',
+	extends: 'is a reserved word',
+	final: 'is a reserved word',
+	finally: 'is a reserved word',
+	float: 'is a reserved word',
+	for: 'is a reserved word',
+	if: 'is a reserved word',
+	implements: 'is a reserved word',
+	import: 'is a reserved word',
+	instanceof: 'is a reserved word',
+	int: 'is a reserved word',
+	interface: 'is a reserved word',
+	long: 'is a reserved word',
+	native: 'is a reserved word',
+	new: "is this slot's keyword",
+	package: 'is a reserved word',
+	private: 'is a reserved word',
+	protected: 'is a reserved word',
+	public: 'is a reserved word',
+	return: 'is a reserved word',
+	short: 'is a reserved word',
+	static: 'is a reserved word',
+	strictfp: 'is a reserved word',
+	super: 'is a reserved word',
+	switch: 'is a reserved word',
+	synchronized: 'is a reserved word',
+	this: 'is a reserved word',
+	throw: 'is a reserved word',
+	throws: 'is a reserved word',
+	transient: 'is a reserved word',
+	try: 'is a reserved word',
+	void: 'is a reserved word',
+	volatile: 'is a reserved word',
+	while: 'is a reserved word',
+	true: 'is a reserved word',
+	false: 'is a reserved word',
+	null: 'is a reserved word'
 };
 type expression_assignment_compound_add$Slots = {
 	readonly left: expression_assignment_compound_add$174_left$Item;
@@ -252,8 +358,9 @@ type clause_import_wildcard$253_path$Item =
 	| JavaMap['nodes']['identifier.qualified'];
 const clause_import_wildcard$253_path = (value: clause_import_wildcard$253_path$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'Asterisk.path'));
+		return b.identifier(admittedWord(value, refusedWords0, 'Asterisk.path'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -279,8 +386,9 @@ type declaration_variable$205_name$Item =
 	| JavaMap['nodes']['identifier'];
 const declaration_variable$205_name = (value: declaration_variable$205_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -346,8 +454,9 @@ const declaration_variable$205_type = (value: declaration_variable$205_type$Item
 			case 'short':
 				return 103;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -380,8 +489,9 @@ type declaration_variable_constant$205_name$Item =
 	| JavaMap['nodes']['identifier'];
 const declaration_variable_constant$205_name = (value: declaration_variable_constant$205_name$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.constant.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -447,8 +557,9 @@ const declaration_variable_constant$205_type = (value: declaration_variable_cons
 			case 'short':
 				return 103;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -487,8 +598,9 @@ type expression_assignment_compound_add$174_left$Item =
 	| JavaMap['nodes']['identifier'];
 const expression_assignment_compound_add$174_left = (value: expression_assignment_compound_add$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.add.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -825,8 +937,9 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -1066,8 +1179,9 @@ const expression_assignment_compound_bitwise_and$174_left = (
 	value: expression_assignment_compound_bitwise_and$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -1409,8 +1523,9 @@ const expression_assignment_compound_bitwise_and$174_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -1650,8 +1765,9 @@ const expression_assignment_compound_bitwise_or$174_left = (
 	value: expression_assignment_compound_bitwise_or$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -1993,8 +2109,9 @@ const expression_assignment_compound_bitwise_or$174_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -2234,8 +2351,9 @@ const expression_assignment_compound_bitwise_xor$174_left = (
 	value: expression_assignment_compound_bitwise_xor$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -2577,8 +2695,9 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -2816,8 +2935,9 @@ type expression_assignment_compound_divide$174_left$Item =
 	| JavaMap['nodes']['identifier'];
 const expression_assignment_compound_divide$174_left = (value: expression_assignment_compound_divide$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.divide.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -3156,8 +3276,9 @@ const expression_assignment_compound_divide$174_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3395,8 +3516,9 @@ type expression_assignment_compound_modulo$174_left$Item =
 	| JavaMap['nodes']['identifier'];
 const expression_assignment_compound_modulo$174_left = (value: expression_assignment_compound_modulo$Slots['left']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.modulo.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -3735,8 +3857,9 @@ const expression_assignment_compound_modulo$174_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3976,8 +4099,9 @@ const expression_assignment_compound_multiply$174_left = (
 	value: expression_assignment_compound_multiply$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -4319,8 +4443,9 @@ const expression_assignment_compound_multiply$174_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -4560,8 +4685,9 @@ const expression_assignment_compound_shift_left$174_left = (
 	value: expression_assignment_compound_shift_left$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -4903,8 +5029,9 @@ const expression_assignment_compound_shift_left$174_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5144,8 +5271,9 @@ const expression_assignment_compound_shift_right$174_left = (
 	value: expression_assignment_compound_shift_right$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -5487,8 +5615,9 @@ const expression_assignment_compound_shift_right$174_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5728,8 +5857,9 @@ const expression_assignment_compound_shift_right_unsigned$174_left = (
 	value: expression_assignment_compound_shift_right_unsigned$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -6071,8 +6201,9 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -6312,8 +6443,9 @@ const expression_assignment_compound_subtract$174_left = (
 	value: expression_assignment_compound_subtract$Slots['left']
 ) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -6655,8 +6787,9 @@ const expression_assignment_compound_subtract$174_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -7189,8 +7322,9 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -7723,8 +7857,9 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -8257,8 +8392,9 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -8791,8 +8927,9 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -9325,8 +9462,9 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -9859,8 +9997,9 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -10393,8 +10532,9 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -10929,8 +11069,9 @@ const expression_binary_arithmetic_multiply$175_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -11463,8 +11604,9 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -11999,8 +12141,9 @@ const expression_binary_arithmetic_subtract$175_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -12533,8 +12676,9 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13067,8 +13211,9 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13601,8 +13746,9 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14135,8 +14281,9 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14669,8 +14816,9 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15203,8 +15351,9 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15737,8 +15886,9 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16271,8 +16421,9 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16805,8 +16956,9 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17339,8 +17491,9 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17875,8 +18028,9 @@ const expression_binary_comparison_greater_equal$175_left = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -18411,8 +18565,9 @@ const expression_binary_comparison_greater_equal$175_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -18945,8 +19100,9 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -19479,8 +19635,9 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -20015,8 +20172,9 @@ const expression_binary_comparison_less_equal$175_left = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -20551,8 +20709,9 @@ const expression_binary_comparison_less_equal$175_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -21087,8 +21246,9 @@ const expression_binary_comparison_not_equal$175_left = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -21623,8 +21783,9 @@ const expression_binary_comparison_not_equal$175_right = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -22157,8 +22318,9 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -22691,8 +22853,9 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -23225,8 +23388,9 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -23759,8 +23923,9 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -24295,8 +24460,9 @@ const expression_binary_membership_instanceof$176_left = (
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'InstanceofExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'InstanceofExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -24583,8 +24749,9 @@ const expression_binary_membership_instanceof$176_right = (
 			case 'short':
 				return 103;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'InstanceofExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'InstanceofExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -24931,8 +25098,8 @@ const expression_call$192_arguments = (value: expression_call$Slots['arguments']
 				return b.argumentList(115);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.argumentList(b.identifier(value));
-				return b.argumentList(b.identifier(value));
+					return b.argumentList(b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions')));
+				return b.argumentList(b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -25465,8 +25632,9 @@ const expression_call$192_arguments$item = (value: expression_call$Slots['argume
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -25698,8 +25866,9 @@ type expression_call$192_function$Item =
 	| JavaMap['nodes']['identifier'];
 const expression_call$192_function = (value: expression_call$192_function$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'MethodInvocation.content'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MethodInvocation.content'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.call.function', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -26023,8 +26192,8 @@ const expression_call_member$192_arguments = (value: expression_call_member$Slot
 				return b.argumentList(115);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.argumentList(b.identifier(value));
-				return b.argumentList(b.identifier(value));
+					return b.argumentList(b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions')));
+				return b.argumentList(b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -26557,8 +26726,9 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -26857,8 +27027,9 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 			case 'short':
 				return 103;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeArguments.elements'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeArguments.elements'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -27192,8 +27363,9 @@ const expression_conditional$179_alternative = (value: expression_conditional$Sl
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.alternative'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.alternative'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -27726,8 +27898,9 @@ const expression_conditional$179_condition = (value: expression_conditional$Slot
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.condition'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.condition'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -28260,8 +28433,9 @@ const expression_conditional$179_consequence = (value: expression_conditional$Sl
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.consequence'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.consequence'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -28794,8 +28968,9 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'StringInterpolation.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'StringInterpolation.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -29105,8 +29280,9 @@ const expression_member$189_object = (value: expression_member$326_327_189$Slots
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'FieldAccess.object'));
+				return b.identifier(admittedWord(value, refusedWords0, 'FieldAccess.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -29213,8 +29389,9 @@ type expression_member$189_property$Item =
 	| JavaMap['nodes']['identifier'];
 const expression_member$189_property = (value: expression_member$189_property$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'FieldAccess.property'));
+		return b.identifier(admittedWord(value, refusedWords0, 'FieldAccess.property'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -29314,8 +29491,9 @@ const expression_member$319$192_object = (value: expression_member$319$192$Slots
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'MethodInvocationArm.object'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MethodInvocationArm.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -29422,8 +29600,9 @@ type expression_member$319$192_property$Item =
 	| JavaMap['nodes']['identifier'];
 const expression_member$319$192_property = (value: expression_member$319$192_property$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'MethodInvocationArm.property'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MethodInvocationArm.property'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -29464,8 +29643,9 @@ type expression_member$326_object$Item =
 	  };
 const expression_member$326_object = (value: expression_member$326_327_189$Slots['object']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedSuper.object'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedSuper.object'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -29509,8 +29689,9 @@ type expression_member$327_object$Item =
 	  };
 const expression_member$327_object = (value: expression_member$326_327_189$Slots['object']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedThis.object'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedThis.object'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -29540,8 +29721,9 @@ const expression_member_reference$194_name = (value: expression_member_reference
 			case 'new':
 				return 57;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords2, 'MethodReference.name'));
+				return b.identifier(admittedWord(value, refusedWords2, 'MethodReference.name'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -29683,8 +29865,9 @@ const expression_member_reference$194_object = (value: expression_member_referen
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'MethodReference.content'));
+				return b.identifier(admittedWord(value, refusedWords0, 'MethodReference.content'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -29843,8 +30026,9 @@ const expression_member_reference$194_typeArguments$item = (
 			case 'short':
 				return 103;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeArguments.elements'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeArguments.elements'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -30178,8 +30362,9 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'ParenthesizedExpression.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ParenthesizedExpression.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -30471,8 +30656,9 @@ const literal_class$186_type = (value: literal_class$186_type$Item) => {
 			case 'void':
 				return 110;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'ClassLiteral.content'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ClassLiteral.content'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -31076,10 +31262,14 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 				return b.expressionStatement(115);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.yieldStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.yieldStatement(b.identifier(admittedWord(value, refusedWords0, 'YieldStatement.expression')));
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -31389,8 +31579,9 @@ type statement_break$216_label$Item =
 	| JavaMap['nodes']['identifier'];
 const statement_break$216_label = (value: statement_break$216_label$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'BreakStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'BreakStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.break.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -31412,8 +31603,9 @@ type statement_continue$217_label$Item =
 	| JavaMap['nodes']['identifier'];
 const statement_continue$217_label = (value: statement_continue$217_label$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'ContinueStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ContinueStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.continue.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -31441,8 +31633,9 @@ type statement_import$252_argument$Item =
 	| JavaMap['nodes']['identifier.qualified'];
 const statement_import$252_argument = (value: statement_import$252_argument$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'ImportDeclaration.argument'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ImportDeclaration.argument'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.import.argument', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -31771,8 +31964,9 @@ const statement_return$218_expression = (value: statement_return$Slots['expressi
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'ReturnStatement.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ReturnStatement.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -32305,8 +32499,9 @@ const statement_throw$221_expression = (value: statement_throw$Slots['expression
 			case 'this':
 				return 115;
 			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'ThrowStatement.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ThrowStatement.expression'));
 		}
 	}
 	if (typeof value === 'number') {

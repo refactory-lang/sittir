@@ -38,7 +38,7 @@ interface Trie {
 	readonly children: Map<string, Trie>;
 }
 
-const VALUE_HELPERS = ['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'respelled', 'spelledValueIs', 'statedTextOf', 'textIsOneOf'];
+const VALUE_HELPERS = ['admittedWord', 'decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'respelled', 'spelledValueIs', 'statedTextOf', 'textIsOneOf'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -48,6 +48,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const fail = (message: string): never => {
 		throw new Unfit(message);
 	};
+	const admitted = (seat: PortableSeat, text: Primary): Primary =>
+		seat.refused === undefined ? text : call(id(uses('admittedWord')), text, id(uses(`refusedWords${seat.refused.words}`)), str(seat.refused.site));
 	const partIs = (value: Primary, part: string) => call(id(uses('partIs')), value, str(part));
 	const partOf = (route: PortableSlotRoute): string | undefined => route.seats.find((seat) => seat.part !== undefined)?.part;
 	const partedOf = (owner: string, name: string): readonly string[] =>
@@ -684,7 +686,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (!placesText(seats, texted)) return undefined;
 		const tokens = tokensOf(seats);
 		const textSeat = seats.find((seat) => seat.text === true);
-		const place = (seat: PortableSeat, built: Expression = seat.leaf === undefined ? value : call(builderRef(seat.leaf), value)) => wrapOne((seat.within ?? []).slice(skip), built);
+		const place = (seat: PortableSeat, built: Expression = seat.leaf === undefined ? value : call(builderRef(seat.leaf), admitted(seat, value))) => wrapOne((seat.within ?? []).slice(skip), built);
 		const tokenSeat = (kind: number): PortableSeat => seats.find((seat) => seat.kinds.includes(kind)) ?? seats[0]!;
 		const placed: Statement[] = leafChoices(seats, value).map(({ seat, condition }) => (condition === undefined ? ret(place(seat)) : when(condition, ret(place(seat)))));
 		const spelledTexts = textSeat !== undefined && holder.builder !== undefined && shapeOf(holder.builder) === 'direct' ? (input.textChoices?.[`${textSeat.at[0]} ${textSeat.at[1]}`] ?? []) : [];
@@ -1431,7 +1433,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (seat.leaf === undefined && seat.text !== true) return fail(`arm ${arm.kind}'s content slot has no text seat`);
 			const step = arm.content.steps[0]!;
 			const text = id('text');
-			const placed = seat.leaf === undefined ? text : call(builderRef(seat.leaf), text);
+			const placed = seat.leaf === undefined ? text : call(builderRef(seat.leaf), admitted(seat, text));
 			const entry: readonly [string, Expression] = [step.key, step.optional === true ? ternary(binary(text, '===', str('')), id('undefined'), placed) : placed];
 			const readsOwnText = (claim: PortableOwnTextClaim): Statement => {
 				const [before = '', after = ''] = claim.fixed!.split('\0');
@@ -1834,7 +1836,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		['unspelled', unspelledHelper],
 		['withSpelled', withSpelledHelper],
 		['nonEmpty', nonEmptyHelper],
-		['noSpelling', noSpellingHelper]
+		['noSpelling', noSpellingHelper],
+		...(table.refusedWords ?? []).map((words, i) => [`refusedWords${i}`, constant(`refusedWords${i}`, obj(Object.entries(words).map(([word, reason]) => [word, str(reason)])))] as const)
 	];
 
 	const surface = (node: Trie): Expression => {

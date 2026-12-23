@@ -9,7 +9,7 @@ import type {
 	ScopedTypeIdentifier,
 	ScopedTypeIdentifierInExpressionPosition
 } from '../types-internal.js';
-import { literalValueIs, noFormBuildsError, partIs, spelledValueIs } from '@sittir/common/portable/utils';
+import { admittedWord, literalValueIs, noFormBuildsError, partIs, spelledValueIs } from '@sittir/common/portable/utils';
 import type { RustNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is RustNode => isAnyNode(value);
@@ -101,6 +101,83 @@ const nonEmpty = <T>(owner: string, items: ReadonlyArray<T>): readonly [T, ...T[
 	if (first === undefined) throw new Error(owner + ' requires at least one element');
 	return [first, ...items.slice(1)];
 };
+const refusedWords0 = {
+	self: "is this slot's keyword",
+	super: "is this slot's keyword",
+	crate: "is this slot's keyword"
+};
+const refusedWords1 = {
+	u8: "is this slot's keyword",
+	i8: "is this slot's keyword",
+	u16: "is this slot's keyword",
+	i16: "is this slot's keyword",
+	u32: "is this slot's keyword",
+	i32: "is this slot's keyword",
+	u64: "is this slot's keyword",
+	i64: "is this slot's keyword",
+	u128: "is this slot's keyword",
+	i128: "is this slot's keyword",
+	isize: "is this slot's keyword",
+	usize: "is this slot's keyword",
+	f32: "is this slot's keyword",
+	f64: "is this slot's keyword",
+	bool: "is this slot's keyword",
+	str: "is this slot's keyword",
+	char: "is this slot's keyword"
+};
+const refusedWords2 = {
+	mut: "is this slot's keyword",
+	self: "is this slot's keyword",
+	super: "is this slot's keyword",
+	crate: "is this slot's keyword",
+	u8: "is this slot's keyword",
+	i8: "is this slot's keyword",
+	u16: "is this slot's keyword",
+	i16: "is this slot's keyword",
+	u32: "is this slot's keyword",
+	i32: "is this slot's keyword",
+	u64: "is this slot's keyword",
+	i64: "is this slot's keyword",
+	u128: "is this slot's keyword",
+	i128: "is this slot's keyword",
+	isize: "is this slot's keyword",
+	usize: "is this slot's keyword",
+	f32: "is this slot's keyword",
+	f64: "is this slot's keyword",
+	bool: "is this slot's keyword",
+	str: "is this slot's keyword",
+	char: "is this slot's keyword",
+	_: "is this slot's keyword",
+	as: "is this slot's keyword",
+	async: "is this slot's keyword",
+	await: "is this slot's keyword",
+	break: "is this slot's keyword",
+	const: "is this slot's keyword",
+	continue: "is this slot's keyword",
+	default: "is this slot's keyword",
+	enum: "is this slot's keyword",
+	fn: "is this slot's keyword",
+	for: "is this slot's keyword",
+	gen: "is this slot's keyword",
+	if: "is this slot's keyword",
+	impl: "is this slot's keyword",
+	let: "is this slot's keyword",
+	loop: "is this slot's keyword",
+	match: "is this slot's keyword",
+	mod: "is this slot's keyword",
+	pub: "is this slot's keyword",
+	return: "is this slot's keyword",
+	static: "is this slot's keyword",
+	struct: "is this slot's keyword",
+	trait: "is this slot's keyword",
+	type: "is this slot's keyword",
+	union: "is this slot's keyword",
+	unsafe: "is this slot's keyword",
+	use: "is this slot's keyword",
+	where: "is this slot's keyword",
+	while: "is this slot's keyword"
+};
+const refusedWords4 = { super: "is this slot's keyword" };
 type clause_bounds_removed$Slots = {
 	readonly type: clause_bounds_removed$217_type$Item;
 };
@@ -770,8 +847,9 @@ const clause_import_alias$227_name = (value: clause_import_alias$Slots['name']) 
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'UseAsClause.name'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UseAsClause.name'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -858,8 +936,9 @@ const clause_import_list$226_useClauses$item = (value: clause_import_list$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'UseClauses.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UseClauses.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -938,8 +1017,9 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'ScopedUseList.path'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ScopedUseList.path'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3798,8 +3878,9 @@ const clause_where_predicate$211_left = (value: clause_where_predicate$Slots['le
 			case 'usize':
 				return 70;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords1, 'WherePredicate.left'));
+				return b.identifier(admittedWord(value, refusedWords1, 'WherePredicate.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -11901,8 +11982,8 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -12449,8 +12530,8 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -12947,8 +13028,8 @@ const element_macro_token_tree$408_tokens = (value: element_macro_token_tree$408
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13442,8 +13523,8 @@ const element_macro_token_tree$409_tokens = (value: element_macro_token_tree$409
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13937,8 +14018,8 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14432,8 +14513,8 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14927,8 +15008,8 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15419,8 +15500,8 @@ const element_macro_token_tree_delimited$411_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15903,8 +15984,8 @@ const element_macro_token_tree_delimited$412_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16387,8 +16468,8 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16873,8 +16954,8 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17359,8 +17440,8 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17845,8 +17926,8 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -18332,8 +18413,8 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -18830,8 +18911,8 @@ const element_macro_token_tree_pattern$405_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -19331,8 +19412,8 @@ const element_macro_token_tree_pattern$406_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -19832,8 +19913,8 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -20335,8 +20416,8 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -20838,8 +20919,8 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -21341,8 +21422,8 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 				return b.nonSpecialToken(78);
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
+					return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
+				return b.nonSpecialToken(b.identifier(admittedWord(value, refusedWords2, 'NonSpecialToken.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -92659,8 +92740,9 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords4, 'ScopedIdentifier.name'));
+				return b.identifier(admittedWord(value, refusedWords4, 'ScopedIdentifier.name'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -92707,8 +92789,9 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262_264$
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'ScopedIdentifier.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ScopedIdentifier.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -92792,8 +92875,9 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263$Slot
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -92880,8 +92964,9 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$262_264$
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifier.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifier.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -95297,8 +95382,9 @@ const pattern_range$421_start = (value: pattern_range$Slots['start']) => {
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternLowerBounded.start'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternLowerBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -95493,8 +95579,9 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternUpperBounded.end'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternUpperBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -95689,8 +95776,9 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -95885,8 +95973,9 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -96081,8 +96170,9 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternLowerBounded.start'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternLowerBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -96277,8 +96367,9 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternUpperBounded.end'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternUpperBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -96473,8 +96564,9 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -96669,8 +96761,9 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -96865,8 +96958,9 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -97061,8 +97155,9 @@ const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RangePatternBounded.start'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -113856,8 +113951,9 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'UseDeclaration.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UseDeclaration.argument'));
 		}
 	}
 	if (typeof value === 'number') {

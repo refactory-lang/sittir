@@ -1101,3 +1101,23 @@ describe('the generated portable build, by the engine that scopes it', () => {
 		);
 	});
 });
+
+describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', (nodeStorage) => {
+	it.each([
+		['let a: A.b;\n', 'A', "NestedTypeIdentifier.qualifier: 'default' is a reserved word"],
+		['let a: A.b;\n', 'b', "NestedTypeIdentifier.name: 'default' is a reserved word"]
+	])('is refused where %s states %s, in both builds', async (source, name, message) => {
+		using engine = await createEngine(await languageByName('typescript'), { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
+		const reserve = (value: unknown): unknown =>
+			Array.isArray(value)
+				? value.map(reserve)
+				: isStructure(value)
+					? Object.fromEntries(Object.entries(value).map(([key, member]) => [key, key.startsWith('$') ? member : member === name ? 'default' : reserve(member)]))
+					: value;
+		const changed = reserve(runtime.read(engine.parse(source))) as PortableStructure;
+		expect(() => runtime.build(changed)).toThrow(message);
+		expect(() => (functionAt(generated, changed.$path) as PathFunction)(changed)).toThrow(message);
+	});
+});

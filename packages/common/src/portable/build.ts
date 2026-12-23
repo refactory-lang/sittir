@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind, statedTextOf } from './facts.ts';
+import { admittedWord, builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind, statedTextOf } from './facts.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, flagContainersOf, reachApart, readsWhole, seatsOfBuilt, wrapperSeats, kindsWithWrappers } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
@@ -393,6 +393,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const leaf = leafSeatOf(value, seats)?.leaf;
 			return leaf === undefined ? value : leafOf(leaf, value);
 		};
+		const admittedAt = (text: string, seat: PortableSeat): string => (seat.refused === undefined ? text : admittedWord(text, table.refusedWords![seat.refused.words]!, seat.refused.site));
 		const kindOf = (value: unknown, slot: PortableSlotRoute): number | undefined => {
 			if (isNumber(value) || typeof value === 'boolean') {
 				const scalar = taken(value, slot);
@@ -626,7 +627,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			}
 			if (typeof value === 'string') {
 				const seat = leafSeatOf(value, seats) ?? seats[0]!;
-				return seated(textOf(value, [seat]), within(seat).slice(depth), false);
+				return seated(textOf(admittedAt(value, seat), [seat]), within(seat).slice(depth), false);
 			}
 			const kind = hasKind(value) ? value.$type : undefined;
 			const seat = seats.find((s) => seatTakes(s, value)) ?? seatsOfBuilt(seats).find((s) => kind !== undefined && seatHolds(s, kind, table.folds)) ?? seats[0]!;

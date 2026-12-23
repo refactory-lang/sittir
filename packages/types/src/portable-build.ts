@@ -91,7 +91,8 @@ export interface PortableContainer {
  * spells free text given there itself (`text`), the kind each
  * fixed-text token the seat admits has, keyed by its text (`tokens`), and the containers the build puts around it, outermost first. A seat that holds many (`many`) takes a list; of a list's seats, the `final` ones
  * hold its last element and only it. `contents` keys, by kind, the content slot of each lexed kind only a flag builds: such a value reads
- * there as the text of that slot, and the flag writes its affix.
+ * there as the text of that slot, and the flag writes its affix. `refused` marks a seat whose leaf builds the grammar's word: `words` is the
+ * entry of the table's `refusedWords` naming the texts the grammar slot refuses, and `site` names that slot in the refusal.
  */
 export interface PortableSeat {
 	readonly at: readonly [holder: number, key: string];
@@ -99,6 +100,7 @@ export interface PortableSeat {
 	readonly refined?: readonly number[];
 	readonly leaf?: string;
 	readonly texts?: readonly number[];
+	readonly refused?: { readonly words: number; readonly site: string };
 	readonly text?: true;
 	readonly part?: string;
 	readonly count?: true;
@@ -340,7 +342,7 @@ export interface PortableBranch {
  * facets are spelled from its content, so reading none of them loses nothing. `features` names the vocabulary features the grammar composes,
  * so a build naming a path of a feature it lacks refuses by that feature. `folds` gives, by a fold's kind id, the ids of the other grammar kinds
  * it folds: a parsed node of any of them carries the fold's id, and reads through the arm of the kind its holder's seat admits. `branches` gives, by
- * builder, the optional branch its config holds.
+ * builder, the optional branch its config holds. `refusedWords` lists the sets of texts a slot refuses as a word, each text with the reason.
  */
 export interface PortableBuildTable {
 	readonly builders: Readonly<Record<string, PortableCallShape>>;
@@ -352,6 +354,7 @@ export interface PortableBuildTable {
 	readonly delimiters?: Readonly<Record<number, PortableDelimiterToken>>;
 	readonly features?: readonly string[];
 	readonly folds?: Readonly<Record<number, readonly number[]>>;
+	readonly refusedWords?: readonly Readonly<Record<string, string>>[];
 }
 
 /**

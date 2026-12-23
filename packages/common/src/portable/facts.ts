@@ -153,6 +153,11 @@ export const spells = (seat: PortableSeat, text: string): boolean => {
 	return regex.test(text);
 };
 
+export function admittedWord(text: string, refused: Readonly<Record<string, string>>, site: string): string {
+	if (Object.hasOwn(refused, text)) throw new Error(`${site}: '${text}' ${refused[text]}`);
+	return text;
+}
+
 export const leafSeatOf = (text: string, seats: readonly PortableSeat[]): PortableSeat | undefined =>
 	seats.find((seat) => seat.leaf !== undefined && spells(seat, text)) ?? seats.find((seat) => seat.leaf !== undefined);
 

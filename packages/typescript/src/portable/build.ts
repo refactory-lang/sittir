@@ -3,7 +3,7 @@ import { ir as b } from '../ir-strict.js';
 import type { ArmInput, BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { TypeScriptMap } from './map.js';
 import type { QualifiedIdentifier as Built$QualifiedIdentifier } from '../types.js';
-import { decimalSpelling, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
+import { admittedWord, decimalSpelling, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
 import type { TypescriptNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is TypescriptNode => isAnyNode(value);
@@ -89,6 +89,307 @@ const nonEmpty = <T>(owner: string, items: ReadonlyArray<T>): readonly [T, ...T[
 	const first = items[0];
 	if (first === undefined) throw new Error(owner + ' requires at least one element');
 	return [first, ...items.slice(1)];
+};
+const refusedWords0 = {
+	break: 'is a reserved word',
+	case: 'is a reserved word',
+	catch: 'is a reserved word',
+	class: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	debugger: 'is a reserved word',
+	default: 'is a reserved word',
+	delete: 'is a reserved word',
+	do: 'is a reserved word',
+	else: 'is a reserved word',
+	extends: 'is a reserved word',
+	false: 'is a reserved word',
+	finally: 'is a reserved word',
+	for: 'is a reserved word',
+	function: 'is a reserved word',
+	if: 'is a reserved word',
+	import: 'is a reserved word',
+	in: 'is a reserved word',
+	instanceof: 'is a reserved word',
+	null: 'is a reserved word',
+	return: 'is a reserved word',
+	super: 'is a reserved word',
+	switch: 'is a reserved word',
+	this: 'is a reserved word',
+	throw: 'is a reserved word',
+	true: 'is a reserved word',
+	try: 'is a reserved word',
+	typeof: 'is a reserved word',
+	var: 'is a reserved word',
+	void: 'is a reserved word',
+	while: 'is a reserved word',
+	with: 'is a reserved word'
+};
+const refusedWords1 = {
+	break: 'is a reserved word',
+	case: 'is a reserved word',
+	catch: 'is a reserved word',
+	class: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	debugger: 'is a reserved word',
+	default: 'is a reserved word',
+	delete: 'is a reserved word',
+	do: 'is a reserved word',
+	else: 'is a reserved word',
+	export: 'is a reserved word',
+	extends: 'is a reserved word',
+	false: 'is a reserved word',
+	finally: 'is a reserved word',
+	for: 'is a reserved word',
+	function: 'is a reserved word',
+	if: 'is a reserved word',
+	import: 'is a reserved word',
+	in: 'is a reserved word',
+	instanceof: 'is a reserved word',
+	new: 'is a reserved word',
+	null: 'is a reserved word',
+	return: 'is a reserved word',
+	super: 'is a reserved word',
+	switch: 'is a reserved word',
+	this: 'is a reserved word',
+	throw: 'is a reserved word',
+	true: 'is a reserved word',
+	try: 'is a reserved word',
+	typeof: 'is a reserved word',
+	var: 'is a reserved word',
+	void: 'is a reserved word',
+	while: 'is a reserved word',
+	with: 'is a reserved word'
+};
+const refusedWords2 = {
+	break: 'is a reserved word',
+	case: 'is a reserved word',
+	catch: 'is a reserved word',
+	class: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	debugger: 'is a reserved word',
+	default: 'is a reserved word',
+	delete: 'is a reserved word',
+	do: 'is a reserved word',
+	else: 'is a reserved word',
+	extends: 'is a reserved word',
+	false: 'is a reserved word',
+	finally: 'is a reserved word',
+	for: 'is a reserved word',
+	function: 'is a reserved word',
+	if: 'is a reserved word',
+	import: 'is a reserved word',
+	in: 'is a reserved word',
+	instanceof: 'is a reserved word',
+	null: 'is a reserved word',
+	return: 'is a reserved word',
+	super: 'is a reserved word',
+	switch: 'is a reserved word',
+	this: 'is a reserved word',
+	throw: 'is a reserved word',
+	true: 'is a reserved word',
+	try: 'is a reserved word',
+	typeof: 'is a reserved word',
+	var: 'is a reserved word',
+	void: 'is a reserved word',
+	while: 'is a reserved word',
+	with: 'is a reserved word',
+	undefined: "is this slot's keyword"
+};
+const refusedWords3 = {
+	break: 'is a reserved word',
+	case: 'is a reserved word',
+	catch: 'is a reserved word',
+	class: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	debugger: 'is a reserved word',
+	default: "is this slot's keyword",
+	delete: 'is a reserved word',
+	do: 'is a reserved word',
+	else: 'is a reserved word',
+	export: 'is a reserved word',
+	extends: 'is a reserved word',
+	false: 'is a reserved word',
+	finally: 'is a reserved word',
+	for: 'is a reserved word',
+	function: 'is a reserved word',
+	if: 'is a reserved word',
+	import: 'is a reserved word',
+	in: 'is a reserved word',
+	instanceof: 'is a reserved word',
+	new: 'is a reserved word',
+	null: 'is a reserved word',
+	return: 'is a reserved word',
+	super: 'is a reserved word',
+	switch: 'is a reserved word',
+	this: 'is a reserved word',
+	throw: 'is a reserved word',
+	true: 'is a reserved word',
+	try: 'is a reserved word',
+	typeof: 'is a reserved word',
+	var: 'is a reserved word',
+	void: 'is a reserved word',
+	while: 'is a reserved word',
+	with: 'is a reserved word'
+};
+const refusedWords4 = {
+	break: 'is a reserved word',
+	case: 'is a reserved word',
+	catch: 'is a reserved word',
+	class: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	debugger: 'is a reserved word',
+	default: 'is a reserved word',
+	delete: 'is a reserved word',
+	do: 'is a reserved word',
+	else: 'is a reserved word',
+	export: 'is a reserved word',
+	extends: 'is a reserved word',
+	false: 'is a reserved word',
+	finally: 'is a reserved word',
+	for: 'is a reserved word',
+	function: 'is a reserved word',
+	if: 'is a reserved word',
+	import: 'is a reserved word',
+	in: 'is a reserved word',
+	instanceof: 'is a reserved word',
+	new: 'is a reserved word',
+	null: 'is a reserved word',
+	return: 'is a reserved word',
+	super: "is this slot's keyword",
+	switch: 'is a reserved word',
+	this: 'is a reserved word',
+	throw: 'is a reserved word',
+	true: 'is a reserved word',
+	try: 'is a reserved word',
+	typeof: 'is a reserved word',
+	var: 'is a reserved word',
+	void: 'is a reserved word',
+	while: 'is a reserved word',
+	with: 'is a reserved word'
+};
+const refusedWords5 = {
+	break: 'is a reserved word',
+	case: 'is a reserved word',
+	catch: 'is a reserved word',
+	class: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	debugger: 'is a reserved word',
+	default: 'is a reserved word',
+	delete: 'is a reserved word',
+	do: 'is a reserved word',
+	else: 'is a reserved word',
+	export: 'is a reserved word',
+	extends: 'is a reserved word',
+	false: 'is a reserved word',
+	finally: 'is a reserved word',
+	for: 'is a reserved word',
+	function: 'is a reserved word',
+	if: 'is a reserved word',
+	import: 'is a reserved word',
+	in: 'is a reserved word',
+	instanceof: 'is a reserved word',
+	new: 'is a reserved word',
+	null: 'is a reserved word',
+	return: 'is a reserved word',
+	super: 'is a reserved word',
+	switch: 'is a reserved word',
+	this: "is this slot's keyword",
+	throw: 'is a reserved word',
+	true: 'is a reserved word',
+	try: 'is a reserved word',
+	typeof: 'is a reserved word',
+	var: 'is a reserved word',
+	void: 'is a reserved word',
+	while: 'is a reserved word',
+	with: 'is a reserved word'
+};
+const refusedWords6 = {
+	break: 'is a reserved word',
+	case: 'is a reserved word',
+	catch: 'is a reserved word',
+	class: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	debugger: 'is a reserved word',
+	default: 'is a reserved word',
+	delete: 'is a reserved word',
+	do: 'is a reserved word',
+	else: 'is a reserved word',
+	export: 'is a reserved word',
+	extends: 'is a reserved word',
+	false: 'is a reserved word',
+	finally: 'is a reserved word',
+	for: 'is a reserved word',
+	function: 'is a reserved word',
+	if: 'is a reserved word',
+	import: "is this slot's keyword",
+	in: 'is a reserved word',
+	instanceof: 'is a reserved word',
+	new: 'is a reserved word',
+	null: 'is a reserved word',
+	return: 'is a reserved word',
+	super: 'is a reserved word',
+	switch: 'is a reserved word',
+	this: 'is a reserved word',
+	throw: 'is a reserved word',
+	true: 'is a reserved word',
+	try: 'is a reserved word',
+	typeof: 'is a reserved word',
+	var: 'is a reserved word',
+	void: 'is a reserved word',
+	while: 'is a reserved word',
+	with: 'is a reserved word'
+};
+const refusedWords7 = {
+	break: 'is a reserved word',
+	case: 'is a reserved word',
+	catch: 'is a reserved word',
+	class: 'is a reserved word',
+	const: 'is a reserved word',
+	continue: 'is a reserved word',
+	debugger: 'is a reserved word',
+	default: 'is a reserved word',
+	delete: 'is a reserved word',
+	do: 'is a reserved word',
+	else: 'is a reserved word',
+	export: 'is a reserved word',
+	extends: 'is a reserved word',
+	false: 'is a reserved word',
+	finally: 'is a reserved word',
+	for: 'is a reserved word',
+	function: 'is a reserved word',
+	if: 'is a reserved word',
+	import: 'is a reserved word',
+	in: 'is a reserved word',
+	instanceof: 'is a reserved word',
+	new: 'is a reserved word',
+	null: 'is a reserved word',
+	return: 'is a reserved word',
+	super: 'is a reserved word',
+	switch: 'is a reserved word',
+	this: "is this slot's keyword",
+	throw: 'is a reserved word',
+	true: 'is a reserved word',
+	try: 'is a reserved word',
+	typeof: 'is a reserved word',
+	var: 'is a reserved word',
+	void: "is this slot's keyword",
+	while: 'is a reserved word',
+	with: 'is a reserved word',
+	any: "is this slot's keyword",
+	number: "is this slot's keyword",
+	boolean: "is this slot's keyword",
+	string: "is this slot's keyword",
+	symbol: "is this slot's keyword",
+	unknown: "is this slot's keyword",
+	never: "is this slot's keyword",
+	object: "is this slot's keyword"
 };
 type attribute_call$Slots = {
 	readonly arguments: attribute_call$288_arguments$item$Item;
@@ -1262,8 +1563,8 @@ const attribute_call$288_arguments$item = (value: attribute_call$Slots['argument
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -1616,8 +1917,8 @@ const attribute_call$288_function = (value: attribute_call$288_function$Item) =>
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'DecoratorCallExpression.function'));
+		return b.identifier(admittedWord(value, refusedWords1, 'DecoratorCallExpression.function'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('attribute.call.function', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -1761,8 +2062,8 @@ const attribute_call$288_typeArguments$item = (value: attribute_call$Slots['type
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -1938,8 +2239,8 @@ const attribute_member$287_object = (value: attribute_member$287_object$Item) =>
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords4, 'DecoratorMemberExpression.object'));
+				return b.identifier(admittedWord(value, refusedWords4, 'DecoratorMemberExpression.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -1971,8 +2272,8 @@ const attribute_member$287_property = (value: attribute_member$287_property$Item
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'DecoratorMemberExpression.property'));
+		return b.identifier(admittedWord(value, refusedWords1, 'DecoratorMemberExpression.property'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('attribute.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -2005,8 +2306,8 @@ const attribute_parenthesized$305_expression = (value: attribute_parenthesized$S
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'DecoratorParenthesizedExpression.expression'));
+		return b.identifier(admittedWord(value, refusedWords1, 'DecoratorParenthesizedExpression.expression'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('attribute.parenthesized.expression', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -2525,8 +2826,8 @@ const clause_case_switch$231_labels = (value: clause_case_switch$Slots['labels']
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'SwitchCase.labels'));
+				return b.identifier(admittedWord(value, refusedWords0, 'SwitchCase.labels'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -3465,8 +3766,12 @@ const clause_case_switch$231_statements = (value: clause_case_switch$Slots['stat
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -4535,8 +4840,12 @@ const clause_case_switch$232_statements = (value: clause_case_switch$Slots['stat
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -5137,8 +5446,8 @@ const clause_default$375_type = (value: clause_default$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'DefaultType.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'DefaultType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5342,8 +5651,8 @@ const clause_export_namespace$193_moduleExportName = (value: clause_export_names
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords3, 'NamespaceExport.moduleExportName'));
+				return b.identifier(admittedWord(value, refusedWords3, 'NamespaceExport.moduleExportName'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5386,8 +5695,8 @@ const clause_export_specifier$195_alias = (value: clause_export_specifier$195_al
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords3, 'ExportSpecifier.alias'));
+				return b.identifier(admittedWord(value, refusedWords3, 'ExportSpecifier.alias'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5430,8 +5739,8 @@ const clause_export_specifier$195_name = (value: clause_export_specifier$195_nam
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords3, 'ExportSpecifier.name'));
+				return b.identifier(admittedWord(value, refusedWords3, 'ExportSpecifier.name'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5486,8 +5795,8 @@ const clause_extends_type$322_types = (value: clause_extends_type$Slots['types']
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'ExtendsTypeClause.types'));
+		return b.identifier(admittedWord(value, refusedWords1, 'ExtendsTypeClause.types'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.extends.type.types', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -5633,8 +5942,8 @@ const clause_implements$313_types = (value: clause_implements$Slots['types']) =>
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
+				return b.identifier(admittedWord(value, refusedWords1, 'ImplementsClause.types'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5838,8 +6147,8 @@ const clause_import_namespace$202_name = (value: clause_import_namespace$202_nam
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'NamespaceImport.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'NamespaceImport.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.namespace.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -5866,8 +6175,8 @@ const clause_import_require$310_name = (value: clause_import_require$310_name$It
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'ImportRequireClause.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'ImportRequireClause.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.require.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -5916,8 +6225,8 @@ const clause_import_specifier$419_name = (value: clause_import_specifier$419_nam
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'ImportSpecifierName.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'ImportSpecifierName.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.specifier.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -5948,8 +6257,8 @@ const clause_import_specifier$420_alias = (value: clause_import_specifier$420_al
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'ImportSpecifierAs.alias'));
+		return b.identifier(admittedWord(value, refusedWords1, 'ImportSpecifierAs.alias'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.specifier.alias', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -5984,8 +6293,8 @@ const clause_import_specifier$420_name = (value: clause_import_specifier$420_nam
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords3, 'ImportSpecifierAs.name'));
+				return b.identifier(admittedWord(value, refusedWords3, 'ImportSpecifierAs.name'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -6133,8 +6442,8 @@ const clause_mapped_type$362_alias = (value: clause_mapped_type$Slots['alias']) 
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'MappedTypeClause.alias'));
+				return b.identifier(admittedWord(value, refusedWords1, 'MappedTypeClause.alias'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -6301,8 +6610,8 @@ const clause_mapped_type$362_name = (value: clause_mapped_type$362_name$Item) =>
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'MappedTypeClause.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'MappedTypeClause.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.mapped_type.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -6442,8 +6751,8 @@ const clause_mapped_type$362_type = (value: clause_mapped_type$Slots['type']) =>
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'MappedTypeClause.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'MappedTypeClause.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -7430,8 +7739,12 @@ const declaration_member_constructor$481_statements$item = (
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -8660,8 +8973,12 @@ const declaration_member_constructor_private$481_statements$item = (
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -9890,8 +10207,12 @@ const declaration_member_constructor_protected$481_statements$item = (
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -11120,8 +11441,12 @@ const declaration_member_constructor_public$481_statements$item = (
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -12143,7 +12468,9 @@ const declaration_member_enum_member$325_name = (value: declaration_member_enum_
 						value
 					)
 				)
-					return b.computedPropertyName(b.identifier(value));
+					return b.computedPropertyName(
+						b.identifier(admittedWord(value, refusedWords0, 'ComputedPropertyName.expression'))
+					);
 				return b.identifier(value);
 		}
 	}
@@ -12976,8 +13303,8 @@ const declaration_member_enum_member$325_value = (value: declaration_member_enum
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'EnumAssignment.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'EnumAssignment.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -13811,7 +14138,9 @@ const declaration_member_enum_member$389_name = (value: declaration_member_enum_
 						value
 					)
 				)
-					return b.computedPropertyName(b.identifier(value));
+					return b.computedPropertyName(
+						b.identifier(admittedWord(value, refusedWords0, 'ComputedPropertyName.expression'))
+					);
 				return b.identifier(value);
 		}
 	}
@@ -14368,8 +14697,8 @@ const declaration_member_signature_construct$377_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14672,8 +15001,8 @@ const declaration_member_signature_index$414_indexType = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'IndexSignatureColon.indexType'));
+				return b.identifier(admittedWord(value, refusedWords1, 'IndexSignatureColon.indexType'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14843,8 +15172,8 @@ const declaration_member_signature_index$414_name = (value: declaration_member_s
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'IndexSignatureColon.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'IndexSignatureColon.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.signature.index.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -15005,26 +15334,28 @@ const declaration_member_signature_index$414_type = (value: declaration_member_s
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.omittingTypeAnnotation(b.identifier(value));
+					return b.omittingTypeAnnotation(
+						b.identifier(admittedWord(value, refusedWords1, 'OmittingTypeAnnotation.type'))
+					);
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.addingTypeAnnotation(b.identifier(value));
+					return b.addingTypeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'AddingTypeAnnotation.type')));
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.optingTypeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.optingTypeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'OptingTypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15353,26 +15684,28 @@ const declaration_member_signature_index_mapped$415_type = (
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.omittingTypeAnnotation(b.identifier(value));
+					return b.omittingTypeAnnotation(
+						b.identifier(admittedWord(value, refusedWords1, 'OmittingTypeAnnotation.type'))
+					);
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.addingTypeAnnotation(b.identifier(value));
+					return b.addingTypeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'AddingTypeAnnotation.type')));
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.optingTypeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.optingTypeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'OptingTypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16146,8 +16479,12 @@ const declaration_member_static_block$291_statements$item = (
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -16688,8 +17025,8 @@ const declaration_module$317_name = (value: declaration_module$Slots['name']) =>
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'InternalModule.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'InternalModule.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -17326,8 +17663,12 @@ const declaration_module$317_statements$item = (value: declaration_module$Slots[
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -17868,8 +18209,8 @@ const declaration_module_external$316_name = (value: declaration_module_external
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'Module.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'Module.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.external.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18506,8 +18847,12 @@ const declaration_module_external$316_statements$item = (value: declaration_modu
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -19042,8 +19387,8 @@ const declaration_module_property$413_name = (value: declaration_module_property
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'AmbientDeclarationModule.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'AmbientDeclarationModule.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module_property.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -19183,8 +19528,8 @@ const declaration_module_property$413_type = (value: declaration_module_property
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'AmbientDeclarationModule.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'AmbientDeclarationModule.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -19360,8 +19705,8 @@ const declaration_parameter$329_decorators = (value: declaration_parameter$330_3
 				value
 			)
 		)
-			return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+			return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.decorators', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -19878,8 +20223,8 @@ const declaration_parameter$329_default = (value: declaration_parameter$330_329$
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -20249,8 +20594,8 @@ const declaration_parameter$329_name = (value: declaration_parameter$330_329$Slo
 				value
 			)
 		)
-			return b.lhsExpression(b.identifier(value));
-		return b.lhsExpression(b.identifier(value));
+			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -20412,8 +20757,8 @@ const declaration_parameter$329_type = (value: declaration_parameter$330_329$Slo
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -20589,8 +20934,8 @@ const declaration_parameter$330_decorators = (value: declaration_parameter$330_3
 				value
 			)
 		)
-			return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+			return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.decorators', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -21107,8 +21452,8 @@ const declaration_parameter$330_default = (value: declaration_parameter$330_329$
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'OptionalParameter.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'OptionalParameter.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -21482,8 +21827,8 @@ const declaration_parameter$330_name = (value: declaration_parameter$330_329$Slo
 						value
 					)
 				)
-					return b.lhsExpression(b.identifier(value));
-				return b.lhsExpression(b.identifier(value));
+					return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+				return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -21646,8 +21991,8 @@ const declaration_parameter$330_type = (value: declaration_parameter$330_329$Slo
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -21825,8 +22170,8 @@ const declaration_parameter_private$329_decorators = (
 				value
 			)
 		)
-			return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+			return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.private.decorators', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -22343,8 +22688,8 @@ const declaration_parameter_private$329_default = (value: declaration_parameter_
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -22714,8 +23059,8 @@ const declaration_parameter_private$329_name = (value: declaration_parameter_pri
 				value
 			)
 		)
-			return b.lhsExpression(b.identifier(value));
-		return b.lhsExpression(b.identifier(value));
+			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.private.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -22877,8 +23222,8 @@ const declaration_parameter_private$329_type = (value: declaration_parameter_pri
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -23056,8 +23401,8 @@ const declaration_parameter_private$330_decorators = (
 				value
 			)
 		)
-			return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+			return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.private.decorators', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -23574,8 +23919,8 @@ const declaration_parameter_private$330_default = (value: declaration_parameter_
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'OptionalParameter.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'OptionalParameter.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -23949,8 +24294,8 @@ const declaration_parameter_private$330_name = (value: declaration_parameter_pri
 						value
 					)
 				)
-					return b.lhsExpression(b.identifier(value));
-				return b.lhsExpression(b.identifier(value));
+					return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+				return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -24113,8 +24458,8 @@ const declaration_parameter_private$330_type = (value: declaration_parameter_pri
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -24292,8 +24637,8 @@ const declaration_parameter_protected$329_decorators = (
 				value
 			)
 		)
-			return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+			return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.protected.decorators', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -24812,8 +25157,8 @@ const declaration_parameter_protected$329_default = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -25183,8 +25528,8 @@ const declaration_parameter_protected$329_name = (value: declaration_parameter_p
 				value
 			)
 		)
-			return b.lhsExpression(b.identifier(value));
-		return b.lhsExpression(b.identifier(value));
+			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.protected.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -25346,8 +25691,8 @@ const declaration_parameter_protected$329_type = (value: declaration_parameter_p
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -25525,8 +25870,8 @@ const declaration_parameter_protected$330_decorators = (
 				value
 			)
 		)
-			return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+			return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.protected.decorators', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -26045,8 +26390,8 @@ const declaration_parameter_protected$330_default = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'OptionalParameter.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'OptionalParameter.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -26420,8 +26765,8 @@ const declaration_parameter_protected$330_name = (value: declaration_parameter_p
 						value
 					)
 				)
-					return b.lhsExpression(b.identifier(value));
-				return b.lhsExpression(b.identifier(value));
+					return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+				return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -26584,8 +26929,8 @@ const declaration_parameter_protected$330_type = (value: declaration_parameter_p
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -26763,8 +27108,8 @@ const declaration_parameter_public$329_decorators = (
 				value
 			)
 		)
-			return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+			return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.public.decorators', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -27281,8 +27626,8 @@ const declaration_parameter_public$329_default = (value: declaration_parameter_p
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -27652,8 +27997,8 @@ const declaration_parameter_public$329_name = (value: declaration_parameter_publ
 				value
 			)
 		)
-			return b.lhsExpression(b.identifier(value));
-		return b.lhsExpression(b.identifier(value));
+			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.public.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -27815,8 +28160,8 @@ const declaration_parameter_public$329_type = (value: declaration_parameter_publ
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -27994,8 +28339,8 @@ const declaration_parameter_public$330_decorators = (
 				value
 			)
 		)
-			return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+			return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.public.decorators', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -28512,8 +28857,8 @@ const declaration_parameter_public$330_default = (value: declaration_parameter_p
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'OptionalParameter.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'OptionalParameter.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -28887,8 +29232,8 @@ const declaration_parameter_public$330_name = (value: declaration_parameter_publ
 						value
 					)
 				)
-					return b.lhsExpression(b.identifier(value));
-				return b.lhsExpression(b.identifier(value));
+					return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+				return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -29051,8 +29396,8 @@ const declaration_parameter_public$330_type = (value: declaration_parameter_publ
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -29228,8 +29573,8 @@ const declaration_parameter_receiver$485_decorators = (value: declaration_parame
 				value
 			)
 		)
-			return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+			return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.receiver.decorators', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -29746,8 +30091,8 @@ const declaration_parameter_receiver$485_default = (value: declaration_parameter
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'ReceiverParameterDeclaration.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ReceiverParameterDeclaration.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -30207,8 +30552,8 @@ const declaration_parameter_receiver$485_type = (value: declaration_parameter_re
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -30392,8 +30737,8 @@ const declaration_type_enum$323_name = (value: declaration_type_enum$323_name$It
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'EnumDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'EnumDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -30533,8 +30878,8 @@ const declaration_type_parameter$374_bounds = (value: declaration_type_parameter
 						value
 					)
 				)
-					return b.constraint(b.identifier(value));
-				return b.constraint(b.identifier(value));
+					return b.constraint(b.identifier(admittedWord(value, refusedWords1, 'Constraint.type')));
+				return b.constraint(b.identifier(admittedWord(value, refusedWords1, 'Constraint.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -30725,8 +31070,8 @@ const declaration_type_parameter$374_name = (value: declaration_type_parameter$3
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'TypeParameter.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'TypeParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -30753,8 +31098,8 @@ const declaration_type_type_alias$326_name = (value: declaration_type_type_alias
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'TypeAliasDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'TypeAliasDeclaration.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -30912,8 +31257,8 @@ const declaration_type_type_alias$326_value = (value: declaration_type_type_alia
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'TypeAliasDeclaration.value'));
+				return b.identifier(admittedWord(value, refusedWords1, 'TypeAliasDeclaration.value'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -31119,8 +31464,8 @@ const declaration_variable$401_name = (value: declaration_variable$401_name$Item
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'ForBinding.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'ForBinding.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -31147,8 +31492,8 @@ const declaration_variable$443_name = (value: declaration_variable$443_name$Item
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'VariableDeclaratorPlain.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'VariableDeclaratorPlain.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -31288,8 +31633,8 @@ const declaration_variable$443_type = (value: declaration_variable$444_443$Slots
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -31937,8 +32282,8 @@ const declaration_variable$443_value = (value: declaration_variable$444_443$Slot
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'VariableDeclaratorPlain.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'VariableDeclaratorPlain.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -32285,8 +32630,8 @@ const declaration_variable$444_name = (value: declaration_variable$444_name$Item
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'VariableDeclaratorDefinite.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'VariableDeclaratorDefinite.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -32426,8 +32771,8 @@ const declaration_variable$444_type = (value: declaration_variable$444_443$Slots
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -32972,8 +33317,8 @@ const declaration_variable_pattern$443_type = (value: declaration_variable_patte
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -33621,8 +33966,8 @@ const declaration_variable_pattern$443_value = (value: declaration_variable_patt
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'VariableDeclaratorPlain.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'VariableDeclaratorPlain.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -34722,8 +35067,8 @@ const element_spread$268_expression = (value: element_spread$Slots['expression']
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'SpreadElement.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'SpreadElement.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -35169,8 +35514,8 @@ const element_template_substitution$348_type = (value: element_template_substitu
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'TemplateType.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'TemplateType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -35257,8 +35602,8 @@ const element_tuple_member$341_name = (value: element_tuple_member$Slots['name']
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'TupleParameter.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'TupleParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('element.tuple.member.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -35402,8 +35747,8 @@ const element_tuple_member$341_type = (value: element_tuple_member$Slots['type']
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -35570,8 +35915,8 @@ const element_tuple_member_optional$342_name = (value: element_tuple_member_opti
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'OptionalTupleParameter.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'OptionalTupleParameter.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('element.tuple.member.optional.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -35711,8 +36056,8 @@ const element_tuple_member_optional$342_type = (value: element_tuple_member_opti
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -35900,8 +36245,8 @@ const expression_assignment$263_left = (value: expression_assignment$Slots['left
 				value
 			)
 		)
-			return b.lhsExpression(b.identifier(value));
-		return b.lhsExpression(b.identifier(value));
+			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -36438,8 +36783,8 @@ const expression_assignment$263_right = (value: expression_assignment$Slots['rig
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -36798,8 +37143,8 @@ const expression_assignment_compound_add$265_left = (value: expression_assignmen
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.add.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -37326,8 +37671,8 @@ const expression_assignment_compound_add$265_right = (value: expression_assignme
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -37686,8 +38031,8 @@ const expression_assignment_compound_and$265_left = (value: expression_assignmen
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.and.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -38214,8 +38559,8 @@ const expression_assignment_compound_and$265_right = (value: expression_assignme
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -38576,8 +38921,8 @@ const expression_assignment_compound_bitwise_and$265_left = (
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -39109,8 +39454,8 @@ const expression_assignment_compound_bitwise_and$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -39471,8 +39816,8 @@ const expression_assignment_compound_bitwise_or$265_left = (
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -40004,8 +40349,8 @@ const expression_assignment_compound_bitwise_or$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -40366,8 +40711,8 @@ const expression_assignment_compound_bitwise_xor$265_left = (
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -40899,8 +41244,8 @@ const expression_assignment_compound_bitwise_xor$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -41261,8 +41606,8 @@ const expression_assignment_compound_coalesce$265_left = (
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -41794,8 +42139,8 @@ const expression_assignment_compound_coalesce$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -42154,8 +42499,8 @@ const expression_assignment_compound_divide$265_left = (value: expression_assign
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.divide.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -42684,8 +43029,8 @@ const expression_assignment_compound_divide$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -43046,8 +43391,8 @@ const expression_assignment_compound_exponent$265_left = (
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -43579,8 +43924,8 @@ const expression_assignment_compound_exponent$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -43939,8 +44284,8 @@ const expression_assignment_compound_modulo$265_left = (value: expression_assign
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.modulo.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -44469,8 +44814,8 @@ const expression_assignment_compound_modulo$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -44831,8 +45176,8 @@ const expression_assignment_compound_multiply$265_left = (
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -45364,8 +45709,8 @@ const expression_assignment_compound_multiply$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -45724,8 +46069,8 @@ const expression_assignment_compound_or$265_left = (value: expression_assignment
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.or.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -46252,8 +46597,8 @@ const expression_assignment_compound_or$265_right = (value: expression_assignmen
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -46614,8 +46959,8 @@ const expression_assignment_compound_shift_left$265_left = (
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -47147,8 +47492,8 @@ const expression_assignment_compound_shift_left$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -47509,8 +47854,8 @@ const expression_assignment_compound_shift_right$265_left = (
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -48042,8 +48387,8 @@ const expression_assignment_compound_shift_right$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -48404,8 +48749,8 @@ const expression_assignment_compound_shift_right_unsigned$265_left = (
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -48937,8 +49282,8 @@ const expression_assignment_compound_shift_right_unsigned$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -49299,8 +49644,8 @@ const expression_assignment_compound_subtract$265_left = (
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -49832,8 +50177,8 @@ const expression_assignment_compound_subtract$265_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AugmentedAssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -50661,8 +51006,8 @@ const expression_await$259_expression = (value: expression_await$Slots['expressi
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AwaitExpression.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AwaitExpression.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -51490,8 +51835,8 @@ const expression_binary_arithmetic_add$406_left = (value: expression_binary_arit
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -52319,8 +52664,8 @@ const expression_binary_arithmetic_add$406_right = (value: expression_binary_ari
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -53148,8 +53493,8 @@ const expression_binary_arithmetic_divide$406_left = (value: expression_binary_a
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -53977,8 +54322,8 @@ const expression_binary_arithmetic_divide$406_right = (value: expression_binary_
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -54806,8 +55151,8 @@ const expression_binary_arithmetic_exponent$406_left = (value: expression_binary
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -55637,8 +55982,8 @@ const expression_binary_arithmetic_exponent$406_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -56466,8 +56811,8 @@ const expression_binary_arithmetic_modulo$406_left = (value: expression_binary_a
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -57295,8 +57640,8 @@ const expression_binary_arithmetic_modulo$406_right = (value: expression_binary_
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -58124,8 +58469,8 @@ const expression_binary_arithmetic_multiply$406_left = (value: expression_binary
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -58955,8 +59300,8 @@ const expression_binary_arithmetic_multiply$406_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -59784,8 +60129,8 @@ const expression_binary_arithmetic_subtract$406_left = (value: expression_binary
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -60615,8 +60960,8 @@ const expression_binary_arithmetic_subtract$406_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -61444,8 +61789,8 @@ const expression_binary_bitwise_and$406_left = (value: expression_binary_bitwise
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -62273,8 +62618,8 @@ const expression_binary_bitwise_and$406_right = (value: expression_binary_bitwis
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -63102,8 +63447,8 @@ const expression_binary_bitwise_or$406_left = (value: expression_binary_bitwise_
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -63931,8 +64276,8 @@ const expression_binary_bitwise_or$406_right = (value: expression_binary_bitwise
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -64760,8 +65105,8 @@ const expression_binary_bitwise_xor$406_left = (value: expression_binary_bitwise
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -65589,8 +65934,8 @@ const expression_binary_bitwise_xor$406_right = (value: expression_binary_bitwis
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -66418,8 +66763,8 @@ const expression_binary_coalesce$406_left = (value: expression_binary_coalesce$S
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -67247,8 +67592,8 @@ const expression_binary_coalesce$406_right = (value: expression_binary_coalesce$
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -68076,8 +68421,8 @@ const expression_binary_comparison_equal$406_left = (value: expression_binary_co
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -68905,8 +69250,8 @@ const expression_binary_comparison_equal$406_right = (value: expression_binary_c
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -69734,8 +70079,8 @@ const expression_binary_comparison_greater$406_left = (value: expression_binary_
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -70563,8 +70908,8 @@ const expression_binary_comparison_greater$406_right = (value: expression_binary
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -71394,8 +71739,8 @@ const expression_binary_comparison_greater_equal$406_left = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -72225,8 +72570,8 @@ const expression_binary_comparison_greater_equal$406_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -73054,8 +73399,8 @@ const expression_binary_comparison_less$406_left = (value: expression_binary_com
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -73883,8 +74228,8 @@ const expression_binary_comparison_less$406_right = (value: expression_binary_co
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -74714,8 +75059,8 @@ const expression_binary_comparison_less_equal$406_left = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -75545,8 +75890,8 @@ const expression_binary_comparison_less_equal$406_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -76376,8 +76721,8 @@ const expression_binary_comparison_loose_equal$406_left = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -77207,8 +77552,8 @@ const expression_binary_comparison_loose_equal$406_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -78038,8 +78383,8 @@ const expression_binary_comparison_loose_not_equal$406_left = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -78869,8 +79214,8 @@ const expression_binary_comparison_loose_not_equal$406_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -79700,8 +80045,8 @@ const expression_binary_comparison_not_equal$406_left = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -80531,8 +80876,8 @@ const expression_binary_comparison_not_equal$406_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -81360,8 +81705,8 @@ const expression_binary_logical_and$406_left = (value: expression_binary_logical
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -82189,8 +82534,8 @@ const expression_binary_logical_and$406_right = (value: expression_binary_logica
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -83018,8 +83363,8 @@ const expression_binary_logical_or$406_left = (value: expression_binary_logical_
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -83847,8 +84192,8 @@ const expression_binary_logical_or$406_right = (value: expression_binary_logical
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -84676,8 +85021,8 @@ const expression_binary_membership_in$405_left = (value: expression_binary_membe
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionIn.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionIn.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -85505,8 +85850,8 @@ const expression_binary_membership_in$405_right = (value: expression_binary_memb
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionIn.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionIn.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -86336,8 +86681,8 @@ const expression_binary_membership_instanceof$406_left = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -87167,8 +87512,8 @@ const expression_binary_membership_instanceof$406_right = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -87996,8 +88341,8 @@ const expression_binary_shift_left$406_count = (value: expression_binary_shift_l
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -88825,8 +89170,8 @@ const expression_binary_shift_left$406_operand = (value: expression_binary_shift
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -89654,8 +89999,8 @@ const expression_binary_shift_right$406_count = (value: expression_binary_shift_
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -90483,8 +90828,8 @@ const expression_binary_shift_right$406_operand = (value: expression_binary_shif
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -91314,8 +91659,8 @@ const expression_binary_shift_right_unsigned$406_count = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -92145,8 +92490,8 @@ const expression_binary_shift_right_unsigned$406_operand = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpressionDefault.left'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -92977,8 +93322,8 @@ const expression_call$426_arguments = (value: expression_call$Slots['arguments']
 						value
 					)
 				)
-					return b.arguments(b.identifier(value));
-				return b.arguments(b.identifier(value));
+					return b.arguments(b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements')));
+				return b.arguments(b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -93814,8 +94159,8 @@ const expression_call$426_arguments$item = (value: expression_call$Slots['argume
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -94648,8 +94993,8 @@ const expression_call$426_function = (value: expression_call$Slots['function']) 
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'CallExpressionCall.function'));
+				return b.identifier(admittedWord(value, refusedWords0, 'CallExpressionCall.function'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -95107,8 +95452,8 @@ const expression_call$426_typeArguments$item = (value: expression_call$Slots['ty
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -95759,8 +96104,8 @@ const expression_call$428_arguments = (value: expression_call$Slots['arguments']
 						value
 					)
 				)
-					return b.arguments(b.identifier(value));
-				return b.arguments(b.identifier(value));
+					return b.arguments(b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements')));
+				return b.arguments(b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -96596,8 +96941,8 @@ const expression_call$428_arguments$item = (value: expression_call$Slots['argume
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -97064,8 +97409,8 @@ const expression_call$428_function = (value: expression_call$Slots['function']) 
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'CallExpressionMember.function'));
+				return b.identifier(admittedWord(value, refusedWords0, 'CallExpressionMember.function'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -97341,8 +97686,8 @@ const expression_call$428_typeArguments$item = (value: expression_call$Slots['ty
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -97994,8 +98339,8 @@ const expression_call_construct$258_arguments$item = (value: expression_call_con
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -98460,8 +98805,8 @@ const expression_call_construct$258_function = (value: expression_call_construct
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'NewExpression.function'));
+				return b.identifier(admittedWord(value, refusedWords0, 'NewExpression.function'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -98737,8 +99082,8 @@ const expression_call_construct$258_typeArguments$item = (value: expression_call
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -99020,8 +99365,8 @@ const expression_call_construct_bare$258_function = (value: expression_call_cons
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'NewExpression.function'));
+				return b.identifier(admittedWord(value, refusedWords0, 'NewExpression.function'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -99299,8 +99644,8 @@ const expression_call_construct_bare$258_typeArguments$item = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -99607,8 +99952,8 @@ const expression_call_template$427_function = (value: expression_call_template$S
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'CallExpressionTemplateCall.function'));
+				return b.identifier(admittedWord(value, refusedWords0, 'CallExpressionTemplateCall.function'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -100258,8 +100603,8 @@ const expression_cast_assertion$307_expression = (value: expression_cast_asserti
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AsExpression.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AsExpression.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -100719,8 +101064,8 @@ const expression_cast_assertion$307_type = (value: expression_cast_assertion$Slo
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'AsExpression.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'AsExpression.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -101370,8 +101715,8 @@ const expression_cast_assertion_angle_bracket$306_expression = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAssertion.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAssertion.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -101833,8 +102178,8 @@ const expression_cast_assertion_angle_bracket$306_type = (
 						value
 					)
 				)
-					return b.typeArguments(b.types(b.identifier(value)));
-				return b.typeArguments(b.types(b.identifier(value)));
+					return b.typeArguments(b.types(b.identifier(admittedWord(value, refusedWords1, 'Types.items'))));
+				return b.typeArguments(b.types(b.identifier(admittedWord(value, refusedWords1, 'Types.items'))));
 		}
 	}
 	if (typeof value === 'number') {
@@ -102119,8 +102464,8 @@ const expression_cast_assertion_angle_bracket$306_type$item = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -102771,8 +103116,8 @@ const expression_cast_non_null$301_expression = (value: expression_cast_non_null
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'NonNullExpression.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'NonNullExpression.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -103600,8 +103945,8 @@ const expression_cast_satisfies$308_expression = (value: expression_cast_satisfi
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'SatisfiesExpression.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'SatisfiesExpression.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -104061,8 +104406,8 @@ const expression_cast_satisfies$308_type = (value: expression_cast_satisfies$Slo
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'SatisfiesExpression.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'SatisfiesExpression.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -104714,8 +105059,8 @@ const expression_collection_list$243_elements = (value: expression_collection_li
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'Array.elements'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Array.elements'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -105108,8 +105453,8 @@ const expression_collection_object$239_properties = (value: expression_collectio
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'Object.properties'));
+		return b.identifier(admittedWord(value, refusedWords1, 'Object.properties'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.collection.object.properties', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -105659,8 +106004,8 @@ const expression_conditional$269_alternative = (value: expression_conditional$Sl
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.alternative'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.alternative'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -106488,8 +106833,8 @@ const expression_conditional$269_condition = (value: expression_conditional$Slot
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.condition'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.condition'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -107317,8 +107662,8 @@ const expression_conditional$269_consequence = (value: expression_conditional$Sl
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.consequence'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.consequence'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -108147,8 +108492,8 @@ const expression_instantiation$309_function = (value: expression_instantiation$S
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'InstantiationExpression.function'));
+				return b.identifier(admittedWord(value, refusedWords0, 'InstantiationExpression.function'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -108608,8 +108953,8 @@ const expression_instantiation$309_typeArguments$item = (value: expression_insta
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -108812,8 +109157,8 @@ const expression_instantiation$358_function = (value: expression_instantiation$3
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords6, 'TypeQueryInstantiationExpression.function'));
+		return b.identifier(admittedWord(value, refusedWords6, 'TypeQueryInstantiationExpression.function'));
 	}
 	if (typeof value === 'bigint') {
 		return unnumbered('expression.instantiation.function', 'bigint');
@@ -108964,8 +109309,8 @@ const expression_instantiation$358_typeArguments$item = (
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -109616,8 +109961,8 @@ const expression_interpolation$276_expression = (value: expression_interpolation
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'TemplateSubstitution.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TemplateSubstitution.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -110448,8 +110793,8 @@ const expression_parenthesized$421_expression = (value: expression_parenthesized
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'ParenthesizedExpressionTyped.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ParenthesizedExpressionTyped.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -110909,8 +111254,8 @@ const expression_parenthesized$421_type = (value: expression_parenthesized$Slots
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(value));
-				return b.typeAnnotation(b.identifier(value));
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords1, 'TypeAnnotation.type')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -111681,8 +112026,8 @@ const expression_sequence$273_expressions = (value: expression_sequence$Slots['e
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'SequenceExpression.expressions'));
+				return b.identifier(admittedWord(value, refusedWords0, 'SequenceExpression.expressions'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -112513,8 +112858,8 @@ const expression_subscript$261_index = (value: expression_subscript$Slots['index
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'SubscriptExpression.index'));
+				return b.identifier(admittedWord(value, refusedWords0, 'SubscriptExpression.index'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -113345,8 +113690,8 @@ const expression_subscript$261_object = (value: expression_subscript$Slots['obje
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'SubscriptExpression.object'));
+				return b.identifier(admittedWord(value, refusedWords0, 'SubscriptExpression.object'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -114174,8 +114519,8 @@ const expression_unary_bitwise_not$271_argument = (value: expression_unary_bitwi
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -115003,8 +115348,8 @@ const expression_unary_delete$271_argument = (value: expression_unary_delete$Slo
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -115832,8 +116177,8 @@ const expression_unary_negation$271_argument = (value: expression_unary_negation
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -116661,8 +117006,8 @@ const expression_unary_not$271_argument = (value: expression_unary_not$Slots['ar
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -117490,8 +117835,8 @@ const expression_unary_plus$271_argument = (value: expression_unary_plus$Slots['
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -118319,8 +118664,8 @@ const expression_unary_typeof$271_argument = (value: expression_unary_typeof$Slo
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -119148,8 +119493,8 @@ const expression_unary_void$271_argument = (value: expression_unary_void$Slots['
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UnaryExpression.argument'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -119977,8 +120322,8 @@ const expression_update_decrement$431_argument = (value: expression_update_decre
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'UpdateExpressionPostfix.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UpdateExpressionPostfix.argument'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -120806,8 +121151,8 @@ const expression_update_decrement$432_argument = (value: expression_update_decre
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'UpdateExpressionPrefix.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UpdateExpressionPrefix.argument'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -121635,8 +121980,8 @@ const expression_update_increment$431_argument = (value: expression_update_incre
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'UpdateExpressionPostfix.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UpdateExpressionPostfix.argument'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -122464,8 +122809,8 @@ const expression_update_increment$432_argument = (value: expression_update_incre
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'UpdateExpressionPrefix.argument'));
+				return b.identifier(admittedWord(value, refusedWords0, 'UpdateExpressionPrefix.argument'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -123293,8 +123638,8 @@ const expression_yield$238_expression = (value: expression_yield$Slots['expressi
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'YieldExpression.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'YieldExpression.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -124256,8 +124601,12 @@ const file$191_statements = (value: file$Slots['statements']) => {
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -124792,8 +125141,8 @@ const identifier_qualified$245_name = (value: identifier_qualified$245_name$Item
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -124828,8 +125177,8 @@ const identifier_qualified$245_qualifier = (value: identifier_qualified$336_245_
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.qualifier'));
+		return b.identifier(admittedWord(value, refusedWords1, 'NestedIdentifier.qualifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -124859,8 +125208,8 @@ const identifier_qualified$320_name = (value: identifier_qualified$320_name$Item
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'NestedTypeIdentifier.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'NestedTypeIdentifier.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -124895,8 +125244,8 @@ const identifier_qualified$320_qualifier = (value: identifier_qualified$336_245_
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'NestedTypeIdentifier.qualifier'));
+		return b.identifier(admittedWord(value, refusedWords1, 'NestedTypeIdentifier.qualifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -124926,8 +125275,8 @@ const identifier_qualified$336_name = (value: identifier_qualified$336_name$Item
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'TypeQueryMemberExpressionInTypeAnnotation.property'));
+		return b.identifier(admittedWord(value, refusedWords1, 'TypeQueryMemberExpressionInTypeAnnotation.property'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -125029,8 +125378,8 @@ const identifier_qualified$355_name = (value: identifier_qualified$355_name$Item
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'TypeQueryMemberExpression.property'));
+		return b.identifier(admittedWord(value, refusedWords1, 'TypeQueryMemberExpression.property'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -125071,8 +125420,8 @@ const identifier_qualified$355_qualifier = (value: identifier_qualified$355_qual
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords5, 'TypeQueryMemberExpression.object'));
+				return b.identifier(admittedWord(value, refusedWords5, 'TypeQueryMemberExpression.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -125380,8 +125729,8 @@ const pattern_assignment$241_left = (value: pattern_assignment$Slots['left']) =>
 				value
 			)
 		)
-			return b.lhsExpression(b.identifier(value));
-		return b.lhsExpression(b.identifier(value));
+			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.assignment.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -125911,8 +126260,8 @@ const pattern_assignment$241_right = (value: pattern_assignment$Slots['right']) 
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentPattern.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentPattern.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -126284,8 +126633,8 @@ const pattern_list$244_elements = (value: pattern_list$Slots['elements']) => {
 				value
 			)
 		)
-			return b.lhsExpression(b.identifier(value));
-		return b.lhsExpression(b.identifier(value));
+			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.list.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -126347,8 +126696,8 @@ const pattern_object$240_properties = (value: pattern_object$Slots['properties']
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'ObjectPattern.properties'));
+		return b.identifier(admittedWord(value, refusedWords1, 'ObjectPattern.properties'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.object.properties', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -126390,8 +126739,8 @@ const pattern_object_assignment$242_left = (value: pattern_object_assignment$Slo
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'ObjectAssignmentPattern.left'));
+		return b.identifier(admittedWord(value, refusedWords1, 'ObjectAssignmentPattern.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.object.assignment.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -126905,8 +127254,8 @@ const pattern_object_assignment$242_right = (value: pattern_object_assignment$Sl
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'ObjectAssignmentPattern.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ObjectAssignmentPattern.right'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -127271,8 +127620,8 @@ const pattern_rest$293_pattern = (value: pattern_rest$Slots['pattern']) => {
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords2, 'RestPattern.lhsExpression'));
+		return b.identifier(admittedWord(value, refusedWords2, 'RestPattern.lhsExpression'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.rest.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -127317,8 +127666,8 @@ const statement_block$212_label = (value: statement_block$212_label$Item) => {
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.block.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -127947,8 +128296,12 @@ const statement_block$212_statements = (value: statement_block$Slots['statements
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -128483,8 +128836,8 @@ const statement_break$223_label = (value: statement_break$223_label$Item) => {
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'BreakStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords1, 'BreakStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.break.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -128511,8 +128864,8 @@ const statement_continue$224_label = (value: statement_continue$224_label$Item) 
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'ContinueStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords1, 'ContinueStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.continue.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -129020,8 +129373,8 @@ const statement_export$424_value = (value: statement_export$Slots['value']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'ExportStatementEqualsExport.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ExportStatementEqualsExport.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -129368,8 +129721,8 @@ const statement_export$425_name = (value: statement_export$425_name$Item) => {
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'ExportStatementNamespaceExport.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'ExportStatementNamespaceExport.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.export.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -129509,8 +129862,8 @@ const statement_export$437_decorators = (value: statement_export$Slots['decorato
 				value
 			)
 		)
-			return b.decorator(b.identifier(value));
-		return b.decorator(b.identifier(value));
+			return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, refusedWords1, 'Decorator.expression')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.export.decorators', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -130148,8 +130501,12 @@ const statement_if$214_alternative$item = (value: statement_if$Slots['alternativ
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -131327,8 +131684,12 @@ const statement_if$214_statements$item = (value: statement_if$Slots['statements'
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -131863,8 +132224,8 @@ const statement_import_alias$319_name = (value: statement_import_alias$319_name$
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'ImportAlias.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'ImportAlias.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.import.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -131894,8 +132255,8 @@ const statement_import_alias$319_value = (value: statement_import_alias$Slots['v
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'ImportAlias.value'));
+		return b.identifier(admittedWord(value, refusedWords1, 'ImportAlias.value'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.import.alias.value', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -132465,8 +132826,12 @@ const statement_labeled$229_body = (value: statement_labeled$Slots['body']) => {
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -132912,8 +133277,8 @@ const statement_labeled$229_label = (value: statement_labeled$229_label$Item) =>
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.labeled.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -133428,8 +133793,8 @@ const statement_loop_counted$216_condition = (value: statement_loop_counted$Slot
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'ForStatement.condition'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ForStatement.condition'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -134263,8 +134628,8 @@ const statement_loop_counted$216_increment = (value: statement_loop_counted$Slot
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'ForStatement.increment'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ForStatement.increment'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -135129,8 +135494,8 @@ const statement_loop_counted$216_initializer = (value: statement_loop_counted$Sl
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'ForStatement.initializer'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ForStatement.initializer'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -135493,8 +135858,8 @@ const statement_loop_counted$216_label = (value: statement_loop_counted$216_labe
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.counted.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -136123,8 +136488,12 @@ const statement_loop_counted$216_statements$item = (value: statement_loop_counte
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -136682,8 +137051,8 @@ const statement_loop_do_while$220_label = (value: statement_loop_do_while$220_la
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.do_while.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -137312,8 +137681,12 @@ const statement_loop_do_while$220_statements$item = (value: statement_loop_do_wh
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -138332,8 +138705,8 @@ const statement_loop_for_each$217_iterable = (value: statement_loop_for_each$Slo
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'ForInStatement.iterable'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ForInStatement.iterable'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -138683,8 +139056,8 @@ const statement_loop_for_each$217_label = (value: statement_loop_for_each$217_la
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.for_each.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -139313,8 +139686,12 @@ const statement_loop_for_each$217_statements$item = (value: statement_loop_for_e
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -139897,8 +140274,8 @@ const statement_loop_for_each$217_target = (value: statement_loop_for_each$Slots
 				value
 			)
 		)
-			return b.lhsExpression(b.identifier(value));
-		return b.lhsExpression(b.identifier(value));
+			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.for_each.target', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -140450,8 +140827,8 @@ const statement_loop_for_each_enumerate$217_iterable = (value: statement_loop_fo
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'ForInStatement.iterable'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ForInStatement.iterable'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -140801,8 +141178,8 @@ const statement_loop_for_each_enumerate$217_label = (value: statement_loop_for_e
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.for_each.enumerate.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -141433,8 +141810,12 @@ const statement_loop_for_each_enumerate$217_statements$item = (
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -142017,8 +142398,8 @@ const statement_loop_for_each_enumerate$217_target = (value: statement_loop_for_
 				value
 			)
 		)
-			return b.lhsExpression(b.identifier(value));
-		return b.lhsExpression(b.identifier(value));
+			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
+		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords2, 'LhsExpression.content')));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.for_each.enumerate.target', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -142109,8 +142490,8 @@ const statement_loop_while$219_label = (value: statement_loop_while$219_label$It
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'LabeledStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.while.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -142739,8 +143120,12 @@ const statement_loop_while$219_statements$item = (value: statement_loop_while$Sl
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -143759,8 +144144,8 @@ const statement_return$226_expression = (value: statement_return$Slots['expressi
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'ReturnStatement.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ReturnStatement.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -144667,8 +145052,12 @@ const statement_scope$222_body = (value: statement_scope$Slots['body']) => {
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -145682,8 +146071,8 @@ const statement_throw$227_expression = (value: statement_throw$Slots['expression
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords0, 'ThrowStatement.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ThrowStatement.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -146635,8 +147024,12 @@ const statement_try$221_finalizer$item = (value: statement_try$Slots['finalizer'
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -147797,8 +148190,12 @@ const statement_try$221_statements$item = (value: statement_try$Slots['statement
 						value
 					)
 				)
-					return b.expressionStatement(b.identifier(value));
-				return b.expressionStatement(b.identifier(value));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -148429,8 +148826,8 @@ const type_array$379_type = (value: type_array$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'ArrayType.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'ArrayType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -148624,8 +149021,8 @@ const type_conditional$351_alternative = (value: type_conditional$Slots['alterna
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.alternative'));
+				return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.alternative'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -148905,8 +149302,8 @@ const type_conditional$351_consequence = (value: type_conditional$Slots['consequ
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.consequence'));
+				return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.consequence'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -149186,8 +149583,8 @@ const type_conditional$351_left = (value: type_conditional$Slots['left']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.left'));
+				return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -149467,8 +149864,8 @@ const type_conditional$351_right = (value: type_conditional$Slots['right']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.right'));
+				return b.identifier(admittedWord(value, refusedWords1, 'ConditionalType.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -149638,8 +150035,8 @@ const type_generic$352_name = (value: type_generic$Slots['name']) => {
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'GenericType.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'GenericType.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.generic.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -149783,8 +150180,8 @@ const type_generic$352_typeArguments$item = (value: type_generic$Slots['typeArgu
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords1, 'Types.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -149973,8 +150370,8 @@ const type_import$337_source = (value: type_import$337_source$Item) => {
 						value
 					)
 				)
-					return b.arguments(b.identifier(value));
-				return b.arguments(b.identifier(value));
+					return b.arguments(b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements')));
+				return b.arguments(b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements')));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -150181,8 +150578,8 @@ const type_index_query$360_type = (value: type_index_query$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'IndexTypeQuery.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'IndexTypeQuery.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -150263,8 +150660,8 @@ const type_infer$350_name = (value: type_infer$350_name$Item) => {
 				value
 			)
 		)
-			return b.identifier(value);
-		return b.identifier(value);
+			return b.identifier(admittedWord(value, refusedWords1, 'InferType.name'));
+		return b.identifier(admittedWord(value, refusedWords1, 'InferType.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.infer.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -150404,8 +150801,8 @@ const type_infer$350_type = (value: type_infer$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'InferType.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'InferType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -150685,8 +151082,8 @@ const type_intersection$383_left = (value: type_intersection$Slots['left']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'IntersectionType.left'));
+				return b.identifier(admittedWord(value, refusedWords1, 'IntersectionType.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -150966,8 +151363,8 @@ const type_intersection$383_right = (value: type_intersection$Slots['right']) =>
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'IntersectionType.right'));
+				return b.identifier(admittedWord(value, refusedWords1, 'IntersectionType.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -151404,8 +151801,8 @@ const type_lookup$361_indexType = (value: type_lookup$Slots['indexType']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'LookupType.indexType'));
+				return b.identifier(admittedWord(value, refusedWords1, 'LookupType.indexType'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -151668,8 +152065,8 @@ const type_lookup$361_type = (value: type_lookup$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'LookupType.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'LookupType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -151846,8 +152243,8 @@ const type_nullable$366_type = (value: type_nullable$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'FlowMaybeType.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'FlowMaybeType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -152279,8 +152676,8 @@ const type_optional$343_type = (value: type_optional$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'OptionalType.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'OptionalType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -152560,8 +152957,8 @@ const type_parenthesized$367_type = (value: type_parenthesized$Slots['type']) =>
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'ParenthesizedType.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'ParenthesizedType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -152773,8 +153170,8 @@ const type_predicate$353_name = (value: type_predicate$353_name$Item) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords7, 'TypePredicate.name'));
+				return b.identifier(admittedWord(value, refusedWords7, 'TypePredicate.name'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -152915,8 +153312,8 @@ const type_predicate$353_type = (value: type_predicate$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'TypePredicate.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'TypePredicate.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -153092,8 +153489,8 @@ const type_predicate_asserts$338_value = (value: type_predicate_asserts$Slots['v
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords5, 'Asserts.value'));
+				return b.identifier(admittedWord(value, refusedWords5, 'Asserts.value'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -153141,8 +153538,8 @@ const type_query$359_expression = (value: type_query$Slots['expression']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords5, 'TypeQuery.expression'));
+				return b.identifier(admittedWord(value, refusedWords5, 'TypeQuery.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -153292,8 +153689,8 @@ const type_readonly$381_type = (value: type_readonly$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'ReadonlyType.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'ReadonlyType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -153573,8 +153970,8 @@ const type_rest$344_type = (value: type_rest$Slots['type']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'RestType.type'));
+				return b.identifier(admittedWord(value, refusedWords1, 'RestType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -153909,8 +154306,8 @@ const type_tuple$380_tupleTypeMembers$item = (value: type_tuple$Slots['tupleType
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'TupleTypeMembers.items'));
+				return b.identifier(admittedWord(value, refusedWords1, 'TupleTypeMembers.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -154201,8 +154598,8 @@ const type_union$382_left = (value: type_union$Slots['left']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'UnionType.left'));
+				return b.identifier(admittedWord(value, refusedWords1, 'UnionType.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -154482,8 +154879,8 @@ const type_union$382_right = (value: type_union$Slots['right']) => {
 						value
 					)
 				)
-					return b.identifier(value);
-				return b.identifier(value);
+					return b.identifier(admittedWord(value, refusedWords1, 'UnionType.right'));
+				return b.identifier(admittedWord(value, refusedWords1, 'UnionType.right'));
 		}
 	}
 	if (typeof value === 'number') {
