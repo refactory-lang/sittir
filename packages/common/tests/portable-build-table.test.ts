@@ -419,10 +419,9 @@ describe('the portable build table', () => {
 	it('writes the trailing separator on the one item of a list claimed by its own separator, and on no other list', () => {
 		const sole = { slot: 'elements', delimiter: Delimiter.Trailing };
 		expect(armOf('python', 'expression.collection.tuple.bare', python.kinds.Subscripts).sole).toEqual(sole);
-		expect(armOf('python', 'expression.collection.tuple.bare', python.kinds.Subjects).sole).toEqual(sole);
 		expect(armOf('python', 'expression.collection.tuple.bare', python.kinds.ExpressionList).sole).toBeUndefined();
 		const soles = Object.values(tables).flatMap(({ table }) => Object.values(table.paths).flatMap(({ arms }) => arms.filter((arm) => arm.sole !== undefined)));
-		expect(soles.map((arm) => arm.kind).sort()).toEqual([python.kinds.ExpressionStatementTuple, python.kinds.Subjects, python.kinds.Subscripts].sort());
+		expect(soles.map((arm) => arm.kind).sort()).toEqual([python.kinds.ExpressionStatementTuple, python.kinds.Subscripts].sort());
 	});
 
 	it('builds the default form of a variant family, and the others by render option', () => {

@@ -520,10 +520,6 @@
         "named": true
       },
       {
-        "type": "spread_pattern",
-        "named": true
-      },
-      {
         "type": "string",
         "named": true
       },
@@ -2067,6 +2063,10 @@
         "required": true,
         "types": [
           {
+            "type": "dictionary_splat",
+            "named": true
+          },
+          {
             "type": "pair",
             "named": true
           }
@@ -2378,6 +2378,10 @@
           {
             "type": "expression",
             "named": true
+          },
+          {
+            "type": "list_splat",
+            "named": true
           }
         ]
       }
@@ -2424,6 +2428,10 @@
         "types": [
           {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "list_splat",
             "named": true
           }
         ]
@@ -2761,6 +2769,10 @@
         "types": [
           {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "list_splat",
             "named": true
           }
         ]
@@ -3275,6 +3287,10 @@
           {
             "type": "expression",
             "named": true
+          },
+          {
+            "type": "list_splat",
+            "named": true
           }
         ]
       },
@@ -3415,7 +3431,11 @@
         "required": true,
         "types": [
           {
-            "type": "subjects",
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "expression_list",
             "named": true
           }
         ]
@@ -4007,6 +4027,10 @@
           {
             "type": "expression",
             "named": true
+          },
+          {
+            "type": "list_splat",
+            "named": true
           }
         ]
       },
@@ -4287,7 +4311,11 @@
             "named": true
           },
           {
-            "type": "identifier",
+            "type": "member_type",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -4391,22 +4419,6 @@
     }
   },
   {
-    "type": "subjects",
-    "named": true,
-    "fields": {
-      "elements": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "subscript",
     "named": true,
     "fields": {
@@ -4442,6 +4454,10 @@
         "types": [
           {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "list_splat",
             "named": true
           },
           {

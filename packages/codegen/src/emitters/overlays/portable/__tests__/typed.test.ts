@@ -119,7 +119,7 @@ describe('emitPortableTyped, python', () => {
 		python = await portableTypedOf('python');
 	}, SHARED_HOOK_MS);
 
-	it.each(['VK_Subscripts', 'VK_Subjects'])('types %s, a list claimed by its own separator, as its claim or the one value it holds when the claim fails', (alias) => {
+	it.each(['VK_Subscripts'])('types %s, a list claimed by its own separator, as its claim or the one value it holds when the claim fails', (alias) => {
 		const type = new RegExp(`type ${alias} = (.*);`).exec(python.source)?.[1];
 		expect(type?.startsWith('VocabViews["expression.collection.tuple.bare"] | ')).toBe(true);
 		expect(type).not.toContain('readonly');

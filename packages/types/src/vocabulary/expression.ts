@@ -233,7 +233,7 @@ export namespace Expression {
 	export interface Subscript<G extends GrammarMap, K extends Under<'expression.subscript'> = 'expression.subscript'> extends SubKindOf<V.Expression<G, K>> {
 		// claimed by prt
 		readonly $path: K;
-		readonly index?: Slot<G, K, 'index', V.Expression.Any<G>>;
+		readonly index?: Slot<G, K, 'index', V.Element.Spread<G> | V.Expression.Any<G>>;
 		readonly object: Slot<G, K, 'object', V.Expression.Any<G>>;
 	}
 	export interface Unary<G extends GrammarMap, K extends Under<'expression.unary'> = 'expression.unary'> extends SubKindOf<V.Expression<G, K>> {

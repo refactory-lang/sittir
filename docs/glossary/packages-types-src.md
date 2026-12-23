@@ -2286,14 +2286,6 @@ The `Statement` namespace of counted loops. It groups the `Loop` namespace. The 
 
 The `Loop` namespace of counted loops. It groups the `Counted` arm, a loop with `initializer`, `condition`, optional `increment` and optional `statements` slots, claimed by the `t` claim tag. The namespace declares no slots of its own.
 
-### `packages/types/src/vocabulary/features/destructuring/python-destructuring/expression.ts::Expression`
-
-The python-destructuring expression of the vocabulary.
-
-### `packages/types/src/vocabulary/features/destructuring/python-destructuring/expression.ts::Expression::Spread`
-
-The alias `expression.spread`, of `pattern.element.spread`: python's `*x` stands where an expression does.
-
 ### `packages/types/src/vocabulary/features/error-propagation/statement.ts::Statement`
 
 The error-propagation statement of the vocabulary.

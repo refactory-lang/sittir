@@ -1384,36 +1384,13 @@ function wrapMatchStatement$with(node: Held, setter: string, args: readonly unkn
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'subject':
-			return hoistedWith(
-				node,
-				'subject',
-				'_subject',
-				'elements',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.Subjects as const, optional: false, make: RAW.buildSubjects },
-								(v: NonNullable<T.MatchStatement['_subject']>) =>
-									wrapMatchStatement(
-										{ ...$edited(data), _subject: admitSlot(handle, TSKindId.MatchStatement, 'subject', v) },
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) => (RAW.buildSubjects as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
+			return applySetter(args, (v: NonNullable<T.MatchStatement['_subject']>) =>
+				rebuilt(node, handle, () =>
+					wrapMatchStatement(
+						{ ...$edited(data), _subject: admitSlot(handle, TSKindId.MatchStatement, 'subject', v) },
+						tree
 					)
-				],
-				TSKindId.Subjects
+				)
 			);
 		case 'body':
 			return hoistedWith(
@@ -1450,11 +1427,6 @@ function wrapMatchStatement$with(node: Held, setter: string, args: readonly unkn
 			);
 	}
 	throw new Error(`match_statement has no $with.${setter}`);
-}
-
-function wrapMatchStatement$subject$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.Subjects>(this, '_subject', tree);
 }
 
 function wrapMatchStatement$body$native(this: object) {
@@ -2306,7 +2278,6 @@ function wrapFunctionDefinition$with(node: Held, setter: string, args: readonly 
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -2997,7 +2968,6 @@ function wrapTypeAliasStatement$with(node: Held, setter: string, args: readonly 
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -5086,7 +5056,6 @@ function wrapTypedDefaultParameter$with(node: Held, setter: string, args: readon
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -5954,7 +5923,6 @@ function wrapTypedParameter$with(node: Held, setter: string, args: readonly unkn
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -6308,7 +6276,6 @@ function wrapConstrainedType$with(node: Held, setter: string, args: readonly unk
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -6403,7 +6370,6 @@ function wrapConstrainedType$with(node: Held, setter: string, args: readonly unk
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -8310,119 +8276,6 @@ function wrapSimpleStatementsElements$with(node: Held, setter: string, args: rea
 			);
 	}
 	throw new Error(`simple_statements_elements has no $with.${setter}`);
-}
-
-function wrapSubjects$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'elements'), undefined);
-}
-export function wrapSubjects(data: T.Subjects, tree: TreeHandle): T.Subjects.Parsed {
-	const handle = currentHandle();
-	const listedLength = storedElements(data._elements).length;
-	const node = {
-		...data,
-		$type: TSKindId.Subjects as const,
-		$with: undefined as unknown as object,
-		elements: O.objectSubjects$elements,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapSubjects$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		elements: O.objectSubjects$with$elements,
-		delimiter: O.objectSubjects$with$delimiter,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdReadItems(node, wrapSubjects$listRead);
-	return node as unknown as T.Subjects.Parsed;
-}
-function wrapSubjects$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.Subjects;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'elements':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Subjects['_elements']>[number]>) =>
-				rebuilt(node, handle, () =>
-					typeof v[0] === 'object' &&
-					v[0] !== null &&
-					!Array.isArray(v[0]) &&
-					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapSubjects(
-									{
-										...$edited(data),
-										_elements: admitSlot(
-											handle,
-											TSKindId.Subjects,
-											'elements',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
-							)
-						: wrapSubjects(
-								{ ...$edited(data), _elements: admitSlot(handle, TSKindId.Subjects, 'elements', restItems(v)) },
-								tree
-							)
-				)
-			);
-		case 'delimiter':
-			return applySetter(
-				args,
-				(
-					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
-				) => rebuilt(node, handle, () => wrapSubjects({ ...$edited(data), _delimiter: v }, tree))
-			);
-	}
-	throw new Error(`subjects has no $with.${setter}`);
 }
 
 function wrapWithClauseWithItems$listRead(this: object): readonly unknown[] {
@@ -12189,7 +12042,6 @@ function wrapAssignmentType$with(node: Held, setter: string, args: readonly unkn
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -12338,7 +12190,6 @@ function wrapAssignmentTyped$with(node: Held, setter: string, args: readonly unk
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -13583,7 +13434,6 @@ function wrapTypeParamTypeVar$with(node: Held, setter: string, args: readonly un
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -14162,7 +14012,6 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -15116,7 +14965,6 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -15986,7 +15834,7 @@ function viewElseClause(data: RecordPosition, tree: TreeHandle): T.ElseClause.Pa
 }
 
 function viewMatchStatement$subject(this: RecordHandle) {
-	return hoistRead(viewSlot<T.Subjects>(this, 2), [listElementsHop(undefined, 'elements')], true);
+	return viewSlot<T.Expression | T.ExpressionList>(this, 2);
 }
 function viewMatchStatement$body(this: RecordHandle) {
 	return hoistRead(
@@ -15998,9 +15846,6 @@ function viewMatchStatement$body(this: RecordHandle) {
 		],
 		true
 	);
-}
-function viewMatchStatement$subject$native(this: RecordHandle) {
-	return viewSlot<T.Subjects>(this, 2);
 }
 function viewMatchStatement$body$native(this: RecordHandle) {
 	return viewSlot<T.MatchBlock>(this, 3);
@@ -17171,7 +17016,7 @@ function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 }
 
 function viewExpressionList$elements(this: RecordHandle) {
-	return viewSlots<T.Expression>(this, 2, true);
+	return viewSlots<T.Expression | T.ListSplat>(this, 2, true);
 }
 function viewExpressionList$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'elements'), undefined);
@@ -18533,7 +18378,7 @@ function viewType(data: RecordPosition, tree: TreeHandle): T.Type.Parsed {
 }
 
 function viewSplatType$type(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.GenericType>(this, 2);
+	return viewSlot<T.PrimaryExpression | T.GenericType | T.MemberType>(this, 2);
 }
 function viewSplatType(data: RecordPosition, tree: TreeHandle): T.SplatType.Parsed {
 	const node = {
@@ -19077,7 +18922,7 @@ function viewPair(data: RecordPosition, tree: TreeHandle): T.Pair.Parsed {
 }
 
 function viewListComprehension$body(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
+	return viewSlot<T.Expression | T.ListSplat>(this, 2);
 }
 function viewListComprehension$clauses(this: RecordHandle) {
 	return hoistRead(
@@ -19120,7 +18965,7 @@ function viewListComprehension(data: RecordPosition, tree: TreeHandle): T.ListCo
 }
 
 function viewDictionaryComprehension$body(this: RecordHandle) {
-	return viewSlot<T.Pair>(this, 2);
+	return viewSlot<T.Pair | T.DictionarySplat>(this, 2);
 }
 function viewDictionaryComprehension$clauses(this: RecordHandle) {
 	return hoistRead(
@@ -19163,7 +19008,7 @@ function viewDictionaryComprehension(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewSetComprehension$body(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
+	return viewSlot<T.Expression | T.ListSplat>(this, 2);
 }
 function viewSetComprehension$clauses(this: RecordHandle) {
 	return hoistRead(
@@ -19206,7 +19051,7 @@ function viewSetComprehension(data: RecordPosition, tree: TreeHandle): T.SetComp
 }
 
 function viewGeneratorExpression$body(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
+	return viewSlot<T.Expression | T.ListSplat>(this, 2);
 }
 function viewGeneratorExpression$clauses(this: RecordHandle) {
 	return hoistRead(
@@ -19761,72 +19606,6 @@ function viewSimpleStatementsElements(data: RecordPosition, tree: TreeHandle): T
 	return node as unknown as T.SimpleStatementsElements.Parsed;
 }
 
-function viewSubjects$elements(this: RecordHandle) {
-	return viewSlots<T.Expression>(this, 2, true);
-}
-function viewSubjects$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'elements'), undefined);
-}
-function viewSubjects(data: RecordPosition, tree: TreeHandle): T.Subjects.Parsed {
-	const node = {
-		$type: TSKindId.Subjects as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		elements: viewSubjects$elements,
-		length: 0,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: undefined as unknown,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { elements: $with$elements, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.length = recordLength(node, 2, true);
-	node.delimiter = recordDelimiter(node) ?? undefined;
-	holdReadItems(node, viewSubjects$listRead);
-	return node as unknown as T.Subjects.Parsed;
-}
-
 function viewWithClauseWithItems$items(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.WithItem>(this, 2, true),
@@ -20187,7 +19966,7 @@ function viewDictPatternElements(data: RecordPosition, tree: TreeHandle): T.Dict
 }
 
 function viewSubscripts$elements(this: RecordHandle) {
-	return viewSlots<T.Expression | T.Slice>(this, 2, true);
+	return viewSlots<T.Expression | T.Slice | T.ListSplat>(this, 2, true);
 }
 function viewSubscripts$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'elements'), undefined);
@@ -22043,7 +21822,7 @@ function viewAssignmentTyped(data: RecordPosition, tree: TreeHandle): T.Assignme
 }
 
 function viewExpressionStatementTuple$elements(this: RecordHandle) {
-	return viewSlots<T.Expression>(this, 2, true);
+	return viewSlots<T.Expression | T.ListSplat>(this, 2, true);
 }
 function viewExpressionStatementTuple$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'elements'), undefined);
@@ -23950,10 +23729,10 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.Block]: (d, t) => wrapBlock(d as unknown as T.Block, t),
 	[TSKindId.ExpressionList]: (d, t) => wrapExpressionList(d as unknown as T.ExpressionList, t),
 	[TSKindId.DottedName]: (d, t) => wrapDottedName(d as unknown as T.DottedName, t),
-	[320]: (d, t) => wrapDottedName(d as unknown as T.DottedName, t),
+	[319]: (d, t) => wrapDottedName(d as unknown as T.DottedName, t),
 	[TSKindId.CasePattern]: (d, t) => wrapCasePattern(d as unknown as T.CasePattern, t),
 	[TSKindId.SimplePattern]: (d, t) => wrapSimplePattern(d as unknown as T.SimplePattern, t),
-	[319]: (d, t) => wrapSimplePattern(d as unknown as T.SimplePattern, t),
+	[318]: (d, t) => wrapSimplePattern(d as unknown as T.SimplePattern, t),
 	[TSKindId.CaseAsPattern]: (d, t) => wrapCaseAsPattern(d as unknown as T.CaseAsPattern, t),
 	[TSKindId.UnionPattern]: (d, t) => wrapUnionPattern(d as unknown as T.UnionPattern, t),
 	[TSKindId.DictPattern]: (d, t) => wrapDictPattern(d as unknown as T.DictPattern, t),
@@ -24012,7 +23791,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.Comment]: (d, t) => wrapComment(d as unknown as T.Comment, t),
 	[TSKindId.SimpleStatementsElements]: (d, t) =>
 		wrapSimpleStatementsElements(d as unknown as T.SimpleStatementsElements, t),
-	[TSKindId.Subjects]: (d, t) => wrapSubjects(d as unknown as T.Subjects, t),
 	[TSKindId.WithClauseWithItems]: (d, t) => wrapWithClauseWithItems(d as unknown as T.WithClauseWithItems, t),
 	[TSKindId.Types]: (d, t) => wrapTypes(d as unknown as T.Types, t),
 	[TSKindId.ArgumentListElements]: (d, t) => wrapArgumentListElements(d as unknown as T.ArgumentListElements, t),
@@ -24170,10 +23948,10 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.Block]: viewBlock,
 	[TSKindId.ExpressionList]: viewExpressionList,
 	[TSKindId.DottedName]: viewDottedName,
-	[320]: viewDottedName,
+	[319]: viewDottedName,
 	[TSKindId.CasePattern]: viewCasePattern,
 	[TSKindId.SimplePattern]: viewSimplePattern,
-	[319]: viewSimplePattern,
+	[318]: viewSimplePattern,
 	[TSKindId.CaseAsPattern]: viewCaseAsPattern,
 	[TSKindId.UnionPattern]: viewUnionPattern,
 	[TSKindId.DictPattern]: viewDictPattern,
@@ -24229,7 +24007,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.Await]: viewAwait,
 	[TSKindId.Comment]: viewComment,
 	[TSKindId.SimpleStatementsElements]: viewSimpleStatementsElements,
-	[TSKindId.Subjects]: viewSubjects,
 	[TSKindId.WithClauseWithItems]: viewWithClauseWithItems,
 	[TSKindId.Types]: viewTypes,
 	[TSKindId.ArgumentListElements]: viewArgumentListElements,
@@ -24321,11 +24098,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.MatchStatement]: Object.freeze({
-		subject(this: object) {
-			return isRecordPosition(this)
-				? viewMatchStatement$subject$native.call(this as unknown as RecordHandle)
-				: wrapMatchStatement$subject$native.call(this);
-		},
 		body(this: object) {
 			return isRecordPosition(this)
 				? viewMatchStatement$body$native.call(this as unknown as RecordHandle)

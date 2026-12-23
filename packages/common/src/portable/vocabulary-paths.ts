@@ -737,7 +737,6 @@ export const vocabularyAliases = /* @__PURE__ */ Object.freeze([
 	['expression.loop', 'statement.loop', 'RustExpressions'],
 	['expression.match', 'statement.match', 'RustExpressions'],
 	['expression.return', 'statement.return', 'RustExpressions'],
-	['expression.spread', 'pattern.element.spread', 'PythonDestructuring'],
 	['expression.switch', 'statement.switch', 'SwitchExpressions'],
 	['pattern.identifier', 'identifier', null],
 	['pattern.literal', 'literal', null],

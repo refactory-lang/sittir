@@ -124,7 +124,6 @@ export {
 	buildPositionalSeparator,
 	buildKeywordSeparator,
 	buildSimpleStatementsElements,
-	buildSubjects,
 	buildWithClauseWithItems,
 	buildTypes,
 	buildArgumentListElements,
@@ -229,11 +228,6 @@ export const comparisonOperator$seated: Seat<
 	T.ComparisonOperator.BuildArgs,
 	ReturnType<typeof F.buildComparisonOperator>
 > = K.comparisonOperator$comparators(F.buildComparisonOperator, F.buildComparisonOperatorComparator);
-
-export const matchStatement$seated: Seat<
-	T.MatchStatement.BuildArgs,
-	ReturnType<typeof F.buildMatchStatement>
-> = K.matchStatement$subject(F.buildMatchStatement, F.buildSubjects);
 
 export const execStatement$seated: Seat<
 	T.ExecStatement.BuildArgs,

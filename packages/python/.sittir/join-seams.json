@@ -1,59 +1,20 @@
 {
 	"parser": {
-		"source": "0180f10c8f820cf76516860042b4386fc75a2c4fd2638cb295d619baf0076867",
-		"wasm": "cc8136422f290056cbec229d1444a972ea577c6075ba5bb03e7b804f0e7279e2"
+		"source": "be0d5ce0b2c15b79860985defa0fbd9f5f1135f1822eb543b46621643f1a1e06",
+		"wasm": "edffe0cad2d45157ec052bcea9549c98e648f74c01c1fbf44485ade053365d28"
 	},
-	"inputs": "aa4b6b08e14560f538eabc343813d3128dfc1b85723c96d2c4e798ce1b655650",
+	"inputs": "0cad04afa1cefe7eb4f91dabafecec14a7579d284c470d14d88efa012d73b269",
 	"seams": [
-		{"seam":"_parameters:members.1/content/members.1","next":"proven"},
-		{"seam":"argument_list:members.1","next":"proven"},
-		{"seam":"argument_list:members.1/members.0","next":"proven"},
-		{"seam":"argument_list_elements:members.1/content/members.1","next":"proven"},
-		{"seam":"argument_list_elements:members.1/content/members.1/members.0","next":"proven"},
-		{"seam":"argument_list_elements:members.1/content/members.1/members.1","next":"proven"},
-		{"seam":"binary_operator:members.2/members.1","next":"proven"},
-		{"seam":"binary_operator:members.2/members.2","previous":"proven"},
-		{"seam":"dictionary:members.1","next":"proven"},
-		{"seam":"dictionary:members.1/members.0","next":"proven"},
-		{"seam":"dictionary_comprehension:members.1","next":"proven"},
-		{"seam":"dictionary_elements:members.1/content/members.1","next":"proven"},
-		{"seam":"dictionary_elements:members.1/content/members.1/members.0","next":"proven"},
-		{"seam":"generator_expression:members.1","next":"proven"},
 		{"seam":"interpolation:members.0","next":"proven"},
 		{"seam":"interpolation:members.1","previous":"proven"},
-		{"seam":"lambda:members.1","next":"proven"},
-		{"seam":"lambda:members.1/members.0","next":"proven"},
-		{"seam":"lambda_within_for_in_clause:members.1","next":"proven"},
-		{"seam":"lambda_within_for_in_clause:members.1/members.0","next":"proven"},
-		{"seam":"list_splat:members.0","next":"proven"},
-		{"seam":"list_splat:members.1","previous":"proven"},
-		{"seam":"list_splat_pattern:members.1","previous":"proven"},
-		{"seam":"list_splat_pattern:members.1/members.2","previous":"proven"},
-		{"seam":"list_splat_pattern:members.1/members.3","previous":"proven"},
-		{"seam":"match_statement:members.1","next":"proven"},
-		{"seam":"parameters:members.1","next":"proven"},
-		{"seam":"parameters:members.1/members.0","next":"proven"},
-		{"seam":"print_statement_plain:members.1","next":"proven"},
-		{"seam":"set:members.1","next":"proven"},
-		{"seam":"set_comprehension:members.1","next":"proven"},
 		{"seam":"string:members.1","next":"proven"},
 		{"seam":"string:members.1/content","next":"proven"}
 	],
 	"pairs": [
-		{"pair":"**","proof":"proven"},
 		{"pair":"{{","proof":"proven"}
 	],
 	"joinsNextKinds": [
-		"import_from_statement",
-		"keyword_separator",
-		"lambda_parameters",
-		"lbrace",
-		"parameter",
-		"parameters_elements",
-		"simple_statements_elements",
-		"star",
-		"star2",
-		"wildcard_import"
+		"lbrace"
 	],
 	"blocked": [],
 	"tight": [

@@ -122,7 +122,6 @@ export interface SubBuilderRowKind {
 	'expression.primary.integer.octal.plain': TSKindId.IntegerOctalPlain;
 	'expression.primary.list': TSKindId.List;
 	'expression.primary.listComprehension': TSKindId.ListComprehension;
-	'expression.primary.listSplat': TSKindId.SpreadPattern;
 	'expression.primary.none': TSKindId.None;
 	'expression.primary.parenthesized': TSKindId.ParenthesizedExpression;
 	'expression.primary.set': TSKindId.Set;
@@ -221,7 +220,6 @@ export interface SubBuilderRowKind {
 	'primaryExpression.integer.octal.plain': TSKindId.IntegerOctalPlain;
 	'primaryExpression.list': TSKindId.List;
 	'primaryExpression.listComprehension': TSKindId.ListComprehension;
-	'primaryExpression.listSplat': TSKindId.SpreadPattern;
 	'primaryExpression.none': TSKindId.None;
 	'primaryExpression.parenthesized': TSKindId.ParenthesizedExpression;
 	'primaryExpression.set': TSKindId.Set;

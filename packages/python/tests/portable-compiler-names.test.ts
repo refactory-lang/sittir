@@ -139,7 +139,32 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['R3', 'class A:\n    @typing.override\n    @classmethod\n    def f(cls, a):\n        pass\n', 'declaration.member.method.class', { $modifiers: ['override'], name: 'f', parameters: ['a'], decorators: [] }, []],
 	['R4', 'class A:\n    @override\n    def __new__(cls):\n        pass\n', 'declaration.member.method.special', { $modifiers: ['override'], name: '__new__', parameters: ['cls'], decorators: [] }, []],
 	['R2', 'class A:\n    @override\n    def f(x):\n        pass\n', 'declaration.function', { name: 'f', parameters: ['x'], decorators: ['override'] }, ['$modifiers']],
-	['R5', 'class A:\n    if c:\n        def m(self, a):\n            pass\n', 'declaration.function', { name: 'm', parameters: ['self', 'a'] }, []]
+	['R5', 'class A:\n    if c:\n        def m(self, a):\n            pass\n', 'declaration.function', { name: 'm', parameters: ['self', 'a'] }, []],
+	['Y38', 'x = a ^ b & c\n', 'expression.binary.bitwise.xor', { left: 'a', right: { $path: 'expression.binary.bitwise.and', left: 'b', right: 'c' } }, []],
+	['Y38', 'x = a & b ^ c\n', 'expression.binary.bitwise.xor', { left: { $path: 'expression.binary.bitwise.and', left: 'a', right: 'b' }, right: 'c' }, []],
+	['Y38', 'x = a ^ b & c | d\n', 'expression.binary.bitwise.or', { left: { $path: 'expression.binary.bitwise.xor', left: 'a', right: { $path: 'expression.binary.bitwise.and', left: 'b', right: 'c' } }, right: 'd' }, []],
+	['Y38', 'async def f():\n    await a ** b\n', 'expression.binary.arithmetic.exponent', { left: { $path: 'expression.await', expression: 'a' }, right: 'b' }, []],
+	['Y38', 'async def f():\n    -await a.b\n', 'expression.await', { expression: { $path: 'expression.member', object: 'a', property: 'b' } }, []],
+	['Y38', 'return *a, b\n', 'expression.collection.tuple.bare', { elements: [{ $path: 'element.spread', expression: 'a' }, 'b'] }, []],
+	['Y38', 'return *a.b, z\n', 'element.spread', { expression: { $path: 'expression.member', object: 'a', property: 'b' } }, []],
+	['Y38', 'y = *f(), z\n', 'element.spread', { expression: { $path: 'expression.call', callee: 'f' } }, []],
+	['Y38', 'y = *a | b, z\n', 'element.spread', { expression: { $path: 'expression.binary.bitwise.or', left: 'a', right: 'b' } }, []],
+	['Y38', 'y = *[a], z\n', 'element.spread', { expression: { $path: 'expression.collection.list', elements: ['a'] } }, []],
+	['Y38', '*a, b\n', 'expression.collection.tuple.bare', { elements: [{ $path: 'element.spread', expression: 'a' }, 'b'] }, []],
+	['Y38', 'B[*a | c]\n', 'element.spread', { expression: { $path: 'expression.binary.bitwise.or', left: 'a', right: 'c' } }, []],
+	['Y38', 'B[*"s"]\n', 'element.spread', { expression: { $path: 'literal.string' } }, []],
+	['Y38', 'for i in *(a), b:\n    pass\n', 'element.spread', { expression: { $path: 'expression.parenthesized', expression: 'a' } }, []],
+	['Y38', 'f"{*[a], b}"\n', 'expression.interpolation', { expression: { $path: 'expression.collection.tuple.bare', elements: [{ $path: 'element.spread', expression: { $path: 'expression.collection.list' } }, 'b'] } }, []],
+	['Y38', 'match *a, b:\n    case c:\n        pass\n', 'statement.match', { subject: { $path: 'expression.collection.tuple.bare', elements: [{ $path: 'element.spread', expression: 'a' }, 'b'] } }, []],
+	['Y38', 'x = [*a for a in b]\n', 'expression.comprehension.list', { body: { $path: 'element.spread', expression: 'a' } }, []],
+	['Y38', 'x = {*a for a in b}\n', 'expression.comprehension.set', { body: { $path: 'element.spread', expression: 'a' } }, []],
+	['Y38', 'x = (*a for a in b)\n', 'expression.comprehension.generator', { body: { $path: 'element.spread', expression: 'a' } }, []],
+	['Y38', 'x = (*a or b for a in c)\n', 'expression.comprehension.generator', { body: { $path: 'element.spread', expression: { $path: 'expression.binary.logical.or', left: 'a', right: 'b' } } }, []],
+	['Y38', 'f(*a if b else c)\n', 'element.spread', { expression: { $path: 'expression.conditional', consequence: 'a', condition: 'b', alternative: 'c' } }, []],
+	['Y38', 'x = {k: a if c else b}\n', 'element.pair', { value: { $path: 'expression.conditional', consequence: 'a', condition: 'c', alternative: 'b' } }, []],
+	['Y38', 'x = {**a for a in b}\n', 'expression.comprehension.map', { body: { $path: 'element.spread.map', expression: 'a' } }, []],
+	['Y38', '*a, b = c\n', 'pattern.element.spread', { pattern: 'a' }, []],
+	['Y38', 'def f(*args: *a.b):\n    pass\n', 'type.rest', { type: { $path: 'expression.member', object: 'a', property: 'b' } }, []]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [
@@ -156,7 +181,17 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['Y28', 'match x:\n    case {(1): v}:\n        pass\n'],
 	['Y28', 'match x:\n    case {a: v}:\n        pass\n'],
 	['Y31', 'x: int | not str\n'],
-	['Y31', 'x: int | lambda: str\n']
+	['Y31', 'x: int | lambda: str\n'],
+	['Y38', 'y = 1 + *a\n'],
+	['Y38', 'y = -*a\n'],
+	['Y38', 'if *a:\n    pass\n'],
+	['Y38', 'y = *a\n'],
+	['Y38', 'return *a\n'],
+	['Y38', 'for i in *[a]:\n    pass\n'],
+	['Y38', 'f"{*[a]}"\n'],
+	['Y38', 'match *a:\n    case b:\n        pass\n'],
+	['Y38', 'x = (*a)\n'],
+	['Y38', 'x = [a if b]\n']
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [

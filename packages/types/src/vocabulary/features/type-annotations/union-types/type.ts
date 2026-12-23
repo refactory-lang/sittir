@@ -5,7 +5,7 @@ export namespace Type {
 	export interface Rest<G extends GrammarMap, K extends Under<'type.rest'> = 'type.rest'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by pt
 		readonly $path: K;
-		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
+		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Literal.Any<G> | V.Type.AnyWithExpression<G>>;
 	}
 	export type Union<G extends GrammarMap> = V.Type.Expression.Binary.Logical.Or<G>;
 	export namespace Expression {

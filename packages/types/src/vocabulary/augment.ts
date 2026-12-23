@@ -4371,7 +4371,6 @@ declare module './expression.ts' {
 			readonly capacity?: gate.In<G, features.GoExpressions, goExpressions.Expression.Slice<G, K>['capacity']>;
 			readonly object?: gate.In<G, features.GoExpressions, goExpressions.Expression.Slice<G, K>['object']>;
 		}
-		type Spread<G extends GrammarMap> = gate.In<G, features.PythonDestructuring, V.Pattern.Element.Spread.Any<G>>;
 		interface Subscript<G extends GrammarMap, K extends gate.Under<'expression.subscript'> = 'expression.subscript'> {
 			readonly optionalChain?: gate.In<
 				G,
@@ -4568,7 +4567,6 @@ declare module './expression.ts' {
 			| V.Expression.Return<G>
 			| V.Expression.Sequence<G>
 			| V.Expression.Slice<G>
-			| V.Expression.Spread<G>
 			| V.Expression.Subscript<G>
 			| V.Expression.Switch<G>
 			| V.Expression.Unary<G>

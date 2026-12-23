@@ -401,7 +401,7 @@ as enrich would derive them for a list whose element is a choice: the kind is
 slot `elements`.
 
 One upstream reading changes: `(*a)`, which is not valid Python, was a tuple of
-one splat and is now a parenthesized expression.
+one splat and is refused.
 
 ### `set` (`packages/python/grammar.sittir.ts:503`)
 
@@ -533,18 +533,13 @@ beneath it.
 				// `parentIsOptionalSeq`, see the `set`/`collection_elements` note above) —
 				// so rule() declares it as a REAL visible rule at the clause position
 				// (index 2) of all four comprehension kinds.
-				// Body is `repeat1(choice(...))`, NOT the base's
-				// `seq($.for_in_clause, repeat(choice(...)))`: the seq shape derives
-				// TWO slots (position-0 `for_in_clause` + the repeat as `content`),
-				// but the native reader can only fill ONE bucket from the flat
-				// children, and the generated render fn papers over the missing
-				// slot by feeding BOTH template slots the same buffer — duplicating
-				// every clause on deep render (`(x for x in y for x in y)`).
-				// repeat1 is a deliberate, slight acceptance-widening (a leading
-				// if_clause becomes grammatical to the override parser; base
-				// rejects it) — it can't reject anything the base accepts, so no
-				// override-parser ERROR regressions are possible from it.
-				// The repeat is FIELDED so the native read keys every clause into
+				// The first clause is a `for`, as in the base. The leading `if` a
+				// plain repeat would take is no comprehension, and it costs valid
+				// source: after `{k: a`, the parser reads the `if` of
+				// `{k: a if c else b}` as a clause and errors at `else`.
+				// The first clause and the repeat share one field, so they are one
+				// list slot.
+				// Each clause is FIELDED so the native read keys every clause into
 				// one `_content` array in cursor order — an unnamed union repeat
 				// buckets children per kind and the wrap's merge cannot preserve
 				// cross-kind order (a `for … if … for …` clause chain would
@@ -622,14 +617,16 @@ to sit on the body for `print` to read as a name where upstream reads it so
 				// `parenthesized_import_list` child.
 ```
 
-### `splat_type` (`packages/python/grammar.sittir.ts:227`)
+### `splat_type` (`packages/python/grammar.sittir.ts`)
 
-```text
-					// Same star position as splat_pattern above — the choice of
-					// '*'/'**' is the operator, not a second 'identifier' (the
-					// duplicate name merged both positions into one slot and
-					// dropped the star from renders).
-```
+`*T` as an annotation. CPython takes it on a `*args` parameter
+(`*args: *Ts`) and as an item of a type's arguments (`tuple[int, *Ts]`). The
+operand is what a union's member is: a `primary_expression`, an `A[int]` or an
+`A[int].B`. Upstream's `**` form is dropped, since no annotation takes one.
+
+It stays an arm of `type`, as upstream has it, so `x: *a` is taken and CPython
+refuses it. Beside `type` in the two slots that take it, it would leave each
+with two kinds, and the slot would no longer read through the `type` wrapper.
 
 ### `_suite` (`packages/python/grammar.sittir.ts:268`)
 
@@ -644,23 +641,48 @@ to sit on the body for `print` to read as a name where upstream reads it so
 				// being dropped by emitChoice's union-slot routing.
 ```
 
-### `list_splat_pattern` (`packages/python/grammar.sittir.ts:625`)
+### `primary_expression` (`packages/python/grammar.sittir.ts`)
 
-Upstream reaches `list_splat_pattern` two ways: as a pattern, and through
-`primary_expression`'s last arm, which aliases it to `list_splat`. Enrich drops
-that alias, so a text upstream shows as `list_splat` either way has two kinds
-here (`spread_pattern` and `list_splat`), and the parser has to choose between
-them. `prec.dynamic(-1)` on the rule's own body makes `spread_pattern` the last
-resort on either route:
+A starred expression is not an operand. CPython takes one as an item of a list
+of values (a tuple with or without parentheses, a display, a call's arguments,
+a subscript), as a comprehension's body, and alone only in a subscript
+(`B[*a]`). Upstream instead ends `primary_expression` with
+`list_splat_pattern`, shown as `list_splat`. That arm takes only a name, an
+attribute or a subscript, and binds before any operator, so `y = *a.b, z` read
+`(*a).b`, `y = *a | b, z` read `(*a) | b`, `y = *[a], z` was refused, and
+`1 + *a`, `if *a:` and `y = *a` were taken.
 
-- a `list_splat` wins wherever it applies, so `f(*a)`, `(*a, *b)` and
-  `[*a, *b]` read `list_splat`, and a built `list_splat` reads back as itself;
-- an expression list and a pattern list holding the same starred items cost
-  the same, so `x = *a, *b` reads `expression_list`, as upstream does.
+`primary_expression` drops the arm, and the lists of values and a
+comprehension's body take `list_splat`. `list_splat_pattern` stays a pattern,
+so a star is a `list_splat` where values stand and a `spread_pattern` where
+targets do.
 
-A penalty on `primary_expression`'s arm alone would make every pattern reading
-outrank its expression twin; a bonus on `list_splat` adds up across a tuple and
-outranks the call a `print(...)` line is.
+The operand is upstream's, any `expression`, in every place. CPython takes that
+in a call and a comprehension, and only what binds as tightly as `|` elsewhere,
+so `y = *a or b, c` is taken and CPython refuses it. A narrower star for those
+places would be a second type for one kind, written out at every slot that
+holds it, and the package's types then recurse too deeply to compile.
+
+### `match_statement` (`packages/python/grammar.sittir.ts`)
+
+The subject is what every other list of values is, an `expression` or an
+`expression_list`. Upstream writes a comma-separated list of its own there,
+whose one item needs no comma, so it would take `match *a:`, which CPython
+refuses.
+
+### `binary_operator` (`packages/python/grammar.sittir.ts`)
+
+CPython ranks the bitwise operators `|`, `^`, `&` from loosest to tightest.
+Upstream has `^` above `&`, so `a ^ b & c` read `(a ^ b) & c`, another value
+than python computes. The two arms trade ranks; the others are upstream's.
+
+### `await` (`packages/python/grammar.sittir.ts`)
+
+CPython's `await_primary` is `'await' primary`, tighter than `**`. Upstream
+gives it the rank of a unary operator, so `await a ** b` read
+`await (a ** b)`. It takes the rank of a call. Its operand is still a
+`primary_expression`, so `await -a` and `await await a` are taken, which
+CPython refuses.
 
 ### `string_content` (`packages/python/grammar.sittir.ts:282`)
 
@@ -716,9 +738,6 @@ provokes. Each stays because
 deleting it makes the output worse or breaks generation; the floor only
 shrinks.
 
-- `list_splat_pattern` (declared `'alias-shape'`, unverified: no detector): without it a built `list_splat`
-  in a tuple reads back as `spread_pattern`, and read-render-parse and built-render-parse each lose a case.
-  missing detector: 'alias-shape' ← an upstream alias enrich drops, leaving two kinds where upstream shows one.
 - `string_content` (declared `'alias-shape'`, unverified: no detector): upstream's arms `_string_content` and
   `_not_escape_sequence` are hidden, so the repeated `elements` slot never sees a node and the reader throws;
   the rule aliases them to the visible `string_fragment` / `not_escape_sequence`. Without it read-render-parse,

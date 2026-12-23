@@ -125,7 +125,6 @@ export {
 	coerceToPositionalSeparator as buildPositionalSeparator,
 	coerceToKeywordSeparator as buildKeywordSeparator,
 	coerceToSimpleStatementsElements as buildSimpleStatementsElements,
-	coerceToSubjects as buildSubjects,
 	coerceToWithClauseWithItems as buildWithClauseWithItems,
 	coerceToTypes as buildTypes,
 	coerceToArgumentListElements as buildArgumentListElements,
@@ -230,11 +229,6 @@ export const comparisonOperator$seated: Seat<
 	T.ComparisonOperator.LooseArgs,
 	ReturnType<typeof C.coerceToComparisonOperator>
 > = K.comparisonOperator$comparators(C.coerceToComparisonOperator, C.coerceToComparisonOperatorComparator);
-
-export const matchStatement$seated: Seat<
-	T.MatchStatement.LooseArgs,
-	ReturnType<typeof C.coerceToMatchStatement>
-> = K.matchStatement$subject(C.coerceToMatchStatement, C.coerceToSubjects);
 
 export const execStatement$seated: Seat<
 	T.ExecStatement.LooseArgs,

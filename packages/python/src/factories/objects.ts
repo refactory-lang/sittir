@@ -1682,14 +1682,12 @@ export function objectElseClause$with$body(this: WithMembers, ...args: unknown[]
 export function buildMatchStatement<
 	SubjectSlot extends T.MatchStatement.Config['subject'],
 	BodySlot extends T.MatchStatement.Config['body']
->(config: RefusingConfig<T.MatchStatement.Config, { subject: SubjectSlot; body: BodySlot }>): T.MatchStatement.Bound;
+>(
+	config: RefusingConfig<T.MatchStatement.Config, { subject: SubjectSlot; body: BodySlot }, T.MatchStatement>
+): T.MatchStatement.Bound;
 export function buildMatchStatement(config: T.MatchStatement.Config): T.MatchStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.MatchStatement, [config]);
-	const _subject = wrapHoisted(
-		config.subject,
-		(v: readonly never[]) => (buildSubjects as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.Subjects
-	);
+	const _subject = kindIdStorage<NonNullable<T.MatchStatement['_subject']>>(config.subject);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -1733,31 +1731,8 @@ function buildMatchStatement$with(node: Held, setter: string, args: readonly unk
 	const config = node[INPUT] as T.MatchStatement.Config;
 	switch (setter) {
 		case 'subject':
-			return hoistedWith(
-				node,
-				'subject',
-				'_subject',
-				'elements',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.Subjects as const, optional: false, make: buildSubjects },
-								(value: Admit<NonNullable<T.MatchStatement.Config>['subject']>) =>
-									buildMatchStatement({ ...config, subject: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) => (buildSubjects as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.Subjects
+			return applySetter(args, (value: Admit<NonNullable<T.MatchStatement.Config>['subject']>) =>
+				rebuilt(node, handle, () => buildMatchStatement({ ...config, subject: value }))
 			);
 		case 'body':
 			return hoistedWith(
@@ -1792,9 +1767,8 @@ function buildMatchStatement$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`match_statement has no $with.${setter}`);
 }
-const objectMatchStatement$subject$hops: readonly HoistHop[] = [listElementsHop(undefined, 'elements')];
 export function objectMatchStatement$subject(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_subject'), objectMatchStatement$subject$hops, true);
+	return objectSlot(this, '_subject');
 }
 const objectMatchStatement$body$hops: readonly HoistHop[] = [objectHop('alternatives', '_alternative', true)];
 export function objectMatchStatement$body(this: Held & Readonly<Record<string, unknown>>): unknown {
@@ -2834,7 +2808,6 @@ function buildFunctionDefinition$with(node: Held, setter: string, args: readonly
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -3652,7 +3625,6 @@ function buildTypeAliasStatement$with(node: Held, setter: string, args: readonly
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -4448,17 +4420,17 @@ export function objectBlock$with$statements(this: WithMembers, ...args: unknown[
 	return callSetter(this, 'statements', args);
 }
 
-export function buildExpressionList<A extends NonEmptyArgs<Admit<T.Expression>>>(
+export function buildExpressionList<A extends NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ExpressionList, 'elements'>>
 ): ReturnType<typeof _buildExpressionList>;
-export function buildExpressionList<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
+export function buildExpressionList<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>>(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionList, 'elements'>>
 ): ReturnType<typeof _buildExpressionList>;
-export function buildExpressionList<A extends NonEmptyArgs<Admit<T.Expression>>>(
+export function buildExpressionList<A extends NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ExpressionList, 'elements'>>
 ): ReturnType<typeof _buildExpressionList>;
-export function buildExpressionList<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
+export function buildExpressionList<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionList, 'elements'>>
 ): ReturnType<typeof _buildExpressionList>;
@@ -4473,15 +4445,15 @@ export function buildExpressionList(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression | T.ListSplat>>;
 	return _buildExpressionList(elements, options);
 }
 function _buildExpressionList(
-	elements: NonEmptyArray<Admit<T.Expression>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ExpressionList.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionList, elements);
-	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression');
+	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression / ListSplat');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('expression_list', 'trailing');
 	const listedLength = storedElements(_elements).length;
@@ -4551,11 +4523,11 @@ function _buildExpressionList(
 
 function buildExpressionList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.Expression>>;
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.Expression | T.ListSplat>>;
 	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.ListSplat>>) =>
 				rebuilt(node, handle, () =>
 					typeof vs[0] === 'object' &&
 					vs[0] !== null &&
@@ -6350,7 +6322,6 @@ function buildTypedDefaultParameter$with(node: Held, setter: string, args: reado
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -6458,7 +6429,7 @@ export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 		[
 			[
 				217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 205, 250, 148
+				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -7396,7 +7367,6 @@ function buildTypedParameter$with(node: Held, setter: string, args: readonly unk
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -7534,11 +7504,11 @@ export function objectType$with$content(this: WithMembers, ...args: unknown[]): 
 	return callSetter(this, 'content', args);
 }
 
-export function buildSplatType<V extends Admit<T.Identifier | T.GenericType>>(
+export function buildSplatType<V extends Admit<T.PrimaryExpression | T.GenericType | T.MemberType>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.SplatType, 'type'>>
 ): T.SplatType.Bound;
-export function buildSplatType(value: Admit<T.Identifier | T.GenericType>): T.SplatType.Bound {
-	const _type = value;
+export function buildSplatType(value: Admit<T.PrimaryExpression | T.GenericType | T.MemberType>): T.SplatType.Bound {
+	const _type = kindIdStorage<NonNullable<T.SplatType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'splat_type', { type: _type });
 	const node = {
@@ -7567,7 +7537,7 @@ function buildSplatType$with(node: Held, setter: string, args: readonly unknown[
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.GenericType>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.PrimaryExpression | T.GenericType | T.MemberType>>) =>
 				rebuilt(node, handle, () => buildSplatType(value))
 			);
 	}
@@ -7803,7 +7773,6 @@ function buildConstrainedType$with(node: Held, setter: string, args: readonly un
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -7887,7 +7856,6 @@ function buildConstrainedType$with(node: Held, setter: string, args: readonly un
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -8916,7 +8884,7 @@ function buildDictionaryComprehension$with(node: Held, setter: string, args: rea
 	const config = node[INPUT] as T.DictionaryComprehension.Config;
 	switch (setter) {
 		case 'body':
-			return applySetter(args, (value: Admit<T.Pair>) =>
+			return applySetter(args, (value: Admit<T.Pair | T.DictionarySplat>) =>
 				rebuilt(node, handle, () => buildDictionaryComprehension({ ...config, body: value }))
 			);
 		case 'clauses':
@@ -10375,136 +10343,6 @@ export function objectSimpleStatementsElements$with$delimiter(this: WithMembers,
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildSubjects<A extends NonEmptyArgs<Admit<T.Expression>>>(
-	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Subjects, 'elements'>>
-): ReturnType<typeof _buildSubjects>;
-export function buildSubjects<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
-	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Subjects, 'elements'>>
-): ReturnType<typeof _buildSubjects>;
-export function buildSubjects<A extends NonEmptyArgs<Admit<T.Expression>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Subjects, 'elements'>>
-): ReturnType<typeof _buildSubjects>;
-export function buildSubjects<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Subjects, 'elements'>>
-): ReturnType<typeof _buildSubjects>;
-export function buildSubjects(...args: unknown[]) {
-	const _optsFirst =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		!Array.isArray(args[0]) &&
-		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	};
-	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression>>;
-	return _buildSubjects(elements, options);
-}
-function _buildSubjects(
-	elements: NonEmptyArray<Admit<T.Expression>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-): T.Subjects.Bound {
-	currentHandle()?.admit?.(TSKindId.Subjects, elements);
-	const _elements = rejectBareText(elements, 'Subjects.elements', 'a built Expression');
-	const _delimiter = options.delimiter;
-	const listedLength = storedElements(_elements).length;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'subjects', { elements: _elements });
-	const node = {
-		$type: TSKindId.Subjects as const,
-		_elements,
-		_delimiter,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		elements: objectSubjects$elements,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: _delimiter ?? undefined,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: elements,
-		[OPTIONS]: options,
-		[WITH]: buildSubjects$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { elements: objectSubjects$with$elements, delimiter: objectSubjects$with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_elements');
-	return node as unknown as T.Subjects.Bound;
-}
-
-function buildSubjects$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.Expression>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
-	switch (setter) {
-		case 'elements':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
-				rebuilt(node, handle, () =>
-					typeof vs[0] === 'object' &&
-					vs[0] !== null &&
-					!Array.isArray(vs[0]) &&
-					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(buildSubjects(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
-						: buildSubjects(options, ...restItems(vs))
-				)
-			);
-		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
-				rebuilt(node, handle, () => buildSubjects({ ...options, delimiter: v }, ...elements))
-			);
-	}
-	throw new Error(`subjects has no $with.${setter}`);
-}
-export function objectSubjects$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
-}
-export function objectSubjects$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
-}
-export function objectSubjects$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'delimiter', args);
-}
-
 export function buildWithClauseWithItems<A extends NonEmptyArgs<Admit<T.WithItem>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildWithClauseWithItems>;
@@ -11256,17 +11094,17 @@ export function objectDictPatternElements$with$delimiter(this: WithMembers, ...a
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildSubscripts<A extends NonEmptyArgs<Admit<T.Expression | T.Slice>>>(
+export function buildSubscripts<A extends NonEmptyArgs<Admit<T.Expression | T.Slice | T.ListSplat>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Subscripts, 'elements'>>
 ): ReturnType<typeof _buildSubscripts>;
-export function buildSubscripts<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Slice>>>>(
+export function buildSubscripts<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Slice | T.ListSplat>>>>(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Subscripts, 'elements'>>
 ): ReturnType<typeof _buildSubscripts>;
-export function buildSubscripts<A extends NonEmptyArgs<Admit<T.Expression | T.Slice>>>(
+export function buildSubscripts<A extends NonEmptyArgs<Admit<T.Expression | T.Slice | T.ListSplat>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Subscripts, 'elements'>>
 ): ReturnType<typeof _buildSubscripts>;
-export function buildSubscripts<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Slice>>>>(
+export function buildSubscripts<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Slice | T.ListSplat>>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Subscripts, 'elements'>>
 ): ReturnType<typeof _buildSubscripts>;
@@ -11281,15 +11119,15 @@ export function buildSubscripts(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression | T.Slice>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>;
 	return _buildSubscripts(elements, options);
 }
 function _buildSubscripts(
-	elements: NonEmptyArray<Admit<T.Expression | T.Slice>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Subscripts.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscripts, elements);
-	const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice');
+	const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice / ListSplat');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_elements).length;
 	const handle = currentHandle();
@@ -11358,11 +11196,11 @@ function _buildSubscripts(
 
 function buildSubscripts$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.Expression | T.Slice>>;
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>;
 	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.Slice>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>) =>
 				rebuilt(node, handle, () =>
 					typeof vs[0] === 'object' &&
 					vs[0] !== null &&
@@ -15373,7 +15211,6 @@ function buildAssignmentType$with(node: Held, setter: string, args: readonly unk
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -15532,7 +15369,6 @@ function buildAssignmentTyped$with(node: Held, setter: string, args: readonly un
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -15627,17 +15463,17 @@ export function objectAssignmentTyped$with$value(this: WithMembers, ...args: unk
 	return callSetter(this, 'value', args);
 }
 
-export function buildExpressionStatementTuple<A extends NonEmptyArgs<Admit<T.Expression>>>(
+export function buildExpressionStatementTuple<A extends NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ExpressionStatementTuple, 'elements'>>
 ): ReturnType<typeof _buildExpressionStatementTuple>;
-export function buildExpressionStatementTuple<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
+export function buildExpressionStatementTuple<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>>(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionStatementTuple, 'elements'>>
 ): ReturnType<typeof _buildExpressionStatementTuple>;
-export function buildExpressionStatementTuple<A extends NonEmptyArgs<Admit<T.Expression>>>(
+export function buildExpressionStatementTuple<A extends NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ExpressionStatementTuple, 'elements'>>
 ): ReturnType<typeof _buildExpressionStatementTuple>;
-export function buildExpressionStatementTuple<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
+export function buildExpressionStatementTuple<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionStatementTuple, 'elements'>>
 ): ReturnType<typeof _buildExpressionStatementTuple>;
@@ -15652,15 +15488,15 @@ export function buildExpressionStatementTuple(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression | T.ListSplat>>;
 	return _buildExpressionStatementTuple(elements, options);
 }
 function _buildExpressionStatementTuple(
-	elements: NonEmptyArray<Admit<T.Expression>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ExpressionStatementTuple.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionStatementTuple, elements);
-	const _elements = rejectBareText(elements, 'ExpressionStatementTuple.elements', 'a built Expression');
+	const _elements = rejectBareText(elements, 'ExpressionStatementTuple.elements', 'a built Expression / ListSplat');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_elements).length;
 	const handle = currentHandle();
@@ -15729,11 +15565,11 @@ function _buildExpressionStatementTuple(
 
 function buildExpressionStatementTuple$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.Expression>>;
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.Expression | T.ListSplat>>;
 	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.ListSplat>>) =>
 				rebuilt(node, handle, () =>
 					typeof vs[0] === 'object' &&
 					vs[0] !== null &&
@@ -17069,7 +16905,6 @@ function buildTypeParamTypeVar$with(node: Held, setter: string, args: readonly u
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -17864,7 +17699,6 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -19075,7 +18909,6 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 						TSKindId.ComparisonOperator,
 						TSKindId.NotOperator,
 						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
 						TSKindId.Await,
 						TSKindId.BinaryOperator,
 						TSKindId.Identifier,
@@ -19311,7 +19144,6 @@ export type FluentKindMap = {
 	positional_separator: T.PositionalSeparator;
 	keyword_separator: T.KeywordSeparator;
 	simple_statements_elements: T.SimpleStatementsElements.Bound;
-	subjects: T.Subjects.Bound;
 	with_clause_with_items: T.WithClauseWithItems.Bound;
 	types: T.Types.Bound;
 	argument_list_elements: T.ArgumentListElements.Bound;
@@ -19525,7 +19357,6 @@ export const _factoryMap = {
 	positional_separator: buildPositionalSeparator,
 	keyword_separator: buildKeywordSeparator,
 	simple_statements_elements: buildSimpleStatementsElements,
-	subjects: buildSubjects,
 	with_clause_with_items: buildWithClauseWithItems,
 	types: buildTypes,
 	argument_list_elements: buildArgumentListElements,

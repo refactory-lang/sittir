@@ -99,12 +99,8 @@
 (import_from_statement) @statement.import.from
 (import_from_statement module_name: (_) @module)
 (import_from_statement [(wildcard_import) (import_list) (parenthesized_import_list)] @names)
-(match_statement (subjects) @subject) @statement.match
+(match_statement subject: (_) @subject) @statement.match
 (match_statement body: (match_block alternative: (_) @arms))
-(subjects ",") @expression.collection.tuple.bare
-(subjects subject: (_) @elements)
-(subjects "," @trailingComma .)
-((subjects (_) @element) (#set! reason "a subject list with a comma reads as a tuple; one subject without one reads as itself"))
 (with_statement) @statement.resource
 (with_statement body: (suite_block (block statements: (_) @statements)))
 (with_statement body: (suite_inline elements: (_) @statements))

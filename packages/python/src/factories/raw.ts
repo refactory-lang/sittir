@@ -128,7 +128,6 @@ export const buildComment = dispatched(() => backend().buildComment);
 export const buildPositionalSeparator = O.buildPositionalSeparator;
 export const buildKeywordSeparator = O.buildKeywordSeparator;
 export const buildSimpleStatementsElements = dispatched(() => backend().buildSimpleStatementsElements);
-export const buildSubjects = dispatched(() => backend().buildSubjects);
 export const buildWithClauseWithItems = dispatched(() => backend().buildWithClauseWithItems);
 export const buildTypes = dispatched(() => backend().buildTypes);
 export const buildArgumentListElements = dispatched(() => backend().buildArgumentListElements);
@@ -343,7 +342,6 @@ export const _factoryMap = {
 	positional_separator: buildPositionalSeparator,
 	keyword_separator: buildKeywordSeparator,
 	simple_statements_elements: buildSimpleStatementsElements,
-	subjects: buildSubjects,
 	with_clause_with_items: buildWithClauseWithItems,
 	types: buildTypes,
 	argument_list_elements: buildArgumentListElements,

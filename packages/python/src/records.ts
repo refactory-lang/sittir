@@ -160,7 +160,6 @@ export const records = {
 	AwaitNode: { words: 3, expression: { word: 2 } },
 	CommentNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	SimpleStatementsElementsNode: { words: 3, item: { word: 2, run: true } },
-	SubjectsNode: { words: 3, elements: { word: 2, run: true } },
 	WithClauseWithItemsNode: { words: 3, item: { word: 2, run: true } },
 	TypesNode: { words: 3, item: { word: 2, run: true } },
 	ArgumentListElementsNode: { words: 3, item: { word: 2, run: true } },

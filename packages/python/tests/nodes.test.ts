@@ -934,7 +934,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('match_statement', () => {
 		it('factory produces correct type', () => {
 			const node = ir.matchStatement({
-				subject: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				subject: { $type: TSKindId.Identifier, text: 'test' } as never,
 				body: [
 					{
 						$type: TSKindId.CaseClause,
@@ -955,7 +955,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.matchStatement({
-				subject: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				subject: { $type: TSKindId.Identifier, text: 'test' } as never,
 				body: [
 					{
 						$type: TSKindId.CaseClause,
@@ -3564,18 +3564,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.simpleStatementsElements(...[TSKindId.PassStatement as never]);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('subjects', () => {
-		it('factory produces correct type', () => {
-			const node = ir.subjects(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
-			expect(node.$type).toBe(TSKindId.Subjects);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.subjects(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
