@@ -2,7 +2,7 @@
 
 Status: approved by the maintainer (2026-11-10). Plan: `docs/superpowers/plans/2026-11-10-native-file-io-and-format-batch.md`.
 
-**Proposed query amendment (2026-12-22).** The [query design](2026-10-08-one-query-evaluator.md) governs evaluation. The [native query plan](../plans/2026-12-22-native-queries.md) owns the query changes below, including guard updates. File I/O can ship independently.
+**Query amendment approved 2026-12-22.** The [query design](2026-10-08-one-query-evaluator.md) governs evaluation. The [native query plan](../plans/2026-12-22-native-queries.md) owns the query changes below, including guard updates. File I/O can ship independently.
 
 ## Why
 
@@ -102,7 +102,7 @@ Earlier rulings this design keeps:
 | arena `save` brings the text into JavaScript | the native writer |
 | `read`, `write` and `create` are unbuilt | native, as above |
 
-On live arena roots, including those from `read(path)`, native code evaluates the declarative query up to the first opaque JavaScript callback. Only the routes needed by the consumer (including original slot and list positions), projected values or terminal results cross. Candidates rejected by that prefix and source buffers stay native. An explicit callback can ask for a node's text under the usual rules. An evicted handle cannot alias a new plan, and disposal releases the cache.
+On live arena roots, including those from `read(path)`, native code evaluates the declarative query up to the first opaque JavaScript callback. Only the routes needed by the consumer (including original slot and list positions), direct slot values or terminal results cross. Candidates rejected by that prefix and source buffers stay native. An explicit callback can ask for a node's text under the usual rules. An evicted handle cannot alias a new plan, and disposal releases the cache.
 
 ### A guard against new crossings
 
@@ -110,7 +110,7 @@ A test lists every napi function that takes or returns a string, JSON string or 
 
 - Text the caller requested (`render`, `text(span)`)
 - Caller inputs including `parse(source)`, query operands and patterns, a file path or text a render interceptor produced
-- Requested query results including numeric routes and selected scalar values
+- Requested query results including numeric routes, direct slot values and terminal results
 - A built node's buffers, which JavaScript owns by design
 - A parsed tree's record words lent to JavaScript (`chunk`), distinct from source bytes
 - An error message
