@@ -46,7 +46,7 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
 
   It runs in every language whose composition has the paths it uses, and the types refuse it where a language lacks one ([structure API](2026-09-13-bindings-and-vocabulary-design.md#8-the-structure-api)).
 - **Only what changed is written.** Preserve source bytes outside the permitted edits, including comments and spacing. An edited list has the exception described in [A transform](#a-transform).
-- **Names come from the project.** Compare bindings at their occurrences. Spelling alone cannot establish identity.
+- **Names come from the project.** Once bound, a reference keeps its target through renames, moves and changes to scope. Rechecking a spelling can detect capture. It cannot choose a new target for that occurrence.
 - **Check every output.** Each concrete output must reparse to the intended tree and keep the intended bindings.
 - **Writes go through a transaction.** The transform returns edits. The project stages and checks the edits before saving. The caller may scope a transaction to a run, a selected input or a package, or chain several transforms in one. All affected references must be accounted for even when the caller limits the write set.
 - **Rename, inline and extract ship on the foundation** in each supported project language with the required paths.
@@ -120,7 +120,7 @@ C matches A on a leaf rename. It parts from A in three cases:
 ```mermaid
 flowchart TD
   project["Project scopes and trees"] --> matches["Match and project occurrences"]
-  project --> names["Look up bindings"]
+  project --> names["Read target addresses"]
   matches --> stage["Stage logical edits"]
   names --> stage
   stage -->|"Next pass"| refresh["Refresh affected scopes"]
@@ -135,13 +135,13 @@ flowchart TD
 
 ### A transform
 
-The runner matches portable paths and slots on project contributions. An ordinary tree supplies its projection. An unprinted construction supplies the logical paths and slots already selected by the project builders. A symbolic use exposes its target and the role and form of its occurrence. It has no fabricated identifier, import clause or source interval. A rewrite that depends on unchosen syntax must report that dependency.
+The runner matches portable paths and slots on project contributions. An ordinary tree supplies its projection. An unprinted construction supplies the logical paths and slots already selected by the project builders. A symbolic reference exposes its target and the role and form of its occurrence. It has no fabricated identifier, import clause or source interval. A rewrite that depends on unchosen syntax must report that dependency.
 
 - **A transform is a path to match and a rewrite.** The rewrite receives a match's portable structure and uses the project's questions at that occurrence. Return a structure, the same one for no change, or nothing to skip it.
 - **A match retains its place for the pass.** The runner associates each projected object with the root and route of its occurrence in a temporary weak map. This adds no work to ordinary projection. For a parsed primitive, a runner lookup by holder and slot supplies its original node, including its spelling. Moving the primitive value alone can turn `0x1F` into `31`. For project constructions the runner preserves symbolic references through the rewrite. A request for an output-specific spelling has to wait for printing.
 - **The comparison is by identity, then by slot.**
   - The same object is unchanged.
-  - A new object of the same `$path` is compared slot by slot, recursively. Compare symbolic bindings with `$equals` in the current pass, including provisional bindings. Compare form and receiver on the enclosing construction.
+  - A new object of the same `$path` is compared slot by slot, recursively. Compare current target addresses by `===` within the pass. Compare the role, form and receiver separately. The project follows earlier addresses through legal merges before comparing the current targets.
   - A value of another path, a scalar that differs, or a new value is set in place at its slot.
   - A changed list is edited as the draft's array on its holder. A surviving item keeps its compatible bytes and comments. A removed item takes its own comments with it. Rebuilding the list regenerates its gaps from the render options and preserves a blank line following an item. The approved list exception allows rewriting the owner's range ([Calls](#calls)).
   - A changed value kept in a node's path or its `$modifiers` (an operator, an access level, a modifier keyword) is set in place at the token that spells it. A rename sets an identifier's own text, keyed by the identifier, which has one holder. A replaced range may name a node's own token beside a slot or a side (the user, 2026-12-10: "Yes, in place").
@@ -150,29 +150,37 @@ The runner matches portable paths and slots on project contributions. An ordinar
 
 ### Names
 
-Every selection is interpreted in a project. Admit contributions with `project.add(rootOrRoots, { in: scope })` or parse into the project. Logical scopes can span several roots or nest within one. The language's scope rules determine import visibility. Source origins can supply module information when available. Output destinations only affect how a use can be printed. A detached syntax node alone has no binding.
+Every selection is interpreted in a project. Admit contributions with `project.add(rootOrRoots, { in: scope })` or parse into the project. Logical scopes can span several roots or nest within one. The language's scope rules determine import visibility. Source origins can supply module information when available. Output destinations only affect how a reference can be printed. A detached syntax node alone has no binding.
 
 | Question | Project API |
 | --- | --- |
-| Which binding does this declaration site introduce or this use denote? | `occurrence.$reference` |
-| Where is that binding used? | `project.references(binding)` |
+| Which target does this declaration or usage denote? | `node.$reference` |
+| Where does that name occur as a reference? | `project.findReferences(node)` |
+| Which references occur inside this subtree? | `project.findReferences(node, { in: subtree })` |
 | Which names come from outside this subtree? | `project.freeNames(subtree)` |
+| Why is the selected name unresolved? | `project.unresolved(node)` |
 
-Read [`$reference`](2026-12-22-project-phase1-calls.md) on the selected name node. Accept a single binding directly. Propagate the reason for an unresolved use. If an export carries distinct type and value bindings, select the one in the required namespace or refuse if the target is unclear. Preserve the other binding or refuse the edit. A class occupying both namespaces is one binding.
+Read [`$reference`](2026-12-22-project-phase1-calls.md) directly from the selected name node. The field holds an opaque project address or `undefined`. Reject an unresolved selection with its diagnostic before comparing addresses. A detached node or draft has no field. Native declaration sites and alias links stay internal.
 
-`project.find(name, { in: scope, namespace })` gives candidates. The project's resolver checks proposed names internally in every affected namespace at the declaration and wherever the new name will be visible. Recheck the staged program for capture in either direction and report both sites. When renaming `x` to `y` in `const y = 1; function f(x) { return x + y; }`, every renamed use could reach the new parameter, yet the unchanged `y` would also start reading it. Refuse that rename.
+Give `findReferences` a current declaration or usage node. The result is a `readonly Usage[]` in project order. Each usage records one reference occurrence with its `at` node, `reads` and `writes`. Read the address on `at.$reference`. The optional `in` includes the selected subtree root and its descendants, even across nested scopes. It excludes other contributions in the same scope. A declaration alone contributes no usage. A write that also declares a name contributes one.
 
-Pass the selected binding directly to an admitted project construction slot, `project.call` or `project.construct`. [`RefTo<K>`](2026-12-22-project-context-design.md#typed-references) is an alias for `Binding<K>`. Extract can use a new function's provisional `$reference` before placement. Reading that field creates no use. Only surviving uses require spelling. Recompute namespace and access at each new placement from its holding slot and active form. Refuse a move that would change the original use's meaning. Preserve an explicit receiver as part of its member access. Distinguish a direct function reference from a reference to a parameter used as a callee. An unrelated identifier or property of the same name cannot trigger an import.
+Compare two current, resolved addresses with `===`. The selected node supplies the applicable namespace roles. In TypeScript, `const Shape = 1; type Shape = string; export { Shape };` shares one address. Selecting the type declaration reaches its type references and the export. The distinct value declaration still matters. Refuse a rename that would split the shared identity or alter the unselected side of the export. Never select occurrences by address alone.
 
-Within a pass, compare bindings with `a.$equals(b)`. JavaScript object identity can distinguish two handles for one binding. Deduplicate bindings by their current project identity and keep each use at its own route. Recheck after every change. Across passes, transactions and reparsed outputs, follow the explicit correspondence between declaration sites established by the rewrite.
+`project.find(name, { in: scope, namespace })` gives declarations in the selected semantic scope. The project's resolver checks proposed names internally in every affected namespace at the declaration and wherever the new name will be visible. Recheck the staged program for capture in either direction and report both sites. When renaming `x` to `y` in `const y = 1; function f(x) { return x + y; }`, every renamed reference could reach the new parameter, yet the unchanged `y` would also start reading it. Refuse that rename.
+
+A compatible node fills a project builder slot as syntax. When the node does not fit as syntax and its target kind fits the slot, the builder records a reference, as in `extends: model` for a class declaration. Supply [`RefTo<K>`](2026-12-22-project-context-design.md#typed-references) explicitly to request the name even when the expression fits. For example, passing a named function expression as a callee preserves the whole expression. Passing its `$reference` asks for its name and requires a placement where that name is accessible. A new function declaration can supply a provisional address before placement. Reading the field creates no usage. Check namespace, receiver and access at each placement. Only surviving references need a spelling.
+
+A successful legal merge preserves an admitted address when one exists. Merging independent provisional addresses together publishes a fresh common address. Each saved provisional address stays unchanged and remains valid in compatible builder slots through a private redirect while the target is live and unambiguous. Reacquire nodes and rebuild address-keyed collections after a merge.
+
+A rename preserves identity. An explicit replacement of a single usage can introduce a new target for that occurrence alone. Deleting one declaration preserves the address of every surviving role. Losing the last declaration supporting a role retires that target unless an independent source remains. A later declaration cannot revive a retired target. Across isolated projects and reparsed outputs, follow explicit site correspondence instead of comparing addresses.
 
 ### Writing back
 
-1. **Plan against one project state per pass.** Ask every semantic question against that state. Stage each changed root privately. Combine nested edits by route and carry symbolic uses with their occurrences. The project retains construction data between passes. Allow no symbolic object through the concrete builder or native render boundary. No borrowed view, TextRef descriptor, callback-scoped builder or draft token serves as the identity of a binding.
+1. **Plan against one project state per pass.** Ask every semantic question against that state. Stage each changed root privately. Combine nested edits by route and retain the target of each surviving reference, including those in unchanged roots. The project retains construction data between passes. Allow no symbolic object through the concrete builder or native render boundary. No borrowed view, TextRef descriptor, callback-scoped builder or draft token serves as the identity of a binding.
 2. **Apply concrete edits in one private root draft per affected root.** Use the [TextRef editor](2026-12-16-textref-rendered-text-design.md#owner-edits) when the replacements are ordinary syntax. Keep symbolic replacements in the project until materialization. The runner uses `$update` only on a private working owner. A successful change invalidates prior child views. Reacquire them before further work and discard temporary views and maps at pass end. Caller-owned trees and other transactions remain usable on failure.
-3. **Chain on the staged result.** Reparse and check concrete source edits between passes where the original placement is available. For symbolic results refresh the affected logical scopes, bindings and references directly. The next pass sees these changes without committing to any `outputs`. A stale or missing binding cannot be silently rebound by spelling.
+3. **Chain on the staged result.** Admit new occurrences and refresh affected scopes together. A deliberate replacement creates a new occurrence. Previously unresolved spellings may bind on admission. Reacquire their nodes for the next pass. Held diagnostics remain snapshots. For concrete edits at known placements, reparse and compare the observed targets with the intended ones. A shadowing name can invalidate a spelling without changing the target. For symbolic results defer spelling to printing. Reject foreign addresses and report `retired-target` for dangling references. The next pass needs no choice of `outputs`.
 4. **Print the affected outputs together.** `project.print(outputs)` assigns top-level contributions to destinations. Existing inputs default to their origins. The project computes legal qualifications, aliases, imports and exports, and materializes ordinary syntax through the generated builders. A move that would change meaning or violate visibility is refused. Keep the logical input intact so a second print can use it. The native writer sees only concrete syntax.
-5. **Check structure and bindings.** Compare every changed output's reparsed projection to its intended concrete projection. Compare a kept node by `$type` and exact text. Check the resulting uses against the intended bindings across the whole output set, including any existing uses affected by new names or imports. A renamed binding or new parameter has the explicit correspondence established by the rewrite. Report the first mismatch with its destination and site.
+5. **Check structure and bindings.** Compare every changed output's reparsed projection to its intended concrete projection. Compare a kept node by `$type` and exact text. Check the resulting references against the intended bindings across the whole output set, including existing references affected by new names or imports. Refuse a surviving reference to a still-pending declaration. A renamed binding or new parameter has the explicit correspondence established by the rewrite. Report the first mismatch with its destination and site.
 6. **Check source bytes.** Record permitted input intervals before changing the source, including explicit import and export edits when materializing into existing inputs. A list edit allows its owner's range, potentially the root for top-level statements. Compare the ordered comments there against the intended tree. Outside the permitted edits require identical bytes. A widened render or a structural fallback never expands permission. Refuse a change that cannot be verified. Newly generated outputs have no original bytes to compare.
 7. **Publish together.** Preview, diff and save use the same checks. Saving applies the project's all-or-none rule. Rejecting proposed `outputs` preserves the staged logical program for another arrangement. A failed transform check aborts that transform transaction. A refused or skipped write aborts the entire save attempt. Close temporary scopes on every exit and release private working trees and verification reads.
 
@@ -186,16 +194,16 @@ The JavaScript runner uses portable paths in both storages through the project's
 
 ### Rename
 
-**Input.** A binding, declaration or reference in the project and a new name.
+**Input.** A current declaration or usage node in the project and a new name.
 
-1. Select the binding and take its contributing declaration sites and references. A Python assignment can both declare and write one binding. Edit each occurrence once, even when both lists contain it. A later Rust `let` with the same spelling creates another binding. Follow module links for exported names, distinguishing an imported target from its local alias.
+1. Select the name and its roles. Combine the project’s internal declaration sites with `project.findReferences(node)`. A Python assignment can both declare and write one binding. Edit each occurrence once, even when both lists contain it. A later Rust `let` with the same spelling creates another binding. Follow module links for exported names, distinguishing an imported target from its local alias.
 2. It refuses when any of these hold:
    - a declaration is `external` or a member;
    - a reference in the declaration's scope is `dynamic`;
    - the new name already resolves to a declaration in the same scope;
    - at any reference, the new name would resolve to a nearer declaration (capture);
    - a reference that today resolves outside the scope to a declaration of the new name would resolve to the renamed one (reverse capture).
-3. Set the selected declarations' names and their concrete lexical uses. Follow any import link through its imported name while preserving a separately named local alias. Keep symbolic references directed to the renamed binding. An ordinary rename changes only identifier bytes. A form requiring an explicit alias uses the import rule below. A shorthand key `{x}` renamed to `y` becomes `{x: y}` ([rule](#evaluation-order-and-shorthand-keys)).
+3. Set the selected declarations' names and their concrete lexical references. Follow any import link through its imported name while preserving a separately named local alias. Keep symbolic references directed to the renamed binding. An ordinary rename changes only identifier bytes. A form requiring an explicit alias uses the import rule below. A shorthand key `{x}` renamed to `y` becomes `{x: y}` ([rule](#evaluation-order-and-shorthand-keys)).
 
 **Rust.** Rename the `let w` to `scaled`:
 
@@ -235,7 +243,7 @@ def add(n):
 
 `global` redirects `total` to the module's scope, so both names in `add` are its references. The directive neither reads nor writes the value. Without `global`, `total += n` would be the function's own local and stay unchanged.
 
-**Uncertain uses.** `unresolved.candidates.some(candidate => candidate.$equals(binding))` can identify a possible match. The list can be incomplete. Check affected opaque regions and reverse capture even when no candidate matches. Refuse and report the sites if the project cannot prove the rename safe. In Rust, cover both the token in `println!("{}", w)` and the implicit capture in `println!("{w}")`. The latter has no separate identifier token. Report the enclosing macro site when a more precise site is unavailable.
+**Uncertain references.** A diagnostic’s `candidates` lists possible declaration nodes. The list can be incomplete. Check affected opaque regions and reverse capture even when no candidate matches. Refuse and report the sites if the project cannot prove the rename safe. In Rust, cover both the token in `println!("{}", w)` and the implicit capture in `println!("{w}")`. The latter has no separate identifier token. Report the enclosing macro site when a more precise site is unavailable.
 
 **Imports and exports.** Renaming an imported name's local side sets the binding's `name`. The other side is absent where the source wrote no rename, so the rename fills it with the old name, and `import { a }` becomes `import { a as b }` ([imports and exports](2026-09-13-bindings-and-vocabulary-design.md#36-imports-and-exports), rules 2 and 3). Two forms can't be renamed that way, and the rename refuses them, naming the form:
 - python's `import a.b`, which declares `a`: `import a.b as c` declares `c` as `a.b` itself, a different binding;
@@ -251,7 +259,7 @@ The refusal's word is left to the plan, with the report's format.
 1. It requires one initialized declaration site for the selected binding. Apart from that initialization, refuse any write through assignment, compound assignment or update.
 2. Each free name of the value must resolve to the same binding at every destination as at its declaration. Otherwise it refuses the move as a capture.
 3. It refuses a value whose evaluation the move could change (call 9).
-4. Replace each read with the value. Refuse uses that require a name, such as a scope directive. Carry the original occurrence for source spelling and keep symbolic targets on constructed values. Parenthesize an operand that binds looser than its new holder (call 11).
+4. Replace each read with the value. Refuse usages that require a name, such as a scope directive. Carry the original occurrence for source spelling and keep symbolic targets on constructed values. Parenthesize an operand that binds looser than its new holder (call 11).
 5. It removes the declaration from its list with the draft list's `splice`, which rewrites the list's run. The declaration takes the comments on its sides with it.
 
 **Typescript:**
@@ -287,7 +295,7 @@ With `let width = 3;` between the two lines, inlining `base` is refused. Its `wi
 **Extract a variable:** the expression becomes a declaration before the statement that holds it, and the expression becomes the new name. The new name must resolve to nothing at both points. It builds `declaration.variable.constant`, and a language without that path builds the path above it ([structure API](2026-09-13-bindings-and-vocabulary-design.md#8-the-structure-api)). Not checked: which path each language builds.
 
 **Extract a function.** The items become a new function in the same logical scope as their enclosing top-level declaration, immediately after it in declaration order. In a common output the render options supply the gap (Python's `double_blankline`).
-- Its parameters are the items' free names whose declarations sit inside the enclosing function, in order of first use. A parameter takes its declaration's written `type`, where there is one.
+- Its parameters are the items' free names whose declarations sit inside the enclosing function, in order of first occurrence. A parameter takes its declaration's written `type`, where there is one.
 - A name the items declare and the rest of the function reads is returned. Two or more are refused in this version (call 12).
 - It refuses items that:
   - leave the run by control flow (`return`, `break`, `continue`, `?`, `yield`, `await`);
@@ -295,7 +303,7 @@ With `let width = 3;` between the two lines, inlining `base` is refused. Its `wi
   - read the receiver.
 
   It also refuses where the language needs a type that no declaration writes (call 12).
-- Retain compatible source bytes for the moved items. Stage the replacement with the new declaration’s `$reference` as callee, or use `project.call` on the declaration. Declare any returned name with its original path. Check free uses in the new scope. Keep any required reference to an outside binding symbolic until printing.
+- Retain compatible source bytes for the moved items. Stage the replacement with the new declaration’s `$reference` as callee, or use `project.call` on the declaration. Declare any returned name with its original path. Replace parameterized reads with fresh references to the new parameters. The call arguments keep their original targets. Check the remaining free references in the new scope. Keep any required reference to an outside binding symbolic until printing.
 
 **Python.** Extract the loop and its total into `sum_prices`:
 
@@ -360,7 +368,7 @@ Scope notes only. Each gets its own spec, in the order the queue gives: lowering
 **Lowerings** rewrite a construct a target lacks, keyed by the feature table.
 - Every path has one owner feature ([feature ownership](2026-09-13-bindings-and-vocabulary-design.md#41-features)). So a lowering finds what to rewrite by path: the paths whose owner the target's composition lacks. Those are the paths the target's build refuses.
 - It sets a match's slot to a structure of another path, which the comparison already handles.
-- The resolver checks a proposed temporary name internally at its insertion point and verifies that the staged declaration captures no existing use.
+- The resolver checks a proposed temporary name internally at its insertion point and verifies that the staged declaration captures no existing reference.
 - Evaluating once needs a declaration inserted before the statement holding the match: the draft list's `splice`, which rewrites the statement list's run.
 
 **Translation** reads one language and builds another.
@@ -372,7 +380,7 @@ Scope notes only. Each gets its own spec, in the order the queue gives: lowering
 ## Verification
 
 - **Fixtures.** Include before-and-after pairs per codemod and language, and a refusal for each reason. In `let x = 1; let x = x + 1; consume(x);`, renaming only the second Rust binding must leave both the first declaration and the second initializer's read untouched.
-- **Deferred placement.** Stage a call using `load.$reference` before placement, rename the declaration in a second pass and print a legal TypeScript program both together and split. Verify the same logical targets with the imports and exports required each way. A discarded use must produce no import. Reject a split that hides a target or captures an existing reference. Verify that printing the first way again gives identical bytes.
+- **Deferred placement.** Stage a call using `load.$reference` before placement, rename the declaration in a second pass and print a legal TypeScript program both together and split. Verify the same logical targets with the imports and exports required each way. A discarded reference must produce no import. Reject a split that hides a target or captures an existing reference. Verify that printing the first way again gives identical bytes.
 - **Ownership.** Edit only the second of two identical nested occurrences. Then move, copy or discard it in the outer rewrite. Check both storages. Fail a later output and verify unchanged caller views, registrations and disk contents.
 - **Bytes.** An ordinary corpus rename touches identifier bytes only. Check explicit alias expansions separately. Exercise a lexical join that widens a render, non-ASCII text, CRLF, a dropped list comment, missing parentheses and a chained edit within inserted text. Verify editor replay after releasing temporary owners.
 - **Oracle.** Compare the language server's reference sets before and after a sampled rename, accounting for changed coordinates. Run in the corpus workflow with a floor per grammar that only rises. Measure the run time first.
@@ -406,7 +414,7 @@ The probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/`) found one 
 3. **Project each match.** A temporary route preserves its occurrence and any available spelling for this pass.
 4. **Replacing a whole match needs its holder's slot.** Capture the original route and carry the staged occurrence through list edits.
 5. **Verify every concrete output.** Reparse, compare, check bindings and verify the permitted source edits before publication.
-6. **Use one project analysis for planning each pass.** Recheck the staged program before chaining. For unplaced constructions this replaces the former unconditional intermediate reparse. Printing still requires reparsing every changed output.
+6. **Use one project analysis for planning each pass.** Recheck the staged program against its established targets before chaining. For unplaced constructions this replaces the former unconditional intermediate reparse. Printing still requires reparsing every changed output.
 7. **No partial write.** A refused edit stops its transaction. The project saves all outputs or none.
 8. **Rust's macro calls.** A rename refuses and lists the token sites spelled as the name, rather than renaming those tokens (a guess) or leaving them (a broken program).
 9. **Inline's values.** A literal inlines at every reference, and so does a name whose value can't have changed since the declaration. Any other value inlines only into a single reference in the same block, with no statement between the two, that is sure to run. Everything else is refused ([evaluation order](#evaluation-order-and-shorthand-keys)).
