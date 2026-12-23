@@ -522,7 +522,18 @@ The recipe, on `@sittir/rust`'s pinned builders, for:
 - `src/render/mod.rs` (`render-module.ts::libRsContents`);
 - `build.rs` and `src/lib.rs` (`emitters/native-crate.ts::nativeCrateFiles`, whose `Cargo.toml` and `package.json` stay strings as data files).
 
-Each spelling test compares exact bytes, comments and inner attributes included.
+Each spelling test compares tokens, comments, inner attributes and blank lines. Line breaks follow the renderer's defaults (Task 4, Layout), so the `.rs` files may change, and this task's gate then includes the regeneration and the native builds.
+
+**Waits for the pin bump that takes the first vocabulary PR, and Tasks 19 and 20 with it** (brainstorm, 2026-12-23). A bump before that PR would follow the renames twice. At the pin `7a088b492` the builders refuse nothing in the five files, and 3,549 of 3,637 items come back equal. The other 88 are the same 11 in each grammar:
+
+| items | file | difference | closes with |
+|---|---|---|---|
+| 3 | `field_ids.rs`, `kind_ids.rs` | no space before a leading `::` (`use::sittir_core`) | the bump (Task 4, Step 3) |
+| 1 | `src/lib.rs` | `#![recursion_limit= "256"]` | rust's default for an attribute's `=`, if `master` still writes it so |
+| 1 | `kind_ids.rs` | the comment after `1 => "identifier",` | not known: the census attaches no comments |
+| 1 | `build.rs` | a blank line | not known, for the same reason |
+| 4 | `build.rs`, `src/lib.rs` | line breaks in a parameter list, `unsafe { … }`, a method chain and `napi_engine!(…)` | layout, which may differ |
+| 1 | `src/lib.rs` | the body of `records_codec!{…}` on one line | Task 4, Step 4 |
 
 The first Rust emitter adds rust's red case in `emitters/pinned/__tests__/rust-builders.test-d.ts`: a misspelled slot in an `@sittir/rust` builder call is a type error under `pnpm run type-check:pinned-types`.
 
