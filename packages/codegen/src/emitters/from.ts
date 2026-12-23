@@ -1639,19 +1639,20 @@ function emitWrapWithChildrenTable(
 	lines.push('');
 
 	lines.push('function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {');
+	lines.push('  const items = children.length === 1 && Array.isArray(children[0]) ? [children] : children;');
 	lines.push('  switch (kind) {');
 	for (const e of entries) {
 		if (e.childSurface !== 'direct' && e.fromFunctionName !== undefined) {
 			lines.push(
-				`    case ${asciiJson(e.kind)}: return (${e.fromFunctionName} as (...args: unknown[]) => unknown)(...children);`
+				`    case ${asciiJson(e.kind)}: return (${e.fromFunctionName} as (...args: unknown[]) => unknown)(...items);`
 			);
 		} else if (e.childSurface === 'spread') {
 			lines.push(
-				`    case ${asciiJson(e.kind)}: return F.${e.factoryName}(...(children as Parameters<typeof F.${e.factoryName}>));`
+				`    case ${asciiJson(e.kind)}: return F.${e.factoryName}(...(items as Parameters<typeof F.${e.factoryName}>));`
 			);
 		} else if (e.childSurface === 'array') {
 			lines.push(
-				`    case ${asciiJson(e.kind)}: return (F.${e.factoryName} as (...args: unknown[]) => unknown)(...children);`
+				`    case ${asciiJson(e.kind)}: return (F.${e.factoryName} as (...args: unknown[]) => unknown)(...items);`
 			);
 		} else if (e.forwardsFinalSeat) {
 			lines.push(`    case ${asciiJson(e.kind)}: return (F.${e.factoryName} as (child: unknown) => unknown)(children[0]);`);
@@ -1676,6 +1677,10 @@ function emitWrapWithChildrenTable(
 	lines.push('  if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {');
 	lines.push('    if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;');
 	lines.push('    return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;');
+	lines.push('  }');
+	lines.push('  if (_wrapDirectKinds.has(kind) && arr.length > 0) {');
+	lines.push('    if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);');
+	lines.push('    return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);');
 	lines.push('  }');
 	lines.push('  return _wrapWithChildren(kind, arr) as Admit<T>;');
 	lines.push('}');

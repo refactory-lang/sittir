@@ -1149,15 +1149,16 @@ const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 ]);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
+	const items = children.length === 1 && Array.isArray(children[0]) ? [children] : children;
 	switch (kind) {
 		case 'program':
-			return (coerceToProgram as (...args: unknown[]) => unknown)(...children);
+			return (coerceToProgram as (...args: unknown[]) => unknown)(...items);
 		case 'string_interpolation':
 			return F.buildStringInterpolation(children[0] as Parameters<typeof F.buildStringInterpolation>[0]);
 		case 'multiline_string_literal_arm1':
 			return F.buildMultilineStringLiteralArm1(children[0] as Parameters<typeof F.buildMultilineStringLiteralArm1>[0]);
 		case 'inferred_parameters':
-			return (coerceToInferredParameters as (...args: unknown[]) => unknown)(...children);
+			return (coerceToInferredParameters as (...args: unknown[]) => unknown)(...items);
 		case 'parenthesized_expression':
 			return F.buildParenthesizedExpression(children[0] as Parameters<typeof F.buildParenthesizedExpression>[0]);
 		case 'class_literal':
@@ -1165,27 +1166,27 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'object_creation_expression':
 			return F.buildObjectCreationExpression(children[0] as Parameters<typeof F.buildObjectCreationExpression>[0]);
 		case 'argument_list':
-			return (coerceToArgumentList as (...args: unknown[]) => unknown)(...children);
+			return (coerceToArgumentList as (...args: unknown[]) => unknown)(...items);
 		case 'type_arguments':
-			return (coerceToTypeArguments as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeArguments as (...args: unknown[]) => unknown)(...items);
 		case 'wildcard_bounds':
 			return F.buildWildcardBounds(children[0] as Parameters<typeof F.buildWildcardBounds>[0]);
 		case 'dimensions':
-			return (coerceToDimensions as (...args: unknown[]) => unknown)(...children);
+			return (coerceToDimensions as (...args: unknown[]) => unknown)(...items);
 		case 'switch_block':
-			return (coerceToSwitchBlock as (...args: unknown[]) => unknown)(...children);
+			return (coerceToSwitchBlock as (...args: unknown[]) => unknown)(...items);
 		case 'switch_label':
 			return F.buildSwitchLabel(children[0] as Parameters<typeof F.buildSwitchLabel>[0]);
 		case 'pattern':
 			return F.buildPattern(children[0] as Parameters<typeof F.buildPattern>[0]);
 		case 'record_pattern_body':
-			return (coerceToRecordPatternBody as (...args: unknown[]) => unknown)(...children);
+			return (coerceToRecordPatternBody as (...args: unknown[]) => unknown)(...items);
 		case 'record_pattern_component':
 			return F.buildRecordPatternComponent(children[0] as Parameters<typeof F.buildRecordPatternComponent>[0]);
 		case 'guard':
 			return F.buildGuard(children[0] as Parameters<typeof F.buildGuard>[0]);
 		case 'block':
-			return (coerceToBlock as (...args: unknown[]) => unknown)(...children);
+			return (coerceToBlock as (...args: unknown[]) => unknown)(...items);
 		case 'expression_statement':
 			return F.buildExpressionStatement(children[0] as Parameters<typeof F.buildExpressionStatement>[0]);
 		case 'assert_statement':
@@ -1201,7 +1202,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'throw_statement':
 			return F.buildThrowStatement(children[0] as Parameters<typeof F.buildThrowStatement>[0]);
 		case 'catch_type':
-			return (coerceToCatchType as (...args: unknown[]) => unknown)(...children);
+			return (coerceToCatchType as (...args: unknown[]) => unknown)(...items);
 		case 'finally_clause':
 			return F.buildFinallyClause(children[0] as Parameters<typeof F.buildFinallyClause>[0]);
 		case 'resource_specification':
@@ -1211,61 +1212,61 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'marker_annotation':
 			return F.buildMarkerAnnotation(children[0] as Parameters<typeof F.buildMarkerAnnotation>[0]);
 		case 'annotation_argument_list':
-			return (coerceToAnnotationArgumentList as (...args: unknown[]) => unknown)(...children);
+			return (coerceToAnnotationArgumentList as (...args: unknown[]) => unknown)(...items);
 		case 'element_value_array_initializer':
 			return F.buildElementValueArrayInitializer(
 				children[0] as Parameters<typeof F.buildElementValueArrayInitializer>[0]
 			);
 		case 'module_body':
-			return (coerceToModuleBody as (...args: unknown[]) => unknown)(...children);
+			return (coerceToModuleBody as (...args: unknown[]) => unknown)(...items);
 		case 'uses_module_directive':
 			return F.buildUsesModuleDirective(children[0] as Parameters<typeof F.buildUsesModuleDirective>[0]);
 		case 'asterisk':
 			return F.buildAsterisk(children[0] as Parameters<typeof F.buildAsterisk>[0]);
 		case 'enum_body_declarations':
-			return (coerceToEnumBodyDeclarations as (...args: unknown[]) => unknown)(...children);
+			return (coerceToEnumBodyDeclarations as (...args: unknown[]) => unknown)(...items);
 		case 'modifiers':
-			return (coerceToModifiers as (...args: unknown[]) => unknown)(...children);
+			return (coerceToModifiers as (...args: unknown[]) => unknown)(...items);
 		case 'type_parameters':
-			return (coerceToTypeParameters as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeParameters as (...args: unknown[]) => unknown)(...items);
 		case 'type_bound':
-			return (coerceToTypeBound as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeBound as (...args: unknown[]) => unknown)(...items);
 		case 'superclass':
 			return F.buildSuperclass(children[0] as Parameters<typeof F.buildSuperclass>[0]);
 		case 'super_interfaces':
 			return F.buildSuperInterfaces(children[0] as Parameters<typeof F.buildSuperInterfaces>[0]);
 		case 'type_list':
-			return (coerceToTypeList as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeList as (...args: unknown[]) => unknown)(...items);
 		case 'permits':
 			return F.buildPermits(children[0] as Parameters<typeof F.buildPermits>[0]);
 		case 'class_body':
-			return (coerceToClassBody as (...args: unknown[]) => unknown)(...children);
+			return (coerceToClassBody as (...args: unknown[]) => unknown)(...items);
 		case 'static_initializer':
 			return F.buildStaticInitializer(children[0] as Parameters<typeof F.buildStaticInitializer>[0]);
 		case 'annotation_type_body':
-			return (coerceToAnnotationTypeBody as (...args: unknown[]) => unknown)(...children);
+			return (coerceToAnnotationTypeBody as (...args: unknown[]) => unknown)(...items);
 		case 'extends_interfaces':
 			return F.buildExtendsInterfaces(children[0] as Parameters<typeof F.buildExtendsInterfaces>[0]);
 		case 'interface_body':
-			return (coerceToInterfaceBody as (...args: unknown[]) => unknown)(...children);
+			return (coerceToInterfaceBody as (...args: unknown[]) => unknown)(...items);
 		case 'array_initializer':
 			return F.buildArrayInitializer(children[0] as Parameters<typeof F.buildArrayInitializer>[0]);
 		case 'throws':
-			return (coerceToThrows as (...args: unknown[]) => unknown)(...children);
+			return (coerceToThrows as (...args: unknown[]) => unknown)(...items);
 		case 'array_creation_expression_arm1':
-			return (coerceToArrayCreationExpressionArm1 as (...args: unknown[]) => unknown)(...children);
+			return (coerceToArrayCreationExpressionArm1 as (...args: unknown[]) => unknown)(...items);
 		case 'resources':
-			return (coerceToResources as (...args: unknown[]) => unknown)(...children);
+			return (coerceToResources as (...args: unknown[]) => unknown)(...items);
 		case 'element_values':
-			return (coerceToElementValues as (...args: unknown[]) => unknown)(...children);
+			return (coerceToElementValues as (...args: unknown[]) => unknown)(...items);
 		case 'enum_constants':
-			return (coerceToEnumConstants as (...args: unknown[]) => unknown)(...children);
+			return (coerceToEnumConstants as (...args: unknown[]) => unknown)(...items);
 		case 'variable_initializers':
-			return (coerceToVariableInitializers as (...args: unknown[]) => unknown)(...children);
+			return (coerceToVariableInitializers as (...args: unknown[]) => unknown)(...items);
 		case 'wildcard_bounds_arm':
 			return F.buildWildcardBoundsArm(children[0] as Parameters<typeof F.buildWildcardBoundsArm>[0]);
 		case 'for_statement_arm':
-			return (coerceToForStatementArm as (...args: unknown[]) => unknown)(...children);
+			return (coerceToForStatementArm as (...args: unknown[]) => unknown)(...items);
 		case 'qualified_super':
 			return F.buildQualifiedSuper(children[0] as Parameters<typeof F.buildQualifiedSuper>[0]);
 		case 'qualified_this':
@@ -1273,7 +1274,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'formal_parameters_receiver':
 			return F.buildFormalParametersReceiver(children[0] as Parameters<typeof F.buildFormalParametersReceiver>[0]);
 		case 'string_literal_line':
-			return (coerceToStringLiteralLine as (...args: unknown[]) => unknown)(...children);
+			return (coerceToStringLiteralLine as (...args: unknown[]) => unknown)(...items);
 		default:
 			return undefined;
 	}
@@ -1284,6 +1285,10 @@ function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
 	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
 		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
 		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
+	}
+	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
+		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
+		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
 	}
 	return _wrapWithChildren(kind, arr) as Admit<T>;
 }

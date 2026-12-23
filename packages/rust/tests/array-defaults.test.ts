@@ -19,6 +19,7 @@ describe.each(engines)('an array where a use clause goes ($nodeStorage storage)'
 
 	it('is a nested list inside a use list', () => {
 		expect(String(build.useDeclaration({ argument: ['a', ['b', 'c']] }))).toBe('use {a, {b, c}};');
+		expect(String(build.useDeclaration({ argument: [['b', 'c']] }))).toBe('use {{b, c}};');
 	});
 
 	it('leaves text the path it is', () => {

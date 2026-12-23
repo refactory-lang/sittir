@@ -428,9 +428,10 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set(['capture', 'string', 'imm
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set(['string', 'immediate_string']);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
+	const items = children.length === 1 && Array.isArray(children[0]) ? [children] : children;
 	switch (kind) {
 		case 'program':
-			return (coerceToProgram as (...args: unknown[]) => unknown)(...children);
+			return (coerceToProgram as (...args: unknown[]) => unknown)(...items);
 		case 'capture':
 			return F.buildCapture(children[0] as Parameters<typeof F.buildCapture>[0]);
 		case 'string':
@@ -438,9 +439,9 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'immediate_string':
 			return F.buildImmediateString(children[0] as Parameters<typeof F.buildImmediateString>[0]);
 		case 'string_content':
-			return (coerceToStringContent as (...args: unknown[]) => unknown)(...children);
+			return (coerceToStringContent as (...args: unknown[]) => unknown)(...items);
 		case 'parameters':
-			return (coerceToParameters as (...args: unknown[]) => unknown)(...children);
+			return (coerceToParameters as (...args: unknown[]) => unknown)(...items);
 		case 'negated_field':
 			return F.buildNegatedField(children[0] as Parameters<typeof F.buildNegatedField>[0]);
 		default:
@@ -453,6 +454,10 @@ function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
 	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
 		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
 		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
+	}
+	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
+		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
+		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
 	}
 	return _wrapWithChildren(kind, arr) as Admit<T>;
 }

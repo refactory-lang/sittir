@@ -46,3 +46,18 @@ describe.each(engines)("an array where a call's arguments go ($nodeStorage stora
 		expect(String(build.call({ function: 'g', arguments: call.arguments() }))).toBe('g(a for a in b)');
 	});
 });
+
+describe.each(engines)('an array where one type goes ($nodeStorage storage)', ({ engine }) => {
+	const { build, kinds } = engine;
+	const rest = { name: 'f', parameters: [], body: [build.returnStatement('a')] } as const;
+
+	it('is its one item, read as the item alone is', () => {
+		expect(build.functionDefinition({ ...rest, returnType: ['a'] }).returnType()).toMatchObject({ $type: kinds.Identifier });
+		const type = build.type('a');
+		expect(String(build.functionDefinition({ ...rest, returnType: [type] as never }))).toBe(String(build.functionDefinition({ ...rest, returnType: type })));
+	});
+
+	it('is refused, not cut short, with more', () => {
+		expect(() => build.functionDefinition({ ...rest, returnType: ['a', 'b'] })).toThrow('type takes one item, not 2');
+	});
+});

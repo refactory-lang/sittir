@@ -105,7 +105,7 @@ describe('from emitter — separatedList', () => {
 		// A list kind is built through its own coercer, so the children resolve
 		// through the content slot exactly as a direct call would.
 		expect(emitted).toContain(
-			'case "member_list": return (coerceToMemberList as (...args: unknown[]) => unknown)(...children);'
+			'case "member_list": return (coerceToMemberList as (...args: unknown[]) => unknown)(...items);'
 		);
 	});
 

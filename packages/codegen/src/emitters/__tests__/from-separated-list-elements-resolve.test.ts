@@ -92,7 +92,7 @@ describe('a separated list coercer resolves its elements through the content slo
 
 	it('the array-wrap helper hands an array to the coercer, not to the strict factory', () => {
 		expect(emitted).toContain(
-			'case "arguments_elements": return (coerceToArgumentsElements as (...args: unknown[]) => unknown)(...children);'
+			'case "arguments_elements": return (coerceToArgumentsElements as (...args: unknown[]) => unknown)(...items);'
 		);
 	});
 });

@@ -18,4 +18,17 @@ describe.each(['object', 'arena'] as const)('a bare array as an item of a loose 
 		using rs = await createEngine(rust, { nodeStorage });
 		expect(() => rs.build.typeParameters(rs.build.typeParameter({ name: 'T' }), ['U'] as never)).toThrow('cannot resolve value');
 	});
+
+	it('stays one item when it is the only one', async () => {
+		using rs = await createEngine(rust, { nodeStorage });
+		expect(String(rs.build.useList([['b', 'c']]))).toBe('{{b, c}}');
+		expect(String(rs.build.useList(['b', 'c']))).toBe('{b, c}');
+		expect(() => rs.build.arguments([['a', 'b']] as never)).toThrow('cannot resolve value');
+	});
+
+	it('is refused, not cut short, where the item is a kind of one child', async () => {
+		using rs = await createEngine(rust, { nodeStorage });
+		expect(() => rs.build.forLifetimes(['a', 'b'] as never, ['c'] as never)).toThrow('lifetime takes one item, not 2');
+		expect(() => rs.build.forLifetimes([['a', 'b']] as never)).toThrow('lifetime takes one item, not 2');
+	});
 });

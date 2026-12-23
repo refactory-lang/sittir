@@ -1438,6 +1438,7 @@ const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 ]);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
+	const items = children.length === 1 && Array.isArray(children[0]) ? [children] : children;
 	switch (kind) {
 		case 'expression_statement':
 			return F.buildExpressionStatement(children[0] as Parameters<typeof F.buildExpressionStatement>[0]);
@@ -1448,7 +1449,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'inner_attribute_item':
 			return F.buildInnerAttributeItem(children[0] as Parameters<typeof F.buildInnerAttributeItem>[0]);
 		case 'declaration_list':
-			return (coerceToDeclarationList as (...args: unknown[]) => unknown)(...children);
+			return (coerceToDeclarationList as (...args: unknown[]) => unknown)(...items);
 		case 'enum_variant_list':
 			return F.buildEnumVariantList(children[0] as Parameters<typeof F.buildEnumVariantList>[0]);
 		case 'field_declaration_list':
@@ -1460,7 +1461,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'where_clause':
 			return F.buildWhereClause(children[0] as Parameters<typeof F.buildWhereClause>[0]);
 		case 'trait_bounds':
-			return (coerceToTraitBounds as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTraitBounds as (...args: unknown[]) => unknown)(...items);
 		case 'removed_trait_bound':
 			return F.buildRemovedTraitBound(children[0] as Parameters<typeof F.buildRemovedTraitBound>[0]);
 		case 'type_parameters':
@@ -1512,7 +1513,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'const_block':
 			return F.buildConstBlock(children[0] as Parameters<typeof F.buildConstBlock>[0]);
 		case 'closure_parameters':
-			return (coerceToClosureParameters as (...args: unknown[]) => unknown)(...children);
+			return (coerceToClosureParameters as (...args: unknown[]) => unknown)(...items);
 		case 'label':
 			return F.buildLabel(children[0] as Parameters<typeof F.buildLabel>[0]);
 		case 'continue_expression':
@@ -1538,45 +1539,45 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'block_comment':
 			return F.buildBlockComment(children[0] as Parameters<typeof F.buildBlockComment>[0]);
 		case 'macro_rules':
-			return (coerceToMacroRules as (...args: unknown[]) => unknown)(...children);
+			return (coerceToMacroRules as (...args: unknown[]) => unknown)(...items);
 		case 'enum_variant_list_elements':
-			return (coerceToEnumVariantListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToEnumVariantListElements as (...args: unknown[]) => unknown)(...items);
 		case 'field_declaration_list_elements':
-			return (coerceToFieldDeclarationListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToFieldDeclarationListElements as (...args: unknown[]) => unknown)(...items);
 		case 'ordered_field_declaration_list_elements':
-			return (coerceToOrderedFieldDeclarationListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToOrderedFieldDeclarationListElements as (...args: unknown[]) => unknown)(...items);
 		case 'where_predicates':
-			return (coerceToWherePredicates as (...args: unknown[]) => unknown)(...children);
+			return (coerceToWherePredicates as (...args: unknown[]) => unknown)(...items);
 		case 'type_parameters_elements':
-			return (coerceToTypeParametersElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeParametersElements as (...args: unknown[]) => unknown)(...items);
 		case 'use_clauses':
-			return (coerceToUseClauses as (...args: unknown[]) => unknown)(...children);
+			return (coerceToUseClauses as (...args: unknown[]) => unknown)(...items);
 		case 'parameters_elements':
-			return (coerceToParametersElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToParametersElements as (...args: unknown[]) => unknown)(...items);
 		case 'lifetimes':
-			return (coerceToLifetimes as (...args: unknown[]) => unknown)(...children);
+			return (coerceToLifetimes as (...args: unknown[]) => unknown)(...items);
 		case 'types':
-			return (coerceToTypes as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypes as (...args: unknown[]) => unknown)(...items);
 		case 'use_bounds_elements':
-			return (coerceToUseBoundsElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToUseBoundsElements as (...args: unknown[]) => unknown)(...items);
 		case 'type_arguments_elements':
-			return (coerceToTypeArgumentsElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeArgumentsElements as (...args: unknown[]) => unknown)(...items);
 		case 'arguments_elements':
-			return (coerceToArgumentsElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToArgumentsElements as (...args: unknown[]) => unknown)(...items);
 		case 'field_initializer_list_elements':
-			return (coerceToFieldInitializerListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToFieldInitializerListElements as (...args: unknown[]) => unknown)(...items);
 		case 'tuple_pattern_elements':
-			return (coerceToTuplePatternElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTuplePatternElements as (...args: unknown[]) => unknown)(...items);
 		case 'patterns':
-			return (coerceToPatterns as (...args: unknown[]) => unknown)(...children);
+			return (coerceToPatterns as (...args: unknown[]) => unknown)(...items);
 		case 'struct_pattern_elements':
-			return (coerceToStructPatternElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToStructPatternElements as (...args: unknown[]) => unknown)(...items);
 		case 'use_wildcard_group':
 			return F.buildUseWildcardGroup(children[0] as Parameters<typeof F.buildUseWildcardGroup>[0]);
 		case 'array_expression_list_elements':
-			return (coerceToArrayExpressionListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToArrayExpressionListElements as (...args: unknown[]) => unknown)(...items);
 		case 'tuple_expression_elements':
-			return (coerceToTupleExpressionElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTupleExpressionElements as (...args: unknown[]) => unknown)(...items);
 		case 'reference_expression_raw_const':
 			return F.buildReferenceExpressionRawConst(
 				children[0] as Parameters<typeof F.buildReferenceExpressionRawConst>[0]
@@ -1626,33 +1627,33 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'block_comment_doc_inner':
 			return F.buildBlockCommentDocInner(children[0] as Parameters<typeof F.buildBlockCommentDocInner>[0]);
 		case 'token_tree_pattern_paren':
-			return (coerceToTokenTreePatternParen as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTokenTreePatternParen as (...args: unknown[]) => unknown)(...items);
 		case 'token_tree_pattern_bracket':
-			return (coerceToTokenTreePatternBracket as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTokenTreePatternBracket as (...args: unknown[]) => unknown)(...items);
 		case 'token_tree_pattern_brace':
-			return (coerceToTokenTreePatternBrace as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTokenTreePatternBrace as (...args: unknown[]) => unknown)(...items);
 		case 'token_tree_paren':
-			return (coerceToTokenTreeParen as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTokenTreeParen as (...args: unknown[]) => unknown)(...items);
 		case 'token_tree_bracket':
-			return (coerceToTokenTreeBracket as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTokenTreeBracket as (...args: unknown[]) => unknown)(...items);
 		case 'token_tree_brace':
-			return (coerceToTokenTreeBrace as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTokenTreeBrace as (...args: unknown[]) => unknown)(...items);
 		case 'delim_token_tree_paren':
-			return (coerceToDelimTokenTreeParen as (...args: unknown[]) => unknown)(...children);
+			return (coerceToDelimTokenTreeParen as (...args: unknown[]) => unknown)(...items);
 		case 'delim_token_tree_bracket':
-			return (coerceToDelimTokenTreeBracket as (...args: unknown[]) => unknown)(...children);
+			return (coerceToDelimTokenTreeBracket as (...args: unknown[]) => unknown)(...items);
 		case 'delim_token_tree_brace':
-			return (coerceToDelimTokenTreeBrace as (...args: unknown[]) => unknown)(...children);
+			return (coerceToDelimTokenTreeBrace as (...args: unknown[]) => unknown)(...items);
 		case 'range_pattern_lower_bounded':
 			return F.buildRangePatternLowerBounded(children[0] as Parameters<typeof F.buildRangePatternLowerBounded>[0]);
 		case 'match_block_arms':
-			return (coerceToMatchBlockArms as (...args: unknown[]) => unknown)(...children);
+			return (coerceToMatchBlockArms as (...args: unknown[]) => unknown)(...items);
 		case 'array_expression_list':
 			return F.buildArrayExpressionList(children[0] as Parameters<typeof F.buildArrayExpressionList>[0]);
 		case 'trait_interface_declaration_body':
-			return (coerceToTraitInterfaceDeclarationBody as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTraitInterfaceDeclarationBody as (...args: unknown[]) => unknown)(...items);
 		case 'extension_declaration_body':
-			return (coerceToExtensionDeclarationBody as (...args: unknown[]) => unknown)(...children);
+			return (coerceToExtensionDeclarationBody as (...args: unknown[]) => unknown)(...items);
 		case 'parameters_elements_receiver_group':
 			return F.buildParametersElementsReceiverGroup(
 				children[0] as Parameters<typeof F.buildParametersElementsReceiverGroup>[0]
@@ -1669,6 +1670,10 @@ function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
 	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
 		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
 		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
+	}
+	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
+		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
+		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
 	}
 	return _wrapWithChildren(kind, arr) as Admit<T>;
 }

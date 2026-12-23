@@ -961,6 +961,7 @@ const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 ]);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
+	const items = children.length === 1 && Array.isArray(children[0]) ? [children] : children;
 	switch (kind) {
 		case 'package_clause':
 			return F.buildPackageClause(children[0] as Parameters<typeof F.buildPackageClause>[0]);
@@ -973,7 +974,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'var_declaration':
 			return F.buildVarDeclaration(children[0] as Parameters<typeof F.buildVarDeclaration>[0]);
 		case 'var_spec_list':
-			return (coerceToVarSpecList as (...args: unknown[]) => unknown)(...children);
+			return (coerceToVarSpecList as (...args: unknown[]) => unknown)(...items);
 		case 'type_parameter_list':
 			return F.buildTypeParameterList(children[0] as Parameters<typeof F.buildTypeParameterList>[0]);
 		case 'parameter_list':
@@ -981,7 +982,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'type_declaration':
 			return F.buildTypeDeclaration(children[0] as Parameters<typeof F.buildTypeDeclaration>[0]);
 		case 'expression_list':
-			return (coerceToExpressionList as (...args: unknown[]) => unknown)(...children);
+			return (coerceToExpressionList as (...args: unknown[]) => unknown)(...items);
 		case 'parenthesized_type':
 			return F.buildParenthesizedType(children[0] as Parameters<typeof F.buildParenthesizedType>[0]);
 		case 'type_arguments':
@@ -1001,7 +1002,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'interface_type':
 			return F.buildInterfaceType(children[0] as Parameters<typeof F.buildInterfaceType>[0]);
 		case 'type_elem':
-			return (coerceToTypeElem as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeElem as (...args: unknown[]) => unknown)(...items);
 		case 'block':
 			return F.buildBlock(children[0] as Parameters<typeof F.buildBlock>[0]);
 		case 'statement_list':
@@ -1029,7 +1030,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'default_case':
 			return F.buildDefaultCase(children[0] as Parameters<typeof F.buildDefaultCase>[0]);
 		case 'select_statement':
-			return (coerceToSelectStatement as (...args: unknown[]) => unknown)(...children);
+			return (coerceToSelectStatement as (...args: unknown[]) => unknown)(...items);
 		case 'parenthesized_expression':
 			return F.buildParenthesizedExpression(children[0] as Parameters<typeof F.buildParenthesizedExpression>[0]);
 		case 'call_expression':
@@ -1047,31 +1048,31 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'raw_string_literal':
 			return F.buildRawStringLiteral(children[0] as Parameters<typeof F.buildRawStringLiteral>[0]);
 		case 'interpreted_string_literal':
-			return (coerceToInterpretedStringLiteral as (...args: unknown[]) => unknown)(...children);
+			return (coerceToInterpretedStringLiteral as (...args: unknown[]) => unknown)(...items);
 		case 'import_specs':
-			return (coerceToImportSpecs as (...args: unknown[]) => unknown)(...children);
+			return (coerceToImportSpecs as (...args: unknown[]) => unknown)(...items);
 		case 'type_parameter_declarations':
-			return (coerceToTypeParameterDeclarations as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeParameterDeclarations as (...args: unknown[]) => unknown)(...items);
 		case 'parameter_list_elements':
-			return (coerceToParameterListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToParameterListElements as (...args: unknown[]) => unknown)(...items);
 		case 'type_declaration_elements':
-			return (coerceToTypeDeclarationElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeDeclarationElements as (...args: unknown[]) => unknown)(...items);
 		case 'type_elems':
-			return (coerceToTypeElems as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeElems as (...args: unknown[]) => unknown)(...items);
 		case 'field_declarations':
-			return (coerceToFieldDeclarations as (...args: unknown[]) => unknown)(...children);
+			return (coerceToFieldDeclarations as (...args: unknown[]) => unknown)(...items);
 		case 'interface_elems':
-			return (coerceToInterfaceElems as (...args: unknown[]) => unknown)(...children);
+			return (coerceToInterfaceElems as (...args: unknown[]) => unknown)(...items);
 		case 'statements':
-			return (coerceToStatements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToStatements as (...args: unknown[]) => unknown)(...items);
 		case 'argument_list_elements':
-			return (coerceToArgumentListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToArgumentListElements as (...args: unknown[]) => unknown)(...items);
 		case 'types':
-			return (coerceToTypes as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypes as (...args: unknown[]) => unknown)(...items);
 		case 'literal_value_elements':
-			return (coerceToLiteralValueElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToLiteralValueElements as (...args: unknown[]) => unknown)(...items);
 		case 'const_declaration_arm':
-			return (coerceToConstDeclarationArm as (...args: unknown[]) => unknown)(...children);
+			return (coerceToConstDeclarationArm as (...args: unknown[]) => unknown)(...items);
 		case 'type_declaration_arm':
 			return F.buildTypeDeclarationArm(children[0] as Parameters<typeof F.buildTypeDeclarationArm>[0]);
 		case 'field_declaration_arm':
@@ -1083,7 +1084,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'channel_type_receive_only':
 			return F.buildChannelTypeReceiveOnly(children[0] as Parameters<typeof F.buildChannelTypeReceiveOnly>[0]);
 		case 'type_constraint':
-			return (coerceToTypeConstraint as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeConstraint as (...args: unknown[]) => unknown)(...items);
 		default:
 			return undefined;
 	}
@@ -1094,6 +1095,10 @@ function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
 	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
 		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
 		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
+	}
+	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
+		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
+		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
 	}
 	return _wrapWithChildren(kind, arr) as Admit<T>;
 }

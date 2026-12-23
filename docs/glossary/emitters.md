@@ -2172,6 +2172,13 @@ would. A `'direct'` kind still takes `children[0]` into its strict factory.
 into a direct kind's list target and otherwise hands the array to
 `_wrapWithChildren`. One element resolver per kind, in its coercer.
 
+A list builder called with one array takes that array for its items (`restItems`), so items that are one array can't be
+spread into its call: the nesting would be lost. `_wrapWithChildren` then passes the items as one array, which the
+builder unwraps once: java's `arrayInitializer([[1, 2]])` is `{ { 1 , 2 } }`.
+
+An array for a direct kind without a list inside is its one item, resolved as the item alone is. With more than one item
+`_wrapArray` throws, because the kind has nowhere to put the rest.
+
 ### `packages/codegen/src/emitters/kind-discriminant.ts::collectCatalogKinds`
 
 ```text
