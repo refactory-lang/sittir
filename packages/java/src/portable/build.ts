@@ -370,8 +370,10 @@ const clause_import_wildcard$253_path = (value: clause_import_wildcard$253_path$
 		return unseated('clause.import.wildcard.path', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'Asterisk.path');
 			return identifier$1(value);
+		}
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -398,8 +400,10 @@ const declaration_variable$205_name = (value: declaration_variable$205_name$Item
 		return unseated('declaration.variable.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TypePattern.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -468,8 +472,10 @@ const declaration_variable$205_type = (value: declaration_variable$205_type$Item
 		return unseated('declaration.variable.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TypePattern.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.variable.type', value);
@@ -501,8 +507,10 @@ const declaration_variable_constant$205_name = (value: declaration_variable_cons
 		return unseated('declaration.variable.constant.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TypePattern.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('declaration.variable.constant.name', value);
 	}
@@ -571,8 +579,10 @@ const declaration_variable_constant$205_type = (value: declaration_variable_cons
 		return unseated('declaration.variable.constant.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TypePattern.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.variable.constant.type', value);
@@ -624,8 +634,10 @@ const expression_assignment_compound_add$174_left = (value: expression_assignmen
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.add.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.add.left', value);
 	}
@@ -1118,8 +1130,10 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.add.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -1208,8 +1222,10 @@ const expression_assignment_compound_bitwise_and$174_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
 	}
@@ -1704,8 +1720,10 @@ const expression_assignment_compound_bitwise_and$174_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -1794,8 +1812,10 @@ const expression_assignment_compound_bitwise_or$174_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
 	}
@@ -2290,8 +2310,10 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -2380,8 +2402,10 @@ const expression_assignment_compound_bitwise_xor$174_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
 	}
@@ -2876,8 +2900,10 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -2961,8 +2987,10 @@ const expression_assignment_compound_divide$174_left = (value: expression_assign
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.divide.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.divide.left', value);
 	}
@@ -3457,8 +3485,10 @@ const expression_assignment_compound_divide$174_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.divide.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -3542,8 +3572,10 @@ const expression_assignment_compound_modulo$174_left = (value: expression_assign
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.modulo.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.modulo.left', value);
 	}
@@ -4038,8 +4070,10 @@ const expression_assignment_compound_modulo$174_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -4128,8 +4162,10 @@ const expression_assignment_compound_multiply$174_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.multiply.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.multiply.left', value);
 	}
@@ -4624,8 +4660,10 @@ const expression_assignment_compound_multiply$174_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -4714,8 +4752,10 @@ const expression_assignment_compound_shift_left$174_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.shift_left.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.shift_left.left', value);
 	}
@@ -5210,8 +5250,10 @@ const expression_assignment_compound_shift_left$174_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -5300,8 +5342,10 @@ const expression_assignment_compound_shift_right$174_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.shift_right.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.shift_right.left', value);
 	}
@@ -5796,8 +5840,10 @@ const expression_assignment_compound_shift_right$174_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -5886,8 +5932,10 @@ const expression_assignment_compound_shift_right_unsigned$174_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.left', value);
 	}
@@ -6382,8 +6430,10 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -6472,8 +6522,10 @@ const expression_assignment_compound_subtract$174_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.subtract.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.subtract.left', value);
 	}
@@ -6968,8 +7020,10 @@ const expression_assignment_compound_subtract$174_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -7503,8 +7557,10 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -8038,8 +8094,10 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -8573,8 +8631,10 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -9108,8 +9168,10 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -9643,8 +9705,10 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -10178,8 +10242,10 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -10713,8 +10779,10 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -11250,8 +11318,10 @@ const expression_binary_arithmetic_multiply$175_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -11785,8 +11855,10 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -12322,8 +12394,10 @@ const expression_binary_arithmetic_subtract$175_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -12857,8 +12931,10 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.and.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -13392,8 +13468,10 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.and.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -13927,8 +14005,10 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.or.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -14462,8 +14542,10 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.or.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -14997,8 +15079,10 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -15532,8 +15616,10 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -16067,8 +16153,10 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.equal.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -16602,8 +16690,10 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.equal.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -17137,8 +17227,10 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -17672,8 +17764,10 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -18209,8 +18303,10 @@ const expression_binary_comparison_greater_equal$175_left = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -18746,8 +18842,10 @@ const expression_binary_comparison_greater_equal$175_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -19281,8 +19379,10 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -19816,8 +19916,10 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -20353,8 +20455,10 @@ const expression_binary_comparison_less_equal$175_left = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -20890,8 +20994,10 @@ const expression_binary_comparison_less_equal$175_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -21427,8 +21533,10 @@ const expression_binary_comparison_not_equal$175_left = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -21964,8 +22072,10 @@ const expression_binary_comparison_not_equal$175_right = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -22499,8 +22609,10 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.and.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -23034,8 +23146,10 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.and.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -23569,8 +23683,10 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.or.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -24104,8 +24220,10 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.or.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -24641,8 +24759,10 @@ const expression_binary_membership_instanceof$176_left = (
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.membership.instanceof.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'InstanceofExpression.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -24772,8 +24892,10 @@ const expression_binary_membership_instanceof$176_right = (
 		case 'constant':
 		case 'declaration.variable.constant':
 			return declaration_variable_constant$205(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'InstanceofExpression.right');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.binary.membership.instanceof.right', value);
@@ -25278,8 +25400,10 @@ const expression_call$192_arguments = (value: expression_call$Slots['arguments']
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.call.arguments', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ArgumentList.expressions');
 			return b.argumentList(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.argumentList(literal_boolean_false$6(value));
@@ -25813,8 +25937,10 @@ const expression_call$192_arguments$item = (value: expression_call$Slots['argume
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.call.arguments', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ArgumentList.expressions');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -25878,8 +26004,10 @@ const expression_call$192_function = (value: expression_call$192_function$Item) 
 		return unseated('expression.call.function', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'MethodInvocation.content');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.call.function', value);
 	}
@@ -26372,8 +26500,10 @@ const expression_call_member$192_arguments = (value: expression_call_member$Slot
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.call.member.arguments', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ArgumentList.expressions');
 			return b.argumentList(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.argumentList(literal_boolean_false$6(value));
@@ -26907,8 +27037,10 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.call.member.arguments', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ArgumentList.expressions');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -27041,8 +27173,10 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 		return unseated('expression.call.member.typeArguments', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TypeArguments.elements');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.call.member.typeArguments', value);
@@ -27544,8 +27678,10 @@ const expression_conditional$179_alternative = (value: expression_conditional$Sl
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.conditional.alternative', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TernaryExpression.alternative');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -28079,8 +28215,10 @@ const expression_conditional$179_condition = (value: expression_conditional$Slot
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.conditional.condition', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TernaryExpression.condition');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -28614,8 +28752,10 @@ const expression_conditional$179_consequence = (value: expression_conditional$Sl
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.conditional.consequence', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TernaryExpression.consequence');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -29149,8 +29289,10 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.interpolation.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'StringInterpolation.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -29335,8 +29477,10 @@ const expression_member$189_object = (value: expression_member$326_327_189$Slots
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.member.object', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'FieldAccess.object');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -29401,8 +29545,10 @@ const expression_member$189_property = (value: expression_member$189_property$It
 		return unseated('expression.member.property', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'FieldAccess.property');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.member.property', value);
 	}
@@ -29546,8 +29692,10 @@ const expression_member$319$192_object = (value: expression_member$319$192$Slots
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.member.object', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'MethodInvocationArm.object');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -29612,8 +29760,10 @@ const expression_member$319$192_property = (value: expression_member$319$192_pro
 		return unseated('expression.member.property', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'MethodInvocationArm.property');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.member.property', value);
 	}
@@ -29655,8 +29805,10 @@ const expression_member$326_object = (value: expression_member$326_327_189$Slots
 		return unseated('expression.member.object', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'QualifiedSuper.object');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member.object', value);
@@ -29701,8 +29853,10 @@ const expression_member$327_object = (value: expression_member$326_327_189$Slots
 		return unseated('expression.member.object', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'QualifiedThis.object');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member.object', value);
@@ -29734,8 +29888,10 @@ const expression_member_reference$194_name = (value: expression_member_reference
 		return unseated('expression.member_reference.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'MethodReference.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.member_reference.name', value);
 	}
@@ -29921,8 +30077,10 @@ const expression_member_reference$194_object = (value: expression_member_referen
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.member_reference.object', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'MethodReference.content');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member_reference.object', value);
@@ -30040,8 +30198,10 @@ const expression_member_reference$194_typeArguments$item = (
 		return unseated('expression.member_reference.typeArguments', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TypeArguments.elements');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member_reference.typeArguments', value);
@@ -30543,8 +30703,11 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('expression.parenthesized.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'ParenthesizedExpression.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -30669,8 +30832,10 @@ const literal_class$186_type = (value: literal_class$186_type$Item) => {
 		return unseated('literal.class.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ClassLiteral.content');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('literal.class.type', value);
@@ -31482,8 +31647,10 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('statement.block.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$6(value));
@@ -31591,8 +31758,10 @@ const statement_break$216_label = (value: statement_break$216_label$Item) => {
 		return unseated('statement.break.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BreakStatement.label');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.break.label', value);
 	}
@@ -31615,8 +31784,10 @@ const statement_continue$217_label = (value: statement_continue$217_label$Item) 
 		return unseated('statement.continue.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ContinueStatement.label');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.continue.label', value);
 	}
@@ -31648,8 +31819,10 @@ const statement_import$252_argument = (value: statement_import$252_argument$Item
 		case 'wildcard':
 		case 'clause.import.wildcard':
 			return clause_import_wildcard$253(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ImportDeclaration.argument');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('statement.import.argument', value);
@@ -32145,8 +32318,10 @@ const statement_return$218_expression = (value: statement_return$Slots['expressi
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('statement.return.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ReturnStatement.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -32680,8 +32855,10 @@ const statement_throw$221_expression = (value: statement_throw$Slots['expression
 		case 'increment':
 		case 'expression.update.increment':
 			return unbuilt('statement.throw.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ThrowStatement.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);

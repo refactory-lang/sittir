@@ -774,6 +774,13 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return [...statements, refused()];
 	};
 
+	const admittedArm = ({ arm, seats }: Fitting, value: Primary, placed: Consequence | undefined): Consequence | undefined => {
+		const seat = seats.find((s) => s.refused !== undefined && s.leaf === arm.builder);
+		if (seat === undefined || placed === undefined) return placed;
+		const text = dot(value, '$value');
+		return block(when(typeIs(text, 'string'), t.expressionStatement(admitted(seat, text))), placed);
+	};
+
 	const caseOf = (owner: string, holder: PortableBuildArm, path: string, slot: PortableSlotRoute, skip: number, value: Expression, every: readonly PortableSeat[], shown: Expression = value): Statement[] => {
 		if (fittingOf(path, slot.seats).length === 0) {
 			if (fittingOf(path, every).length === 0) {
@@ -789,7 +796,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			}
 			return [unbuilt(`${owner}.${slot.name}`, shown)];
 		}
-		return armChoice(path, slot, value, (fit) => placedArm(path, slot, fit, skip, value), () => unbuilt(`${owner}.${slot.name}`, shown));
+		return armChoice(path, slot, value, (fit) => admittedArm(fit, value, placedArm(path, slot, fit, skip, value)), () => unbuilt(`${owner}.${slot.name}`, shown));
 	};
 
 	const choiceKinds = (path: string, slot: PortableSlotRoute, value: Primary): Statement[] =>

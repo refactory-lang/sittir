@@ -1103,10 +1103,16 @@ describe('the generated portable build, by the engine that scopes it', () => {
 });
 
 describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', (nodeStorage) => {
-	it.each([
+	const forms: readonly (readonly [string, (word: string) => unknown])[] = [
+		['text', (word) => word],
+		['an identifier structure', (word) => ({ $path: 'identifier', $value: word })]
+	];
+	const slots: readonly (readonly [string, string, string])[] = [
 		['let a: A.b;\n', 'A', "NestedTypeIdentifier.qualifier: 'default' is a reserved word"],
 		['let a: A.b;\n', 'b', "NestedTypeIdentifier.name: 'default' is a reserved word"]
-	])('is refused where %s states %s, in both builds', async (source, name, message) => {
+	];
+
+	it.each(slots.flatMap(([source, name, message]) => forms.map(([form, stated]) => [source, name, form, message, stated] as const)))('is refused where %s states %s as %s, in both builds', async (source, name, _form, message, stated) => {
 		using engine = await createEngine(await languageByName('typescript'), { api: 'strict', nodeStorage });
 		const runtime = await portableRuntime(engine);
 		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
@@ -1114,7 +1120,7 @@ describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', 
 			Array.isArray(value)
 				? value.map(reserve)
 				: isStructure(value)
-					? Object.fromEntries(Object.entries(value).map(([key, member]) => [key, key.startsWith('$') ? member : member === name ? 'default' : reserve(member)]))
+					? Object.fromEntries(Object.entries(value).map(([key, member]) => [key, key.startsWith('$') ? member : member === name ? stated('default') : reserve(member)]))
 					: value;
 		const changed = reserve(runtime.read(engine.parse(source))) as PortableStructure;
 		expect(() => runtime.build(changed)).toThrow(message);

@@ -1830,8 +1830,10 @@ const attribute_call$288_arguments$item = (value: attribute_call$Slots['argument
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('attribute.call.arguments', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'Arguments.elements');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -1932,8 +1934,11 @@ const attribute_call$288_function = (value: attribute_call$288_function$Item) =>
 		case 'member':
 		case 'attribute.member':
 			return attribute_member$287(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords1, 'DecoratorCallExpression.function');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('attribute.call.function', value);
 	}
@@ -2083,8 +2088,10 @@ const attribute_call$288_typeArguments$item = (value: attribute_call$Slots['type
 		return unseated('attribute.call.typeArguments', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Types.items');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -2255,8 +2262,11 @@ const attribute_member$287_object = (value: attribute_member$287_object$Item) =>
 		case 'member':
 		case 'attribute.member':
 			return attribute_member$287(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords4, 'DecoratorMemberExpression.object');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('attribute.member.object', value);
 	}
@@ -2283,8 +2293,11 @@ const attribute_member$287_property = (value: attribute_member$287_property$Item
 		return unseated('attribute.member.property', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords1, 'DecoratorMemberExpression.property');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('attribute.member.property', value);
 	}
@@ -2323,8 +2336,11 @@ const attribute_parenthesized$305_expression = (value: attribute_parenthesized$S
 		case 'member':
 		case 'attribute.member':
 			return attribute_member$287(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords1, 'DecoratorParenthesizedExpression.expression');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('attribute.parenthesized.expression', value);
 	}
@@ -3093,8 +3109,10 @@ const clause_case_switch$231_labels = (value: clause_case_switch$Slots['labels']
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('clause.case.switch.labels', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'SwitchCase.labels');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -4082,8 +4100,10 @@ const clause_case_switch$231_statements = (value: clause_case_switch$Slots['stat
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('clause.case.switch.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -5156,8 +5176,10 @@ const clause_case_switch$232_statements = (value: clause_case_switch$Slots['stat
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('clause.case.switch.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -5467,8 +5489,10 @@ const clause_default$375_type = (value: clause_default$Slots['type']) => {
 		return unseated('clause.default.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'DefaultType.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -5665,7 +5689,11 @@ const clause_export_namespace$193_moduleExportName = (value: clause_export_names
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'default') return identifier$9(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string')
+					admittedWord(value.$value, refusedWords3, 'NamespaceExport.moduleExportName');
+				return identifier$1(value);
+			}
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -5709,7 +5737,10 @@ const clause_export_specifier$195_alias = (value: clause_export_specifier$195_al
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'default') return identifier$9(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords3, 'ExportSpecifier.alias');
+				return identifier$1(value);
+			}
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -5753,7 +5784,10 @@ const clause_export_specifier$195_name = (value: clause_export_specifier$195_nam
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'default') return identifier$9(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords3, 'ExportSpecifier.name');
+				return identifier$1(value);
+			}
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -5806,8 +5840,10 @@ const clause_extends_type$322_types = (value: clause_extends_type$Slots['types']
 		return unseated('clause.extends.type.types', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ExtendsTypeClause.types');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$320(value);
@@ -5963,8 +5999,10 @@ const clause_implements$313_types = (value: clause_implements$Slots['types']) =>
 		return unseated('clause.implements.types', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ImplementsClause.types');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -6158,8 +6196,10 @@ const clause_import_namespace$202_name = (value: clause_import_namespace$202_nam
 		return unseated('clause.import.namespace.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'NamespaceImport.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('clause.import.namespace.name', value);
 	}
@@ -6186,8 +6226,10 @@ const clause_import_require$310_name = (value: clause_import_require$310_name$It
 		return unseated('clause.import.require.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ImportRequireClause.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('clause.import.require.name', value);
 	}
@@ -6236,8 +6278,10 @@ const clause_import_specifier$419_name = (value: clause_import_specifier$419_nam
 		return unseated('clause.import.specifier.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ImportSpecifierName.name');
 			return identifier$1(value);
+		}
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -6268,8 +6312,10 @@ const clause_import_specifier$420_alias = (value: clause_import_specifier$420_al
 		return unseated('clause.import.specifier.alias', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ImportSpecifierAs.alias');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('clause.import.specifier.alias', value);
 	}
@@ -6307,7 +6353,10 @@ const clause_import_specifier$420_name = (value: clause_import_specifier$420_nam
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'default') return identifier$9(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords3, 'ImportSpecifierAs.name');
+				return identifier$1(value);
+			}
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -6463,8 +6512,10 @@ const clause_mapped_type$362_alias = (value: clause_mapped_type$Slots['alias']) 
 		return unseated('clause.mapped_type.alias', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'MappedTypeClause.alias');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -6621,8 +6672,10 @@ const clause_mapped_type$362_name = (value: clause_mapped_type$362_name$Item) =>
 		return unseated('clause.mapped_type.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'MappedTypeClause.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('clause.mapped_type.name', value);
 	}
@@ -6772,8 +6825,10 @@ const clause_mapped_type$362_type = (value: clause_mapped_type$Slots['type']) =>
 		return unseated('clause.mapped_type.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'MappedTypeClause.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -8058,8 +8113,10 @@ const declaration_member_constructor$481_statements$item = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.constructor.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -9292,8 +9349,10 @@ const declaration_member_constructor_private$481_statements$item = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.constructor.private.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -10526,8 +10585,10 @@ const declaration_member_constructor_protected$481_statements$item = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.constructor.protected.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -11760,8 +11821,10 @@ const declaration_member_constructor_public$481_statements$item = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.constructor.public.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -12738,8 +12801,11 @@ const declaration_member_enum_member$325_name = (value: declaration_member_enum_
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.enum_member.name', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'ComputedPropertyName.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.computedPropertyName(literal_boolean_false$283(value));
@@ -13567,8 +13633,10 @@ const declaration_member_enum_member$325_value = (value: declaration_member_enum
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.enum_member.value', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'EnumAssignment.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -14408,8 +14476,11 @@ const declaration_member_enum_member$389_name = (value: declaration_member_enum_
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.enum_member.name', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'ComputedPropertyName.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.computedPropertyName(literal_boolean_false$283(value));
@@ -14718,8 +14789,10 @@ const declaration_member_signature_construct$377_type = (
 		return unseated('declaration.member.signature.construct.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -15025,8 +15098,10 @@ const declaration_member_signature_index$414_indexType = (
 		return unseated('declaration.member.signature.index.indexType', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'IndexSignatureColon.indexType');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -15183,8 +15258,10 @@ const declaration_member_signature_index$414_name = (value: declaration_member_s
 		return unseated('declaration.member.signature.index.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'IndexSignatureColon.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('declaration.member.signature.index.name', value);
 	}
@@ -15375,8 +15452,10 @@ const declaration_member_signature_index$414_type = (value: declaration_member_s
 		return unseated('declaration.member.signature.index.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -15728,8 +15807,10 @@ const declaration_member_signature_index_mapped$415_type = (
 		return unseated('declaration.member.signature.index.mapped.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -16798,8 +16879,10 @@ const declaration_member_static_block$291_statements$item = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.static_block.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -17036,8 +17119,10 @@ const declaration_module$317_name = (value: declaration_module$Slots['name']) =>
 		return unseated('declaration.module.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'InternalModule.name');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$245(value);
@@ -17982,8 +18067,10 @@ const declaration_module$317_statements$item = (value: declaration_module$Slots[
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.module.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -18220,8 +18307,10 @@ const declaration_module_external$316_name = (value: declaration_module_external
 		return unseated('declaration.module.external.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Module.name');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$245(value);
@@ -19166,8 +19255,10 @@ const declaration_module_external$316_statements$item = (value: declaration_modu
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.module.external.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -19398,8 +19489,10 @@ const declaration_module_property$413_name = (value: declaration_module_property
 		return unseated('declaration.module_property.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'AmbientDeclarationModule.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('declaration.module_property.name', value);
 	}
@@ -19549,8 +19642,10 @@ const declaration_module_property$413_type = (value: declaration_module_property
 		return unseated('declaration.module_property.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'AmbientDeclarationModule.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -19725,8 +19820,10 @@ const declaration_parameter$329_decorators = (value: declaration_parameter$330_3
 		case 'parenthesized':
 		case 'attribute.parenthesized':
 			return b.decorator(attribute_parenthesized$305(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Decorator.expression');
 			return b.decorator(identifier$1(value));
+		}
 		default:
 			return unbuilt('declaration.parameter.decorators', value);
 	}
@@ -20487,8 +20584,10 @@ const declaration_parameter$329_default = (value: declaration_parameter$330_329$
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.parameter.default', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RequiredParameter.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -20615,8 +20714,10 @@ const declaration_parameter$329_name = (value: declaration_parameter$330_329$Slo
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -20778,8 +20879,10 @@ const declaration_parameter$329_type = (value: declaration_parameter$330_329$Slo
 		return unseated('declaration.parameter.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -20954,8 +21057,10 @@ const declaration_parameter$330_decorators = (value: declaration_parameter$330_3
 		case 'parenthesized':
 		case 'attribute.parenthesized':
 			return b.decorator(attribute_parenthesized$305(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Decorator.expression');
 			return b.decorator(identifier$1(value));
+		}
 		default:
 			return unbuilt('declaration.parameter.decorators', value);
 	}
@@ -21716,8 +21821,10 @@ const declaration_parameter$330_default = (value: declaration_parameter$330_329$
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.parameter.default', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'OptionalParameter.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -21849,8 +21956,10 @@ const declaration_parameter$330_name = (value: declaration_parameter$330_329$Slo
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -22012,8 +22121,10 @@ const declaration_parameter$330_type = (value: declaration_parameter$330_329$Slo
 		return unseated('declaration.parameter.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -22190,8 +22301,10 @@ const declaration_parameter_private$329_decorators = (
 		case 'parenthesized':
 		case 'attribute.parenthesized':
 			return b.decorator(attribute_parenthesized$305(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Decorator.expression');
 			return b.decorator(identifier$1(value));
+		}
 		default:
 			return unbuilt('declaration.parameter.private.decorators', value);
 	}
@@ -22952,8 +23065,10 @@ const declaration_parameter_private$329_default = (value: declaration_parameter_
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.parameter.private.default', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RequiredParameter.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -23080,8 +23195,10 @@ const declaration_parameter_private$329_name = (value: declaration_parameter_pri
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -23243,8 +23360,10 @@ const declaration_parameter_private$329_type = (value: declaration_parameter_pri
 		return unseated('declaration.parameter.private.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -23421,8 +23540,10 @@ const declaration_parameter_private$330_decorators = (
 		case 'parenthesized':
 		case 'attribute.parenthesized':
 			return b.decorator(attribute_parenthesized$305(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Decorator.expression');
 			return b.decorator(identifier$1(value));
+		}
 		default:
 			return unbuilt('declaration.parameter.private.decorators', value);
 	}
@@ -24183,8 +24304,10 @@ const declaration_parameter_private$330_default = (value: declaration_parameter_
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.parameter.private.default', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'OptionalParameter.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -24316,8 +24439,10 @@ const declaration_parameter_private$330_name = (value: declaration_parameter_pri
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -24479,8 +24604,10 @@ const declaration_parameter_private$330_type = (value: declaration_parameter_pri
 		return unseated('declaration.parameter.private.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -24657,8 +24784,10 @@ const declaration_parameter_protected$329_decorators = (
 		case 'parenthesized':
 		case 'attribute.parenthesized':
 			return b.decorator(attribute_parenthesized$305(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Decorator.expression');
 			return b.decorator(identifier$1(value));
+		}
 		default:
 			return unbuilt('declaration.parameter.protected.decorators', value);
 	}
@@ -25421,8 +25550,10 @@ const declaration_parameter_protected$329_default = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.parameter.protected.default', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RequiredParameter.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -25549,8 +25680,10 @@ const declaration_parameter_protected$329_name = (value: declaration_parameter_p
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -25712,8 +25845,10 @@ const declaration_parameter_protected$329_type = (value: declaration_parameter_p
 		return unseated('declaration.parameter.protected.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -25890,8 +26025,10 @@ const declaration_parameter_protected$330_decorators = (
 		case 'parenthesized':
 		case 'attribute.parenthesized':
 			return b.decorator(attribute_parenthesized$305(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Decorator.expression');
 			return b.decorator(identifier$1(value));
+		}
 		default:
 			return unbuilt('declaration.parameter.protected.decorators', value);
 	}
@@ -26654,8 +26791,10 @@ const declaration_parameter_protected$330_default = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.parameter.protected.default', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'OptionalParameter.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -26787,8 +26926,10 @@ const declaration_parameter_protected$330_name = (value: declaration_parameter_p
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -26950,8 +27091,10 @@ const declaration_parameter_protected$330_type = (value: declaration_parameter_p
 		return unseated('declaration.parameter.protected.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -27128,8 +27271,10 @@ const declaration_parameter_public$329_decorators = (
 		case 'parenthesized':
 		case 'attribute.parenthesized':
 			return b.decorator(attribute_parenthesized$305(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Decorator.expression');
 			return b.decorator(identifier$1(value));
+		}
 		default:
 			return unbuilt('declaration.parameter.public.decorators', value);
 	}
@@ -27890,8 +28035,10 @@ const declaration_parameter_public$329_default = (value: declaration_parameter_p
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.parameter.public.default', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RequiredParameter.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -28018,8 +28165,10 @@ const declaration_parameter_public$329_name = (value: declaration_parameter_publ
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -28181,8 +28330,10 @@ const declaration_parameter_public$329_type = (value: declaration_parameter_publ
 		return unseated('declaration.parameter.public.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -28359,8 +28510,10 @@ const declaration_parameter_public$330_decorators = (
 		case 'parenthesized':
 		case 'attribute.parenthesized':
 			return b.decorator(attribute_parenthesized$305(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Decorator.expression');
 			return b.decorator(identifier$1(value));
+		}
 		default:
 			return unbuilt('declaration.parameter.public.decorators', value);
 	}
@@ -29121,8 +29274,10 @@ const declaration_parameter_public$330_default = (value: declaration_parameter_p
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.parameter.public.default', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'OptionalParameter.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -29254,8 +29409,10 @@ const declaration_parameter_public$330_name = (value: declaration_parameter_publ
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -29417,8 +29574,10 @@ const declaration_parameter_public$330_type = (value: declaration_parameter_publ
 		return unseated('declaration.parameter.public.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -29593,8 +29752,10 @@ const declaration_parameter_receiver$485_decorators = (value: declaration_parame
 		case 'parenthesized':
 		case 'attribute.parenthesized':
 			return b.decorator(attribute_parenthesized$305(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Decorator.expression');
 			return b.decorator(identifier$1(value));
+		}
 		default:
 			return unbuilt('declaration.parameter.receiver.decorators', value);
 	}
@@ -30355,8 +30516,11 @@ const declaration_parameter_receiver$485_default = (value: declaration_parameter
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.parameter.receiver.default', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'ReceiverParameterDeclaration.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -30573,8 +30737,10 @@ const declaration_parameter_receiver$485_type = (value: declaration_parameter_re
 		return unseated('declaration.parameter.receiver.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -30748,8 +30914,10 @@ const declaration_type_enum$323_name = (value: declaration_type_enum$323_name$It
 		return unseated('declaration.type.enum.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'EnumDeclaration.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('declaration.type.enum.name', value);
 	}
@@ -30899,8 +31067,10 @@ const declaration_type_parameter$374_bounds = (value: declaration_type_parameter
 		return unseated('declaration.type_parameter.bounds', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Constraint.type');
 			return b.constraint(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -31081,8 +31251,10 @@ const declaration_type_parameter$374_name = (value: declaration_type_parameter$3
 		return unseated('declaration.type_parameter.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeParameter.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('declaration.type_parameter.name', value);
 	}
@@ -31109,8 +31281,10 @@ const declaration_type_type_alias$326_name = (value: declaration_type_type_alias
 		return unseated('declaration.type.type_alias.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAliasDeclaration.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('declaration.type.type_alias.name', value);
 	}
@@ -31278,8 +31452,10 @@ const declaration_type_type_alias$326_value = (value: declaration_type_type_alia
 		return unseated('declaration.type.type_alias.value', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAliasDeclaration.value');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -31475,8 +31651,10 @@ const declaration_variable$401_name = (value: declaration_variable$401_name$Item
 		return unseated('declaration.variable.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ForBinding.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -31503,8 +31681,10 @@ const declaration_variable$443_name = (value: declaration_variable$443_name$Item
 		return unseated('declaration.variable.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'VariableDeclaratorPlain.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -31654,8 +31834,10 @@ const declaration_variable$443_type = (value: declaration_variable$444_443$Slots
 		return unseated('declaration.variable.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -32546,8 +32728,10 @@ const declaration_variable$443_value = (value: declaration_variable$444_443$Slot
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.variable.value', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'VariableDeclaratorPlain.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -32641,8 +32825,11 @@ const declaration_variable$444_name = (value: declaration_variable$444_name$Item
 		return unseated('declaration.variable.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords1, 'VariableDeclaratorDefinite.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -32792,8 +32979,10 @@ const declaration_variable$444_type = (value: declaration_variable$444_443$Slots
 		return unseated('declaration.variable.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -33338,8 +33527,10 @@ const declaration_variable_pattern$443_type = (value: declaration_variable_patte
 		return unseated('declaration.variable.pattern.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -34230,8 +34421,10 @@ const declaration_variable_pattern$443_value = (value: declaration_variable_patt
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.variable.pattern.value', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'VariableDeclaratorPlain.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -35331,8 +35524,10 @@ const element_spread$268_expression = (value: element_spread$Slots['expression']
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('element.spread.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'SpreadElement.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -35535,8 +35730,10 @@ const element_template_substitution$348_type = (value: element_template_substitu
 		return unseated('element.template.substitution.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TemplateType.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$320(value);
@@ -35613,8 +35810,10 @@ const element_tuple_member$341_name = (value: element_tuple_member$Slots['name']
 		return unseated('element.tuple.member.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TupleParameter.name');
 			return identifier$1(value);
+		}
 		case undefined:
 		case 'rest':
 		case 'pattern.rest':
@@ -35768,8 +35967,10 @@ const element_tuple_member$341_type = (value: element_tuple_member$Slots['type']
 		return unseated('element.tuple.member.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -35926,8 +36127,10 @@ const element_tuple_member_optional$342_name = (value: element_tuple_member_opti
 		return unseated('element.tuple.member.optional.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'OptionalTupleParameter.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('element.tuple.member.optional.name', value);
 	}
@@ -36077,8 +36280,10 @@ const element_tuple_member_optional$342_type = (value: element_tuple_member_opti
 		return unseated('element.tuple.member.optional.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -36276,8 +36481,10 @@ const expression_assignment$263_left = (value: expression_assignment$Slots['left
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -37047,8 +37254,10 @@ const expression_assignment$263_right = (value: expression_assignment$Slots['rig
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -37173,8 +37382,11 @@ const expression_assignment_compound_add$265_left = (value: expression_assignmen
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.add.left', value);
 	}
@@ -37935,8 +38147,11 @@ const expression_assignment_compound_add$265_right = (value: expression_assignme
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.add.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -38061,8 +38276,11 @@ const expression_assignment_compound_and$265_left = (value: expression_assignmen
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.and.left', value);
 	}
@@ -38823,8 +39041,11 @@ const expression_assignment_compound_and$265_right = (value: expression_assignme
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.and.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -38954,8 +39175,11 @@ const expression_assignment_compound_bitwise_and$265_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
 	}
@@ -39718,8 +39942,11 @@ const expression_assignment_compound_bitwise_and$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -39849,8 +40076,11 @@ const expression_assignment_compound_bitwise_or$265_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
 	}
@@ -40613,8 +40843,11 @@ const expression_assignment_compound_bitwise_or$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -40744,8 +40977,11 @@ const expression_assignment_compound_bitwise_xor$265_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
 	}
@@ -41508,8 +41744,11 @@ const expression_assignment_compound_bitwise_xor$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -41639,8 +41878,11 @@ const expression_assignment_compound_coalesce$265_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.coalesce.left', value);
 	}
@@ -42403,8 +42645,11 @@ const expression_assignment_compound_coalesce$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.coalesce.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -42529,8 +42774,11 @@ const expression_assignment_compound_divide$265_left = (value: expression_assign
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.divide.left', value);
 	}
@@ -43293,8 +43541,11 @@ const expression_assignment_compound_divide$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.divide.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -43424,8 +43675,11 @@ const expression_assignment_compound_exponent$265_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.exponent.left', value);
 	}
@@ -44188,8 +44442,11 @@ const expression_assignment_compound_exponent$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.exponent.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -44314,8 +44571,11 @@ const expression_assignment_compound_modulo$265_left = (value: expression_assign
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.modulo.left', value);
 	}
@@ -45078,8 +45338,11 @@ const expression_assignment_compound_modulo$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -45209,8 +45472,11 @@ const expression_assignment_compound_multiply$265_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.multiply.left', value);
 	}
@@ -45973,8 +46239,11 @@ const expression_assignment_compound_multiply$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -46099,8 +46368,11 @@ const expression_assignment_compound_or$265_left = (value: expression_assignment
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.or.left', value);
 	}
@@ -46861,8 +47133,11 @@ const expression_assignment_compound_or$265_right = (value: expression_assignmen
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.or.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -46992,8 +47267,11 @@ const expression_assignment_compound_shift_left$265_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.shift_left.left', value);
 	}
@@ -47756,8 +48034,11 @@ const expression_assignment_compound_shift_left$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -47887,8 +48168,11 @@ const expression_assignment_compound_shift_right$265_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.shift_right.left', value);
 	}
@@ -48651,8 +48935,11 @@ const expression_assignment_compound_shift_right$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -48782,8 +49069,11 @@ const expression_assignment_compound_shift_right_unsigned$265_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.left', value);
 	}
@@ -49546,8 +49836,11 @@ const expression_assignment_compound_shift_right_unsigned$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -49677,8 +49970,11 @@ const expression_assignment_compound_subtract$265_left = (
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.left');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.assignment.compound.subtract.left', value);
 	}
@@ -50441,8 +50737,11 @@ const expression_assignment_compound_subtract$265_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'AugmentedAssignmentExpression.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -51270,8 +51569,10 @@ const expression_await$259_expression = (value: expression_await$Slots['expressi
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.await.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AwaitExpression.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -52099,8 +52400,10 @@ const expression_binary_arithmetic_add$406_left = (value: expression_binary_arit
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -52928,8 +53231,10 @@ const expression_binary_arithmetic_add$406_right = (value: expression_binary_ari
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -53757,8 +54062,10 @@ const expression_binary_arithmetic_divide$406_left = (value: expression_binary_a
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -54586,8 +54893,10 @@ const expression_binary_arithmetic_divide$406_right = (value: expression_binary_
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -55415,8 +55724,10 @@ const expression_binary_arithmetic_exponent$406_left = (value: expression_binary
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.exponent.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -56246,8 +56557,10 @@ const expression_binary_arithmetic_exponent$406_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.exponent.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -57075,8 +57388,10 @@ const expression_binary_arithmetic_modulo$406_left = (value: expression_binary_a
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -57904,8 +58219,10 @@ const expression_binary_arithmetic_modulo$406_right = (value: expression_binary_
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -58733,8 +59050,10 @@ const expression_binary_arithmetic_multiply$406_left = (value: expression_binary
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -59564,8 +59883,10 @@ const expression_binary_arithmetic_multiply$406_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -60393,8 +60714,10 @@ const expression_binary_arithmetic_subtract$406_left = (value: expression_binary
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -61224,8 +61547,10 @@ const expression_binary_arithmetic_subtract$406_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -62053,8 +62378,10 @@ const expression_binary_bitwise_and$406_left = (value: expression_binary_bitwise
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.bitwise.and.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -62882,8 +63209,10 @@ const expression_binary_bitwise_and$406_right = (value: expression_binary_bitwis
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.bitwise.and.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -63711,8 +64040,10 @@ const expression_binary_bitwise_or$406_left = (value: expression_binary_bitwise_
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.bitwise.or.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -64540,8 +64871,10 @@ const expression_binary_bitwise_or$406_right = (value: expression_binary_bitwise
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.bitwise.or.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -65369,8 +65702,10 @@ const expression_binary_bitwise_xor$406_left = (value: expression_binary_bitwise
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -66198,8 +66533,10 @@ const expression_binary_bitwise_xor$406_right = (value: expression_binary_bitwis
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -67027,8 +67364,10 @@ const expression_binary_coalesce$406_left = (value: expression_binary_coalesce$S
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.coalesce.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -67856,8 +68195,10 @@ const expression_binary_coalesce$406_right = (value: expression_binary_coalesce$
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.coalesce.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -68685,8 +69026,10 @@ const expression_binary_comparison_equal$406_left = (value: expression_binary_co
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.equal.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -69514,8 +69857,10 @@ const expression_binary_comparison_equal$406_right = (value: expression_binary_c
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.equal.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -70343,8 +70688,10 @@ const expression_binary_comparison_greater$406_left = (value: expression_binary_
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.greater.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -71172,8 +71519,10 @@ const expression_binary_comparison_greater$406_right = (value: expression_binary
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.greater.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -72003,8 +72352,10 @@ const expression_binary_comparison_greater_equal$406_left = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -72834,8 +73185,10 @@ const expression_binary_comparison_greater_equal$406_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -73663,8 +74016,10 @@ const expression_binary_comparison_less$406_left = (value: expression_binary_com
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.less.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -74492,8 +74847,10 @@ const expression_binary_comparison_less$406_right = (value: expression_binary_co
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.less.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -75323,8 +75680,10 @@ const expression_binary_comparison_less_equal$406_left = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -76154,8 +76513,10 @@ const expression_binary_comparison_less_equal$406_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -76985,8 +77346,10 @@ const expression_binary_comparison_loose_equal$406_left = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.loose_equal.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -77816,8 +78179,10 @@ const expression_binary_comparison_loose_equal$406_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.loose_equal.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -78647,8 +79012,10 @@ const expression_binary_comparison_loose_not_equal$406_left = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.loose_not_equal.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -79478,8 +79845,10 @@ const expression_binary_comparison_loose_not_equal$406_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.loose_not_equal.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -80309,8 +80678,10 @@ const expression_binary_comparison_not_equal$406_left = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -81140,8 +81511,10 @@ const expression_binary_comparison_not_equal$406_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -81969,8 +82342,10 @@ const expression_binary_logical_and$406_left = (value: expression_binary_logical
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.logical.and.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -82798,8 +83173,10 @@ const expression_binary_logical_and$406_right = (value: expression_binary_logica
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.logical.and.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -83627,8 +84004,10 @@ const expression_binary_logical_or$406_left = (value: expression_binary_logical_
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.logical.or.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -84456,8 +84835,10 @@ const expression_binary_logical_or$406_right = (value: expression_binary_logical
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.logical.or.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -85285,8 +85666,10 @@ const expression_binary_membership_in$405_left = (value: expression_binary_membe
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.membership.in.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionIn.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -86114,8 +86497,10 @@ const expression_binary_membership_in$405_right = (value: expression_binary_memb
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.membership.in.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionIn.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -86945,8 +87330,10 @@ const expression_binary_membership_instanceof$406_left = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.membership.instanceof.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -87776,8 +88163,10 @@ const expression_binary_membership_instanceof$406_right = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.membership.instanceof.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -88605,8 +88994,10 @@ const expression_binary_shift_left$406_count = (value: expression_binary_shift_l
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.shift.left.count', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -89434,8 +89825,10 @@ const expression_binary_shift_left$406_operand = (value: expression_binary_shift
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.shift.left.operand', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -90263,8 +90656,10 @@ const expression_binary_shift_right$406_count = (value: expression_binary_shift_
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.shift.right.count', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -91092,8 +91487,10 @@ const expression_binary_shift_right$406_operand = (value: expression_binary_shif
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.shift.right.operand', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -91923,8 +92320,10 @@ const expression_binary_shift_right_unsigned$406_count = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.shift.right_unsigned.count', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -92754,8 +93153,10 @@ const expression_binary_shift_right_unsigned$406_operand = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.binary.shift.right_unsigned.operand', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BinaryExpressionDefault.left');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -93590,8 +93991,10 @@ const expression_call$426_arguments = (value: expression_call$Slots['arguments']
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.call.arguments', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'Arguments.elements');
 			return b.arguments(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.arguments(literal_boolean_false$283(value));
@@ -94426,8 +94829,10 @@ const expression_call$426_arguments$item = (value: expression_call$Slots['argume
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.call.arguments', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'Arguments.elements');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -95255,8 +95660,10 @@ const expression_call$426_function = (value: expression_call$Slots['function']) 
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.call.function', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'CallExpressionCall.function');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -95473,8 +95880,10 @@ const expression_call$426_typeArguments$item = (value: expression_call$Slots['ty
 		return unseated('expression.call.typeArguments', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Types.items');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -96372,8 +96781,10 @@ const expression_call$428_arguments = (value: expression_call$Slots['arguments']
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.call.arguments', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'Arguments.elements');
 			return b.arguments(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.arguments(literal_boolean_false$283(value));
@@ -97208,8 +97619,10 @@ const expression_call$428_arguments$item = (value: expression_call$Slots['argume
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.call.arguments', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'Arguments.elements');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -97489,8 +97902,10 @@ const expression_call$428_function = (value: expression_call$Slots['function']) 
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'CallExpressionMember.function');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -97707,8 +98122,10 @@ const expression_call$428_typeArguments$item = (value: expression_call$Slots['ty
 		return unseated('expression.call.typeArguments', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Types.items');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -98606,8 +99023,10 @@ const expression_call_construct$258_arguments$item = (value: expression_call_con
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.call.construct.arguments', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'Arguments.elements');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -98885,8 +99304,10 @@ const expression_call_construct$258_function = (value: expression_call_construct
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'NewExpression.function');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -99103,8 +99524,10 @@ const expression_call_construct$258_typeArguments$item = (value: expression_call
 		return unseated('expression.call.construct.typeArguments', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Types.items');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -99445,8 +99868,10 @@ const expression_call_construct_bare$258_function = (value: expression_call_cons
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'NewExpression.function');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -99668,8 +100093,10 @@ const expression_call_construct_bare$258_typeArguments$item = (
 		return unseated('expression.call.construct.bare.typeArguments', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Types.items');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -100038,8 +100465,11 @@ const expression_call_template$427_function = (value: expression_call_template$S
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'CallExpressionTemplateCall.function');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -100867,8 +101297,10 @@ const expression_cast_assertion$307_expression = (value: expression_cast_asserti
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.cast.assertion.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AsExpression.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -101085,8 +101517,10 @@ const expression_cast_assertion$307_type = (value: expression_cast_assertion$Slo
 		return unseated('expression.cast.assertion.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'AsExpression.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -101979,8 +102413,10 @@ const expression_cast_assertion_angle_bracket$306_expression = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.cast.assertion.angle_bracket.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TypeAssertion.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -102202,8 +102638,10 @@ const expression_cast_assertion_angle_bracket$306_type = (
 		return unseated('expression.cast.assertion.angle_bracket.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Types.items');
 			return b.typeArguments(b.types(identifier$1(value)));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -102488,8 +102926,10 @@ const expression_cast_assertion_angle_bracket$306_type$item = (
 		return unseated('expression.cast.assertion.angle_bracket.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Types.items');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -103380,8 +103820,10 @@ const expression_cast_non_null$301_expression = (value: expression_cast_non_null
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.cast.non_null.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'NonNullExpression.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -104209,8 +104651,10 @@ const expression_cast_satisfies$308_expression = (value: expression_cast_satisfi
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.cast.satisfies.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'SatisfiesExpression.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -104427,8 +104871,10 @@ const expression_cast_satisfies$308_type = (value: expression_cast_satisfies$Slo
 		return unseated('expression.cast.satisfies.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'SatisfiesExpression.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -105326,8 +105772,10 @@ const expression_collection_list$243_elements = (value: expression_collection_li
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.collection.list.elements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'Array.elements');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -105506,8 +105954,10 @@ const expression_collection_object$239_properties = (value: expression_collectio
 		case 'spread':
 		case 'element.spread':
 			return element_spread$268(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Object.properties');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('expression.collection.object.properties', value);
 	}
@@ -106268,8 +106718,10 @@ const expression_conditional$269_alternative = (value: expression_conditional$Sl
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.conditional.alternative', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TernaryExpression.alternative');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -107097,8 +107549,10 @@ const expression_conditional$269_condition = (value: expression_conditional$Slot
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.conditional.condition', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TernaryExpression.condition');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -107926,8 +108380,10 @@ const expression_conditional$269_consequence = (value: expression_conditional$Sl
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.conditional.consequence', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TernaryExpression.consequence');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -108756,8 +109212,11 @@ const expression_instantiation$309_function = (value: expression_instantiation$S
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.instantiation.function', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'InstantiationExpression.function');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -108974,8 +109433,10 @@ const expression_instantiation$309_typeArguments$item = (value: expression_insta
 		return unseated('expression.instantiation.typeArguments', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Types.items');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -109174,8 +109635,11 @@ const expression_instantiation$358_function = (value: expression_instantiation$3
 		return unseated('expression.instantiation.function', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords6, 'TypeQueryInstantiationExpression.function');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$355(value);
@@ -109330,8 +109794,10 @@ const expression_instantiation$358_typeArguments$item = (
 		return unseated('expression.instantiation.typeArguments', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Types.items');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -110228,8 +110694,11 @@ const expression_interpolation$276_expression = (value: expression_interpolation
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.interpolation.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'TemplateSubstitution.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -111057,8 +111526,11 @@ const expression_parenthesized$421_expression = (value: expression_parenthesized
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.parenthesized.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'ParenthesizedExpressionTyped.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -111275,8 +111747,10 @@ const expression_parenthesized$421_type = (value: expression_parenthesized$Slots
 		return unseated('expression.parenthesized.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypeAnnotation.type');
 			return b.typeAnnotation(identifier$1(value));
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -112290,8 +112764,10 @@ const expression_sequence$273_expressions = (value: expression_sequence$Slots['e
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.sequence.expressions', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'SequenceExpression.expressions');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -113125,8 +113601,10 @@ const expression_subscript$261_index = (value: expression_subscript$Slots['index
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.subscript.index', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'SubscriptExpression.index');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -113954,8 +114432,10 @@ const expression_subscript$261_object = (value: expression_subscript$Slots['obje
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.subscript.object', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'SubscriptExpression.object');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -114783,8 +115263,10 @@ const expression_unary_bitwise_not$271_argument = (value: expression_unary_bitwi
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.unary.bitwise_not.argument', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'UnaryExpression.argument');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -115612,8 +116094,10 @@ const expression_unary_delete$271_argument = (value: expression_unary_delete$Slo
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.unary.delete.argument', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'UnaryExpression.argument');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -116441,8 +116925,10 @@ const expression_unary_negation$271_argument = (value: expression_unary_negation
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.unary.negation.argument', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'UnaryExpression.argument');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -117270,8 +117756,10 @@ const expression_unary_not$271_argument = (value: expression_unary_not$Slots['ar
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.unary.not.argument', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'UnaryExpression.argument');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -118099,8 +118587,10 @@ const expression_unary_plus$271_argument = (value: expression_unary_plus$Slots['
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.unary.plus.argument', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'UnaryExpression.argument');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -118928,8 +119418,10 @@ const expression_unary_typeof$271_argument = (value: expression_unary_typeof$Slo
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.unary.typeof.argument', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'UnaryExpression.argument');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -119757,8 +120249,10 @@ const expression_unary_void$271_argument = (value: expression_unary_void$Slots['
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.unary.void.argument', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'UnaryExpression.argument');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -120586,8 +121080,11 @@ const expression_update_decrement$431_argument = (value: expression_update_decre
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.update.decrement.argument', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'UpdateExpressionPostfix.argument');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -121415,8 +121912,11 @@ const expression_update_decrement$432_argument = (value: expression_update_decre
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.update.decrement.argument', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'UpdateExpressionPrefix.argument');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -122244,8 +122744,11 @@ const expression_update_increment$431_argument = (value: expression_update_incre
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.update.increment.argument', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'UpdateExpressionPostfix.argument');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -123073,8 +123576,11 @@ const expression_update_increment$432_argument = (value: expression_update_incre
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.update.increment.argument', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'UpdateExpressionPrefix.argument');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -123902,8 +124408,10 @@ const expression_yield$238_expression = (value: expression_yield$Slots['expressi
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('expression.yield.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'YieldExpression.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -124920,8 +125428,10 @@ const file$191_statements = (value: file$Slots['statements']) => {
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('file.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -125152,8 +125662,10 @@ const identifier_qualified$245_name = (value: identifier_qualified$245_name$Item
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'NestedIdentifier.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -125188,8 +125700,10 @@ const identifier_qualified$245_qualifier = (value: identifier_qualified$336_245_
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'NestedIdentifier.qualifier');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$245(value);
@@ -125219,8 +125733,10 @@ const identifier_qualified$320_name = (value: identifier_qualified$320_name$Item
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'NestedTypeIdentifier.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -125255,8 +125771,10 @@ const identifier_qualified$320_qualifier = (value: identifier_qualified$336_245_
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'NestedTypeIdentifier.qualifier');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$245(value);
@@ -125286,8 +125804,11 @@ const identifier_qualified$336_name = (value: identifier_qualified$336_name$Item
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords1, 'TypeQueryMemberExpressionInTypeAnnotation.property');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -125389,8 +125910,11 @@ const identifier_qualified$355_name = (value: identifier_qualified$355_name$Item
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords1, 'TypeQueryMemberExpression.property');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -125432,8 +125956,11 @@ const identifier_qualified$355_qualifier = (value: identifier_qualified$355_qual
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords5, 'TypeQueryMemberExpression.object');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$355(value);
@@ -125750,8 +126277,10 @@ const pattern_assignment$241_left = (value: pattern_assignment$Slots['left']) =>
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -126524,8 +127053,10 @@ const pattern_assignment$241_right = (value: pattern_assignment$Slots['right']) 
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('pattern.assignment.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'AssignmentPattern.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -126654,8 +127185,10 @@ const pattern_list$244_elements = (value: pattern_list$Slots['elements']) => {
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -126707,8 +127240,10 @@ const pattern_object$240_properties = (value: pattern_object$Slots['properties']
 		return unseated('pattern.object.properties', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ObjectPattern.properties');
 			return identifier$1(value);
+		}
 		case 'assignment':
 		case 'pattern.object.assignment':
 			return pattern_object_assignment$242(value);
@@ -126750,8 +127285,10 @@ const pattern_object_assignment$242_left = (value: pattern_object_assignment$Slo
 		return unseated('pattern.object.assignment.left', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ObjectAssignmentPattern.left');
 			return identifier$1(value);
+		}
 		case 'list':
 		case 'pattern.list':
 			return pattern_list$244(value);
@@ -127518,8 +128055,10 @@ const pattern_object_assignment$242_right = (value: pattern_object_assignment$Sl
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('pattern.object.assignment.right', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ObjectAssignmentPattern.right');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -127640,8 +128179,10 @@ const pattern_rest$293_pattern = (value: pattern_rest$Slots['pattern']) => {
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$261(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'RestPattern.lhsExpression');
 			return identifier$1(value);
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return literal_null_undefined$109(value);
@@ -127677,8 +128218,10 @@ const statement_block$212_label = (value: statement_block$212_label$Item) => {
 		return unseated('statement.block.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'LabeledStatement.label');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.block.label', value);
 	}
@@ -128615,8 +129158,10 @@ const statement_block$212_statements = (value: statement_block$Slots['statements
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.block.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -128847,8 +129392,10 @@ const statement_break$223_label = (value: statement_break$223_label$Item) => {
 		return unseated('statement.break.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'BreakStatement.label');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.break.label', value);
 	}
@@ -128875,8 +129422,10 @@ const statement_continue$224_label = (value: statement_continue$224_label$Item) 
 		return unseated('statement.continue.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ContinueStatement.label');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.continue.label', value);
 	}
@@ -129637,8 +130186,11 @@ const statement_export$424_value = (value: statement_export$Slots['value']) => {
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.export.value', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords0, 'ExportStatementEqualsExport.value');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -129732,8 +130284,11 @@ const statement_export$425_name = (value: statement_export$425_name$Item) => {
 		return unseated('statement.export.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string')
+				admittedWord(value.$value, refusedWords1, 'ExportStatementNamespaceExport.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.export.name', value);
 	}
@@ -129882,8 +130437,10 @@ const statement_export$437_decorators = (value: statement_export$Slots['decorato
 		case 'parenthesized':
 		case 'attribute.parenthesized':
 			return b.decorator(attribute_parenthesized$305(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Decorator.expression');
 			return b.decorator(identifier$1(value));
+		}
 		default:
 			return unbuilt('statement.export.decorators', value);
 	}
@@ -130820,8 +131377,10 @@ const statement_if$214_alternative$item = (value: statement_if$Slots['alternativ
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.if.alternative', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -132003,8 +132562,10 @@ const statement_if$214_statements$item = (value: statement_if$Slots['statements'
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.if.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -132235,8 +132796,10 @@ const statement_import_alias$319_name = (value: statement_import_alias$319_name$
 		return unseated('statement.import.alias.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ImportAlias.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.import.alias.name', value);
 	}
@@ -132266,8 +132829,10 @@ const statement_import_alias$319_value = (value: statement_import_alias$Slots['v
 		return unseated('statement.import.alias.value', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ImportAlias.value');
 			return identifier$1(value);
+		}
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -133100,8 +133665,10 @@ const statement_labeled$229_body = (value: statement_labeled$Slots['body']) => {
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.labeled.body', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -133288,8 +133855,10 @@ const statement_labeled$229_label = (value: statement_labeled$229_label$Item) =>
 		return unseated('statement.labeled.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'LabeledStatement.label');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.labeled.label', value);
 	}
@@ -134060,8 +134629,10 @@ const statement_loop_counted$216_condition = (value: statement_loop_counted$Slot
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.counted.condition', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ForStatement.condition');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -134895,8 +135466,10 @@ const statement_loop_counted$216_increment = (value: statement_loop_counted$Slot
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.counted.increment', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ForStatement.increment');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -135774,8 +136347,10 @@ const statement_loop_counted$216_initializer = (value: statement_loop_counted$Sl
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.counted.initializer', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ForStatement.initializer');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -135869,8 +136444,10 @@ const statement_loop_counted$216_label = (value: statement_loop_counted$216_labe
 		return unseated('statement.loop.counted.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'LabeledStatement.label');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.loop.counted.label', value);
 	}
@@ -136807,8 +137384,10 @@ const statement_loop_counted$216_statements$item = (value: statement_loop_counte
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.counted.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -137062,8 +137641,10 @@ const statement_loop_do_while$220_label = (value: statement_loop_do_while$220_la
 		return unseated('statement.loop.do_while.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'LabeledStatement.label');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.loop.do_while.label', value);
 	}
@@ -138000,8 +138581,10 @@ const statement_loop_do_while$220_statements$item = (value: statement_loop_do_wh
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.do_while.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -138972,8 +139555,10 @@ const statement_loop_for_each$217_iterable = (value: statement_loop_for_each$Slo
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.for_each.iterable', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ForInStatement.iterable');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -139067,8 +139652,10 @@ const statement_loop_for_each$217_label = (value: statement_loop_for_each$217_la
 		return unseated('statement.loop.for_each.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'LabeledStatement.label');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.loop.for_each.label', value);
 	}
@@ -140005,8 +140592,10 @@ const statement_loop_for_each$217_statements$item = (value: statement_loop_for_e
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.for_each.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -140317,8 +140906,10 @@ const statement_loop_for_each$217_target = (value: statement_loop_for_each$Slots
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -141094,8 +141685,10 @@ const statement_loop_for_each_enumerate$217_iterable = (value: statement_loop_fo
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.for_each.enumerate.iterable', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ForInStatement.iterable');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -141189,8 +141782,10 @@ const statement_loop_for_each_enumerate$217_label = (value: statement_loop_for_e
 		return unseated('statement.loop.for_each.enumerate.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'LabeledStatement.label');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.loop.for_each.enumerate.label', value);
 	}
@@ -142129,8 +142724,10 @@ const statement_loop_for_each_enumerate$217_statements$item = (
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -142441,8 +143038,10 @@ const statement_loop_for_each_enumerate$217_target = (value: statement_loop_for_
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$261(value));
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'LhsExpression.content');
 			return b.lhsExpression(identifier$1(value));
+		}
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$109(value));
@@ -142501,8 +143100,10 @@ const statement_loop_while$219_label = (value: statement_loop_while$219_label$It
 		return unseated('statement.loop.while.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'LabeledStatement.label');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('statement.loop.while.label', value);
 	}
@@ -143439,8 +144040,10 @@ const statement_loop_while$219_statements$item = (value: statement_loop_while$Sl
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.loop.while.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -144411,8 +145014,10 @@ const statement_return$226_expression = (value: statement_return$Slots['expressi
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.return.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ReturnStatement.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -145347,8 +145952,10 @@ const statement_scope$222_body = (value: statement_scope$Slots['body']) => {
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.scope.body', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -146338,8 +146945,10 @@ const statement_throw$227_expression = (value: statement_throw$Slots['expression
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.throw.expression', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ThrowStatement.expression');
 			return identifier$1(value);
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$283(value);
@@ -147343,8 +147952,10 @@ const statement_try$221_finalizer$item = (value: statement_try$Slots['finalizer'
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.try.finalizer', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -148509,8 +149120,10 @@ const statement_try$221_statements$item = (value: statement_try$Slots['statement
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('statement.try.statements', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ExpressionStatement.expression');
 			return b.expressionStatement(identifier$1(value));
+		}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$283(value));
@@ -148847,8 +149460,10 @@ const type_array$379_type = (value: type_array$Slots['type']) => {
 		return unseated('type.array.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ArrayType.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$320(value);
@@ -149042,8 +149657,10 @@ const type_conditional$351_alternative = (value: type_conditional$Slots['alterna
 		return unseated('type.conditional.alternative', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ConditionalType.alternative');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -149323,8 +149940,10 @@ const type_conditional$351_consequence = (value: type_conditional$Slots['consequ
 		return unseated('type.conditional.consequence', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ConditionalType.consequence');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -149604,8 +150223,10 @@ const type_conditional$351_left = (value: type_conditional$Slots['left']) => {
 		return unseated('type.conditional.left', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ConditionalType.left');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -149885,8 +150506,10 @@ const type_conditional$351_right = (value: type_conditional$Slots['right']) => {
 		return unseated('type.conditional.right', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ConditionalType.right');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -150046,8 +150669,10 @@ const type_generic$352_name = (value: type_generic$Slots['name']) => {
 		return unseated('type.generic.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'GenericType.name');
 			return identifier$1(value);
+		}
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -150201,8 +150826,10 @@ const type_generic$352_typeArguments$item = (value: type_generic$Slots['typeArgu
 		return unseated('type.generic.typeArguments', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'Types.items');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -150599,8 +151226,10 @@ const type_index_query$360_type = (value: type_index_query$Slots['type']) => {
 		return unseated('type.index_query.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'IndexTypeQuery.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$320(value);
@@ -150671,8 +151300,10 @@ const type_infer$350_name = (value: type_infer$350_name$Item) => {
 		return unseated('type.infer.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'InferType.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('type.infer.name', value);
 	}
@@ -150822,8 +151453,10 @@ const type_infer$350_type = (value: type_infer$Slots['type']) => {
 		return unseated('type.infer.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'InferType.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -151103,8 +151736,10 @@ const type_intersection$383_left = (value: type_intersection$Slots['left']) => {
 		return unseated('type.intersection.left', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'IntersectionType.left');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -151384,8 +152019,10 @@ const type_intersection$383_right = (value: type_intersection$Slots['right']) =>
 		return unseated('type.intersection.right', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'IntersectionType.right');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -151822,8 +152459,10 @@ const type_lookup$361_indexType = (value: type_lookup$Slots['indexType']) => {
 		return unseated('type.lookup.indexType', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'LookupType.indexType');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -152086,8 +152725,10 @@ const type_lookup$361_type = (value: type_lookup$Slots['type']) => {
 		return unseated('type.lookup.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'LookupType.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$320(value);
@@ -152264,8 +152905,10 @@ const type_nullable$366_type = (value: type_nullable$Slots['type']) => {
 		return unseated('type.nullable.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'FlowMaybeType.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$320(value);
@@ -152697,8 +153340,10 @@ const type_optional$343_type = (value: type_optional$Slots['type']) => {
 		return unseated('type.optional.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'OptionalType.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -152978,8 +153623,10 @@ const type_parenthesized$367_type = (value: type_parenthesized$Slots['type']) =>
 		return unseated('type.parenthesized.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ParenthesizedType.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -153182,8 +153829,10 @@ const type_predicate$353_name = (value: type_predicate$353_name$Item) => {
 		return unseated('type.predicate.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords7, 'TypePredicate.name');
 			return identifier$1(value);
+		}
 		default:
 			return unbuilt('type.predicate.name', value);
 	}
@@ -153333,8 +153982,10 @@ const type_predicate$353_type = (value: type_predicate$Slots['type']) => {
 		return unseated('type.predicate.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TypePredicate.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -153501,8 +154152,10 @@ const type_predicate_asserts$338_value = (value: type_predicate_asserts$Slots['v
 		return unseated('type.predicate.asserts.value', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords5, 'Asserts.value');
 			return identifier$1(value);
+		}
 		case undefined:
 		case 'predicate':
 		case 'type.predicate':
@@ -153553,8 +154206,10 @@ const type_query$359_expression = (value: type_query$Slots['expression']) => {
 		case 'instantiation':
 		case 'expression.instantiation':
 			return expression_instantiation$358(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords5, 'TypeQuery.expression');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$355(value);
@@ -153710,8 +154365,10 @@ const type_readonly$381_type = (value: type_readonly$Slots['type']) => {
 		return unseated('type.readonly.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'ReadonlyType.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -153991,8 +154648,10 @@ const type_rest$344_type = (value: type_rest$Slots['type']) => {
 		return unseated('type.rest.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'RestType.type');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -154333,8 +154992,10 @@ const type_tuple$380_tupleTypeMembers$item = (value: type_tuple$Slots['tupleType
 		case 'member.optional':
 		case 'element.tuple.member.optional':
 			return element_tuple_member_optional$342(value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'TupleTypeMembers.items');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -154619,8 +155280,10 @@ const type_union$382_left = (value: type_union$Slots['left']) => {
 		return unseated('type.union.left', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'UnionType.left');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -154900,8 +155563,10 @@ const type_union$382_right = (value: type_union$Slots['right']) => {
 		return unseated('type.union.right', value);
 	}
 	switch (value.$path) {
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'UnionType.right');
 			return identifier$1(value);
+		}
 		case 'qualified':
 		case 'identifier.qualified':
 			if (

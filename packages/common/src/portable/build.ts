@@ -614,7 +614,9 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		};
 		const element = (value: unknown, slot: PortableSlotRoute, seats: readonly PortableSeat[], depth: number): Placed => {
 			if (isStructure(value)) {
+				const word = seats.find((seat) => seat.refused !== undefined && ownPath(value.$path)?.arms.some((arm) => arm.builder === seat.leaf));
 				const built = build(value, seats);
+				if (word !== undefined && typeof value.$value === 'string' && hasKind(built.value)) admittedAt(value.$value, word);
 				if (built.holder === 'host') return { value: undefined, host: { structure: value, seats } };
 				const containers = within(built.seat ?? seats[0]!).slice(depth);
 				if (built.holder === 'built' && containers.length === 0) throw new Error(`portable build: ${value.$path} builds its holder, which sits in a container this list does not wrap`);

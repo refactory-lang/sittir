@@ -864,7 +864,10 @@ const clause_import_alias$227_name = (value: clause_import_alias$Slots['name']) 
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'UseAsClause.name');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -965,7 +968,10 @@ const clause_import_list$226_useClauses$item = (value: clause_import_list$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'UseClauses.items');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -1034,7 +1040,10 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ScopedUseList.path');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -3903,8 +3912,10 @@ const clause_where_predicate$211_left = (value: clause_where_predicate$Slots['le
 		case 'higher_ranked':
 		case 'clause.bounds.higher_ranked':
 			return unbuilt('clause.where.predicate.left', value);
-		case 'identifier':
+		case 'identifier': {
+			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords1, 'WherePredicate.left');
 			return identifier$1(value);
+		}
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$238(value);
@@ -12031,7 +12042,10 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -12582,7 +12596,10 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -13077,7 +13094,10 @@ const element_macro_token_tree$408_tokens = (value: element_macro_token_tree$408
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -13572,7 +13592,10 @@ const element_macro_token_tree$409_tokens = (value: element_macro_token_tree$409
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -14067,7 +14090,10 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -14562,7 +14588,10 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -15057,7 +15086,10 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -15546,7 +15578,10 @@ const element_macro_token_tree_delimited$411_tokens = (value: element_macro_toke
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -16030,7 +16065,10 @@ const element_macro_token_tree_delimited$412_tokens = (value: element_macro_toke
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -16514,7 +16552,10 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -17000,7 +17041,10 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -17486,7 +17530,10 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -17972,7 +18019,10 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -18462,7 +18512,10 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -18963,7 +19016,10 @@ const element_macro_token_tree_pattern$405_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -19464,7 +19520,10 @@ const element_macro_token_tree_pattern$406_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -19965,7 +20024,10 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -20468,7 +20530,10 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -20971,7 +21036,10 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -21474,7 +21542,10 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords2, 'NonSpecialToken.content');
+				return b.nonSpecialToken(identifier$1(value));
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -92755,7 +92826,10 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords4, 'ScopedIdentifier.name');
+				return identifier$1(value);
+			}
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -92806,7 +92880,10 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262_264$
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ScopedIdentifier.qualifier');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -92892,7 +92969,11 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263$Slot
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string')
+					admittedWord(value.$value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.qualifier');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -92981,7 +93062,11 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$262_264$
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string')
+					admittedWord(value.$value, refusedWords0, 'ScopedTypeIdentifier.qualifier');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -95415,7 +95500,11 @@ const pattern_range$421_start = (value: pattern_range$Slots['start']) => {
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string')
+					admittedWord(value.$value, refusedWords0, 'RangePatternLowerBounded.start');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -95612,7 +95701,10 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RangePatternUpperBounded.end');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -95809,7 +95901,10 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RangePatternBounded.end');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96006,7 +96101,10 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RangePatternBounded.start');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96203,7 +96301,11 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string')
+					admittedWord(value.$value, refusedWords0, 'RangePatternLowerBounded.start');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96400,7 +96502,10 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RangePatternUpperBounded.end');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96597,7 +96702,10 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RangePatternBounded.end');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96794,7 +96902,10 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RangePatternBounded.start');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96991,7 +97102,10 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RangePatternBounded.end');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -97188,7 +97302,10 @@ const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'RangePatternBounded.start');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -113980,7 +114097,10 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			{
+				if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'UseDeclaration.argument');
+				return identifier$1(value);
+			}
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
