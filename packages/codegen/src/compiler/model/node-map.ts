@@ -245,6 +245,7 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFac
 	readonly leading?: boolean;
 	readonly optionalElement?: boolean;
 	readonly minimum?: number;
+	readonly maximum?: number;
 	readonly immediate?: boolean;
 	readonly tokenized?: boolean;
 	readonly copyOf?: string;
@@ -359,6 +360,11 @@ export function isNonEmpty(slot: { values: readonly NodeOrTerminal[]; readonly d
 export function slotMinimum(slot: { values: readonly NodeOrTerminal[]; readonly declaredRequired?: true }): 0 | 1 | 2 {
 	if (!isNonEmpty(slot)) return 0;
 	return slot.values.filter((v) => isRepeatedMultiplicity(v.multiplicity)).every((v) => v.minimum === 2) ? 2 : 1;
+}
+
+export function slotMaximum(slot: { values: readonly NodeOrTerminal[] }): number | undefined {
+	const maxima = slot.values.flatMap((v) => v.maximum ?? []);
+	return maxima.length === 0 || maxima.length < slot.values.length ? undefined : Math.max(...maxima);
 }
 
 export function hasOptionalElements(slot: { values: readonly NodeOrTerminal[] }): boolean {
@@ -704,8 +710,13 @@ export function isMergeDisplay(node: AssembledNode): node is AssembledNode & { r
 	return node.foldedKinds !== undefined && !node.foldedKinds.includes(node);
 }
 
-export function foldedKindOf(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
+function storedFoldKindOf(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
 	return nodeOfRef(ref, ctx)?.foldedKinds?.find((kind) => kind.kindId === ref.storageKindId);
+}
+
+export function foldedKindOf(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
+	const stored = storedFoldKindOf(ref, ctx);
+	return stored?.foldsWhole === true ? stored.foldedCopyOf : stored;
 }
 
 export function sourceKindOfRef(ref: NodeBackedRef): string {
@@ -725,7 +736,7 @@ export function storageKindOfValue(value: NodeBackedRef, ctx?: NodesCtx): string
 export function storageKindOfValue(value: NodeOrTerminal, ctx?: NodesCtx): string | undefined;
 export function storageKindOfValue(value: NodeOrTerminal, ctx?: NodesCtx): string | undefined {
 	if (isNodeRef(value)) {
-		return foldedKindOf(value, ctx)?.kind ?? storageKindOfRef(value.node);
+		return storedFoldKindOf(value, ctx)?.kind ?? storageKindOfRef(value.node);
 	}
 	return value.resolvedKind ?? value.value;
 }
@@ -779,6 +790,7 @@ function structuralSignatureOfValue(value: NodeOrTerminal, ctx: DeriveCtx, stora
 		value.leading ? 'l' : '',
 		value.optionalElement ? 'oe' : '',
 		value.minimum === undefined ? '' : `min${value.minimum}`,
+		value.maximum === undefined ? '' : `max${value.maximum}`,
 		isTerminalValue(value) && value.immediate ? 'i' : '',
 		isTerminalValue(value) && value.tokenized ? 'tok' : ''
 	].join('|');
@@ -830,11 +842,12 @@ export interface ListSlotFactsCtx {
 	readonly separatorKindId?: number;
 	readonly optionalElement?: boolean;
 	readonly minimum?: number;
+	readonly maximum?: number;
 }
 
 export function stampListFactsOnValues(values: NodeOrTerminal[], ctx: ListSlotFactsCtx): NodeOrTerminal[] {
-	const { separator, separatorKindId, optionalElement, minimum } = ctx;
-	if (!separator && optionalElement !== true && minimum === undefined) return values;
+	const { separator, separatorKindId, optionalElement, minimum, maximum } = ctx;
+	if (!separator && optionalElement !== true && minimum === undefined && maximum === undefined) return values;
 	return values.map((v) => {
 		if (!isRepeatedMultiplicity(v.multiplicity)) return v;
 		return {
@@ -842,7 +855,8 @@ export function stampListFactsOnValues(values: NodeOrTerminal[], ctx: ListSlotFa
 			...(separator ? { separator } : {}),
 			...(separator && separatorKindId !== undefined ? { separatorKindId } : {}),
 			...(optionalElement === true ? { optionalElement: true } : {}),
-			...(minimum === undefined ? {} : { minimum })
+			...(minimum === undefined ? {} : { minimum }),
+			...(maximum === undefined ? {} : { maximum })
 		};
 	});
 }
@@ -912,18 +926,18 @@ function literalIsLexemeOfDisplay(display: string, text: string, ctx: DeriveCtx)
 }
 
 function aliasEnvelopeValueOf(
-	ref: { readonly aliasedTo?: string; readonly aliasedToId?: number; readonly kindId?: number },
+	ref: { readonly aliasedTo?: string; readonly aliasedToId?: number; readonly kindId?: number; readonly copyOf?: string },
 	ctx: DeriveCtx,
 	multiplicity: Multiplicity
 ): NodeOrTerminal | undefined {
 	if (ctx.simplifiedRules === undefined) return undefined;
-	const compoundCtx = { simplifiedRules: ctx.simplifiedRules, kindEntries: ctx.kindEntries };
-	const display = aliasEnvelopeOf(ref, compoundCtx);
+	const display = displayRefOf(ref, { simplifiedRules: ctx.simplifiedRules, kindEntries: ctx.kindEntries });
 	if (display === undefined) return undefined;
+	const { name, ...stored } = display;
 	return {
-		node: { kind: 'unresolved-ref', name: display },
-		storageKindId: aliasEnvelopeStorageIdOf(ref, compoundCtx),
-		parseKind: { kind: 'unresolved-ref', name: display },
+		node: { kind: 'unresolved-ref', name },
+		...stored,
+		parseKind: { kind: 'unresolved-ref', name },
 		parseKindId: ref.aliasedToId,
 		multiplicity
 	};
@@ -1142,7 +1156,13 @@ export function dedupeValues(values: NodeOrTerminal[]): NodeOrTerminal[] {
 		if (at === undefined) {
 			seen.set(key, result.length);
 			result.push(v);
-		} else result[at] = withUnitedWordFacts(result[at]!);
+		} else result[at] = withWidestCount(withUnitedWordFacts(result[at]!));
+		function withWidestCount(held: NodeOrTerminal): NodeOrTerminal {
+			const { minimum, maximum, ...rest } = held;
+			const least = minimum === undefined || v.minimum === undefined ? undefined : Math.min(minimum, v.minimum);
+			const most = maximum === undefined || v.maximum === undefined ? undefined : Math.max(maximum, v.maximum);
+			return least === minimum && most === maximum ? held : ({ ...rest, ...(least === undefined ? {} : { minimum: least }), ...(most === undefined ? {} : { maximum: most }) } as NodeOrTerminal);
+		}
 		function withUnitedWordFacts(held: NodeOrTerminal): NodeOrTerminal {
 			if (v.relaxedKeywords === undefined && v.reservedWordsets === undefined) return held;
 			const relaxed = new Set([...(held.relaxedKeywords ?? []), ...(v.relaxedKeywords ?? [])]);
@@ -1450,6 +1470,10 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends 
 	userFacing: boolean = true;
 
 	foldedInto?: AssembledNode;
+
+	foldedCopyOf?: AssembledNode;
+
+	foldsWhole?: boolean;
 
 	foldedKinds?: readonly AssembledNode[];
 
@@ -2051,7 +2075,7 @@ export function isSupertypeCopy(node: AssembledNode | undefined): boolean {
 }
 
 export function isFoldedCopy(node: AssembledNode | undefined): boolean {
-	return node?.splitFrom !== undefined && node.foldedInto?.kind === node.splitFrom;
+	return node?.foldedCopyOf !== undefined;
 }
 
 export function isNamelessCopy(node: AssembledNode | undefined): boolean {
@@ -2842,13 +2866,20 @@ export function isAliasEnvelopeKind(display: string, ctx: CompoundModelTypeCtx):
 		return storage === undefined || !surfaceHiddenOf(storage, ref.name);
 	});
 }
-export function aliasEnvelopeOf(ref: { readonly aliasedTo?: string }, ctx: CompoundModelTypeCtx): string | undefined {
-	const display = ref.aliasedTo;
-	if (display === undefined) return undefined;
-	return isAliasEnvelopeKind(display, ctx) || foldOf(ctx.simplifiedRules[display]) !== undefined ? display : undefined;
+export interface DisplayRef {
+	readonly name: string;
+	readonly storageKindId: number | undefined;
+	readonly copyOf?: string;
 }
-export function aliasEnvelopeStorageIdOf(ref: { readonly aliasedTo?: string; readonly aliasedToId?: number; readonly kindId?: number }, ctx: CompoundModelTypeCtx): number | undefined {
-	return ref.aliasedTo !== undefined && foldOf(ctx.simplifiedRules[ref.aliasedTo]) !== undefined ? ref.kindId : ref.aliasedToId;
+
+export function displayRefOf(
+	ref: { readonly aliasedTo?: string; readonly aliasedToId?: number; readonly kindId?: number; readonly copyOf?: string },
+	ctx: CompoundModelTypeCtx
+): DisplayRef | undefined {
+	const name = ref.aliasedTo;
+	if (name === undefined) return undefined;
+	if (foldOf(ctx.simplifiedRules[name]) !== undefined) return { name, storageKindId: ref.kindId, ...(ref.copyOf === undefined ? {} : { copyOf: ref.copyOf }) };
+	return isAliasEnvelopeKind(name, ctx) ? { name, storageKindId: ref.aliasedToId } : undefined;
 }
 export function branchClassFor(kind: string, simplifiedRule: SimplifiedRule, ctx: ClassifyCompoundCtx): CompoundClass {
 	return COMPOUND_CLASS_BY_MODEL_TYPE[compoundModelTypeFor(kind, simplifiedRule, ctx)];
@@ -3290,6 +3321,8 @@ export class AssembledAlias<T extends StorageNode = StorageNode> extends Surface
 	externalRole: ExternalRole['role'] | undefined = undefined;
 	readonly variantChildKinds: readonly string[] = [];
 	readonly foldedInto: undefined = undefined;
+	readonly foldedCopyOf: undefined = undefined;
+	readonly foldsWhole: undefined = undefined;
 	readonly foldedKinds: undefined = undefined;
 	readonly storageTypeId: number;
 	readonly #table: ReadonlyMap<number, AssembledNode>;

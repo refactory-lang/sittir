@@ -159,8 +159,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly types: Builders['buildTypes'];
 	readonly typeParametersElements: Builders['buildTypeParametersElements'];
 	readonly tupleTypeMembers: Builders['buildTupleTypeMembers'];
-	readonly ambientDeclarationGlobal: Builders['buildAmbientDeclarationGlobal'];
-	readonly ambientDeclarationModule: Builders['buildAmbientDeclarationModule'];
 	readonly forBinding: Builders['buildForBinding'];
 	readonly objectTypeContent: Builders['buildObjectTypeContent'];
 	readonly numberHex: Builders['buildNumberHex'];
@@ -1731,8 +1729,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		types: $at('buildTypes'),
 		typeParametersElements: $at('buildTypeParametersElements'),
 		tupleTypeMembers: $at('buildTupleTypeMembers'),
-		ambientDeclarationGlobal: $at('buildAmbientDeclarationGlobal'),
-		ambientDeclarationModule: $at('buildAmbientDeclarationModule'),
 		forBinding: $at('buildForBinding'),
 		objectTypeContent: $at('buildObjectTypeContent'),
 		numberHex: $at('buildNumberHex'),

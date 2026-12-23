@@ -504,7 +504,7 @@ export interface GeneratedKindEntry {
 	readonly supertype?: boolean;
 	readonly terminal?: boolean;
 	readonly visibleExternal?: boolean;
-	readonly copy?: boolean;
+	readonly copyOf?: readonly string[];
 	readonly lexicalRank?: number;
 	readonly foldedKinds?: readonly string[];
 }
@@ -525,13 +525,17 @@ export function stampVisibleExternals(
 }
 
 export function stampCopies(tables: GeneratedIdTables, grammar: { readonly splitFrom?: Readonly<Record<string, string>> }): GeneratedIdTables {
-	const copies = new Set(Object.keys(grammar.splitFrom ?? {}));
-	if (copies.size === 0) return tables;
+	const splitFrom = new Map(Object.entries(grammar.splitFrom ?? {}));
+	if (splitFrom.size === 0) return tables;
+	const sourcesOf = (kind: string): readonly string[] => {
+		const source = splitFrom.get(kind);
+		return source === undefined ? [] : [source, ...sourcesOf(source)];
+	};
 	const stamped = new Map(toEntries(tables.kindIds));
 	for (const [name, row] of stamped) {
 		if (row.parser === undefined) continue;
-		const named = row.parser.aux ? name.replace(/_repeat\d+$/, '') : name;
-		if (copies.has(named)) stamped.set(name, { ...row, parser: { ...row.parser, copy: true } });
+		const copyOf = sourcesOf(row.parser.aux ? name.replace(/_repeat\d+$/, '') : name);
+		if (copyOf.length > 0) stamped.set(name, { ...row, parser: { ...row.parser, copyOf } });
 	}
 	return { ...tables, kindIds: stamped };
 }
@@ -586,7 +590,7 @@ export function collectGeneratedKindEntries(tables: Omit<GeneratedIdTables, 'par
 			supertype: entry.parser?.supertype || undefined,
 			terminal: entry.parser?.terminal || undefined,
 			visibleExternal: entry.parser?.visibleExternal || undefined,
-			copy: entry.parser?.copy || undefined,
+			copyOf: entry.parser?.copyOf,
 			lexicalRank: entry.parser?.lexicalRank
 		}));
 }

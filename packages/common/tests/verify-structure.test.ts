@@ -91,6 +91,18 @@ describe('verifyStructure', () => {
 		expect(() => verifyStructure(tree([]), loose, membership, new WeakSet())).not.toThrow();
 	});
 
+	it('refuses a list of more items than the narrowing holds, naming the slot and the count', () => {
+		const tree = (...items: readonly unknown[]) => built(ROOT, { _tree: built(TREE, { items: () => items }) });
+		const heldTo = (items: number, required = true): StructureTable => ({ ...table, [TREE]: { kind: 'tree', narrowings: [['a tree whose items is one word', [['items', [WORD], required, [], items]]]] }, [ROOT]: { kind: 'root', folds: [['_tree', 'Root.tree', TREE, ['a tree whose items is one word']]] } });
+		const check = (node: unknown, rows: StructureTable) => verifyStructure(node, rows, membership, new WeakSet());
+		expect(() => check(tree(built(WORD)), heldTo(1))).not.toThrow();
+		expect(() => check(tree(built(WORD), built(WORD)), heldTo(1))).toThrow('Root.tree: holds a tree whose items is one word, which this tree is not: its items holds 2 items, more than 1');
+		expect(() => check(tree(built(WORD), built(WORD)), heldTo(2))).not.toThrow();
+		expect(() => check(tree(built(PAIR)), heldTo(1))).toThrow(`its items holds kind id ${PAIR}`);
+		expect(() => check(tree(), heldTo(1))).toThrow('its items is empty');
+		expect(() => check(tree(), heldTo(1, false))).not.toThrow();
+	});
+
 	it("checks each item of a narrowed read against the fold it is of, where the read holds members of two folds", () => {
 		const root = (...items: readonly unknown[]) => built(ROOT, { _tree: built(TREE, { items }) });
 		const pair = (left: unknown) => built(PAIR, { left });

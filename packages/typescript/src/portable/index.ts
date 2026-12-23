@@ -6261,145 +6261,145 @@ const table: PortableTable = {
 			{
 				path: 'expression.binary.shift.left',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<<', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<<', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.shift.right',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>>', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>>', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.shift.right_unsigned',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>>>', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>>>', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.arithmetic.add',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '+', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '+', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.arithmetic.subtract',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '-', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '-', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.arithmetic.multiply',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '*', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '*', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.arithmetic.divide',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '/', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '/', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.arithmetic.modulo',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '%', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '%', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.arithmetic.exponent',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '**', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '**', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.comparison.loose_equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '==', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '==', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.comparison.loose_not_equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!=', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!=', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.comparison.equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '===', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '===', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.comparison.not_equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!==', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!==', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.comparison.less',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.comparison.greater',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.comparison.less_equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<=', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<=', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.comparison.greater_equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>=', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>=', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.bitwise.and',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '&', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '&', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.bitwise.or',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '|', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '|', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.bitwise.xor',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '^', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '^', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.logical.and',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '&&', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '&&', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.logical.or',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '||', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '||', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.coalesce',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '??', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '??', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{
 				path: 'expression.binary.membership.instanceof',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'instanceof', slots: { '408': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'instanceof', slots: { '406': 1 } } }],
 				refines: ['expression.binary']
 			},
 			{ path: 'expression.binary', within: [], test: [] }
@@ -6525,7 +6525,7 @@ const table: PortableTable = {
 			{
 				path: 'declaration.variable.pattern',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [244, 240], slots: { '403': 0 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [244, 240], slots: { '401': 0 } } }],
 				refines: ['declaration.variable']
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
@@ -7536,7 +7536,6 @@ const table: PortableTable = {
 		[TSKindId.Pipe]: '|',
 		[TSKindId.Amp]: '&',
 		[TSKindId.Comma]: ',',
-		[TSKindId.GlobalKeyword]: 'global',
 		[TSKindId.AmpAmp]: '&&',
 		[TSKindId.PipePipe]: '||',
 		[TSKindId.GtGt]: '>>',
@@ -7553,6 +7552,7 @@ const table: PortableTable = {
 		[TSKindId.GtEq]: '>=',
 		[TSKindId.QmarkQmark]: '??',
 		[TSKindId.InstanceofKeyword]: 'instanceof',
+		[TSKindId.GlobalKeyword]: 'global',
 		[TSKindId.FromKeyword]: 'from',
 		[TSKindId.ExportKeyword]: 'export',
 		[TSKindId.Dquote]: '"',
@@ -8237,8 +8237,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	392: { items: { abstract: { types: [], kinds: [346] }, unique: { types: [124], kinds: [] } } },
 	393: { items: { const: { types: [], kinds: [374] } } },
 	394: { items: { abstract: { types: [], kinds: [346] }, unique: { types: [124], kinds: [] } } },
-	401: { type: { abstract: { types: [], kinds: [346] }, unique: { types: [124], kinds: [] } } },
-	404: {
+	402: {
 		items: {
 			abstract: { types: [], kinds: [377] },
 			async: { types: [], kinds: [469] },
@@ -8252,7 +8251,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			typeOnly: { types: [], kinds: [436] }
 		}
 	},
-	407: {
+	405: {
 		left: {
 			async: { types: [], kinds: [249, 251, 253] },
 			generator: { types: [251], kinds: [] },
@@ -8268,7 +8267,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			privateName: { types: [], kinds: [260] }
 		}
 	},
-	408: {
+	406: {
 		left: {
 			async: { types: [], kinds: [249, 251, 253] },
 			generator: { types: [251], kinds: [] },
@@ -8284,7 +8283,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			privateName: { types: [], kinds: [260] }
 		}
 	},
-	411: {
+	409: {
 		methodDefinition: {
 			async: { types: [], kinds: [466] },
 			computed: { types: [], kinds: [466, 467, 468] },
@@ -8296,7 +8295,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [466, 467, 468] }
 		}
 	},
-	412: {
+	410: {
 		methodSignature: {
 			async: { types: [], kinds: [469] },
 			computed: { types: [], kinds: [469, 470, 471] },
@@ -8308,7 +8307,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [469, 470, 471] }
 		}
 	},
-	413: {
+	411: {
 		member: {
 			abstract: { types: [], kinds: [475] },
 			async: { types: [], kinds: [469] },
@@ -8323,6 +8322,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [469, 470, 471, 475, 476] }
 		}
 	},
+	413: { type: { abstract: { types: [], kinds: [346] }, unique: { types: [124], kinds: [] } } },
 	414: { indexType: { abstract: { types: [], kinds: [346] }, unique: { types: [124], kinds: [] } } },
 	417: {
 		expression: {
@@ -8942,9 +8942,6 @@ declare module '../types.js' {
 	interface TupleTypeMembers {
 		readonly __slotFlags__?: { readonly items: 'abstract' | 'unique' };
 	}
-	interface AmbientDeclarationModule {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
-	}
 	interface ObjectTypeContent {
 		readonly __slotFlags__?: {
 			readonly items:
@@ -9013,6 +9010,9 @@ declare module '../types.js' {
 				| 'readonly'
 				| 'static';
 		};
+	}
+	interface AmbientDeclarationModule {
+		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
 	}
 	interface IndexSignatureColon {
 		readonly __slotFlags__?: { readonly indexType: 'abstract' | 'unique' };
