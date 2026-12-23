@@ -1,6 +1,7 @@
 import type { Rule } from '@sittir/model/rule';
 import type { FieldLike } from '../../types/runtime-shapes.ts';
-import { wireMintKeyword } from '../wire/wire.ts';
+import { wireGetCurrentRuleKind, wireIsApplyingEntries, wireMintKeyword, wireRefuse } from '../wire/wire.ts';
+import { VerbRefusal } from '../verbs/copy.ts';
 import { isStringType } from '../../types/runtime-shapes.ts';
 import { optionalContentOf, withOptionalContent } from '../rule-patterns.ts';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
@@ -35,6 +36,17 @@ function synthesizeKwSymbol(fieldName: string, text: string, body: RuntimeRule):
 	};
 }
 
+function keywordSymbolOrRefusal(fieldName: string, content: unknown): unknown {
+	try {
+		return maybeKeywordSymbol(fieldName, content);
+	} catch (error) {
+		if (!(error instanceof VerbRefusal) || wireIsApplyingEntries()) throw error;
+		const owner = wireGetCurrentRuleKind() ?? '';
+		wireRefuse({ code: error.code, ownerKind: owner, message: `field: '${owner}': ${error.reason}`, details: { kind: owner, ...error.details } });
+		return content;
+	}
+}
+
 type Input = string | RegExp | Rule;
 
 export interface FieldPlaceholder<N extends string = string> {
@@ -65,7 +77,7 @@ export function field(name: string, content?: Input): FieldPlaceholder | FieldLi
 function buildTwoArgFieldResult(native: (n: string, c: Input) => unknown, name: string, content: Input): FieldLike {
 	const initial = native(name, content) as FieldLike & { content?: unknown };
 	const inner = initial.content;
-	const symbolized = maybeKeywordSymbol(name, inner);
+	const symbolized = keywordSymbolOrRefusal(name, inner);
 	const annotations = { fieldSource: 'override' as const };
 	if (symbolized !== inner) {
 		const reconstructed = native(name, symbolized as Input) as FieldLike;

@@ -375,7 +375,7 @@ function optionHeirsOf(effects: readonly Effect[]): Record<string, OptionHeir> {
 	return heirs;
 }
 
-function splitFromOf(effects: readonly Effect[]): Record<string, string> {
+export function splitFromOf(effects: readonly Effect[]): Record<string, string> {
 	const splitFrom: Record<string, string> = {};
 	for (const effect of effects) if (effect.kind === 'copy' && inheritsOptions(effect.origin)) splitFrom[effect.copy] = effect.source;
 	return splitFrom;

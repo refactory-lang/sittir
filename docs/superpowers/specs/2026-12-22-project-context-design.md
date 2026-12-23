@@ -119,6 +119,8 @@ Here `read.$reference` and `stats.$reference` retain their module and declared n
 
 ### Questions a caller can ask
 
+[Phase 1's calls](2026-12-22-project-phase1-calls.md) are worked out by example, with their reasons and refusals, and wait for the user's review.
+
 | Proposed call | Answer |
 | --- | --- |
 | `project.find(name, { in?, namespace? })` | All matching bindings, possibly none. An overload group can be one binding. |

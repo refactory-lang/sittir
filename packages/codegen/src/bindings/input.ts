@@ -11,6 +11,7 @@ import { CHOICE, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-
 import { boundFieldNameOf, leadEffectsOf, type BindingEffect } from '../dsl/verbs/effects.ts';
 import { parsePreferencePath } from '../dsl/primitives/preference-path.ts';
 import { type OptionsConfig, readOptionsBlock } from '../dsl/wire/options-block.ts';
+import { copyBaseOf } from '../dsl/automatic-variants.ts';
 import { bindFacts, bindingsPath, type ModelNode, type SlotModel, VOCABULARY_DIR } from './facts.ts';
 import { type ModelMount } from '@sittir/model/node-model-portable';
 import { readBindings } from './read.ts';
@@ -128,7 +129,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 	const spells = spelledTokens(grammar.rules ?? {}, new Set(grammar.supertypes ?? []));
 	const reserved = new Set(record.reservedWordsets[GLOBAL_WORDSET] ?? []);
 	const out = new Map<string, ModelNode>();
-	const splitFromOf = new Map(nodesOf(record).map((n) => [n.kind, n.splitFrom] as const));
+	const copyBase = copyBaseOf(Object.fromEntries(nodesOf(record).flatMap((n) => (n.splitFrom === undefined ? [] : [[n.kind, n.splitFrom] as const]))));
 	for (const n of nodesOf(record)) {
 		out.set(n.kind, {
 			kind: n.kind,
@@ -156,7 +157,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				...seatShapesOf(s),
 				...(s.chain === undefined ? {} : { chain: s.chain })
 			})),
-			subtypes: 'subtypes' in n ? n.subtypes : (n.foldedKinds?.filter((kind) => kind !== n.kind && splitFromOf.get(kind) !== n.kind) ?? []),
+			subtypes: 'subtypes' in n ? n.subtypes : (n.foldedKinds?.filter((kind) => kind !== n.kind && (copyBase(kind) === kind || !n.foldedKinds!.includes(copyBase(kind)))) ?? []),
 			elementKinds: n.modelType === 'list' ? slotsOf(n).filter((s) => s.multiple).flatMap(slotKindsOf) : [],
 			enumMembers: 'members' in n ? n.members : [],
 			text: textOf(n),

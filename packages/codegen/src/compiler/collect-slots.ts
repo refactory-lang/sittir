@@ -291,7 +291,8 @@ function buildSlot(
 		separator: separatorStr,
 		separatorKindId: isMultiSlot ? extractSeparatorKindId(sep) : undefined,
 		optionalElement: (rule as { optionalElement?: boolean }).optionalElement,
-		minimum: (rule as { minimum?: number }).minimum
+		minimum: rule.minimum,
+		maximum: rule.maximum
 	});
 
 	const memberIds = rule.type === CHOICE ? rule.members.flatMap(ownRuleIds) : [];

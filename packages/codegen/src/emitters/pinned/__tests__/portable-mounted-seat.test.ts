@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+import type { PortableBuildArm, PortableSeat, PortableSlotRoute } from '@sittir/types';
+import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
+import { emitThroughPin } from './support.ts';
+
+const [AMBIENT, FORM, BLOCK, BINDING] = [8, 9, 6, 10];
+
+const plain: PortableSeat = { at: [AMBIENT, 'content'], kinds: [BINDING] };
+const mounted: PortableSeat = { at: [FORM, 'body'], kinds: [BLOCK], within: [{ builder: 'ambient.form', key: 'body', mounted: { call: 'child', key: 'content' } }] };
+const bodyOf = (...seats: readonly PortableSeat[]): PortableSlotRoute => ({ name: 'body', steps: [{ key: 'content' }], multiple: false, list: false, seats });
+const nullary = (kind: number, builder: string) => ({ root: true as const, arms: [{ kind, builder, when: [], slots: [], presets: [], flags: {} }] });
+
+const emitted = (arm: Partial<PortableBuildArm>) =>
+	emitThroughPin('src/portable/build.ts', {
+		grammar: 'python',
+		node: 'PythonNode',
+		map: 'PythonMap',
+		imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+		table: {
+			builders: { ambient: 'direct', 'ambient.form': 'forwarded', binding: 'nullary', block: 'nullary' },
+			paths: {
+				'declaration.ambient': { root: true, arms: [{ kind: AMBIENT, builder: 'ambient', when: [{ absent: [], required: ['body'] }], slots: [], presets: [], flags: {}, ...arm }] },
+				'declaration.variable': nullary(BINDING, 'binding'),
+				'statement.block': nullary(BLOCK, 'block')
+			}
+		},
+		slots: { 'declaration.ambient': { body: { paths: ['declaration.variable', 'statement.block'], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
+		viewed: ['declaration.ambient', 'declaration.variable', 'statement.block'],
+		textPaths: [],
+		textInputs: [],
+		textValues: [],
+		textKinds: [],
+		flags: {},
+		facts: {},
+		holes: [],
+		decided: {},
+		narrowings: {}
+	});
+
+describe.skipIf(!isBootstrapped(bootstrapDir()))("a slot with a seat inside a form its holder mounts, in the generated portable build", () => {
+	it('builds each value through one call: the holder for a plain seat, the mount for the seat inside the form', () => {
+		const { text, diagnostics } = emitted({ slots: [bodyOf(plain, mounted)] });
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain('return b.ambient(declaration_variable$10(value));');
+		expect(text).toContain('return b.ambient.form(statement_block$6(value));');
+		expect(text).toContain('return declaration_ambient$8_body(input.body);');
+	}, 150_000);
+
+	it('leaves the path out where two routes fill the slot, naming the mounted container', () => {
+		const { text, diagnostics } = emitted({ slots: [bodyOf(plain), bodyOf(mounted)], owners: [[0], [1]] });
+		expect(diagnostics.map(({ code, message }) => [code, message])).toContainEqual(['portable-emit-unfit-slot', expect.stringContaining('a mounted container at body')]);
+		expect(text).not.toContain('declaration_ambient$8_body');
+	}, 150_000);
+});

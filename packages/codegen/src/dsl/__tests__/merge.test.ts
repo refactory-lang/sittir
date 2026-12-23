@@ -54,6 +54,25 @@ describe('applyMerges: every reference to a merged kind becomes its display', ()
 		]);
 	});
 
+	it('shows a copy that is shown as a merged kind under the display too, and keeps one shown under another name', () => {
+		const ctx = ctxOf({
+			program: SEQ(ALIAS(SYM('_a_program'), 'a'), ALIAS(SYM('_a_other'), 'other'), ALIAS(SYM('c'), 'a')),
+			_a_program: SEQ(STRING('('), ALIAS(SYM('_a_program'), 'a'), STRING(')')),
+			_a_other: STRING('a'),
+			a: STRING('a'),
+			b: STRING('b'),
+			c: STRING('c')
+		});
+		applyMerges([{ name: 'ab', kinds: ['a', 'b'] }], ctx, { _a_program: 'a', _a_other: 'a' });
+		expect(ctx.rules.program).toEqual(SEQ(ALIAS(SYM('_a_program'), 'ab'), ALIAS(SYM('_a_other'), 'other'), ALIAS(SYM('c'), 'a')));
+		expect(ctx.rules._a_program).toEqual(SEQ(STRING('('), ALIAS(SYM('_a_program'), 'ab'), STRING(')')));
+		expect(ctx.effects).toEqual([
+			{ kind: 'alias', from: '_a_program', to: 'ab', scope: 'program' },
+			{ kind: 'alias', from: '_a_program', to: 'ab' },
+			{ kind: 'merge', name: 'ab', kinds: ['a', 'b'] }
+		]);
+	});
+
 	it('gives a reference under a supertype no scope', () => {
 		const ctx = ctxOf({ program: SYM('any'), any: CHOICE(SYM('a'), SYM('b')), a: STRING('a'), b: STRING('b') }, ['any']);
 		applyMerges([{ name: 'ab', kinds: ['a', 'b'] }], ctx);
