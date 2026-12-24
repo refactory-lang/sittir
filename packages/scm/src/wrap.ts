@@ -261,8 +261,15 @@ function wrapString$with(node: Held, setter: string, args: readonly unknown[]): 
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.StringContent as const, optional: true, make: RAW.buildStringContent },
+								{
+									slot: 'stringContent',
+									kind: TSKindId.StringContent as const,
+									items: 'contents',
+									optional: true,
+									make: RAW.buildStringContent
+								},
 								(v: NonNullable<T.String['_string_content']>) =>
 									wrapString(
 										{ ...$edited(data), _string_content: admitSlot(handle, TSKindId.String, 'stringContent', v) },
@@ -335,8 +342,15 @@ function wrapImmediateString$with(node: Held, setter: string, args: readonly unk
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.StringContent as const, optional: true, make: RAW.buildStringContent },
+								{
+									slot: 'stringContent',
+									kind: TSKindId.StringContent as const,
+									items: 'contents',
+									optional: true,
+									make: RAW.buildStringContent
+								},
 								(v: NonNullable<T.ImmediateString['_string_content']>) =>
 									wrapImmediateString(
 										{
@@ -589,6 +603,7 @@ function wrapGrouping$with(node: Held, setter: string, args: readonly unknown[])
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'groupingGroups', keys: ['groupExpression', 'anchor'], make: RAW.buildGroupingGroup },
 						(...v: NonEmptyArray<NonNullable<T.Grouping['_grouping_group']>[number]>) =>
@@ -897,8 +912,15 @@ function wrapPredicate$with(node: Held, setter: string, args: readonly unknown[]
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Parameters as const, optional: true, make: RAW.buildParameters },
+								{
+									slot: 'parameters',
+									kind: TSKindId.Parameters as const,
+									items: 'elements',
+									optional: true,
+									make: RAW.buildParameters
+								},
 								(v: NonNullable<T.Predicate['_parameters']>) =>
 									wrapPredicate(
 										{ ...$edited(data), _parameters: admitSlot(handle, TSKindId.Predicate, 'parameters', v) },
@@ -1354,6 +1376,7 @@ function wrapNamedNodeGroupChildren$with(node: Held, setter: string, args: reado
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: RAW.buildNamedNodeExpressionArm },
 						(...v: NonEmptyArray<NonNullable<T.NamedNodeGroupChildren['_named_node_expressions']>[number]>) =>
@@ -1431,6 +1454,7 @@ function wrapNamedNodeGroupAnchoredLast$with(node: Held, setter: string, args: r
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: RAW.buildNamedNodeExpressionArm },
 						(...v: NonNullable<T.NamedNodeGroupAnchoredLast['_named_node_expressions']>[number][]) =>

@@ -16,6 +16,7 @@ import {
 	isFixedTextLeaf,
 	isNodeRef,
 	isPatternLeaf,
+	canonicalSeparatedListField,
 	storageKindOfRef,
 	storageNodeOf,
 	type AssembledNode,
@@ -94,6 +95,13 @@ export function listViewTarget(
 	const list = target === null ? undefined : nodeMap.nodes.get(target);
 	const owner = 'soleSlot' in node ? (node as { soleSlot?: AssembledNonterminal }).soleSlot : undefined;
 	return storageNodeOf(list) instanceof AssembledList && owner !== undefined ? { owner, list: list as AssembledList | AssembledAlias<AssembledList> } : undefined;
+}
+
+export function itemsSlotOf(kind: AssembledNode, nodeMap: NodeMap): { readonly holder: AssembledNode; readonly slot: AssembledNonterminal } | undefined {
+	const list = listViewTarget(kind, nodeMap)?.list;
+	if (list !== undefined) return { holder: list, slot: canonicalSeparatedListField(storageNodeOf(list)) };
+	const sole = soleSlotFacts(kind, nodeMap);
+	return sole?.multiple === true ? { holder: kind, slot: sole.slot } : undefined;
 }
 
 export function isListKind(kind: AssembledNode, nodeMap: NodeMap): boolean {

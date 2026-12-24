@@ -8523,6 +8523,10 @@ Derives `SlotTextKinds` from the facts the bare routes read, and picks `arm` by 
 
 Stamps the bare routes of each slot it is given once, at the end of the surface pass. `deriveSurface` gives it every node's slots and the slots of every wrapper chain, because a chain that holds two copies of one kind has a slot of its own, joined from theirs (`heldSlotOf`). Each slot derives its routes on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm. A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.
 
+### `packages/codegen/src/compiler/model/bare-text.ts::itemsSlotOf`
+
+The slot a kind's items stand in, and the kind that has that slot: a list's element slot, the element slot of the list a list owner forwards to (`listViewTarget`), or the one slot of a kind whose sole slot repeats, such as a block's statements. `undefined` for a kind that is not made of items. The name of a list's own items setter, its element config and the kinds its items can be all come from here.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampBareRoutes`
 
 Stamps how a slot derives its bare routes, once. A second stamp throws.
