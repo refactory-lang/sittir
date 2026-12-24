@@ -149,6 +149,7 @@ describe('a statement block forwarded by a finally clause or an ambient global (
 	it('fails on a block followed by options, through the statement-list resolution', async () => {
 		await using ts = await createEngine(typescript);
 		const block = [...ts.parse('function f() {}').$query().$descendants.ofType(ts.kinds.StatementBlock)][0]!;
+		// @ts-expect-error the options come before the statements
 		expect(() => ts.build.finallyClause(block, { terminator: ts.kinds.AutomaticSemicolon })).toThrow();
 	});
 });

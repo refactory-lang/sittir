@@ -85,13 +85,10 @@ export const uncheckedAny = rs.build.block({ trailingExpression: anything });
 // config shape, so its method names and its numeric index declare no key of a config there.
 // @ts-expect-error a numeric key in a tagged config at a slot that refuses words
 rs.build.callExpression({ function: { $type: rs.kinds.Block, 123: 'dropped' }, arguments: [] });
-// @ts-expect-error a numeric key in an untagged config at a slot that refuses words
-rs.build.callExpression({ function: { statements: [], 123: 'dropped' }, arguments: [] });
-// @ts-expect-error a string method name in an untagged config at a slot that refuses words
-rs.build.callExpression({ function: { statements: [], charAt: 1 }, arguments: [] });
 // @ts-expect-error a string method name in a tagged config at a slot that refuses words
 rs.build.callExpression({ function: { $type: rs.kinds.Block, charAt: 1 }, arguments: [] });
 // @ts-expect-error a string property name in a tagged config at a slot that refuses words
 rs.build.callExpression({ function: { $type: rs.kinds.Block, length: 1 }, arguments: [] });
 export const wordSlotKeys = rs.build.callExpression({ function: { $type: rs.kinds.Block, statements: [] }, arguments: [] });
-export const wordSlotUntaggedKeys = rs.build.callExpression({ function: { statements: [] }, arguments: [] });
+// @ts-expect-error a config without its tag, where the slot takes several kinds
+rs.build.callExpression({ function: { statements: [] }, arguments: [] });

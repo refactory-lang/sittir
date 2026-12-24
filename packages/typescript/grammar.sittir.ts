@@ -12,8 +12,10 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 import type { ChoiceRule, GrammarRule, SeqRule, SymbolRule } from '@sittir/model/grammar-json';
+import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import type { PrecedenceEntry } from '../codegen/src/dsl/rule-patterns.ts';
 import {
+	arm,
 	field,
 	alias,
 	refine,
@@ -520,23 +522,18 @@ export default grammar(enrich(base), wire({
 		optional_type: { '"?"/before': preference('tight') },
 
 		_: {
-			'"("/before': preference('tight'),
+			...sharedPunctuation,
+			'decorator:/separator': preference('tight'),
+			'decorator:/(_)/after': preference('newline'),
+			'decorator:/end': preference('newline'),
 			'"`"/before': preference('tight'),
-			'"("/after': preference('tight'),
-			'")"/before': preference('tight'),
 			'"["/before': preference('tight'),
-			'"["/after': preference('tight'),
-			'"]"/before': preference('tight'),
 			'"{"/after': preference('tight'),
 			'"}"/before': preference('tight'),
 			'"${"/after': preference('tight'),
 			'"<"/before': preference('tight'),
 			'"<"/after': preference('tight'),
 			'">"/before': preference('tight'),
-			'"."/before': preference('tight'),
-			'"."/after': preference('tight'),
-			'","/before': preference('tight'),
-			'";"/before': preference('tight'),
 			'"++"/before': preference('tight'),
 			'"++"/after': preference('tight'),
 			'"--"/before': preference('tight'),
@@ -551,8 +548,7 @@ export default grammar(enrich(base), wire({
 			'"=>"/before': preference('space'),
 			'"=>"/after': preference('space'),
 			'operator:/before': preference('space'),
-			'operator:/after': preference('space'),
-			'_/separator/","/before': preference('tight')
+			'operator:/after': preference('space')
 		},
 
 		literal_type_negative_number: { 'operator:/after': preference('tight') },
@@ -930,9 +926,10 @@ export default grammar(enrich(base), wire({
 			{ '1/0': field('types'), '1/1/0/1': field('types') }
 		],
 
-		import_clause: {
-			'2': variant('default_import')
-		},
+		import_clause: [
+			{ '1': arm.default, '2/1/0/1/1': arm.default },
+			{ '2': variant('default_import') }
+		],
 
 		// See docs/typescript-grammar-sittir-glossary.md::export_statement_default unfielded declaration arms
 		export_statement_default: {

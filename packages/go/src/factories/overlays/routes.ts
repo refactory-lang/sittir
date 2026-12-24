@@ -737,7 +737,7 @@ const _fwd = <R>(f: unknown, arg: unknown, options: unknown): R =>
 export const importSpecList$flatten$importSpecListGroup =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> =>
-		config === undefined || _built(config)
+		config === undefined || _built(config) || 'importSpecListGroup' in Object(config)
 			? _fwd<ReturnType<PF>>(parent, config, options)
 			: _fwd<ReturnType<PF>>(parent, _c(child)(config), options);
 
@@ -953,7 +953,7 @@ export const typeDeclarationGroup$importSpecListArm =
 export const typeDeclarationArm$flatten$typeDeclarationGroup =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> =>
-		config === undefined || _built(config)
+		config === undefined || _built(config) || 'typeDeclarationGroup' in Object(config)
 			? _fwd<ReturnType<PF>>(parent, config, options)
 			: _fwd<ReturnType<PF>>(parent, _c(child)(config), options);
 
@@ -975,7 +975,7 @@ export const typeDeclaration$arm =
 export const fieldDeclarationList$flatten$fieldDeclarationListGroup =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> =>
-		config === undefined || _built(config)
+		config === undefined || _built(config) || 'fieldDeclarationListGroup' in Object(config)
 			? _fwd<ReturnType<PF>>(parent, config, options)
 			: _fwd<ReturnType<PF>>(parent, _c(child)(config), options);
 
@@ -997,7 +997,7 @@ export const fieldDeclaration$arm =
 export const interfaceType$flatten$interfaceTypeGroup =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> =>
-		config === undefined || _built(config)
+		config === undefined || _built(config) || 'interfaceTypeGroup' in Object(config)
 			? _fwd<ReturnType<PF>>(parent, config, options)
 			: _fwd<ReturnType<PF>>(parent, _c(child)(config), options);
 
@@ -1334,7 +1334,7 @@ export const callExpression$arm2 =
 export const specialArgumentList$flatten$specialArgumentListGroup =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> =>
-		config === undefined || _built(config)
+		config === undefined || _built(config) || 'specialArgumentListGroup' in Object(config)
 			? _fwd<ReturnType<PF>>(parent, config, options)
 			: _fwd<ReturnType<PF>>(parent, _c(child)(config), options);
 

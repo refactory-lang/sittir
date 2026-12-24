@@ -1,6 +1,6 @@
 import type { AnyRule, Rule } from '@sittir/model/rule';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
-import { withHoistedAnnotation } from '../annotations.ts';
+import { withAnnotations, withHoistedAnnotation } from '../annotations.ts';
 import { collapseSingletonMintOrdinals, visibleGroupSynthName } from '../automatic-groups.ts';
 import { aliasOf, countSymbols, fieldedHeadListOf, listEntryName, refRule, rulesEqual, type RuleListEntry, type SymbolSource } from '../rule-patterns.ts';
 import { isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
@@ -114,7 +114,7 @@ function listSites(rule: unknown, list: string, owner: string, out: GrammarRecor
 function withReceiverForm(rule: unknown, list: string, receiverForm: GrammarRecord): unknown {
 	if (Array.isArray(rule)) return rule.map((r) => withReceiverForm(r, list, receiverForm));
 	if (!isRecord(rule)) return rule;
-	if (rule.type === 'FIELD' && refRule(rule.content) === list) return { ...rule, content: { type: 'CHOICE', members: [rule.content, receiverForm] } };
+	if (rule.type === 'FIELD' && refRule(rule.content) === list) return { ...rule, content: { type: 'CHOICE', members: [withAnnotations(rule.content, { default: true }), receiverForm] } };
 	const out: GrammarRecord = {};
 	for (const [key, value] of Object.entries(rule)) out[key] = key === 'members' || key === 'content' ? withReceiverForm(value, list, receiverForm) : value;
 	return out;

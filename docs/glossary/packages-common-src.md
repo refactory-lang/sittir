@@ -485,7 +485,11 @@ Whether a value is a node of one kind id, a coordinate of that kind included (`i
 
 ### `packages/common/src/utils.ts::isWrapperConfig`
 
-Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. An object that fails it is the child's config, and the child's own admission checks it.
+Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. A list's coercer asks it of a sole argument, with the list's items key. An object that fails it is the child's config, and the child's own admission checks it.
+
+### `packages/common/src/utils.ts::configArguments`
+
+The arguments a config of a list stands for: its items, as one array, after the list's options where the list takes any (`optionKeys`). The items are the value under the list's key, one value alone counting as a list of it and a left-out key as no items. Each option key the config holds joins the options `given` before it, and one that is in both is refused, because neither outranks the other.
 
 ### `packages/common/src/utils.ts::isItemConfig`
 
@@ -601,7 +605,7 @@ The byte offset of the string index `index`, the inverse of `indexAt`, by the sa
 
 ### `packages/common/src/utils.ts::restItems`
 
-The items a list builder, coercer or setter was called with. Its arguments are the items, unless there is exactly one and it is an array, in which case that array is the item list. Given the list's items key, exactly one config object holding that key gives its items (the value itself when it is not an array). A node is never read as the array: nodes, list nodes included, are not arrays in either storage. Every call costs a `length === 1` check; only a single argument also pays `Array.isArray`, plus an object check when there is a key. A setter runs it and the builder it calls runs it again on the items, which are then no longer a lone array unless the list's one item is itself an array, which no list item is.
+The items a list builder, coercer or setter was called with. Its arguments are the items, unless there is exactly one and it is an array, in which case that array is the item list. A node is never read as the array: nodes, list nodes included, are not arrays in either storage. Every call costs a `length === 1` check; only a single argument also pays `Array.isArray`. A setter runs it and the builder it calls runs it again on the items, which are then no longer a lone array unless the list's one item is itself an array, which no list item is.
 
 ### `packages/common/src/engine-scope.ts::renderText`
 
@@ -2085,7 +2089,7 @@ The kind a refusal message names: a name as given, or an id resolved through the
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
-The `$with` setter of a hoisted slot. A whole wrapper (a value of the wrapper kind) replaces what the slot holds through `place`. The content the existing wrapper has (`isSameItem`) puts that wrapper back as it is, with its comments and its text. Any other value sets through the existing wrapper's own slot, so the wrapper's facts stay, and builds the chain only when the holder has none. A slot that holds a list of wrappers is given their contents, and each one it gave goes back in its own wrapper (`inOwnWrappers`). The structure table admits each value first, and a refusal rethrows naming the three things the setter takes: the slot's items, its list node, or a wrapper on its chain.
+The `$with` setter of a hoisted slot. A whole wrapper (a value of the wrapper kind) replaces what the slot holds through `place`. The content the existing wrapper has (`isSameItem`) puts that wrapper back as it is, with its comments and its text. Any other value sets through the existing wrapper's own slot, so the wrapper's facts stay, and builds the chain only when the holder has none. A slot that holds a list of wrappers is given their contents, and each one it gave goes back in its own wrapper (`inOwnWrappers`). `args` are the slot's items: the caller has already spread a lone array given for a slot that holds many. The structure table admits each value first, and a refusal rethrows naming the three things the setter takes: the slot's items, its list node, or a wrapper on its chain.
 
 A wrapper can hold one of its own kind: java's `if ((x))` has parentheses in parentheses, and a block's only statement may be a block. For the few slots where that can be (`nests`, which the generator works out), a node of the wrapper's kind is an item when the existing wrapper gives it, and a whole wrapper otherwise. A node outside the span of the slot's holder is not one of its items, so a body taken from another function is placed without a look at the old one (`couldHold`).
 

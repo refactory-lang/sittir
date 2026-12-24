@@ -22,6 +22,7 @@ import type {
 import {
 	coerceKindEnumStorage,
 	coerceMixedEnumStorage,
+	configArguments,
 	configFieldOr,
 	currentHandle,
 	describeValue,
@@ -909,7 +910,7 @@ function _resolveOne<T>(
 		if (typeof v === 'string' && candidates.length > 0) {
 			_refuseMember(v, members, where);
 			throw new Error(
-				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (defaultArm()) or name it explicitly`
+				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (arm.default) or name it explicitly`
 			);
 		}
 	}
@@ -951,14 +952,15 @@ function _listElements(
 	wrapperKind: string | undefined,
 	resolve: (elements: readonly unknown[]) => readonly unknown[],
 	tagKinds: readonly string[],
-	bagKinds?: readonly string[]
+	bagKinds: readonly string[] = [],
+	itemKey = ''
 ): readonly unknown[] {
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
-		if (bagKinds === undefined || bagKinds.length === 0) return e;
-		if (bagKinds.length > 1)
+		if (bagKinds.length === 0) return e;
+		if (bagKinds.length > 1 && !(itemKey in e))
 			throw new Error(
 				`a bag in this list needs a $type tag naming one of [${bagKinds.join(', ')}]: ${describeValue(e)}`
 			);
@@ -1110,82 +1112,237 @@ const _wrapKindIds: {
 	closure_parameter: TSKindId.ClosureParameter,
 	const_pattern: TSKindId.ConstPattern
 };
-const _wrapElementKinds: {
-	readonly [kind: string]: string;
+const _wrapItemKinds: {
+	readonly [kind: string]: readonly string[] | undefined;
 } = {
-	attribute_item: 'attribute',
-	inner_attribute_item: 'attribute',
-	declaration_list: '_declaration_statement',
-	enum_variant_list: 'enum_variant_list_elements',
-	field_declaration_list: 'field_declaration_list_elements',
-	ordered_field_declaration_list: 'ordered_field_declaration_list_elements',
-	where_clause: 'where_predicates',
-	type_parameters: 'type_parameters_elements',
-	use_list: 'use_clauses',
-	use_wildcard: 'use_wildcard_group',
-	extern_modifier: 'string_literal',
-	visibility_modifier: 'visibility_modifier_pub',
-	lifetime: 'identifier',
-	tuple_type: 'tuple_type_elements',
-	bounded_type: 'bounded_type_elements',
-	use_bounds: 'use_bounds_elements',
-	type_arguments: 'type_arguments_elements',
-	abstract_type: 'abstract_type_elements',
-	dynamic_type: 'dynamic_type_elements',
-	try_expression: '_expression',
-	return_expression: '_expression',
-	yield_expression: '_expression',
-	arguments: 'arguments_elements',
-	parenthesized_expression: '_expression',
-	tuple_expression: 'tuple_expression_elements',
-	field_initializer_list: 'field_initializer_list_elements',
-	base_field_initializer: '_expression',
-	match_block: 'match_block_arms',
-	const_block: 'block',
-	label: 'identifier',
-	continue_expression: 'label',
-	await_expression: '_expression',
-	unsafe_block: 'block',
-	try_block: 'block',
-	tuple_pattern: 'tuple_pattern_elements',
-	slice_pattern: 'patterns',
-	macro_rules: 'macro_rule',
-	enum_variant_list_elements: 'attributed_enum_variant',
-	field_declaration_list_elements: 'attributed_field_declaration',
-	ordered_field_declaration_list_elements: 'attributed_ordered_field',
-	where_predicates: 'where_predicate',
-	type_parameters_elements: 'attributed_type_parameter',
-	parameters_elements: 'attributed_parameter',
-	type_arguments_elements: 'type_argument',
-	arguments_elements: 'argument',
-	patterns: '_pattern',
-	struct_pattern_elements: 'field_pattern',
-	or_pattern_elements: '_pattern_no_top_alt',
-	parenthesized_type: '_type',
-	tuple_type_elements: '_type',
-	slice_type: '_type',
-	reference_expression_raw_const: '_expression',
-	reference_expression_raw_mut: '_expression',
-	reference_expression_mut: '_expression',
-	reference_expression_bare: '_expression',
-	visibility_modifier_pub_scope: 'visibility_modifier_pub_scope_in_path',
-	visibility_modifier_pub: 'visibility_modifier_pub_scope',
-	pointer_type_const: '_type',
-	pointer_type_mut: '_type',
-	range_expression_lower_bounded: '_expression',
-	range_expression_upper_bounded: '_expression',
-	expression_statement_with_semi: '_expression',
-	line_comment_doc_outer: 'doc_comment',
-	line_comment_doc_inner: 'doc_comment',
-	block_comment_doc_outer: '_block_comment_content',
-	block_comment_doc_inner: '_block_comment_content',
-	or_pattern_list: 'or_pattern_elements',
-	or_pattern_prefix: '_pattern_no_top_alt',
-	tuple_pattern_elements: '_pattern',
-	array_expression_list: 'array_expression_list_elements',
-	parameters_elements_receiver_group: 'parameters_elements',
-	closure_parameter: '_pattern',
-	const_pattern: 'block'
+	declaration_list: [
+		'empty_statement',
+		'const_item',
+		'macro_invocation',
+		'macro_definition_paren',
+		'macro_definition_bracket',
+		'macro_definition_brace',
+		'attribute_item',
+		'inner_attribute_item',
+		'mod_item_external',
+		'mod_item_inline',
+		'foreign_mod_item_semi',
+		'foreign_mod_item_body',
+		'struct_item_brace',
+		'struct_item_tuple',
+		'struct_item_unit',
+		'union_item',
+		'enum_item',
+		'type_item',
+		'function_item',
+		'function_signature_item',
+		'impl_item',
+		'trait_item',
+		'associated_type',
+		'let_declaration',
+		'use_declaration',
+		'extern_crate_declaration',
+		'static_item'
+	],
+	trait_bounds: [
+		'unit_type',
+		'identifier',
+		'never_type',
+		'primitive_type',
+		'abstract_type',
+		'reference_type',
+		'pointer_type_const',
+		'pointer_type_mut',
+		'generic_type',
+		'qualified_identifier',
+		'tuple_type',
+		'array_type',
+		'function_type_trait_form',
+		'macro_type',
+		'dynamic_type',
+		'slice_type',
+		'parenthesized_type',
+		'lifetime',
+		'higher_ranked_trait_bound',
+		'removed_trait_bound'
+	],
+	closure_parameters: ['closure_parameter', 'parameter'],
+	or_pattern_elements: [
+		'char_literal_empty',
+		'boolean_literal',
+		'float_literal',
+		'identifier',
+		'remaining_field_pattern',
+		'wildcard_pattern',
+		'string_literal',
+		'raw_string_literal',
+		'char_literal_escaped_simple',
+		'char_literal_escaped_unicode_fixed',
+		'char_literal_escaped_unicode_braced',
+		'char_literal_escaped_hex',
+		'char_literal_plain',
+		'integer_literal_decimal',
+		'integer_literal_hex',
+		'integer_literal_binary',
+		'integer_literal_octal',
+		'negative_literal',
+		'qualified_identifier',
+		'generic_pattern',
+		'tuple_pattern',
+		'tuple_struct_pattern',
+		'struct_pattern',
+		'ref_pattern',
+		'slice_pattern',
+		'captured_pattern',
+		'reference_pattern',
+		'mut_pattern',
+		'const_pattern',
+		'macro_pattern',
+		'parenthesized_pattern',
+		'range_pattern_bounded',
+		'range_pattern_lower_bounded',
+		'range_pattern_upper_bounded'
+	],
+	dynamic_type_elements: [
+		'identifier',
+		'lifetime',
+		'use_bounds',
+		'higher_ranked_trait_bound',
+		'removed_trait_bound',
+		'qualified_identifier',
+		'generic_type',
+		'function_type_trait_form',
+		'parenthesized_trait_bound'
+	],
+	abstract_type_elements: [
+		'identifier',
+		'lifetime',
+		'use_bounds',
+		'higher_ranked_trait_bound',
+		'removed_trait_bound',
+		'qualified_identifier',
+		'generic_type',
+		'function_type_trait_form',
+		'parenthesized_trait_bound'
+	],
+	bounded_type_elements: [
+		'identifier',
+		'lifetime',
+		'use_bounds',
+		'higher_ranked_trait_bound',
+		'removed_trait_bound',
+		'qualified_identifier',
+		'generic_type',
+		'function_type_trait_form',
+		'parenthesized_trait_bound'
+	],
+	delim_token_tree_paren: [
+		'non_special_token',
+		'delim_token_tree_paren',
+		'delim_token_tree_bracket',
+		'delim_token_tree_brace'
+	],
+	delim_token_tree_bracket: [
+		'non_special_token',
+		'delim_token_tree_paren',
+		'delim_token_tree_bracket',
+		'delim_token_tree_brace'
+	],
+	delim_token_tree_brace: [
+		'non_special_token',
+		'delim_token_tree_paren',
+		'delim_token_tree_bracket',
+		'delim_token_tree_brace'
+	],
+	match_block_arms: ['match_arm_with_comma', 'match_arm_block_ending', 'last_match_arm'],
+	trait_interface_declaration_body: [
+		'empty_statement',
+		'const_item',
+		'macro_invocation',
+		'macro_definition_paren',
+		'macro_definition_bracket',
+		'macro_definition_brace',
+		'attribute_item',
+		'inner_attribute_item',
+		'mod_item_external',
+		'mod_item_inline',
+		'foreign_mod_item_semi',
+		'foreign_mod_item_body',
+		'struct_item_brace',
+		'struct_item_tuple',
+		'struct_item_unit',
+		'union_item',
+		'enum_item',
+		'type_item',
+		'method_declaration',
+		'signature_method_declaration',
+		'impl_item',
+		'trait_item',
+		'associated_type',
+		'let_declaration',
+		'use_declaration',
+		'extern_crate_declaration',
+		'static_item'
+	],
+	extension_declaration_body: [
+		'empty_statement',
+		'const_item',
+		'macro_invocation',
+		'macro_definition_paren',
+		'macro_definition_bracket',
+		'macro_definition_brace',
+		'attribute_item',
+		'inner_attribute_item',
+		'mod_item_external',
+		'mod_item_inline',
+		'foreign_mod_item_semi',
+		'foreign_mod_item_body',
+		'struct_item_brace',
+		'struct_item_tuple',
+		'struct_item_unit',
+		'union_item',
+		'enum_item',
+		'type_item',
+		'method_declaration',
+		'function_signature_item',
+		'impl_item',
+		'trait_item',
+		'associated_type',
+		'let_declaration',
+		'use_declaration',
+		'extern_crate_declaration',
+		'static_item'
+	],
+	paren_token_tree_macro: [
+		'paren_token_tree_macro',
+		'bracket_token_tree_macro',
+		'brace_token_tree_macro',
+		'token_repetition',
+		'metavariable',
+		'non_special_token',
+		'token_repetition_pattern',
+		'token_binding_pattern'
+	],
+	bracket_token_tree_macro: [
+		'paren_token_tree_macro',
+		'bracket_token_tree_macro',
+		'brace_token_tree_macro',
+		'token_repetition',
+		'metavariable',
+		'non_special_token',
+		'token_repetition_pattern',
+		'token_binding_pattern'
+	],
+	brace_token_tree_macro: [
+		'paren_token_tree_macro',
+		'bracket_token_tree_macro',
+		'brace_token_tree_macro',
+		'token_repetition',
+		'metavariable',
+		'non_special_token',
+		'token_repetition_pattern',
+		'token_binding_pattern'
+	]
 };
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'expression_statement',
@@ -1262,33 +1419,8 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'closure_parameter',
 	'const_pattern'
 ]);
-const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
-	'enum_variant_list',
-	'field_declaration_list',
-	'ordered_field_declaration_list',
-	'where_clause',
-	'use_list',
-	'use_wildcard',
-	'parameters',
-	'extern_modifier',
-	'use_bounds',
-	'return_expression',
-	'yield_expression',
-	'arguments',
-	'field_initializer_list',
-	'match_block',
-	'continue_expression',
-	'tuple_pattern',
-	'slice_pattern',
-	'block_comment',
-	'use_wildcard_group',
-	'visibility_modifier_pub',
-	'block_comment_doc_outer',
-	'block_comment_doc_inner',
-	'array_expression_list',
-	'parameters_elements_receiver_group'
-]);
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
+	const items = children.length === 1 && isNodeValue(children[0]) ? children : [children];
 	switch (kind) {
 		case 'expression_statement':
 			return F.buildExpressionStatement(children[0] as Parameters<typeof F.buildExpressionStatement>[0]);
@@ -1299,7 +1431,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'inner_attribute_item':
 			return F.buildInnerAttributeItem(children[0] as Parameters<typeof F.buildInnerAttributeItem>[0]);
 		case 'declaration_list':
-			return (coerceToDeclarationList as (...args: unknown[]) => unknown)(...children);
+			return (coerceToDeclarationList as (...args: readonly unknown[]) => unknown)(...items);
 		case 'enum_variant_list':
 			return F.buildEnumVariantList(children[0] as Parameters<typeof F.buildEnumVariantList>[0]);
 		case 'field_declaration_list':
@@ -1311,7 +1443,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'where_clause':
 			return F.buildWhereClause(children[0] as Parameters<typeof F.buildWhereClause>[0]);
 		case 'trait_bounds':
-			return (coerceToTraitBounds as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTraitBounds as (...args: readonly unknown[]) => unknown)(...items);
 		case 'removed_trait_bound':
 			return F.buildRemovedTraitBound(children[0] as Parameters<typeof F.buildRemovedTraitBound>[0]);
 		case 'type_parameters':
@@ -1363,7 +1495,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'const_block':
 			return F.buildConstBlock(children[0] as Parameters<typeof F.buildConstBlock>[0]);
 		case 'closure_parameters':
-			return (coerceToClosureParameters as (...args: unknown[]) => unknown)(...children);
+			return (coerceToClosureParameters as (...args: readonly unknown[]) => unknown)(...items);
 		case 'label':
 			return F.buildLabel(children[0] as Parameters<typeof F.buildLabel>[0]);
 		case 'continue_expression':
@@ -1385,53 +1517,53 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'block_comment':
 			return F.buildBlockComment(children[0] as Parameters<typeof F.buildBlockComment>[0]);
 		case 'macro_rules':
-			return (coerceToMacroRules as (...args: unknown[]) => unknown)(...children);
+			return (coerceToMacroRules as (...args: readonly unknown[]) => unknown)(...items);
 		case 'enum_variant_list_elements':
-			return (coerceToEnumVariantListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToEnumVariantListElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'field_declaration_list_elements':
-			return (coerceToFieldDeclarationListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToFieldDeclarationListElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'ordered_field_declaration_list_elements':
-			return (coerceToOrderedFieldDeclarationListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToOrderedFieldDeclarationListElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'where_predicates':
-			return (coerceToWherePredicates as (...args: unknown[]) => unknown)(...children);
+			return (coerceToWherePredicates as (...args: readonly unknown[]) => unknown)(...items);
 		case 'type_parameters_elements':
-			return (coerceToTypeParametersElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeParametersElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'use_clauses':
-			return (coerceToUseClauses as (...args: unknown[]) => unknown)(...children);
+			return (coerceToUseClauses as (...args: readonly unknown[]) => unknown)(...items);
 		case 'parameters_elements':
-			return (coerceToParametersElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToParametersElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'use_bounds_elements':
-			return (coerceToUseBoundsElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToUseBoundsElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'type_arguments_elements':
-			return (coerceToTypeArgumentsElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTypeArgumentsElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'arguments_elements':
-			return (coerceToArgumentsElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToArgumentsElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'field_initializer_list_elements':
-			return (coerceToFieldInitializerListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToFieldInitializerListElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'patterns':
-			return (coerceToPatterns as (...args: unknown[]) => unknown)(...children);
+			return (coerceToPatterns as (...args: readonly unknown[]) => unknown)(...items);
 		case 'struct_pattern_elements':
-			return (coerceToStructPatternElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToStructPatternElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'use_wildcard_group':
 			return F.buildUseWildcardGroup(children[0] as Parameters<typeof F.buildUseWildcardGroup>[0]);
 		case 'or_pattern_elements':
-			return (coerceToOrPatternElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToOrPatternElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'dynamic_type_elements':
-			return (coerceToDynamicTypeElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToDynamicTypeElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'abstract_type_elements':
-			return (coerceToAbstractTypeElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToAbstractTypeElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'bounded_type_elements':
-			return (coerceToBoundedTypeElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToBoundedTypeElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'parenthesized_type':
 			return F.buildParenthesizedType(children[0] as Parameters<typeof F.buildParenthesizedType>[0]);
 		case 'tuple_type_elements':
-			return (coerceToTupleTypeElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTupleTypeElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'slice_type':
 			return F.buildSliceType(children[0] as Parameters<typeof F.buildSliceType>[0]);
 		case 'array_expression_list_elements':
-			return (coerceToArrayExpressionListElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToArrayExpressionListElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'tuple_expression_elements':
-			return (coerceToTupleExpressionElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTupleExpressionElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'reference_expression_raw_const':
 			return F.buildReferenceExpressionRawConst(
 				children[0] as Parameters<typeof F.buildReferenceExpressionRawConst>[0]
@@ -1479,15 +1611,15 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'block_comment_doc_inner':
 			return F.buildBlockCommentDocInner(children[0] as Parameters<typeof F.buildBlockCommentDocInner>[0]);
 		case 'delim_token_tree_paren':
-			return (coerceToDelimTokenTreeParen as (...args: unknown[]) => unknown)(...children);
+			return (coerceToDelimTokenTreeParen as (...args: readonly unknown[]) => unknown)(...items);
 		case 'delim_token_tree_bracket':
-			return (coerceToDelimTokenTreeBracket as (...args: unknown[]) => unknown)(...children);
+			return (coerceToDelimTokenTreeBracket as (...args: readonly unknown[]) => unknown)(...items);
 		case 'delim_token_tree_brace':
-			return (coerceToDelimTokenTreeBrace as (...args: unknown[]) => unknown)(...children);
+			return (coerceToDelimTokenTreeBrace as (...args: readonly unknown[]) => unknown)(...items);
 		case 'range_pattern_lower_bounded':
 			return F.buildRangePatternLowerBounded(children[0] as Parameters<typeof F.buildRangePatternLowerBounded>[0]);
 		case 'match_block_arms':
-			return (coerceToMatchBlockArms as (...args: unknown[]) => unknown)(...children);
+			return (coerceToMatchBlockArms as (...args: readonly unknown[]) => unknown)(...items);
 		case 'parenthesized_trait_bound':
 			return F.buildParenthesizedTraitBound(children[0] as Parameters<typeof F.buildParenthesizedTraitBound>[0]);
 		case 'parenthesized_pattern':
@@ -1497,23 +1629,23 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'or_pattern_prefix':
 			return F.buildOrPatternPrefix(children[0] as Parameters<typeof F.buildOrPatternPrefix>[0]);
 		case 'tuple_pattern_elements':
-			return (coerceToTuplePatternElements as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTuplePatternElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'array_expression_list':
 			return F.buildArrayExpressionList(children[0] as Parameters<typeof F.buildArrayExpressionList>[0]);
 		case 'trait_interface_declaration_body':
-			return (coerceToTraitInterfaceDeclarationBody as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTraitInterfaceDeclarationBody as (...args: readonly unknown[]) => unknown)(...items);
 		case 'extension_declaration_body':
-			return (coerceToExtensionDeclarationBody as (...args: unknown[]) => unknown)(...children);
+			return (coerceToExtensionDeclarationBody as (...args: readonly unknown[]) => unknown)(...items);
 		case 'parameters_elements_receiver_group':
 			return F.buildParametersElementsReceiverGroup(
 				children[0] as Parameters<typeof F.buildParametersElementsReceiverGroup>[0]
 			);
 		case 'paren_token_tree_macro':
-			return (coerceToParenTokenTreeMacro as (...args: unknown[]) => unknown)(...children);
+			return (coerceToParenTokenTreeMacro as (...args: readonly unknown[]) => unknown)(...items);
 		case 'bracket_token_tree_macro':
-			return (coerceToBracketTokenTreeMacro as (...args: unknown[]) => unknown)(...children);
+			return (coerceToBracketTokenTreeMacro as (...args: readonly unknown[]) => unknown)(...items);
 		case 'brace_token_tree_macro':
-			return (coerceToBraceTokenTreeMacro as (...args: unknown[]) => unknown)(...children);
+			return (coerceToBraceTokenTreeMacro as (...args: readonly unknown[]) => unknown)(...items);
 		case 'closure_parameter':
 			return F.buildClosureParameter(children[0] as Parameters<typeof F.buildClosureParameter>[0]);
 		case 'const_pattern':
@@ -1523,13 +1655,14 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	}
 }
 
+function _filled(v: _LooseFieldInput): _LooseFieldInput {
+	return Array.isArray(v) && v.length === 0 ? undefined : v;
+}
+
 function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
-	const elementKind = _wrapElementKinds[kind];
-	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
-		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
-		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
-	}
-	return _wrapWithChildren(kind, arr) as Admit<T>;
+	return (
+		_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)
+	) as Admit<T>;
 }
 
 function _resolveOneBranch<T>(
@@ -1543,7 +1676,7 @@ function _resolveOneBranch<T>(
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const kn = _fromOfTag(tagged.tag, [kind]);
+		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
 		if (kn !== kind && kind in _wrapKindIds)
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
@@ -2982,13 +3115,13 @@ export function coerceToExpressionStatement(
 }
 
 export function resolveMacroRule_matcher(value: T.MacroRule.LooseConfig['matcher']): Admit<T.MacroRule['_matcher']> {
-	return _resolveOne<T.TokenTreePattern>(value, _K2, _super_token_tree_pattern);
+	return _resolveOne<T.TokenTreePattern>(value, _K2, _super_token_tree_pattern, 'paren_token_tree_macro');
 }
 
 export function resolveMacroRule_transcriber(
 	value: T.MacroRule.LooseConfig['transcriber']
 ): Admit<T.MacroRule['_transcriber']> {
-	return _resolveOne<T.TokenTree>(value, _K2, _super_token_tree_pattern);
+	return _resolveOne<T.TokenTree>(value, _K2, _super_token_tree_pattern, 'paren_token_tree_macro');
 }
 
 export function coerceToMacroRule<const I extends T.MacroRule.Loose>(
@@ -3074,7 +3207,7 @@ export function resolveTokenRepetitionPattern_tokens(
 ): Admit<T.TokenRepetitionPattern['_tokens']> {
 	return _resolveMany<
 		T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-	>(value, _K2, _K4);
+	>(value, _K2, _K4, 'paren_token_tree_macro');
 }
 
 export function resolveTokenRepetitionPattern_separator(
@@ -3123,7 +3256,12 @@ export function coerceToTokenRepetitionPatternText(
 export function resolveTokenRepetition_tokens(
 	value: T.TokenRepetition.LooseConfig['tokens']
 ): Admit<T.TokenRepetition['_tokens']> {
-	return _resolveMany<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(value, _K2, _K5);
+	return _resolveMany<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(
+		value,
+		_K2,
+		_K5,
+		'paren_token_tree_macro'
+	);
 }
 
 export function resolveTokenRepetition_separator(
@@ -3852,7 +3990,11 @@ export function coerceToDeclarationList(
 	currentHandle()?.admit?.(TSKindId.DeclarationList, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.DeclarationList))
 		return input[0] as unknown as ReturnType<typeof F.buildDeclarationList>;
-	const _elems = restItems(input, 'declarations');
+	if (input.length === 1 && isWrapperConfig(input[0], 'declarations', TSKindId.DeclarationList))
+		return (coerceToDeclarationList as (...args: readonly unknown[]) => ReturnType<typeof F.buildDeclarationList>)(
+			...configArguments(input[0], 'declarations')
+		);
+	const _elems = restItems(input);
 	return F.buildDeclarationList(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.DeclarationStatement>(_v, _K0, _K10)),
@@ -4933,7 +5075,11 @@ export function coerceToTraitBounds(...input: T.TraitBounds.LooseArgs): ReturnTy
 	currentHandle()?.admit?.(TSKindId.TraitBounds, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TraitBounds))
 		return input[0] as unknown as ReturnType<typeof F.buildTraitBounds>;
-	const _elems = restItems(input, 'bounds');
+	if (input.length === 1 && isWrapperConfig(input[0], 'bounds', TSKindId.TraitBounds))
+		return (coerceToTraitBounds as (...args: readonly unknown[]) => ReturnType<typeof F.buildTraitBounds>)(
+			...configArguments(input[0], 'bounds')
+		);
+	const _elems = restItems(input);
 	return F.buildTraitBounds(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
@@ -5304,7 +5450,7 @@ export function resolveUseDeclaration_argument(
 						| T.UseList
 						| T.ScopedUseList
 						| T.UseWildcard
-					>(value, _K8, _K26, undefined, _S4, 'UseDeclaration.argument')
+					>(value, _K8, _K26, 'use_list', _S4, 'UseDeclaration.argument')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -5477,7 +5623,12 @@ export function coerceToUseWildcard(input?: T.UseWildcard.Loose): ReturnType<typ
 export function resolveParameters_elements(
 	value: T.Parameters.LooseConfig['elements']
 ): Admit<T.Parameters['_elements']> {
-	return _resolveOne<T.ParametersElements | T.ParametersElementsReceiver>(value, _K2, _K27, 'parameters_elements');
+	return _resolveOne<T.ParametersElements | T.ParametersElementsReceiver>(
+		_filled(value),
+		_K2,
+		_K27,
+		'parameters_elements'
+	);
 }
 
 export function coerceToParameters(): T.EmptyParameters;
@@ -5495,7 +5646,7 @@ export function coerceToParameters(input?: T.Parameters.Loose): ReturnType<typeo
 		currentHandle()?.admit?.(TSKindId.Parameters, [input], undefined, true);
 	return F.buildParameters(
 		_resolveOne<T.ParametersElements | T.ParametersElementsReceiver>(
-			configFieldOr(input, 'elements', () => input, TSKindId.Parameters),
+			_filled(configFieldOr(input, 'elements', () => input, TSKindId.Parameters)),
 			_K2,
 			_K27,
 			'parameters_elements'
@@ -6210,7 +6361,7 @@ export function resolveMacroInvocation_callee(
 export function resolveMacroInvocation_arguments(
 	value: T.MacroInvocation.LooseConfig['arguments']
 ): Admit<T.MacroInvocation['_arguments']> {
-	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree);
+	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree, 'delim_token_tree_paren');
 }
 
 export function coerceToMacroInvocation<const I extends T.MacroInvocation.Loose>(
@@ -6992,7 +7143,7 @@ export function resolveFieldInitializer_name(
 		value,
 		_K19,
 		_super_integer_literal,
-		undefined,
+		'integer_literal_decimal',
 		_S2,
 		'FieldInitializer.name'
 	);
@@ -7548,7 +7699,11 @@ export function coerceToClosureParameters(
 	currentHandle()?.admit?.(TSKindId.ClosureParameters, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ClosureParameters))
 		return input[0] as unknown as ReturnType<typeof F.buildClosureParameters>;
-	const _elems = restItems(input, 'parameters');
+	if (input.length === 1 && isWrapperConfig(input[0], 'parameters', TSKindId.ClosureParameters))
+		return (coerceToClosureParameters as (...args: readonly unknown[]) => ReturnType<typeof F.buildClosureParameters>)(
+			...configArguments(input[0], 'parameters')
+		);
+	const _elems = restItems(input);
 	return F.buildClosureParameters(
 		...(_resolveMany<T.ClosureParameter | T.Parameter>(_elems, _K2, _K40) as unknown as Parameters<
 			typeof F.buildClosureParameters
@@ -7743,7 +7898,7 @@ export function resolveFieldExpression_property(
 		value,
 		_K19,
 		_super_integer_literal,
-		undefined,
+		'integer_literal_decimal',
 		_S2,
 		'FieldExpression.property'
 	);
@@ -8242,7 +8397,7 @@ export function coerceToReferencePattern(input: T.ReferencePattern.Loose): Retur
 export function resolveNegativeLiteral_value(
 	value: T.NegativeLiteral.LooseConfig['value']
 ): Admit<T.NegativeLiteral['_value']> {
-	return _resolveOne<T.IntegerLiteral | T.FloatLiteral>(value, _K42, _super_integer_literal);
+	return _resolveOne<T.IntegerLiteral | T.FloatLiteral>(value, _K42, _super_integer_literal, 'integer_literal_decimal');
 }
 
 export function coerceToNegativeLiteral<const I extends T.NegativeLiteral.Loose>(
@@ -8258,7 +8413,8 @@ export function coerceToNegativeLiteral(input: T.NegativeLiteral.Loose): ReturnT
 		_resolveOne<T.IntegerLiteral | T.FloatLiteral>(
 			configFieldOr(input, 'value', () => input, TSKindId.NegativeLiteral),
 			_K42,
-			_super_integer_literal
+			_super_integer_literal,
+			'integer_literal_decimal'
 		)
 	);
 }
@@ -8272,7 +8428,12 @@ export function resolveStringLiteral_stringOpen(
 export function resolveStringLiteral_elements(
 	value: T.StringLiteral.LooseConfig['elements']
 ): Admit<T.StringLiteral['_elements']> {
-	return _resolveMany<T.EscapeSequence | T.StringContent>(value, _K43, _super_escape_sequence);
+	return _resolveMany<T.EscapeSequence | T.StringContent>(
+		value,
+		_K43,
+		_super_escape_sequence,
+		'escape_sequence_simple'
+	);
 }
 
 export function coerceToStringLiteral<const I extends T.StringLiteral.Loose>(
@@ -8523,6 +8684,10 @@ export function coerceToMacroRules(...input: T.MacroRules.LooseArgs): ReturnType
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.MacroRules))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildMacroRules>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.MacroRules, ['delimiter']))
+		return (coerceToMacroRules as (...args: readonly unknown[]) => ReturnType<typeof F.buildMacroRules>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildMacroRules as (...args: unknown[]) => ReturnType<typeof F.buildMacroRules>)(
 		options,
@@ -8552,6 +8717,12 @@ export function coerceToEnumVariantListElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.EnumVariantListElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildEnumVariantListElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.EnumVariantListElements, ['delimiter']))
+		return (
+			coerceToEnumVariantListElements as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildEnumVariantListElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildEnumVariantListElements as (...args: unknown[]) => ReturnType<typeof F.buildEnumVariantListElements>)(
 		options,
@@ -8560,7 +8731,8 @@ export function coerceToEnumVariantListElements(
 			'attributed_enum_variant',
 			(els) => _resolveManyBranch<T.AttributedEnumVariant | T.EnumVariant>(els, 'enum_variant'),
 			['attributed_enum_variant', 'enum_variant'],
-			['attributed_enum_variant', 'enum_variant']
+			['attributed_enum_variant', 'enum_variant'],
+			'enumVariant'
 		) as unknown as NonEmptyArray<Admit<T.AttributedEnumVariant | T.EnumVariant>>)
 	);
 }
@@ -8585,6 +8757,12 @@ export function coerceToFieldDeclarationListElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.FieldDeclarationListElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildFieldDeclarationListElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.FieldDeclarationListElements, ['delimiter']))
+		return (
+			coerceToFieldDeclarationListElements as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildFieldDeclarationListElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (
 		F.buildFieldDeclarationListElements as (
@@ -8597,7 +8775,8 @@ export function coerceToFieldDeclarationListElements(
 			'attributed_field_declaration',
 			(els) => _resolveManyBranch<T.AttributedFieldDeclaration | T.FieldDeclaration>(els, 'field_declaration'),
 			['attributed_field_declaration', 'field_declaration'],
-			['attributed_field_declaration', 'field_declaration']
+			['attributed_field_declaration', 'field_declaration'],
+			'fieldDeclaration'
 		) as unknown as NonEmptyArray<Admit<T.AttributedFieldDeclaration | T.FieldDeclaration>>)
 	);
 }
@@ -8627,6 +8806,15 @@ export function coerceToOrderedFieldDeclarationListElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.OrderedFieldDeclarationListElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildOrderedFieldDeclarationListElements>;
+	if (
+		_rest.length === 1 &&
+		isWrapperConfig(_rest[0], 'items', TSKindId.OrderedFieldDeclarationListElements, ['delimiter'])
+	)
+		return (
+			coerceToOrderedFieldDeclarationListElements as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildOrderedFieldDeclarationListElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (
 		F.buildOrderedFieldDeclarationListElements as (
@@ -8691,7 +8879,8 @@ export function coerceToOrderedFieldDeclarationListElements(
 				'bounded_type',
 				'slice_type',
 				'parenthesized_type'
-			]
+			],
+			'type'
 		) as unknown as NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>)
 	);
 }
@@ -8716,13 +8905,19 @@ export function coerceToWherePredicates(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.WherePredicates))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildWherePredicates>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.WherePredicates, ['delimiter']))
+		return (coerceToWherePredicates as (...args: readonly unknown[]) => ReturnType<typeof F.buildWherePredicates>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildWherePredicates as (...args: unknown[]) => ReturnType<typeof F.buildWherePredicates>)(
 		options,
-		...(_listElements(_elems, undefined, (els) => _resolveMany<T.WherePredicate>(els, _K2, _super_where_predicate), [
-			'where_predicate_lifetime',
-			'where_predicate_type_bound'
-		]) as unknown as NonEmptyArray<Admit<T.WherePredicate>>)
+		...(_listElements(
+			_elems,
+			undefined,
+			(els) => _resolveMany<T.WherePredicate>(els, _K2, _super_where_predicate, 'where_predicate_type_bound'),
+			['where_predicate_lifetime', 'where_predicate_type_bound']
+		) as unknown as NonEmptyArray<Admit<T.WherePredicate>>)
 	);
 }
 
@@ -8746,6 +8941,12 @@ export function coerceToTypeParametersElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TypeParametersElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypeParametersElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.TypeParametersElements, ['delimiter']))
+		return (
+			coerceToTypeParametersElements as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildTypeParametersElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildTypeParametersElements as (...args: unknown[]) => ReturnType<typeof F.buildTypeParametersElements>)(
 		options,
@@ -8759,7 +8960,8 @@ export function coerceToTypeParametersElements(
 					_K48
 				),
 			['attributed_type_parameter', 'type_parameter', 'lifetime_parameter', 'const_parameter'],
-			['attributed_type_parameter', 'type_parameter', 'lifetime_parameter', 'const_parameter']
+			['attributed_type_parameter', 'type_parameter', 'lifetime_parameter', 'const_parameter'],
+			'content'
 		) as unknown as NonEmptyArray<
 			Admit<T.AttributedTypeParameter | T.TypeParameter | T.LifetimeParameter | T.ConstParameter>
 		>)
@@ -8784,6 +8986,10 @@ export function coerceToUseClauses(...input: T.UseClauses.LooseArgs): ReturnType
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.UseClauses))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildUseClauses>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.UseClauses, ['delimiter']))
+		return (coerceToUseClauses as (...args: readonly unknown[]) => ReturnType<typeof F.buildUseClauses>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildUseClauses as (...args: unknown[]) => ReturnType<typeof F.buildUseClauses>)(
 		options,
@@ -8867,6 +9073,10 @@ export function coerceToParametersElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ParametersElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildParametersElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.ParametersElements, ['delimiter']))
+		return (
+			coerceToParametersElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildParametersElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildParametersElements as (...args: unknown[]) => ReturnType<typeof F.buildParametersElements>)(
 		options,
@@ -8936,7 +9146,8 @@ export function coerceToParametersElements(
 				'bounded_type',
 				'slice_type',
 				'parenthesized_type'
-			]
+			],
+			'content'
 		) as unknown as NonEmptyArray<
 			Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 		>)
@@ -8963,6 +9174,10 @@ export function coerceToUseBoundsElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.UseBoundsElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildUseBoundsElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.UseBoundsElements, ['delimiter']))
+		return (coerceToUseBoundsElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildUseBoundsElements>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildUseBoundsElements as (...args: unknown[]) => ReturnType<typeof F.buildUseBoundsElements>)(
 		options,
@@ -8995,6 +9210,10 @@ export function coerceToTypeArgumentsElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TypeArgumentsElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypeArgumentsElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.TypeArgumentsElements, ['delimiter']))
+		return (
+			coerceToTypeArgumentsElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypeArgumentsElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildTypeArgumentsElements as (...args: unknown[]) => ReturnType<typeof F.buildTypeArgumentsElements>)(
 		options,
@@ -9086,7 +9305,8 @@ export function coerceToTypeArgumentsElements(
 				'integer_literal_binary',
 				'integer_literal_octal',
 				'block'
-			]
+			],
+			'content'
 		) as unknown as NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>)
 	);
 }
@@ -9111,6 +9331,10 @@ export function coerceToArgumentsElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ArgumentsElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildArgumentsElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.ArgumentsElements, ['delimiter']))
+		return (coerceToArgumentsElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildArgumentsElements>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildArgumentsElements as (...args: unknown[]) => ReturnType<typeof F.buildArgumentsElements>)(
 		options,
@@ -9251,7 +9475,8 @@ export function coerceToArgumentsElements(
 				'range_expression_lower_bounded',
 				'range_expression_upper_bounded',
 				'range_expression_unbounded'
-			]
+			],
+			'expression'
 		) as unknown as NonEmptyArray<Admit<T.Argument | T.Expression>>)
 	);
 }
@@ -9276,6 +9501,12 @@ export function coerceToFieldInitializerListElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.FieldInitializerListElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildFieldInitializerListElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.FieldInitializerListElements, ['delimiter']))
+		return (
+			coerceToFieldInitializerListElements as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildFieldInitializerListElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (
 		F.buildFieldInitializerListElements as (
@@ -9310,6 +9541,10 @@ export function coerceToPatterns(...input: T.Patterns.LooseArgs): ReturnType<typ
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Patterns))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildPatterns>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.Patterns, ['delimiter']))
+		return (coerceToPatterns as (...args: readonly unknown[]) => ReturnType<typeof F.buildPatterns>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildPatterns as (...args: unknown[]) => ReturnType<typeof F.buildPatterns>)(
 		options,
@@ -9385,6 +9620,10 @@ export function coerceToStructPatternElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.StructPatternElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildStructPatternElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.StructPatternElements, ['delimiter']))
+		return (
+			coerceToStructPatternElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildStructPatternElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildStructPatternElements as (...args: unknown[]) => ReturnType<typeof F.buildStructPatternElements>)(
 		options,
@@ -9476,7 +9715,11 @@ export function coerceToOrPatternElements(
 	currentHandle()?.admit?.(TSKindId.OrPatternElements, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.OrPatternElements))
 		return input[0] as unknown as ReturnType<typeof F.buildOrPatternElements>;
-	const _elems = restItems(input, 'items');
+	if (input.length === 1 && isWrapperConfig(input[0], 'items', TSKindId.OrPatternElements))
+		return (coerceToOrPatternElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildOrPatternElements>)(
+			...configArguments(input[0], 'items')
+		);
+	const _elems = restItems(input);
 	return F.buildOrPatternElements(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
@@ -9497,7 +9740,11 @@ export function coerceToDynamicTypeElements(
 	currentHandle()?.admit?.(TSKindId.DynamicTypeElements, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.DynamicTypeElements))
 		return input[0] as unknown as ReturnType<typeof F.buildDynamicTypeElements>;
-	const _elems = restItems(input, 'items');
+	if (input.length === 1 && isWrapperConfig(input[0], 'items', TSKindId.DynamicTypeElements))
+		return (
+			coerceToDynamicTypeElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildDynamicTypeElements>
+		)(...configArguments(input[0], 'items'));
+	const _elems = restItems(input);
 	return F.buildDynamicTypeElements(
 		...(_resolveMany<
 			| T.Lifetime
@@ -9509,7 +9756,7 @@ export function coerceToDynamicTypeElements(
 			| T.GenericType
 			| T.FunctionTypeTraitForm
 			| T.ParenthesizedTraitBound
-		>(_elems, _K19, _K55, 'use_bounds', _S2, 'DynamicTypeElements.items') as unknown as Parameters<
+		>(_elems, _K19, _K55, undefined, _S2, 'DynamicTypeElements.items') as unknown as Parameters<
 			typeof F.buildDynamicTypeElements
 		>)
 	);
@@ -9525,7 +9772,11 @@ export function coerceToAbstractTypeElements(
 	currentHandle()?.admit?.(TSKindId.AbstractTypeElements, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.AbstractTypeElements))
 		return input[0] as unknown as ReturnType<typeof F.buildAbstractTypeElements>;
-	const _elems = restItems(input, 'items');
+	if (input.length === 1 && isWrapperConfig(input[0], 'items', TSKindId.AbstractTypeElements))
+		return (
+			coerceToAbstractTypeElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildAbstractTypeElements>
+		)(...configArguments(input[0], 'items'));
+	const _elems = restItems(input);
 	return F.buildAbstractTypeElements(
 		...(_resolveMany<
 			| T.Lifetime
@@ -9537,7 +9788,7 @@ export function coerceToAbstractTypeElements(
 			| T.GenericType
 			| T.FunctionTypeTraitForm
 			| T.ParenthesizedTraitBound
-		>(_elems, _K19, _K55, 'use_bounds', _S2, 'AbstractTypeElements.items') as unknown as Parameters<
+		>(_elems, _K19, _K55, undefined, _S2, 'AbstractTypeElements.items') as unknown as Parameters<
 			typeof F.buildAbstractTypeElements
 		>)
 	);
@@ -9553,7 +9804,11 @@ export function coerceToBoundedTypeElements(
 	currentHandle()?.admit?.(TSKindId.BoundedTypeElements, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.BoundedTypeElements))
 		return input[0] as unknown as ReturnType<typeof F.buildBoundedTypeElements>;
-	const _elems = restItems(input, 'items');
+	if (input.length === 1 && isWrapperConfig(input[0], 'items', TSKindId.BoundedTypeElements))
+		return (
+			coerceToBoundedTypeElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildBoundedTypeElements>
+		)(...configArguments(input[0], 'items'));
+	const _elems = restItems(input);
 	return F.buildBoundedTypeElements(
 		...(_resolveMany<
 			| T.Lifetime
@@ -9565,7 +9820,7 @@ export function coerceToBoundedTypeElements(
 			| T.GenericType
 			| T.FunctionTypeTraitForm
 			| T.ParenthesizedTraitBound
-		>(_elems, _K19, _K55, 'use_bounds', _S2, 'BoundedTypeElements.items') as unknown as Parameters<
+		>(_elems, _K19, _K55, undefined, _S2, 'BoundedTypeElements.items') as unknown as Parameters<
 			typeof F.buildBoundedTypeElements
 		>)
 	);
@@ -9637,6 +9892,10 @@ export function coerceToTupleTypeElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TupleTypeElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTupleTypeElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.TupleTypeElements, ['delimiter']))
+		return (coerceToTupleTypeElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildTupleTypeElements>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildTupleTypeElements as (...args: unknown[]) => ReturnType<typeof F.buildTupleTypeElements>)(
 		options,
@@ -9774,6 +10033,12 @@ export function coerceToArrayExpressionListElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ArrayExpressionListElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildArrayExpressionListElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.ArrayExpressionListElements, ['delimiter']))
+		return (
+			coerceToArrayExpressionListElements as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildArrayExpressionListElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (
 		F.buildArrayExpressionListElements as (...args: unknown[]) => ReturnType<typeof F.buildArrayExpressionListElements>
@@ -9884,6 +10149,12 @@ export function coerceToTupleExpressionElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TupleExpressionElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTupleExpressionElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.TupleExpressionElements, ['delimiter']))
+		return (
+			coerceToTupleExpressionElements as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildTupleExpressionElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildTupleExpressionElements as (...args: unknown[]) => ReturnType<typeof F.buildTupleExpressionElements>)(
 		options,
@@ -10444,7 +10715,7 @@ export function resolveAttributeInput_value(
 export function resolveAttributeInput_arguments(
 	value: T.AttributeInput.LooseConfig['arguments']
 ): Admit<T.AttributeInput['_arguments']> {
-	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree);
+	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree, 'delim_token_tree_paren');
 }
 
 export function coerceToAttributeInput<const I extends T.AttributeInput.Loose | undefined>(
@@ -11904,11 +12175,15 @@ export function coerceToDelimTokenTreeParen(
 	...input: T.DelimTokenTreeParen.LooseArgs
 ): ReturnType<typeof F.buildDelimTokenTreeParen> {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeParen, input);
-	const _elems = restItems(input, 'tokens');
+	if (input.length === 1 && isWrapperConfig(input[0], 'tokens', TSKindId.DelimTokenTreeParen))
+		return (
+			coerceToDelimTokenTreeParen as (...args: readonly unknown[]) => ReturnType<typeof F.buildDelimTokenTreeParen>
+		)(...configArguments(input[0], 'tokens'));
+	const _elems = restItems(input);
 	return F.buildDelimTokenTreeParen(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K61)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K61, 'delim_token_tree_paren')
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeParen>)
@@ -11925,11 +12200,15 @@ export function coerceToDelimTokenTreeBracket(
 	...input: T.DelimTokenTreeBracket.LooseArgs
 ): ReturnType<typeof F.buildDelimTokenTreeBracket> {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBracket, input);
-	const _elems = restItems(input, 'tokens');
+	if (input.length === 1 && isWrapperConfig(input[0], 'tokens', TSKindId.DelimTokenTreeBracket))
+		return (
+			coerceToDelimTokenTreeBracket as (...args: readonly unknown[]) => ReturnType<typeof F.buildDelimTokenTreeBracket>
+		)(...configArguments(input[0], 'tokens'));
+	const _elems = restItems(input);
 	return F.buildDelimTokenTreeBracket(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K61)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K61, 'delim_token_tree_paren')
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeBracket>)
@@ -11946,11 +12225,15 @@ export function coerceToDelimTokenTreeBrace(
 	...input: T.DelimTokenTreeBrace.LooseArgs
 ): ReturnType<typeof F.buildDelimTokenTreeBrace> {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBrace, input);
-	const _elems = restItems(input, 'tokens');
+	if (input.length === 1 && isWrapperConfig(input[0], 'tokens', TSKindId.DelimTokenTreeBrace))
+		return (
+			coerceToDelimTokenTreeBrace as (...args: readonly unknown[]) => ReturnType<typeof F.buildDelimTokenTreeBrace>
+		)(...configArguments(input[0], 'tokens'));
+	const _elems = restItems(input);
 	return F.buildDelimTokenTreeBrace(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K61)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K61, 'delim_token_tree_paren')
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeBrace>)
@@ -12756,7 +13039,11 @@ export function coerceToMatchBlockArms(...input: T.MatchBlockArms.LooseArgs): Re
 	currentHandle()?.admit?.(TSKindId.MatchBlockArms, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.MatchBlockArms))
 		return input[0] as unknown as ReturnType<typeof F.buildMatchBlockArms>;
-	const _elems = restItems(input, 'arms');
+	if (input.length === 1 && isWrapperConfig(input[0], 'arms', TSKindId.MatchBlockArms))
+		return (coerceToMatchBlockArms as (...args: readonly unknown[]) => ReturnType<typeof F.buildMatchBlockArms>)(
+			...configArguments(input[0], 'arms')
+		);
+	const _elems = restItems(input);
 	return F.buildMatchBlockArms(
 		...(_resolveMany<T.MatchArm | T.LastMatchArm>(_elems, _K2, _K64) as unknown as Parameters<
 			typeof F.buildMatchBlockArms
@@ -12969,6 +13256,10 @@ export function coerceToTuplePatternElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TuplePatternElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTuplePatternElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.TuplePatternElements, ['delimiter']))
+		return (
+			coerceToTuplePatternElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildTuplePatternElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildTuplePatternElements as (...args: unknown[]) => ReturnType<typeof F.buildTuplePatternElements>)(
 		options,
@@ -13252,7 +13543,13 @@ export function coerceToTraitInterfaceDeclarationBody(
 	currentHandle()?.admit?.(TSKindId.TraitInterfaceDeclarationBody, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TraitInterfaceDeclarationBody))
 		return input[0] as unknown as ReturnType<typeof F.buildTraitInterfaceDeclarationBody>;
-	const _elems = restItems(input, 'declarations');
+	if (input.length === 1 && isWrapperConfig(input[0], 'declarations', TSKindId.TraitInterfaceDeclarationBody))
+		return (
+			coerceToTraitInterfaceDeclarationBody as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildTraitInterfaceDeclarationBody>
+		)(...configArguments(input[0], 'declarations'));
+	const _elems = restItems(input);
 	return F.buildTraitInterfaceDeclarationBody(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
@@ -13279,7 +13576,13 @@ export function coerceToExtensionDeclarationBody(
 	currentHandle()?.admit?.(TSKindId.ExtensionDeclarationBody, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ExtensionDeclarationBody))
 		return input[0] as unknown as ReturnType<typeof F.buildExtensionDeclarationBody>;
-	const _elems = restItems(input, 'declarations');
+	if (input.length === 1 && isWrapperConfig(input[0], 'declarations', TSKindId.ExtensionDeclarationBody))
+		return (
+			coerceToExtensionDeclarationBody as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildExtensionDeclarationBody>
+		)(...configArguments(input[0], 'declarations'));
+	const _elems = restItems(input);
 	return F.buildExtensionDeclarationBody(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
@@ -13458,7 +13761,11 @@ export function coerceToParenTokenTreeMacro(
 	...input: T.ParenTokenTreeMacro.LooseArgs
 ): ReturnType<typeof F.buildParenTokenTreeMacro> {
 	currentHandle()?.admit?.(TSKindId.ParenTokenTreeMacro, input);
-	const _elems = restItems(input, 'tokens');
+	if (input.length === 1 && isWrapperConfig(input[0], 'tokens', TSKindId.ParenTokenTreeMacro))
+		return (
+			coerceToParenTokenTreeMacro as (...args: readonly unknown[]) => ReturnType<typeof F.buildParenTokenTreeMacro>
+		)(...configArguments(input[0], 'tokens'));
+	const _elems = restItems(input);
 	return F.buildParenTokenTreeMacro(
 		...(_resolveMany<
 			| T.TokenTree
@@ -13482,7 +13789,11 @@ export function coerceToBracketTokenTreeMacro(
 	...input: T.BracketTokenTreeMacro.LooseArgs
 ): ReturnType<typeof F.buildBracketTokenTreeMacro> {
 	currentHandle()?.admit?.(TSKindId.BracketTokenTreeMacro, input);
-	const _elems = restItems(input, 'tokens');
+	if (input.length === 1 && isWrapperConfig(input[0], 'tokens', TSKindId.BracketTokenTreeMacro))
+		return (
+			coerceToBracketTokenTreeMacro as (...args: readonly unknown[]) => ReturnType<typeof F.buildBracketTokenTreeMacro>
+		)(...configArguments(input[0], 'tokens'));
+	const _elems = restItems(input);
 	return F.buildBracketTokenTreeMacro(
 		...(_resolveMany<
 			| T.TokenTree
@@ -13506,7 +13817,11 @@ export function coerceToBraceTokenTreeMacro(
 	...input: T.BraceTokenTreeMacro.LooseArgs
 ): ReturnType<typeof F.buildBraceTokenTreeMacro> {
 	currentHandle()?.admit?.(TSKindId.BraceTokenTreeMacro, input);
-	const _elems = restItems(input, 'tokens');
+	if (input.length === 1 && isWrapperConfig(input[0], 'tokens', TSKindId.BraceTokenTreeMacro))
+		return (
+			coerceToBraceTokenTreeMacro as (...args: readonly unknown[]) => ReturnType<typeof F.buildBraceTokenTreeMacro>
+		)(...configArguments(input[0], 'tokens'));
+	const _elems = restItems(input);
 	return F.buildBraceTokenTreeMacro(
 		...(_resolveMany<
 			| T.TokenTree
@@ -13591,7 +13906,7 @@ export function resolveMacroType_callee(value: T.MacroType.LooseConfig['callee']
 export function resolveMacroType_arguments(
 	value: T.MacroType.LooseConfig['arguments']
 ): Admit<T.MacroType['_arguments']> {
-	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree);
+	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree, 'delim_token_tree_paren');
 }
 
 export function coerceToMacroType<const I extends T.MacroType.Loose>(
@@ -13687,7 +14002,7 @@ export function resolveMacroPattern_callee(
 export function resolveMacroPattern_arguments(
 	value: T.MacroPattern.LooseConfig['arguments']
 ): Admit<T.MacroPattern['_arguments']> {
-	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree);
+	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree, 'delim_token_tree_paren');
 }
 
 export function coerceToMacroPattern<const I extends T.MacroPattern.Loose>(

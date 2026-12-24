@@ -2056,7 +2056,11 @@ export namespace Program {
 	export type LooseConfig = LooseConfigFor<TSKindId.Program>;
 	export type BuildArgs = [...children: Admit<T.Definition[]>] | [children: ListItems<Admit<T.Definition[]>>];
 	export type LooseArgs =
-		| [...children: (T.Program.Loose | LooseValue<T.Definition, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]]
+		| [
+				...children:
+					| LooseValue<T.Definition, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					| [Admit<T.Program> | T.Program.LooseConfig]
+		  ]
 		| [children: ListItems<LooseValue<T.Definition, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.Program;
 }
@@ -2186,10 +2190,11 @@ export namespace StringContent {
 		| [children: ListItems<NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					| T.StringContent.Loose
-					| LooseValue<T.StringContentText | T.EscapeSequence, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| NonEmptyArgs<
+							LooseValue<T.StringContentText | T.EscapeSequence, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					  >
+					| [Admit<T.StringContent> | T.StringContent.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -2233,10 +2238,11 @@ export namespace Parameters {
 		| [children: ListItems<NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					| T.Parameters.Loose
-					| LooseValue<T.Capture | T.String | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| NonEmptyArgs<
+							LooseValue<T.Capture | T.String | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					  >
+					| [Admit<T.Parameters> | T.Parameters.LooseConfig]
 		  ]
 		| [
 				children: ListItems<

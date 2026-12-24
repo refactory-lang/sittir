@@ -49,7 +49,7 @@ describe('a parsed layout kept, and moved between owners', () => {
 		const args = call.$query().$descendants.ofType(ts.kinds.Arguments).at(0);
 		if (args === undefined || !ts.is.arguments(args)) throw new Error('expected arguments');
 		const [a, b] = args.elements();
-		if (a == null || b == null) throw new Error('expected two arguments');
+		if (a == null || b == null || !ts.is.identifier(b)) throw new Error('expected two names');
 		const body = fn.body();
 		const edited = root.$with.statements(
 			statement.$with.expression(call.$with.arguments(args.$with.elements(a))),
