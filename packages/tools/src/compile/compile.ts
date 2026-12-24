@@ -81,6 +81,8 @@ const BACKEND_MODULE = /[\\/](?:dist|src)[\\/]backend\.[jt]s$/;
 const LOADER_IMPORT = "from 'node:module'";
 const GRAMMAR_PACKAGES = '@sittir/';
 const DIGEST_LENGTH = 16;
+const NO_GRAMMAR =
+	'the executable holds no grammar, so it cannot parse or build: import each one by its literal name, from its own package';
 
 const RUNTIME = fileURLToPath(new URL(`./unpacked-addon${extname(fileURLToPath(import.meta.url))}`, import.meta.url));
 
@@ -132,10 +134,9 @@ export function embeddedBackend(path: string, nativesOf: (packageDir: string) =>
 	return parts.join(`from ${JSON.stringify(`${NATIVE_MODULES}:${nativesOf(packageDir)}`)}`);
 }
 
-export const embedNative: BundlerPlugin = {
+export const embedNative = (natives: Map<string, string>): BundlerPlugin => ({
 	name: NATIVE_MODULES,
 	setup(builder) {
-		const natives = new Map<string, string>();
 		const nativesOf = (packageDir: string): string => {
 			const files = nativeFiles(packageDir);
 			const digest = digestOf(files);
@@ -156,7 +157,7 @@ export const embedNative: BundlerPlugin = {
 			loader: 'js'
 		}));
 	}
-};
+});
 
 export function hostBundler(host: unknown = globalThis): Bundler {
 	const { Bun } = host as { readonly Bun?: HostBun };
@@ -191,10 +192,11 @@ export async function run(
 ): Promise<CompiledExecutable> {
 	if (fileAt(entry) === fileAt(outfile))
 		throw new Error(`the executable would replace the codemod it is compiled from: ${outfile} is ${entry}`);
+	const natives = new Map<string, string>();
 	try {
 		const { outputs, logs } = await bundler.build({
 			entrypoints: [resolve(entry)],
-			plugins: [embedNative],
+			plugins: [embedNative(natives)],
 			target: 'bun',
 			format: 'esm',
 			bytecode: !aot,
@@ -202,7 +204,7 @@ export async function run(
 		});
 		const [executable] = outputs;
 		if (executable === undefined) throw new Error('Bun reported no file it wrote');
-		return { path: executable.path, warnings: warningsOf(logs) };
+		return { path: executable.path, warnings: [...(natives.size === 0 ? [NO_GRAMMAR] : []), ...warningsOf(logs)] };
 	} catch (error) {
 		throw new Error(`compiling ${entry} failed:\n${problemsOf(error).map(String).join('\n')}`, { cause: error });
 	}

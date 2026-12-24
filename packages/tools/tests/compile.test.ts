@@ -100,11 +100,11 @@ describe('embeddedBackend', () => {
 	});
 });
 
-describe('nativeFiles', () => {
-	const STD = 'libstd-0123456789abcdef.so';
-	const addon = addonFileName('sittir-x', SUFFIX);
-	const binaries = { [addon]: `${STD}\0`, [engineLibraryName(SUFFIX)]: 'engine', [STD]: 'std' };
+const STD = 'libstd-0123456789abcdef.so';
+const addon = addonFileName('sittir-x', SUFFIX);
+const binaries = { [addon]: `${STD}\0`, [engineLibraryName(SUFFIX)]: 'engine', [STD]: 'std' };
 
+describe('nativeFiles', () => {
 	it('lists the addon a workspace build holds, then the engine and std copies it links', () => {
 		const dir = tree(scratch(), { 'package.json': '{"name":"@sittir/x"}' });
 		tree(join(dir, 'native'), binaries);
@@ -207,9 +207,29 @@ describe('unpacking', () => {
 });
 
 describe('run', () => {
-	const recording = (built: unknown[], logs: readonly BundlerMessage[] = []): Bundler => ({
+	const grammarBackend = (): string => {
+		const dir = tree(scratch(), {
+			'package.json': '{"name":"@sittir/x"}',
+			'dist/backend.js': "import { createRequire } from 'node:module';"
+		});
+		tree(join(dir, 'native'), { 'index.cjs': '', ...binaries });
+		return join(dir, 'dist', 'backend.js');
+	};
+	/** Loads `modules` through the plugins, as a bundler that reached them would. */
+	const recording = (
+		built: unknown[],
+		logs: readonly BundlerMessage[] = [],
+		modules: readonly string[] = [grammarBackend()]
+	): Bundler => ({
 		build: async (config) => {
 			built.push(config);
+			for (const plugin of config.plugins)
+				plugin.setup({
+					onLoad: ({ filter, namespace }, load) => {
+						if (namespace === undefined) for (const path of modules.filter((module) => filter.test(module))) load({ path });
+					},
+					onResolve: () => undefined
+				});
 			return { outputs: [{ path: `${config.compile.outfile}.exe` }], logs };
 		}
 	});
@@ -245,6 +265,15 @@ describe('run', () => {
 		const { warnings } = await run({ entry: 'a.ts', outfile: '/out/a' }, recording([], logs));
 		expect(warnings).toEqual([
 			`${join(root, 'src/a.ts')}:3:7: reads a file that is not in the executable`,
+			'has no place'
+		]);
+	});
+
+	it('warns that the executable holds no grammar, as when the codemod carries sittir already bundled', async () => {
+		const logs = [{ message: 'has no place', position: null }];
+		const { warnings } = await run({ entry: 'a.ts', outfile: '/out/a' }, recording([], logs, ['/codemod/bundled.mjs']));
+		expect(warnings).toEqual([
+			'the executable holds no grammar, so it cannot parse or build: import each one by its literal name, from its own package',
 			'has no place'
 		]);
 	});

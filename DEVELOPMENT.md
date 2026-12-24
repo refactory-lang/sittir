@@ -49,8 +49,9 @@ Node is what releases run on. The runtime, the CLI, the generator and the
 test suites also run on Bun 1.5 or later, from the same install and the same
 native bindings; pnpm stays the package manager. `engines.bun` in `package.json`
 declares that version, and the CLI refuses an older one. CI runs
-the test suites on that version too, on Linux x64 (glibc); no other platform has
-been tested.
+the test suites on that version too, on Linux x64 (glibc). On macOS arm64 the
+generator, the rust package's tests and compiled executables have been tried by
+hand; no other platform has been tested.
 
 ```bash
 bun packages/cli/src/cli.ts gen --grammar rust --all --output packages/rust/src
@@ -88,7 +89,9 @@ starts faster and is smaller, but Bun marks it experimental.
 
 Import each grammar by a literal name, with one `import()` for each if the
 codemod chooses among them. By default a grammar behind a computed name, such as
-`import('@sittir/' + lang)`, is left out without a warning. Bun's warnings about
+`import('@sittir/' + lang)`, is left out, and the command warns only when that
+leaves the executable with no grammar at all. The same warning means the codemod
+carries sittir already bundled, which can't be embedded. Bun's warnings about
 the codemod go to standard error; only `--aot` warns of a file it reads that the
 executable does not hold.
 

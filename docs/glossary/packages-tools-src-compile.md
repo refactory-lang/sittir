@@ -12,7 +12,7 @@ The module to run, the executable to write, and whether Bun compiles it to machi
 
 ### `packages/tools/src/compile/compile.ts::CompiledExecutable`
 
-Where the executable is, and what Bun had to say about the codemod although it built: a file it reads or an export it names that the executable does not have, for example. Such an executable fails only when it gets there, so the command prints each warning.
+Where the executable is, and what is wrong with it although it built: it holds no grammar, or Bun had something to say about the codemod, such as a file it reads or an export it names that the executable does not have. Such an executable fails only when it gets there, so the command prints each warning.
 
 ### `packages/tools/src/compile/compile.ts::BundlerPlugin`
 
@@ -48,7 +48,7 @@ A grammar backend's text with its `node:module` import pointed at `nativeModule`
 
 ### `packages/tools/src/compile/compile.ts::embedNative`
 
-The bundler plugin that joins these: it rewrites every grammar backend, in `src` or `dist`, and supplies the module it then imports. That module is named for the package and the digest of its files, because Bun writes a module's name into the executable: the package's directory there would tell whoever receives the file where it was built. Two copies of a package that hold the same files share one module.
+The bundler plugin that joins these: it rewrites every grammar backend, in `src` or `dist`, and supplies the module it then imports. That module is named for the package and the digest of its files, because Bun writes a module's name into the executable: the package's directory there would tell whoever receives the file where it was built. Two copies of a package that hold the same files share one module. The modules go into the map it is given, so `run` can tell when a build reached no grammar.
 
 ### `packages/tools/src/compile/compile.ts::hostBundler`
 
@@ -56,7 +56,7 @@ The `Bun` global of the process, refused when there is none or it is below the f
 
 ### `packages/tools/src/compile/compile.ts::run`
 
-Compiles the entry and returns the absolute path of the executable, as Bun reports it (Bun adds `.exe` on Windows), with Bun's warnings. Those about files of sittir's own packages are left out: Bun can't see that the plugin replaces the native loader, and nobody compiling a codemod can act on them. An executable that would replace its own entry is refused, since Bun would overwrite the source without asking. It reads no `.env` or `bunfig.toml` when it runs, because it runs in other people's directories. Bun reports a failed build as one error holding many, so the message lists each. On Node it throws; the command starts `bun` instead of calling it.
+Compiles the entry and returns the absolute path of the executable, as Bun reports it (Bun adds `.exe` on Windows), with the warnings. One is its own: a build that embedded no grammar (`embedNative`) succeeds, but the executable can't parse or build. That happens when every grammar is imported by a computed name, and when the codemod carries sittir already bundled, whose loader the plugin can't find. The others are Bun's. Those about files of sittir's own packages are left out: Bun can't see that the plugin replaces the native loader, and nobody compiling a codemod can act on them. An executable that would replace its own entry is refused, since Bun would overwrite the source without asking. It reads no `.env` or `bunfig.toml` when it runs, because it runs in other people's directories. Bun reports a failed build as one error holding many, so the message lists each. On Node it throws; the command starts `bun` instead of calling it.
 
 ### `packages/tools/src/compile/unpacked-addon.ts::EmbeddedFile`
 
