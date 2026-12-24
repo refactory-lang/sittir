@@ -1,5 +1,3 @@
-import { nativeCrateInput } from './emitters/native-crate.ts';
-import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { join, relative } from 'node:path';
 import { computeNodeSCC } from './compiler/scc.ts';
 import { tracePhaseRules, traceAssembleNodes } from './trace.ts';
@@ -7,6 +5,8 @@ import { compileGrammar, assertCompilation, type Compilation, type CompileGramma
 import { readsGrammarBindings } from './dsl/evaluate-package.ts';
 import { assertPackageBindingsFresh } from './bindings/module.ts';
 
+import { nativeCrateInput } from './emitters/native-crate.ts';
+import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { kindIdsEmitInput } from './emitters/kind-id-rust.ts';
 import { fieldIdsEmitInput } from './emitters/field-id-rust.ts';
 import { configEmitInput } from './emitters/config.ts';

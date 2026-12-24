@@ -13,9 +13,6 @@ export function parserTablesNotice(grammar: string): string {
 	return `@generated from packages/${grammar}/.sittir/src/parser.c - do not hand-edit.`;
 }
 
-export function parserTablesHeader(grammar: string): string {
-	return `// ${parserTablesNotice(grammar)}`;
-}
 
 const PAST_ASCII = /[\u0080-\uffff]/g;
 

@@ -14984,7 +14984,7 @@ One arm of `kind_name_from_id`: the id, the string the tree shows for it, and th
 
 ### `packages/codegen/src/emitters/inputs/id-tables.ts::SurfaceKindsInput`
 
-The kind ids of each list `SURFACE_KINDS` holds, and whether the grammar has trivia that isn't whitespace.
+The kind ids of each list `SURFACE_KINDS` holds, and whether the grammar has trivia that isn't whitespace. `inner` lists the kinds a row holds that have an inner side: those whose template renders one, and each kind shown as one of them whose row keeps its own id. A parsed row names its decided kind, so a reader that tests that id and the row's stamp finds nothing for a union member unless the member is listed itself.
 
 ### `packages/codegen/src/emitters/inputs/id-tables.ts::KindIdsEmitInput`
 
@@ -14992,7 +14992,9 @@ What `src/render/kind_ids.rs` is written from: every constant, the constant that
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::kindIdsEmitInput`
 
-Decides every fact of `kind_ids.rs` from the node map and the parser's tables, and refuses a kind id that doesn't fit a unit cell.
+Decides every fact of `kind_ids.rs` from the node map and the parser's tables, and refuses a kind id that doesn't fit a unit cell. Only a unit cell limits the width of a kind id (`UNIT_KIND_BITS`): a record header and a `TextRef` head hold a whole `KindId`, so no per-grammar kind width is emitted.
+
+The `ERROR` constant is followed by an assert that it equals `sittir_core::types::KindId::ERROR`, so the id TypeScript emits from `ERROR_KIND_ID` and the one the Rust core names can't differ.
 
 ### `packages/codegen/src/emitters/pinned/id-tables.ts::emitKindIds`
 

@@ -1,3 +1,4 @@
+import { Delimiter } from '@sittir/model/delimiter';
 import { parserTablesNotice } from '../../util/generated-source.ts';
 import { rustStringLiteral } from '../../util/string-literal.ts';
 import type { FieldIdsEmitInput, KindIdsEmitInput } from '../inputs/id-tables.ts';
@@ -47,7 +48,7 @@ export function emitKindIds(builders: PinnedRustBuilders, input: KindIdsEmitInpu
 		value: t.structExpression({
 			type: surfaceType,
 			body: t.fieldInitializerList(
-				{ delimiter: 2 },
+				{ delimiter: Delimiter.Trailing },
 				field('lists', kindIdsOf(surface.lists)),
 				field('wrappers', kindIdsOf(surface.wrappers)),
 				field('units', kindIdsOf(surface.units)),
