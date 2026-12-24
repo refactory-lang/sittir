@@ -62,6 +62,18 @@ interface AskedSlot {
 	readonly narrows: () => boolean;
 }
 
+interface UnwrittenArm {
+	readonly name: string;
+	readonly path: string;
+	readonly arm: PortableBuildArm;
+}
+
+class NamesUnwritten extends Error {
+	constructor(readonly named: UnwrittenArm) {
+		super(`${named.name} is not written`);
+	}
+}
+
 const sameSlots = (a: NarrowedSlots, b: NarrowedSlots): boolean =>
 	a.size === b.size && [...a].every(([key, slots]) => b.get(key)?.size === slots.size && [...slots].every((slot) => b.get(key)!.has(slot)));
 
@@ -1971,24 +1983,43 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	function armName(path: string, arm: PortableBuildArm): string | undefined {
 		const name = armFunctionName(path, arm);
 		if (armFunctions.has(name)) return uses(name);
-		if (failed.has(name)) {
-			found.push([unfitRow(path, failed.get(name)), scope]);
-			return undefined;
-		}
-		armFunctions.set(name, constant(name, id('undefined')));
-		try {
-			const [statements, type, returns] = tracked(name, () => [[...unroutedGuards(path, arm), ...preluded(() => armBody(path, arm, () => id(uses('input'))))], armParamType(path, arm), armReturnType(arm)] as const);
-			const parameter = deps.get(name)!.has('input') ? 'input' : '_input';
-			armFunctions.set(name, constant(name, arrow(parameter, type, block(...statements), returns)));
-			return uses(name);
-		} catch (error) {
-			if (!(error instanceof Unfit)) throw error;
-			armFunctions.delete(name);
-			failed.set(name, error);
-			grew = true;
-			return undefined;
-		}
+		if (!failed.has(name)) throw new NamesUnwritten({ name, path, arm });
+		found.push([unfitRow(path, failed.get(name)), scope]);
+		return undefined;
 	}
+
+	const writeArm = ({ name, path, arm }: UnwrittenArm): void => {
+		armFunctions.set(name, constant(name, id('undefined')));
+		const [statements, type, returns] = tracked(name, () => [[...unroutedGuards(path, arm), ...preluded(() => armBody(path, arm, () => id(uses('input'))))], armParamType(path, arm), armReturnType(arm)] as const);
+		const parameter = deps.get(name)!.has('input') ? 'input' : '_input';
+		armFunctions.set(name, constant(name, arrow(parameter, type, block(...statements), returns)));
+	};
+
+	const writeArms = (first: UnwrittenArm): void => {
+		const started = [first];
+		while (started.length > 0) {
+			const last = started[started.length - 1]!;
+			try {
+				writeArm(last);
+			} catch (error) {
+				if (error instanceof NamesUnwritten) {
+					started.push(error.named);
+					continue;
+				}
+				if (!(error instanceof Unfit)) throw error;
+				armFunctions.delete(last.name);
+				failed.set(last.name, error);
+				grew = true;
+			}
+			started.pop();
+		}
+	};
+
+	const rootArmName = (path: string, arm: PortableBuildArm): string | undefined => {
+		const name = armFunctionName(path, arm);
+		if (!armFunctions.has(name) && !failed.has(name)) writeArms({ name, path, arm });
+		return armName(path, arm);
+	};
 
 	let pathFunctions: Statement[];
 	let roots: string[];
@@ -2071,14 +2102,14 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 					statements.push(...claimGuards(path, arms, value, false));
 					if (row.builds !== undefined) {
 						const built = (arm: PortableBuildArm): Consequence => {
-							const name = armName(path, arm);
+							const name = rootArmName(path, arm);
 							return name === undefined ? unbuilt(path, value) : ret(call(id(name), value));
 						};
 						statements.push(...(scalarChoice(path, arms, value, built, unbuilt(path, value)) ?? fail('a path that picks its arm by its value builds no scalar')));
 						return;
 					}
 					for (const [i, arm] of arms.entries()) {
-						const name = armName(path, arm);
+						const name = rootArmName(path, arm);
 						if (name === undefined) {
 							generated = false;
 							break;
