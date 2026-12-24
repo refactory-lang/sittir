@@ -295,7 +295,6 @@ export const buildTypeArgumentListBound = dispatched(() => backend().buildTypeAr
 export const buildRecordBaseNames = dispatched(() => backend().buildRecordBaseNames);
 export const buildRecordBasePrimaryConstructor = dispatched(() => backend().buildRecordBasePrimaryConstructor);
 export const buildUsingDirectiveAlias = dispatched(() => backend().buildUsingDirectiveAlias);
-export const buildOptionalSemi = O.buildOptionalSemi;
 export const buildInterpolationRegularStart = dispatched(() => backend().buildInterpolationRegularStart);
 export const buildInterpolationVerbatimStart = dispatched(() => backend().buildInterpolationVerbatimStart);
 export const buildInterpolationRawStart = dispatched(() => backend().buildInterpolationRawStart);
@@ -591,7 +590,6 @@ export const _factoryMap = {
 	record_base_names: buildRecordBaseNames,
 	record_base_primary_constructor: buildRecordBasePrimaryConstructor,
 	using_directive_alias: buildUsingDirectiveAlias,
-	optional_semi: buildOptionalSemi,
 	interpolation_regular_start: buildInterpolationRegularStart,
 	interpolation_verbatim_start: buildInterpolationVerbatimStart,
 	interpolation_raw_start: buildInterpolationRawStart,

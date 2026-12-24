@@ -6,6 +6,8 @@ import { REPO_ROOT } from '../../../grammars.ts';
 import type { EmitInputs, EmitModule, EmitOutput } from '../../inputs/index.ts';
 
 const RESULT = 'EMITTED ';
+const LIMIT_MS = 120_000;
+const WAITING_REPORT_MS = 100_000;
 
 export const PINNED_EMITTERS = join(REPO_ROOT, 'packages/codegen/src/emitters/pinned/index.ts');
 
@@ -14,13 +16,14 @@ export function runThroughPin(source: string): EmitOutput {
 	try {
 		const probe = join(dir, 'probe.mts');
 		writeFileSync(probe, source);
-		const { stdout, stderr } = spawnSync('pnpm', ['exec', 'tsx', probe], {
+		const { stdout, stderr, error, signal } = spawnSync('pnpm', ['exec', 'tsx', probe], {
 			cwd: REPO_ROOT,
 			env: { ...process.env, TSX_TSCONFIG_PATH: join(REPO_ROOT, 'packages/codegen/tsconfig.pinned.json') },
 			encoding: 'utf8',
 			maxBuffer: 1 << 28,
-			timeout: 120_000
+			timeout: LIMIT_MS
 		});
+		if (error !== undefined || signal !== null) process.stderr.write(`the emit probe was stopped (${error?.message ?? signal}):\n${stderr}`);
 		const line = stdout.split('\n').find((at) => at.startsWith(RESULT));
 		if (line === undefined) throw new Error(`the emit probe printed no result:\n${stdout}${stderr}`);
 		return JSON.parse(line.slice(RESULT.length)) as EmitOutput;
@@ -30,9 +33,14 @@ export function runThroughPin(source: string): EmitOutput {
 }
 
 export const emitProbe = (module: EmitModule, input: unknown, setup = ''): string => `
-import { emitInProcess, EMITTERS } from ${JSON.stringify(PINNED_EMITTERS)};
+const step = (name) => process.stderr.write('emit probe: ' + name + ' at ' + Math.round(process.uptime() * 1000) + ' ms\\n');
+setTimeout(() => step('still waiting on ' + process.getActiveResourcesInfo().join(', ')), ${WAITING_REPORT_MS}).unref();
+step('started');
+const { emitInProcess, EMITTERS } = await import(${JSON.stringify(PINNED_EMITTERS)});
+step('emitter imported');
 ${setup}
 const output = await emitInProcess(${JSON.stringify({ module, file: `packages/probe/${module}`, input })});
+step('emitted');
 process.stdout.write(${JSON.stringify(RESULT)} + JSON.stringify(output) + '\\n', () => process.exit(0));
 `;
 

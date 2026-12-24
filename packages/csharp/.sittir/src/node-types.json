@@ -1526,12 +1526,12 @@
     "type": "base_list",
     "named": true,
     "fields": {
-      "element": {
+      "type": {
         "multiple": true,
         "required": true,
         "types": [
           {
-            "type": "argument_list",
+            "type": "primary_constructor_base_type",
             "named": true
           },
           {
@@ -2529,17 +2529,17 @@
             "named": true
           }
         ]
+      },
+      "terminator": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          }
+        ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "optional_semi",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -2998,11 +2998,21 @@
             "named": true
           }
         ]
+      },
+      "terminator": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          }
+        ]
       }
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "base_list",
@@ -3010,10 +3020,6 @@
         },
         {
           "type": "modifier",
-          "named": true
-        },
-        {
-          "type": "optional_semi",
           "named": true
         }
       ]
@@ -5229,17 +5235,17 @@
             "named": true
           }
         ]
+      },
+      "terminator": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          }
+        ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "optional_semi",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -10501,10 +10507,6 @@
   {
     "type": "operator",
     "named": false
-  },
-  {
-    "type": "optional_semi",
-    "named": true
   },
   {
     "type": "or",

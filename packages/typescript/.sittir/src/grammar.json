@@ -786,7 +786,8 @@
           "annotations": {
             "variant": "named_imports",
             "variantOf": "import_clause",
-            "definedBy": "enrich"
+            "definedBy": "enrich",
+            "default": true
           }
         },
         {
@@ -7052,7 +7053,8 @@
                     "type": "SYMBOL",
                     "name": "formal_parameters_elements",
                     "annotations": {
-                      "symbolSource": "group-lift"
+                      "symbolSource": "group-lift",
+                      "default": true
                     }
                   },
                   {
@@ -12069,7 +12071,8 @@
               "annotations": {
                 "variant": "named_imports",
                 "variantOf": "import_clause_group",
-                "definedBy": "enrich"
+                "definedBy": "enrich",
+                "default": true
               }
             }
           ]

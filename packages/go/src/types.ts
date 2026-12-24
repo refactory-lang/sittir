@@ -3,6 +3,7 @@ import type {
 	ConfigOf,
 	WidenSlots,
 	LooseValue,
+	BareArray,
 	NodeNs,
 	KeywordNs,
 	LayoutNs,
@@ -201,76 +202,76 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[51, 'bang'],
 	[52, 'caret'],
 	[53, 'amp'],
-	[54, 'slash'],
-	[55, 'percent'],
-	[56, 'lt_lt'],
-	[57, 'gt_gt'],
-	[58, 'amp_caret'],
-	[59, 'eq_eq'],
-	[60, 'bang_eq'],
-	[61, 'lt'],
-	[62, 'lt_eq'],
-	[63, 'gt'],
-	[64, 'gt_eq'],
-	[65, 'amp_amp'],
-	[66, 'pipe_pipe'],
-	[67, 'bquote'],
-	[68, 'dquote'],
-	[69, 'dquote2'],
-	[70, 'nil'],
-	[71, 'true'],
-	[72, 'false'],
-	[73, 'iota'],
-	[74, 'raw_string_literal_content'],
-	[75, 'interpreted_string_literal_content'],
-	[76, 'escape_sequence_arm1'],
-	[77, 'escape_sequence_arm2'],
-	[78, 'escape_sequence_arm3'],
-	[79, 'escape_sequence_arm4'],
-	[80, 'escape_sequence_arm5'],
-	[81, 'int_literal_arm1'],
-	[82, 'int_literal_arm2'],
-	[83, 'int_literal_arm3'],
-	[84, 'int_literal_arm4'],
-	[85, 'int_literal_arm5'],
-	[86, 'float_literal_arm1'],
-	[87, 'float_literal_arm2'],
-	[88, 'float_literal_arm3'],
-	[89, 'float_literal_arm4_arm1'],
-	[90, 'float_literal_arm4_arm2'],
-	[91, 'float_literal_arm4_arm3'],
-	[92, 'imaginary_literal_arm1'],
-	[93, 'imaginary_literal_arm2'],
-	[94, 'imaginary_literal_arm3'],
-	[95, 'imaginary_literal_arm4'],
-	[96, 'imaginary_literal_arm5'],
-	[97, 'imaginary_literal_arm6'],
-	[98, 'imaginary_literal_arm7'],
-	[99, 'imaginary_literal_arm8'],
-	[100, 'imaginary_literal_arm9_arm1'],
-	[101, 'imaginary_literal_arm9_arm2'],
-	[102, 'imaginary_literal_arm9_arm3'],
-	[103, 'comment_arm1'],
-	[104, 'comment_arm2'],
-	[105, 'else_keyword'],
-	[106, 'star_eq'],
-	[107, 'slash_eq'],
-	[108, 'percent_eq'],
-	[109, 'lt_lt_eq'],
-	[110, 'gt_gt_eq'],
-	[111, 'amp_eq'],
-	[112, 'amp_caret_eq'],
-	[113, 'plus_eq'],
-	[114, 'dash_eq'],
-	[115, 'pipe_eq'],
-	[116, 'caret_eq'],
-	[117, 'chan_keyword'],
-	[118, 'rune_literal_plain'],
-	[119, 'rune_literal_escaped_hex_byte'],
-	[120, 'rune_literal_escaped_octal_byte'],
-	[121, 'rune_literal_escaped_little_u'],
-	[122, 'rune_literal_escaped_big_u'],
-	[123, 'rune_literal_escaped_char'],
+	[54, 'amp_amp'],
+	[55, 'amp_caret'],
+	[56, 'slash'],
+	[57, 'percent'],
+	[58, 'lt_lt'],
+	[59, 'gt_gt'],
+	[60, 'eq_eq'],
+	[61, 'bang_eq'],
+	[62, 'lt'],
+	[63, 'lt_eq'],
+	[64, 'gt'],
+	[65, 'gt_eq'],
+	[66, 'bquote'],
+	[67, 'dquote'],
+	[68, 'dquote2'],
+	[69, 'nil'],
+	[70, 'true'],
+	[71, 'false'],
+	[72, 'iota'],
+	[73, 'raw_string_literal_content'],
+	[74, 'interpreted_string_literal_content'],
+	[75, 'escape_sequence_arm1'],
+	[76, 'escape_sequence_arm2'],
+	[77, 'escape_sequence_arm3'],
+	[78, 'escape_sequence_arm4'],
+	[79, 'escape_sequence_arm5'],
+	[80, 'int_literal_arm1'],
+	[81, 'int_literal_arm2'],
+	[82, 'int_literal_arm3'],
+	[83, 'int_literal_arm4'],
+	[84, 'int_literal_arm5'],
+	[85, 'float_literal_arm1'],
+	[86, 'float_literal_arm2'],
+	[87, 'float_literal_arm3'],
+	[88, 'float_literal_arm4_arm1'],
+	[89, 'float_literal_arm4_arm2'],
+	[90, 'float_literal_arm4_arm3'],
+	[91, 'imaginary_literal_arm1'],
+	[92, 'imaginary_literal_arm2'],
+	[93, 'imaginary_literal_arm3'],
+	[94, 'imaginary_literal_arm4'],
+	[95, 'imaginary_literal_arm5'],
+	[96, 'imaginary_literal_arm6'],
+	[97, 'imaginary_literal_arm7'],
+	[98, 'imaginary_literal_arm8'],
+	[99, 'imaginary_literal_arm9_arm1'],
+	[100, 'imaginary_literal_arm9_arm2'],
+	[101, 'imaginary_literal_arm9_arm3'],
+	[102, 'comment_arm1'],
+	[103, 'comment_arm2'],
+	[104, 'else_keyword'],
+	[105, 'star_eq'],
+	[106, 'slash_eq'],
+	[107, 'percent_eq'],
+	[108, 'lt_lt_eq'],
+	[109, 'gt_gt_eq'],
+	[110, 'amp_eq'],
+	[111, 'amp_caret_eq'],
+	[112, 'plus_eq'],
+	[113, 'dash_eq'],
+	[114, 'pipe_eq'],
+	[115, 'caret_eq'],
+	[116, 'chan_keyword'],
+	[117, 'rune_literal_plain'],
+	[118, 'rune_literal_escaped_hex_byte'],
+	[119, 'rune_literal_escaped_octal_byte'],
+	[120, 'rune_literal_escaped_little_u'],
+	[121, 'rune_literal_escaped_big_u'],
+	[122, 'rune_literal_escaped_char'],
+	[123, 'pipe_pipe'],
 	[124, '_tight'],
 	[125, '_space'],
 	[126, '_tab'],
@@ -279,167 +280,168 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[129, '_double_blankline'],
 	[130, '_indent'],
 	[131, '_dedent'],
-	[132, 'source_file'],
-	[133, 'package_clause'],
-	[134, 'import_declaration'],
-	[135, 'import_spec'],
-	[136, 'dot'],
-	[137, 'import_spec_list'],
-	[138, '_declaration'],
-	[139, 'const_declaration'],
-	[140, 'const_spec'],
-	[141, 'var_declaration'],
-	[142, 'var_spec'],
-	[143, 'var_spec_list'],
-	[144, 'function_declaration'],
-	[145, 'method_declaration'],
-	[146, 'type_parameter_list'],
-	[147, 'type_parameter_declaration'],
-	[148, 'parameter_list'],
-	[149, 'parameter_declaration'],
-	[150, 'variadic_parameter_declaration'],
-	[151, 'type_alias'],
-	[152, 'type_declaration'],
-	[153, 'type_spec'],
-	[154, 'expression_list'],
-	[155, 'parenthesized_type'],
-	[156, '_simple_type'],
-	[157, 'generic_type'],
-	[158, 'type_arguments'],
-	[159, 'pointer_type'],
-	[160, 'array_type'],
-	[161, 'implicit_length_array_type'],
-	[162, 'slice_type'],
-	[163, 'struct_type'],
-	[164, 'negated_type'],
-	[165, 'field_declaration_list'],
-	[166, 'field_declaration'],
-	[167, 'interface_type'],
-	[168, 'method_elem'],
-	[169, 'type_elem'],
-	[170, 'map_type'],
-	[171, 'channel_type'],
-	[172, 'function_type'],
-	[173, 'block'],
-	[174, 'statement_list'],
-	[175, '_statement'],
-	[176, 'empty_statement'],
-	[177, '_simple_statement'],
-	[178, 'expression_statement'],
-	[179, 'send_statement'],
-	[180, 'receive_statement'],
-	[181, 'inc_statement'],
-	[182, 'dec_statement'],
-	[183, 'assignment_statement'],
-	[184, 'short_var_declaration'],
-	[185, 'labeled_statement'],
-	[186, 'empty_labeled_statement'],
-	[187, 'fallthrough_statement'],
-	[188, 'break_statement'],
-	[189, 'continue_statement'],
-	[190, 'goto_statement'],
-	[191, 'return_statement'],
-	[192, 'go_statement'],
-	[193, 'defer_statement'],
-	[194, 'if_statement'],
-	[195, 'for_statement'],
-	[196, 'for_clause'],
-	[197, 'range_clause'],
-	[198, 'expression_switch_statement'],
-	[199, 'expression_case'],
-	[200, 'default_case'],
-	[201, 'type_switch_statement'],
-	[202, '_type_switch_header'],
-	[203, 'type_case'],
-	[204, 'select_statement'],
-	[205, 'communication_case'],
-	[206, '_expression'],
-	[207, 'parenthesized_expression'],
-	[208, 'call_expression'],
-	[209, 'variadic_argument'],
-	[210, 'special_argument_list'],
-	[211, 'argument_list'],
-	[212, 'selector_expression'],
-	[213, 'index_expression'],
-	[214, 'slice_expression'],
-	[215, 'type_assertion_expression'],
-	[216, 'type_conversion_expression'],
-	[217, 'type_instantiation_expression'],
-	[218, 'composite_literal'],
-	[219, 'literal_value'],
-	[220, 'literal_element'],
-	[221, 'keyed_element'],
-	[222, 'func_literal'],
-	[223, 'unary_expression'],
-	[224, 'binary_expression'],
-	[225, 'qualified_type'],
-	[226, 'raw_string_literal'],
-	[227, 'interpreted_string_literal'],
-	[228, 'escape_sequence'],
-	[229, 'int_literal'],
-	[230, 'float_literal'],
-	[231, 'imaginary_literal'],
-	[232, 'rune_literal'],
-	[233, 'float_literal_arm4'],
-	[234, 'imaginary_literal_arm9'],
-	[235, 'source_file_arm1'],
-	[236, 'source_file_arm2'],
-	[237, 'import_specs'],
-	[238, 'type_parameter_declarations'],
-	[239, 'parameter_list_elements'],
-	[240, 'type_declaration_elements'],
-	[241, 'type_elems'],
-	[242, 'field_declarations'],
-	[243, 'interface_elems'],
-	[244, 'statements'],
-	[245, 'call_expression_arm1'],
-	[246, 'call_expression_arm2'],
-	[247, 'argument_list_elements'],
-	[248, 'types'],
-	[249, 'literal_value_elements'],
-	[250, 'import_spec_list_arm'],
-	[251, 'import_spec_list_group'],
-	[252, 'const_declaration_arm'],
-	[253, 'const_spec_group'],
-	[254, 'var_spec_arm'],
-	[255, 'type_declaration_group'],
-	[256, 'type_declaration_arm'],
-	[257, 'field_declaration_list_group'],
-	[258, 'field_declaration_arm'],
-	[259, 'interface_type_group'],
-	[260, 'statement_list_group'],
-	[261, 'statement_list_arm'],
-	[262, 'receive_statement_group'],
-	[263, 'special_argument_list_group'],
-	[264, 'channel_type_bidirectional'],
-	[265, 'channel_type_send_only'],
-	[266, 'channel_type_receive_only'],
-	[267, 'rune_literal_escaped'],
-	[269, 'source_file_repeat1'],
-	[270, 'const_spec_repeat1'],
-	[271, 'var_spec_repeat1'],
-	[272, 'var_spec_list_repeat1'],
-	[273, 'expression_list_repeat1'],
-	[274, 'field_declaration_repeat1'],
-	[275, 'type_elem_repeat1'],
-	[276, 'expression_switch_statement_repeat1'],
-	[277, 'type_switch_statement_repeat1'],
-	[278, 'type_case_repeat1'],
-	[279, 'select_statement_repeat1'],
-	[280, 'interpreted_string_literal_repeat1'],
-	[281, 'import_specs_repeat1'],
-	[282, 'type_parameter_declarations_repeat1'],
-	[283, 'parameter_list_elements_repeat1'],
-	[284, 'type_declaration_elements_repeat1'],
-	[285, 'type_elems_repeat1'],
-	[286, 'field_declarations_repeat1'],
-	[287, 'interface_elems_repeat1'],
-	[288, 'statements_repeat1'],
-	[289, 'argument_list_elements_repeat1'],
-	[290, 'types_repeat1'],
-	[291, 'literal_value_elements_repeat1'],
-	[292, 'const_declaration_arm_repeat1'],
-	[293, 'type_constraint'],
+	[132, '_longest_token'],
+	[133, 'source_file'],
+	[134, 'package_clause'],
+	[135, 'import_declaration'],
+	[136, 'import_spec'],
+	[137, 'dot'],
+	[138, 'import_spec_list'],
+	[139, '_declaration'],
+	[140, 'const_declaration'],
+	[141, 'const_spec'],
+	[142, 'var_declaration'],
+	[143, 'var_spec'],
+	[144, 'var_spec_list'],
+	[145, 'function_declaration'],
+	[146, 'method_declaration'],
+	[147, 'type_parameter_list'],
+	[148, 'type_parameter_declaration'],
+	[149, 'parameter_list'],
+	[150, 'parameter_declaration'],
+	[151, 'variadic_parameter_declaration'],
+	[152, 'type_alias'],
+	[153, 'type_declaration'],
+	[154, 'type_spec'],
+	[155, 'expression_list'],
+	[156, 'parenthesized_type'],
+	[157, '_simple_type'],
+	[158, 'generic_type'],
+	[159, 'type_arguments'],
+	[160, 'pointer_type'],
+	[161, 'array_type'],
+	[162, 'implicit_length_array_type'],
+	[163, 'slice_type'],
+	[164, 'struct_type'],
+	[165, 'negated_type'],
+	[166, 'field_declaration_list'],
+	[167, 'field_declaration'],
+	[168, 'interface_type'],
+	[169, 'method_elem'],
+	[170, 'type_elem'],
+	[171, 'map_type'],
+	[172, 'channel_type'],
+	[173, 'function_type'],
+	[174, 'block'],
+	[175, 'statement_list'],
+	[176, '_statement'],
+	[177, 'empty_statement'],
+	[178, '_simple_statement'],
+	[179, 'expression_statement'],
+	[180, 'send_statement'],
+	[181, 'receive_statement'],
+	[182, 'inc_statement'],
+	[183, 'dec_statement'],
+	[184, 'assignment_statement'],
+	[185, 'short_var_declaration'],
+	[186, 'labeled_statement'],
+	[187, 'empty_labeled_statement'],
+	[188, 'fallthrough_statement'],
+	[189, 'break_statement'],
+	[190, 'continue_statement'],
+	[191, 'goto_statement'],
+	[192, 'return_statement'],
+	[193, 'go_statement'],
+	[194, 'defer_statement'],
+	[195, 'if_statement'],
+	[196, 'for_statement'],
+	[197, 'for_clause'],
+	[198, 'range_clause'],
+	[199, 'expression_switch_statement'],
+	[200, 'expression_case'],
+	[201, 'default_case'],
+	[202, 'type_switch_statement'],
+	[203, '_type_switch_header'],
+	[204, 'type_case'],
+	[205, 'select_statement'],
+	[206, 'communication_case'],
+	[207, '_expression'],
+	[208, 'parenthesized_expression'],
+	[209, 'call_expression'],
+	[210, 'variadic_argument'],
+	[211, 'special_argument_list'],
+	[212, 'argument_list'],
+	[213, 'selector_expression'],
+	[214, 'index_expression'],
+	[215, 'slice_expression'],
+	[216, 'type_assertion_expression'],
+	[217, 'type_conversion_expression'],
+	[218, 'type_instantiation_expression'],
+	[219, 'composite_literal'],
+	[220, 'literal_value'],
+	[221, 'literal_element'],
+	[222, 'keyed_element'],
+	[223, 'func_literal'],
+	[224, 'unary_expression'],
+	[225, 'binary_expression'],
+	[226, 'qualified_type'],
+	[227, 'raw_string_literal'],
+	[228, 'interpreted_string_literal'],
+	[229, 'escape_sequence'],
+	[230, 'int_literal'],
+	[231, 'float_literal'],
+	[232, 'imaginary_literal'],
+	[233, 'rune_literal'],
+	[234, 'float_literal_arm4'],
+	[235, 'imaginary_literal_arm9'],
+	[236, 'source_file_arm1'],
+	[237, 'source_file_arm2'],
+	[238, 'import_specs'],
+	[239, 'type_parameter_declarations'],
+	[240, 'parameter_list_elements'],
+	[241, 'type_declaration_elements'],
+	[242, 'type_elems'],
+	[243, 'field_declarations'],
+	[244, 'interface_elems'],
+	[245, 'statements'],
+	[246, 'call_expression_arm1'],
+	[247, 'call_expression_arm2'],
+	[248, 'argument_list_elements'],
+	[249, 'types'],
+	[250, 'literal_value_elements'],
+	[251, 'import_spec_list_arm'],
+	[252, 'import_spec_list_group'],
+	[253, 'const_declaration_arm'],
+	[254, 'const_spec_group'],
+	[255, 'var_spec_arm'],
+	[256, 'type_declaration_group'],
+	[257, 'type_declaration_arm'],
+	[258, 'field_declaration_list_group'],
+	[259, 'field_declaration_arm'],
+	[260, 'interface_type_group'],
+	[261, 'statement_list_group'],
+	[262, 'statement_list_arm'],
+	[263, 'receive_statement_group'],
+	[264, 'special_argument_list_group'],
+	[265, 'channel_type_bidirectional'],
+	[266, 'channel_type_send_only'],
+	[267, 'channel_type_receive_only'],
+	[268, 'rune_literal_escaped'],
+	[270, 'source_file_repeat1'],
+	[271, 'const_spec_repeat1'],
+	[272, 'var_spec_repeat1'],
+	[273, 'var_spec_list_repeat1'],
+	[274, 'expression_list_repeat1'],
+	[275, 'field_declaration_repeat1'],
+	[276, 'type_elem_repeat1'],
+	[277, 'expression_switch_statement_repeat1'],
+	[278, 'type_switch_statement_repeat1'],
+	[279, 'type_case_repeat1'],
+	[280, 'select_statement_repeat1'],
+	[281, 'interpreted_string_literal_repeat1'],
+	[282, 'import_specs_repeat1'],
+	[283, 'type_parameter_declarations_repeat1'],
+	[284, 'parameter_list_elements_repeat1'],
+	[285, 'type_declaration_elements_repeat1'],
+	[286, 'type_elems_repeat1'],
+	[287, 'field_declarations_repeat1'],
+	[288, 'interface_elems_repeat1'],
+	[289, 'statements_repeat1'],
+	[290, 'argument_list_elements_repeat1'],
+	[291, 'types_repeat1'],
+	[292, 'literal_value_elements_repeat1'],
+	[293, 'const_declaration_arm_repeat1'],
+	[294, 'type_constraint'],
 	[65535, 'ERROR']
 ]);
 
@@ -500,76 +502,76 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[51, '!'],
 	[52, '^'],
 	[53, '&'],
-	[54, '/'],
-	[55, '%'],
-	[56, '<<'],
-	[57, '>>'],
-	[58, '&^'],
-	[59, '=='],
-	[60, '!='],
-	[61, '<'],
-	[62, '<='],
-	[63, '>'],
-	[64, '>='],
-	[65, '&&'],
-	[66, '||'],
-	[67, '`'],
+	[54, '&&'],
+	[55, '&^'],
+	[56, '/'],
+	[57, '%'],
+	[58, '<<'],
+	[59, '>>'],
+	[60, '=='],
+	[61, '!='],
+	[62, '<'],
+	[63, '<='],
+	[64, '>'],
+	[65, '>='],
+	[66, '`'],
+	[67, '"'],
 	[68, '"'],
-	[69, '"'],
-	[70, 'nil'],
-	[71, 'true'],
-	[72, 'false'],
-	[73, 'iota'],
-	[74, 'raw_string_literal_content'],
-	[75, 'interpreted_string_literal_content'],
-	[76, 'escape_sequence_arm1'],
-	[77, 'escape_sequence_arm2'],
-	[78, 'escape_sequence_arm3'],
-	[79, 'escape_sequence_arm4'],
-	[80, 'escape_sequence_arm5'],
-	[81, 'int_literal_arm1'],
-	[82, 'int_literal_arm2'],
-	[83, 'int_literal_arm3'],
-	[84, 'int_literal_arm4'],
-	[85, 'int_literal_arm5'],
-	[86, 'float_literal_arm1'],
-	[87, 'float_literal_arm2'],
-	[88, 'float_literal_arm3'],
-	[89, 'float_literal_arm4_arm1'],
-	[90, 'float_literal_arm4_arm2'],
-	[91, 'float_literal_arm4_arm3'],
-	[92, 'imaginary_literal_arm1'],
-	[93, 'imaginary_literal_arm2'],
-	[94, 'imaginary_literal_arm3'],
-	[95, 'imaginary_literal_arm4'],
-	[96, 'imaginary_literal_arm5'],
-	[97, 'imaginary_literal_arm6'],
-	[98, 'imaginary_literal_arm7'],
-	[99, 'imaginary_literal_arm8'],
-	[100, 'imaginary_literal_arm9_arm1'],
-	[101, 'imaginary_literal_arm9_arm2'],
-	[102, 'imaginary_literal_arm9_arm3'],
-	[103, 'comment_arm1'],
-	[104, 'comment_arm2'],
-	[105, 'else'],
-	[106, '*='],
-	[107, '/='],
-	[108, '%='],
-	[109, '<<='],
-	[110, '>>='],
-	[111, '&='],
-	[112, '&^='],
-	[113, '+='],
-	[114, '-='],
-	[115, '|='],
-	[116, '^='],
-	[117, 'chan'],
-	[118, 'rune_literal_plain'],
-	[119, 'rune_literal_escaped_hex_byte'],
-	[120, 'rune_literal_escaped_octal_byte'],
-	[121, 'rune_literal_escaped_little_u'],
-	[122, 'rune_literal_escaped_big_u'],
-	[123, 'rune_literal_escaped_char'],
+	[69, 'nil'],
+	[70, 'true'],
+	[71, 'false'],
+	[72, 'iota'],
+	[73, 'raw_string_literal_content'],
+	[74, 'interpreted_string_literal_content'],
+	[75, 'escape_sequence_arm1'],
+	[76, 'escape_sequence_arm2'],
+	[77, 'escape_sequence_arm3'],
+	[78, 'escape_sequence_arm4'],
+	[79, 'escape_sequence_arm5'],
+	[80, 'int_literal_arm1'],
+	[81, 'int_literal_arm2'],
+	[82, 'int_literal_arm3'],
+	[83, 'int_literal_arm4'],
+	[84, 'int_literal_arm5'],
+	[85, 'float_literal_arm1'],
+	[86, 'float_literal_arm2'],
+	[87, 'float_literal_arm3'],
+	[88, 'float_literal_arm4_arm1'],
+	[89, 'float_literal_arm4_arm2'],
+	[90, 'float_literal_arm4_arm3'],
+	[91, 'imaginary_literal_arm1'],
+	[92, 'imaginary_literal_arm2'],
+	[93, 'imaginary_literal_arm3'],
+	[94, 'imaginary_literal_arm4'],
+	[95, 'imaginary_literal_arm5'],
+	[96, 'imaginary_literal_arm6'],
+	[97, 'imaginary_literal_arm7'],
+	[98, 'imaginary_literal_arm8'],
+	[99, 'imaginary_literal_arm9_arm1'],
+	[100, 'imaginary_literal_arm9_arm2'],
+	[101, 'imaginary_literal_arm9_arm3'],
+	[102, 'comment_arm1'],
+	[103, 'comment_arm2'],
+	[104, 'else'],
+	[105, '*='],
+	[106, '/='],
+	[107, '%='],
+	[108, '<<='],
+	[109, '>>='],
+	[110, '&='],
+	[111, '&^='],
+	[112, '+='],
+	[113, '-='],
+	[114, '|='],
+	[115, '^='],
+	[116, 'chan'],
+	[117, 'rune_literal_plain'],
+	[118, 'rune_literal_escaped_hex_byte'],
+	[119, 'rune_literal_escaped_octal_byte'],
+	[120, 'rune_literal_escaped_little_u'],
+	[121, 'rune_literal_escaped_big_u'],
+	[122, 'rune_literal_escaped_char'],
+	[123, '||'],
 	[124, '_tight'],
 	[125, '_space'],
 	[126, '_tab'],
@@ -578,167 +580,168 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[129, '_double_blankline'],
 	[130, '_indent'],
 	[131, '_dedent'],
-	[132, 'source_file'],
-	[133, 'package_clause'],
-	[134, 'import_declaration'],
-	[135, 'import_spec'],
-	[136, 'dot'],
-	[137, 'import_spec_list'],
-	[138, '_declaration'],
-	[139, 'const_declaration'],
-	[140, 'const_spec'],
-	[141, 'var_declaration'],
-	[142, 'var_spec'],
-	[143, 'var_spec_list'],
-	[144, 'function_declaration'],
-	[145, 'method_declaration'],
-	[146, 'type_parameter_list'],
-	[147, 'type_parameter_declaration'],
-	[148, 'parameter_list'],
-	[149, 'parameter_declaration'],
-	[150, 'variadic_parameter_declaration'],
-	[151, 'type_alias'],
-	[152, 'type_declaration'],
-	[153, 'type_spec'],
-	[154, 'expression_list'],
-	[155, 'parenthesized_type'],
-	[156, '_simple_type'],
-	[157, 'generic_type'],
-	[158, 'type_arguments'],
-	[159, 'pointer_type'],
-	[160, 'array_type'],
-	[161, 'implicit_length_array_type'],
-	[162, 'slice_type'],
-	[163, 'struct_type'],
-	[164, 'negated_type'],
-	[165, 'field_declaration_list'],
-	[166, 'field_declaration'],
-	[167, 'interface_type'],
-	[168, 'method_elem'],
-	[169, 'type_elem'],
-	[170, 'map_type'],
-	[171, 'channel_type'],
-	[172, 'function_type'],
-	[173, 'block'],
-	[174, 'statement_list'],
-	[175, '_statement'],
-	[176, 'empty_statement'],
-	[177, '_simple_statement'],
-	[178, 'expression_statement'],
-	[179, 'send_statement'],
-	[180, 'receive_statement'],
-	[181, 'inc_statement'],
-	[182, 'dec_statement'],
-	[183, 'assignment_statement'],
-	[184, 'short_var_declaration'],
-	[185, 'labeled_statement'],
-	[186, 'empty_labeled_statement'],
-	[187, 'fallthrough_statement'],
-	[188, 'break_statement'],
-	[189, 'continue_statement'],
-	[190, 'goto_statement'],
-	[191, 'return_statement'],
-	[192, 'go_statement'],
-	[193, 'defer_statement'],
-	[194, 'if_statement'],
-	[195, 'for_statement'],
-	[196, 'for_clause'],
-	[197, 'range_clause'],
-	[198, 'expression_switch_statement'],
-	[199, 'expression_case'],
-	[200, 'default_case'],
-	[201, 'type_switch_statement'],
-	[202, '_type_switch_header'],
-	[203, 'type_case'],
-	[204, 'select_statement'],
-	[205, 'communication_case'],
-	[206, '_expression'],
-	[207, 'parenthesized_expression'],
-	[208, 'call_expression'],
-	[209, 'variadic_argument'],
-	[210, 'special_argument_list'],
-	[211, 'argument_list'],
-	[212, 'selector_expression'],
-	[213, 'index_expression'],
-	[214, 'slice_expression'],
-	[215, 'type_assertion_expression'],
-	[216, 'type_conversion_expression'],
-	[217, 'type_instantiation_expression'],
-	[218, 'composite_literal'],
-	[219, 'literal_value'],
-	[220, 'literal_element'],
-	[221, 'keyed_element'],
-	[222, 'func_literal'],
-	[223, 'unary_expression'],
-	[224, 'binary_expression'],
-	[225, 'qualified_type'],
-	[226, 'raw_string_literal'],
-	[227, 'interpreted_string_literal'],
-	[228, 'escape_sequence'],
-	[229, 'int_literal'],
-	[230, 'float_literal'],
-	[231, 'imaginary_literal'],
-	[232, 'rune_literal'],
-	[233, 'float_literal_arm4'],
-	[234, 'imaginary_literal_arm9'],
-	[235, 'source_file_arm1'],
-	[236, 'source_file_arm2'],
-	[237, 'import_specs'],
-	[238, 'type_parameter_declarations'],
-	[239, 'parameter_list_elements'],
-	[240, 'type_declaration_elements'],
-	[241, 'type_elems'],
-	[242, 'field_declarations'],
-	[243, 'interface_elems'],
-	[244, 'statements'],
-	[245, 'call_expression_arm1'],
-	[246, 'call_expression_arm2'],
-	[247, 'argument_list_elements'],
-	[248, 'types'],
-	[249, 'literal_value_elements'],
-	[250, 'import_spec_list_arm'],
-	[251, 'import_spec_list_group'],
-	[252, 'const_declaration_arm'],
-	[253, 'const_spec_group'],
-	[254, 'var_spec_arm'],
-	[255, 'type_declaration_group'],
-	[256, 'type_declaration_arm'],
-	[257, 'field_declaration_list_group'],
-	[258, 'field_declaration_arm'],
-	[259, 'interface_type_group'],
-	[260, 'statement_list_group'],
-	[261, 'statement_list_arm'],
-	[262, 'receive_statement_group'],
-	[263, 'special_argument_list_group'],
-	[264, 'channel_type_bidirectional'],
-	[265, 'channel_type_send_only'],
-	[266, 'channel_type_receive_only'],
-	[267, 'rune_literal_escaped'],
-	[269, 'source_file_repeat1'],
-	[270, 'const_spec_repeat1'],
-	[271, 'var_spec_repeat1'],
-	[272, 'var_spec_list_repeat1'],
-	[273, 'expression_list_repeat1'],
-	[274, 'field_declaration_repeat1'],
-	[275, 'type_elem_repeat1'],
-	[276, 'expression_switch_statement_repeat1'],
-	[277, 'type_switch_statement_repeat1'],
-	[278, 'type_case_repeat1'],
-	[279, 'select_statement_repeat1'],
-	[280, 'interpreted_string_literal_repeat1'],
-	[281, 'import_specs_repeat1'],
-	[282, 'type_parameter_declarations_repeat1'],
-	[283, 'parameter_list_elements_repeat1'],
-	[284, 'type_declaration_elements_repeat1'],
-	[285, 'type_elems_repeat1'],
-	[286, 'field_declarations_repeat1'],
-	[287, 'interface_elems_repeat1'],
-	[288, 'statements_repeat1'],
-	[289, 'argument_list_elements_repeat1'],
-	[290, 'types_repeat1'],
-	[291, 'literal_value_elements_repeat1'],
-	[292, 'const_declaration_arm_repeat1'],
-	[293, 'type_constraint'],
+	[132, '_longest_token'],
+	[133, 'source_file'],
+	[134, 'package_clause'],
+	[135, 'import_declaration'],
+	[136, 'import_spec'],
+	[137, 'dot'],
+	[138, 'import_spec_list'],
+	[139, '_declaration'],
+	[140, 'const_declaration'],
+	[141, 'const_spec'],
+	[142, 'var_declaration'],
+	[143, 'var_spec'],
+	[144, 'var_spec_list'],
+	[145, 'function_declaration'],
+	[146, 'method_declaration'],
+	[147, 'type_parameter_list'],
+	[148, 'type_parameter_declaration'],
+	[149, 'parameter_list'],
+	[150, 'parameter_declaration'],
+	[151, 'variadic_parameter_declaration'],
+	[152, 'type_alias'],
+	[153, 'type_declaration'],
+	[154, 'type_spec'],
+	[155, 'expression_list'],
+	[156, 'parenthesized_type'],
+	[157, '_simple_type'],
+	[158, 'generic_type'],
+	[159, 'type_arguments'],
+	[160, 'pointer_type'],
+	[161, 'array_type'],
+	[162, 'implicit_length_array_type'],
+	[163, 'slice_type'],
+	[164, 'struct_type'],
+	[165, 'negated_type'],
+	[166, 'field_declaration_list'],
+	[167, 'field_declaration'],
+	[168, 'interface_type'],
+	[169, 'method_elem'],
+	[170, 'type_elem'],
+	[171, 'map_type'],
+	[172, 'channel_type'],
+	[173, 'function_type'],
+	[174, 'block'],
+	[175, 'statement_list'],
+	[176, '_statement'],
+	[177, 'empty_statement'],
+	[178, '_simple_statement'],
+	[179, 'expression_statement'],
+	[180, 'send_statement'],
+	[181, 'receive_statement'],
+	[182, 'inc_statement'],
+	[183, 'dec_statement'],
+	[184, 'assignment_statement'],
+	[185, 'short_var_declaration'],
+	[186, 'labeled_statement'],
+	[187, 'empty_labeled_statement'],
+	[188, 'fallthrough_statement'],
+	[189, 'break_statement'],
+	[190, 'continue_statement'],
+	[191, 'goto_statement'],
+	[192, 'return_statement'],
+	[193, 'go_statement'],
+	[194, 'defer_statement'],
+	[195, 'if_statement'],
+	[196, 'for_statement'],
+	[197, 'for_clause'],
+	[198, 'range_clause'],
+	[199, 'expression_switch_statement'],
+	[200, 'expression_case'],
+	[201, 'default_case'],
+	[202, 'type_switch_statement'],
+	[203, '_type_switch_header'],
+	[204, 'type_case'],
+	[205, 'select_statement'],
+	[206, 'communication_case'],
+	[207, '_expression'],
+	[208, 'parenthesized_expression'],
+	[209, 'call_expression'],
+	[210, 'variadic_argument'],
+	[211, 'special_argument_list'],
+	[212, 'argument_list'],
+	[213, 'selector_expression'],
+	[214, 'index_expression'],
+	[215, 'slice_expression'],
+	[216, 'type_assertion_expression'],
+	[217, 'type_conversion_expression'],
+	[218, 'type_instantiation_expression'],
+	[219, 'composite_literal'],
+	[220, 'literal_value'],
+	[221, 'literal_element'],
+	[222, 'keyed_element'],
+	[223, 'func_literal'],
+	[224, 'unary_expression'],
+	[225, 'binary_expression'],
+	[226, 'qualified_type'],
+	[227, 'raw_string_literal'],
+	[228, 'interpreted_string_literal'],
+	[229, 'escape_sequence'],
+	[230, 'int_literal'],
+	[231, 'float_literal'],
+	[232, 'imaginary_literal'],
+	[233, 'rune_literal'],
+	[234, 'float_literal_arm4'],
+	[235, 'imaginary_literal_arm9'],
+	[236, 'source_file_arm1'],
+	[237, 'source_file_arm2'],
+	[238, 'import_specs'],
+	[239, 'type_parameter_declarations'],
+	[240, 'parameter_list_elements'],
+	[241, 'type_declaration_elements'],
+	[242, 'type_elems'],
+	[243, 'field_declarations'],
+	[244, 'interface_elems'],
+	[245, 'statements'],
+	[246, 'call_expression_arm1'],
+	[247, 'call_expression_arm2'],
+	[248, 'argument_list_elements'],
+	[249, 'types'],
+	[250, 'literal_value_elements'],
+	[251, 'import_spec_list_arm'],
+	[252, 'import_spec_list_group'],
+	[253, 'const_declaration_arm'],
+	[254, 'const_spec_group'],
+	[255, 'var_spec_arm'],
+	[256, 'type_declaration_group'],
+	[257, 'type_declaration_arm'],
+	[258, 'field_declaration_list_group'],
+	[259, 'field_declaration_arm'],
+	[260, 'interface_type_group'],
+	[261, 'statement_list_group'],
+	[262, 'statement_list_arm'],
+	[263, 'receive_statement_group'],
+	[264, 'special_argument_list_group'],
+	[265, 'channel_type_bidirectional'],
+	[266, 'channel_type_send_only'],
+	[267, 'channel_type_receive_only'],
+	[268, 'rune_literal_escaped'],
+	[270, 'source_file_repeat1'],
+	[271, 'const_spec_repeat1'],
+	[272, 'var_spec_repeat1'],
+	[273, 'var_spec_list_repeat1'],
+	[274, 'expression_list_repeat1'],
+	[275, 'field_declaration_repeat1'],
+	[276, 'type_elem_repeat1'],
+	[277, 'expression_switch_statement_repeat1'],
+	[278, 'type_switch_statement_repeat1'],
+	[279, 'type_case_repeat1'],
+	[280, 'select_statement_repeat1'],
+	[281, 'interpreted_string_literal_repeat1'],
+	[282, 'import_specs_repeat1'],
+	[283, 'type_parameter_declarations_repeat1'],
+	[284, 'parameter_list_elements_repeat1'],
+	[285, 'type_declaration_elements_repeat1'],
+	[286, 'type_elems_repeat1'],
+	[287, 'field_declarations_repeat1'],
+	[288, 'interface_elems_repeat1'],
+	[289, 'statements_repeat1'],
+	[290, 'argument_list_elements_repeat1'],
+	[291, 'types_repeat1'],
+	[292, 'literal_value_elements_repeat1'],
+	[293, 'const_declaration_arm_repeat1'],
+	[294, 'type_constraint'],
 	[65535, 'ERROR']
 ]);
 
@@ -859,6 +862,10 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Caret;
 		case 'amp':
 			return TSKindId.Amp;
+		case 'amp_amp':
+			return TSKindId.AmpAmp;
+		case 'amp_caret':
+			return TSKindId.AmpCaret;
 		case 'slash':
 			return TSKindId.Slash;
 		case 'percent':
@@ -867,8 +874,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.LtLt;
 		case 'gt_gt':
 			return TSKindId.GtGt;
-		case 'amp_caret':
-			return TSKindId.AmpCaret;
 		case 'eq_eq':
 			return TSKindId.EqEq;
 		case 'bang_eq':
@@ -881,10 +886,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Gt;
 		case 'gt_eq':
 			return TSKindId.GtEq;
-		case 'amp_amp':
-			return TSKindId.AmpAmp;
-		case 'pipe_pipe':
-			return TSKindId.PipePipe;
 		case 'bquote':
 			return TSKindId.Bquote;
 		case 'dquote':
@@ -999,6 +1000,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.RuneLiteralEscapedBigU;
 		case 'rune_literal_escaped_char':
 			return TSKindId.RuneLiteralEscapedChar;
+		case 'pipe_pipe':
+			return TSKindId.PipePipe;
 		case '_tight':
 			return TSKindId.Tight;
 		case '_space':
@@ -1015,6 +1018,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Indent;
 		case '_dedent':
 			return TSKindId.Dedent;
+		case '_longest_token':
+			return TSKindId._LongestToken;
 		case 'source_file':
 			return TSKindId.SourceFile;
 		case 'package_clause':
@@ -1435,6 +1440,10 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Caret;
 		case '&':
 			return TSKindId.Amp;
+		case '&&':
+			return TSKindId.AmpAmp;
+		case '&^':
+			return TSKindId.AmpCaret;
 		case '/':
 			return TSKindId.Slash;
 		case '%':
@@ -1443,8 +1452,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.LtLt;
 		case '>>':
 			return TSKindId.GtGt;
-		case '&^':
-			return TSKindId.AmpCaret;
 		case '==':
 			return TSKindId.EqEq;
 		case '!=':
@@ -1457,10 +1464,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Gt;
 		case '>=':
 			return TSKindId.GtEq;
-		case '&&':
-			return TSKindId.AmpAmp;
-		case '||':
-			return TSKindId.PipePipe;
 		case '`':
 			return TSKindId.Bquote;
 		case '"':
@@ -1491,6 +1494,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.CaretEq;
 		case 'chan':
 			return TSKindId.ChanKeyword;
+		case '||':
+			return TSKindId.PipePipe;
 		default:
 			throw new TypeError(`unknown kind name ${kindName}`);
 	}
@@ -1786,6 +1791,9 @@ export interface ConstDeclaration {
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
+	readonly __looseHints__?: {
+		readonly content: BareArray<ConstDeclarationArm>;
+	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.ConstSpec | T.ConstDeclarationArm>;
 	};
@@ -1825,6 +1833,9 @@ export interface VarDeclaration {
 	readonly _content: VarSpec | VarSpecList;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
+	};
+	readonly __looseHints__?: {
+		readonly content: BareArray<VarSpecList>;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.VarSpec | T.VarSpecList>;
@@ -1896,7 +1907,7 @@ export interface FunctionDeclaration {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameterDeclaration> | TypeParameterDeclarations;
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
-		readonly body?: readonly (StatementListArm | EmptyLabeledStatement)[];
+		readonly return_type?: BareArray<ParameterList>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -1949,7 +1960,7 @@ export interface MethodDeclaration {
 	readonly __looseHints__?: {
 		readonly receiver: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
-		readonly body?: readonly (StatementListArm | EmptyLabeledStatement)[];
+		readonly return_type?: BareArray<ParameterList>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -2378,9 +2389,6 @@ export interface StructType {
 	readonly __wrapperHints__?: {
 		readonly field_declaration_list: FieldDeclarationList;
 	};
-	readonly __looseHints__?: {
-		readonly field_declaration_list: readonly FieldDeclarations[];
-	};
 	readonly __slotHints__?: {
 		readonly fieldDeclarationList: SlotHint<NonNullable<T.FieldDeclarationList>>;
 	};
@@ -2448,17 +2456,6 @@ export interface FieldDeclaration {
 	};
 	readonly __wrapperHints__?: {
 		readonly field_declaration_arm: FieldDeclarationArm;
-	};
-	readonly __looseHints__?: {
-		readonly field_declaration_arm?: readonly (
-			| {
-					readonly $type: TSKindId.PointerType;
-					readonly type: () => Identifier | QualifiedType | GenericType;
-			  }
-			| Identifier
-			| QualifiedType
-			| GenericType
-		)[];
 	};
 	readonly __refusedWords__?: {
 		readonly names: _W0;
@@ -2528,6 +2525,7 @@ export interface MethodElem {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
+		readonly return_type?: BareArray<ParameterList>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -2597,6 +2595,7 @@ export interface FunctionType {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
+		readonly result?: BareArray<ParameterList>;
 	};
 	readonly __refusedWords__?: {
 		readonly result: _W0;
@@ -2623,9 +2622,6 @@ export interface Block {
 	};
 	readonly __wrapperHints__?: {
 		readonly statement_list: StatementList;
-	};
-	readonly __looseHints__?: {
-		readonly statement_list?: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __slotHints__?: {
 		readonly statementList: SlotHint<NonNullable<T.StatementList>, true>;
@@ -3034,9 +3030,6 @@ export interface IfStatement {
 	readonly __wrapperHints__?: {
 		readonly consequence: Block;
 	};
-	readonly __looseHints__?: {
-		readonly consequence: readonly (StatementListArm | EmptyLabeledStatement)[];
-	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
 	};
@@ -3070,9 +3063,6 @@ export interface ForStatement {
 	};
 	readonly __wrapperHints__?: {
 		readonly body: Block;
-	};
-	readonly __looseHints__?: {
-		readonly body: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __refusedWords__?: {
 		readonly content: _W0;
@@ -3183,7 +3173,6 @@ export interface ExpressionCase {
 	};
 	readonly __looseHints__?: {
 		readonly value: NonEmptyArray<Expression>;
-		readonly statement_list?: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __slotHints__?: {
 		readonly value: SlotHint<NonNullable<T.ExpressionCase.Config>['value']>;
@@ -3207,9 +3196,6 @@ export interface DefaultCase {
 	};
 	readonly __wrapperHints__?: {
 		readonly statement_list: StatementList;
-	};
-	readonly __looseHints__?: {
-		readonly statement_list?: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __slotHints__?: {
 		readonly statementList: SlotHint<NonNullable<T.StatementList>, true>;
@@ -3277,9 +3263,6 @@ export interface TypeCase {
 	readonly __wrapperHints__?: {
 		readonly statement_list: StatementList;
 	};
-	readonly __looseHints__?: {
-		readonly statement_list?: readonly (StatementListArm | EmptyLabeledStatement)[];
-	};
 	readonly __refusedWords__?: {
 		readonly types: _W0;
 	};
@@ -3316,9 +3299,6 @@ export interface CommunicationCase {
 	};
 	readonly __wrapperHints__?: {
 		readonly statement_list: StatementList;
-	};
-	readonly __looseHints__?: {
-		readonly statement_list?: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __slotHints__?: {
 		readonly communication: SlotHint<T.SendStatement | T.ReceiveStatement>;
@@ -3586,6 +3566,9 @@ export interface TypeConversionExpression {
 			| Expression;
 		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
 	};
+	readonly __looseHints__?: {
+		readonly trailing_comma?: TSKindId.Comma | 0 | null;
+	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 		readonly operand: _W0;
@@ -3759,6 +3742,9 @@ export interface LiteralElement {
 			| Expression
 			| LiteralValue;
 	};
+	readonly __looseHints__?: {
+		readonly content: BareArray<LiteralValue>;
+	};
 	readonly __refusedWords__?: {
 		readonly content: _W0;
 	};
@@ -3785,8 +3771,8 @@ export interface KeyedElement {
 		readonly value: LiteralElement;
 	};
 	readonly __looseHints__?: {
-		readonly key: readonly (Expression | LiteralValue)[];
-		readonly value: readonly (Expression | LiteralValue)[];
+		readonly key: BareArray<LiteralValue>;
+		readonly value: BareArray<LiteralValue>;
 	};
 	readonly __slotHints__?: {
 		readonly key: SlotHint<NonNullable<T.KeyedElement.Config>['key']>;
@@ -3820,7 +3806,7 @@ export interface FuncLiteral {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
-		readonly body: readonly (StatementListArm | EmptyLabeledStatement)[];
+		readonly return_type?: BareArray<ParameterList>;
 	};
 	readonly __refusedWords__?: {
 		readonly returnType: _W0;
@@ -5018,6 +5004,9 @@ export interface SpecialArgumentListGroup {
 			| Expression
 		)[];
 		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
+	};
+	readonly __looseHints__?: {
+		readonly trailing_comma?: TSKindId.Comma | 0 | null;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
@@ -11348,15 +11337,20 @@ export namespace VarSpecList {
 				elements: ListItems<Admit<T.VarSpec>[]>
 		  ];
 	export type LooseArgs =
-		| [...elements: (T.VarSpecList.Loose | LooseValue<T.VarSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]]
+		| [...elements: LooseValue<T.VarSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]]
 		| [
 				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
-				...elements: (T.VarSpecList.Loose | LooseValue<T.VarSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]
+				...elements: LooseValue<T.VarSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
 		  ]
 		| [elements: ListItems<LooseValue<T.VarSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>]
 		| [
 				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 				elements: ListItems<LooseValue<T.VarSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>
+		  ]
+		| [list: Admit<T.VarSpecList> | T.VarSpecList.LooseConfig]
+		| [
+				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+				list: Admit<T.VarSpecList> | T.VarSpecList.LooseConfig
 		  ];
 	export type Kind = TSKindId.VarSpecList;
 }
@@ -11643,9 +11637,9 @@ export namespace ExpressionList {
 		| [children: ListItems<NonEmptyArgs<Admit<T.Expression>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					T.ExpressionList.Loose | LooseValue<T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| NonEmptyArgs<LooseValue<T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [Admit<T.ExpressionList> | T.ExpressionList.LooseConfig]
 		  ]
 		| [children: ListItems<NonEmptyArgs<LooseValue<T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.ExpressionList;
@@ -12025,9 +12019,9 @@ export namespace TypeElem {
 		| [children: ListItems<NonEmptyArgs<Admit<T.Type>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					T.TypeElem.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [Admit<T.TypeElem> | T.TypeElem.LooseConfig]
 		  ]
 		| [children: ListItems<NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.TypeElem;
@@ -12774,10 +12768,9 @@ export namespace SelectStatement {
 		| [children: ListItems<Admit<(T.CommunicationCase | T.DefaultCase)[]>>];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.SelectStatement.Loose
-					| LooseValue<T.CommunicationCase | T.DefaultCase, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				)[]
+				...children:
+					| LooseValue<T.CommunicationCase | T.DefaultCase, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					| [Admit<T.SelectStatement> | T.SelectStatement.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -13073,8 +13066,8 @@ export namespace TypeConversionExpression {
 		>;
 		readonly $snapshot: () => Snapshot<T.TypeConversionExpression['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.TypeConversionExpression>, 'trailingComma'> | LooseConfig;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.TypeConversionExpression>, 'trailingComma'> & Options;
+	export type Loose = LooseFor<TSKindId.TypeConversionExpression>;
+	export type LooseConfig = LooseConfigFor<TSKindId.TypeConversionExpression>;
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.TypeConversionExpression>, 'trailingComma'>,
 		options?: T.TypeConversionExpression.Options
@@ -13368,15 +13361,14 @@ export namespace InterpretedStringLiteral {
 		| [children: ListItems<Admit<(T.InterpretedStringLiteralContent | T.EscapeSequence)[]>>];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.InterpretedStringLiteral.Loose
+				...children:
 					| LooseValue<
 							T.InterpretedStringLiteralContent | T.EscapeSequence,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
-					  >
-				)[]
+					  >[]
+					| [Admit<T.InterpretedStringLiteral> | T.InterpretedStringLiteral.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -14275,36 +14267,37 @@ export namespace ImportSpecs {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.ImportSpecs.Loose
 					| LooseValue<
 							T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
 					  >
+					| T.ImportSpec.LooseConfig
 				>
 		  ]
 		| [
 				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 				...elements: NonEmptyArgs<
-					| T.ImportSpecs.Loose
 					| LooseValue<
 							T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
 					  >
+					| T.ImportSpec.LooseConfig
 				>
 		  ]
 		| [
 				elements: ListItems<
 					NonEmptyArgs<
-						LooseValue<
-							T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-						>
+						| LooseValue<
+								T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap
+						  >
+						| T.ImportSpec.LooseConfig
 					>
 				>
 		  ]
@@ -14312,14 +14305,20 @@ export namespace ImportSpecs {
 				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 				elements: ListItems<
 					NonEmptyArgs<
-						LooseValue<
-							T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-						>
+						| LooseValue<
+								T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap
+						  >
+						| T.ImportSpec.LooseConfig
 					>
 				>
+		  ]
+		| [list: Admit<T.ImportSpecs> | T.ImportSpecs.LooseConfig]
+		| [
+				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+				list: Admit<T.ImportSpecs> | T.ImportSpecs.LooseConfig
 		  ];
 	export type Kind = TSKindId.ImportSpecs;
 	type NonEmptySlots = Proven<
@@ -14362,15 +14361,13 @@ export namespace TypeParameterDeclarations {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.TypeParameterDeclarations.Loose
-					| LooseValue<T.TypeParameterDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.TypeParameterDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.TypeParameterDeclarations.Loose
-					| LooseValue<T.TypeParameterDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.TypeParameterDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
@@ -14383,6 +14380,11 @@ export namespace TypeParameterDeclarations {
 				elements: ListItems<
 					NonEmptyArgs<LooseValue<T.TypeParameterDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 				>
+		  ]
+		| [list: Admit<T.TypeParameterDeclarations> | T.TypeParameterDeclarations.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.TypeParameterDeclarations> | T.TypeParameterDeclarations.LooseConfig
 		  ];
 	export type Kind = TSKindId.TypeParameterDeclarations;
 	type NonEmptySlots = Proven<
@@ -14425,25 +14427,23 @@ export namespace ParameterListElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.ParameterListElements.Loose
-					| LooseValue<
-							T.ParameterDeclaration | T.VariadicParameterDeclaration,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
+					LooseValue<
+						T.ParameterDeclaration | T.VariadicParameterDeclaration,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.ParameterListElements.Loose
-					| LooseValue<
-							T.ParameterDeclaration | T.VariadicParameterDeclaration,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
+					LooseValue<
+						T.ParameterDeclaration | T.VariadicParameterDeclaration,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>
 				>
 		  ]
 		| [
@@ -14470,6 +14470,11 @@ export namespace ParameterListElements {
 						>
 					>
 				>
+		  ]
+		| [list: Admit<T.ParameterListElements> | T.ParameterListElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.ParameterListElements> | T.ParameterListElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.ParameterListElements;
 	type NonEmptySlots = Proven<
@@ -14512,15 +14517,13 @@ export namespace TypeDeclarationElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.TypeDeclarationElements.Loose
-					| LooseValue<T.TypeSpec | T.TypeAlias, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.TypeSpec | T.TypeAlias, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
 				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 				...elements: NonEmptyArgs<
-					| T.TypeDeclarationElements.Loose
-					| LooseValue<T.TypeSpec | T.TypeAlias, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.TypeSpec | T.TypeAlias, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
@@ -14533,6 +14536,11 @@ export namespace TypeDeclarationElements {
 				elements: ListItems<
 					NonEmptyArgs<LooseValue<T.TypeSpec | T.TypeAlias, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 				>
+		  ]
+		| [list: Admit<T.TypeDeclarationElements> | T.TypeDeclarationElements.LooseConfig]
+		| [
+				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+				list: Admit<T.TypeDeclarationElements> | T.TypeDeclarationElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.TypeDeclarationElements;
 	type NonEmptySlots = Proven<
@@ -14572,21 +14580,20 @@ export namespace TypeElems {
 				elements: ListItems<NonEmptyArgs<Admit<T.TypeElem>>>
 		  ];
 	export type LooseArgs =
-		| [
-				...elements: NonEmptyArgs<
-					T.TypeElems.Loose | LooseValue<T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
+		| [...elements: NonEmptyArgs<LooseValue<T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-				...elements: NonEmptyArgs<
-					T.TypeElems.Loose | LooseValue<T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...elements: NonEmptyArgs<LooseValue<T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 		  ]
 		| [elements: ListItems<NonEmptyArgs<LooseValue<T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				elements: ListItems<NonEmptyArgs<LooseValue<T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>
+		  ]
+		| [list: Admit<T.TypeElems> | T.TypeElems.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.TypeElems> | T.TypeElems.LooseConfig
 		  ];
 	export type Kind = TSKindId.TypeElems;
 	type NonEmptySlots = Proven<
@@ -14626,16 +14633,10 @@ export namespace FieldDeclarations {
 				elements: ListItems<NonEmptyArgs<Admit<T.FieldDeclaration>>>
 		  ];
 	export type LooseArgs =
-		| [
-				...elements: NonEmptyArgs<
-					T.FieldDeclarations.Loose | LooseValue<T.FieldDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
+		| [...elements: NonEmptyArgs<LooseValue<T.FieldDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>]
 		| [
 				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
-				...elements: NonEmptyArgs<
-					T.FieldDeclarations.Loose | LooseValue<T.FieldDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...elements: NonEmptyArgs<LooseValue<T.FieldDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 		  ]
 		| [
 				elements: ListItems<
@@ -14647,6 +14648,11 @@ export namespace FieldDeclarations {
 				elements: ListItems<
 					NonEmptyArgs<LooseValue<T.FieldDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 				>
+		  ]
+		| [list: Admit<T.FieldDeclarations> | T.FieldDeclarations.LooseConfig]
+		| [
+				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+				list: Admit<T.FieldDeclarations> | T.FieldDeclarations.LooseConfig
 		  ];
 	export type Kind = TSKindId.FieldDeclarations;
 	type NonEmptySlots = Proven<
@@ -14688,15 +14694,13 @@ export namespace InterfaceElems {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.InterfaceElems.Loose
-					| LooseValue<T.MethodElem | T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.MethodElem | T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
 				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 				...elements: NonEmptyArgs<
-					| T.InterfaceElems.Loose
-					| LooseValue<T.MethodElem | T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.MethodElem | T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
@@ -14709,6 +14713,11 @@ export namespace InterfaceElems {
 				elements: ListItems<
 					NonEmptyArgs<LooseValue<T.MethodElem | T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 				>
+		  ]
+		| [list: Admit<T.InterfaceElems> | T.InterfaceElems.LooseConfig]
+		| [
+				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+				list: Admit<T.InterfaceElems> | T.InterfaceElems.LooseConfig
 		  ];
 	export type Kind = TSKindId.InterfaceElems;
 	type NonEmptySlots = Proven<
@@ -14748,21 +14757,20 @@ export namespace Statements {
 				elements: ListItems<NonEmptyArgs<Admit<T.Statement>>>
 		  ];
 	export type LooseArgs =
-		| [
-				...elements: NonEmptyArgs<
-					T.Statements.Loose | LooseValue<T.Statement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
+		| [...elements: NonEmptyArgs<LooseValue<T.Statement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>]
 		| [
 				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
-				...elements: NonEmptyArgs<
-					T.Statements.Loose | LooseValue<T.Statement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...elements: NonEmptyArgs<LooseValue<T.Statement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 		  ]
 		| [elements: ListItems<NonEmptyArgs<LooseValue<T.Statement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>]
 		| [
 				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 				elements: ListItems<NonEmptyArgs<LooseValue<T.Statement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>
+		  ]
+		| [list: Admit<T.Statements> | T.Statements.LooseConfig]
+		| [
+				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+				list: Admit<T.Statements> | T.Statements.LooseConfig
 		  ];
 	export type Kind = TSKindId.Statements;
 	type NonEmptySlots = Proven<
@@ -14857,15 +14865,13 @@ export namespace ArgumentListElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.ArgumentListElements.Loose
-					| LooseValue<T.Expression | T.VariadicArgument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.Expression | T.VariadicArgument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.ArgumentListElements.Loose
-					| LooseValue<T.Expression | T.VariadicArgument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.Expression | T.VariadicArgument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
@@ -14878,6 +14884,11 @@ export namespace ArgumentListElements {
 				elements: ListItems<
 					NonEmptyArgs<LooseValue<T.Expression | T.VariadicArgument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 				>
+		  ]
+		| [list: Admit<T.ArgumentListElements> | T.ArgumentListElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.ArgumentListElements> | T.ArgumentListElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.ArgumentListElements;
 	type NonEmptySlots = Proven<
@@ -14917,15 +14928,20 @@ export namespace Types {
 				elements: ListItems<NonEmptyArgs<Admit<T.Type>>>
 		  ];
 	export type LooseArgs =
-		| [...elements: NonEmptyArgs<T.Types.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>]
+		| [...elements: NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-				...elements: NonEmptyArgs<T.Types.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+				...elements: NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 		  ]
 		| [elements: ListItems<NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				elements: ListItems<NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>
+		  ]
+		| [list: Admit<T.Types> | T.Types.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.Types> | T.Types.LooseConfig
 		  ];
 	export type Kind = TSKindId.Types;
 	type NonEmptySlots = Proven<
@@ -14968,15 +14984,13 @@ export namespace LiteralValueElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.LiteralValueElements.Loose
-					| LooseValue<T.LiteralElement | T.KeyedElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.LiteralElement | T.KeyedElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.LiteralValueElements.Loose
-					| LooseValue<T.LiteralElement | T.KeyedElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.LiteralElement | T.KeyedElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
@@ -14989,6 +15003,11 @@ export namespace LiteralValueElements {
 				elements: ListItems<
 					NonEmptyArgs<LooseValue<T.LiteralElement | T.KeyedElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 				>
+		  ]
+		| [list: Admit<T.LiteralValueElements> | T.LiteralValueElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.LiteralValueElements> | T.LiteralValueElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.LiteralValueElements;
 	type NonEmptySlots = Proven<
@@ -15055,23 +15074,20 @@ export namespace ConstDeclarationArm {
 				elements: ListItems<Admit<T.ConstSpec>[]>
 		  ];
 	export type LooseArgs =
-		| [
-				...elements: (
-					| T.ConstDeclarationArm.Loose
-					| LooseValue<T.ConstSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				)[]
-		  ]
+		| [...elements: LooseValue<T.ConstSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]]
 		| [
 				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
-				...elements: (
-					| T.ConstDeclarationArm.Loose
-					| LooseValue<T.ConstSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				)[]
+				...elements: LooseValue<T.ConstSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
 		  ]
 		| [elements: ListItems<LooseValue<T.ConstSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>]
 		| [
 				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 				elements: ListItems<LooseValue<T.ConstSpec, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>
+		  ]
+		| [list: Admit<T.ConstDeclarationArm> | T.ConstDeclarationArm.LooseConfig]
+		| [
+				options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+				list: Admit<T.ConstDeclarationArm> | T.ConstDeclarationArm.LooseConfig
 		  ];
 	export type Kind = TSKindId.ConstDeclarationArm;
 }
@@ -15376,8 +15392,8 @@ export namespace SpecialArgumentListGroup {
 		>;
 		readonly $snapshot: () => Snapshot<T.SpecialArgumentListGroup['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.SpecialArgumentListGroup>, 'trailingComma'> | LooseConfig;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.SpecialArgumentListGroup>, 'trailingComma'> & Options;
+	export type Loose = LooseFor<TSKindId.SpecialArgumentListGroup>;
+	export type LooseConfig = LooseConfigFor<TSKindId.SpecialArgumentListGroup>;
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.SpecialArgumentListGroup>, 'trailingComma'>,
 		options?: T.SpecialArgumentListGroup.Options
@@ -15663,9 +15679,9 @@ export namespace TypeConstraint {
 		| [children: ListItems<NonEmptyArgs<Admit<T.Type>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					T.TypeConstraint.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [Admit<T.TypeConstraint> | T.TypeConstraint.LooseConfig]
 		  ]
 		| [children: ListItems<NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.TypeConstraint;

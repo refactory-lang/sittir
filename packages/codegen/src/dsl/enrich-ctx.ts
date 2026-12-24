@@ -9,6 +9,7 @@ export interface EnrichCtxInit {
 	readonly rulesBag: Record<string, Rule>;
 	readonly supertypeNames: ReadonlySet<string>;
 	readonly externals: readonly RuleListEntry[];
+	readonly sentinels: ReadonlySet<string>;
 	readonly inline: ReadonlySet<string>;
 	readonly extras: readonly RuleListEntry[];
 	readonly word: string | null;
@@ -90,6 +91,7 @@ export class EnrichCtx implements EnrichCtxFields {
 	readonly rulesBag: Record<string, Rule>;
 	readonly supertypeNames: ReadonlySet<string>;
 	readonly externals: readonly RuleListEntry[];
+	readonly sentinels: ReadonlySet<string>;
 	readonly inline: ReadonlySet<string>;
 	readonly extras: readonly RuleListEntry[];
 	readonly word: string | null;
@@ -111,6 +113,7 @@ export class EnrichCtx implements EnrichCtxFields {
 		this.rulesBag = fields.rulesBag;
 		this.supertypeNames = fields.supertypeNames;
 		this.externals = fields.externals;
+		this.sentinels = fields.sentinels;
 		this.inline = fields.inline;
 		this.extras = fields.extras;
 		this.word = fields.word;

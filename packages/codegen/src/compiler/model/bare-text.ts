@@ -16,6 +16,7 @@ import {
 	isFixedTextLeaf,
 	isNodeRef,
 	isPatternLeaf,
+	canonicalSeparatedListField,
 	storageKindOfRef,
 	storageNodeOf,
 	type AssembledNode,
@@ -30,7 +31,6 @@ import { findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import { bareSlotKinds, bareSlotOf, slotResolverKinds } from './from.ts';
 import { classifyFactoryEmission, forwardedTargetKind, lexedContentSlot, soleSlotFacts, transparentWrapperContentSlot } from './shared.ts';
 import { slotKindNames } from './slot-kinds.ts';
-import { endsAChain } from './wrapper-chain.ts';
 
 export function isAffixedLeaf(node: AssembledNode | undefined): boolean {
 	if (node === undefined || lexedContentSlot(node) === undefined) return false;
@@ -96,8 +96,28 @@ export function listViewTarget(
 	return storageNodeOf(list) instanceof AssembledList && owner !== undefined ? { owner, list: list as AssembledList | AssembledAlias<AssembledList> } : undefined;
 }
 
+export function itemsSlotOf(kind: AssembledNode, nodeMap: NodeMap): { readonly holder: AssembledNode; readonly slot: AssembledNonterminal } | undefined {
+	const list = listViewTarget(kind, nodeMap)?.list;
+	if (list !== undefined) return { holder: list, slot: canonicalSeparatedListField(storageNodeOf(list)) };
+	const sole = soleSlotFacts(kind, nodeMap);
+	return sole?.multiple === true ? { holder: kind, slot: sole.slot } : undefined;
+}
+
 export function isListKind(kind: AssembledNode, nodeMap: NodeMap): boolean {
 	return kind.rawFactoryName !== undefined && listViewTarget(kind, nodeMap) !== undefined;
+}
+
+function heldGroupDefaults(
+	field: { readonly values: readonly NodeOrTerminal[] },
+	nodeMap: NodeMap,
+	defaultOf: (group: AssembledSupertype) => NodeBackedRef | undefined
+): readonly string[] {
+	return field.values.flatMap((v) => {
+		const node = isNodeRef(v) ? nodeMap.nodes.get(storageKindOfRef(v.node)) : undefined;
+		const group = node === undefined ? undefined : storageNodeOf(node);
+		const chosen = group instanceof AssembledSupertype ? defaultOf(group) : undefined;
+		return chosen === undefined ? [] : [storageKindOfRef(chosen.node)];
+	});
 }
 
 export function defaultArmKindOf(
@@ -109,13 +129,8 @@ export function defaultArmKindOf(
 		const chosen = field.values.find((v) => isNodeRef(v) && (v.variant ?? v.resolvedKind) === declared);
 		if (chosen !== undefined && isNodeRef(chosen)) return storageKindOfRef(chosen.node);
 	}
-	const supertypeDefaults = field.values.flatMap((v) => {
-		const node = isNodeRef(v) ? nodeMap.nodes.get(storageKindOfRef(v.node)) : undefined;
-		const nodeStorage = node === undefined ? undefined : storageNodeOf(node);
-		const chosen = nodeStorage instanceof AssembledSupertype ? nodeStorage.optionDefaultSubtype : undefined;
-		return chosen === undefined ? [] : [storageKindOfRef(chosen.node)];
-	});
-	if (supertypeDefaults.length === 1) return supertypeDefaults[0];
+	const preferred = heldGroupDefaults(field, nodeMap, (group) => group.optionDefaultSubtype);
+	if (preferred.length === 1) return preferred[0];
 	const flagged = field.values.filter((v) => v.default === true && isNodeRef(v));
 	if (flagged.length > 1) {
 		const names = flagged.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
@@ -127,9 +142,8 @@ export function defaultArmKindOf(
 	}
 	const first = flagged[0];
 	if (first !== undefined && isNodeRef(first)) return storageKindOfRef(first.node);
-	const lists = slotResolverKinds(field, nodeMap).branchKinds.filter((kind) => isListKind(nodeMap.nodes.get(kind)!, nodeMap));
-	const listed = field.values.some((v) => isNodeRef(v) && storageKindOfRef(v.node) === lists[0]);
-	return field.values.length > 1 && lists.length === 1 && listed && endsAChain(nodeMap, field) ? lists[0] : undefined;
+	const flaggedInGroups = preferred.length > 0 ? [] : heldGroupDefaults(field, nodeMap, (group) => group.defaultVariantSubtype);
+	return flaggedInGroups.length === 1 ? flaggedInGroups[0] : undefined;
 }
 
 function isLeafRegistryKind(kind: string, node: AssembledNode): boolean {

@@ -279,7 +279,8 @@
                 "symbolSource": "group-lift",
                 "variant": "arm",
                 "variantOf": "const_declaration",
-                "definedBy": "enrich"
+                "definedBy": "enrich",
+                "default": true
               }
             }
           ]
@@ -364,7 +365,8 @@
               "annotations": {
                 "variant": "var_spec_list",
                 "variantOf": "var_declaration",
-                "definedBy": "enrich"
+                "definedBy": "enrich",
+                "default": true
               }
             }
           ]
@@ -552,7 +554,10 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "parameter_list"
+                      "name": "parameter_list",
+                      "annotations": {
+                        "default": true
+                      }
                     },
                     {
                       "type": "SYMBOL",
@@ -633,7 +638,10 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "parameter_list"
+                      "name": "parameter_list",
+                      "annotations": {
+                        "default": true
+                      }
                     },
                     {
                       "type": "SYMBOL",
@@ -1629,7 +1637,10 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "parameter_list"
+                    "name": "parameter_list",
+                    "annotations": {
+                      "default": true
+                    }
                   },
                   {
                     "type": "SYMBOL",
@@ -1790,7 +1801,10 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "parameter_list"
+                      "name": "parameter_list",
+                      "annotations": {
+                        "default": true
+                      }
                     },
                     {
                       "type": "SYMBOL",
@@ -3892,7 +3906,8 @@
           "annotations": {
             "variant": "literal_value",
             "variantOf": "literal_element",
-            "definedBy": "enrich"
+            "definedBy": "enrich",
+            "default": true
           }
         }
       ]
@@ -3948,7 +3963,10 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "parameter_list"
+                    "name": "parameter_list",
+                    "annotations": {
+                      "default": true
+                    }
                   },
                   {
                     "type": "SYMBOL",
@@ -3982,41 +4000,84 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "FIELD",
-            "name": "operator",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "+"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "+"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "-"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "!"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "^"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "*"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "&"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "<-"
+                    }
+                  ]
                 },
-                {
-                  "type": "STRING",
-                  "value": "-"
-                },
-                {
-                  "type": "STRING",
-                  "value": "!"
-                },
-                {
-                  "type": "STRING",
-                  "value": "^"
-                },
-                {
-                  "type": "STRING",
-                  "value": "*"
-                },
-                {
-                  "type": "STRING",
-                  "value": "&"
-                },
-                {
-                  "type": "STRING",
-                  "value": "<-"
+                "annotations": {
+                  "variantOf": "unary_expression",
+                  "definedBy": "enrich"
                 }
-              ]
-            }
+              },
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "++"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "--"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "&&"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "&^"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_longest_token"
+                  }
+                ],
+                "annotations": {
+                  "variantOf": "unary_expression",
+                  "definedBy": "enrich"
+                }
+              }
+            ]
           },
           {
             "type": "FIELD",
@@ -4266,12 +4327,46 @@
                 }
               },
               {
-                "type": "FIELD",
-                "name": "operator",
-                "content": {
-                  "type": "STRING",
-                  "value": "||"
-                }
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "FIELD",
+                    "name": "operator",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_kw_operator"
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  },
+                  {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "++"
+                          },
+                          {
+                            "type": "STRING",
+                            "value": "--"
+                          },
+                          {
+                            "type": "STRING",
+                            "value": "<-"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "_longest_token"
+                      }
+                    ]
+                  }
+                ]
               },
               {
                 "type": "FIELD",
@@ -9610,6 +9705,10 @@
       "type": "STRING",
       "value": ","
     },
+    "_kw_operator": {
+      "type": "STRING",
+      "value": "||"
+    },
     "_pointer_type_field_declaration_arm": {
       "type": "PREC",
       "value": 6,
@@ -9829,6 +9928,10 @@
     {
       "type": "SYMBOL",
       "name": "_dedent"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_longest_token"
     }
   ],
   "inline": [
@@ -9845,7 +9948,8 @@
     "_if_statement_optional2",
     "__type_switch_header_optional1",
     "_assignment_statement_operator",
-    "_kw_trailing_comma"
+    "_kw_trailing_comma",
+    "_kw_operator"
   ],
   "supertypes": [
     "_expression",

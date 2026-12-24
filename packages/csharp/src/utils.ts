@@ -40,7 +40,6 @@ export const triviaFacts = Object.freeze({
 		[253, ['_shebang_directive', '_top_level_items']],
 		[260, ['_attribute_argument']],
 		[274, ['_elements']],
-		[288, ['_type', '_argument_list']],
 		[294, ['_declarations']],
 		[303, ['_accessor_declaration']],
 		[306, ['_element']],
@@ -62,7 +61,7 @@ export const triviaFacts = Object.freeze({
 		[463, ['_expressions']],
 		[558, ['_comma']]
 	]),
-	namedUnits: new Set<number>([113, 163, 233, 291, 331, 349, 351, 353, 545, 550, 551, 552, 557]),
+	namedUnits: new Set<number>([113, 163, 291, 331, 349, 351, 353, 545, 550, 551, 552, 557]),
 	whitespace: Object.freeze({
 		run: /^(?:[\x09-\x0D\x20\u00A0\uFEFF\u3000]+)$/u,
 		kindIdByText: Object.freeze({ '': 245, ' ': 246, '\t': 247, '\n': 248, '\n\n': 249, '\n\n\n': 250 })
@@ -134,7 +133,8 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	265: [
 		['name', 0, undefined, '_name'],
-		['body', 1, undefined, '_body']
+		['body', 1, undefined, '_body'],
+		['terminator', 2, undefined, '_terminator', undefined, true]
 	],
 	266: [['name', 0, undefined, '_name']],
 	268: [
@@ -198,10 +198,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['operator', 1, undefined, '_operator'],
 		['name', 2, undefined, '_name']
 	],
-	288: [
-		['types', 0, undefined, '_type'],
-		['argumentList', 1, undefined, '_argument_list']
-	],
+	288: [['types', 0, undefined, '_type']],
 	289: [
 		['identifier', 0, undefined, '_identifier'],
 		['typeParameterConstraints', 1, undefined, '_type_parameter_constraint']
@@ -911,7 +908,8 @@ export const querySlots: QuerySlots = Object.freeze({
 		['modifiers', 1, undefined, '_modifier'],
 		['name', 2, undefined, '_name'],
 		['baseList', 3, undefined, '_base_list'],
-		['body', 4, undefined, '_body']
+		['body', 4, undefined, '_body'],
+		['terminator', 5, undefined, '_terminator', undefined, true]
 	],
 	555: [
 		['attributeLists', 0, undefined, '_attribute_lists'],
@@ -919,7 +917,10 @@ export const querySlots: QuerySlots = Object.freeze({
 		['name', 2, undefined, '_name'],
 		['baseList', 3, undefined, '_base_list']
 	],
-	556: [['body', 0, undefined, '_body']],
+	556: [
+		['body', 0, undefined, '_body'],
+		['terminator', 1, undefined, '_terminator', undefined, true]
+	],
 	558: [['commas', 0, ',', '_comma', 50]],
 	559: [['types', 0, undefined, '_type']],
 	560: [['names', 0, undefined, '_name']],
@@ -1164,14 +1165,17 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_name', 'NamespaceDeclaration.name'],
-			['_body', 'NamespaceDeclaration.body']
+			['_body', 'NamespaceDeclaration.body'],
+			['_terminator', 'NamespaceDeclaration.terminator']
 		],
 		nodeOnly: [
 			['_name', 'NamespaceDeclaration.name', 'buildIdentifier(\u2026)', [1, 325, 327, 328]],
 			['_body', 'NamespaceDeclaration.body', 'a built DeclarationList', [294]]
 		],
+		kindIds: [['_terminator', 'NamespaceDeclaration.terminator', [0, 4]]],
 		hoisted: [['body', 'NamespaceDeclaration.body', 'a built DeclarationList', [294, 295]]],
-		config: ['name', 'body']
+		config: ['name', 'body', 'terminator'],
+		options: ['terminator']
 	},
 	266: {
 		kind: 'file_scoped_namespace_declaration',
@@ -1362,7 +1366,10 @@ export const structure: StructureTable = Object.freeze({
 				[2, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
 			]
 		],
-		hoisted: [['typeParameters', 'InterfaceDeclaration.typeParameters', 'a built TypeParameterList', [1, 286, 287]]],
+		hoisted: [
+			['typeParameters', 'InterfaceDeclaration.typeParameters', 'a built TypeParameterList', [1, 286, 287]],
+			['baseList', 'InterfaceDeclaration.baseList', 'a built BaseList', [284, 288, 330]]
+		],
 		config: [
 			'attributeLists',
 			'modifiers',
@@ -1537,15 +1544,9 @@ export const structure: StructureTable = Object.freeze({
 	},
 	288: {
 		kind: 'base_list',
-		nodeOnly: [
-			['_type', 'BaseList.types', 'a built Type', [330]],
-			['_argument_list', 'BaseList.argumentList', 'a built ArgumentList', [313]]
-		],
-		config: ['types', 'argumentList'],
-		lists: [
-			['types', false, 'key'],
-			['argumentList', false, 'key']
-		]
+		nonEmpty: [['_type', 'base_list.children']],
+		nodeOnly: [['_type', 'BaseList.types', 'a built Type / PrimaryConstructorBaseType', [284, 330]]],
+		lists: [['types', false, 0]]
 	},
 	289: {
 		kind: 'type_parameter_constraints_clause',
@@ -5052,7 +5053,8 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_name', 'EnumDeclarationWithBody.name'],
 			['_base_list', 'EnumDeclarationWithBody.baseList'],
-			['_body', 'EnumDeclarationWithBody.body']
+			['_body', 'EnumDeclarationWithBody.body'],
+			['_terminator', 'EnumDeclarationWithBody.terminator']
 		],
 		nodeOnly: [
 			[
@@ -5070,14 +5072,19 @@ export const structure: StructureTable = Object.freeze({
 				'_modifier',
 				'EnumDeclarationWithBody.modifiers',
 				[2, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
-			]
+			],
+			['_terminator', 'EnumDeclarationWithBody.terminator', [0, 4]]
 		],
-		hoisted: [['body', 'EnumDeclarationWithBody.body', 'a built EnumMemberDeclarationList', [1, 274, 275, 495, 515]]],
-		config: ['attributeLists', 'modifiers', 'name', 'baseList', 'body'],
+		hoisted: [
+			['baseList', 'EnumDeclarationWithBody.baseList', 'a built BaseList', [284, 288, 330]],
+			['body', 'EnumDeclarationWithBody.body', 'a built EnumMemberDeclarationList', [1, 274, 275, 495, 515]]
+		],
+		config: ['attributeLists', 'modifiers', 'name', 'baseList', 'body', 'terminator'],
 		lists: [
 			['attributeLists', false, 'key'],
 			['modifiers', false, 'key']
-		]
+		],
+		options: ['terminator']
 	},
 	555: {
 		kind: 'enum_declaration_without_body',
@@ -5103,6 +5110,7 @@ export const structure: StructureTable = Object.freeze({
 				[2, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
 			]
 		],
+		hoisted: [['baseList', 'EnumDeclarationWithoutBody.baseList', 'a built BaseList', [284, 288, 330]]],
 		config: ['attributeLists', 'modifiers', 'name', 'baseList'],
 		lists: [
 			['attributeLists', false, 'key'],
@@ -5112,10 +5120,15 @@ export const structure: StructureTable = Object.freeze({
 	556: {
 		kind: 'declaration_list_body_with_body',
 		required: [['_body', 'body']],
-		single: [['_body', 'DeclarationListBodyWithBody.body']],
+		single: [
+			['_body', 'DeclarationListBodyWithBody.body'],
+			['_terminator', 'DeclarationListBodyWithBody.terminator']
+		],
 		nodeOnly: [['_body', 'DeclarationListBodyWithBody.body', 'a built DeclarationList', [294]]],
+		kindIds: [['_terminator', 'DeclarationListBodyWithBody.terminator', [0, 4]]],
 		hoisted: [['body', 'DeclarationListBodyWithBody.body', 'a built DeclarationList', [294, 295]]],
-		config: ['body']
+		config: ['body', 'terminator'],
+		options: ['terminator']
 	},
 	558: { kind: 'type_argument_list_unbound', config: ['commas'], lists: [['commas', false, 'key']] },
 	559: {

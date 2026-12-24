@@ -278,7 +278,6 @@ export {
 	coerceToRecordBaseNames as buildRecordBaseNames,
 	coerceToRecordBasePrimaryConstructor as buildRecordBasePrimaryConstructor,
 	coerceToUsingDirectiveAlias as buildUsingDirectiveAlias,
-	coerceToOptionalSemi as buildOptionalSemi,
 	coerceToInterpolationRegularStart as buildInterpolationRegularStart,
 	coerceToInterpolationVerbatimStart as buildInterpolationVerbatimStart,
 	coerceToInterpolationRawStart as buildInterpolationRawStart,

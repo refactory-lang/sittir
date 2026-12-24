@@ -233,7 +233,7 @@ export enum TSKindId {
 	AscendingKeyword = 230,
 	DescendingKeyword = 231,
 	NotnullKeyword = 232,
-	OptionalSemi = 233,
+	_OptionalSemi = 233,
 	InterpolationRegularStart = 234,
 	InterpolationVerbatimStart = 235,
 	InterpolationRawStart = 236,

@@ -261,7 +261,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeParameterConstraintNotnull: typeof F.buildTypeParameterConstraintNotnull;
 	readonly typeParameterConstraintUnmanaged: typeof F.buildTypeParameterConstraintUnmanaged;
 	readonly declarationListBodyWithoutBody: typeof F.buildDeclarationListBodyWithoutBody;
-	readonly optionalSemi: typeof F.buildOptionalSemi;
 	readonly shebangDirective: typeof F.buildShebangDirective;
 	readonly commentArm1: typeof F.buildCommentArm1;
 	readonly commentArm2: typeof F.buildCommentArm2;
@@ -2185,7 +2184,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeParameterConstraintNotnull: F.buildTypeParameterConstraintNotnull,
 		typeParameterConstraintUnmanaged: F.buildTypeParameterConstraintUnmanaged,
 		declarationListBodyWithoutBody: F.buildDeclarationListBodyWithoutBody,
-		optionalSemi: F.buildOptionalSemi,
 		shebangDirective: F.buildShebangDirective,
 		commentArm1: F.buildCommentArm1,
 		commentArm2: F.buildCommentArm2,

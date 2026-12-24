@@ -38,7 +38,8 @@ const unrouted = (owner: string, slot: string): never => {
 const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | undefined =>
 	typeof input === 'object' && input !== null
 		? Object.entries(input).find(
-				(entry) => entry[1] !== undefined && !entry[0].startsWith('$') && !routed.includes(entry[0])
+				(entry) =>
+					entry[1] !== undefined && (!entry[0].startsWith('$') || entry[0] === '$value') && !routed.includes(entry[0])
 			)?.[0]
 		: undefined;
 const unflagged = (owner: string, flag: string): never => {
@@ -170898,7 +170899,7 @@ const clause_import_attributes_legacy$202 = (
 	});
 };
 const comment_block$130 = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
 	const text = input.$value;
 	return b.commentBlock(text);
@@ -170906,7 +170907,7 @@ const comment_block$130 = (input: PathInput<TypeScriptMap, 'comment.block'>): Re
 const comment_block_doc$130 = (
 	input: PathInput<TypeScriptMap, 'comment.block.doc'>
 ): ReturnType<typeof b.commentBlock> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('comment.block.doc', unroutedSlot);
 	const text = input.$value;
 	if (!new RegExp('^/\\*\\*', 'u').test('/*' + text + '*/'))
@@ -170914,12 +170915,12 @@ const comment_block_doc$130 = (
 	return b.commentBlock(text);
 };
 const comment_html$174 = (input: PathInput<TypeScriptMap, 'comment.html'>): ReturnType<typeof b.htmlComment> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('comment.html', unroutedSlot);
 	return b.htmlComment(typeof input === 'string' ? input : input.$value);
 };
 const comment_line$129 = (input: PathInput<TypeScriptMap, 'comment.line'>): ReturnType<typeof b.commentLine> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('comment.line', unroutedSlot);
 	const text = input.$value;
 	return b.commentLine(text);
@@ -172790,12 +172791,12 @@ const expression_interpolation$273 = (
 	);
 };
 const expression_meta$441 = (input: PathInput<TypeScriptMap, 'expression.meta', 'meta'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('expression.meta', unroutedSlot);
 	return 441;
 };
 const expression_meta$442 = (input: PathInput<TypeScriptMap, 'expression.meta', 'meta'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('expression.meta', unroutedSlot);
 	return 442;
 };
@@ -172961,12 +172962,12 @@ const file$188 = (input: ArmInput<PathInput<TypeScriptMap, 'file'>, file$Slots>)
 	});
 };
 const identifier$1 = (input: PathInput<TypeScriptMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
 const identifier$7 = (input: PathInput<TypeScriptMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return 7;
 };
@@ -173037,22 +173038,22 @@ const identifier_qualified$471 = (
 	});
 };
 const identifier_receiver$277 = (input: PathInput<TypeScriptMap, 'identifier.receiver', 'receiver'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.receiver', unroutedSlot);
 	return 277;
 };
 const identifier_super$278 = (input: PathInput<TypeScriptMap, 'identifier.super', 'super'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.super', unroutedSlot);
 	return 278;
 };
 const literal_boolean_false$280 = (input: PathInput<TypeScriptMap, 'literal.boolean.false', 'false'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.false', unroutedSlot);
 	return 280;
 };
 const literal_boolean_true$279 = (input: PathInput<TypeScriptMap, 'literal.boolean.true', 'true'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
 	return 279;
 };
@@ -173069,7 +173070,7 @@ const literal_null_undefined$112 = (input: PathInput<TypeScriptMap, 'literal.nul
 const literal_number$132 = (
 	input: PathInput<TypeScriptMap, 'literal.number'>
 ): ReturnType<typeof b.numberFloatPoint> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number', unroutedSlot);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number', 'bigint');
 	const parts = decimalSpelling(
@@ -173093,7 +173094,7 @@ const literal_number$132 = (
 	});
 };
 const literal_number$136 = (input: PathInput<TypeScriptMap, 'literal.number'>): ReturnType<typeof b.number.decimal> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.number.decimal(value) : b.number.decimal(value);
@@ -173101,14 +173102,14 @@ const literal_number$136 = (input: PathInput<TypeScriptMap, 'literal.number'>): 
 const literal_number$142 = (
 	input: PathInput<TypeScriptMap, 'literal.number'>
 ): ReturnType<typeof b.numberBigintDecimal> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number', unroutedSlot);
 	return b.numberBigintDecimal(input.$value);
 };
 const literal_number_float$132 = (
 	input: PathInput<TypeScriptMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.numberFloatPoint> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.float', unroutedSlot);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float', 'bigint');
 	const parts = decimalSpelling(
@@ -173134,7 +173135,7 @@ const literal_number_float$132 = (
 const literal_number_float_leading_point$133 = (
 	input: PathInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
 ): ReturnType<typeof b.numberFloatLeadingPoint> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.float.leading_point', unroutedSlot);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.leading_point', 'bigint');
 	const parts = decimalSpelling(
@@ -173154,7 +173155,7 @@ const literal_number_float_leading_point$133 = (
 const literal_number_float_scientific$134 = (
 	input: PathInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
 ): ReturnType<typeof b.numberFloatScientific> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.float.scientific', unroutedSlot);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.scientific', 'bigint');
 	const parts = decimalSpelling(
@@ -173172,7 +173173,7 @@ const literal_number_float_scientific$134 = (
 const literal_number_integer$136 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.number.decimal> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.number.decimal(value) : b.number.decimal(value);
@@ -173180,35 +173181,35 @@ const literal_number_integer$136 = (
 const literal_number_integer_big$142 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
 ): ReturnType<typeof b.numberBigintDecimal> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big', unroutedSlot);
 	return b.numberBigintDecimal(input.$value);
 };
 const literal_number_integer_big_binary$140 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
 ): ReturnType<typeof b.numberBigintBinary> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.binary', unroutedSlot);
 	return b.numberBigintBinary(input.$value);
 };
 const literal_number_integer_big_hex$139 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
 ): ReturnType<typeof b.numberBigintHex> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.hex', unroutedSlot);
 	return b.numberBigintHex(input.$value);
 };
 const literal_number_integer_big_octal$141 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
 ): ReturnType<typeof b.numberBigintOctal> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.octal', unroutedSlot);
 	return b.numberBigintOctal(input.$value);
 };
 const literal_number_integer_binary$137 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
 ): ReturnType<typeof b.numberBinary> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.binary', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.numberBinary(value) : b.numberBinary(value);
@@ -173216,7 +173217,7 @@ const literal_number_integer_binary$137 = (
 const literal_number_integer_hex$131 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
 ): ReturnType<typeof b.numberHex> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.hex', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.numberHex(value) : b.numberHex(value);
@@ -173224,7 +173225,7 @@ const literal_number_integer_hex$131 = (
 const literal_number_integer_octal$138 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
 ): ReturnType<typeof b.numberOctal> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.octal', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.numberOctal(value) : b.numberOctal(value);
@@ -173247,14 +173248,14 @@ const literal_regex$274 = (input: PathInput<TypeScriptMap, 'literal.regex', 'reg
 const literal_regex_flags$110 = (
 	input: PathInput<TypeScriptMap, 'literal.regex.flags'>
 ): ReturnType<typeof b.regexFlags> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.regex.flags', unroutedSlot);
 	return b.regexFlags(typeof input === 'string' ? input : input.$value);
 };
 const literal_regex_pattern$109 = (
 	input: PathInput<TypeScriptMap, 'literal.regex.pattern'>
 ): ReturnType<typeof b.regexPattern> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.regex.pattern', unroutedSlot);
 	return b.regexPattern(typeof input === 'string' ? input : input.$value);
 };
@@ -173275,7 +173276,7 @@ const literal_string$426 = (
 const literal_string_escape$104 = (
 	input: PathInput<TypeScriptMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequence> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = input.$value;
 	return b.escapeSequence(text);
@@ -173293,36 +173294,36 @@ const literal_string_interpolated$272 = (
 const literal_string_text$102 = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.unescapedDoubleStringFragment> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.unescapedDoubleStringFragment(typeof input === 'string' ? input : input.$value);
 };
 const literal_string_text$103 = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.unescapedSingleStringFragment> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.unescapedSingleStringFragment(typeof input === 'string' ? input : input.$value);
 };
 const literal_string_text$172 = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.templateChars> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.templateChars(typeof input === 'string' ? input : input.$value);
 };
 const modifier_visibility$52 = (input: PathInput<TypeScriptMap, 'modifier.visibility'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('modifier.visibility', unroutedSlot);
 	return 52;
 };
 const modifier_visibility$53 = (input: PathInput<TypeScriptMap, 'modifier.visibility'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('modifier.visibility', unroutedSlot);
 	return 53;
 };
 const modifier_visibility$54 = (input: PathInput<TypeScriptMap, 'modifier.visibility'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('modifier.visibility', unroutedSlot);
 	return 54;
 };
@@ -174106,52 +174107,52 @@ const type_predicate$343 = (
 	});
 };
 const type_primitive$123 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 123;
 };
 const type_primitive$124 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 124;
 };
 const type_primitive$125 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 125;
 };
 const type_primitive$39 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 39;
 };
 const type_primitive$58 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 58;
 };
 const type_primitive$59 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 59;
 };
 const type_primitive$60 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 60;
 };
 const type_primitive$61 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 61;
 };
 const type_primitive$62 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 62;
 };
 const type_primitive$63 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 63;
 };

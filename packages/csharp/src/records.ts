@@ -22,7 +22,7 @@ export const records = {
 	AttributeArgumentNode: { words: 4, attribute_argument_arm: { word: 2 }, expression: { word: 3 } },
 	AttributeListNode: { words: 4, attribute_target_specifier: { word: 2 }, attributes: { word: 3 } },
 	AttributeTargetSpecifierNode: { words: 2 },
-	NamespaceDeclarationNode: { words: 4, name: { word: 2 }, body: { word: 3 } },
+	NamespaceDeclarationNode: { words: 5, name: { word: 2 }, body: { word: 3 }, terminator: { word: 4 } },
 	FileScopedNamespaceDeclarationNode: { words: 3, name: { word: 2 } },
 	ClassDeclarationNode: {
 		words: 8,
@@ -84,7 +84,7 @@ export const records = {
 	PrimaryConstructorBaseTypeNode: { words: 4, type_: { word: 2 }, argument_list: { word: 3 } },
 	TypeParameterListNode: { words: 3, type_parameter: { word: 2, run: true } },
 	TypeParameterNode: { words: 5, attribute_lists: { word: 2, run: true }, operator: { word: 3 }, name: { word: 4 } },
-	BaseListNode: { words: 4, type_: { word: 2, run: true }, argument_list: { word: 3, run: true } },
+	BaseListNode: { words: 3, type_: { word: 2, run: true } },
 	TypeParameterConstraintsClauseNode: {
 		words: 4,
 		identifier: { word: 2 },
@@ -612,12 +612,13 @@ export const records = {
 	TypeParameterConstraintClassNode: { words: 2 },
 	TypeParameterConstraintDefaultNode: { words: 3, content: { word: 2 } },
 	EnumDeclarationWithBodyNode: {
-		words: 7,
+		words: 8,
 		attribute_lists: { word: 2, run: true },
 		modifier: { word: 3, run: true },
 		name: { word: 4 },
 		base_list: { word: 5 },
-		body: { word: 6 }
+		body: { word: 6 },
+		terminator: { word: 7 }
 	},
 	EnumDeclarationWithoutBodyNode: {
 		words: 6,
@@ -626,7 +627,7 @@ export const records = {
 		name: { word: 4 },
 		base_list: { word: 5 }
 	},
-	DeclarationListBodyWithBodyNode: { words: 3, body: { word: 2 } },
+	DeclarationListBodyWithBodyNode: { words: 4, body: { word: 2 }, terminator: { word: 3 } },
 	TypeArgumentListUnboundNode: { words: 3, comma: { word: 2, count: true } },
 	TypeArgumentListBoundNode: { words: 3, type_: { word: 2, run: true } },
 	RecordBaseNamesNode: { words: 3, name: { word: 2, run: true } },

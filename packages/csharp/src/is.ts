@@ -6427,15 +6427,6 @@ export interface IsGuards {
 	>(
 		v: T
 	): v is NarrowTo<T, TSKindId.DeclarationListBodyWithoutBody>;
-	optionalSemi<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is NarrowTo<T, TSKindId.OptionalSemi>;
 	interpolationRegularStart<
 		T extends
 			| {
@@ -7008,7 +6999,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_PreprocIfText2_guard = _g(TSKindId.PreprocIfText2);
 	const _kind_PreprocArg_guard = _g(TSKindId.PreprocArg);
 	const _kind_RefReadonly_guard = _mg(TSKindId.RefReadonly);
-	const _kind_OptionalSemi_guard = _mg(TSKindId.OptionalSemi);
 	const _kind_InterpolationRegularStart_guard = _g(TSKindId.InterpolationRegularStart);
 	const _kind_InterpolationVerbatimStart_guard = _g(TSKindId.InterpolationVerbatimStart);
 	const _kind_InterpolationRawStart_guard = _g(TSKindId.InterpolationRawStart);
@@ -7513,7 +7503,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		typeParameterConstraintNotnull: _kind_TypeParameterConstraintNotnull_guard,
 		typeParameterConstraintUnmanaged: _kind_TypeParameterConstraintUnmanaged_guard,
 		declarationListBodyWithoutBody: _kind_DeclarationListBodyWithoutBody_guard,
-		optionalSemi: _kind_OptionalSemi_guard,
 		interpolationRegularStart: _kind_InterpolationRegularStart_guard,
 		interpolationVerbatimStart: _kind_InterpolationVerbatimStart_guard,
 		interpolationRawStart: _kind_InterpolationRawStart_guard,

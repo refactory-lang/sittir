@@ -316,8 +316,3 @@ export function chainReadsAsList(nodeMap: NodeMap, chain: WrapperChain, slot: As
 		chain.storage.some((_, hop) => isListHop(nodeMap, chain, hop))
 	);
 }
-
-export function endsAChain(nodeMap: NodeMap, slot: { readonly values: unknown }): boolean {
-	for (const chain of chainTablesOf(nodeMap).byHolder.values()) if (chain.slots[chain.slots.length - 1] === slot) return true;
-	return false;
-}

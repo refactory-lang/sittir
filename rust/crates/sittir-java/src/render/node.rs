@@ -21783,7 +21783,7 @@ fn prepare_constant_declaration<N: ConstantDeclarationPrepare + ?Sized>(node: &m
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::VARIABLE_DECLARATOR, layout = [kind::EQ], words = 5, order = [name, dimensions, value], edges = ([slot(name)], [slot(value), slot(dimensions), slot(name)]), fields = VariableDeclaratorFields, prepare = VariableDeclaratorPrepare, view = VariableDeclaratorNodeRecord, prepare_fn = prepare_variable_declarator)]
+#[node(kind = kind::VARIABLE_DECLARATOR, layout = [kind::EQ], words = 5, order = [name, dimensions, value], edges = ([slot(name)], [slot(value), guarded(value, kind::EQ), slot(dimensions), slot(name)]), fields = VariableDeclaratorFields, prepare = VariableDeclaratorPrepare, view = VariableDeclaratorNodeRecord, prepare_fn = prepare_variable_declarator)]
 pub struct VariableDeclaratorNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -33141,10 +33141,12 @@ fn render_return_statement<N: ReturnStatementFields + ?Sized>(node: &N, w: &mut 
     let expression = View::new(node.expression(), "{}");
     w.edge(::sittir_core::types::KindId(218), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("return")?;
-    w.site_at(options::SITE_RETURN_STATEMENT_RETURN_KEYWORD_AFTER);
-    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
-    if expression.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
+    if expression.is_present() || ::sittir_core::layout::BodyLayout::has_inner(node.layout()) {
+        w.site_at(options::SITE_RETURN_STATEMENT_RETURN_KEYWORD_AFTER);
+        ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
+        if expression.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
+    }
     w.site_at(options::SITE_RETURN_STATEMENT_SEMI_BEFORE);
     w.text(";")?;
     w.edge(::sittir_core::types::KindId(218), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -34274,9 +34276,11 @@ fn render_variable_declarator<N: VariableDeclaratorFields + ?Sized>(node: &N, w:
     if value.is_present() {
         w.site_at(options::SITE_VARIABLE_DECLARATOR_EQ_BEFORE);
         w.text("=")?;
-        w.site_at(options::SITE_VARIABLE_DECLARATOR_EQ_AFTER);
-        if value.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
-        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
+        if value.is_present() {
+            w.site_at(options::SITE_VARIABLE_DECLARATOR_EQ_AFTER);
+            if value.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
+            ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
+        }
     }
     w.edge(::sittir_core::types::KindId(285), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())

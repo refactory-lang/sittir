@@ -26,6 +26,11 @@ go.build.sourceFile({
 });
 ```
 
+### `const_declaration` / `var_declaration` — the group in parentheses (`packages/go/grammar.sittir.ts`, `edits:`)
+
+Each declares one spec, or a group of specs in parentheses. An array can only mean the group, so the group is the
+default: `[a, b]` is `const ( a; b )`, and `[a]` is the group of one, not the bare spec.
+
 ### `special_argument_list_group` — the type and the expressions (`packages/go/grammar.sittir.ts`, `edits:`)
 
 Upstream's `special_argument_list`, the arguments of `make` and `new`, holds a
@@ -35,6 +40,20 @@ an expression can both be the word `identifier` (`make(T, n)`), so the two
 positional slots would hold the same kind and nothing would tell them apart
 (`untagged-slot-ambiguous`). The edits name the type at `0` `type` and each
 expression at `1/0/1` `expression`; the edit at `2/0` names the trailing comma.
+
+### `unary_expression` and `binary_expression` — the longest token (`packages/go/grammar.sittir.ts`, `rules:`)
+
+Go's compiler takes the next token as the longest sequence of characters that
+forms one, so `--y` is the token `--` and `y`, which no expression allows.
+Upstream's lexer only looks for the tokens its state expects, and where `--` is
+not expected it takes `-` twice. Each rule gets one more operator arm: the
+two-character tokens its operator could be split from, then `_longest_token`, an
+external the scanner never emits. The arm makes the lexer take the longer token
+there and the parse fail. `binary_expression` carries it at `||`, the lowest
+precedence, so `a * b--` and `a == b--` read as before. A space keeps two tokens
+apart, so `- -y` reads, and a rebuild writes it. The arm needs a sentinel, so it
+is for the parser only and the model never has it
+(`dsl/primitives/role.ts::needsSentinel`).
 
 ### `expectDiagnostics` (`packages/go/grammar.sittir.ts`)
 

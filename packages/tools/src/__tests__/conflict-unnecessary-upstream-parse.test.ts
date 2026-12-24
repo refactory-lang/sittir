@@ -525,6 +525,15 @@ const DIFFERENTIALS: readonly Differential[] = [
 		]
 	},
 	{
+		grammar: 'csharp',
+		conflict: ['base_list'],
+		reads: [
+			'class C : A {}', 'class C : A, I {}', 'class C(int x) : A(x) {}', 'class C(int x) : N.A(x), I {}', 'class C : A(1);', 'class C<T> : A<T>, I where T : J {}',
+			'struct S(int x) : I {}', 'interface I : J, K {}', 'enum E : byte {}', 'record R(int x) : A(x), I;'
+		].map(line),
+		reshapes: [{ kind: 'primary_constructor_base_type', in: 'base_list' }]
+	},
+	{
 		grammar: 'java',
 		conflict: ['_unannotated_type', 'primary_expression', 'scoped_type_identifier'],
 		reads: [

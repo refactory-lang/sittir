@@ -3,6 +3,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { compileGrammar } from '../compile.ts';
+import { defaultArmKindOf } from '../model/bare-text.ts';
 import { AssembledSupertype, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { withoutSourceKeys } from '../../dsl/annotations.ts';
@@ -45,5 +46,12 @@ describe("a context's copy of a variant-bearing choice keeps its default", () =>
 			return ref === undefined ? undefined : storageKindOfRef(ref.node);
 		};
 		expect([chosen('_suite'), chosen('_suite_class_definition')]).toEqual(['suite_block', 'suite_block_class_declaration']);
+	}, FULL_PIPELINE_TIMEOUT);
+
+	it('a slot takes the default of the choice it holds, and of the copy it holds', async () => {
+		const { nodeMap } = await compileGrammar({ package: grammarPackage('python') });
+		const bodyDefault = (kind: string) =>
+			defaultArmKindOf(storageNodeOf(nodeMap.nodes.get(kind)!).slots.find((slot) => slot.name === 'body')!, nodeMap);
+		expect([bodyDefault('while_statement'), bodyDefault('class_definition')]).toEqual(['suite_block', 'suite_block_class_declaration']);
 	}, FULL_PIPELINE_TIMEOUT);
 });

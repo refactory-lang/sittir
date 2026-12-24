@@ -92,8 +92,10 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 			const stamped = [...types.matchAll(/readonly \$listSlots: \{/g)];
 			expect(stamped).toHaveLength(parents.length);
 			for (const file of ['wrap.ts', 'factories/objects.ts']) {
-				const wired = [...read(grammar, file).matchAll(/kind: TSKindId\.\w+ as const,\s*optional: (?:true|false),\s*make:/g)];
+				const text = read(grammar, file);
+				const wired = [...text.matchAll(/kind: TSKindId\.(\w+) as const,\s*items: '(\w+)',\s*(?:nests: true,\s*)?optional: (?:true|false),\s*make:/g)];
 				expect(wired, file).toHaveLength(parents.reduce((total, node) => total + listSlotHints(node, nodeMap).length, 0));
+				for (const [, kind, items] of wired) expect(functionsOf(text, new RegExp(`^function (?:build|wrap)${kind}\\$with\\(`)).join(''), `${kind}.${items} takes the list's items`).toContain(`case '${items}':`);
 			}
 		});
 	}

@@ -1,7 +1,7 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
-import { listSpreadTarget } from '../compiler/model/factories.ts';
+import { constructorHolderOf, listSpreadTarget } from '../compiler/model/factories.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { TaggedLiteral, StorageNode } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -105,9 +105,9 @@ import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
-import { bareContentSlot, bareTextTables, isAffixedLeaf } from '../compiler/model/bare-text.ts';
+import { bareContentSlot, bareTextTables, defaultArmKindOf, isAffixedLeaf } from '../compiler/model/bare-text.ts';
 import { slotResolverKinds } from '../compiler/model/from.ts';
-import { bareValueSlot, classifyChildFactorySurface, fromBareInput, soleSlotFacts } from '../compiler/model/shared.ts';
+import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
@@ -775,6 +775,20 @@ export function isWrapChildrenKind(
 	if (node.surfaceHidden && !node.userFacing) return false;
 	if (!hasCatalogEntry(kindEntries, kind)) return false;
 	return nodeStorage instanceof AssembledList || classifyChildFactorySurface(node, nodeMap) !== null;
+}
+
+export function defaultArrayKind(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): AssembledNode | undefined {
+	const kind = defaultArmKindOf(slot, nodeMap);
+	const node = kind === undefined ? undefined : nodeMap.nodes.get(kind);
+	if (kind === undefined || node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries) || fromBareInput(node, nodeMap) === null) return undefined;
+	const target = storageNodeOf(constructorHolderOf(slot, node, nodeMap).kind);
+	return target instanceof AssembledList || (isSlotBearingCompound(target) && target.slots.some(isMultiple)) ? node : undefined;
+}
+
+export function emptyArrayIsAbsent(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {
+	if (isRequired(slot) || isMultiple(slot)) return false;
+	const list = storageNodeOf(defaultArrayKind(slot, nodeMap, kindEntries));
+	return list instanceof AssembledList ? list.minimum > 0 : list !== undefined && isSlotBearingCompound(list) && list.slots.some(isNonEmpty);
 }
 
 export type WrapEmission = 'emit' | Exclude<ParserSymbolEmission, 'emit'> | 'skip-folded-kind';

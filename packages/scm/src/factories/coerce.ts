@@ -8,6 +8,7 @@ import type { AnyUntypedNode, Admit, PlainBuilders, RefusingInput } from '@sitti
 import {
 	coerceKindEnumStorage,
 	coerceMixedEnumStorage,
+	configArguments,
 	configFieldOr,
 	currentHandle,
 	describeValue,
@@ -326,7 +327,7 @@ function _resolveOne<T>(
 		if (typeof v === 'string' && candidates.length > 0) {
 			_refuseMember(v, members, where);
 			throw new Error(
-				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (defaultArm()) or name it explicitly`
+				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (arm.default) or name it explicitly`
 			);
 		}
 	}
@@ -368,14 +369,15 @@ function _listElements(
 	wrapperKind: string | undefined,
 	resolve: (elements: readonly unknown[]) => readonly unknown[],
 	tagKinds: readonly string[],
-	bagKinds?: readonly string[]
+	bagKinds: readonly string[] = [],
+	itemKey = ''
 ): readonly unknown[] {
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
-		if (bagKinds === undefined || bagKinds.length === 0) return e;
-		if (bagKinds.length > 1)
+		if (bagKinds.length === 0) return e;
+		if (bagKinds.length > 1 && !(itemKey in e))
 			throw new Error(
 				`a bag in this list needs a $type tag naming one of [${bagKinds.join(', ')}]: ${describeValue(e)}`
 			);
@@ -423,21 +425,28 @@ const _wrapKindIds: {
 	parameters: TSKindId.Parameters,
 	negated_field: TSKindId.NegatedField
 };
-const _wrapElementKinds: {
-	readonly [kind: string]: string;
+const _wrapItemKinds: {
+	readonly [kind: string]: readonly string[] | undefined;
 } = {
-	program: 'definition',
-	capture: '_immediate_identifier',
-	string: 'string_content',
-	immediate_string: 'string_content',
-	negated_field: 'identifier'
+	program: [
+		'named_node_plain',
+		'named_node_supertyped',
+		'anonymous_node',
+		'missing_node',
+		'grouping',
+		'predicate',
+		'list',
+		'field_definition'
+	],
+	string_content: ['string_content_text', 'escape_sequence'],
+	parameters: ['identifier', 'capture', 'string']
 };
 const _wrapDirectKinds: ReadonlySet<string> = new Set(['capture', 'string', 'immediate_string', 'negated_field']);
-const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set(['string', 'immediate_string']);
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
+	const items = children.length === 1 && isNodeValue(children[0]) ? children : [children];
 	switch (kind) {
 		case 'program':
-			return (coerceToProgram as (...args: unknown[]) => unknown)(...children);
+			return (coerceToProgram as (...args: readonly unknown[]) => unknown)(...items);
 		case 'capture':
 			return F.buildCapture(children[0] as Parameters<typeof F.buildCapture>[0]);
 		case 'string':
@@ -445,9 +454,9 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'immediate_string':
 			return F.buildImmediateString(children[0] as Parameters<typeof F.buildImmediateString>[0]);
 		case 'string_content':
-			return (coerceToStringContent as (...args: unknown[]) => unknown)(...children);
+			return (coerceToStringContent as (...args: readonly unknown[]) => unknown)(...items);
 		case 'parameters':
-			return (coerceToParameters as (...args: unknown[]) => unknown)(...children);
+			return (coerceToParameters as (...args: readonly unknown[]) => unknown)(...items);
 		case 'negated_field':
 			return F.buildNegatedField(children[0] as Parameters<typeof F.buildNegatedField>[0]);
 		default:
@@ -455,13 +464,14 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	}
 }
 
+function _filled(v: _LooseFieldInput): _LooseFieldInput {
+	return Array.isArray(v) && v.length === 0 ? undefined : v;
+}
+
 function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
-	const elementKind = _wrapElementKinds[kind];
-	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
-		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
-		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
-	}
-	return _wrapWithChildren(kind, arr) as Admit<T>;
+	return (
+		_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)
+	) as Admit<T>;
 }
 
 function _resolveOneBranch<T>(
@@ -475,7 +485,7 @@ function _resolveOneBranch<T>(
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const kn = _fromOfTag(tagged.tag, [kind]);
+		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
 		if (kn !== kind && kind in _wrapKindIds)
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
@@ -607,7 +617,11 @@ export function coerceToProgram(...input: T.Program.LooseArgs): ReturnType<typeo
 	currentHandle()?.admit?.(TSKindId.Program, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Program))
 		return input[0] as unknown as ReturnType<typeof F.buildProgram>;
-	const _elems = restItems(input, 'definitions');
+	if (input.length === 1 && isWrapperConfig(input[0], 'definitions', TSKindId.Program))
+		return (coerceToProgram as (...args: readonly unknown[]) => ReturnType<typeof F.buildProgram>)(
+			...configArguments(input[0], 'definitions')
+		);
+	const _elems = restItems(input);
 	return F.buildProgram(
 		...(_resolveMany<T.Definition>(_elems, _K0, _K1) as unknown as Parameters<typeof F.buildProgram>)
 	);
@@ -777,7 +791,11 @@ export function coerceToStringContent(...input: T.StringContent.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.StringContent, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.StringContent))
 		return input[0] as unknown as ReturnType<typeof F.buildStringContent>;
-	const _elems = restItems(input, 'contents');
+	if (input.length === 1 && isWrapperConfig(input[0], 'contents', TSKindId.StringContent))
+		return (coerceToStringContent as (...args: readonly unknown[]) => ReturnType<typeof F.buildStringContent>)(
+			...configArguments(input[0], 'contents')
+		);
+	const _elems = restItems(input);
 	return F.buildStringContent(
 		...(_resolveMany<T.StringContentText | T.EscapeSequence>(_elems, _K2, _K3) as unknown as Parameters<
 			typeof F.buildStringContent
@@ -804,7 +822,11 @@ export function coerceToParameters(...input: T.Parameters.LooseArgs): ReturnType
 	currentHandle()?.admit?.(TSKindId.Parameters, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Parameters))
 		return input[0] as unknown as ReturnType<typeof F.buildParameters>;
-	const _elems = restItems(input, 'elements');
+	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.Parameters))
+		return (coerceToParameters as (...args: readonly unknown[]) => ReturnType<typeof F.buildParameters>)(
+			...configArguments(input[0], 'elements')
+		);
+	const _elems = restItems(input);
 	return F.buildParameters(
 		...(_resolveMany<T.Capture | T.String | T.Identifier>(_elems, _K4, _K5) as unknown as Parameters<
 			typeof F.buildParameters
