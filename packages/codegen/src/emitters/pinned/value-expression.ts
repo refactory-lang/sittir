@@ -8,7 +8,8 @@ export interface VerbatimValues {
 export function valueNodeOf(t: B, value: ValueExpression, verbatim: VerbatimValues): Expression {
 	const { id, dot, call, str, num, key } = codeKit(t);
 	const again = (inner: ValueExpression): Expression => valueNodeOf(t, inner, verbatim);
-	const receiver = (inner: ValueExpression) => (inner.kind === 'assertedValue' || inner.kind === 'nullishValue' ? t.parenthesizedExpression.sequence(again(inner)) : again(inner));
+	const grouped = (inner: ValueExpression, loose: readonly ValueExpression['kind'][]) => (loose.includes(inner.kind) ? t.parenthesizedExpression.sequence(again(inner)) : again(inner));
+	const receiver = (inner: ValueExpression) => grouped(inner, ['assertedValue', 'nullishValue', 'arrowValue']);
 	switch (value.kind) {
 		case 'nameValue':
 			return id(value.name);
@@ -18,12 +19,12 @@ export function valueNodeOf(t: B, value: ValueExpression, verbatim: VerbatimValu
 				: dot(receiver(value.object) as Parameters<typeof dot>[0], value.property);
 		case 'callValue':
 			return value.optional === true
-				? t.callExpression.member({ function: again(value.callee) as never, arguments: t.arguments(...(value.arguments.map(again) as never[])) })
-				: call(again(value.callee) as Parameters<typeof call>[0], ...value.arguments.map(again));
+				? t.callExpression.member({ function: receiver(value.callee) as never, arguments: t.arguments(...(value.arguments.map(again) as never[])) })
+				: call(receiver(value.callee) as Parameters<typeof call>[0], ...value.arguments.map(again));
 		case 'assertedValue':
-			return t.asExpression({ expression: again(value.expression) as never, type: value.type });
+			return t.asExpression({ expression: grouped(value.expression, ['nullishValue', 'arrowValue']) as never, type: value.type });
 		case 'nonNullValue':
-			return t.nonNullExpression(again(value.expression) as never);
+			return t.nonNullExpression(receiver(value.expression) as never);
 		case 'nullishValue':
 			return t.binaryExpression({ left: again(value.left) as never, operator: '??', right: again(value.right) as never });
 		case 'spreadValue':

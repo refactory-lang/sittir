@@ -232,7 +232,7 @@ export function nodeTestsEmitInput(config: EmitTestsConfig): NodeTestsEmitInput 
 				break;
 		}
 
-		blocks.push(...target.map((block) => ({ ...block, ...skipped(knownFailure) })));
+		blocks.push(...target.map((block) => ({ ...block, ...skipped(knownFailure || undefined) })));
 	}
 
 	return { blocks, untested: [...new Set(unbuilt)] };

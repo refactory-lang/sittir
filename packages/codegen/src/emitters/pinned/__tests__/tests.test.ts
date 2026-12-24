@@ -96,6 +96,36 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 `);
 	});
 
+	it('writes a reason of several lines as several comments', async () => {
+		const text = await written({ blocks: [{ title: 'word', knownFailure: 'first\nsecond', cases: [] }], untested: [] });
+		expect(text).toContain("\t// known-failing: first\n\t// second\n\tdescribe.skip('word'");
+	});
+
+	it('groups a low-precedence expression that is called or asserted', async () => {
+		const either: ValueExpression = { kind: 'nullishValue', left: name('a'), right: name('b') };
+		const text = await written({
+			untested: [],
+			blocks: [
+				{
+					title: 'word',
+					cases: [
+						{
+							title: 'builds',
+							statements: [
+								{ kind: 'boundValue', name: 'called', value: { kind: 'callValue', callee: either, arguments: [], optional: true } },
+								{ kind: 'boundValue', name: 'plain', value: call(either) },
+								{ kind: 'boundValue', name: 'asserted', value: { kind: 'assertedValue', expression: either, type: 'never' } }
+							]
+						}
+					]
+				}
+			]
+		});
+		expect(text).toContain('const called = (a ?? b)?.();');
+		expect(text).toContain('const plain = (a ?? b)();');
+		expect(text).toContain('const asserted = (a ?? b) as never;');
+	});
+
 	it('writes a file with no blocks', async () => {
 		expect(await written({ blocks: [], untested: [] })).toBe(`${HEAD}
 describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => {});

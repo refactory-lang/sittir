@@ -53,13 +53,14 @@ export function emitNodeTests(builders: B, input: NodeTestsEmitInput, pin: strin
 	const titled = (callee: ValueExpression, title: string, body: Expression) =>
 		t.expressionStatement(t.callExpressionCall({ function: value(callee) as never, arguments: t.arguments(str(title), body) }));
 	const skippable = (name: string, knownFailure: string | undefined) => (knownFailure === undefined ? source(name) : dottedValue(name, 'skip'));
+	const reason = (knownFailure: string | undefined) => (knownFailure === undefined ? [] : `known-failing: ${knownFailure}`.split('\n').map(note));
 	const reasoned = <S extends ReturnType<typeof titled>>(node: S, knownFailure: string | undefined) =>
-		knownFailure === undefined ? node : node.$trivia.leading(note(`known-failing: ${knownFailure}`));
+		knownFailure === undefined ? node : node.$trivia.leading(...reason(knownFailure));
 	const testCase = (each: NodeTestCase) =>
 		reasoned(titled(skippable('it', each.knownFailure), each.title, thunk(each.statements.map(stated))), each.knownFailure);
 	const described = (block: NodeTestBlock, index: number) => {
 		const node = titled(skippable('describe', block.knownFailure), block.title, thunk(block.cases.map(testCase)));
-		const leading = [...(index === 0 ? [] : ['\n\n']), ...(block.knownFailure === undefined ? [] : [note(`known-failing: ${block.knownFailure}`)])];
+		const leading = [...(index === 0 ? [] : ['\n\n']), ...reason(block.knownFailure)];
 		return leading.length === 0 ? node : node.$trivia.leading(...leading);
 	};
 

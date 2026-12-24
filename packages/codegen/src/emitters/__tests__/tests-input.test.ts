@@ -41,6 +41,13 @@ describe('nodeTestsEmitInput', () => {
 		expect(blocks.filter((block) => block.title !== 'word').every((block) => block.knownFailure === undefined)).toBe(true);
 	});
 
+	it('skips no block for an empty reason', () => {
+		const { nodeMap, generatedIdTables } = built(wordRules);
+		const { blocks } = nodeTestsEmitInput({ grammar: 'synth', nodeMap, generatedIdTables, expectTestFailures: { word: '' } });
+
+		expect(blocks.filter((block) => block.knownFailure !== undefined)).toEqual([]);
+	});
+
 	it('gives a config argument as an object of values', () => {
 		const { nodeMap, generatedIdTables } = built(wordRules);
 		const { blocks } = nodeTestsEmitInput({ grammar: 'synth', nodeMap, generatedIdTables });
