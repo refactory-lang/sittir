@@ -922,7 +922,7 @@ The renamed node's `irKey` and `factoryName` follow its new `typeName`
  * only becomes slot-free at this later, structural check) — unless the
  * RENDER rule still references a kind (`referencesKind`): a body whose
  * every reference was stripped as fixed text is a compound with no slots,
- * not a leaf (rust `_reference_expression_raw_mut` → `raw mut`). A hidden repeat
+ * not a leaf (rust `_reference_expression_raw_mutable` → `raw mut`). A hidden repeat
  * helper has no dedicated classification of its own — such a rule
  * classifies by these same general rules (typically `'polymorph'` for a
  * repeated choice-of-symbols with no separator, or `'list'` if it does

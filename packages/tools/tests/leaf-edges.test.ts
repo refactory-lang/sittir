@@ -21,8 +21,8 @@ const FORMAT_SPECS: readonly (readonly [source: string, spec: string, kinds: rea
 	['f"{a:#06x}"', '#06x', ['expression_statement', 'string']],
 	['f"{a=:.2f}"', '.2f', ['expression_statement', 'string']],
 	['t"a {b:2} {c:34.5}"', '2', ['expression_statement', 'string']],
-	['a = f"{x:>10}"', '>10', ['expression_statement', 'assignment_eq']],
-	['b = f"pre{val:.2f}post"', '.2f', ['expression_statement', 'assignment_eq']]
+	['a = f"{x:>10}"', '>10', ['expression_statement', 'assignment_untyped']],
+	['b = f"pre{val:.2f}post"', '.2f', ['expression_statement', 'assignment_untyped']]
 ];
 
 describe('a format specifier is content, so no layout lands between its colon and its text', () => {

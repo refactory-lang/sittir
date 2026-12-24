@@ -102,8 +102,8 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly namedExpression: Builders['buildNamedExpression'] & {
 		readonly identifier: Overlay.Routes<Builders>['namedExpression$identifier'];
 	};
-	readonly exceptClauseException$as: Seat<
-		ArgsOf<Builders['buildExceptClauseExceptionAs']>,
+	readonly exceptClauseException$named: Seat<
+		ArgsOf<Builders['buildExceptClauseExceptionNamed']>,
 		ReturnType<typeof F.buildExceptClauseException>
 	>;
 	readonly exceptClauseException$list: Seat<
@@ -111,7 +111,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildExceptClauseException>
 	>;
 	readonly exceptClauseException: {
-		readonly as: Overlay.Routes<Builders>['exceptClauseException$as'];
+		readonly named: Overlay.Routes<Builders>['exceptClauseException$named'];
 		readonly list: Overlay.Routes<Builders>['exceptClauseException$list'];
 	};
 	readonly exceptClause$exception: <
@@ -128,16 +128,16 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildExceptClause']>
 	) => ReturnType<Builders['buildExceptClause']>;
-	readonly exceptClause$exception$as: <
+	readonly exceptClause$exception$named: <
 		const V extends OmitEach<ArgsOf<Builders['buildExceptClause']>[0], 'exception'> & {
-			exception: ArgsOf<Overlay.Routes<Builders>['exceptClauseException$as']>;
+			exception: ArgsOf<Overlay.Routes<Builders>['exceptClauseException$named']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildExceptClause']>[0], 'exception'> & {
-					exception: ArgsOf<Overlay.Routes<Builders>['exceptClauseException$as']>;
+					exception: ArgsOf<Overlay.Routes<Builders>['exceptClauseException$named']>;
 				}
 			>,
 		options?: OptionsArg<Builders['buildExceptClause']>
@@ -158,7 +158,7 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildExceptClause']>;
 	readonly exceptClause: Builders['buildExceptClause'] & {
 		readonly exception: Overlay.Routes<Builders>['exceptClause$exception'] & {
-			readonly as: Overlay.Routes<Builders>['exceptClause$exception$as'];
+			readonly named: Overlay.Routes<Builders>['exceptClause$exception$named'];
 			readonly list: Overlay.Routes<Builders>['exceptClause$exception$list'];
 		};
 	};
@@ -179,7 +179,7 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly withClause: Builders['buildWithClauseBare'] & {
 		readonly bare: Builders['buildWithClauseBare'];
-		readonly paren: Builders['buildWithClauseParen'];
+		readonly parenthesized: Builders['buildWithClauseParenthesized'];
 	};
 	readonly suite: Builders['buildSuiteBlock'] & {
 		readonly inline: Builders['buildSuiteInline'];
@@ -211,8 +211,8 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly parenthesized: Builders['buildParenthesizedPattern'];
 	};
 	readonly assignment: {
-		readonly eq: Builders['buildAssignmentEq'];
-		readonly type: Builders['buildAssignmentType'];
+		readonly untyped: Builders['buildAssignmentUntyped'];
+		readonly uninitialized: Builders['buildAssignmentUninitialized'];
 		readonly typed: Builders['buildAssignmentTyped'];
 	};
 	readonly escapeSequence: typeof F.buildEscapeSequenceSimple & {
@@ -2194,12 +2194,12 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildExpressionStatementTuple']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
-	readonly expressionStatement$eq: Seat<
-		ArgsOf<Builders['buildAssignmentEq']>,
+	readonly expressionStatement$untyped: Seat<
+		ArgsOf<Builders['buildAssignmentUntyped']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
-	readonly expressionStatement$type: Seat<
-		ArgsOf<Builders['buildAssignmentType']>,
+	readonly expressionStatement$uninitialized: Seat<
+		ArgsOf<Builders['buildAssignmentUninitialized']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$typed: Seat<
@@ -2595,8 +2595,8 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly identifier: Overlay.Routes<Builders>['expressionStatement$named$identifier'];
 		};
 		readonly tuple: Overlay.Routes<Builders>['expressionStatement$tuple'];
-		readonly eq: Overlay.Routes<Builders>['expressionStatement$eq'];
-		readonly type: Overlay.Routes<Builders>['expressionStatement$type'];
+		readonly untyped: Overlay.Routes<Builders>['expressionStatement$untyped'];
+		readonly uninitialized: Overlay.Routes<Builders>['expressionStatement$uninitialized'];
 		readonly typed: Overlay.Routes<Builders>['expressionStatement$typed'];
 		readonly augmentedAssignment: Overlay.Routes<Builders>['expressionStatement$augmentedAssignment'];
 		readonly yield: Overlay.Routes<Builders>['expressionStatement$yield'] & {
@@ -3608,7 +3608,7 @@ export const namedExpression$identifier =
 		return _s<ReturnType<PF>>(parent)({ ...rest, left: _c(child)(...seated) } as never, options as never);
 	};
 
-export const exceptClauseException$as =
+export const exceptClauseException$named =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -3628,7 +3628,7 @@ export const exceptClause$exception =
 		return _s<ReturnType<PF>>(parent)({ ...rest, exception: _c(child)(seated) } as never, options as never);
 	};
 
-export const exceptClause$exception$as =
+export const exceptClause$exception$named =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
 		config: OmitEach<ArgsOf<PF>[0], 'exception'> & { exception: ArgsOf<CF> },
@@ -5365,12 +5365,12 @@ export const expressionStatement$tuple =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const expressionStatement$eq =
+export const expressionStatement$untyped =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const expressionStatement$type =
+export const expressionStatement$uninitialized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));

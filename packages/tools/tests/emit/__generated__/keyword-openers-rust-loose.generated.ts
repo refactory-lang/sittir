@@ -58,7 +58,7 @@ export function rebuildKeywordOpenersRustLoose() {
 						}),
 					})),
 					consequence: rs.build.block({
-						statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.tupleExpression(rs.build.integerLiteralDecimal({
+						statements: [rs.build.expressionStatement.terminated(rs.build.returnExpression(rs.build.tupleExpression(rs.build.integerLiteralDecimal({
 							content: "1",
 						}), rs.build.integerLiteralDecimal({
 							content: "2",
@@ -84,7 +84,7 @@ export function rebuildKeywordOpenersRustLoose() {
 				}), rs.build.whileExpression({
 					condition: rs.build.parenthesizedExpression(rs.kinds.TrueKeyword),
 					body: rs.build.block({
-						statements: [rs.build.expressionStatement.withSemi(rs.build.breakExpression({
+						statements: [rs.build.expressionStatement.terminated(rs.build.breakExpression({
 							expression: rs.build.parenthesizedExpression(rs.build.integerLiteralDecimal({
 								content: "1",
 							})),
@@ -150,17 +150,17 @@ export function rebuildKeywordOpenersRustLoose() {
 				}),
 			}),
 		}), rs.build.functionItem({
-			visibilityModifier: rs.build.visibilityModifier.pub.scope(rs.kinds.Crate),
+			visibilityModifier: rs.build.visibilityModifier.public.scope(rs.kinds.Crate),
 			name: "g",
 			parameters: rs.build.parameters(),
 			body: rs.build.block(),
 		}), rs.build.functionItem({
-			visibilityModifier: rs.build.visibilityModifier.pub(),
+			visibilityModifier: rs.build.visibilityModifier.public(),
 			name: "h",
 			parameters: rs.build.parameters(),
 			body: rs.build.block(),
 		}), rs.build.structItemUnit({
-			visibilityModifier: rs.build.visibilityModifier.pub.scope.inPath(rs.build.qualifiedIdentifier({
+			visibilityModifier: rs.build.visibilityModifier.public.scope.path(rs.build.qualifiedIdentifier({
 				qualifier: rs.kinds.Crate,
 				name: "x",
 			})),

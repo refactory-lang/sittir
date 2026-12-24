@@ -19,6 +19,7 @@ export {
 	coerceToAttributeItem as buildAttributeItem,
 	coerceToInnerAttributeItem as buildInnerAttributeItem,
 	coerceToAttribute as buildAttribute,
+	coerceToForeignModItem as buildForeignModItem,
 	coerceToDeclarationList as buildDeclarationList,
 	coerceToUnionItem as buildUnionItem,
 	coerceToEnumItem as buildEnumItem,
@@ -182,32 +183,30 @@ export {
 	coerceToAttributeInput as buildAttributeInput,
 	coerceToClosureExpressionBlock as buildClosureExpressionBlock,
 	coerceToClosureExpressionExpr as buildClosureExpressionExpr,
-	coerceToReferenceExpressionRawConst as buildReferenceExpressionRawConst,
-	coerceToReferenceExpressionRawMut as buildReferenceExpressionRawMut,
-	coerceToReferenceExpressionMut as buildReferenceExpressionMut,
+	coerceToReferenceExpressionRaw as buildReferenceExpressionRaw,
+	coerceToReferenceExpressionRawMutable as buildReferenceExpressionRawMutable,
+	coerceToReferenceExpressionMutable as buildReferenceExpressionMutable,
 	coerceToReferenceExpressionBare as buildReferenceExpressionBare,
 	coerceToImplItemPositiveClause as buildImplItemPositiveClause,
 	coerceToImplItemNegativeClause as buildImplItemNegativeClause,
-	coerceToVisibilityModifierPubScopeInPath as buildVisibilityModifierPubScopeInPath,
-	coerceToVisibilityModifierPubScope as buildVisibilityModifierPubScope,
-	coerceToVisibilityModifierPub as buildVisibilityModifierPub,
-	coerceToFunctionTypeTraitForm as buildFunctionTypeTraitForm,
-	coerceToFunctionTypeFnForm as buildFunctionTypeFnForm,
+	coerceToVisibilityModifierPublicScopePath as buildVisibilityModifierPublicScopePath,
+	coerceToVisibilityModifierPublicScope as buildVisibilityModifierPublicScope,
+	coerceToVisibilityModifierPublic as buildVisibilityModifierPublic,
+	coerceToFunctionTypeTrait as buildFunctionTypeTrait,
+	coerceToFunctionTypePointer as buildFunctionTypePointer,
 	coerceToWherePredicateLifetime as buildWherePredicateLifetime,
 	coerceToWherePredicateTypeBound as buildWherePredicateTypeBound,
 	coerceToModItemExternal as buildModItemExternal,
 	coerceToModItemInline as buildModItemInline,
-	coerceToPointerTypeConst as buildPointerTypeConst,
-	coerceToPointerTypeMut as buildPointerTypeMut,
+	coerceToPointerTypeImmutable as buildPointerTypeImmutable,
+	coerceToPointerTypeMutable as buildPointerTypeMutable,
 	coerceToRangeExpressionBounded as buildRangeExpressionBounded,
 	coerceToRangeExpressionLowerBounded as buildRangeExpressionLowerBounded,
 	coerceToRangeExpressionUpperBounded as buildRangeExpressionUpperBounded,
 	coerceToRangeExpressionUnbounded as buildRangeExpressionUnbounded,
-	coerceToExpressionStatementWithSemi as buildExpressionStatementWithSemi,
-	coerceToForeignModItemSemi as buildForeignModItemSemi,
-	coerceToForeignModItemBody as buildForeignModItemBody,
-	coerceToMatchArmWithComma as buildMatchArmWithComma,
-	coerceToMatchArmBlockEnding as buildMatchArmBlockEnding,
+	coerceToExpressionStatementTerminated as buildExpressionStatementTerminated,
+	coerceToMatchArmExpression as buildMatchArmExpression,
+	coerceToMatchArmBlock as buildMatchArmBlock,
 	coerceToLineCommentExtraSlashes as buildLineCommentExtraSlashes,
 	coerceToLineCommentDocOuter as buildLineCommentDocOuter,
 	coerceToLineCommentDocInner as buildLineCommentDocInner,
@@ -226,7 +225,7 @@ export {
 	coerceToRangePatternUpperBounded as buildRangePatternUpperBounded,
 	coerceToRangePatternBounded as buildRangePatternBounded,
 	coerceToRangePatternLowerBounded as buildRangePatternLowerBounded,
-	coerceToStructItemBrace as buildStructItemBrace,
+	coerceToStructItemNamed as buildStructItemNamed,
 	coerceToStructItemTuple as buildStructItemTuple,
 	coerceToStructItemUnit as buildStructItemUnit,
 	coerceToAttributedFieldDeclaration as buildAttributedFieldDeclaration,
@@ -358,32 +357,32 @@ export const useWildcard$seated: Seat<
 export const boundedTypeElements$seated: Seat<
 	T.BoundedTypeElements.LooseArgs,
 	ReturnType<typeof C.coerceToBoundedTypeElements>
-> = K.boundedTypeElements$items(C.coerceToBoundedTypeElements, C.coerceToFunctionTypeTraitForm);
+> = K.boundedTypeElements$items(C.coerceToBoundedTypeElements, C.coerceToFunctionTypeTrait);
 
 export const boundedType$seated: Seat<
 	T.BoundedType.LooseArgs,
 	ReturnType<typeof C.coerceToBoundedType>
-> = K.boundedType$items(C.coerceToBoundedType, C.coerceToFunctionTypeTraitForm);
+> = K.boundedType$items(C.coerceToBoundedType, C.coerceToFunctionTypeTrait);
 
 export const abstractTypeElements$seated: Seat<
 	T.AbstractTypeElements.LooseArgs,
 	ReturnType<typeof C.coerceToAbstractTypeElements>
-> = K.abstractTypeElements$items(C.coerceToAbstractTypeElements, C.coerceToFunctionTypeTraitForm);
+> = K.abstractTypeElements$items(C.coerceToAbstractTypeElements, C.coerceToFunctionTypeTrait);
 
 export const abstractType$seated: Seat<
 	T.AbstractType.LooseArgs,
 	ReturnType<typeof C.coerceToAbstractType>
-> = K.abstractType$items(C.coerceToAbstractType, C.coerceToFunctionTypeTraitForm);
+> = K.abstractType$items(C.coerceToAbstractType, C.coerceToFunctionTypeTrait);
 
 export const dynamicTypeElements$seated: Seat<
 	T.DynamicTypeElements.LooseArgs,
 	ReturnType<typeof C.coerceToDynamicTypeElements>
-> = K.dynamicTypeElements$items(C.coerceToDynamicTypeElements, C.coerceToFunctionTypeTraitForm);
+> = K.dynamicTypeElements$items(C.coerceToDynamicTypeElements, C.coerceToFunctionTypeTrait);
 
 export const dynamicType$seated: Seat<
 	T.DynamicType.LooseArgs,
 	ReturnType<typeof C.coerceToDynamicType>
-> = K.dynamicType$items(C.coerceToDynamicType, C.coerceToFunctionTypeTraitForm);
+> = K.dynamicType$items(C.coerceToDynamicType, C.coerceToFunctionTypeTrait);
 
 export const typeArgumentsElements$seated: Seat<
 	T.TypeArgumentsElements.LooseArgs,
@@ -453,15 +452,15 @@ export const parametersElements$seated: Seat<
 	ShadowedTextsAt<T.ParametersElements, 'items'>
 > = K.parametersElements$items(C.coerceToParametersElements, C.coerceToAttributedParameter);
 
-export const matchArmWithComma$seated: Seat<
-	T.MatchArmWithComma.LooseArgs,
-	ReturnType<typeof C.coerceToMatchArmWithComma>
-> = K.matchArmWithComma$flatten$match(C.coerceToMatchArmWithComma, C.coerceToMatchPattern);
+export const matchArmExpression$seated: Seat<
+	T.MatchArmExpression.LooseArgs,
+	ReturnType<typeof C.coerceToMatchArmExpression>
+> = K.matchArmExpression$flatten$match(C.coerceToMatchArmExpression, C.coerceToMatchPattern);
 
-export const matchArmBlockEnding$seated: Seat<
-	T.MatchArmBlockEnding.LooseArgs,
-	ReturnType<typeof C.coerceToMatchArmBlockEnding>
-> = K.matchArmBlockEnding$flatten$match(C.coerceToMatchArmBlockEnding, C.coerceToMatchPattern);
+export const matchArmBlock$seated: Seat<
+	T.MatchArmBlock.LooseArgs,
+	ReturnType<typeof C.coerceToMatchArmBlock>
+> = K.matchArmBlock$flatten$match(C.coerceToMatchArmBlock, C.coerceToMatchPattern);
 
 export const macroDefinitionParen$seated: Seat<
 	T.MacroDefinitionParen.LooseArgs,

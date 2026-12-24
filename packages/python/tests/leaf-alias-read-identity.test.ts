@@ -32,7 +32,7 @@ describe('a relaxed keyword used as a name reads and builds as the word rule', (
 			expect(nodes.filter((node) => typeof node === 'number' && kindNames.get(node)?.endsWith('Keyword'))).toEqual([]);
 		});
 		it(`builds identifier('${word}') where the grammar relaxes it`, () => {
-			const built = py.build.assignmentEq({ name: py.build.identifier(word), value: py.build.integer('1') });
+			const built = py.build.assignmentUntyped({ name: py.build.identifier(word), value: py.build.integer('1') });
 			expect(built.$render().toString()).toBe(`${word} = 1`);
 		});
 	}

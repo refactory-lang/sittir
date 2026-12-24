@@ -679,8 +679,8 @@ export type LooseValue<V, Scalars = {}, Strings = {}, NsMap = {}, Nodes = unknow
  * 2. **Polymorph form variant** — a node with `$variant` and a single-child
  *    slot (`$other: C` or legacy `$other: readonly [C]`). The inner
  *    child's Config is hoisted into the parent so callers write
- *    `ir.assignment.eq({ left, right })` instead of
- *    `ir.assignment.eq({ left, children: [ir.assignmentEq({ right })] })`.
+ *    `ir.assignment.untyped({ left, right })` instead of
+ *    `ir.assignment.untyped({ left, children: [ir.assignmentUntyped({ right })] })`.
  *    Parent-level shared fields + inner-level variant fields appear together
  *    at the top of the Config surface.
  *
@@ -718,7 +718,7 @@ export type ConfigOf<T> = T extends unknown
 				//   `VisibilityModifier = UFormCrate | UFormPub`): drilling into
 				//   each arm's `$other[0]` distributes ConfigOf and exposes the
 				//   inner-inner contents (`Crate | Self | Super |
-				//   VisibilityModifierPubInPath`) instead of stopping at the
+				//   VisibilityModifierPublicScopePath`) instead of stopping at the
 				//   polymorph boundary. `IsSingleType<C>` gates the hoist to
 				//   single concrete kinds only — polymorph unions fall through to
 				//   `Partial<ChildSlotsOf<T>>`, surfacing the union as a

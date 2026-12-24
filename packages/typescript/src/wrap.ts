@@ -14465,15 +14465,18 @@ function wrapImportSpecifierName$with(node: Held, setter: string, args: readonly
 	throw new Error(`import_specifier_name has no $with.${setter}`);
 }
 
-export function wrapImportSpecifierAs(data: T.ImportSpecifierAs, tree: TreeHandle): T.ImportSpecifierAs.Parsed {
+export function wrapImportSpecifierRenamed(
+	data: T.ImportSpecifierRenamed,
+	tree: TreeHandle
+): T.ImportSpecifierRenamed.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ImportSpecifierAs as const,
+		$type: TSKindId.ImportSpecifierRenamed as const,
 		$with: undefined as unknown as object,
-		typeOnly: O.objectImportSpecifierAs$typeOnly,
-		export: O.objectImportSpecifierAs$export,
-		name: O.objectImportSpecifierAs$name,
+		typeOnly: O.objectImportSpecifierRenamed$typeOnly,
+		export: O.objectImportSpecifierRenamed$export,
+		name: O.objectImportSpecifierRenamed$name,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -14487,52 +14490,52 @@ export function wrapImportSpecifierAs(data: T.ImportSpecifierAs, tree: TreeHandl
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapImportSpecifierAs$with,
+		[WITH]: wrapImportSpecifierRenamed$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		typeOnly: O.objectImportSpecifierAs$with$typeOnly,
-		export: O.objectImportSpecifierAs$with$export,
-		name: O.objectImportSpecifierAs$with$name,
+		typeOnly: O.objectImportSpecifierRenamed$with$typeOnly,
+		export: O.objectImportSpecifierRenamed$with$export,
+		name: O.objectImportSpecifierRenamed$with$name,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImportSpecifierAs.Parsed;
+	return node as unknown as T.ImportSpecifierRenamed.Parsed;
 }
-function wrapImportSpecifierAs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapImportSpecifierRenamed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImportSpecifierAs;
+	const data = node[INPUT] as T.ImportSpecifierRenamed;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'typeOnly':
-			return applySetter(args, (v: NonNullable<T.ImportSpecifierAs['_type_only']>) =>
+			return applySetter(args, (v: NonNullable<T.ImportSpecifierRenamed['_type_only']>) =>
 				rebuilt(node, handle, () =>
-					wrapImportSpecifierAs(
-						{ ...$edited(data), _type_only: admitSlot(handle, TSKindId.ImportSpecifierAs, 'typeOnly', v) },
+					wrapImportSpecifierRenamed(
+						{ ...$edited(data), _type_only: admitSlot(handle, TSKindId.ImportSpecifierRenamed, 'typeOnly', v) },
 						tree
 					)
 				)
 			);
 		case 'export':
-			return applySetter(args, (v: NonNullable<T.ImportSpecifierAs['_export']>) =>
+			return applySetter(args, (v: NonNullable<T.ImportSpecifierRenamed['_export']>) =>
 				rebuilt(node, handle, () =>
-					wrapImportSpecifierAs(
-						{ ...$edited(data), _export: admitSlot(handle, TSKindId.ImportSpecifierAs, 'export', v) },
+					wrapImportSpecifierRenamed(
+						{ ...$edited(data), _export: admitSlot(handle, TSKindId.ImportSpecifierRenamed, 'export', v) },
 						tree
 					)
 				)
 			);
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.ImportSpecifierAs['_name']>) =>
+			return applySetter(args, (v: NonNullable<T.ImportSpecifierRenamed['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapImportSpecifierAs(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ImportSpecifierAs, 'name', v) },
+					wrapImportSpecifierRenamed(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ImportSpecifierRenamed, 'name', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`import_specifier_as has no $with.${setter}`);
+	throw new Error(`import_specifier_renamed has no $with.${setter}`);
 }
 
 export function wrapParenthesizedExpressionTyped(
@@ -14713,17 +14716,17 @@ function wrapParenthesizedExpressionSequence$sequenceExpression$native(this: obj
 	return hydrateSlot<T.SequenceExpression>(this, '_sequence_expression', tree);
 }
 
-export function wrapExportStatementEqualsExport(
-	data: T.ExportStatementEqualsExport,
+export function wrapExportStatementAssignment(
+	data: T.ExportStatementAssignment,
 	tree: TreeHandle
-): T.ExportStatementEqualsExport.Parsed {
+): T.ExportStatementAssignment.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ExportStatementEqualsExport as const,
+		$type: TSKindId.ExportStatementAssignment as const,
 		$with: undefined as unknown as object,
-		value: O.objectExportStatementEqualsExport$value,
-		terminator: O.objectExportStatementEqualsExport$terminator,
+		value: O.objectExportStatementAssignment$value,
+		terminator: O.objectExportStatementAssignment$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -14737,42 +14740,42 @@ export function wrapExportStatementEqualsExport(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapExportStatementEqualsExport$with,
+		[WITH]: wrapExportStatementAssignment$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		value: O.objectExportStatementEqualsExport$with$value,
-		terminator: O.objectExportStatementEqualsExport$with$terminator,
+		value: O.objectExportStatementAssignment$with$value,
+		terminator: O.objectExportStatementAssignment$with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementEqualsExport.Parsed;
+	return node as unknown as T.ExportStatementAssignment.Parsed;
 }
-function wrapExportStatementEqualsExport$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapExportStatementAssignment$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ExportStatementEqualsExport;
+	const data = node[INPUT] as T.ExportStatementAssignment;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (v: NonNullable<T.ExportStatementEqualsExport['_value']>) =>
+			return applySetter(args, (v: NonNullable<T.ExportStatementAssignment['_value']>) =>
 				rebuilt(node, handle, () =>
-					wrapExportStatementEqualsExport(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ExportStatementEqualsExport, 'value', v) },
+					wrapExportStatementAssignment(
+						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ExportStatementAssignment, 'value', v) },
 						tree
 					)
 				)
 			);
 		case 'terminator':
-			return applySetter(args, (v: NonNullable<T.ExportStatementEqualsExport['_terminator']>) =>
+			return applySetter(args, (v: NonNullable<T.ExportStatementAssignment['_terminator']>) =>
 				rebuilt(node, handle, () =>
-					wrapExportStatementEqualsExport(
-						{ ...$edited(data), _terminator: admitSlot(handle, TSKindId.ExportStatementEqualsExport, 'terminator', v) },
+					wrapExportStatementAssignment(
+						{ ...$edited(data), _terminator: admitSlot(handle, TSKindId.ExportStatementAssignment, 'terminator', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`export_statement_equals_export has no $with.${setter}`);
+	throw new Error(`export_statement_assignment has no $with.${setter}`);
 }
 
 export function wrapExportStatementNamespaceExport(
@@ -15924,16 +15927,16 @@ function wrapExportStatementDefaultDeclaration$attributes$native(this: object) {
 	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
 }
 
-export function wrapExportStatementDefaultFromStarFrom(
-	data: T.ExportStatementDefaultFromStarFrom,
+export function wrapExportStatementDefaultFromAll(
+	data: T.ExportStatementDefaultFromAll,
 	tree: TreeHandle
-): T.ExportStatementDefaultFromStarFrom.Parsed {
+): T.ExportStatementDefaultFromAll.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ExportStatementDefaultFromStarFrom as const,
+		$type: TSKindId.ExportStatementDefaultFromAll as const,
 		$with: undefined as unknown as object,
-		source: O.objectExportStatementDefaultFromStarFrom$source,
+		source: O.objectExportStatementDefaultFromAll$source,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -15947,42 +15950,42 @@ export function wrapExportStatementDefaultFromStarFrom(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapExportStatementDefaultFromStarFrom$with,
+		[WITH]: wrapExportStatementDefaultFromAll$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { source: O.objectExportStatementDefaultFromStarFrom$with$source, [RECEIVER]: node };
+	node.$with = { source: O.objectExportStatementDefaultFromAll$with$source, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultFromStarFrom.Parsed;
+	return node as unknown as T.ExportStatementDefaultFromAll.Parsed;
 }
-function wrapExportStatementDefaultFromStarFrom$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapExportStatementDefaultFromAll$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ExportStatementDefaultFromStarFrom;
+	const data = node[INPUT] as T.ExportStatementDefaultFromAll;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'source':
-			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultFromStarFrom['_source']>) =>
+			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultFromAll['_source']>) =>
 				rebuilt(node, handle, () =>
-					wrapExportStatementDefaultFromStarFrom(
-						{ ...$edited(data), _source: admitSlot(handle, TSKindId.ExportStatementDefaultFromStarFrom, 'source', v) },
+					wrapExportStatementDefaultFromAll(
+						{ ...$edited(data), _source: admitSlot(handle, TSKindId.ExportStatementDefaultFromAll, 'source', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`export_statement_default_from_star_from has no $with.${setter}`);
+	throw new Error(`export_statement_default_from_all has no $with.${setter}`);
 }
 
-export function wrapExportStatementDefaultFromNsFrom(
-	data: T.ExportStatementDefaultFromNsFrom,
+export function wrapExportStatementDefaultFromNamespace(
+	data: T.ExportStatementDefaultFromNamespace,
 	tree: TreeHandle
-): T.ExportStatementDefaultFromNsFrom.Parsed {
+): T.ExportStatementDefaultFromNamespace.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ExportStatementDefaultFromNsFrom as const,
+		$type: TSKindId.ExportStatementDefaultFromNamespace as const,
 		$with: undefined as unknown as object,
-		namespaceExport: O.objectExportStatementDefaultFromNsFrom$namespaceExport,
-		source: O.objectExportStatementDefaultFromNsFrom$source,
+		namespaceExport: O.objectExportStatementDefaultFromNamespace$namespaceExport,
+		source: O.objectExportStatementDefaultFromNamespace$source,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -15996,58 +15999,58 @@ export function wrapExportStatementDefaultFromNsFrom(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapExportStatementDefaultFromNsFrom$with,
+		[WITH]: wrapExportStatementDefaultFromNamespace$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		namespaceExport: O.objectExportStatementDefaultFromNsFrom$with$namespaceExport,
-		source: O.objectExportStatementDefaultFromNsFrom$with$source,
+		namespaceExport: O.objectExportStatementDefaultFromNamespace$with$namespaceExport,
+		source: O.objectExportStatementDefaultFromNamespace$with$source,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultFromNsFrom.Parsed;
+	return node as unknown as T.ExportStatementDefaultFromNamespace.Parsed;
 }
-function wrapExportStatementDefaultFromNsFrom$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapExportStatementDefaultFromNamespace$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ExportStatementDefaultFromNsFrom;
+	const data = node[INPUT] as T.ExportStatementDefaultFromNamespace;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'namespaceExport':
-			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultFromNsFrom['_namespace_export']>) =>
+			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultFromNamespace['_namespace_export']>) =>
 				rebuilt(node, handle, () =>
-					wrapExportStatementDefaultFromNsFrom(
+					wrapExportStatementDefaultFromNamespace(
 						{
 							...$edited(data),
-							_namespace_export: admitSlot(handle, TSKindId.ExportStatementDefaultFromNsFrom, 'namespaceExport', v)
+							_namespace_export: admitSlot(handle, TSKindId.ExportStatementDefaultFromNamespace, 'namespaceExport', v)
 						},
 						tree
 					)
 				)
 			);
 		case 'source':
-			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultFromNsFrom['_source']>) =>
+			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultFromNamespace['_source']>) =>
 				rebuilt(node, handle, () =>
-					wrapExportStatementDefaultFromNsFrom(
-						{ ...$edited(data), _source: admitSlot(handle, TSKindId.ExportStatementDefaultFromNsFrom, 'source', v) },
+					wrapExportStatementDefaultFromNamespace(
+						{ ...$edited(data), _source: admitSlot(handle, TSKindId.ExportStatementDefaultFromNamespace, 'source', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`export_statement_default_from_ns_from has no $with.${setter}`);
+	throw new Error(`export_statement_default_from_namespace has no $with.${setter}`);
 }
 
-export function wrapExportStatementDefaultFromClauseFrom(
-	data: T.ExportStatementDefaultFromClauseFrom,
+export function wrapExportStatementDefaultFromNamed(
+	data: T.ExportStatementDefaultFromNamed,
 	tree: TreeHandle
-): T.ExportStatementDefaultFromClauseFrom.Parsed {
+): T.ExportStatementDefaultFromNamed.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ExportStatementDefaultFromClauseFrom as const,
+		$type: TSKindId.ExportStatementDefaultFromNamed as const,
 		$with: undefined as unknown as object,
-		exportClause: O.objectExportStatementDefaultFromClauseFrom$exportClause,
-		source: O.objectExportStatementDefaultFromClauseFrom$source,
+		exportClause: O.objectExportStatementDefaultFromNamed$exportClause,
+		source: O.objectExportStatementDefaultFromNamed$source,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16061,20 +16064,20 @@ export function wrapExportStatementDefaultFromClauseFrom(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapExportStatementDefaultFromClauseFrom$with,
+		[WITH]: wrapExportStatementDefaultFromNamed$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		exportClause: O.objectExportStatementDefaultFromClauseFrom$with$exportClause,
-		source: O.objectExportStatementDefaultFromClauseFrom$with$source,
+		exportClause: O.objectExportStatementDefaultFromNamed$with$exportClause,
+		source: O.objectExportStatementDefaultFromNamed$with$source,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultFromClauseFrom.Parsed;
+	return node as unknown as T.ExportStatementDefaultFromNamed.Parsed;
 }
-function wrapExportStatementDefaultFromClauseFrom$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapExportStatementDefaultFromNamed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ExportStatementDefaultFromClauseFrom;
+	const data = node[INPUT] as T.ExportStatementDefaultFromNamed;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'exportClause':
@@ -16104,16 +16107,11 @@ function wrapExportStatementDefaultFromClauseFrom$with(node: Held, setter: strin
 										wrapper: { kind: TSKindId.ExportSpecifier, content: 'name' }
 									}
 								},
-								(v: NonNullable<T.ExportStatementDefaultFromClauseFrom['_export_clause']>) =>
-									wrapExportStatementDefaultFromClauseFrom(
+								(v: NonNullable<T.ExportStatementDefaultFromNamed['_export_clause']>) =>
+									wrapExportStatementDefaultFromNamed(
 										{
 											...$edited(data),
-											_export_clause: admitSlot(
-												handle,
-												TSKindId.ExportStatementDefaultFromClauseFrom,
-												'exportClause',
-												v
-											)
+											_export_clause: admitSlot(handle, TSKindId.ExportStatementDefaultFromNamed, 'exportClause', v)
 										},
 										tree
 									)
@@ -16134,36 +16132,33 @@ function wrapExportStatementDefaultFromClauseFrom$with(node: Held, setter: strin
 				TSKindId.ExportClause
 			);
 		case 'source':
-			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultFromClauseFrom['_source']>) =>
+			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultFromNamed['_source']>) =>
 				rebuilt(node, handle, () =>
-					wrapExportStatementDefaultFromClauseFrom(
-						{
-							...$edited(data),
-							_source: admitSlot(handle, TSKindId.ExportStatementDefaultFromClauseFrom, 'source', v)
-						},
+					wrapExportStatementDefaultFromNamed(
+						{ ...$edited(data), _source: admitSlot(handle, TSKindId.ExportStatementDefaultFromNamed, 'source', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`export_statement_default_from_clause_from has no $with.${setter}`);
+	throw new Error(`export_statement_default_from_named has no $with.${setter}`);
 }
 
-function wrapExportStatementDefaultFromClauseFrom$exportClause$native(this: object) {
+function wrapExportStatementDefaultFromNamed$exportClause$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.ExportClause>(this, '_export_clause', tree);
 }
 
-export function wrapExportStatementDefaultDeclarationDefaultKw(
-	data: T.ExportStatementDefaultDeclarationDefaultKw,
+export function wrapExportStatementDefaultDeclarationDefault(
+	data: T.ExportStatementDefaultDeclarationDefault,
 	tree: TreeHandle
-): T.ExportStatementDefaultDeclarationDefaultKw.Parsed {
+): T.ExportStatementDefaultDeclarationDefault.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ExportStatementDefaultDeclarationDefaultKw as const,
+		$type: TSKindId.ExportStatementDefaultDeclarationDefault as const,
 		$with: undefined as unknown as object,
-		content: O.objectExportStatementDefaultDeclarationDefaultKw$content,
+		content: O.objectExportStatementDefaultDeclarationDefault$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16177,49 +16172,49 @@ export function wrapExportStatementDefaultDeclarationDefaultKw(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapExportStatementDefaultDeclarationDefaultKw$with,
+		[WITH]: wrapExportStatementDefaultDeclarationDefault$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectExportStatementDefaultDeclarationDefaultKw$with$content, [RECEIVER]: node };
+	node.$with = { content: O.objectExportStatementDefaultDeclarationDefault$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultDeclarationDefaultKw.Parsed;
+	return node as unknown as T.ExportStatementDefaultDeclarationDefault.Parsed;
 }
-function wrapExportStatementDefaultDeclarationDefaultKw$with(
+function wrapExportStatementDefaultDeclarationDefault$with(
 	node: Held,
 	setter: string,
 	args: readonly unknown[]
 ): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ExportStatementDefaultDeclarationDefaultKw;
+	const data = node[INPUT] as T.ExportStatementDefaultDeclarationDefault;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultDeclarationDefaultKw['_content']>) =>
+			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultDeclarationDefault['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapExportStatementDefaultDeclarationDefaultKw(
+					wrapExportStatementDefaultDeclarationDefault(
 						{
 							...$edited(data),
-							_content: admitSlot(handle, TSKindId.ExportStatementDefaultDeclarationDefaultKw, 'content', v)
+							_content: admitSlot(handle, TSKindId.ExportStatementDefaultDeclarationDefault, 'content', v)
 						},
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`export_statement_default_declaration_default_kw has no $with.${setter}`);
+	throw new Error(`export_statement_default_declaration_default has no $with.${setter}`);
 }
 
-export function wrapExportStatementDefaultDeclarationDefaultKwValue(
-	data: T.ExportStatementDefaultDeclarationDefaultKwValue,
+export function wrapExportStatementDefaultDeclarationDefaultValue(
+	data: T.ExportStatementDefaultDeclarationDefaultValue,
 	tree: TreeHandle
-): T.ExportStatementDefaultDeclarationDefaultKwValue.Parsed {
+): T.ExportStatementDefaultDeclarationDefaultValue.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ExportStatementDefaultDeclarationDefaultKwValue as const,
+		$type: TSKindId.ExportStatementDefaultDeclarationDefaultValue as const,
 		$with: undefined as unknown as object,
-		value: O.objectExportStatementDefaultDeclarationDefaultKwValue$value,
-		automaticSemicolon: O.objectExportStatementDefaultDeclarationDefaultKwValue$automaticSemicolon,
+		value: O.objectExportStatementDefaultDeclarationDefaultValue$value,
+		automaticSemicolon: O.objectExportStatementDefaultDeclarationDefaultValue$automaticSemicolon,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16233,33 +16228,33 @@ export function wrapExportStatementDefaultDeclarationDefaultKwValue(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapExportStatementDefaultDeclarationDefaultKwValue$with,
+		[WITH]: wrapExportStatementDefaultDeclarationDefaultValue$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		value: O.objectExportStatementDefaultDeclarationDefaultKwValue$with$value,
-		automaticSemicolon: O.objectExportStatementDefaultDeclarationDefaultKwValue$with$automaticSemicolon,
+		value: O.objectExportStatementDefaultDeclarationDefaultValue$with$value,
+		automaticSemicolon: O.objectExportStatementDefaultDeclarationDefaultValue$with$automaticSemicolon,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultDeclarationDefaultKwValue.Parsed;
+	return node as unknown as T.ExportStatementDefaultDeclarationDefaultValue.Parsed;
 }
-function wrapExportStatementDefaultDeclarationDefaultKwValue$with(
+function wrapExportStatementDefaultDeclarationDefaultValue$with(
 	node: Held,
 	setter: string,
 	args: readonly unknown[]
 ): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ExportStatementDefaultDeclarationDefaultKwValue;
+	const data = node[INPUT] as T.ExportStatementDefaultDeclarationDefaultValue;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_value']>) =>
+			return applySetter(args, (v: NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_value']>) =>
 				rebuilt(node, handle, () =>
-					wrapExportStatementDefaultDeclarationDefaultKwValue(
+					wrapExportStatementDefaultDeclarationDefaultValue(
 						{
 							...$edited(data),
-							_value: admitSlot(handle, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, 'value', v)
+							_value: admitSlot(handle, TSKindId.ExportStatementDefaultDeclarationDefaultValue, 'value', v)
 						},
 						tree
 					)
@@ -16268,14 +16263,14 @@ function wrapExportStatementDefaultDeclarationDefaultKwValue$with(
 		case 'automaticSemicolon':
 			return applySetter(
 				args,
-				(v: NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_automatic_semicolon']>) =>
+				(v: NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_automatic_semicolon']>) =>
 					rebuilt(node, handle, () =>
-						wrapExportStatementDefaultDeclarationDefaultKwValue(
+						wrapExportStatementDefaultDeclarationDefaultValue(
 							{
 								...$edited(data),
 								_automatic_semicolon: admitSlot(
 									handle,
-									TSKindId.ExportStatementDefaultDeclarationDefaultKwValue,
+									TSKindId.ExportStatementDefaultDeclarationDefaultValue,
 									'automaticSemicolon',
 									v
 								)
@@ -16285,7 +16280,7 @@ function wrapExportStatementDefaultDeclarationDefaultKwValue$with(
 					)
 			);
 	}
-	throw new Error(`export_statement_default_declaration_default_kw_value has no $with.${setter}`);
+	throw new Error(`export_statement_default_declaration_default_value has no $with.${setter}`);
 }
 
 export function wrapVariableDeclaratorPlain(
@@ -16463,16 +16458,16 @@ function wrapVariableDeclaratorDefinite$type$native(this: object) {
 	return hydrateSlot<T.TypeAnnotation>(this, '_type', tree);
 }
 
-export function wrapForDeclarationVarKind(
-	data: T.ForDeclarationVarKind,
+export function wrapForDeclarationFunctionScoped(
+	data: T.ForDeclarationFunctionScoped,
 	tree: TreeHandle
-): T.ForDeclarationVarKind.Parsed {
+): T.ForDeclarationFunctionScoped.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ForDeclarationVarKind as const,
+		$type: TSKindId.ForDeclarationFunctionScoped as const,
 		$with: undefined as unknown as object,
-		declarators: O.objectForDeclarationVarKind$declarators,
+		declarators: O.objectForDeclarationFunctionScoped$declarators,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16486,16 +16481,16 @@ export function wrapForDeclarationVarKind(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapForDeclarationVarKind$with,
+		[WITH]: wrapForDeclarationFunctionScoped$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { declarators: O.objectForDeclarationVarKind$with$declarators, [RECEIVER]: node };
+	node.$with = { declarators: O.objectForDeclarationFunctionScoped$with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForDeclarationVarKind.Parsed;
+	return node as unknown as T.ForDeclarationFunctionScoped.Parsed;
 }
-function wrapForDeclarationVarKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapForDeclarationFunctionScoped$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ForDeclarationVarKind;
+	const data = node[INPUT] as T.ForDeclarationFunctionScoped;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'declarators':
@@ -16509,10 +16504,13 @@ function wrapForDeclarationVarKind$with(node: Held, setter: string, args: readon
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.ForDeclarationVarKind['_declarators']>) =>
+					applySetter(args, (v: NonNullable<T.ForDeclarationFunctionScoped['_declarators']>) =>
 						rebuilt(node, handle, () =>
-							wrapForDeclarationVarKind(
-								{ ...$edited(data), _declarators: admitSlot(handle, TSKindId.ForDeclarationVarKind, 'declarators', v) },
+							wrapForDeclarationFunctionScoped(
+								{
+									...$edited(data),
+									_declarators: admitSlot(handle, TSKindId.ForDeclarationFunctionScoped, 'declarators', v)
+								},
 								tree
 							)
 						)
@@ -16523,26 +16521,26 @@ function wrapForDeclarationVarKind$with(node: Held, setter: string, args: readon
 				TSKindId.ForBinding
 			);
 	}
-	throw new Error(`for_declaration_var_kind has no $with.${setter}`);
+	throw new Error(`for_declaration_function_scoped has no $with.${setter}`);
 }
 
-function wrapForDeclarationVarKind$declarators$native(this: object) {
+function wrapForDeclarationFunctionScoped$declarators$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.ForBinding>(this, '_declarators', tree);
 }
 
-export function wrapForDeclarationLetConstKind(
-	data: T.ForDeclarationLetConstKind,
+export function wrapForDeclarationBlockScoped(
+	data: T.ForDeclarationBlockScoped,
 	tree: TreeHandle
-): T.ForDeclarationLetConstKind.Parsed {
+): T.ForDeclarationBlockScoped.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ForDeclarationLetConstKind as const,
+		$type: TSKindId.ForDeclarationBlockScoped as const,
 		$with: undefined as unknown as object,
-		kind: O.objectForDeclarationLetConstKind$kind,
-		declarators: O.objectForDeclarationLetConstKind$declarators,
-		terminator: O.objectForDeclarationLetConstKind$terminator,
+		kind: O.objectForDeclarationBlockScoped$kind,
+		declarators: O.objectForDeclarationBlockScoped$declarators,
+		terminator: O.objectForDeclarationBlockScoped$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16556,28 +16554,28 @@ export function wrapForDeclarationLetConstKind(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapForDeclarationLetConstKind$with,
+		[WITH]: wrapForDeclarationBlockScoped$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		kind: O.objectForDeclarationLetConstKind$with$kind,
-		declarators: O.objectForDeclarationLetConstKind$with$declarators,
-		terminator: O.objectForDeclarationLetConstKind$with$terminator,
+		kind: O.objectForDeclarationBlockScoped$with$kind,
+		declarators: O.objectForDeclarationBlockScoped$with$declarators,
+		terminator: O.objectForDeclarationBlockScoped$with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForDeclarationLetConstKind.Parsed;
+	return node as unknown as T.ForDeclarationBlockScoped.Parsed;
 }
-function wrapForDeclarationLetConstKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapForDeclarationBlockScoped$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ForDeclarationLetConstKind;
+	const data = node[INPUT] as T.ForDeclarationBlockScoped;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'kind':
-			return applySetter(args, (v: NonNullable<T.ForDeclarationLetConstKind['_kind']>) =>
+			return applySetter(args, (v: NonNullable<T.ForDeclarationBlockScoped['_kind']>) =>
 				rebuilt(node, handle, () =>
-					wrapForDeclarationLetConstKind(
-						{ ...$edited(data), _kind: admitSlot(handle, TSKindId.ForDeclarationLetConstKind, 'kind', v) },
+					wrapForDeclarationBlockScoped(
+						{ ...$edited(data), _kind: admitSlot(handle, TSKindId.ForDeclarationBlockScoped, 'kind', v) },
 						tree
 					)
 				)
@@ -16593,12 +16591,12 @@ function wrapForDeclarationLetConstKind$with(node: Held, setter: string, args: r
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.ForDeclarationLetConstKind['_declarators']>) =>
+					applySetter(args, (v: NonNullable<T.ForDeclarationBlockScoped['_declarators']>) =>
 						rebuilt(node, handle, () =>
-							wrapForDeclarationLetConstKind(
+							wrapForDeclarationBlockScoped(
 								{
 									...$edited(data),
-									_declarators: admitSlot(handle, TSKindId.ForDeclarationLetConstKind, 'declarators', v)
+									_declarators: admitSlot(handle, TSKindId.ForDeclarationBlockScoped, 'declarators', v)
 								},
 								tree
 							)
@@ -16610,38 +16608,38 @@ function wrapForDeclarationLetConstKind$with(node: Held, setter: string, args: r
 				TSKindId.ForBinding
 			);
 		case 'terminator':
-			return applySetter(args, (v: NonNullable<T.ForDeclarationLetConstKind['_terminator']> | null) =>
+			return applySetter(args, (v: NonNullable<T.ForDeclarationBlockScoped['_terminator']> | null) =>
 				rebuilt(node, handle, () =>
-					wrapForDeclarationLetConstKind(
+					wrapForDeclarationBlockScoped(
 						{
 							...$edited(data),
-							_terminator: admitSlot(handle, TSKindId.ForDeclarationLetConstKind, 'terminator', blankArmStored(v))
+							_terminator: admitSlot(handle, TSKindId.ForDeclarationBlockScoped, 'terminator', blankArmStored(v))
 						},
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`for_declaration_let_const_kind has no $with.${setter}`);
+	throw new Error(`for_declaration_block_scoped has no $with.${setter}`);
 }
 
-function wrapForDeclarationLetConstKind$declarators$native(this: object) {
+function wrapForDeclarationBlockScoped$declarators$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.ForBinding>(this, '_declarators', tree);
 }
 
-export function wrapForDeclarationUsingKind(
-	data: T.ForDeclarationUsingKind,
+export function wrapForDeclarationDisposable(
+	data: T.ForDeclarationDisposable,
 	tree: TreeHandle
-): T.ForDeclarationUsingKind.Parsed {
+): T.ForDeclarationDisposable.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ForDeclarationUsingKind as const,
+		$type: TSKindId.ForDeclarationDisposable as const,
 		$with: undefined as unknown as object,
-		async: O.objectForDeclarationUsingKind$async,
-		declarators: O.objectForDeclarationUsingKind$declarators,
-		terminator: O.objectForDeclarationUsingKind$terminator,
+		async: O.objectForDeclarationDisposable$async,
+		declarators: O.objectForDeclarationDisposable$declarators,
+		terminator: O.objectForDeclarationDisposable$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16655,28 +16653,28 @@ export function wrapForDeclarationUsingKind(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapForDeclarationUsingKind$with,
+		[WITH]: wrapForDeclarationDisposable$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		async: O.objectForDeclarationUsingKind$with$async,
-		declarators: O.objectForDeclarationUsingKind$with$declarators,
-		terminator: O.objectForDeclarationUsingKind$with$terminator,
+		async: O.objectForDeclarationDisposable$with$async,
+		declarators: O.objectForDeclarationDisposable$with$declarators,
+		terminator: O.objectForDeclarationDisposable$with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForDeclarationUsingKind.Parsed;
+	return node as unknown as T.ForDeclarationDisposable.Parsed;
 }
-function wrapForDeclarationUsingKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapForDeclarationDisposable$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ForDeclarationUsingKind;
+	const data = node[INPUT] as T.ForDeclarationDisposable;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'async':
-			return applySetter(args, (v: NonNullable<T.ForDeclarationUsingKind['_async']>) =>
+			return applySetter(args, (v: NonNullable<T.ForDeclarationDisposable['_async']>) =>
 				rebuilt(node, handle, () =>
-					wrapForDeclarationUsingKind(
-						{ ...$edited(data), _async: admitSlot(handle, TSKindId.ForDeclarationUsingKind, 'async', v) },
+					wrapForDeclarationDisposable(
+						{ ...$edited(data), _async: admitSlot(handle, TSKindId.ForDeclarationDisposable, 'async', v) },
 						tree
 					)
 				)
@@ -16692,12 +16690,12 @@ function wrapForDeclarationUsingKind$with(node: Held, setter: string, args: read
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.ForDeclarationUsingKind['_declarators']>) =>
+					applySetter(args, (v: NonNullable<T.ForDeclarationDisposable['_declarators']>) =>
 						rebuilt(node, handle, () =>
-							wrapForDeclarationUsingKind(
+							wrapForDeclarationDisposable(
 								{
 									...$edited(data),
-									_declarators: admitSlot(handle, TSKindId.ForDeclarationUsingKind, 'declarators', v)
+									_declarators: admitSlot(handle, TSKindId.ForDeclarationDisposable, 'declarators', v)
 								},
 								tree
 							)
@@ -16709,37 +16707,37 @@ function wrapForDeclarationUsingKind$with(node: Held, setter: string, args: read
 				TSKindId.ForBinding
 			);
 		case 'terminator':
-			return applySetter(args, (v: NonNullable<T.ForDeclarationUsingKind['_terminator']> | null) =>
+			return applySetter(args, (v: NonNullable<T.ForDeclarationDisposable['_terminator']> | null) =>
 				rebuilt(node, handle, () =>
-					wrapForDeclarationUsingKind(
+					wrapForDeclarationDisposable(
 						{
 							...$edited(data),
-							_terminator: admitSlot(handle, TSKindId.ForDeclarationUsingKind, 'terminator', blankArmStored(v))
+							_terminator: admitSlot(handle, TSKindId.ForDeclarationDisposable, 'terminator', blankArmStored(v))
 						},
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`for_declaration_using_kind has no $with.${setter}`);
+	throw new Error(`for_declaration_disposable has no $with.${setter}`);
 }
 
-function wrapForDeclarationUsingKind$declarators$native(this: object) {
+function wrapForDeclarationDisposable$declarators$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.ForBinding>(this, '_declarators', tree);
 }
 
-export function wrapForInitializerLetConstKind(
-	data: T.ForInitializerLetConstKind,
+export function wrapForInitializerBlockScoped(
+	data: T.ForInitializerBlockScoped,
 	tree: TreeHandle
-): T.ForInitializerLetConstKind.Parsed {
+): T.ForInitializerBlockScoped.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ForInitializerLetConstKind as const,
+		$type: TSKindId.ForInitializerBlockScoped as const,
 		$with: undefined as unknown as object,
-		kind: O.objectForInitializerLetConstKind$kind,
-		declarators: O.objectForInitializerLetConstKind$declarators,
+		kind: O.objectForInitializerBlockScoped$kind,
+		declarators: O.objectForInitializerBlockScoped$declarators,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16753,27 +16751,27 @@ export function wrapForInitializerLetConstKind(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapForInitializerLetConstKind$with,
+		[WITH]: wrapForInitializerBlockScoped$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		kind: O.objectForInitializerLetConstKind$with$kind,
-		declarators: O.objectForInitializerLetConstKind$with$declarators,
+		kind: O.objectForInitializerBlockScoped$with$kind,
+		declarators: O.objectForInitializerBlockScoped$with$declarators,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForInitializerLetConstKind.Parsed;
+	return node as unknown as T.ForInitializerBlockScoped.Parsed;
 }
-function wrapForInitializerLetConstKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapForInitializerBlockScoped$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ForInitializerLetConstKind;
+	const data = node[INPUT] as T.ForInitializerBlockScoped;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'kind':
-			return applySetter(args, (v: NonNullable<T.ForInitializerLetConstKind['_kind']>) =>
+			return applySetter(args, (v: NonNullable<T.ForInitializerBlockScoped['_kind']>) =>
 				rebuilt(node, handle, () =>
-					wrapForInitializerLetConstKind(
-						{ ...$edited(data), _kind: admitSlot(handle, TSKindId.ForInitializerLetConstKind, 'kind', v) },
+					wrapForInitializerBlockScoped(
+						{ ...$edited(data), _kind: admitSlot(handle, TSKindId.ForInitializerBlockScoped, 'kind', v) },
 						tree
 					)
 				)
@@ -16781,31 +16779,31 @@ function wrapForInitializerLetConstKind$with(node: Held, setter: string, args: r
 		case 'declarators':
 			return applySetter(
 				args,
-				(...v: NonEmptyArray<NonNullable<T.ForInitializerLetConstKind['_declarators']>[number]>) =>
+				(...v: NonEmptyArray<NonNullable<T.ForInitializerBlockScoped['_declarators']>[number]>) =>
 					rebuilt(node, handle, () =>
-						wrapForInitializerLetConstKind(
+						wrapForInitializerBlockScoped(
 							{
 								...$edited(data),
-								_declarators: admitSlot(handle, TSKindId.ForInitializerLetConstKind, 'declarators', restItems(v))
+								_declarators: admitSlot(handle, TSKindId.ForInitializerBlockScoped, 'declarators', restItems(v))
 							},
 							tree
 						)
 					)
 			);
 	}
-	throw new Error(`for_initializer_let_const_kind has no $with.${setter}`);
+	throw new Error(`for_initializer_block_scoped has no $with.${setter}`);
 }
 
-export function wrapForInitializerVarKind(
-	data: T.ForInitializerVarKind,
+export function wrapForInitializerFunctionScoped(
+	data: T.ForInitializerFunctionScoped,
 	tree: TreeHandle
-): T.ForInitializerVarKind.Parsed {
+): T.ForInitializerFunctionScoped.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ForInitializerVarKind as const,
+		$type: TSKindId.ForInitializerFunctionScoped as const,
 		$with: undefined as unknown as object,
-		declarators: O.objectForInitializerVarKind$declarators,
+		declarators: O.objectForInitializerFunctionScoped$declarators,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16819,45 +16817,47 @@ export function wrapForInitializerVarKind(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapForInitializerVarKind$with,
+		[WITH]: wrapForInitializerFunctionScoped$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { declarators: O.objectForInitializerVarKind$with$declarators, [RECEIVER]: node };
+	node.$with = { declarators: O.objectForInitializerFunctionScoped$with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForInitializerVarKind.Parsed;
+	return node as unknown as T.ForInitializerFunctionScoped.Parsed;
 }
-function wrapForInitializerVarKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapForInitializerFunctionScoped$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ForInitializerVarKind;
+	const data = node[INPUT] as T.ForInitializerFunctionScoped;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'declarators':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ForInitializerVarKind['_declarators']>[number]>) =>
-				rebuilt(node, handle, () =>
-					wrapForInitializerVarKind(
-						{
-							...$edited(data),
-							_declarators: admitSlot(handle, TSKindId.ForInitializerVarKind, 'declarators', restItems(v))
-						},
-						tree
+			return applySetter(
+				args,
+				(...v: NonEmptyArray<NonNullable<T.ForInitializerFunctionScoped['_declarators']>[number]>) =>
+					rebuilt(node, handle, () =>
+						wrapForInitializerFunctionScoped(
+							{
+								...$edited(data),
+								_declarators: admitSlot(handle, TSKindId.ForInitializerFunctionScoped, 'declarators', restItems(v))
+							},
+							tree
+						)
 					)
-				)
 			);
 	}
-	throw new Error(`for_initializer_var_kind has no $with.${setter}`);
+	throw new Error(`for_initializer_function_scoped has no $with.${setter}`);
 }
 
-export function wrapForInitializerUsingKind(
-	data: T.ForInitializerUsingKind,
+export function wrapForInitializerDisposable(
+	data: T.ForInitializerDisposable,
 	tree: TreeHandle
-): T.ForInitializerUsingKind.Parsed {
+): T.ForInitializerDisposable.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ForInitializerUsingKind as const,
+		$type: TSKindId.ForInitializerDisposable as const,
 		$with: undefined as unknown as object,
-		async: O.objectForInitializerUsingKind$async,
-		declarators: O.objectForInitializerUsingKind$declarators,
+		async: O.objectForInitializerDisposable$async,
+		declarators: O.objectForInitializerDisposable$declarators,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16871,45 +16871,45 @@ export function wrapForInitializerUsingKind(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapForInitializerUsingKind$with,
+		[WITH]: wrapForInitializerDisposable$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		async: O.objectForInitializerUsingKind$with$async,
-		declarators: O.objectForInitializerUsingKind$with$declarators,
+		async: O.objectForInitializerDisposable$with$async,
+		declarators: O.objectForInitializerDisposable$with$declarators,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForInitializerUsingKind.Parsed;
+	return node as unknown as T.ForInitializerDisposable.Parsed;
 }
-function wrapForInitializerUsingKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapForInitializerDisposable$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ForInitializerUsingKind;
+	const data = node[INPUT] as T.ForInitializerDisposable;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'async':
-			return applySetter(args, (v: NonNullable<T.ForInitializerUsingKind['_async']>) =>
+			return applySetter(args, (v: NonNullable<T.ForInitializerDisposable['_async']>) =>
 				rebuilt(node, handle, () =>
-					wrapForInitializerUsingKind(
-						{ ...$edited(data), _async: admitSlot(handle, TSKindId.ForInitializerUsingKind, 'async', v) },
+					wrapForInitializerDisposable(
+						{ ...$edited(data), _async: admitSlot(handle, TSKindId.ForInitializerDisposable, 'async', v) },
 						tree
 					)
 				)
 			);
 		case 'declarators':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ForInitializerUsingKind['_declarators']>[number]>) =>
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ForInitializerDisposable['_declarators']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapForInitializerUsingKind(
+					wrapForInitializerDisposable(
 						{
 							...$edited(data),
-							_declarators: admitSlot(handle, TSKindId.ForInitializerUsingKind, 'declarators', restItems(v))
+							_declarators: admitSlot(handle, TSKindId.ForInitializerDisposable, 'declarators', restItems(v))
 						},
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`for_initializer_using_kind has no $with.${setter}`);
+	throw new Error(`for_initializer_disposable has no $with.${setter}`);
 }
 
 export function wrapSetterParameters(data: T.SetterParameters, tree: TreeHandle): T.SetterParameters.Parsed {
@@ -27964,26 +27964,26 @@ function viewImportSpecifierName(data: RecordPosition, tree: TreeHandle): T.Impo
 	return node as unknown as T.ImportSpecifierName.Parsed;
 }
 
-function viewImportSpecifierAs$typeOnly(this: RecordHandle) {
+function viewImportSpecifierRenamed$typeOnly(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewImportSpecifierAs$export(this: RecordHandle) {
+function viewImportSpecifierRenamed$export(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.String | TSKindId.DefaultKeyword>(this, 3);
 }
-function viewImportSpecifierAs$name(this: RecordHandle) {
+function viewImportSpecifierRenamed$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 4);
 }
-function viewImportSpecifierAs(data: RecordPosition, tree: TreeHandle): T.ImportSpecifierAs.Parsed {
+function viewImportSpecifierRenamed(data: RecordPosition, tree: TreeHandle): T.ImportSpecifierRenamed.Parsed {
 	const node = {
-		$type: TSKindId.ImportSpecifierAs as const,
+		$type: TSKindId.ImportSpecifierRenamed as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		typeOnly: viewImportSpecifierAs$typeOnly,
-		export: viewImportSpecifierAs$export,
-		name: viewImportSpecifierAs$name,
+		typeOnly: viewImportSpecifierRenamed$typeOnly,
+		export: viewImportSpecifierRenamed$export,
+		name: viewImportSpecifierRenamed$name,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -27997,7 +27997,7 @@ function viewImportSpecifierAs(data: RecordPosition, tree: TreeHandle): T.Import
 	};
 	node.$with = { typeOnly: $with$typeOnly, export: $with$export, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ImportSpecifierAs.Parsed;
+	return node as unknown as T.ImportSpecifierRenamed.Parsed;
 }
 
 function viewParenthesizedExpressionTyped$expression(this: RecordHandle) {
@@ -28088,22 +28088,22 @@ function viewParenthesizedExpressionSequence(
 	return node as unknown as T.ParenthesizedExpressionSequence.Parsed;
 }
 
-function viewExportStatementEqualsExport$value(this: RecordHandle) {
+function viewExportStatementAssignment$value(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
-function viewExportStatementEqualsExport$terminator(this: RecordHandle) {
+function viewExportStatementAssignment$terminator(this: RecordHandle) {
 	return childSlot(this, 3);
 }
-function viewExportStatementEqualsExport(data: RecordPosition, tree: TreeHandle): T.ExportStatementEqualsExport.Parsed {
+function viewExportStatementAssignment(data: RecordPosition, tree: TreeHandle): T.ExportStatementAssignment.Parsed {
 	const node = {
-		$type: TSKindId.ExportStatementEqualsExport as const,
+		$type: TSKindId.ExportStatementAssignment as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		value: viewExportStatementEqualsExport$value,
-		terminator: viewExportStatementEqualsExport$terminator,
+		value: viewExportStatementAssignment$value,
+		terminator: viewExportStatementAssignment$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28117,7 +28117,7 @@ function viewExportStatementEqualsExport(data: RecordPosition, tree: TreeHandle)
 	};
 	node.$with = { value: $with$value, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementEqualsExport.Parsed;
+	return node as unknown as T.ExportStatementAssignment.Parsed;
 }
 
 function viewExportStatementNamespaceExport$name(this: RecordHandle) {
@@ -28558,7 +28558,7 @@ function viewExportStatementDefaultFrom$typeOnly(this: RecordHandle) {
 }
 function viewExportStatementDefaultFrom$content(this: RecordHandle) {
 	return viewSlot<
-		T.ExportStatementDefaultFromStarFrom | T.ExportStatementDefaultFromNsFrom | T.ExportStatementDefaultFromClauseFrom
+		T.ExportStatementDefaultFromAll | T.ExportStatementDefaultFromNamespace | T.ExportStatementDefaultFromNamed
 	>(this, 3);
 }
 function viewExportStatementDefaultFrom$terminator(this: RecordHandle) {
@@ -28605,7 +28605,7 @@ function viewExportStatementDefaultDeclaration$attributes(this: RecordHandle) {
 	);
 }
 function viewExportStatementDefaultDeclaration$content(this: RecordHandle) {
-	return viewSlot<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKw>(this, 3);
+	return viewSlot<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefault>(this, 3);
 }
 function viewExportStatementDefaultDeclaration$attributes$native(this: RecordHandle) {
 	return viewSlots<T.Decorator>(this, 2, true);
@@ -28639,21 +28639,21 @@ function viewExportStatementDefaultDeclaration(
 	return node as unknown as T.ExportStatementDefaultDeclaration.Parsed;
 }
 
-function viewExportStatementDefaultFromStarFrom$source(this: RecordHandle) {
+function viewExportStatementDefaultFromAll$source(this: RecordHandle) {
 	return viewSlot<T.String>(this, 2);
 }
-function viewExportStatementDefaultFromStarFrom(
+function viewExportStatementDefaultFromAll(
 	data: RecordPosition,
 	tree: TreeHandle
-): T.ExportStatementDefaultFromStarFrom.Parsed {
+): T.ExportStatementDefaultFromAll.Parsed {
 	const node = {
-		$type: TSKindId.ExportStatementDefaultFromStarFrom as const,
+		$type: TSKindId.ExportStatementDefaultFromAll as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		source: viewExportStatementDefaultFromStarFrom$source,
+		source: viewExportStatementDefaultFromAll$source,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28667,28 +28667,28 @@ function viewExportStatementDefaultFromStarFrom(
 	};
 	node.$with = { source: $with$source, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultFromStarFrom.Parsed;
+	return node as unknown as T.ExportStatementDefaultFromAll.Parsed;
 }
 
-function viewExportStatementDefaultFromNsFrom$namespaceExport(this: RecordHandle) {
+function viewExportStatementDefaultFromNamespace$namespaceExport(this: RecordHandle) {
 	return viewSlot<T.NamespaceExport>(this, 2);
 }
-function viewExportStatementDefaultFromNsFrom$source(this: RecordHandle) {
+function viewExportStatementDefaultFromNamespace$source(this: RecordHandle) {
 	return viewSlot<T.String>(this, 3);
 }
-function viewExportStatementDefaultFromNsFrom(
+function viewExportStatementDefaultFromNamespace(
 	data: RecordPosition,
 	tree: TreeHandle
-): T.ExportStatementDefaultFromNsFrom.Parsed {
+): T.ExportStatementDefaultFromNamespace.Parsed {
 	const node = {
-		$type: TSKindId.ExportStatementDefaultFromNsFrom as const,
+		$type: TSKindId.ExportStatementDefaultFromNamespace as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		namespaceExport: viewExportStatementDefaultFromNsFrom$namespaceExport,
-		source: viewExportStatementDefaultFromNsFrom$source,
+		namespaceExport: viewExportStatementDefaultFromNamespace$namespaceExport,
+		source: viewExportStatementDefaultFromNamespace$source,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28702,31 +28702,31 @@ function viewExportStatementDefaultFromNsFrom(
 	};
 	node.$with = { namespaceExport: $with$namespaceExport, source: $with$source, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultFromNsFrom.Parsed;
+	return node as unknown as T.ExportStatementDefaultFromNamespace.Parsed;
 }
 
-function viewExportStatementDefaultFromClauseFrom$exportClause(this: RecordHandle) {
+function viewExportStatementDefaultFromNamed$exportClause(this: RecordHandle) {
 	return hoistRead(viewSlot<T.ExportClause>(this, 2), [listElementsHop('exportSpecifiers', 'items')], true);
 }
-function viewExportStatementDefaultFromClauseFrom$source(this: RecordHandle) {
+function viewExportStatementDefaultFromNamed$source(this: RecordHandle) {
 	return viewSlot<T.String | undefined>(this, 3);
 }
-function viewExportStatementDefaultFromClauseFrom$exportClause$native(this: RecordHandle) {
+function viewExportStatementDefaultFromNamed$exportClause$native(this: RecordHandle) {
 	return viewSlot<T.ExportClause>(this, 2);
 }
-function viewExportStatementDefaultFromClauseFrom(
+function viewExportStatementDefaultFromNamed(
 	data: RecordPosition,
 	tree: TreeHandle
-): T.ExportStatementDefaultFromClauseFrom.Parsed {
+): T.ExportStatementDefaultFromNamed.Parsed {
 	const node = {
-		$type: TSKindId.ExportStatementDefaultFromClauseFrom as const,
+		$type: TSKindId.ExportStatementDefaultFromNamed as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		exportClause: viewExportStatementDefaultFromClauseFrom$exportClause,
-		source: viewExportStatementDefaultFromClauseFrom$source,
+		exportClause: viewExportStatementDefaultFromNamed$exportClause,
+		source: viewExportStatementDefaultFromNamed$source,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28740,10 +28740,10 @@ function viewExportStatementDefaultFromClauseFrom(
 	};
 	node.$with = { exportClause: $with$exportClause, source: $with$source, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultFromClauseFrom.Parsed;
+	return node as unknown as T.ExportStatementDefaultFromNamed.Parsed;
 }
 
-function viewExportStatementDefaultDeclarationDefaultKw$content(this: RecordHandle) {
+function viewExportStatementDefaultDeclarationDefault$content(this: RecordHandle) {
 	return viewSlot<
 		| Exclude<
 				T.Declaration,
@@ -28757,21 +28757,21 @@ function viewExportStatementDefaultDeclarationDefaultKw$content(this: RecordHand
 				| T.UsingDeclaration
 				| T.VariableDeclaration
 		  >
-		| T.ExportStatementDefaultDeclarationDefaultKwValue
+		| T.ExportStatementDefaultDeclarationDefaultValue
 	>(this, 2);
 }
-function viewExportStatementDefaultDeclarationDefaultKw(
+function viewExportStatementDefaultDeclarationDefault(
 	data: RecordPosition,
 	tree: TreeHandle
-): T.ExportStatementDefaultDeclarationDefaultKw.Parsed {
+): T.ExportStatementDefaultDeclarationDefault.Parsed {
 	const node = {
-		$type: TSKindId.ExportStatementDefaultDeclarationDefaultKw as const,
+		$type: TSKindId.ExportStatementDefaultDeclarationDefault as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		content: viewExportStatementDefaultDeclarationDefaultKw$content,
+		content: viewExportStatementDefaultDeclarationDefault$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28785,28 +28785,28 @@ function viewExportStatementDefaultDeclarationDefaultKw(
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultDeclarationDefaultKw.Parsed;
+	return node as unknown as T.ExportStatementDefaultDeclarationDefault.Parsed;
 }
 
-function viewExportStatementDefaultDeclarationDefaultKwValue$value(this: RecordHandle) {
+function viewExportStatementDefaultDeclarationDefaultValue$value(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
-function viewExportStatementDefaultDeclarationDefaultKwValue$automaticSemicolon(this: RecordHandle) {
+function viewExportStatementDefaultDeclarationDefaultValue$automaticSemicolon(this: RecordHandle) {
 	return childSlot(this, 3);
 }
-function viewExportStatementDefaultDeclarationDefaultKwValue(
+function viewExportStatementDefaultDeclarationDefaultValue(
 	data: RecordPosition,
 	tree: TreeHandle
-): T.ExportStatementDefaultDeclarationDefaultKwValue.Parsed {
+): T.ExportStatementDefaultDeclarationDefaultValue.Parsed {
 	const node = {
-		$type: TSKindId.ExportStatementDefaultDeclarationDefaultKwValue as const,
+		$type: TSKindId.ExportStatementDefaultDeclarationDefaultValue as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		value: viewExportStatementDefaultDeclarationDefaultKwValue$value,
-		automaticSemicolon: viewExportStatementDefaultDeclarationDefaultKwValue$automaticSemicolon,
+		value: viewExportStatementDefaultDeclarationDefaultValue$value,
+		automaticSemicolon: viewExportStatementDefaultDeclarationDefaultValue$automaticSemicolon,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28820,7 +28820,7 @@ function viewExportStatementDefaultDeclarationDefaultKwValue(
 	};
 	node.$with = { value: $with$value, automaticSemicolon: $with$automaticSemicolon, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultDeclarationDefaultKwValue.Parsed;
+	return node as unknown as T.ExportStatementDefaultDeclarationDefaultValue.Parsed;
 }
 
 function viewVariableDeclaratorPlain$name(this: RecordHandle) {
@@ -28913,7 +28913,7 @@ function viewVariableDeclaratorDefinite(data: RecordPosition, tree: TreeHandle):
 	return node as unknown as T.VariableDeclaratorDefinite.Parsed;
 }
 
-function viewForDeclarationVarKind$declarators(this: RecordHandle) {
+function viewForDeclarationFunctionScoped$declarators(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ForBinding>(this, 2),
 		[
@@ -28924,18 +28924,21 @@ function viewForDeclarationVarKind$declarators(this: RecordHandle) {
 		false
 	);
 }
-function viewForDeclarationVarKind$declarators$native(this: RecordHandle) {
+function viewForDeclarationFunctionScoped$declarators$native(this: RecordHandle) {
 	return viewSlot<T.ForBinding>(this, 2);
 }
-function viewForDeclarationVarKind(data: RecordPosition, tree: TreeHandle): T.ForDeclarationVarKind.Parsed {
+function viewForDeclarationFunctionScoped(
+	data: RecordPosition,
+	tree: TreeHandle
+): T.ForDeclarationFunctionScoped.Parsed {
 	const node = {
-		$type: TSKindId.ForDeclarationVarKind as const,
+		$type: TSKindId.ForDeclarationFunctionScoped as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		declarators: viewForDeclarationVarKind$declarators,
+		declarators: viewForDeclarationFunctionScoped$declarators,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28949,13 +28952,13 @@ function viewForDeclarationVarKind(data: RecordPosition, tree: TreeHandle): T.Fo
 	};
 	node.$with = { declarators: $with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ForDeclarationVarKind.Parsed;
+	return node as unknown as T.ForDeclarationFunctionScoped.Parsed;
 }
 
-function viewForDeclarationLetConstKind$kind(this: RecordHandle) {
+function viewForDeclarationBlockScoped$kind(this: RecordHandle) {
 	return childSlot(this, 2);
 }
-function viewForDeclarationLetConstKind$declarators(this: RecordHandle) {
+function viewForDeclarationBlockScoped$declarators(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ForBinding>(this, 3),
 		[
@@ -28966,23 +28969,23 @@ function viewForDeclarationLetConstKind$declarators(this: RecordHandle) {
 		false
 	);
 }
-function viewForDeclarationLetConstKind$terminator(this: RecordHandle) {
+function viewForDeclarationBlockScoped$terminator(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 4));
 }
-function viewForDeclarationLetConstKind$declarators$native(this: RecordHandle) {
+function viewForDeclarationBlockScoped$declarators$native(this: RecordHandle) {
 	return viewSlot<T.ForBinding>(this, 3);
 }
-function viewForDeclarationLetConstKind(data: RecordPosition, tree: TreeHandle): T.ForDeclarationLetConstKind.Parsed {
+function viewForDeclarationBlockScoped(data: RecordPosition, tree: TreeHandle): T.ForDeclarationBlockScoped.Parsed {
 	const node = {
-		$type: TSKindId.ForDeclarationLetConstKind as const,
+		$type: TSKindId.ForDeclarationBlockScoped as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		kind: viewForDeclarationLetConstKind$kind,
-		declarators: viewForDeclarationLetConstKind$declarators,
-		terminator: viewForDeclarationLetConstKind$terminator,
+		kind: viewForDeclarationBlockScoped$kind,
+		declarators: viewForDeclarationBlockScoped$declarators,
+		terminator: viewForDeclarationBlockScoped$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28996,13 +28999,13 @@ function viewForDeclarationLetConstKind(data: RecordPosition, tree: TreeHandle):
 	};
 	node.$with = { kind: $with$kind, declarators: $with$declarators, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ForDeclarationLetConstKind.Parsed;
+	return node as unknown as T.ForDeclarationBlockScoped.Parsed;
 }
 
-function viewForDeclarationUsingKind$async(this: RecordHandle) {
+function viewForDeclarationDisposable$async(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewForDeclarationUsingKind$declarators(this: RecordHandle) {
+function viewForDeclarationDisposable$declarators(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ForBinding>(this, 3),
 		[
@@ -29013,23 +29016,23 @@ function viewForDeclarationUsingKind$declarators(this: RecordHandle) {
 		false
 	);
 }
-function viewForDeclarationUsingKind$terminator(this: RecordHandle) {
+function viewForDeclarationDisposable$terminator(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 4));
 }
-function viewForDeclarationUsingKind$declarators$native(this: RecordHandle) {
+function viewForDeclarationDisposable$declarators$native(this: RecordHandle) {
 	return viewSlot<T.ForBinding>(this, 3);
 }
-function viewForDeclarationUsingKind(data: RecordPosition, tree: TreeHandle): T.ForDeclarationUsingKind.Parsed {
+function viewForDeclarationDisposable(data: RecordPosition, tree: TreeHandle): T.ForDeclarationDisposable.Parsed {
 	const node = {
-		$type: TSKindId.ForDeclarationUsingKind as const,
+		$type: TSKindId.ForDeclarationDisposable as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		async: viewForDeclarationUsingKind$async,
-		declarators: viewForDeclarationUsingKind$declarators,
-		terminator: viewForDeclarationUsingKind$terminator,
+		async: viewForDeclarationDisposable$async,
+		declarators: viewForDeclarationDisposable$declarators,
+		terminator: viewForDeclarationDisposable$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -29043,25 +29046,25 @@ function viewForDeclarationUsingKind(data: RecordPosition, tree: TreeHandle): T.
 	};
 	node.$with = { async: $with$async, declarators: $with$declarators, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ForDeclarationUsingKind.Parsed;
+	return node as unknown as T.ForDeclarationDisposable.Parsed;
 }
 
-function viewForInitializerLetConstKind$kind(this: RecordHandle) {
+function viewForInitializerBlockScoped$kind(this: RecordHandle) {
 	return childSlot(this, 2);
 }
-function viewForInitializerLetConstKind$declarators(this: RecordHandle) {
+function viewForInitializerBlockScoped$declarators(this: RecordHandle) {
 	return viewSlots<T.VariableDeclarator>(this, 3, true);
 }
-function viewForInitializerLetConstKind(data: RecordPosition, tree: TreeHandle): T.ForInitializerLetConstKind.Parsed {
+function viewForInitializerBlockScoped(data: RecordPosition, tree: TreeHandle): T.ForInitializerBlockScoped.Parsed {
 	const node = {
-		$type: TSKindId.ForInitializerLetConstKind as const,
+		$type: TSKindId.ForInitializerBlockScoped as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		kind: viewForInitializerLetConstKind$kind,
-		declarators: viewForInitializerLetConstKind$declarators,
+		kind: viewForInitializerBlockScoped$kind,
+		declarators: viewForInitializerBlockScoped$declarators,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -29075,21 +29078,24 @@ function viewForInitializerLetConstKind(data: RecordPosition, tree: TreeHandle):
 	};
 	node.$with = { kind: $with$kind, declarators: $with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ForInitializerLetConstKind.Parsed;
+	return node as unknown as T.ForInitializerBlockScoped.Parsed;
 }
 
-function viewForInitializerVarKind$declarators(this: RecordHandle) {
+function viewForInitializerFunctionScoped$declarators(this: RecordHandle) {
 	return viewSlots<T.VariableDeclarator>(this, 2, true);
 }
-function viewForInitializerVarKind(data: RecordPosition, tree: TreeHandle): T.ForInitializerVarKind.Parsed {
+function viewForInitializerFunctionScoped(
+	data: RecordPosition,
+	tree: TreeHandle
+): T.ForInitializerFunctionScoped.Parsed {
 	const node = {
-		$type: TSKindId.ForInitializerVarKind as const,
+		$type: TSKindId.ForInitializerFunctionScoped as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		declarators: viewForInitializerVarKind$declarators,
+		declarators: viewForInitializerFunctionScoped$declarators,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -29103,25 +29109,25 @@ function viewForInitializerVarKind(data: RecordPosition, tree: TreeHandle): T.Fo
 	};
 	node.$with = { declarators: $with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ForInitializerVarKind.Parsed;
+	return node as unknown as T.ForInitializerFunctionScoped.Parsed;
 }
 
-function viewForInitializerUsingKind$async(this: RecordHandle) {
+function viewForInitializerDisposable$async(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewForInitializerUsingKind$declarators(this: RecordHandle) {
+function viewForInitializerDisposable$declarators(this: RecordHandle) {
 	return viewSlots<T.VariableDeclarator>(this, 3, true);
 }
-function viewForInitializerUsingKind(data: RecordPosition, tree: TreeHandle): T.ForInitializerUsingKind.Parsed {
+function viewForInitializerDisposable(data: RecordPosition, tree: TreeHandle): T.ForInitializerDisposable.Parsed {
 	const node = {
-		$type: TSKindId.ForInitializerUsingKind as const,
+		$type: TSKindId.ForInitializerDisposable as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		async: viewForInitializerUsingKind$async,
-		declarators: viewForInitializerUsingKind$declarators,
+		async: viewForInitializerDisposable$async,
+		declarators: viewForInitializerDisposable$declarators,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -29135,7 +29141,7 @@ function viewForInitializerUsingKind(data: RecordPosition, tree: TreeHandle): T.
 	};
 	node.$with = { async: $with$async, declarators: $with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ForInitializerUsingKind.Parsed;
+	return node as unknown as T.ForInitializerDisposable.Parsed;
 }
 
 function viewSetterParameters$parameter(this: RecordHandle) {
@@ -31447,13 +31453,13 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.YieldExpressionDelegate]: (d, t) =>
 		wrapYieldExpressionDelegate(d as unknown as T.YieldExpressionDelegate, t),
 	[TSKindId.ImportSpecifierName]: (d, t) => wrapImportSpecifierName(d as unknown as T.ImportSpecifierName, t),
-	[TSKindId.ImportSpecifierAs]: (d, t) => wrapImportSpecifierAs(d as unknown as T.ImportSpecifierAs, t),
+	[TSKindId.ImportSpecifierRenamed]: (d, t) => wrapImportSpecifierRenamed(d as unknown as T.ImportSpecifierRenamed, t),
 	[TSKindId.ParenthesizedExpressionTyped]: (d, t) =>
 		wrapParenthesizedExpressionTyped(d as unknown as T.ParenthesizedExpressionTyped, t),
 	[TSKindId.ParenthesizedExpressionSequence]: (d, t) =>
 		wrapParenthesizedExpressionSequence(d as unknown as T.ParenthesizedExpressionSequence, t),
-	[TSKindId.ExportStatementEqualsExport]: (d, t) =>
-		wrapExportStatementEqualsExport(d as unknown as T.ExportStatementEqualsExport, t),
+	[TSKindId.ExportStatementAssignment]: (d, t) =>
+		wrapExportStatementAssignment(d as unknown as T.ExportStatementAssignment, t),
 	[TSKindId.ExportStatementNamespaceExport]: (d, t) =>
 		wrapExportStatementNamespaceExport(d as unknown as T.ExportStatementNamespaceExport, t),
 	[TSKindId.CallExpressionCall]: (d, t) => wrapCallExpressionCall(d as unknown as T.CallExpressionCall, t),
@@ -31474,33 +31480,35 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapExportStatementDefaultFrom(d as unknown as T.ExportStatementDefaultFrom, t),
 	[TSKindId.ExportStatementDefaultDeclaration]: (d, t) =>
 		wrapExportStatementDefaultDeclaration(d as unknown as T.ExportStatementDefaultDeclaration, t),
-	[TSKindId.ExportStatementDefaultFromStarFrom]: (d, t) =>
-		wrapExportStatementDefaultFromStarFrom(d as unknown as T.ExportStatementDefaultFromStarFrom, t),
-	[TSKindId.ExportStatementDefaultFromNsFrom]: (d, t) =>
-		wrapExportStatementDefaultFromNsFrom(d as unknown as T.ExportStatementDefaultFromNsFrom, t),
-	[TSKindId.ExportStatementDefaultFromClauseFrom]: (d, t) =>
-		wrapExportStatementDefaultFromClauseFrom(d as unknown as T.ExportStatementDefaultFromClauseFrom, t),
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKw]: (d, t) =>
-		wrapExportStatementDefaultDeclarationDefaultKw(d as unknown as T.ExportStatementDefaultDeclarationDefaultKw, t),
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKwValue]: (d, t) =>
-		wrapExportStatementDefaultDeclarationDefaultKwValue(
-			d as unknown as T.ExportStatementDefaultDeclarationDefaultKwValue,
+	[TSKindId.ExportStatementDefaultFromAll]: (d, t) =>
+		wrapExportStatementDefaultFromAll(d as unknown as T.ExportStatementDefaultFromAll, t),
+	[TSKindId.ExportStatementDefaultFromNamespace]: (d, t) =>
+		wrapExportStatementDefaultFromNamespace(d as unknown as T.ExportStatementDefaultFromNamespace, t),
+	[TSKindId.ExportStatementDefaultFromNamed]: (d, t) =>
+		wrapExportStatementDefaultFromNamed(d as unknown as T.ExportStatementDefaultFromNamed, t),
+	[TSKindId.ExportStatementDefaultDeclarationDefault]: (d, t) =>
+		wrapExportStatementDefaultDeclarationDefault(d as unknown as T.ExportStatementDefaultDeclarationDefault, t),
+	[TSKindId.ExportStatementDefaultDeclarationDefaultValue]: (d, t) =>
+		wrapExportStatementDefaultDeclarationDefaultValue(
+			d as unknown as T.ExportStatementDefaultDeclarationDefaultValue,
 			t
 		),
 	[TSKindId.VariableDeclaratorPlain]: (d, t) =>
 		wrapVariableDeclaratorPlain(d as unknown as T.VariableDeclaratorPlain, t),
 	[TSKindId.VariableDeclaratorDefinite]: (d, t) =>
 		wrapVariableDeclaratorDefinite(d as unknown as T.VariableDeclaratorDefinite, t),
-	[TSKindId.ForDeclarationVarKind]: (d, t) => wrapForDeclarationVarKind(d as unknown as T.ForDeclarationVarKind, t),
-	[TSKindId.ForDeclarationLetConstKind]: (d, t) =>
-		wrapForDeclarationLetConstKind(d as unknown as T.ForDeclarationLetConstKind, t),
-	[TSKindId.ForDeclarationUsingKind]: (d, t) =>
-		wrapForDeclarationUsingKind(d as unknown as T.ForDeclarationUsingKind, t),
-	[TSKindId.ForInitializerLetConstKind]: (d, t) =>
-		wrapForInitializerLetConstKind(d as unknown as T.ForInitializerLetConstKind, t),
-	[TSKindId.ForInitializerVarKind]: (d, t) => wrapForInitializerVarKind(d as unknown as T.ForInitializerVarKind, t),
-	[TSKindId.ForInitializerUsingKind]: (d, t) =>
-		wrapForInitializerUsingKind(d as unknown as T.ForInitializerUsingKind, t),
+	[TSKindId.ForDeclarationFunctionScoped]: (d, t) =>
+		wrapForDeclarationFunctionScoped(d as unknown as T.ForDeclarationFunctionScoped, t),
+	[TSKindId.ForDeclarationBlockScoped]: (d, t) =>
+		wrapForDeclarationBlockScoped(d as unknown as T.ForDeclarationBlockScoped, t),
+	[TSKindId.ForDeclarationDisposable]: (d, t) =>
+		wrapForDeclarationDisposable(d as unknown as T.ForDeclarationDisposable, t),
+	[TSKindId.ForInitializerBlockScoped]: (d, t) =>
+		wrapForInitializerBlockScoped(d as unknown as T.ForInitializerBlockScoped, t),
+	[TSKindId.ForInitializerFunctionScoped]: (d, t) =>
+		wrapForInitializerFunctionScoped(d as unknown as T.ForInitializerFunctionScoped, t),
+	[TSKindId.ForInitializerDisposable]: (d, t) =>
+		wrapForInitializerDisposable(d as unknown as T.ForInitializerDisposable, t),
 	[TSKindId.SetterParameters]: (d, t) => wrapSetterParameters(d as unknown as T.SetterParameters, t),
 	[TSKindId.SetterParameter]: (d, t) => wrapSetterParameter(d as unknown as T.SetterParameter, t),
 	[TSKindId.MethodDefinitionPlain]: (d, t) => wrapMethodDefinitionPlain(d as unknown as T.MethodDefinitionPlain, t),
@@ -31735,10 +31743,10 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ImportStatementClauseFrom]: viewImportStatementClauseFrom,
 	[TSKindId.YieldExpressionDelegate]: viewYieldExpressionDelegate,
 	[TSKindId.ImportSpecifierName]: viewImportSpecifierName,
-	[TSKindId.ImportSpecifierAs]: viewImportSpecifierAs,
+	[TSKindId.ImportSpecifierRenamed]: viewImportSpecifierRenamed,
 	[TSKindId.ParenthesizedExpressionTyped]: viewParenthesizedExpressionTyped,
 	[TSKindId.ParenthesizedExpressionSequence]: viewParenthesizedExpressionSequence,
-	[TSKindId.ExportStatementEqualsExport]: viewExportStatementEqualsExport,
+	[TSKindId.ExportStatementAssignment]: viewExportStatementAssignment,
 	[TSKindId.ExportStatementNamespaceExport]: viewExportStatementNamespaceExport,
 	[TSKindId.CallExpressionCall]: viewCallExpressionCall,
 	[TSKindId.CallExpressionTemplateCall]: viewCallExpressionTemplateCall,
@@ -31752,19 +31760,19 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ImportClauseDefaultImport]: viewImportClauseDefaultImport,
 	[TSKindId.ExportStatementDefaultFrom]: viewExportStatementDefaultFrom,
 	[TSKindId.ExportStatementDefaultDeclaration]: viewExportStatementDefaultDeclaration,
-	[TSKindId.ExportStatementDefaultFromStarFrom]: viewExportStatementDefaultFromStarFrom,
-	[TSKindId.ExportStatementDefaultFromNsFrom]: viewExportStatementDefaultFromNsFrom,
-	[TSKindId.ExportStatementDefaultFromClauseFrom]: viewExportStatementDefaultFromClauseFrom,
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKw]: viewExportStatementDefaultDeclarationDefaultKw,
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKwValue]: viewExportStatementDefaultDeclarationDefaultKwValue,
+	[TSKindId.ExportStatementDefaultFromAll]: viewExportStatementDefaultFromAll,
+	[TSKindId.ExportStatementDefaultFromNamespace]: viewExportStatementDefaultFromNamespace,
+	[TSKindId.ExportStatementDefaultFromNamed]: viewExportStatementDefaultFromNamed,
+	[TSKindId.ExportStatementDefaultDeclarationDefault]: viewExportStatementDefaultDeclarationDefault,
+	[TSKindId.ExportStatementDefaultDeclarationDefaultValue]: viewExportStatementDefaultDeclarationDefaultValue,
 	[TSKindId.VariableDeclaratorPlain]: viewVariableDeclaratorPlain,
 	[TSKindId.VariableDeclaratorDefinite]: viewVariableDeclaratorDefinite,
-	[TSKindId.ForDeclarationVarKind]: viewForDeclarationVarKind,
-	[TSKindId.ForDeclarationLetConstKind]: viewForDeclarationLetConstKind,
-	[TSKindId.ForDeclarationUsingKind]: viewForDeclarationUsingKind,
-	[TSKindId.ForInitializerLetConstKind]: viewForInitializerLetConstKind,
-	[TSKindId.ForInitializerVarKind]: viewForInitializerVarKind,
-	[TSKindId.ForInitializerUsingKind]: viewForInitializerUsingKind,
+	[TSKindId.ForDeclarationFunctionScoped]: viewForDeclarationFunctionScoped,
+	[TSKindId.ForDeclarationBlockScoped]: viewForDeclarationBlockScoped,
+	[TSKindId.ForDeclarationDisposable]: viewForDeclarationDisposable,
+	[TSKindId.ForInitializerBlockScoped]: viewForInitializerBlockScoped,
+	[TSKindId.ForInitializerFunctionScoped]: viewForInitializerFunctionScoped,
+	[TSKindId.ForInitializerDisposable]: viewForInitializerDisposable,
 	[TSKindId.SetterParameters]: viewSetterParameters,
 	[TSKindId.SetterParameter]: viewSetterParameter,
 	[TSKindId.MethodDefinitionPlain]: viewMethodDefinitionPlain,
@@ -32319,11 +32327,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapExportStatementDefaultDeclaration$attributes$native.call(this);
 		}
 	}),
-	[TSKindId.ExportStatementDefaultFromClauseFrom]: Object.freeze({
+	[TSKindId.ExportStatementDefaultFromNamed]: Object.freeze({
 		exportClause(this: object) {
 			return isRecordPosition(this)
-				? viewExportStatementDefaultFromClauseFrom$exportClause$native.call(this as unknown as RecordHandle)
-				: wrapExportStatementDefaultFromClauseFrom$exportClause$native.call(this);
+				? viewExportStatementDefaultFromNamed$exportClause$native.call(this as unknown as RecordHandle)
+				: wrapExportStatementDefaultFromNamed$exportClause$native.call(this);
 		}
 	}),
 	[TSKindId.VariableDeclaratorPlain]: Object.freeze({
@@ -32340,25 +32348,25 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapVariableDeclaratorDefinite$type$native.call(this);
 		}
 	}),
-	[TSKindId.ForDeclarationVarKind]: Object.freeze({
+	[TSKindId.ForDeclarationFunctionScoped]: Object.freeze({
 		declarators(this: object) {
 			return isRecordPosition(this)
-				? viewForDeclarationVarKind$declarators$native.call(this as unknown as RecordHandle)
-				: wrapForDeclarationVarKind$declarators$native.call(this);
+				? viewForDeclarationFunctionScoped$declarators$native.call(this as unknown as RecordHandle)
+				: wrapForDeclarationFunctionScoped$declarators$native.call(this);
 		}
 	}),
-	[TSKindId.ForDeclarationLetConstKind]: Object.freeze({
+	[TSKindId.ForDeclarationBlockScoped]: Object.freeze({
 		declarators(this: object) {
 			return isRecordPosition(this)
-				? viewForDeclarationLetConstKind$declarators$native.call(this as unknown as RecordHandle)
-				: wrapForDeclarationLetConstKind$declarators$native.call(this);
+				? viewForDeclarationBlockScoped$declarators$native.call(this as unknown as RecordHandle)
+				: wrapForDeclarationBlockScoped$declarators$native.call(this);
 		}
 	}),
-	[TSKindId.ForDeclarationUsingKind]: Object.freeze({
+	[TSKindId.ForDeclarationDisposable]: Object.freeze({
 		declarators(this: object) {
 			return isRecordPosition(this)
-				? viewForDeclarationUsingKind$declarators$native.call(this as unknown as RecordHandle)
-				: wrapForDeclarationUsingKind$declarators$native.call(this);
+				? viewForDeclarationDisposable$declarators$native.call(this as unknown as RecordHandle)
+				: wrapForDeclarationDisposable$declarators$native.call(this);
 		}
 	}),
 	[TSKindId.SetterParameter]: Object.freeze({

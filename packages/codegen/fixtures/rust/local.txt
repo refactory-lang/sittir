@@ -40,7 +40,7 @@ impl Foo {
           (line_comment
             (line_comment_regular))
           (expression_statement
-            (expression_statement_with_semi
+            (expression_statement_terminated
               (call_expression
                 (field_expression
                   (identifier)

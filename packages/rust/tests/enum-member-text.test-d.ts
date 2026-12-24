@@ -23,7 +23,7 @@ export function kindIdAdmitted(): unknown {
 
 export function variantRefused(): void {
 	// @ts-expect-error a variant builder keeps its child's refusal
-	rs.build.expressionStatement.withSemi('true');
+	rs.build.expressionStatement.terminated('true');
 }
 
 export function wrappedItemRefused(): void {

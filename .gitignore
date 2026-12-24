@@ -89,6 +89,7 @@ packages/*/native/*.node
 packages/*/native/*.dylib
 packages/*/native/*.so
 packages/*/native/*.dll
+rust/crates/*/*.node
 # The per-platform packages napi makes for a release (`sittir-<lang>-<platform>`).
 packages/*/npm/
 .claude/worktrees/

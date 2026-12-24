@@ -108,8 +108,8 @@ describe('printValue', () => {
 	});
 	it('prints a mounted form with its given arguments and no trailing undefined', () => {
 		const map = printingFactoryMap(
-			{ visibility_modifier: 'config', visibility_modifier_pub: 'direct', identifier: 'text' },
-			(k) => ({ visibility_modifier: 6, visibility_modifier_pub: 7, identifier: 3 })[k],
+			{ visibility_modifier: 'config', visibility_modifier_public: 'direct', identifier: 'text' },
+			(k) => ({ visibility_modifier: 6, visibility_modifier_public: 7, identifier: 3 })[k],
 			ctx
 		);
 		const surface = printingIrSurface(
@@ -119,15 +119,15 @@ describe('printValue', () => {
 				irPathOfKind: (kind) => (kind === 'visibility_modifier' ? 'ir.visibilityModifier' : ctx.irPathOfKind(kind)),
 				seats: {
 					visibility_modifier: {
-						modifier: { visibility_modifier_pub: { kind: 'visibility_modifier_pub', shape: 'arm', mount: 'pub' } }
+						modifier: { visibility_modifier_public: { kind: 'visibility_modifier_public', shape: 'arm', mount: 'public' } }
 					}
 				}
 			}
 		);
-		const pub = (surface.entries.visibility_modifier as unknown as Record<string, (...a: unknown[]) => Printed>).pub!;
-		expect(pub(undefined).source).toBe('ir.visibilityModifier.pub()');
-		expect(pub().source).toBe('ir.visibilityModifier.pub()');
-		expect(pub(map.identifier!('x')).source).toBe('ir.visibilityModifier.pub(ir.identifier("x"))');
+		const pub = (surface.entries.visibility_modifier as unknown as Record<string, (...a: unknown[]) => Printed>).public!;
+		expect(pub(undefined).source).toBe('ir.visibilityModifier.public()');
+		expect(pub().source).toBe('ir.visibilityModifier.public()');
+		expect(pub(map.identifier!('x')).source).toBe('ir.visibilityModifier.public(ir.identifier("x"))');
 	});
 	it('appends a node trivia call from the trivia the value carries', () => {
 		const printed = new Printed(2, 'ir.functionItem({})', 'function_item');

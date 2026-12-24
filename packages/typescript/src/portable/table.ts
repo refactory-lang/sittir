@@ -66,27 +66,27 @@ export const build: PortableBuildTable = {
 		exportClause: 'forwarded',
 		exportSpecifier: 'config',
 		exportSpecifiers: 'elements',
+		exportStatementAssignment: 'direct',
 		exportStatementDefaultDeclaration: 'config',
-		'exportStatementDefaultDeclaration.defaultKw': 'config',
-		'exportStatementDefaultDeclaration.defaultKw.value': 'config',
+		'exportStatementDefaultDeclaration.default': 'config',
+		'exportStatementDefaultDeclaration.default.value': 'config',
 		exportStatementDefaultFrom: 'config',
-		'exportStatementDefaultFrom.clauseFrom': 'config',
-		'exportStatementDefaultFrom.nsFrom': 'config',
-		'exportStatementDefaultFrom.starFrom': 'config',
-		exportStatementEqualsExport: 'direct',
+		'exportStatementDefaultFrom.all': 'config',
+		'exportStatementDefaultFrom.named': 'config',
+		'exportStatementDefaultFrom.namespace': 'config',
 		exportStatementNamespaceExport: 'forwarded',
 		expressionStatement: 'direct',
 		extendsClause: 'spread',
 		extendsTypeClause: 'spread',
 		finallyClause: 'forwarded',
 		forBinding: 'direct',
-		forDeclarationLetConstKind: 'config',
-		forDeclarationUsingKind: 'config',
-		forDeclarationVarKind: 'forwarded',
+		forDeclarationBlockScoped: 'config',
+		forDeclarationDisposable: 'config',
+		forDeclarationFunctionScoped: 'forwarded',
 		forInStatement: 'config',
-		forInitializerLetConstKind: 'config',
-		forInitializerUsingKind: 'config',
-		forInitializerVarKind: 'spread',
+		forInitializerBlockScoped: 'config',
+		forInitializerDisposable: 'config',
+		forInitializerFunctionScoped: 'spread',
 		forStatement: 'config',
 		formalParameters: 'direct',
 		formalParametersElements: 'elements',
@@ -110,8 +110,8 @@ export const build: PortableBuildTable = {
 		importClause: 'direct',
 		'importClause.defaultImport': 'config',
 		'importClause.defaultImport.importClauseGroup': 'config',
-		importSpecifierAs: 'config',
 		importSpecifierName: 'config',
+		importSpecifierRenamed: 'config',
 		importSpecifiers: 'elements',
 		importStatement: 'config',
 		'importStatement.clauseFrom': 'config',
@@ -253,12 +253,12 @@ export const build: PortableBuildTable = {
 		continueStatement: ['terminator'],
 		debuggerStatement: ['terminator'],
 		doStatement: ['terminator'],
+		exportStatementAssignment: ['terminator'],
 		exportStatementDefaultFrom: ['terminator'],
-		exportStatementEqualsExport: ['terminator'],
 		exportStatementNamespaceExport: ['terminator'],
 		expressionStatement: ['terminator'],
-		forDeclarationLetConstKind: ['terminator'],
-		forDeclarationUsingKind: ['terminator'],
+		forDeclarationBlockScoped: ['terminator'],
+		forDeclarationDisposable: ['terminator'],
 		functionDeclaration: ['terminator'],
 		functionSignature: ['terminator'],
 		generatorFunctionDeclaration: ['terminator'],
@@ -3165,7 +3165,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 50,
+									wordSite: 48,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -3202,7 +3202,7 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 416,
-					builder: 'importSpecifierAs',
+					builder: 'importSpecifierRenamed',
 					slots: [
 						{
 							name: 'export',
@@ -3219,7 +3219,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 7, 271, 425, 426],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 48,
+									wordSite: 49,
 									tokens: {
 										default: 7
 									},
@@ -3246,7 +3246,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 49,
+									wordSite: 50,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -32541,7 +32541,7 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 445,
-					builder: 'forDeclarationUsingKind',
+					builder: 'forDeclarationDisposable',
 					slots: [
 						{
 							name: 'declarators',
@@ -32668,7 +32668,7 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 448,
-					builder: 'forInitializerUsingKind',
+					builder: 'forInitializerDisposable',
 					slots: [
 						{
 							name: 'declarators',
@@ -32962,7 +32962,7 @@ export const build: PortableBuildTable = {
 			arms: [
 				{
 					kind: 444,
-					builder: 'forDeclarationLetConstKind',
+					builder: 'forDeclarationBlockScoped',
 					slots: [
 						{
 							name: 'declarators',
@@ -33057,7 +33057,7 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 446,
-					builder: 'forInitializerLetConstKind',
+					builder: 'forInitializerBlockScoped',
 					slots: [
 						{
 							name: 'declarators',
@@ -33303,7 +33303,7 @@ export const build: PortableBuildTable = {
 			arms: [
 				{
 					kind: 444,
-					builder: 'forDeclarationLetConstKind',
+					builder: 'forDeclarationBlockScoped',
 					slots: [
 						{
 							name: 'declarators',
@@ -33398,7 +33398,7 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 446,
-					builder: 'forInitializerLetConstKind',
+					builder: 'forInitializerBlockScoped',
 					slots: [
 						{
 							name: 'declarators',
@@ -33451,7 +33451,7 @@ export const build: PortableBuildTable = {
 			arms: [
 				{
 					kind: 443,
-					builder: 'forDeclarationVarKind',
+					builder: 'forDeclarationFunctionScoped',
 					slots: [
 						{
 							name: 'declarators',
@@ -33527,7 +33527,7 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 447,
-					builder: 'forInitializerVarKind',
+					builder: 'forInitializerFunctionScoped',
 					slots: [
 						{
 							name: 'declarators',
@@ -46107,7 +46107,7 @@ export const build: PortableBuildTable = {
 			arms: [
 				{
 					kind: 420,
-					builder: 'exportStatementEqualsExport',
+					builder: 'exportStatementAssignment',
 					slots: [
 						{
 							name: 'value',
@@ -46129,7 +46129,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 40,
+									wordSite: 39,
 									tokens: {
 										'import.meta': 442,
 										'new.target': 441,
@@ -46278,7 +46278,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'content',
-									builder: 'exportStatementDefaultFrom.clauseFrom',
+									builder: 'exportStatementDefaultFrom.named',
 									mounted: {
 										call: 'merge',
 										key: 'content'
@@ -46304,7 +46304,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'content',
-									builder: 'exportStatementDefaultFrom.nsFrom',
+									builder: 'exportStatementDefaultFrom.namespace',
 									mounted: {
 										call: 'merge',
 										key: 'content'
@@ -46330,7 +46330,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'content',
-									builder: 'exportStatementDefaultFrom.clauseFrom',
+									builder: 'exportStatementDefaultFrom.named',
 									mounted: {
 										call: 'merge',
 										key: 'content'
@@ -46357,7 +46357,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'content',
-									builder: 'exportStatementDefaultFrom.nsFrom',
+									builder: 'exportStatementDefaultFrom.namespace',
 									mounted: {
 										call: 'merge',
 										key: 'content'
@@ -46424,7 +46424,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'content',
-									builder: 'exportStatementDefaultFrom.starFrom',
+									builder: 'exportStatementDefaultFrom.all',
 									mounted: {
 										call: 'keyed',
 										key: 'content',
@@ -46451,7 +46451,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'content',
-									builder: 'exportStatementDefaultFrom.starFrom',
+									builder: 'exportStatementDefaultFrom.all',
 									mounted: {
 										call: 'keyed',
 										key: 'content',
@@ -46520,7 +46520,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'content',
-									builder: 'exportStatementDefaultDeclaration.defaultKw',
+									builder: 'exportStatementDefaultDeclaration.default',
 									mounted: {
 										call: 'keyed',
 										key: 'content',
@@ -46547,7 +46547,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'content',
-									builder: 'exportStatementDefaultDeclaration.defaultKw',
+									builder: 'exportStatementDefaultDeclaration.default',
 									mounted: {
 										call: 'keyed',
 										key: 'content',
@@ -46557,7 +46557,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									key: 'content',
-									builder: 'exportStatementDefaultDeclaration.defaultKw.value',
+									builder: 'exportStatementDefaultDeclaration.default.value',
 									mounted: {
 										call: 'child',
 										key: 'content',
@@ -46586,7 +46586,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 39,
+									wordSite: 40,
 									tokens: {
 										'import.meta': 442,
 										'new.target': 441,
@@ -46618,7 +46618,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'content',
-									builder: 'exportStatementDefaultDeclaration.defaultKw',
+									builder: 'exportStatementDefaultDeclaration.default',
 									mounted: {
 										call: 'keyed',
 										key: 'content',
@@ -54300,11 +54300,11 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'ExportStatementDefaultDeclarationDefaultKwValue.value',
+			site: 'ExportStatementAssignment.value',
 			words: 0
 		},
 		{
-			site: 'ExportStatementEqualsExport.value',
+			site: 'ExportStatementDefaultDeclarationDefaultValue.value',
 			words: 0
 		},
 		{
@@ -54336,15 +54336,15 @@ export const build: PortableBuildTable = {
 			words: 1
 		},
 		{
-			site: 'ImportSpecifierAs.export',
-			words: 3
-		},
-		{
-			site: 'ImportSpecifierAs.name',
+			site: 'ImportSpecifierName.name',
 			words: 1
 		},
 		{
-			site: 'ImportSpecifierName.name',
+			site: 'ImportSpecifierRenamed.export',
+			words: 3
+		},
+		{
+			site: 'ImportSpecifierRenamed.name',
 			words: 1
 		},
 		{

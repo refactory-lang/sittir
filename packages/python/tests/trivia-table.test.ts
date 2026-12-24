@@ -113,7 +113,7 @@ describe('the sides of a parsed node come from its tree', () => {
 		const element = second[0];
 		if (element === undefined || !engine.is.expressionStatement(element)) throw new Error('expected an expression statement');
 		const assignment = element.content();
-		if (!engine.is.assignment.eq(assignment)) throw new Error('expected an assignment');
+		if (!engine.is.assignment.untyped(assignment)) throw new Error('expected an assignment');
 		const edited = root.$with.statements(first, second.$with.statements(element.$with.content(assignment.$with.value(build.integer('3')))));
 		expect(edited.$render()).toBe('a = 1\n$\nb = 3\n');
 	});

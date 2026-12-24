@@ -12156,8 +12156,8 @@ type clause_catch$165_name$Item = _I1 | PythonMap['narrowings']['clause.catch'][
 const clause_catch$165_name = (value: clause_catch$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'ExceptClauseExceptionAs.alias'));
-		return b.identifier(admittedWord(value, slotWords0, 'ExceptClauseExceptionAs.alias'));
+			return b.identifier(admittedWord(value, slotWords0, 'ExceptClauseExceptionNamed.alias'));
+		return b.identifier(admittedWord(value, slotWords0, 'ExceptClauseExceptionNamed.alias'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -12331,7 +12331,7 @@ const clause_catch$165_name = (value: clause_catch$Slots['name']) => {
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ExceptClauseExceptionAs.alias'));
+			return identifier$1(admittedStructure(value, slotWords0, 'ExceptClauseExceptionNamed.alias'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -13070,8 +13070,8 @@ type clause_catch$165_type$Item = _I1 | PythonMap['narrowings']['clause.catch'][
 const clause_catch$165_type = (value: clause_catch$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'ExceptClauseExceptionAs.value'));
-		return b.identifier(admittedWord(value, slotWords0, 'ExceptClauseExceptionAs.value'));
+			return b.identifier(admittedWord(value, slotWords0, 'ExceptClauseExceptionNamed.value'));
+		return b.identifier(admittedWord(value, slotWords0, 'ExceptClauseExceptionNamed.value'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -13245,7 +13245,7 @@ const clause_catch$165_type = (value: clause_catch$Slots['type']) => {
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ExceptClauseExceptionAs.value'));
+			return identifier$1(admittedStructure(value, slotWords0, 'ExceptClauseExceptionNamed.value'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -14290,8 +14290,8 @@ type declaration_constant$302_name$Item = _I0;
 const declaration_constant$302_name = (value: declaration_constant$302_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.name'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.name'));
+			return b.identifier(admittedWord(value, slotWords0, 'AssignmentUntyped.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssignmentUntyped.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.constant.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -14302,7 +14302,7 @@ const declaration_constant$302_name = (value: declaration_constant$302_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentEq.name'));
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentUntyped.name'));
 		default:
 			return unbuilt('declaration.constant.name', value);
 	}
@@ -14314,8 +14314,8 @@ type declaration_constant$302_value$Item =
 const declaration_constant$302_value = (value: declaration_constant$Slots['value']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.value'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.value'));
+			return b.identifier(admittedWord(value, slotWords0, 'AssignmentUntyped.value'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssignmentUntyped.value'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -14511,7 +14511,7 @@ const declaration_constant$302_value = (value: declaration_constant$Slots['value
 		case 'expression.yield.delegate':
 			return expression_yield_delegate$224(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentEq.value'));
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentUntyped.value'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -14624,8 +14624,8 @@ type declaration_constant$303_name$Item = _I0;
 const declaration_constant$303_name = (value: declaration_constant$303_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentType.name'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentType.name'));
+			return b.identifier(admittedWord(value, slotWords0, 'AssignmentUninitialized.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssignmentUninitialized.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.constant.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -14636,7 +14636,7 @@ const declaration_constant$303_name = (value: declaration_constant$303_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentType.name'));
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentUninitialized.name'));
 		default:
 			return unbuilt('declaration.constant.name', value);
 	}
@@ -35514,8 +35514,8 @@ type declaration_variable$302_name$Item =
 const declaration_variable$302_name = (value: declaration_variable$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.name'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.name'));
+			return b.identifier(admittedWord(value, slotWords0, 'AssignmentUntyped.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssignmentUntyped.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -35532,7 +35532,7 @@ const declaration_variable$302_name = (value: declaration_variable$Slots['name']
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentEq.name'));
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentUntyped.name'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -35559,8 +35559,8 @@ type declaration_variable$302_value$Item =
 const declaration_variable$302_value = (value: declaration_variable$Slots['value']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.value'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentEq.value'));
+			return b.identifier(admittedWord(value, slotWords0, 'AssignmentUntyped.value'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssignmentUntyped.value'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -35756,7 +35756,7 @@ const declaration_variable$302_value = (value: declaration_variable$Slots['value
 		case 'expression.yield.delegate':
 			return expression_yield_delegate$224(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentEq.value'));
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentUntyped.value'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -35872,8 +35872,8 @@ type declaration_variable$303_name$Item =
 const declaration_variable$303_name = (value: declaration_variable$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentType.name'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentType.name'));
+			return b.identifier(admittedWord(value, slotWords0, 'AssignmentUninitialized.name'));
+		return b.identifier(admittedWord(value, slotWords0, 'AssignmentUninitialized.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -35890,7 +35890,7 @@ const declaration_variable$303_name = (value: declaration_variable$Slots['name']
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentType.name'));
+			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentUninitialized.name'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -88139,7 +88139,7 @@ const clause_catch$165 = (
 								),
 					group: (input.$modifiers ?? []).includes('group')
 				})
-			: b.exceptClause.exception.as({
+			: b.exceptClause.exception.named({
 					body:
 						statements$first === undefined
 							? b.suiteEmpty()
@@ -88242,13 +88242,13 @@ const comment_line$72 = (input: PathInput<PythonMap, 'comment.line'>): ReturnTyp
 };
 const declaration_constant$302 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-): ReturnType<typeof b.assignmentEq> => {
+): ReturnType<typeof b.assignmentUntyped> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.constant', unroutedSlot);
 	if (input.name === undefined) return missing('declaration.constant.name');
 	if (!textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.constant with the stated name does not read as declaration.constant');
-	return b.assignmentEq({
+	return b.assignmentUntyped({
 		name:
 			input.name === undefined
 				? missing('declaration.constant.name')
@@ -88261,13 +88261,13 @@ const declaration_constant$302 = (
 };
 const declaration_constant$303 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-): ReturnType<typeof b.assignmentType> => {
+): ReturnType<typeof b.assignmentUninitialized> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.constant', unroutedSlot);
 	if (input.name === undefined) return missing('declaration.constant.name');
 	if (!textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.constant with the stated name does not read as declaration.constant');
-	return b.assignmentType({
+	return b.assignmentUninitialized({
 		name:
 			input.name === undefined
 				? missing('declaration.constant.name')
@@ -89192,12 +89192,12 @@ const declaration_type_type_alias$178 = (
 };
 const declaration_variable$302 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
-): ReturnType<typeof b.assignmentEq> => {
+): ReturnType<typeof b.assignmentUntyped> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
 	if (textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.variable with the stated name does not read as declaration.variable');
-	return b.assignmentEq({
+	return b.assignmentUntyped({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$302_name(input.name),
 		value:
 			input.value === undefined ? missing('declaration.variable.value') : declaration_variable$302_value(input.value)
@@ -89205,12 +89205,12 @@ const declaration_variable$302 = (
 };
 const declaration_variable$303 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
-): ReturnType<typeof b.assignmentType> => {
+): ReturnType<typeof b.assignmentUninitialized> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
 	if (textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.variable with the stated name does not read as declaration.variable');
-	return b.assignmentType({
+	return b.assignmentUninitialized({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$303_name(input.name),
 		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$303_type(input.type)
 	});

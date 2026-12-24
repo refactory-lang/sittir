@@ -732,7 +732,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251,
 		252, 261, 271, 281, 313
 	]),
-	with_clause_paren: new Set([
+	with_clause_parenthesized: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 169, 173, 174, 181, 186, 207,
 		211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251,
 		252, 261, 265, 271, 281, 313
@@ -786,9 +786,9 @@ function _takesAlone(holder: string, kind: string | undefined): boolean {
 		case 'suite_inline':
 			switch (kind) {
 				case 'assert_statement':
-				case 'assignment_eq':
-				case 'assignment_type':
 				case 'assignment_typed':
+				case 'assignment_uninitialized':
+				case 'assignment_untyped':
 				case 'attribute':
 				case 'augmented_assignment':
 				case 'await':
@@ -879,9 +879,9 @@ function _takesAlone(holder: string, kind: string | undefined): boolean {
 			return false;
 		case 'expression_statement':
 			switch (kind) {
-				case 'assignment_eq':
-				case 'assignment_type':
 				case 'assignment_typed':
+				case 'assignment_uninitialized':
+				case 'assignment_untyped':
 				case 'attribute':
 				case 'augmented_assignment':
 				case 'await':
@@ -1011,7 +1011,7 @@ function _takesAlone(holder: string, kind: string | undefined): boolean {
 					return true;
 			}
 			return false;
-		case 'except_clause_exception_as':
+		case 'except_clause_exception_named':
 			switch (kind) {
 				case 'attribute':
 				case 'await':
@@ -1192,7 +1192,7 @@ function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
 			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { level: v };
 		case 'dotted_name':
 			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
-		case 'except_clause_exception_as':
+		case 'except_clause_exception_named':
 			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { value: v };
 		case 'type_param_type_var':
 			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
@@ -1490,7 +1490,7 @@ const _wrapKindIds: {
 	parenthesized_import_list: TSKindId.ParenthesizedImportList,
 	expression_statement_tuple: TSKindId.ExpressionStatementTuple,
 	with_clause_bare: TSKindId.WithClauseBare,
-	with_clause_paren: TSKindId.WithClauseParen,
+	with_clause_parenthesized: TSKindId.WithClauseParenthesized,
 	suite_inline: TSKindId.SuiteInline,
 	suite_block: TSKindId.SuiteBlock,
 	suite_empty: TSKindId.SuiteEmpty,
@@ -1725,7 +1725,7 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'simple_pattern_negative',
 	'except_clause_exception',
 	'parenthesized_import_list',
-	'with_clause_paren',
+	'with_clause_parenthesized',
 	'suite_inline',
 	'suite_block',
 	'suite_empty',
@@ -1894,8 +1894,8 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return (coerceToExpressionStatementTuple as (...args: readonly unknown[]) => unknown)(...items);
 		case 'with_clause_bare':
 			return (coerceToWithClauseBare as (...args: readonly unknown[]) => unknown)(...items);
-		case 'with_clause_paren':
-			return (coerceToWithClauseParen as (child: unknown) => unknown)(children[0]);
+		case 'with_clause_parenthesized':
+			return (coerceToWithClauseParenthesized as (child: unknown) => unknown)(children[0]);
 		case 'suite_inline':
 			return (coerceToSuiteInline as (child: unknown) => unknown)(children[0]);
 		case 'suite_block':
@@ -2043,7 +2043,7 @@ function _isLooseConfig<C>(v: C | AnyUntypedNode): v is C {
 
 // Interned resolver kind lists (dedup)
 const _super_suite: readonly string[] = ['suite_inline', 'suite_block', 'suite_empty'];
-const _super_with_clause: readonly string[] = ['with_clause_bare', 'with_clause_paren'];
+const _super_with_clause: readonly string[] = ['with_clause_bare', 'with_clause_parenthesized'];
 const _super_suite_class_definition: readonly string[] = [
 	'suite_inline',
 	'suite_block_class_declaration',
@@ -2165,8 +2165,8 @@ const _K9: readonly string[] = [
 	'conditional_expression',
 	'named_expression',
 	'expression_statement_tuple',
-	'assignment_eq',
-	'assignment_type',
+	'assignment_untyped',
+	'assignment_uninitialized',
 	'assignment_typed',
 	'augmented_assignment',
 	'yield'
@@ -2760,7 +2760,7 @@ const _K53: readonly string[] = ['for_in_clause', 'if_clause'];
 const _K54: readonly string[] = ['radixPrefix', 'marker'];
 const _K55: readonly string[] = ['radixPrefix'];
 const _K56: readonly string[] = ['marker'];
-const _K57: readonly string[] = ['except_clause_exception_as', 'except_clause_exception_list'];
+const _K57: readonly string[] = ['except_clause_exception_named', 'except_clause_exception_list'];
 const _K58: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
@@ -2800,8 +2800,8 @@ const _K58: readonly string[] = [
 	'expression_list',
 	'bare_tuple_pattern',
 	'yield',
-	'assignment_eq',
-	'assignment_type',
+	'assignment_untyped',
+	'assignment_uninitialized',
 	'assignment_typed'
 ];
 const _K59: readonly string[] = ['subscript', 'attribute', 'tuple_pattern', 'list_pattern', 'parenthesized_pattern'];
@@ -9538,41 +9538,41 @@ export function coerceToSimplePatternNegative(
 	);
 }
 
-export function resolveExceptClauseExceptionAs_value(
-	value: T.ExceptClauseExceptionAs.LooseConfig['value']
-): Admit<T.ExceptClauseExceptionAs['_value']> {
+export function resolveExceptClauseExceptionNamed_value(
+	value: T.ExceptClauseExceptionNamed.LooseConfig['value']
+): Admit<T.ExceptClauseExceptionNamed['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(value, _K7, _K8, undefined, _S0, 'ExceptClauseExceptionAs.value')
+			_resolveOne<T.Expression>(value, _K7, _K8, undefined, _S0, 'ExceptClauseExceptionNamed.value')
 		),
 		[]
 	);
 }
 
-export function resolveExceptClauseExceptionAs_alias(
-	value: T.ExceptClauseExceptionAs.LooseConfig['alias']
-): Admit<T.ExceptClauseExceptionAs['_alias']> {
+export function resolveExceptClauseExceptionNamed_alias(
+	value: T.ExceptClauseExceptionNamed.LooseConfig['alias']
+): Admit<T.ExceptClauseExceptionNamed['_alias']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(value, _K7, _K8, undefined, _S0, 'ExceptClauseExceptionAs.alias')
+			_resolveOne<T.Expression>(value, _K7, _K8, undefined, _S0, 'ExceptClauseExceptionNamed.alias')
 		),
 		[]
 	);
 }
 
-export function coerceToExceptClauseExceptionAs<const I extends T.ExceptClauseExceptionAs.Loose>(
-	input: RefusingInput<I, T.ExceptClauseExceptionAs.Loose>
-): ReturnType<typeof F.buildExceptClauseExceptionAs>;
+export function coerceToExceptClauseExceptionNamed<const I extends T.ExceptClauseExceptionNamed.Loose>(
+	input: RefusingInput<I, T.ExceptClauseExceptionNamed.Loose>
+): ReturnType<typeof F.buildExceptClauseExceptionNamed>;
 
-export function coerceToExceptClauseExceptionAs(
-	input: T.ExceptClauseExceptionAs.Loose
-): ReturnType<typeof F.buildExceptClauseExceptionAs> {
-	if (!_isLooseConfig<T.ExceptClauseExceptionAs.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildExceptClauseExceptionAs>;
-	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [input]);
-	return F.buildExceptClauseExceptionAs({
-		value: resolveExceptClauseExceptionAs_value(input.value),
-		alias: resolveExceptClauseExceptionAs_alias(input.alias)
+export function coerceToExceptClauseExceptionNamed(
+	input: T.ExceptClauseExceptionNamed.Loose
+): ReturnType<typeof F.buildExceptClauseExceptionNamed> {
+	if (!_isLooseConfig<T.ExceptClauseExceptionNamed.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildExceptClauseExceptionNamed>;
+	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionNamed, [input]);
+	return F.buildExceptClauseExceptionNamed({
+		value: resolveExceptClauseExceptionNamed_value(input.value),
+		alias: resolveExceptClauseExceptionNamed_alias(input.alias)
 	});
 }
 
@@ -9606,7 +9606,7 @@ export function coerceToExceptClauseExceptionList(
 export function resolveExceptClauseException_content(
 	value: T.ExceptClauseException.LooseConfig['content']
 ): Admit<T.ExceptClauseException['_content']> {
-	return _resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(value, _K0, _K57);
+	return _resolveOne<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>(value, _K0, _K57);
 }
 
 export function coerceToExceptClauseException<const I extends T.ExceptClauseException.Loose>(
@@ -9621,7 +9621,7 @@ export function coerceToExceptClauseException(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ExceptClauseException))
 		currentHandle()?.admit?.(TSKindId.ExceptClauseException, [input], undefined, true);
 	return F.buildExceptClauseException(
-		_resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(
+		_resolveOne<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>(
 			configFieldOr(input, 'content', () => input, TSKindId.ExceptClauseException),
 			_K0,
 			_K57
@@ -9664,11 +9664,15 @@ export function coerceToParenthesizedImportList(...args: unknown[]): ReturnType<
 	);
 }
 
-export function resolveAssignmentEq_name(value: T.AssignmentEq.LooseConfig['name']): Admit<T.AssignmentEq['_name']> {
-	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14, undefined, _S0, 'AssignmentEq.name');
+export function resolveAssignmentUntyped_name(
+	value: T.AssignmentUntyped.LooseConfig['name']
+): Admit<T.AssignmentUntyped['_name']> {
+	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14, undefined, _S0, 'AssignmentUntyped.name');
 }
 
-export function resolveAssignmentEq_value(value: T.AssignmentEq.LooseConfig['value']): Admit<T.AssignmentEq['_value']> {
+export function resolveAssignmentUntyped_value(
+	value: T.AssignmentUntyped.LooseConfig['value']
+): Admit<T.AssignmentUntyped['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
 			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield | T.Assignment>(
@@ -9677,50 +9681,54 @@ export function resolveAssignmentEq_value(value: T.AssignmentEq.LooseConfig['val
 				_K58,
 				undefined,
 				_S0,
-				'AssignmentEq.value'
+				'AssignmentUntyped.value'
 			)
 		),
 		[]
 	);
 }
 
-export function coerceToAssignmentEq<const I extends T.AssignmentEq.Loose>(
-	input: RefusingInput<I, T.AssignmentEq.Loose>
-): ReturnType<typeof F.buildAssignmentEq>;
+export function coerceToAssignmentUntyped<const I extends T.AssignmentUntyped.Loose>(
+	input: RefusingInput<I, T.AssignmentUntyped.Loose>
+): ReturnType<typeof F.buildAssignmentUntyped>;
 
-export function coerceToAssignmentEq(input: T.AssignmentEq.Loose): ReturnType<typeof F.buildAssignmentEq> {
-	if (!_isLooseConfig<T.AssignmentEq.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildAssignmentEq>;
-	currentHandle()?.admit?.(TSKindId.AssignmentEq, [input]);
-	return F.buildAssignmentEq({
-		name: resolveAssignmentEq_name(input.name),
-		value: resolveAssignmentEq_value(input.value)
+export function coerceToAssignmentUntyped(
+	input: T.AssignmentUntyped.Loose
+): ReturnType<typeof F.buildAssignmentUntyped> {
+	if (!_isLooseConfig<T.AssignmentUntyped.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildAssignmentUntyped>;
+	currentHandle()?.admit?.(TSKindId.AssignmentUntyped, [input]);
+	return F.buildAssignmentUntyped({
+		name: resolveAssignmentUntyped_name(input.name),
+		value: resolveAssignmentUntyped_value(input.value)
 	});
 }
 
-export function resolveAssignmentType_name(
-	value: T.AssignmentType.LooseConfig['name']
-): Admit<T.AssignmentType['_name']> {
-	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14, undefined, _S0, 'AssignmentType.name');
+export function resolveAssignmentUninitialized_name(
+	value: T.AssignmentUninitialized.LooseConfig['name']
+): Admit<T.AssignmentUninitialized['_name']> {
+	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14, undefined, _S0, 'AssignmentUninitialized.name');
 }
 
-export function resolveAssignmentType_type(
-	value: T.AssignmentType.LooseConfig['type']
-): T.AssignmentType.Config['type'] {
-	return _resolveOneBranch<T.Type>(value, 'type') as unknown as T.AssignmentType.Config['type'];
+export function resolveAssignmentUninitialized_type(
+	value: T.AssignmentUninitialized.LooseConfig['type']
+): T.AssignmentUninitialized.Config['type'] {
+	return _resolveOneBranch<T.Type>(value, 'type') as unknown as T.AssignmentUninitialized.Config['type'];
 }
 
-export function coerceToAssignmentType<const I extends T.AssignmentType.Loose>(
-	input: RefusingInput<I, T.AssignmentType.Loose>
-): ReturnType<typeof F.buildAssignmentType>;
+export function coerceToAssignmentUninitialized<const I extends T.AssignmentUninitialized.Loose>(
+	input: RefusingInput<I, T.AssignmentUninitialized.Loose>
+): ReturnType<typeof F.buildAssignmentUninitialized>;
 
-export function coerceToAssignmentType(input: T.AssignmentType.Loose): ReturnType<typeof F.buildAssignmentType> {
-	if (!_isLooseConfig<T.AssignmentType.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildAssignmentType>;
-	currentHandle()?.admit?.(TSKindId.AssignmentType, [input]);
-	return F.buildAssignmentType({
-		name: resolveAssignmentType_name(input.name),
-		type: resolveAssignmentType_type(input.type)
+export function coerceToAssignmentUninitialized(
+	input: T.AssignmentUninitialized.Loose
+): ReturnType<typeof F.buildAssignmentUninitialized> {
+	if (!_isLooseConfig<T.AssignmentUninitialized.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildAssignmentUninitialized>;
+	currentHandle()?.admit?.(TSKindId.AssignmentUninitialized, [input]);
+	return F.buildAssignmentUninitialized({
+		name: resolveAssignmentUninitialized_name(input.name),
+		type: resolveAssignmentUninitialized_type(input.type)
 	});
 }
 
@@ -9890,36 +9898,36 @@ export function coerceToWithClauseBare(...input: T.WithClauseBare.LooseArgs): Re
 	);
 }
 
-export function resolveWithClauseParen_withItems(
-	value: T.WithClauseParen.LooseConfig['withItems']
-): T.WithClauseParen.Config['withItems'] {
+export function resolveWithClauseParenthesized_withItems(
+	value: T.WithClauseParenthesized.LooseConfig['withItems']
+): T.WithClauseParenthesized.Config['withItems'] {
 	return _resolveOneBranch<T.WithClauseWithItems>(
 		value,
 		'with_clause_with_items'
-	) as unknown as T.WithClauseParen.Config['withItems'];
+	) as unknown as T.WithClauseParenthesized.Config['withItems'];
 }
 
-export function coerceToWithClauseParen<const A extends T.WithClauseWithItems.LooseArgs>(
+export function coerceToWithClauseParenthesized<const A extends T.WithClauseWithItems.LooseArgs>(
 	...args: RefusingInput<A, T.WithClauseWithItems.LooseArgs>
-): ReturnType<typeof F.buildWithClauseParen>;
+): ReturnType<typeof F.buildWithClauseParenthesized>;
 
-export function coerceToWithClauseParen<const I extends T.WithClauseParen.Loose>(
-	input: RefusingInput<I, T.WithClauseParen.Loose>
-): ReturnType<typeof F.buildWithClauseParen>;
+export function coerceToWithClauseParenthesized<const I extends T.WithClauseParenthesized.Loose>(
+	input: RefusingInput<I, T.WithClauseParenthesized.Loose>
+): ReturnType<typeof F.buildWithClauseParenthesized>;
 
-export function coerceToWithClauseParen(...args: unknown[]): ReturnType<typeof F.buildWithClauseParen> {
+export function coerceToWithClauseParenthesized(...args: unknown[]): ReturnType<typeof F.buildWithClauseParenthesized> {
 	if (args.length > 1)
-		return F.buildWithClauseParen(
+		return F.buildWithClauseParenthesized(
 			coerceToWithClauseWithItems(...(args as Parameters<typeof coerceToWithClauseWithItems>))
 		);
-	const input = args[0] as T.WithClauseParen.Loose;
-	if (isNodeOfKind(input, TSKindId.WithClauseParen))
-		return input as unknown as ReturnType<typeof F.buildWithClauseParen>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'withItems', TSKindId.WithClauseParen))
-		currentHandle()?.admit?.(TSKindId.WithClauseParen, [input], undefined, true);
-	return F.buildWithClauseParen(
+	const input = args[0] as T.WithClauseParenthesized.Loose;
+	if (isNodeOfKind(input, TSKindId.WithClauseParenthesized))
+		return input as unknown as ReturnType<typeof F.buildWithClauseParenthesized>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'withItems', TSKindId.WithClauseParenthesized))
+		currentHandle()?.admit?.(TSKindId.WithClauseParenthesized, [input], undefined, true);
+	return F.buildWithClauseParenthesized(
 		_resolveOneBranch<T.WithClauseWithItems>(
-			configFieldOr(input, 'withItems', () => input, TSKindId.WithClauseParen),
+			configFieldOr(input, 'withItems', () => input, TSKindId.WithClauseParenthesized),
 			'with_clause_with_items'
 		)
 	);
@@ -11171,16 +11179,16 @@ export interface _FromMap {
 	readonly escape_sequence_named: typeof coerceToEscapeSequenceNamed;
 	readonly line_continuation_newline: typeof coerceToLineContinuationNewline;
 	readonly simple_pattern_negative: typeof coerceToSimplePatternNegative;
-	readonly except_clause_exception_as: typeof coerceToExceptClauseExceptionAs;
+	readonly except_clause_exception_named: typeof coerceToExceptClauseExceptionNamed;
 	readonly except_clause_exception_list: typeof coerceToExceptClauseExceptionList;
 	readonly except_clause_exception: typeof coerceToExceptClauseException;
 	readonly parenthesized_import_list: typeof coerceToParenthesizedImportList;
-	readonly assignment_eq: typeof coerceToAssignmentEq;
-	readonly assignment_type: typeof coerceToAssignmentType;
+	readonly assignment_untyped: typeof coerceToAssignmentUntyped;
+	readonly assignment_uninitialized: typeof coerceToAssignmentUninitialized;
 	readonly assignment_typed: typeof coerceToAssignmentTyped;
 	readonly expression_statement_tuple: typeof coerceToExpressionStatementTuple;
 	readonly with_clause_bare: typeof coerceToWithClauseBare;
-	readonly with_clause_paren: typeof coerceToWithClauseParen;
+	readonly with_clause_parenthesized: typeof coerceToWithClauseParenthesized;
 	readonly suite_inline: typeof coerceToSuiteInline;
 	readonly suite_block: typeof coerceToSuiteBlock;
 	readonly suite_empty: typeof coerceToSuiteEmpty;
@@ -11381,16 +11389,16 @@ export const _fromMap: _FromMap = {
 	escape_sequence_named: coerceToEscapeSequenceNamed,
 	line_continuation_newline: coerceToLineContinuationNewline,
 	simple_pattern_negative: coerceToSimplePatternNegative,
-	except_clause_exception_as: coerceToExceptClauseExceptionAs,
+	except_clause_exception_named: coerceToExceptClauseExceptionNamed,
 	except_clause_exception_list: coerceToExceptClauseExceptionList,
 	except_clause_exception: coerceToExceptClauseException,
 	parenthesized_import_list: coerceToParenthesizedImportList,
-	assignment_eq: coerceToAssignmentEq,
-	assignment_type: coerceToAssignmentType,
+	assignment_untyped: coerceToAssignmentUntyped,
+	assignment_uninitialized: coerceToAssignmentUninitialized,
 	assignment_typed: coerceToAssignmentTyped,
 	expression_statement_tuple: coerceToExpressionStatementTuple,
 	with_clause_bare: coerceToWithClauseBare,
-	with_clause_paren: coerceToWithClauseParen,
+	with_clause_parenthesized: coerceToWithClauseParenthesized,
 	suite_inline: coerceToSuiteInline,
 	suite_block: coerceToSuiteBlock,
 	suite_empty: coerceToSuiteEmpty,
@@ -11636,16 +11644,16 @@ export const _slotKeys: {
 	escape_sequence_simple: ['content'],
 	escape_sequence_named: ['content'],
 	simple_pattern_negative: ['value'],
-	except_clause_exception_as: ['value', 'alias'],
+	except_clause_exception_named: ['value', 'alias'],
 	except_clause_exception_list: ['values'],
 	except_clause_exception: ['content'],
 	parenthesized_import_list: ['importList'],
-	assignment_eq: ['name', 'value'],
-	assignment_type: ['name', 'type'],
+	assignment_untyped: ['name', 'value'],
+	assignment_uninitialized: ['name', 'type'],
 	assignment_typed: ['name', 'type', 'value'],
 	expression_statement_tuple: ['elements'],
 	with_clause_bare: ['items'],
-	with_clause_paren: ['withItems'],
+	with_clause_parenthesized: ['withItems'],
 	suite_inline: ['statements'],
 	suite_block: ['block'],
 	suite_empty: ['newline'],

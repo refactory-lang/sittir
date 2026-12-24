@@ -176,17 +176,20 @@ The full table, with every python `json/decoder.py` row, typescript `engine.ts` 
 
 The October rulings on patterns and flags apply to both execution sites. The following comparisons refer to the original Rust implementation.
 
-- **`where` patterns run as ECMAScript `u`.**
+- **`where` patterns mean what they mean in ECMAScript `u`.**
   - `\w`, `\d` and `\b` become ASCII-only.
-  - `\s` stays Unicode in both dialects. JavaScript also counts U+FEFF as space, and Rust does not.
-  - Patterns that Rust refused (look-around, back-references) are accepted.
+  - `\s` stays Unicode in both dialects. JavaScript counts U+FEFF as space and not U+0085, and Rust the other way round.
+  - Look-around and back-references are refused, as in the original implementation (the user, 2026-12-24). So is an inline flag such as `(?i:a)`, which the original implementation took: it is a flag, wherever it is written.
+  - A condition only asks whether a pattern matches, so every other pattern has an equal in Rust's `regex`. Native translates to it, needs no second library and answers in time linear in the text.
+  - The recorder refuses, and names the construct. So the JavaScript interpreter refuses the same patterns. `filter` takes any JavaScript, look-around included.
+  - Two differences remain, and `match` documents them. A character newer than one side's Unicode tables can be judged differently. A pattern that native cannot compile gets a diagnostic: one that grows too large, such as `\p{L}{1,300}`, or one with a property `regex` doesn't know.
   - Use explicit classes for Unicode letters and digits under `u`. The following substitutions cover these common cases.
 
     | Rust today | ECMAScript `u` |
     | --- | --- |
     | `\w` | `[\p{L}\p{N}_]` (letters, digits and underscore; Rust also counts combining marks and connector punctuation) |
     | `\d` | `\p{Nd}` |
-    | `\b` before or after a word | `(?<![\p{L}\p{N}_])` / `(?![\p{L}\p{N}_])`, a look-around Rust would have refused |
+    | `\b` at the start or the end of a pattern | `(?:^|[^\p{L}\p{N}_])` / `(?:$|[^\p{L}\p{N}_])` |
 
     On the probe's names (`café`, `x٣`, `plain`, `naïve_ünïcode`), `^[\p{L}\p{N}_]+$` matches all 4 and `\p{Nd}` matches 1, as Rust's `^\w+$` and `\d` do today.
   - All 12 `#match?` patterns in the three grammars' `bindings.scm` are in the subset where the two dialects agree. The 7 `#eq?` predicates have no dialect. The only `.` (python's `^__(?<stem>.*)__$`) differs only on `\r`, U+2028 and U+2029, which no identifier contains.
@@ -208,7 +211,7 @@ The October rulings on patterns and flags apply to both execution sites. The fol
 
 The [implementation plan](../plans/2026-12-22-native-queries.md) replaces the October migration and the parked query portion of the [native file plan](../plans/2026-11-10-native-file-io-and-format-batch.md). Keep the existing operator and flag suites. Add typed fixtures, differential tests, payload counters and lifetime checks before replacing a path. Remove the superseded JSON, parser routing and span experiment only when their production replacements are covered. The historical probes remain available.
 
-Use ECMAScript `u` for every query pattern, with no flags other than optional `u` accepted from the caller. Compile the source once under that dialect in each resident plan. Test native `regress` against JavaScript, including look-around, back-references and Unicode classes. A parity failure blocks rollout of that implementation. Keep token interior matching separate.
+Use ECMAScript `u` for every query pattern, with no flags other than optional `u` accepted from the caller. Translate the source to Rust's `regex` and compile it once in each resident plan. Compare the translation with JavaScript on generated patterns, among them counted repeats inside repeats, boundaries, Unicode classes and characters outside the basic plane. A wrong answer blocks rollout. Keep token interior matching separate.
 
 Preserve the October performance stop rule for comparable rows over 1 ms at baseline. Stop on a slowdown beyond 2× or on any unexplained difference in ordered occurrences. Record the intentional Unicode and boolean changes separately. Measure release builds locally under the TextRef protocol. Keep source-string and rejected-result crossings at zero on declarative queries. The export below is separate.
 

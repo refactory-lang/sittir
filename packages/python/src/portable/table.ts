@@ -9,9 +9,9 @@ export const build: PortableBuildTable = {
 		argumentListElements: 'elements',
 		asPattern: 'config',
 		assertStatement: 'config',
-		assignmentEq: 'config',
-		assignmentType: 'config',
 		assignmentTyped: 'config',
+		assignmentUninitialized: 'config',
+		assignmentUntyped: 'config',
 		attribute: 'config',
 		augmentedAssignment: 'config',
 		await: 'direct',
@@ -65,8 +65,8 @@ export const build: PortableBuildTable = {
 		escapeSequenceUnicodeWide: 'direct',
 		exceptClause: 'config',
 		'exceptClause.exception': 'config',
-		'exceptClause.exception.as': 'config',
 		'exceptClause.exception.list': 'config',
+		'exceptClause.exception.named': 'config',
 		execStatement: 'config',
 		expressionList: 'elements',
 		expressionStatement: 'direct',
@@ -184,7 +184,7 @@ export const build: PortableBuildTable = {
 		unionType: 'spread',
 		whileStatement: 'config',
 		withClauseBare: 'elements',
-		withClauseParen: 'forwarded',
+		withClauseParenthesized: 'forwarded',
 		withClauseWithItems: 'elements',
 		withItem: 'direct',
 		withStatement: 'config',
@@ -686,7 +686,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									key: 'content',
-									builder: 'exceptClause.exception.as',
+									builder: 'exceptClause.exception.named',
 									mounted: {
 										call: 'child',
 										key: 'content',
@@ -744,7 +744,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									key: 'content',
-									builder: 'exceptClause.exception.as',
+									builder: 'exceptClause.exception.named',
 									mounted: {
 										call: 'child',
 										key: 'content',
@@ -1409,7 +1409,7 @@ export const build: PortableBuildTable = {
 			arms: [
 				{
 					kind: 302,
-					builder: 'assignmentEq',
+					builder: 'assignmentUntyped',
 					slots: [
 						{
 							name: 'name',
@@ -1499,7 +1499,7 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 303,
-					builder: 'assignmentType',
+					builder: 'assignmentUninitialized',
 					slots: [
 						{
 							name: 'name',
@@ -8625,7 +8625,7 @@ export const build: PortableBuildTable = {
 			arms: [
 				{
 					kind: 302,
-					builder: 'assignmentEq',
+					builder: 'assignmentUntyped',
 					slots: [
 						{
 							name: 'name',
@@ -8708,7 +8708,7 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 303,
-					builder: 'assignmentType',
+					builder: 'assignmentUninitialized',
 					slots: [
 						{
 							name: 'name',
@@ -24037,7 +24037,7 @@ export const build: PortableBuildTable = {
 									kinds: [169],
 									within: [
 										{
-											builder: 'withClauseParen',
+											builder: 'withClauseParenthesized',
 											key: 'withItems'
 										},
 										{
@@ -25931,11 +25931,11 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'AssignmentEq.name',
+			site: 'AssignmentUntyped.name',
 			words: 0
 		},
 		{
-			site: 'AssignmentEq.value',
+			site: 'AssignmentUntyped.value',
 			words: 0
 		},
 		{
@@ -25947,7 +25947,7 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'AssignmentType.name',
+			site: 'AssignmentUninitialized.name',
 			words: 0
 		},
 		{
@@ -26039,11 +26039,11 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'ExceptClauseExceptionAs.value',
+			site: 'ExceptClauseExceptionNamed.value',
 			words: 0
 		},
 		{
-			site: 'ExceptClauseExceptionAs.alias',
+			site: 'ExceptClauseExceptionNamed.alias',
 			words: 0
 		},
 		{

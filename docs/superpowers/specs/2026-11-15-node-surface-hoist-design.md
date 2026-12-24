@@ -39,7 +39,7 @@ Condition 2 accepts these tokens:
 - **A separator a list wrapper spells between its items, or before each one.** The items rebuild it, so it carries no fact. Python's `print >> f, a, b` spells a comma before each argument.
 - **An optional trailing separator.** It is a fact, but the list still hoists, and the separator stays on the wrapper. A set through the wrapper keeps it (§3), a read walks to the wrapper to see it, and a new build's options decide it. So python's `c[1,]` and `c[1]` both read `index: [1]`, and only the `subscripts` wrapper shows the comma. Typescript's `setter_parameters`, which holds exactly one parameter, takes the same case (§7).
 - **A zero-width token the parser always produces**, such as python's `_indent` and `_dedent`, which open and close a block.
-- **The tokens around a polymorph's forms.** A polymorph whose forms sit between tokens it always spells is an ordinary wrapper, and conditions 1–3 decide it. An example is rust's `visibility_modifier_pub_scope`, `(` … `)`.
+- **The tokens around a polymorph's forms.** A polymorph whose forms sit between tokens it always spells is an ordinary wrapper, and conditions 1–3 decide it. An example is rust's `visibility_modifier_public_scope`, `(` … `)`.
 
 The rule composes. When the wrapper's own slot admits only another wrapper that meets the rule, the holder reads through both (§6). A chain stops at a slot that admits more than one kind, so the read there is that slot's node. It also stops where a list of wrappers meets a wrapper that holds a list, since reading through would flatten the arms: regex's `alternation.terms` holds `term` wrappers that are each a list of `term_group`, and `a|b` and `ab` would read the same.
 
@@ -97,7 +97,7 @@ Master's models. The holder slots are named `Type.getter`. The rule holds at 287
 | `decorator` | `@functools.cache` before a `def` | 2: `DecoratedDefinition.decorators` and the class form | `Decorator[]` → `Expression[]` |
 | `case_pattern` | `case {"k": v}:` | 2: `KeyValuePattern.value`, `CaseAsPattern.casePattern` | `CasePattern` → its form: `CaseAsPattern \| KeywordPattern \| simple_pattern` |
 | `chevron` | `print >> f, x` | `PrintStatementChevron.chevron` | `Chevron` → `f` |
-| `except_clause_exception` | `except E as e:` | `ExceptClause.exception` | `ExceptClauseException` → its form: `ExceptClauseExceptionAs \| ExceptClauseExceptionList` |
+| `except_clause_exception` | `except E as e:` | `ExceptClause.exception` | `ExceptClauseException` → its form: `ExceptClauseExceptionNamed \| ExceptClauseExceptionList` |
 | `finally_clause` | `try: … finally: …` | `TryStatement.finalizer` | `FinallyClause` → the block |
 | `if_clause` | `case x if x > 0:` | `CaseClause.guard` | `IfClause` → `x > 0` |
 | `match_block` | `match x:` then `case 1: …` | `MatchStatement.body` | `MatchBlock` → `CaseClause[]` |
@@ -108,14 +108,14 @@ Master's models. The holder slots are named `Type.getter`. The rule holds at 287
 
 | wrapper | source | holder slots | before → after |
 |---|---|---|---|
-| `visibility_modifier` | `pub fn f() {}` | 20: every item's and field's `visibilityModifier` | `VisibilityModifier` → its form: `VisibilityModifierPub \| CrateVisibilityModifier` |
+| `visibility_modifier` | `pub fn f() {}` | 20: every item's and field's `visibilityModifier` | `VisibilityModifier` → its form: `VisibilityModifierPublic \| CrateVisibilityModifier` |
 | `attribute_item` | `struct S { #[serde(skip)] a: u8 }` | 10: every attributed form's `attributeItems`, `FieldInitializer.attributes`, … | `AttributeItem[]` → `Attribute[]` |
 | `trait_bounds` | `fn f<T: A + B>()` | 6: `TypeParameter.bounds`, `WherePredicate.bounds`, `TraitItem.bounds`, … | `TraitBounds` → `[A, B]` |
 | `parameters` | `fn f(a: u8)` | 5: functions', methods' and function types' `parameters` | §7 |
 | `macro_rules` | `macro_rules! m { () => {}; }` | 3: the brace, bracket and paren definitions' `macroRules` | `MacroRules` → `MacroRule[]` |
 | `closure_parameters` | `\|a, b\| a + b` | 2: both closure forms' `parameters` | `ClosureParameters` → `[a, b]` |
-| `declaration_list` | `mod m { fn f() {} }` | 2: `ModItemInline.body`, `ForeignModItemBody.body` | `DeclarationList` → `[fn f() {}]` |
-| `extern_modifier` | `extern "C" {}` | 2: `ForeignModItemBody.externModifier`, `ForeignModItemSemi.externModifier` | §7 |
+| `declaration_list` | `mod m { fn f() {} }` | 2: `ModItemInline.body`, `ForeignModItem.body` | `DeclarationList` → `[fn f() {}]` |
+| `extern_modifier` | `extern "C" {}` | `ForeignModItem.externModifier` | §7 |
 | `else_clause` | `if a {} else {}` | `IfExpression.alternative` | `ElseClause` → `Block \| IfExpression` |
 | `extension_declaration_body` | `impl S { fn f() {} }` | `ImplItemBody.body` | the body → `[fn f() {}]` |
 | `trait_interface_declaration_body` | `trait T { fn f(); }` | `TraitItem.body` | the body → `[fn f();]` |
@@ -174,7 +174,7 @@ In most of these 37, the holder is a wrapper that hoists at none of its holders,
 | `Tuple.elements` | p | `tuple_elements` | `TupleElements` → `(Expression \| ListSplat \| ParenthesizedListSplat \| Yield)[]` ⚑ |
 | `TuplePattern.elements` | p | `tuple_pattern_elements` | `TuplePatternElements` → `Pattern[]` ⚑ |
 | `Types.items` | p | `type` | `Type[]` → `(ConstrainedType \| Expression \| GenericType \| SplatType \| UnionType \| …)[]` |
-| `WithClauseParen.items` | p | `with_clause_with_items → with_item` | `WithClauseWithItems` → `Expression[]` ⚑ |
+| `WithClauseParenthesized.items` | p | `with_clause_with_items → with_item` | `WithClauseWithItems` → `Expression[]` ⚑ |
 | `WithClauseBare.items` | p | `with_item` | `WithItem[]` → `Expression[]` |
 | `WithClauseWithItems.items` | p | `with_item` | `WithItem[]` → `Expression[]` |
 | `ArrayExpressionList.elements` | r | `array_expression_list_elements` | `ArrayExpressionListElements` → `(AttributedElement \| Expression)[]` ⚑ |
@@ -184,7 +184,7 @@ In most of these 37, the holder is a wrapper that hoists at none of its holders,
 | `TuplePattern.elements` | r | `tuple_pattern_elements` | `TuplePatternElements` → `(ClosureExpression \| Pattern)[]` ⚑ |
 | `TupleType.types` | r | `types` | `Types` → `Type[]` ⚑ |
 | `UseBounds.bounds` | r | `use_bounds_elements` | `UseBoundsElements` → `(Lifetime \| TypeIdentifier)[]` ⚑ |
-| `VisibilityModifierPub.visibilityModifierPubScope` | r | `visibility_modifier_pub_scope` | `VisibilityModifierPubScope` → `Crate \| SelfModule \| Super \| VisibilityModifierPubScopeInPath` |
+| `VisibilityModifierPublic.visibilityModifierPublicScope` | r | `visibility_modifier_public_scope` | `VisibilityModifierPublicScope` → `Crate \| SelfModule \| Super \| VisibilityModifierPublicScopePath` |
 | `WhereClause.wherePredicates` | r | `where_predicates` | `WherePredicates` → `WherePredicate[]` ⚑ |
 | `TypeQueryCallExpression.arguments` | t | `arguments` | `Arguments` → `(Expression \| SpreadElement)[]` |
 | `AssertsAnnotation.asserts` | t | `asserts` | `Asserts` → `Identifier \| This \| TypePredicate` |
@@ -231,7 +231,7 @@ Each chain reads through every wrapper on it. Most end in a list that sittir min
 | `type_params → type_params_items` | p | `def f[T, U](): …` | 5: functions, methods, classes, type aliases | `TypeParams` → `[T, U]`, `TypeParam[]` |
 | `parameters → parameters_elements` | p | `def f(a, b):` | 3: functions, methods, constructors | `Parameters` → `[a, b]`, `Parameter[]` |
 | `lambda_parameters → parameters_elements` | p | `lambda a, b: a` | 2 | `LambdaParameters` → `[a, b]` |
-| `field_declaration_list → field_declaration_list_elements` | r | `struct S { a: u8 }` | 2: `StructItemBrace.body`, `UnionItem.body` | the list → `[a: u8]` |
+| `field_declaration_list → field_declaration_list_elements` | r | `struct S { a: u8 }` | 2: `StructItemNamed.body`, `UnionItem.body` | the list → `[a: u8]` |
 | `arguments → arguments_elements` | r | `f(a, b)` | `CallExpression.arguments` | `Arguments` → `[a, b]`, `Argument[]` |
 | `enum_variant_list → enum_variant_list_elements` | r | `enum E { A, B }` | `EnumItem.body` | the list → `[A, B]` |
 | `enum_body → enum_body_elements` | t | `enum E { A, B }` | `EnumDeclaration.body` | `EnumBody` → `[A, B]` |
@@ -271,7 +271,7 @@ The receiver form's group doesn't hoist: its slot is optional, and so is the gro
 | `fn f(a: u8) {}` | `ParametersElements`, whose `items()` are `[a: u8]` | `x` replaces the elements inside the parentheses already there |
 | `fn f(&self, a: u8) {}` | `ParametersElementsReceiver`: `receiver()` is `&self`, and `parametersElementsReceiverGroup()` holds `, a: u8` | as above |
 
-**Rust `extern_modifier`** (`ForeignModItemBody.externModifier`, `ForeignModItemSemi.externModifier`, both required). The node is `seq('extern', optional(abi: string_literal))`, and the getter keeps the holder slot's name.
+**Rust `extern_modifier`** (`ForeignModItem.externModifier`, required). The node is `seq('extern', optional(abi: string_literal))`, and the getter keeps the holder slot's name.
 
 | source | `externModifier()` | `$with.externModifier(x)` |
 |---|---|---|

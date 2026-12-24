@@ -21,7 +21,7 @@ describe('a built record held past its count byte, in arena storage', () => {
 		using engine = await createEngine(rust, { nodeStorage: 'arena' });
 		const rs = engine as any;
 		const body = rs.build.block({ statements: [] });
-		const statements = Array.from({ length: 300 }, () => rs.build.expressionStatement.withSemi(body));
+		const statements = Array.from({ length: 300 }, () => rs.build.expressionStatement.terminated(body));
 		const root = rs.build.sourceFile({ statements });
 		expect(String(rs.render(root))).toBe('{};\n'.repeat(300));
 		root[Symbol.dispose]();

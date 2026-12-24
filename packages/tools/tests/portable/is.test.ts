@@ -643,7 +643,7 @@ describe('portable is: typescript', async () => {
 
 	it('reads a type-only specifier as a specifier', () => {
 		const SOURCE = 'import { type A, C, type D as E, H as I } from "a";\nexport { type J, L } from "b";\n';
-		for (const form of ['import_specifier_name', 'import_specifier_as']) {
+		for (const form of ['import_specifier_name', 'import_specifier_renamed']) {
 			const type = find(SOURCE, form);
 			const plain = find(SOURCE, form, undefined, 1);
 			expect(at('declaration.import.specifier')(type), form).toBe(true);
@@ -657,7 +657,7 @@ describe('portable is: typescript', async () => {
 
 	it.skip('reads a type-only specifier by its keyword (pending: `typeOnly` is a flag of the specifiers, and the runtime flag is-guards come with the runtime-bindings stage)', () => {
 		const SOURCE = 'import { type A, C, type D as E, H as I } from "a";\nexport { type J, L } from "b";\n';
-		for (const form of ['import_specifier_name', 'import_specifier_as']) {
+		for (const form of ['import_specifier_name', 'import_specifier_renamed']) {
 			const type = find(SOURCE, form);
 			const plain = find(SOURCE, form, undefined, 1);
 			expect(at('declaration.import.specifier.typeOnly')(type), form).toBe(true);
