@@ -14,6 +14,8 @@ import type { EmitModule, EmitOutput, EmitRequest } from '../emitters/inputs/ind
 
 export const PINNED_READER_MARKER = '\u0000sittir-pinned-reader\u0000';
 
+export const pinnedLine = (message: unknown): string => `${JSON.stringify(message).replace(/[\u2028\u2029]/g, (separator) => `\\u${separator.charCodeAt(0).toString(16)}`)}\n`;
+
 export interface PinnedReaderModes {
 	readonly facts: { readonly input: string; readonly output: BindingFacts };
 	readonly patterns: { readonly input: string; readonly output: BindingPattern[] };
@@ -129,7 +131,7 @@ function askReader<M extends PinnedReaderMode>(mode: M, input: PinnedInput<M>): 
 	return new Promise((resolve, reject) => {
 		running.pending.set(id, { mode, resolve: resolve as (value: unknown) => void, reject });
 		hold(running);
-		running.child.stdin.write(`${JSON.stringify({ id, mode, input } satisfies PinnedReaderRequest<M>)}\n`);
+		running.child.stdin.write(pinnedLine({ id, mode, input } satisfies PinnedReaderRequest<M>));
 	});
 }
 

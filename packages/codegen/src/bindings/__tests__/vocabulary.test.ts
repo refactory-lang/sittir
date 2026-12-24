@@ -209,7 +209,7 @@ describe('readVocabulary', () => {
 	});
 
 	it('refuses a file that does not parse cleanly rather than reading what the parser recovered', async () => {
-		await expect(vocabularyIn("interface Declaration<G> { $path: 'declaration'; abstract?: Flag; accessor?: Flag; }")).rejects.toThrow(/declaration\.ts: .*parse/is);
+		await expect(vocabularyIn("interface Declaration<G> { $path: 'declaration'; abstract?: ; }")).rejects.toThrow(/declaration\.ts: .*parse/is);
 	});
 
 	it('stamps the arity of a slot from its type: a list where it is an array, either where a union holds an array arm, and one value otherwise', async () => {
