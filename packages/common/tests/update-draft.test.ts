@@ -10,7 +10,7 @@ import { promiseLike } from './support/promise-like.ts';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Callback = (draft: any, build: any) => unknown;
 
-const EXPIRED = 'this node was read before $update changed its tree: read it again from its root';
+const EXPIRED = 'this node was read before an edit changed its tree: read it again from its root';
 const BEING_EDITED = '$update: a callback is editing this tree';
 const FILE = '// top\nfn f(a: A, b: B) { g(x); g(x); }\n\n// two\nfn h() {}\n';
 

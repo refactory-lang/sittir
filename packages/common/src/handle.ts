@@ -73,7 +73,7 @@ export function standAlone<T>(made: T): T {
 	return made;
 }
 
-const EXPIRED_VIEW = 'this node was read before $update changed its tree: read it again from its root';
+const EXPIRED_VIEW = 'this node was read before an edit changed its tree: read it again from its root';
 
 type AnyLink = Link | ObjectLink;
 

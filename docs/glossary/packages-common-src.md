@@ -1893,7 +1893,7 @@ Checks the route a view of this arena was reached by, and refuses a view an edit
 
 It reads from the view up to its owner. The view's record is live and of the kind the view gives. Each holder on the way is live under the allocation identity its link keeps, so an address handed out again to another record is refused, and the cell its link names still names the record below it: a child cell's address, or a side's entry at its index. A leaf is checked in its holder's cell by its kind and its text, a parsed one by its span and a built one by its TextRef. A parsed leaf whose coordinate names no site is either the holder's own node, whose cell the holder's side record gives (`#ownSite`), or a record whose kind has no view. The last record is the root its route starts at, or the one its owner holds since an `$update`.
 
-It refuses a view read before an `$update` changed its tree, a view no route reached, a route whose step to a holder was not recorded, and every view of a disposed engine. It reads one cell of each holder, whatever the length of its list, and all entries of a side.
+It refuses a view read before an edit changed its tree, a view no route reached, a route whose step to a holder was not recorded, and every view of a disposed engine. It reads one cell of each holder, whatever the length of its list, and all entries of a side.
 
 ### `packages/common/src/built-arena.ts::Arena::routeTo`
 
@@ -2740,7 +2740,7 @@ The root of the tree a link belongs to: up from the link's own root through ever
 
 ### `packages/common/src/handle.ts::isExpired`
 
-Whether the view a link reached was read before an `$update` changed its tree, or the tree of a holder its root was placed in since.
+Whether the view a link reached was read before an edit changed its tree, or the tree of a holder its root was placed in since.
 
 ### `packages/common/src/handle.ts::refuseExpiredLink`
 

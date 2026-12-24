@@ -9,7 +9,7 @@ type Callback = (draft: any, build: any) => unknown;
 const update = updateDraft as (node: any, callback: Callback) => void;
 const edited = withDraft as (node: any, callback: Callback) => any;
 
-const EXPIRED = 'this node was read before $update changed its tree';
+const EXPIRED = 'this node was read before an edit changed its tree';
 const CHANGED = /given a node that was then updated or placed elsewhere/;
 const renamed = (name: string): Callback => (draft) => void (draft.name = name);
 const flat = (node: unknown): string => String(node).replace(/\s+/g, ' ').trim();
