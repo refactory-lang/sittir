@@ -2254,7 +2254,13 @@ export interface EscapeSequenceText {
 export interface CastExpression {
 	readonly $type: TSKindId.CastExpression;
 	readonly _type: NonEmptyArray<Type>;
-	readonly _value: Expression;
+	readonly _value:
+		| PrimaryExpression
+		| UnaryExpression
+		| UpdateExpression
+		| CastExpression
+		| SwitchExpression
+		| LambdaExpression;
 	readonly __slotNames__?: {
 		readonly _type: 'types';
 		readonly _value: 'value';
@@ -2279,7 +2285,12 @@ export interface CastExpression {
 					'true' | 'false' | 'null' | 'this',
 					TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This
 			  >
-			| Expression;
+			| PrimaryExpression
+			| UnaryExpression
+			| UpdateExpression
+			| CastExpression
+			| SwitchExpression
+			| LambdaExpression;
 	};
 	readonly __refusedWords__?: {
 		readonly types: _W0;
@@ -2297,7 +2308,13 @@ export interface CastExpression {
 		readonly value: SlotHint<NonNullable<T.CastExpression.Config>['value']>;
 	};
 	readonly types: () => NonEmptyArray<Type>;
-	readonly value: () => Expression;
+	readonly value: () =>
+		| PrimaryExpression
+		| UnaryExpression
+		| UpdateExpression
+		| CastExpression
+		| SwitchExpression
+		| LambdaExpression;
 }
 
 export interface AssignmentExpression {
@@ -7675,7 +7692,7 @@ export interface TryStatementFinally {
 
 export interface UpdateExpressionPostfix {
 	readonly $type: TSKindId.UpdateExpressionPostfix;
-	readonly _expression: Expression;
+	readonly _expression: PrimaryExpression;
 	readonly _operator: TSKindId.PlusPlus | TSKindId.DashDash;
 	readonly __slotNames__?: {
 		readonly _expression: 'expression';
@@ -7687,7 +7704,7 @@ export interface UpdateExpressionPostfix {
 					'true' | 'false' | 'null' | 'this',
 					TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This
 			  >
-			| Expression;
+			| PrimaryExpression;
 		readonly operator: KindEnum<'++' | '--', TSKindId.PlusPlus | TSKindId.DashDash>;
 	};
 	readonly __refusedWords__?: {
@@ -7697,7 +7714,7 @@ export interface UpdateExpressionPostfix {
 		readonly expression: SlotHint<NonNullable<T.UpdateExpressionPostfix.Config>['expression']>;
 		readonly operator: SlotHint<NonNullable<T.UpdateExpressionPostfix.Config>['operator']>;
 	};
-	readonly expression: () => Expression;
+	readonly expression: () => PrimaryExpression;
 	readonly operator: () => TSKindId.PlusPlus | TSKindId.DashDash;
 }
 

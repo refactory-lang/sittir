@@ -1,7 +1,7 @@
 {
 	"parser": {
-		"source": "52bd41204868e33212d689beadd322533e1fb52c6dc45b6a7af307f913444a12",
-		"wasm": "61c0f61b92958d1e00e38435b852abc190c51e519c6141f4ac640e4f3633e4dd"
+		"source": "10a7faf263d9a9a47ec4d383858155edf9381b25ce614a1ef63802ebbfa4a1b0",
+		"wasm": "53085fe6d6ecc62b823a0165386973f50a19bd629430153b69e5575e45c316f9"
 	},
 	"inputs": "2c83cb8c0b4d20b6d4dffa15bc208244516b2ea740ffda6bc95a78954399e4d3",
 	"seams": [
@@ -52,6 +52,7 @@
 		{"seam":"block:members.1","next":"proven"},
 		{"seam":"block:members.1/content","next":"proven"},
 		{"seam":"cast_expression:members.3","next":"proven"},
+		{"seam":"cast_expression:members.3/members.1","next":"proven"},
 		{"seam":"constructor_body:members.2","next":"proven"},
 		{"seam":"constructor_body:members.2/content","next":"proven"},
 		{"seam":"dimensions_expr:members.2","next":"proven"},

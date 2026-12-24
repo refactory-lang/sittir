@@ -944,8 +944,33 @@
               "type": "FIELD",
               "name": "value",
               "content": {
-                "type": "SYMBOL",
-                "name": "expression"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "primary_expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "unary_expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "update_expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "cast_expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "switch_expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "lambda_expression"
+                  }
+                ]
               }
             }
           ],
@@ -10572,7 +10597,7 @@
                 "name": "expression",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "expression"
+                  "name": "primary_expression"
                 },
                 "annotations": {
                   "fieldSource": "enriched"
@@ -10607,7 +10632,7 @@
                 "name": "expression",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "expression"
+                  "name": "primary_expression"
                 },
                 "annotations": {
                   "fieldSource": "enriched"

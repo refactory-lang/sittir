@@ -735,7 +735,12 @@ export const structure: StructureTable = Object.freeze({
 		nonEmpty: [['_type', 'cast_expression.types']],
 		nodeOnly: [
 			['_type', 'CastExpression.types', 'a built Type', [288]],
-			['_value', 'CastExpression.value', 'a built Expression', [172]]
+			[
+				'_value',
+				'CastExpression.value',
+				'a built PrimaryExpression / UnaryExpression / UpdateExpression / CastExpression / SwitchExpression / LambdaExpression',
+				[173, 177, 180, 181, 182, 199]
+			]
 		],
 		config: ['types', 'value'],
 		lists: [['types', false, 'key']]
@@ -2695,7 +2700,7 @@ export const structure: StructureTable = Object.freeze({
 			['_expression', 'UpdateExpressionPostfix.expression'],
 			['_operator', 'UpdateExpressionPostfix.operator']
 		],
-		nodeOnly: [['_expression', 'UpdateExpressionPostfix.expression', 'a built Expression', [172]]],
+		nodeOnly: [['_expression', 'UpdateExpressionPostfix.expression', 'a built PrimaryExpression', [182]]],
 		kindIds: [['_operator', 'UpdateExpressionPostfix.operator', [149, 150]]],
 		config: ['expression', 'operator']
 	},
