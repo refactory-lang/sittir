@@ -2126,6 +2126,16 @@ Maps each key of `Ids` to its node type, bound by `Bound` and parsed as `Parsed`
 
 The string input accepted for path `P`: the string members of its input type, or `never` when the grammar has no input entry for `P`.
 
+### `packages/types/src/vocabulary/map.ts::OverrideAt`
+
+What a grammar's map states for a member of a path, in a one-element tuple, or the empty tuple where it states nothing. The tuple keeps a stated `never` apart from nothing stated.
+
+### `packages/types/src/vocabulary/map.ts::Slot`
+
+The type of a path's slot in a grammar: what the grammar's map states for it, or else what the vocabulary declares, with each path's modifiers and nodes added.
+
+The vocabulary's side stands in the conditional's branch, so the compiler expands it only where someone reads the slot. A slot's declared type can hold more than a hundred paths, and every program that imports a language checks every slot's declaration. Passed to a helper type as an argument, that side is expanded at each declaration, and the vocabulary takes seven times the types and memory to check. `packages/tools/tests/vocabulary/type-count.test.ts` holds the count.
+
 ### `packages/types/src/vocabulary/map.ts::Valued`
 
 For a type `D` shaped `{ $path; $value: string }`, the text input of that path. Any other `D` gives `never`.

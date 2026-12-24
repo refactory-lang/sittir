@@ -136,7 +136,8 @@ export async function diagnosePackageGrammar(
 ): Promise<GrammarDiagnosis> {
 	const judgesText = judgesWitnessText(cfg.evaluated);
 	using upstreamParser = judgesText ? treeParser(await upstreamLanguageOf(pkg)) : undefined;
-	using authoredParser = judgesText && cfg.generatedIdTables.parser ? treeParser(cfg.generatedIdTables.parser.language) : undefined;
+	const authored = judgesText ? (cfg.generatedIdTables.parser ?? (await loadPackageIdTables(pkg)).parser) : undefined;
+	using authoredParser = authored ? treeParser(authored.language) : undefined;
 	return diagnoseGrammar({ ...cfg, upstreamParser, authoredParser });
 }
 
