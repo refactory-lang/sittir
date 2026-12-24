@@ -20,10 +20,12 @@ export type MisreadWitness = OtherKindWitness & ({ readonly read: string; readon
 
 export interface InvalidSyntaxWitness extends OtherKindWitness {
 	readonly production: string;
+	readonly counterpart?: string;
 }
 
 export interface RuledNarrowingWitness extends OtherKindWitness {
 	readonly ruling: string;
+	readonly counterpart?: string;
 }
 
 export type Witnesses<W> = readonly [W, ...W[]];

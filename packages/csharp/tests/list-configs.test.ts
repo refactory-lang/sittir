@@ -10,10 +10,10 @@ describe.each(engines)('a config of a list that holds its own kind ($nodeStorage
 	const { build } = engine;
 
 	it('is the list when given alone, and an item beside others', () => {
-		expect(String(build.tuplePattern({ elements: ['a', 'b'] }))).toBe('( a , b )');
-		expect(String(build.tuplePattern('x', { elements: ['a', 'b'] }))).toBe('( x , ( a , b ) )');
-		expect(String(build.parenthesizedVariableDesignation({ variableDesignations: ['a', 'b'] }))).toBe('( a , b )');
-		expect(String(build.parenthesizedVariableDesignation('x', { variableDesignations: ['a', 'b'] }))).toBe('( x , ( a , b ) )');
+		expect(String(build.tuplePattern({ elements: ['a', 'b'] }))).toBe('(a, b)');
+		expect(String(build.tuplePattern('x', { elements: ['a', 'b'] }))).toBe('(x, (a, b))');
+		expect(String(build.parenthesizedVariableDesignation({ variableDesignations: ['a', 'b'] }))).toBe('(a, b)');
+		expect(String(build.parenthesizedVariableDesignation('x', { variableDesignations: ['a', 'b'] }))).toBe('(x, (a, b))');
 	});
 });
 

@@ -1660,18 +1660,18 @@ records and every record the gate saw when it does not pass. The config names th
 caller resolves it once. The node map is then finished (`completeNodeMap`), which ends with the surface pass (`compiler/model/surface.ts::deriveSurface`).
 It does not check that a package's grammar bindings are fresh: generation compiles through `generate.ts::compileForGeneration`, which does.
 The config's `evaluation` options pass through to `evaluatePackage` unchanged.
-When the grammar declares a `'rejects-valid-syntax'` cause (`diagnostics/rule-causes.ts::declaresRejectedSyntax`), it loads upstream's parser from the committed `.sittir/upstream.wasm` (`generated-metadata.ts::upstreamLanguageOf`, refused as `stale-parser` when the file is absent or its bytes are not the ones its record names) for the gate, and disposes of it when the compile returns. It does not rebuild that file or check it against its key: the regen does both before it compiles (`transpile/compile-parser.ts::ensureUpstreamWasm`).
+When a witness is judged by parsing (`diagnostics/rule-causes.ts::judgesWitnessText`), it loads our built parser and upstream's parser from the committed `.sittir/upstream.wasm` (`generated-metadata.ts::upstreamLanguageOf`, refused as `stale-parser` when the file is absent or its bytes are not the ones its record names) for the gate, and disposes of it when the compile returns. It does not rebuild that file or check it against its key: the regen does both before it compiles (`transpile/compile-parser.ts::ensureUpstreamWasm`).
 The compile resolves its own id tables from what it evaluated (`evaluationIdTables`); a config's `generatedIdTables` overrides that only for a package that borrows another's parser, as the bootstrap's probe package does.
 With `unbound` it evaluates the package without its grammar bindings: the
 base grammar's compilation, whose model the grammar bindings are derived against. With `base` it evaluates the upstream grammar alone, as it does for a package with no `grammar.sittir.ts`.
 
-### `packages/codegen/src/compiler/compile.ts::upstreamParserFor`
+### `packages/codegen/src/compiler/compile.ts::diagnosePackageGrammar`
 
-Upstream's own parser for a grammar that declares a `rejects-valid-syntax` or `misreads-valid-syntax` cause, whose witnesses are checked against it, and undefined for any other, so a grammar with no such cause never loads it. The caller owns the parser and disposes it. `compileGrammar`, the tools' grammar diagnostics and their tests all take it from here, so each judges the witnesses the same way.
+`diagnoseGrammar` over a grammar package, with the parsers a text-judged witness needs (`diagnostics/rule-causes.ts::judgesWitnessText`): upstream's from the package and the built one from the id tables, both disposed when it returns. The compile and the `grammar-diagnostics` command both go through it, so both judge a witness.
 
 ### `packages/codegen/src/compiler/compile.ts::diagnoseGrammar`
 
-The one gate over a grammar's final diagnostics, shared by `compileGrammar` and the `grammar-diagnostics` tool so
+The one gate over a grammar's final diagnostics, shared by `compileGrammar` and the `grammar-diagnostics` tool (both through `diagnosePackageGrammar`) so
 the tool reports exactly what generation rejects. It gates
 twice, each time with the floors its records are named against. Before link it checks the evaluate-time records
 (`evaluateRecords`, the conflict records `diagnostics/conflicts.ts::conflictRecords` and
@@ -1933,7 +1933,7 @@ The first difference between any two of a fold's kinds' shapes (`mergeDifference
 
 ### `packages/codegen/src/compiler/link.ts::withoutReferences`
 
-The grammar with every reference to the named externals gone from its rules, applied to the `sentinel` externals before link reads any rule. A rule, sequence or choice a removal empties goes with it; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
+The grammar with everything that needs a named external gone from its rules (`dsl/primitives/role.ts::needsSentinel`), and every other reference to one, applied to the `sentinel` externals before link reads any rule. A sequence that needs one goes whole, so none of its other tokens reaches the model. A rule, sequence or choice a removal empties goes with it, and a choice that loses a repetition or optional, which could match nothing, becomes optional; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
 
 ### `packages/codegen/src/compiler/link.ts::buildExternalRolesMap`
 

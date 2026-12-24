@@ -12,6 +12,7 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 import type { ChoiceRule, GrammarRule, SeqRule, SymbolRule } from '@sittir/model/grammar-json';
+import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import type { PrecedenceEntry } from '../codegen/src/dsl/rule-patterns.ts';
 import {
 	arm,
@@ -521,23 +522,18 @@ export default grammar(enrich(base), wire({
 		optional_type: { '"?"/before': preference('tight') },
 
 		_: {
-			'"("/before': preference('tight'),
+			...sharedPunctuation,
+			'decorator:/separator': preference('tight'),
+			'decorator:/(_)/after': preference('newline'),
+			'decorator:/end': preference('newline'),
 			'"`"/before': preference('tight'),
-			'"("/after': preference('tight'),
-			'")"/before': preference('tight'),
 			'"["/before': preference('tight'),
-			'"["/after': preference('tight'),
-			'"]"/before': preference('tight'),
 			'"{"/after': preference('tight'),
 			'"}"/before': preference('tight'),
 			'"${"/after': preference('tight'),
 			'"<"/before': preference('tight'),
 			'"<"/after': preference('tight'),
 			'">"/before': preference('tight'),
-			'"."/before': preference('tight'),
-			'"."/after': preference('tight'),
-			'","/before': preference('tight'),
-			'";"/before': preference('tight'),
 			'"++"/before': preference('tight'),
 			'"++"/after': preference('tight'),
 			'"--"/before': preference('tight'),
@@ -552,8 +548,7 @@ export default grammar(enrich(base), wire({
 			'"=>"/before': preference('space'),
 			'"=>"/after': preference('space'),
 			'operator:/before': preference('space'),
-			'operator:/after': preference('space'),
-			'_/separator/","/before': preference('tight')
+			'operator:/after': preference('space')
 		},
 
 		literal_type_negative_number: { 'operator:/after': preference('tight') },

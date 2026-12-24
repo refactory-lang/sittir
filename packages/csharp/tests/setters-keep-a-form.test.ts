@@ -36,6 +36,6 @@ describe.each(engines)('a C# setter given what its slot already holds ($nodeStor
 	it('puts the managed keyword in the place of a list, and makes a list of the keywords a list holds', () => {
 		const convention = cs.parse('unsafe class A { delegate* unmanaged[Cdecl]<int, void> p; }\n').$query().$descendants.ofType(cs.kinds.CallingConvention).at(0)!;
 		expect(String(convention.$with.callingConventionArm(cs.kinds.ManagedKeyword))).toBe('managed');
-		expect(String(convention.$with.callingConventionArm(cs.kinds.StdcallKeyword))).toBe('unmanaged [ Stdcall ]');
+		expect(String(convention.$with.callingConventionArm(cs.kinds.StdcallKeyword))).toBe('unmanaged [Stdcall]');
 	});
 });

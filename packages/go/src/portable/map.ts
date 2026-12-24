@@ -5,7 +5,7 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type PointerType$268 = {
+export type PointerType$269 = {
 	readonly $type: TSKindId.PointerType;
 	readonly type: () => T.Identifier | T.QualifiedType | T.GenericType;
 };

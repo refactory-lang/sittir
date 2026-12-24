@@ -4731,6 +4731,8 @@ evaluated `groups:` body patterns (`wire/wire.ts::evaluatedConfig`), and `extras
 config's `extras:` callback, which decides the extras the final grammar
 lexes (`authoredExtrasOf`). Enrich evaluates it once, and its result carries the list.
 
+`sentinels` names the externals the scanner never emits. The layer's fixpoint check passes them, since it runs before the layer record that holds the roles is attached; otherwise enrich reads them from its input's record.
+
 `fieldSites` maps each kind to the sites its authored patches mark with `field()` (`authoredFieldSites`): index path and field name. The token-form hoist leaves a choice at one of those paths unsplit, and an element choice under a fielded repeat takes the site's name as its slot (`elementChoiceSlots`).
 
 `displayFamilies` are the display families the layers declared (`rule-transforms.ts::DisplayFamilies`), which the
@@ -9361,3 +9363,7 @@ A rule writer: returns the rule without a label naming `kind` as its own variant
 ### `packages/codegen/src/dsl/annotations.ts::withEmptyChoicesWithin`
 
 A rule with empty-choice records added at given nodes within it: `records` maps a node of the rule (by identity) to the records it gains (`withEmptyChoices`). Only the path from the root to each such node is copied; every other node is shared with the input. It is the counterpart of `clearedEmptyChoicesWithin`, and `wire/wire.ts::wireRegisterMintedRule` uses it to place a second mint's records on the nodes of the kept rule that match theirs.
+
+### `packages/codegen/src/dsl/shared-punctuation.ts::sharedPunctuation`
+
+The punctuation spacing that C#, Java and Go share: a `_` list each of their grammars spreads into its `options` block, with its own rows beside it. It holds only tokens all three grammars have and their formatters space the same way, and states only where there is no space, since a space is the default. A token two of them share stays in those two, so no grammar declares an address it has not got.
