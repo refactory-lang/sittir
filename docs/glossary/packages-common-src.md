@@ -1511,7 +1511,7 @@ Returns the UTF-8 byte span a leaf requested. It first uses an available string,
 
 ### `packages/common/src/built-arena.ts::detached`
 
-A slice's own copy. A JavaScript engine keeps a long enough slice as a reference into its parent string, so a kept slice would hold the whole source; a shorter one it copies itself. V8 (Node) references its parent from 13 characters and JavaScriptCore (Bun) from 2, unless both are ASCII, so the threshold is the host's. The copy is cut from a new string that starts with a space. V8 writes that string out when it is cut. JavaScriptCore keeps the concatenation unwritten, and a slice of it still refers to the source, until something reads its characters: the search for the space does, and because its answer is where the cut starts, an optimizing compiler can't drop it.
+A slice's own copy. A JavaScript engine keeps a long enough slice as a reference into its parent string, so a kept slice would hold the whole source; a shorter one it copies itself. V8 (Node) references its parent from 13 characters and JavaScriptCore (Bun) from 2, unless both are ASCII, so the threshold is the host's. The copy is cut from a new string that starts with a space. V8 writes that string out when it is cut. JavaScriptCore keeps the concatenation unwritten, and a slice of it still refers to the source, until something reads one of its characters. So the first one is read, and because the answer is where the cut starts, an optimizing compiler can't drop the read. A search for the space does not do: in a longer string JavaScriptCore searches the parts without writing them out.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::onFreed`
 

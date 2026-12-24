@@ -120,6 +120,7 @@ export interface ParsedRecords {
 
 const STRINGS_WRITTEN_WORD = 1;
 const SHORTEST_SLICED_STRING = process.versions.bun === undefined ? 13 : 2;
+const SPACE = 0x20;
 const EXACT_SPAN_READS = 3;
 const READ_AHEAD_BYTES = 4096;
 const DEFERRED_PRUNE = 256;
@@ -154,7 +155,7 @@ function byteWord(bytes: Uint8Array, at: number): number {
 function detached(slice: string): string {
 	if (slice.length < SHORTEST_SLICED_STRING) return slice;
 	const joined = ' ' + slice;
-	return joined.slice(joined.indexOf(' ') + 1);
+	return joined.slice(joined.charCodeAt(0) === SPACE ? 1 : 0);
 }
 
 function units(size: number, least: number): void {
