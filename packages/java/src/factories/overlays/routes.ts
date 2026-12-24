@@ -45,13 +45,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly arm4: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm4'];
 		readonly arm5: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm5'];
 	};
-	readonly castExpression$arm: Seat<
-		ArgsOf<Builders['buildCastExpressionArm']>,
-		ReturnType<Builders['castExpression$seated']>
-	>;
-	readonly castExpression: Builders['castExpression$seated'] & {
-		readonly arm: Overlay.Routes<Builders>['castExpression$arm'];
-	};
 	readonly arrayCreationExpression$arm1: <
 		const V extends OmitEach<ArgsOf<Builders['buildArrayCreationExpression']>[0], 'content'> & {
 			content: ArgsOf<Builders['buildArrayCreationExpressionArm1']>;
@@ -1004,7 +997,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$cast: Seat<
-		ArgsOf<Overlay.Routes<Builders>['castExpression']>,
+		ArgsOf<Builders['buildCastExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$switch: Seat<
@@ -1063,10 +1056,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildTemplateExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
-	readonly assertStatement$cast$arm: Seat<
-		ArgsOf<Overlay.Routes<Builders>['castExpression$arm']>,
-		ReturnType<typeof F.buildAssertStatement>
-	>;
 	readonly assertStatement: Builders['buildAssertStatement'] & {
 		readonly arm: Overlay.Routes<Builders>['assertStatement$arm'];
 		readonly assignment: Overlay.Routes<Builders>['assertStatement$assignment'];
@@ -1093,9 +1082,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly template: Overlay.Routes<Builders>['assertStatement$primary$template'];
 		};
 		readonly unary: Overlay.Routes<Builders>['assertStatement$unary'];
-		readonly cast: Overlay.Routes<Builders>['assertStatement$cast'] & {
-			readonly arm: Overlay.Routes<Builders>['assertStatement$cast$arm'];
-		};
+		readonly cast: Overlay.Routes<Builders>['assertStatement$cast'];
 		readonly switch: Overlay.Routes<Builders>['assertStatement$switch'];
 	};
 	readonly statement: Builders['buildExpressionStatement'] & {
@@ -1130,7 +1117,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly update: Overlay.Routes<Builders>['updateExpression'];
 		readonly primary: Overlay.Routes<Builders>['primaryExpression'];
 		readonly unary: Builders['buildUnaryExpression'];
-		readonly cast: Overlay.Routes<Builders>['castExpression'];
+		readonly cast: Builders['buildCastExpression'];
 		readonly switch: Builders['buildSwitchExpression'];
 	};
 }
@@ -1178,16 +1165,6 @@ export const multilineStringLiteralArm1$arm5 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const castExpression$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const castExpression$arm =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)({ castExpressionArm: _c(child)(...args) });
 
 export const arrayCreationExpression$arm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -1892,11 +1869,6 @@ export const assertStatement$primary$arrayCreation =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const assertStatement$primary$template =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const assertStatement$cast$arm =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));

@@ -1406,8 +1406,8 @@ so no kind-to-text table is needed here.
  * `typeof _fromMap`: the inferred object type of the const coercers would name
  * `T.X.Loose`, which TypeScript cannot serialize (TS7056).
  *
- * Declared BEFORE the resolver helpers so `_resolveByKind<K>` can reference
- * `_FromMap[K]` / `_fromMap[kind]` in its signature — the per-kind function
+ * Declared BEFORE the resolver helpers so `_resolveByKind` can reference
+ * `keyof _FromMap` and `_fromMap[kind]` — the per-kind function
  * declarations it points at are hoisted at both the TS type level and the
  * runtime level, so forward references across the per-node blocks below
  * resolve cleanly.
@@ -1903,16 +1903,15 @@ A stored leaf's row carries `word: F.<builder>` when the kind is a word kind (`w
 
 ```text
 /**
- * Emits the `_resolveByKind` generic helper into generated from.ts.
+ * Emits the `_resolveByKind` helper into generated from.ts.
  *
  * @remarks
- * Generic over the kind literal so the return type is the precise
- * `ReturnType<_FromMap[K]>` — each per-kind factory's output flows through,
- * not a widened `AnyUntypedNode` union. Callers pass a narrow kind (string-
- * literal from the field's content types or narrowed via an `in`-check
- * against `_fromMap`) to get the specific return shape back. The internal
- * sideways cast routes around per-slot parameter variance without going
- * through `unknown` / `any`.
+ * It returns a node or a kind id, not the kind's own coercer result. Its
+ * callers know the kind only at run time, so a result by kind would be the
+ * union over every kind, and TypeScript would work out each coercer's loose
+ * parameter types to get it, all in one expression: past its limit in a
+ * grammar as large as csharp's (TS2589). A caller that needs a slot's type
+ * casts to it.
  *
  * @param lines - Output lines array to push into.
  */
@@ -6805,7 +6804,7 @@ A slot of one kind takes an array for that kind if the kind holds a list. Any ot
 
 ### `packages/codegen/src/emitters/shared.ts::standsEmpty`
 
-Whether a node of the kind can stand with nothing in it: the kind has an empty form (`emptyForms`), or each slot it needs holds one kind that can, as typescript's `finally` needs a block. A kind can lack an empty form and still be buildable from nothing: rust's `where` and `extern` keep only their word then, which is not an empty list to a reader. `within` holds the kinds being asked about, so a kind that holds its own kind ends the walk.
+Whether a node of the kind can stand with nothing in it: the kind has an empty form (`emptyForms`), or each slot it needs holds one kind that can, as typescript's `finally` needs a block. A kind can lack an empty form and still be buildable from nothing: rust's `where` and `extern` keep only their word then, which is not an empty list to a reader. With a `holder`, the kind is asked about as that slot holds it (`heldSlotOf`): java's `type_arguments` can be empty after `new B`, and not before a method's name. `within` holds the kinds being asked about, so a kind that holds its own kind ends the walk.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyTemplateEmission`
 
@@ -11053,6 +11052,8 @@ of every ref the emitters wrote into it).
 
 Orders the overlay's chunks so each const is declared before any chunk that reads it. Each chunk is keyed by the node kind it provides, and a chunk waits until every kind in its `uses` that another chunk provides has been placed. Among ready chunks the original order wins, so chunks with no such dependency keep the order the overlay built them in. A sub-factory set that routes an arm through a flattened parent's const is placed after that const, and a flattened parent after the nested parents it names.
 
+When no pending chunk is ready, the ones left read each other in a cycle. No order of const declarations serves that, and a generated module in any order would throw on import, so the emitter raises `overlay-dependency-cycle` with the kinds still waiting. A cycle comes from the grammar: usually a hidden rule split into its arms inside a supertype, which makes that supertype a flattened parent of a kind that is itself wired through it. Keeping the arms behind one hidden rule removes it.
+
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::renderArm`
 
 Renders an arm entry and its nested children as one object literal and its type, the arm's pair through `bundleExpr` under its dotted route path: `name: bundle(…)` for a leaf arm, `name: { ...bundle(…), child: … }` when it has children. A namespace arm (no pair) contributes only its children. Each rendered pair records its path's arity in `PolymorphWires.routes`, which a later arm referencing the route reads through `routeArity`.
@@ -12549,7 +12550,7 @@ One slot of `listSlotHints`. `empty` is what the slot's setter makes of an empty
 - `cleared`: the slot is left out, as with no argument.
 - `emptied`: a wrapper stays, without the list. The setter also takes no argument there.
 - `kept`: the array builds the list, or the wrapper around it, with nothing in it.
-- `refused`: the slot needs the list, and the list needs an item.
+- `refused`: the types take no empty array. The slot needs the list and the list needs an item, or the slot holds a copy of the list that needs one where the list itself does not (`wrapper-chain.ts::needsMoreWhenHeld`), as a java method call holds its type arguments. The builder's types refuse it there too, and untyped code gets an optional slot left out.
 
 ### `packages/codegen/src/emitters/factories.ts::emptyListText`
 

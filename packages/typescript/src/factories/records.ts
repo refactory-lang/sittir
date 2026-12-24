@@ -9841,10 +9841,12 @@ function withComputedPropertyName(node: object, setter: string, args: readonly u
 	throw new Error(`computed_property_name has no $with.${setter}`);
 }
 
-export function buildNonNullExpression<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.NonNullExpression, 'expression'>>
-): T.NonNullExpression.Bound;
-export function buildNonNullExpression(value: Admit<T.Expression>): T.NonNullExpression.Bound {
+export function buildNonNullExpression<
+	V extends Admit<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.NonNullExpression, 'expression'>>): T.NonNullExpression.Bound;
+export function buildNonNullExpression(
+	value: Admit<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>
+): T.NonNullExpression.Bound {
 	const _expression = kindIdStorage<NonNullable<T.NonNullExpression['_expression']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'non_null_expression', { expression: _expression });
@@ -9858,7 +9860,10 @@ export function buildNonNullExpression(value: Admit<T.Expression>): T.NonNullExp
 	});
 }
 
-function buildNonNullExpression$patch(source: object, value: Admit<T.Expression>): T.NonNullExpression.Bound {
+function buildNonNullExpression$patch(
+	source: object,
+	value: Admit<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>
+): T.NonNullExpression.Bound {
 	const _expression = kindIdStorage<NonNullable<T.NonNullExpression['_expression']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'non_null_expression', { expression: _expression });
@@ -9875,8 +9880,10 @@ function withNonNullExpression(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expression':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildNonNullExpression$patch(node, value))
+			return applySetter(
+				args,
+				(value: Admit<NonNullable<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>>) =>
+					rebuilt(node, handle, () => buildNonNullExpression$patch(node, value))
 			);
 	}
 	throw new Error(`non_null_expression has no $with.${setter}`);

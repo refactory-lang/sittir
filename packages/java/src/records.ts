@@ -28,7 +28,7 @@ export const records = {
 	StringInterpolationNode: { words: 3, expression: { word: 2 } },
 	MultilineStringLiteralArm1Node: { words: 3, content: { word: 2 } },
 	EscapeSequenceTextNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
-	CastExpressionNode: { words: 5, type_: { word: 2, run: true }, value: { word: 3 }, cast_expression_arm: { word: 4 } },
+	CastExpressionNode: { words: 4, type_: { word: 2, run: true }, value: { word: 3 } },
 	AssignmentExpressionNode: { words: 5, left: { word: 2 }, operator: { word: 3 }, right: { word: 4 } },
 	BinaryExpressionNode: { words: 5, left: { word: 2 }, operator: { word: 3 }, right: { word: 4 } },
 	InstanceofExpressionNode: { words: 4, left: { word: 2 }, right: { word: 3 } },
@@ -313,7 +313,6 @@ export const records = {
 	ExplicitConstructorInvocationArm1Node: { words: 4, type_arguments: { word: 2 }, constructor: { word: 3 } },
 	ExplicitConstructorInvocationArm2Node: { words: 4, object: { word: 2 }, type_arguments: { word: 3 } },
 	VariableInitializersNode: { words: 3, item: { word: 2, run: true } },
-	CastExpressionArmNode: { words: 4, type_: { word: 2 }, value: { word: 3 } },
 	ObjectCreationExpressionArmNode: {
 		words: 8,
 		primary_expression: { word: 2 },

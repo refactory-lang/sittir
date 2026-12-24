@@ -385,16 +385,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const catchClause: Overlay.Routes<Builders>['catchClause'] = $at('catchClause$seated');
-	const classHeritage$extendsClause: Overlay.Routes<Builders>['classHeritage$extendsClause'] =
-		K.classHeritage$extendsClause(F.buildClassHeritage, $at('buildClassHeritageExtendsClause'));
-	const classHeritage$implementsClause: Overlay.Routes<Builders>['classHeritage$implementsClause'] =
-		K.classHeritage$implementsClause(F.buildClassHeritage, $at('buildImplementsClause'));
-	const classHeritage: Overlay.Routes<Builders>['classHeritage'] = Object.freeze(
-		Object.assign(delegate($at('buildClassHeritage')), {
-			extendsClause: classHeritage$extendsClause,
-			implementsClause: classHeritage$implementsClause
-		} as const)
-	);
 	const arrowFunction$parameter: Overlay.Routes<Builders>['arrowFunction$parameter'] = K.arrowFunction$parameter(
 		$at('buildArrowFunction'),
 		$at('buildArrowFunctionParameter')
@@ -405,6 +395,16 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		Object.assign(delegate($at('buildArrowFunction')), {
 			parameter: arrowFunction$parameter,
 			callSignature: arrowFunction$callSignature
+		} as const)
+	);
+	const classHeritage$extendsClause: Overlay.Routes<Builders>['classHeritage$extendsClause'] =
+		K.classHeritage$extendsClause(F.buildClassHeritage, $at('buildClassHeritageExtendsClause'));
+	const classHeritage$implementsClause: Overlay.Routes<Builders>['classHeritage$implementsClause'] =
+		K.classHeritage$implementsClause(F.buildClassHeritage, $at('buildImplementsClause'));
+	const classHeritage: Overlay.Routes<Builders>['classHeritage'] = Object.freeze(
+		Object.assign(delegate($at('buildClassHeritage')), {
+			extendsClause: classHeritage$extendsClause,
+			implementsClause: classHeritage$implementsClause
 		} as const)
 	);
 	const memberExpression$dot: Overlay.Routes<Builders>['memberExpression$dot'] = K.memberExpression$dot(
@@ -768,12 +768,18 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.yieldExpressionDelegate$new(F.buildYieldExpressionDelegate, $at('buildNewExpression'));
 	const yieldExpressionDelegate$yield: Overlay.Routes<Builders>['yieldExpressionDelegate$yield'] =
 		K.yieldExpressionDelegate$yield(F.buildYieldExpressionDelegate, $at('buildYieldExpression'));
+	const yieldExpressionDelegate$arrowFunction: Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction'] =
+		K.yieldExpressionDelegate$arrowFunction(F.buildYieldExpressionDelegate, $at('buildArrowFunction'));
 	const yieldExpressionDelegate$binary$in: Overlay.Routes<Builders>['yieldExpressionDelegate$binary$in'] =
 		K.yieldExpressionDelegate$binary$in(F.buildYieldExpressionDelegate, binaryExpression.in);
 	const yieldExpressionDelegate$update$postfix: Overlay.Routes<Builders>['yieldExpressionDelegate$update$postfix'] =
 		K.yieldExpressionDelegate$update$postfix(F.buildYieldExpressionDelegate, updateExpression.postfix);
 	const yieldExpressionDelegate$update$prefix: Overlay.Routes<Builders>['yieldExpressionDelegate$update$prefix'] =
 		K.yieldExpressionDelegate$update$prefix(F.buildYieldExpressionDelegate, updateExpression.prefix);
+	const yieldExpressionDelegate$arrowFunction$parameter: Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction$parameter'] =
+		K.yieldExpressionDelegate$arrowFunction$parameter(F.buildYieldExpressionDelegate, arrowFunction.parameter);
+	const yieldExpressionDelegate$arrowFunction$callSignature: Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction$callSignature'] =
+		K.yieldExpressionDelegate$arrowFunction$callSignature(F.buildYieldExpressionDelegate, arrowFunction.callSignature);
 	const yieldExpressionDelegate: Overlay.Routes<Builders>['yieldExpressionDelegate'] = Object.freeze({
 		as: yieldExpressionDelegate$as,
 		satisfies: yieldExpressionDelegate$satisfies,
@@ -794,7 +800,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			} as const)
 		),
 		new: yieldExpressionDelegate$new,
-		yield: yieldExpressionDelegate$yield
+		yield: yieldExpressionDelegate$yield,
+		arrowFunction: Object.freeze(
+			Object.assign(yieldExpressionDelegate$arrowFunction, {
+				parameter: yieldExpressionDelegate$arrowFunction$parameter,
+				callSignature: yieldExpressionDelegate$arrowFunction$callSignature
+			} as const)
+		)
 	} as const);
 	const yieldExpression$delegate: Overlay.Routes<Builders>['yieldExpression$delegate'] = K.yieldExpression$delegate(
 		F.buildYieldExpression,
@@ -826,12 +838,24 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.yieldExpression$delegate$new(F.buildYieldExpression, yieldExpressionDelegate.new);
 	const yieldExpression$delegate$yield: Overlay.Routes<Builders>['yieldExpression$delegate$yield'] =
 		K.yieldExpression$delegate$yield(F.buildYieldExpression, yieldExpressionDelegate.yield);
+	const yieldExpression$delegate$arrowFunction: Overlay.Routes<Builders>['yieldExpression$delegate$arrowFunction'] =
+		K.yieldExpression$delegate$arrowFunction(F.buildYieldExpression, yieldExpressionDelegate.arrowFunction);
 	const yieldExpression$delegate$binary$in: Overlay.Routes<Builders>['yieldExpression$delegate$binary$in'] =
 		K.yieldExpression$delegate$binary$in(F.buildYieldExpression, yieldExpressionDelegate.binary.in);
 	const yieldExpression$delegate$update$postfix: Overlay.Routes<Builders>['yieldExpression$delegate$update$postfix'] =
 		K.yieldExpression$delegate$update$postfix(F.buildYieldExpression, yieldExpressionDelegate.update.postfix);
 	const yieldExpression$delegate$update$prefix: Overlay.Routes<Builders>['yieldExpression$delegate$update$prefix'] =
 		K.yieldExpression$delegate$update$prefix(F.buildYieldExpression, yieldExpressionDelegate.update.prefix);
+	const yieldExpression$delegate$arrowFunction$parameter: Overlay.Routes<Builders>['yieldExpression$delegate$arrowFunction$parameter'] =
+		K.yieldExpression$delegate$arrowFunction$parameter(
+			F.buildYieldExpression,
+			yieldExpressionDelegate.arrowFunction.parameter
+		);
+	const yieldExpression$delegate$arrowFunction$callSignature: Overlay.Routes<Builders>['yieldExpression$delegate$arrowFunction$callSignature'] =
+		K.yieldExpression$delegate$arrowFunction$callSignature(
+			F.buildYieldExpression,
+			yieldExpressionDelegate.arrowFunction.callSignature
+		);
 	const yieldExpression: Overlay.Routes<Builders>['yieldExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildYieldExpression')), {
 			delegate: Object.freeze(
@@ -855,7 +879,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 						} as const)
 					),
 					new: yieldExpression$delegate$new,
-					yield: yieldExpression$delegate$yield
+					yield: yieldExpression$delegate$yield,
+					arrowFunction: Object.freeze(
+						Object.assign(yieldExpression$delegate$arrowFunction, {
+							parameter: yieldExpression$delegate$arrowFunction$parameter,
+							callSignature: yieldExpression$delegate$arrowFunction$callSignature
+						} as const)
+					)
 				} as const)
 			)
 		} as const)
@@ -1690,7 +1720,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			ternary: $at('buildTernaryExpression'),
 			update: updateExpression,
 			new: $at('buildNewExpression'),
-			yield: yieldExpression
+			yield: yieldExpression,
+			arrowFunction: arrowFunction
 		} as const),
 		primaryExpression: Object.freeze({
 			subscript: $at('buildSubscriptExpression'),
@@ -1710,7 +1741,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			object: $at('buildObject'),
 			array: $at('buildArray'),
 			function: $at('buildFunctionExpression'),
-			arrowFunction: arrowFunction,
 			generatorFunction: $at('buildGeneratorFunction'),
 			class: $at('buildClass'),
 			metaProperty: metaProperty,

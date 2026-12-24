@@ -7773,10 +7773,12 @@ export function objectComputedPropertyName$with$expression(this: WithMembers, ..
 	return callSetter(this, 'expression', args);
 }
 
-export function buildNonNullExpression<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.NonNullExpression, 'expression'>>
-): T.NonNullExpression.Bound;
-export function buildNonNullExpression(value: Admit<T.Expression>): T.NonNullExpression.Bound {
+export function buildNonNullExpression<
+	V extends Admit<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.NonNullExpression, 'expression'>>): T.NonNullExpression.Bound;
+export function buildNonNullExpression(
+	value: Admit<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>
+): T.NonNullExpression.Bound {
 	const _expression = kindIdStorage<NonNullable<T.NonNullExpression['_expression']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'non_null_expression', { expression: _expression });
@@ -7806,8 +7808,10 @@ function buildNonNullExpression$with(node: Held, setter: string, args: readonly 
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'expression':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildNonNullExpression(value))
+			return applySetter(
+				args,
+				(value: Admit<NonNullable<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>>) =>
+					rebuilt(node, handle, () => buildNonNullExpression(value))
 			);
 	}
 	throw new Error(`non_null_expression has no $with.${setter}`);

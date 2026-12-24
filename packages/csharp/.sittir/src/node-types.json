@@ -228,10 +228,6 @@
         "named": true
       },
       {
-        "type": "element_binding_expression",
-        "named": true
-      },
-      {
         "type": "generic_name",
         "named": true
       },
@@ -1284,7 +1280,15 @@
         "required": true,
         "types": [
           {
-            "type": "lvalue_expression",
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "element_binding_expression",
+            "named": true
+          },
+          {
+            "type": "expression",
             "named": true
           }
         ]
@@ -1779,6 +1783,18 @@
           {
             "type": "expression",
             "named": true
+          },
+          {
+            "type": "pointer_indirection_expression",
+            "named": true
+          },
+          {
+            "type": "prefix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "range_expression",
+            "named": true
           }
         ]
       }
@@ -2085,52 +2101,6 @@
     }
   },
   {
-    "type": "complex_invocation_expression",
-    "named": true,
-    "fields": {
-      "arguments": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "argument_list",
-            "named": true
-          }
-        ]
-      },
-      "function": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "cast_expression",
-            "named": true
-          },
-          {
-            "type": "conditional_access_expression",
-            "named": true
-          },
-          {
-            "type": "element_access_expression",
-            "named": true
-          },
-          {
-            "type": "invocation_expression",
-            "named": true
-          },
-          {
-            "type": "member_access_expression",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "conditional_access_expression",
     "named": true,
     "fields": {
@@ -2139,7 +2109,123 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "anonymous_method_expression",
+            "named": true
+          },
+          {
+            "type": "anonymous_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "base",
+            "named": false
+          },
+          {
+            "type": "checked_expression",
+            "named": true
+          },
+          {
+            "type": "collection_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_access_expression",
+            "named": true
+          },
+          {
+            "type": "default_expression",
+            "named": true
+          },
+          {
+            "type": "element_access_expression",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "implicit_array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "interpolated_string_expression",
+            "named": true
+          },
+          {
+            "type": "invocation_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "makeref_expression",
+            "named": true
+          },
+          {
+            "type": "member_access_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_lvalue_expression",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "reftype_expression",
+            "named": true
+          },
+          {
+            "type": "refvalue_expression",
+            "named": true
+          },
+          {
+            "type": "sizeof_expression",
+            "named": true
+          },
+          {
+            "type": "stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": false
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "typeof_expression",
             "named": true
           }
         ]
@@ -2199,76 +2285,17 @@
   {
     "type": "constant_pattern",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "binary_expression",
-          "named": true
-        },
-        {
-          "type": "cast_expression",
-          "named": true
-        },
-        {
-          "type": "complex_invocation_expression",
-          "named": true
-        },
-        {
-          "type": "default_expression",
-          "named": true
-        },
-        {
-          "type": "generic_name",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "interpolated_string_expression",
-          "named": true
-        },
-        {
-          "type": "literal",
-          "named": true
-        },
-        {
-          "type": "member_access_expression",
-          "named": true
-        },
-        {
-          "type": "name_invocation_pattern",
-          "named": true
-        },
-        {
-          "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "postfix_unary_expression",
-          "named": true
-        },
-        {
-          "type": "prefix_unary_expression",
-          "named": true
-        },
-        {
-          "type": "sizeof_expression",
-          "named": true
-        },
-        {
-          "type": "tuple_expression",
-          "named": true
-        },
-        {
-          "type": "typeof_expression",
-          "named": true
-        }
-      ]
+    "fields": {
+      "expression": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -2524,22 +2551,44 @@
     "type": "declaration_pattern",
     "named": true,
     "fields": {
-      "name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
       "type": {
         "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "type",
+            "type": "alias_qualified_name",
+            "named": true
+          },
+          {
+            "type": "array_type",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "implicit_type",
+            "named": true
+          },
+          {
+            "type": "nullable_type",
+            "named": true
+          },
+          {
+            "type": "predefined_type",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
             "named": true
           }
         ]
@@ -2547,10 +2596,14 @@
     },
     "children": {
       "multiple": false,
-      "required": false,
+      "required": true,
       "types": [
         {
           "type": "discard",
+          "named": true
+        },
+        {
+          "type": "identifier",
           "named": true
         },
         {
@@ -2749,7 +2802,123 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "anonymous_method_expression",
+            "named": true
+          },
+          {
+            "type": "anonymous_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "base",
+            "named": false
+          },
+          {
+            "type": "checked_expression",
+            "named": true
+          },
+          {
+            "type": "collection_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_access_expression",
+            "named": true
+          },
+          {
+            "type": "default_expression",
+            "named": true
+          },
+          {
+            "type": "element_access_expression",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "implicit_array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "interpolated_string_expression",
+            "named": true
+          },
+          {
+            "type": "invocation_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "makeref_expression",
+            "named": true
+          },
+          {
+            "type": "member_access_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_lvalue_expression",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "reftype_expression",
+            "named": true
+          },
+          {
+            "type": "refvalue_expression",
+            "named": true
+          },
+          {
+            "type": "sizeof_expression",
+            "named": true
+          },
+          {
+            "type": "stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": false
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "typeof_expression",
             "named": true
           }
         ]
@@ -4125,7 +4294,123 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "anonymous_method_expression",
+            "named": true
+          },
+          {
+            "type": "anonymous_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "base",
+            "named": false
+          },
+          {
+            "type": "checked_expression",
+            "named": true
+          },
+          {
+            "type": "collection_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_access_expression",
+            "named": true
+          },
+          {
+            "type": "default_expression",
+            "named": true
+          },
+          {
+            "type": "element_access_expression",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "implicit_array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "interpolated_string_expression",
+            "named": true
+          },
+          {
+            "type": "invocation_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "makeref_expression",
+            "named": true
+          },
+          {
+            "type": "member_access_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_lvalue_expression",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "reftype_expression",
+            "named": true
+          },
+          {
+            "type": "refvalue_expression",
+            "named": true
+          },
+          {
+            "type": "sizeof_expression",
+            "named": true
+          },
+          {
+            "type": "stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": false
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "typeof_expression",
             "named": true
           }
         ]
@@ -4447,6 +4732,10 @@
           {
             "type": "pattern",
             "named": true
+          },
+          {
+            "type": "slice_pattern",
+            "named": true
           }
         ]
       }
@@ -4641,7 +4930,39 @@
             "named": true
           },
           {
-            "type": "expression",
+            "type": "anonymous_method_expression",
+            "named": true
+          },
+          {
+            "type": "anonymous_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "base",
+            "named": false
+          },
+          {
+            "type": "checked_expression",
+            "named": true
+          },
+          {
+            "type": "collection_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_access_expression",
+            "named": true
+          },
+          {
+            "type": "default_expression",
+            "named": true
+          },
+          {
+            "type": "element_access_expression",
             "named": true
           },
           {
@@ -4653,11 +4974,83 @@
             "named": true
           },
           {
+            "type": "implicit_array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "interpolated_string_expression",
+            "named": true
+          },
+          {
+            "type": "invocation_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "makeref_expression",
+            "named": true
+          },
+          {
+            "type": "member_access_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_lvalue_expression",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "predefined_type",
             "named": true
           },
           {
-            "type": "qualified_name",
+            "type": "reftype_expression",
+            "named": true
+          },
+          {
+            "type": "refvalue_expression",
+            "named": true
+          },
+          {
+            "type": "sizeof_expression",
+            "named": true
+          },
+          {
+            "type": "stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": false
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "typeof_expression",
             "named": true
           }
         ]
@@ -4800,44 +5193,6 @@
     "type": "modifier",
     "named": true,
     "fields": {}
-  },
-  {
-    "type": "name_invocation_pattern",
-    "named": true,
-    "fields": {
-      "arguments": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "argument_list",
-            "named": true
-          }
-        ]
-      },
-      "function": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "alias_qualified_name",
-            "named": true
-          },
-          {
-            "type": "generic_name",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "qualified_name",
-            "named": true
-          }
-        ]
-      }
-    }
   },
   {
     "type": "namespace_declaration",
@@ -5450,16 +5805,6 @@
     "type": "parenthesized_pattern_with_designation",
     "named": true,
     "fields": {
-      "name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
       "pattern": {
         "multiple": false,
         "required": true,
@@ -5473,10 +5818,14 @@
     },
     "children": {
       "multiple": false,
-      "required": false,
+      "required": true,
       "types": [
         {
           "type": "discard",
+          "named": true
+        },
+        {
+          "type": "identifier",
           "named": true
         },
         {
@@ -5490,16 +5839,6 @@
     "type": "parenthesized_variable_designation",
     "named": true,
     "fields": {
-      "name": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
       "variable_designation": {
         "multiple": true,
         "required": false,
@@ -5523,16 +5862,149 @@
   {
     "type": "pointer_indirection_expression",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "lvalue_expression",
-          "named": true
-        }
-      ]
+    "fields": {
+      "expression": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "anonymous_method_expression",
+            "named": true
+          },
+          {
+            "type": "anonymous_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "base",
+            "named": false
+          },
+          {
+            "type": "cast_expression",
+            "named": true
+          },
+          {
+            "type": "checked_expression",
+            "named": true
+          },
+          {
+            "type": "collection_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_access_expression",
+            "named": true
+          },
+          {
+            "type": "default_expression",
+            "named": true
+          },
+          {
+            "type": "element_access_expression",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "implicit_array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "interpolated_string_expression",
+            "named": true
+          },
+          {
+            "type": "invocation_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "makeref_expression",
+            "named": true
+          },
+          {
+            "type": "member_access_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_lvalue_expression",
+            "named": true
+          },
+          {
+            "type": "pointer_indirection_expression",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "reftype_expression",
+            "named": true
+          },
+          {
+            "type": "refvalue_expression",
+            "named": true
+          },
+          {
+            "type": "sizeof_expression",
+            "named": true
+          },
+          {
+            "type": "stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": false
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "typeof_expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -5586,17 +6058,16 @@
   {
     "type": "positional_pattern_clause",
     "named": true,
-    "fields": {
-      "subpattern": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "subpattern",
-            "named": true
-          }
-        ]
-      }
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "subpattern",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -5608,7 +6079,123 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "anonymous_method_expression",
+            "named": true
+          },
+          {
+            "type": "anonymous_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "base",
+            "named": false
+          },
+          {
+            "type": "checked_expression",
+            "named": true
+          },
+          {
+            "type": "collection_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_access_expression",
+            "named": true
+          },
+          {
+            "type": "default_expression",
+            "named": true
+          },
+          {
+            "type": "element_access_expression",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "implicit_array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "interpolated_string_expression",
+            "named": true
+          },
+          {
+            "type": "invocation_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "makeref_expression",
+            "named": true
+          },
+          {
+            "type": "member_access_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_lvalue_expression",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "reftype_expression",
+            "named": true
+          },
+          {
+            "type": "refvalue_expression",
+            "named": true
+          },
+          {
+            "type": "sizeof_expression",
+            "named": true
+          },
+          {
+            "type": "stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": false
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "typeof_expression",
             "named": true
           }
         ]
@@ -7387,7 +7974,139 @@
         "required": false,
         "types": [
           {
-            "type": "expression",
+            "type": "anonymous_method_expression",
+            "named": true
+          },
+          {
+            "type": "anonymous_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "base",
+            "named": false
+          },
+          {
+            "type": "cast_expression",
+            "named": true
+          },
+          {
+            "type": "checked_expression",
+            "named": true
+          },
+          {
+            "type": "collection_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_access_expression",
+            "named": true
+          },
+          {
+            "type": "default_expression",
+            "named": true
+          },
+          {
+            "type": "element_access_expression",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "implicit_array_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "implicit_stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "interpolated_string_expression",
+            "named": true
+          },
+          {
+            "type": "invocation_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "makeref_expression",
+            "named": true
+          },
+          {
+            "type": "member_access_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_lvalue_expression",
+            "named": true
+          },
+          {
+            "type": "pointer_indirection_expression",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "reftype_expression",
+            "named": true
+          },
+          {
+            "type": "refvalue_expression",
+            "named": true
+          },
+          {
+            "type": "sizeof_expression",
+            "named": true
+          },
+          {
+            "type": "stackalloc_expression",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": false
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "typeof_expression",
             "named": true
           }
         ]
@@ -7582,16 +8301,6 @@
     "type": "recursive_pattern",
     "named": true,
     "fields": {
-      "name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
       "positional_pattern_clause": {
         "multiple": false,
         "required": false,
@@ -7617,7 +8326,39 @@
         "required": false,
         "types": [
           {
-            "type": "type",
+            "type": "alias_qualified_name",
+            "named": true
+          },
+          {
+            "type": "array_type",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "implicit_type",
+            "named": true
+          },
+          {
+            "type": "nullable_type",
+            "named": true
+          },
+          {
+            "type": "predefined_type",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
             "named": true
           }
         ]
@@ -7629,6 +8370,10 @@
       "types": [
         {
           "type": "discard",
+          "named": true
+        },
+        {
+          "type": "identifier",
           "named": true
         },
         {
@@ -7817,6 +8562,22 @@
         "types": [
           {
             "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "slice_pattern",
+    "named": true,
+    "fields": {
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "pattern",
             "named": true
           }
         ]
@@ -8158,14 +8919,14 @@
       "required": false,
       "types": [
         {
-          "type": "switch_section_arm2",
+          "type": "switch_section_case",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "switch_section_arm1",
+    "type": "switch_section_case",
     "named": true,
     "fields": {},
     "children": {
@@ -8178,25 +8939,6 @@
         },
         {
           "type": "when_clause",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "switch_section_arm2",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "expression",
-          "named": true
-        },
-        {
-          "type": "switch_section_arm1",
           "named": true
         }
       ]
@@ -8816,24 +9558,17 @@
   {
     "type": "var_pattern",
     "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    },
+    "fields": {},
     "children": {
       "multiple": false,
-      "required": false,
+      "required": true,
       "types": [
         {
           "type": "discard",
+          "named": true
+        },
+        {
+          "type": "identifier",
           "named": true
         },
         {
@@ -8918,24 +9653,17 @@
   {
     "type": "variable_designation",
     "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    },
+    "fields": {},
     "children": {
       "multiple": false,
-      "required": false,
+      "required": true,
       "types": [
         {
           "type": "discard",
+          "named": true
+        },
+        {
+          "type": "identifier",
           "named": true
         },
         {

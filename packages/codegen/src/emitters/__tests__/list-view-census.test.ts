@@ -5,9 +5,9 @@ import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { readFileSync } from 'node:fs';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';
-import { listOptionKeys, listSlotHints, listViewHint, listViewPlanOf } from '../factories.ts';
+import { heldArgumentsText, listOptionKeys, listSlotHints, listViewHint, listViewPlanOf } from '../factories.ts';
 
-const compact = (text: string): string => text.replace(/\s+/g, '').replace(/<\|/g, '<');
+const compact = (text: string): string => text.replace(/\s+/g, '').replace(/<[|(]/g, '<').replace(/\)>/g, '>');
 
 const keysOf = (text: string): string[] => [...text.matchAll(/\b(separator|delimiter)\??:/g)].map((m) => m[1]!).sort();
 
@@ -86,7 +86,7 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 				const block = compact(interfaceBlock(types, node.typeName));
 				for (const hint of listSlotHints(node, { nodeMap })) {
 					expect(compact(types), `${hint.kind.typeName} builder arguments`).toContain(`exportnamespace${hint.kind.typeName}{`);
-					expect(block, `${node.kind}.${hint.slot}`).toContain(`readonly${hint.slot}:ListSlotHint<T.${hint.kind.typeName}.BuildArgs${{ refused: '', cleared: ',true', kept: '|[readonly[]]', emptied: '|[]|[readonly[]]' }[hint.empty]}>;`);
+					expect(block, `${node.kind}.${hint.slot}`).toContain(`readonly${hint.slot}:ListSlotHint<${compact(heldArgumentsText(hint.holder, hint.kind, 'BuildArgs', nodeMap, kindEntriesOf[grammar]!))}${{ refused: '', cleared: ',true', kept: '|[readonly[]]', emptied: '|[]|[readonly[]]' }[hint.empty]}>;`);
 				}
 			}
 			const stamped = [...types.matchAll(/readonly \$listSlots: \{/g)];

@@ -799,7 +799,7 @@ function emitBranchFrom(
 					? ''
 					: registeredSlots(storageNodeOf(forwardedTarget)).length === 0
 						? `coerceTo${forwardedTarget.typeName}((_child) as T.${forwardedTarget.typeName}.Loose, ...options)`
-						: `_resolveByKind(${asciiJson(forwardedTarget.kind)}, _child as _LooseFieldInput, options[0])`;
+						: `(_resolveByKind(${asciiJson(forwardedTarget.kind)}, _child as _LooseFieldInput, options[0]) as ReturnType<_FromMap[${asciiJson(forwardedTarget.kind)}]>)`;
 			const resolved =
 				forwardedTarget === undefined
 					? resolveFieldCall(numeric ? '_value' : inputExpr, soleField, isMultiple(soleField), ctx, intern, true, undefined, kindEntries, typeName)
@@ -1477,18 +1477,18 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  return optioned(_builderInput(kind, rest), options);');
 	lines.push('}');
 	lines.push('');
-	lines.push('function _resolveByKind<K extends keyof _FromMap>(');
-	lines.push('  kind: K,');
+	lines.push('function _resolveByKind(');
+	lines.push('  kind: keyof _FromMap,');
 	lines.push('  rest: _LooseFieldInput,');
 	lines.push('  options?: object,');
 	lines.push('  refused?: ReadonlyMap<string, string>,');
 	lines.push('  where?: string,');
-	lines.push('): ReturnType<_FromMap[K]> {');
+	lines.push('): AnyUntypedNode | number {');
 	lines.push('  const config = typeof rest === "object" && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);');
 	lines.push('  const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;');
-	lines.push('  if (typeof text === "string") return _buildGuardedText(text, kind, refused, where) as ReturnType<_FromMap[K]>;');
-	lines.push('  if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0)) return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;');
-	lines.push('  const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;');
+	lines.push('  if (typeof text === "string") return _buildGuardedText(text, kind, refused, where) as AnyUntypedNode | number;');
+	lines.push('  if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0)) return _buildWithOptions(kind, rest, options) as AnyUntypedNode | number;');
+	lines.push('  const fn = _fromMap[kind] as (rest: _LooseFieldInput) => AnyUntypedNode | number;');
 	lines.push('  if (!(kind in _leafRegistry) || !config) return fn(_builderInput(kind, rest));');
 	lines.push('  if (_SLOTLESS_TEXT_KINDS.has(kind) || "text" in (rest as object)) throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "\\u2026" }`);');
 	lines.push('  return fn(_builderInput(kind, rest));');

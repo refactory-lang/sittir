@@ -5381,6 +5381,9 @@ export interface JavaMap extends V.GrammarMap {
 			readonly typeArguments: never;
 			readonly $forms: V.Form<'templateArgument' | 'templateProcessor'>;
 		};
+		readonly 'expression.cast': {
+			readonly $forms: V.Form<'types' | 'value'>;
+		};
 		readonly 'expression.collection.list': {
 			readonly elements:
 				| V.Read<JavaMap, 'attribute'>

@@ -1885,7 +1885,7 @@ export const structure: StructureTable = Object.freeze({
 			['_arguments', 'NewExpression.arguments']
 		],
 		nodeOnly: [
-			['_callee', 'NewExpression.callee', 'a built PrimaryExpression', [234]],
+			['_callee', 'NewExpression.callee', 'a built PrimaryExpression / NewExpression', [234, 255]],
 			['_type_arguments', 'NewExpression.typeArguments', 'a built TypeArguments', [355]],
 			['_arguments', 'NewExpression.arguments', 'a built Arguments', [282]]
 		],
@@ -1912,7 +1912,7 @@ export const structure: StructureTable = Object.freeze({
 			['_property', 'MemberExpression.property']
 		],
 		nodeOnly: [
-			['_object', 'MemberExpression.object', 'a built Expression / PrimaryExpression', [195, 233, 234]],
+			['_object', 'MemberExpression.object', 'a built PrimaryExpression / NewExpression', [195, 234, 255]],
 			['_property', 'MemberExpression.property', 'buildIdentifier(\u2026)', [1, 111]]
 		],
 		kindIds: [['_operator', 'MemberExpression.operator', [79, 253]]],
@@ -1930,7 +1930,7 @@ export const structure: StructureTable = Object.freeze({
 			['_index', 'SubscriptExpression.index']
 		],
 		nodeOnly: [
-			['_object', 'SubscriptExpression.object', 'a built Expression / PrimaryExpression', [233, 234]],
+			['_object', 'SubscriptExpression.object', 'a built PrimaryExpression / NewExpression', [234, 255]],
 			['_index', 'SubscriptExpression.index', 'a built Expression / SequenceExpression', [233, 270]]
 		],
 		booleans: [['_optional_chain', 'SubscriptExpression.optionalChain']],
@@ -2174,7 +2174,14 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'non_null_expression',
 		required: [['_expression', 'expression']],
 		single: [['_expression', 'NonNullExpression.expression']],
-		nodeOnly: [['_expression', 'NonNullExpression.expression', 'a built Expression', [233]]],
+		nodeOnly: [
+			[
+				'_expression',
+				'NonNullExpression.expression',
+				'a built PrimaryExpression / NewExpression / InstantiationExpression',
+				[234, 255, 305]
+			]
+		],
 		config: ['expression']
 	},
 	300: {
@@ -2289,7 +2296,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_arguments', 'InstantiationExpression.typeArguments']
 		],
 		nodeOnly: [
-			['_function', 'InstantiationExpression.function', 'a built Expression', [233]],
+			['_function', 'InstantiationExpression.function', 'a built PrimaryExpression / NewExpression', [234, 255]],
 			['_type_arguments', 'InstantiationExpression.typeArguments', 'a built TypeArguments', [355]]
 		],
 		hoisted: [['typeArguments', 'InstantiationExpression.typeArguments', 'a built TypeArguments', [330, 355, 378]]],
@@ -3499,7 +3506,7 @@ export const structure: StructureTable = Object.freeze({
 			['_arguments', 'CallExpressionCall.arguments']
 		],
 		nodeOnly: [
-			['_callee', 'CallExpressionCall.callee', 'a built Expression', [195, 233]],
+			['_callee', 'CallExpressionCall.callee', 'a built PrimaryExpression / NewExpression', [195, 234, 255]],
 			['_type_arguments', 'CallExpressionCall.typeArguments', 'a built TypeArguments', [355]],
 			['_arguments', 'CallExpressionCall.arguments', 'a built Arguments', [282]]
 		],

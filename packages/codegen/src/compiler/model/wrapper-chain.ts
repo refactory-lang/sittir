@@ -170,6 +170,10 @@ export function heldSlotOf(holder: AssembledNonterminal, inner: AssembledNonterm
 	return others.length === 0 ? first! : first!.with({ values: dedupeValues([first!, ...others].flatMap((slot) => slot.values)) });
 }
 
+export function needsMoreWhenHeld(kind: AssembledNode, holder: AssembledNonterminal, nodeMap: NodeMap): boolean {
+	return storageNodeOf(kind).slots.some((slot) => canBeEmpty(slot) && !canBeEmpty(heldSlotOf(holder, slot, nodeMap)));
+}
+
 export function chainHeldBy(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): WrapperChain {
 	const slots: AssembledNonterminal[] = [];
 	for (const inner of chain.slots) slots.push(heldSlotOf(slots[slots.length - 1] ?? slot, inner, nodeMap));

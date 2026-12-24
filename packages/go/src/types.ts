@@ -3756,7 +3756,20 @@ export interface TypeAssertionExpression {
 
 export interface TypeConversionExpression {
 	readonly $type: TSKindId.TypeConversionExpression;
-	readonly _type: Type;
+	readonly _type:
+		| Identifier
+		| GenericType
+		| QualifiedType
+		| StructType
+		| InterfaceType
+		| ArrayType
+		| SliceType
+		| MapType
+		| ChannelTypeBidirectional
+		| ChannelTypeSendOnly
+		| FunctionType
+		| NegatedType
+		| ParenthesizedType;
 	readonly _operand: Expression;
 	readonly _trailing_comma?: TSKindId.Comma | 0;
 	readonly __slotNames__?: {
@@ -3782,11 +3795,38 @@ export interface TypeConversionExpression {
 		readonly operand: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<T.Type>;
+		readonly type: SlotHint<
+			| T.Identifier
+			| T.GenericType
+			| T.QualifiedType
+			| T.StructType
+			| T.InterfaceType
+			| T.ArrayType
+			| T.SliceType
+			| T.MapType
+			| T.ChannelTypeBidirectional
+			| T.ChannelTypeSendOnly
+			| T.FunctionType
+			| T.NegatedType
+			| T.ParenthesizedType
+		>;
 		readonly operand: SlotHint<NonNullable<T.TypeConversionExpression.Config>['operand']>;
 		readonly trailingComma: SlotHint<NonNullable<T.TypeConversionExpression.Options>['trailingComma'], true>;
 	};
-	readonly type: () => Type;
+	readonly type: () =>
+		| Identifier
+		| GenericType
+		| QualifiedType
+		| StructType
+		| InterfaceType
+		| ArrayType
+		| SliceType
+		| MapType
+		| ChannelTypeBidirectional
+		| ChannelTypeSendOnly
+		| FunctionType
+		| NegatedType
+		| ParenthesizedType;
 	readonly operand: () => Expression;
 	readonly trailingComma: () => NonNullable<T.TypeConversionExpression.Options>['trailingComma'] | undefined;
 }

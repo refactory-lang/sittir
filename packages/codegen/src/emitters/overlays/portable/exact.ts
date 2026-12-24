@@ -343,7 +343,7 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 			for (const kind of kinds) {
 				const name = narrowedNameOf(kind);
 				if (name === undefined) continue;
-				for (const child of readsIn([kind]).paths) {
+				for (const child of unwrapped.has(kind) ? readPathsOf(entriesFor(kind) ?? []) : readsIn([kind]).paths) {
 					const held = at.get(child);
 					at.set(child, name === null || held === null ? null : new Set([...(held ?? []), name]));
 				}

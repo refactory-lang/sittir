@@ -6,21 +6,38 @@ const inSwitch = (label: string): string => `class C { void m() { switch (x) { c
 
 type Patterns = readonly (readonly [string, string])[];
 
-const LABELS: readonly (readonly [string, Patterns])[] = [
+const SHARED: readonly (readonly [string, Patterns])[] = [
 	['1', [['constant_pattern', '1']]],
 	['A.B', [['constant_pattern', 'A.B']]],
 	['a', [['constant_pattern', 'a']]],
-	['null', [['constant_pattern', 'null']]],
-	['(a, b)', [['constant_pattern', '(a, b)']]],
-	['(a)', [['parenthesized_pattern', '(a)'], ['constant_pattern', 'a']]],
-	['new C()', []],
-	['a = b', []],
-	['a is int', []],
-	['await a', []],
-	['a?.b', []]
+	['null', [['constant_pattern', 'null']]]
 ];
 
-const MISREAD: readonly (readonly [string, Patterns, Patterns, string])[] = [['a ? b : c', [], [['declaration_pattern', 'a ? b']], '2026-12-19']];
+const CORRECTED: readonly (readonly [string, Patterns, Patterns])[] = [
+	[
+		'(a, b)',
+		[
+			['recursive_pattern', '(a, b)'],
+			['constant_pattern', 'a'],
+			['constant_pattern', 'b']
+		],
+		[['constant_pattern', '(a, b)']]
+	],
+	[
+		'(a)',
+		[['constant_pattern', '(a)']],
+		[
+			['parenthesized_pattern', '(a)'],
+			['constant_pattern', 'a']
+		]
+	],
+	['new C()', [['constant_pattern', 'new C()']], []],
+	['a = b', [['constant_pattern', 'a = b']], []],
+	['a is int', [['constant_pattern', 'a is int']], []],
+	['await a', [['constant_pattern', 'await a']], []],
+	['a?.b', [['constant_pattern', 'a?.b']], []],
+	['a ? b : c', [['constant_pattern', 'a ? b : c']], []]
+];
 
 async function patternKinds(): Promise<ReadonlySet<string>> {
 	const { language } = await upstreamLanguageOf('csharp');
@@ -41,15 +58,14 @@ async function labelPatterns(language: ParserLanguage, label: string): Promise<[
 	return patternsOf(tree.root, await patternKinds());
 }
 
-describe("csharp reads a case label as upstream does: a pattern wherever one parses, an expression only where no pattern does", () => {
-	it.each(LABELS)('reads case %j: with the patterns %j', async (label, patterns) => {
+describe('csharp reads a case label as Roslyn does: every label is a pattern, and an expression in it is one constant', () => {
+	it.each(SHARED)('reads case %j: with the patterns %j, as upstream does', async (label, patterns) => {
 		expect(await labelPatterns(await upstreamLanguageOf('csharp'), label)).toEqual(patterns);
 		expect(await labelPatterns(await ourLanguageOf('csharp'), label)).toEqual(patterns);
 	});
 
-	it.each(MISREAD)('reads case %j: with the patterns %j where ours reads %j, as the user ruled to keep (%s)', async (label, upstream, ours, ruled) => {
-		expect(ruled).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-		expect(await labelPatterns(await upstreamLanguageOf('csharp'), label)).toEqual(upstream);
+	it.each(CORRECTED)('reads case %j: with the patterns %j where upstream reads %j', async (label, ours, upstream) => {
 		expect(await labelPatterns(await ourLanguageOf('csharp'), label)).toEqual(ours);
+		expect(await labelPatterns(await upstreamLanguageOf('csharp'), label)).toEqual(upstream);
 	});
 });

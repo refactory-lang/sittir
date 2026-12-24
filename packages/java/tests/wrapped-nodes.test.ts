@@ -10,7 +10,7 @@ const STORAGES = ['object', 'arena'] as const;
 const engines = await Promise.all(STORAGES.map(async (nodeStorage) => ({ nodeStorage, engine: await sharedEngine(() => createEngine(java, { nodeStorage })) })));
 
 describe.each(engines)('a node given where its wrapper goes ($nodeStorage storage)', ({ engine }) => {
-	const { build } = engine;
+	const { build, kinds } = engine;
 
 	it('takes a new object as an argument', () => {
 		const made = build.unqualifiedObjectCreationExpression({ type: 'A', arguments: [] });
@@ -22,5 +22,13 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		const block = build.block(call);
 		expect(String(block).replace(/\s+/g, '')).toBe('{f();}');
 		expect(structure(block)).toEqual(structure(build.block(build.expressionStatement(call))));
+	});
+
+	it('writes empty type arguments only where they may be empty', () => {
+		const call = (typeArguments: readonly string[]) =>
+			String(build.methodInvocation({ content: { $type: kinds.MethodInvocationArm, object: 'o', property: 'f', typeArguments: typeArguments as never }, arguments: [] })).replace(/\s+/g, '');
+		expect(call(['T'])).toBe('o.<T>f()');
+		expect(call([])).toBe('o.f()');
+		expect(String(build.unqualifiedObjectCreationExpression({ type: build.genericType({ content: 'B', typeArguments: [] }), arguments: [] })).replace(/\s+/g, '')).toBe('newB<>()');
 	});
 });

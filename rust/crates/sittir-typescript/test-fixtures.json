@@ -77280,189 +77280,6 @@
     "wrappedText": "(query = null);"
   },
   {
-    "expectedOutput": "\nconst repository = foo++!\n",
-    "grammar": "typescript",
-    "input": {
-      "$errors": [],
-      "$type": 188,
-      "_statements": [
-        {
-          "$type": 206,
-          "_declarators": [
-            {
-              "$type": 439,
-              "_name": {
-                "$text": "repository",
-                "$type": 1
-              },
-              "_value": {
-                "$type": 297,
-                "_expression": {
-                  "$type": 427,
-                  "_argument": {
-                    "$text": "foo",
-                    "$type": 1
-                  },
-                  "_operator": 165
-                }
-              }
-            }
-          ],
-          "_kind": 12,
-          "_terminator": 171
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "program",
-    "source": "\nconst repository = foo++!\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (non_null_expression expression: (update_expression_postfix argument: (identifier)))) terminator: (automatic_semicolon)))",
-    "expectedSourceOut": "\nconst repository = foo++!\n",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "program",
-    "sourceIn": "\nconst repository = foo++!\n",
-    "wrappedOffset": 0,
-    "wrappedText": "\nconst repository = foo++!\n"
-  },
-  {
-    "expectedOutput": "const repository = foo++!\n",
-    "grammar": "typescript",
-    "input": {
-      "$type": 206,
-      "_declarators": [
-        {
-          "$type": 439,
-          "_name": {
-            "$text": "repository",
-            "$type": 1
-          },
-          "_value": {
-            "$type": 297,
-            "_expression": {
-              "$type": 427,
-              "_argument": {
-                "$text": "foo",
-                "$type": 1
-              },
-              "_operator": 165
-            }
-          }
-        }
-      ],
-      "_kind": 12,
-      "_terminator": 171
-    },
-    "kind": "render",
-    "pattern": "lexical_declaration",
-    "source": "\nconst repository = foo++!\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (non_null_expression expression: (update_expression_postfix argument: (identifier)))) terminator: (automatic_semicolon))",
-    "expectedSourceOut": "const repository = foo++!\n",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "lexical_declaration",
-    "sourceIn": "const repository = foo++!",
-    "wrappedOffset": 0,
-    "wrappedText": "const repository = foo++!\n"
-  },
-  {
-    "expectedOutput": "repository = foo++!",
-    "grammar": "typescript",
-    "input": {
-      "$type": 439,
-      "_name": {
-        "$text": "repository",
-        "$type": 1
-      },
-      "_value": {
-        "$type": 297,
-        "_expression": {
-          "$type": 427,
-          "_argument": {
-            "$text": "foo",
-            "$type": 1
-          },
-          "_operator": 165
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "variable_declarator_plain",
-    "source": "\nconst repository = foo++!\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(variable_declarator_plain name: (identifier) value: (non_null_expression expression: (update_expression_postfix argument: (identifier))))",
-    "expectedSourceOut": "repository = foo++!",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "variable_declarator_plain",
-    "sourceIn": "repository = foo++!",
-    "wrappedOffset": 4,
-    "wrappedText": "let repository = foo++!;"
-  },
-  {
-    "expectedOutput": "foo++!",
-    "grammar": "typescript",
-    "input": {
-      "$type": 297,
-      "_expression": {
-        "$type": 427,
-        "_argument": {
-          "$text": "foo",
-          "$type": 1
-        },
-        "_operator": 165
-      }
-    },
-    "kind": "render",
-    "pattern": "non_null_expression",
-    "source": "\nconst repository = foo++!\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(non_null_expression expression: (update_expression_postfix argument: (identifier)))",
-    "expectedSourceOut": "foo++!",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "non_null_expression",
-    "sourceIn": "foo++!",
-    "wrappedOffset": 8,
-    "wrappedText": "let _ = foo++!;"
-  },
-  {
-    "expectedOutput": "foo++",
-    "grammar": "typescript",
-    "input": {
-      "$type": 427,
-      "_argument": {
-        "$text": "foo",
-        "$type": 1
-      },
-      "_operator": 165
-    },
-    "kind": "render",
-    "pattern": "update_expression_postfix",
-    "source": "\nconst repository = foo++!\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(update_expression_postfix argument: (identifier))",
-    "expectedSourceOut": "foo++",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "update_expression_postfix",
-    "sourceIn": "foo++",
-    "wrappedOffset": 8,
-    "wrappedText": "let _ = foo++;"
-  },
-  {
     "expectedOutput": "\ntype T = keyof Person;\ntype T = keyof Person.P;\ntype T = keyof Person<P>;\ntype T = keyof (Person);\n\ntype T = typeof Person;\ntype T = typeof Person.P;\ntype T = typeof import('person');\n\ntype T = keyof typeof Person;\n\ntype T = keyof U[number];\ntype T = keyof U & V;\n\ntype T = typeof array[number];\n",
     "grammar": "typescript",
     "input": {
@@ -118346,5 +118163,229 @@
     "sourceIn": "\"m\"",
     "wrappedOffset": 8,
     "wrappedText": "let _ = \"m\";"
+  },
+  {
+    "expectedOutput": "\nconst repository = (foo++) !\n",
+    "grammar": "typescript",
+    "input": {
+      "$errors": [],
+      "$type": 188,
+      "_statements": [
+        {
+          "$type": 206,
+          "_declarators": [
+            {
+              "$type": 439,
+              "_name": {
+                "$text": "repository",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 297,
+                "_expression": {
+                  "$type": 417,
+                  "_expression": {
+                    "$type": 427,
+                    "_argument": {
+                      "$text": "foo",
+                      "$type": 1
+                    },
+                    "_operator": 165
+                  }
+                }
+              }
+            }
+          ],
+          "_kind": 12,
+          "_terminator": 171
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "program",
+    "source": "\nconst repository = (foo++)!\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (non_null_expression expression: (parenthesized_expression_typed expression: (update_expression_postfix argument: (identifier))))) terminator: (automatic_semicolon)))",
+    "expectedSourceOut": "\nconst repository = (foo++) !\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "program",
+    "sourceIn": "\nconst repository = (foo++)!\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nconst repository = (foo++) !\n"
+  },
+  {
+    "expectedOutput": "const repository = (foo++) !\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 206,
+      "_declarators": [
+        {
+          "$type": 439,
+          "_name": {
+            "$text": "repository",
+            "$type": 1
+          },
+          "_value": {
+            "$type": 297,
+            "_expression": {
+              "$type": 417,
+              "_expression": {
+                "$type": 427,
+                "_argument": {
+                  "$text": "foo",
+                  "$type": 1
+                },
+                "_operator": 165
+              }
+            }
+          }
+        }
+      ],
+      "_kind": 12,
+      "_terminator": 171
+    },
+    "kind": "render",
+    "pattern": "lexical_declaration",
+    "source": "\nconst repository = (foo++)!\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (non_null_expression expression: (parenthesized_expression_typed expression: (update_expression_postfix argument: (identifier))))) terminator: (automatic_semicolon))",
+    "expectedSourceOut": "const repository = (foo++) !\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "lexical_declaration",
+    "sourceIn": "const repository = (foo++)!",
+    "wrappedOffset": 0,
+    "wrappedText": "const repository = (foo++) !\n"
+  },
+  {
+    "expectedOutput": "repository = (foo++) !",
+    "grammar": "typescript",
+    "input": {
+      "$type": 439,
+      "_name": {
+        "$text": "repository",
+        "$type": 1
+      },
+      "_value": {
+        "$type": 297,
+        "_expression": {
+          "$type": 417,
+          "_expression": {
+            "$type": 427,
+            "_argument": {
+              "$text": "foo",
+              "$type": 1
+            },
+            "_operator": 165
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "variable_declarator_plain",
+    "source": "\nconst repository = (foo++)!\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declarator_plain name: (identifier) value: (non_null_expression expression: (parenthesized_expression_typed expression: (update_expression_postfix argument: (identifier)))))",
+    "expectedSourceOut": "repository = (foo++) !",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "variable_declarator_plain",
+    "sourceIn": "repository = (foo++)!",
+    "wrappedOffset": 4,
+    "wrappedText": "let repository = (foo++) !;"
+  },
+  {
+    "expectedOutput": "(foo++) !",
+    "grammar": "typescript",
+    "input": {
+      "$type": 297,
+      "_expression": {
+        "$type": 417,
+        "_expression": {
+          "$type": 427,
+          "_argument": {
+            "$text": "foo",
+            "$type": 1
+          },
+          "_operator": 165
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "non_null_expression",
+    "source": "\nconst repository = (foo++)!\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(non_null_expression expression: (parenthesized_expression_typed expression: (update_expression_postfix argument: (identifier))))",
+    "expectedSourceOut": "(foo++) !",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "non_null_expression",
+    "sourceIn": "(foo++)!",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = (foo++) !;"
+  },
+  {
+    "expectedOutput": "(foo++)",
+    "grammar": "typescript",
+    "input": {
+      "$type": 417,
+      "_expression": {
+        "$type": 427,
+        "_argument": {
+          "$text": "foo",
+          "$type": 1
+        },
+        "_operator": 165
+      }
+    },
+    "kind": "render",
+    "pattern": "parenthesized_expression_typed",
+    "source": "\nconst repository = (foo++)!\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parenthesized_expression_typed expression: (update_expression_postfix argument: (identifier)))",
+    "expectedSourceOut": "(foo++)",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "parenthesized_expression_typed",
+    "sourceIn": "(foo++)",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = (foo++);"
+  },
+  {
+    "expectedOutput": "foo++",
+    "grammar": "typescript",
+    "input": {
+      "$type": 427,
+      "_argument": {
+        "$text": "foo",
+        "$type": 1
+      },
+      "_operator": 165
+    },
+    "kind": "render",
+    "pattern": "update_expression_postfix",
+    "source": "\nconst repository = (foo++)!\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(update_expression_postfix argument: (identifier))",
+    "expectedSourceOut": "foo++",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "update_expression_postfix",
+    "sourceIn": "foo++",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = foo++;"
   }
 ]

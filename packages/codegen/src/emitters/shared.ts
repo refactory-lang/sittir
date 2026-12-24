@@ -1,6 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
-import { canBeEmpty, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
+import { canBeEmpty, needsMoreWhenHeld, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { constructorHolderOf, listSpreadTarget } from '../compiler/model/factories.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { TaggedLiteral, StorageNode } from '../compiler/model/node-map.ts';
@@ -828,18 +828,19 @@ export function emptyArrayIsAbsent(slot: AssembledNonterminal, ctx: InnerSideCtx
 	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
 	if (leafKinds.length > 0 || branchKinds.length !== 1) {
 		const list = defaultArrayKind(slot, nodeMap, kindEntries);
-		return list !== undefined && !standsEmpty(list, ctx);
+		return list !== undefined && !standsEmpty(list, ctx, slot);
 	}
 	const only = nodeMap.nodes.get(branchKinds[0]!)!;
-	return !(isWrapChildrenKind(branchKinds[0]!, only, nodeMap, kindEntries) && holdsList(only, nodeMap) && standsEmpty(only, ctx));
+	return !(isWrapChildrenKind(branchKinds[0]!, only, nodeMap, kindEntries) && holdsList(only, nodeMap) && standsEmpty(only, ctx, slot));
 }
 
-export function standsEmpty(kind: AssembledNode, ctx: InnerSideCtx, within: ReadonlySet<AssembledNode> = new Set()): boolean {
+export function standsEmpty(kind: AssembledNode, ctx: InnerSideCtx, holder?: AssembledNonterminal, within: ReadonlySet<AssembledNode> = new Set()): boolean {
+	if (holder !== undefined && needsMoreWhenHeld(kind, holder, ctx.nodeMap)) return false;
 	if (emptyForms(ctx).has(kind.kind)) return true;
 	const needed = within.has(kind) ? [] : storageNodeOf(kind).slots.filter((slot) => !canBeEmpty(slot));
 	return needed.length > 0 && needed.every((slot) => {
 		const only = soleKindOf(slot, ctx.nodeMap);
-		return only !== undefined && standsEmpty(only, ctx, new Set([...within, kind]));
+		return only !== undefined && standsEmpty(only, ctx, slot, new Set([...within, kind]));
 	});
 }
 

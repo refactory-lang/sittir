@@ -16,6 +16,7 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	FoldBuilt,
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
@@ -8008,9 +8009,11 @@ function withTuplePattern(node: object, setter: string, args: readonly unknown[]
 }
 
 export function buildArgument<
-	NameSlot extends T.Argument.Config['name'],
-	ContentSlot extends T.Argument.Config['content']
->(config: RefusingConfig<T.Argument.Config, { name: NameSlot; content: ContentSlot }, T.Argument>): T.Argument.Bound;
+	NameSlot extends T.Argument.Config['name'] = undefined,
+	ContentSlot extends T.Argument.Config['content'] = T.Argument.Config['content']
+>(
+	config: RefusingConfig<T.Argument.Config, { name: NameSlot; content: ContentSlot }, T.Argument>
+): FoldBuilt<{ readonly name: NameSlot; readonly content: ContentSlot }, TSKindId.Argument, T.FoldFacts>;
 export function buildArgument(config: T.Argument.Config): T.Argument.Bound {
 	currentHandle()?.admit?.(TSKindId.Argument, [config]);
 	const _name = config.name;
@@ -11163,28 +11166,28 @@ function withSwitchBody(node: object, setter: string, args: readonly unknown[]):
 }
 
 export function buildSwitchSection<
-	SwitchSectionArm2Slot extends T.SwitchSection.Config['switchSectionArm2'],
+	SwitchSectionCaseSlot extends T.SwitchSection.Config['switchSectionCase'],
 	StatementsSlot extends T.SwitchSection.Config['statements']
 >(
 	config: RefusingConfig<
 		T.SwitchSection.Config,
-		{ switchSectionArm2: SwitchSectionArm2Slot; statements: StatementsSlot }
+		{ switchSectionCase: SwitchSectionCaseSlot; statements: StatementsSlot }
 	>
 ): T.SwitchSection.Bound;
 export function buildSwitchSection(config: T.SwitchSection.Config): T.SwitchSection.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchSection, [config]);
-	const _switch_section_arm2 = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_arm2']>>(
-		config.switchSectionArm2
+	const _switch_section_case = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_case']>>(
+		config.switchSectionCase
 	);
 	const _statements = listStorage<NonNullable<T.SwitchSection['_statements']>>(config.statements ?? [], kindIdStorage);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'switch_section', { switchSectionArm2: _switch_section_arm2, statements: _statements });
+		admitChildren(handle, 'switch_section', { switchSectionCase: _switch_section_case, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.SwitchSection as const, { _switch_section_arm2, _statements });
+	handle?.verifyStored?.(TSKindId.SwitchSection as const, { _switch_section_case, _statements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SwitchSection as const);
-		storeCell(arena, record, 2, _switch_section_arm2);
+		storeCell(arena, record, 2, _switch_section_case);
 		storeList(arena, record, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.SwitchSection.Bound;
@@ -11193,18 +11196,18 @@ export function buildSwitchSection(config: T.SwitchSection.Config): T.SwitchSect
 
 function buildSwitchSection$patch(source: object, config: T.SwitchSection.Config): T.SwitchSection.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchSection, [config]);
-	const _switch_section_arm2 = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_arm2']>>(
-		config.switchSectionArm2
+	const _switch_section_case = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_case']>>(
+		config.switchSectionCase
 	);
 	const _statements = listStorage<NonNullable<T.SwitchSection['_statements']>>(config.statements ?? [], kindIdStorage);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'switch_section', { switchSectionArm2: _switch_section_arm2, statements: _statements });
+		admitChildren(handle, 'switch_section', { switchSectionCase: _switch_section_case, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.SwitchSection as const, { _switch_section_arm2, _statements });
+	handle?.verifyStored?.(TSKindId.SwitchSection as const, { _switch_section_case, _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SwitchSection as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'switchSectionArm2', _switch_section_arm2));
+		patchCell(arena, record, 2, carriedSlot(source, 'switchSectionCase', _switch_section_case));
 		patchList(arena, record, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.SwitchSection.Bound;
@@ -11213,30 +11216,30 @@ function buildSwitchSection$patch(source: object, config: T.SwitchSection.Config
 function buildSwitchSection$set(
 	source: object,
 	...[slot, input]:
-		| ['switchSectionArm2', Partial<T.SwitchSection.Config>]
+		| ['switchSectionCase', Partial<T.SwitchSection.Config>]
 		| ['statements', Partial<T.SwitchSection.Config>]
 ): T.SwitchSection.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'switchSectionArm2':
+			case 'switchSectionCase':
 			case 'statements':
 				return buildSwitchSection$patch(source, { ...(inputs.config as T.SwitchSection.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'switchSectionArm2': {
+		case 'switchSectionCase': {
 			const config = input;
-			const _switch_section_arm2 = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_arm2']>>(
-				config.switchSectionArm2
+			const _switch_section_case = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_case']>>(
+				config.switchSectionCase
 			);
 			return setSlot(
 				source,
 				TSKindId.SwitchSection as const,
 				'switch_section',
 				0,
-				'switchSectionArm2',
-				_switch_section_arm2
+				'switchSectionCase',
+				_switch_section_case
 			) as unknown as T.SwitchSection.Bound;
 		}
 		case 'statements': {
@@ -11259,9 +11262,9 @@ function buildSwitchSection$set(
 function withSwitchSection(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'switchSectionArm2':
-			return applySetter(args, (value: Admit<NonNullable<T.SwitchSection.Config>['switchSectionArm2']>) =>
-				rebuilt(node, handle, () => buildSwitchSection$set(node, 'switchSectionArm2', { switchSectionArm2: value }))
+		case 'switchSectionCase':
+			return applySetter(args, (value: Admit<NonNullable<T.SwitchSection.Config>['switchSectionCase']>) =>
+				rebuilt(node, handle, () => buildSwitchSection$set(node, 'switchSectionCase', { switchSectionCase: value }))
 			);
 		case 'statements':
 			return applySetter(
@@ -13484,88 +13487,32 @@ function withParenthesizedPatternWithDesignation(node: object, setter: string, a
 	throw new Error(`parenthesized_pattern_with_designation has no $with.${setter}`);
 }
 
-export function buildConstantPattern<
-	V extends Admit<
-		| T.BinaryExpression
-		| T.DefaultExpression
-		| T.InterpolatedStringExpression
-		| T.ParenthesizedExpression
-		| T.PostfixUnaryExpression
-		| T.PrefixUnaryExpression
-		| T.SizeofExpression
-		| T.TupleExpression
-		| T.TypeofExpression
-		| T.MemberAccessExpression
-		| T.NameInvocationPattern
-		| T.ComplexInvocationExpression
-		| T.CastExpression
-		| T.Identifier
-		| T.GenericName
-		| T.Literal
-	>
->(value: V & RefuseUndeclared<V, RefusedWordsAt<T.ConstantPattern, 'content'>>): T.ConstantPattern.Bound;
-export function buildConstantPattern(
-	value: Admit<
-		| T.BinaryExpression
-		| T.DefaultExpression
-		| T.InterpolatedStringExpression
-		| T.ParenthesizedExpression
-		| T.PostfixUnaryExpression
-		| T.PrefixUnaryExpression
-		| T.SizeofExpression
-		| T.TupleExpression
-		| T.TypeofExpression
-		| T.MemberAccessExpression
-		| T.NameInvocationPattern
-		| T.ComplexInvocationExpression
-		| T.CastExpression
-		| T.Identifier
-		| T.GenericName
-		| T.Literal
-	>
-): T.ConstantPattern.Bound {
-	const _content = kindIdStorage<NonNullable<T.ConstantPattern['_content']>>(value);
+export function buildConstantPattern<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ConstantPattern, 'expression'>>
+): T.ConstantPattern.Bound;
+export function buildConstantPattern(value: Admit<T.Expression>): T.ConstantPattern.Bound {
+	const _expression = kindIdStorage<NonNullable<T.ConstantPattern['_expression']>>(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'constant_pattern', { content: _content });
+	if (handle !== undefined) admitChildren(handle, 'constant_pattern', { expression: _expression });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ConstantPattern as const, { _content });
+	handle?.verifyStored?.(TSKindId.ConstantPattern as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ConstantPattern as const);
-		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.ConstantPattern.Bound;
 	});
 }
 
-function buildConstantPattern$patch(
-	source: object,
-	value: Admit<
-		| T.BinaryExpression
-		| T.DefaultExpression
-		| T.InterpolatedStringExpression
-		| T.ParenthesizedExpression
-		| T.PostfixUnaryExpression
-		| T.PrefixUnaryExpression
-		| T.SizeofExpression
-		| T.TupleExpression
-		| T.TypeofExpression
-		| T.MemberAccessExpression
-		| T.NameInvocationPattern
-		| T.ComplexInvocationExpression
-		| T.CastExpression
-		| T.Identifier
-		| T.GenericName
-		| T.Literal
-	>
-): T.ConstantPattern.Bound {
-	const _content = kindIdStorage<NonNullable<T.ConstantPattern['_content']>>(value);
+function buildConstantPattern$patch(source: object, value: Admit<T.Expression>): T.ConstantPattern.Bound {
+	const _expression = kindIdStorage<NonNullable<T.ConstantPattern['_expression']>>(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'constant_pattern', { content: _content });
+	if (handle !== undefined) admitChildren(handle, 'constant_pattern', { expression: _expression });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ConstantPattern as const, { _content });
+	handle?.verifyStored?.(TSKindId.ConstantPattern as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConstantPattern as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.ConstantPattern.Bound;
 	});
@@ -13573,382 +13520,12 @@ function buildConstantPattern$patch(
 function withConstantPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'content':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						NonNullable<
-							| T.BinaryExpression
-							| T.DefaultExpression
-							| T.InterpolatedStringExpression
-							| T.ParenthesizedExpression
-							| T.PostfixUnaryExpression
-							| T.PrefixUnaryExpression
-							| T.SizeofExpression
-							| T.TupleExpression
-							| T.TypeofExpression
-							| T.MemberAccessExpression
-							| T.NameInvocationPattern
-							| T.ComplexInvocationExpression
-							| T.CastExpression
-							| T.Identifier
-							| T.GenericName
-							| T.Literal
-						>
-					>
-				) => rebuilt(node, handle, () => buildConstantPattern$patch(node, value))
+		case 'expression':
+			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
+				rebuilt(node, handle, () => buildConstantPattern$patch(node, value))
 			);
 	}
 	throw new Error(`constant_pattern has no $with.${setter}`);
-}
-
-export function buildNameInvocationPattern<
-	FunctionSlot extends T.NameInvocationPattern.Config['function'],
-	ArgumentsSlot extends T.NameInvocationPattern.Config['arguments']
->(
-	config: RefusingConfig<
-		T.NameInvocationPattern.Config,
-		{ function: FunctionSlot; arguments: ArgumentsSlot },
-		T.NameInvocationPattern
-	>
-): T.NameInvocationPattern.Bound;
-export function buildNameInvocationPattern(config: T.NameInvocationPattern.Config): T.NameInvocationPattern.Bound {
-	currentHandle()?.admit?.(TSKindId.NameInvocationPattern, [config]);
-	const _function = config.function;
-	const _arguments = orDefault(
-		wrapHoisted(
-			config.arguments,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildArgumentList()
-					: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.ArgumentList
-		),
-		() => buildArgumentList()
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'name_invocation_pattern', { function: _function, arguments: _arguments });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NameInvocationPattern as const, { _function, _arguments });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.NameInvocationPattern as const);
-		storeCell(arena, record, 2, _function);
-		storeCell(arena, record, 3, _arguments);
-		const node = arena.view(record);
-		return node as unknown as T.NameInvocationPattern.Bound;
-	});
-}
-
-function buildNameInvocationPattern$patch(
-	source: object,
-	config: T.NameInvocationPattern.Config
-): T.NameInvocationPattern.Bound {
-	currentHandle()?.admit?.(TSKindId.NameInvocationPattern, [config]);
-	const _function = config.function;
-	const _arguments = orDefault(
-		wrapHoisted(
-			config.arguments,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildArgumentList()
-					: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.ArgumentList
-		),
-		() => buildArgumentList()
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'name_invocation_pattern', { function: _function, arguments: _arguments });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NameInvocationPattern as const, { _function, _arguments });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.NameInvocationPattern as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, carriedSlot(source, 'arguments', _arguments));
-		const node = arena.view(record);
-		return node as unknown as T.NameInvocationPattern.Bound;
-	});
-}
-function buildNameInvocationPattern$set(
-	source: object,
-	...[slot, input]:
-		| ['function', Partial<T.NameInvocationPattern.Config>]
-		| ['arguments', Partial<T.NameInvocationPattern.Config>]
-): T.NameInvocationPattern.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'function':
-			case 'arguments':
-				return buildNameInvocationPattern$patch(source, {
-					...(inputs.config as T.NameInvocationPattern.Config),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'function': {
-			const config = input;
-			const _function = config.function;
-			return setSlot(
-				source,
-				TSKindId.NameInvocationPattern as const,
-				'name_invocation_pattern',
-				0,
-				'function',
-				_function
-			) as unknown as T.NameInvocationPattern.Bound;
-		}
-		case 'arguments': {
-			const config = input;
-			const _arguments = orDefault(
-				wrapHoisted(
-					config.arguments,
-					(v: readonly never[]) =>
-						v.length === 0
-							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])),
-					TSKindId.ArgumentList
-				),
-				() => buildArgumentList()
-			);
-			return setSlot(
-				source,
-				TSKindId.NameInvocationPattern as const,
-				'name_invocation_pattern',
-				1,
-				'arguments',
-				_arguments
-			) as unknown as T.NameInvocationPattern.Bound;
-		}
-	}
-}
-function withNameInvocationPattern(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>) =>
-				rebuilt(node, handle, () => buildNameInvocationPattern$set(node, 'function', { function: value }))
-			);
-		case 'arguments':
-			return hoistedWith(
-				node,
-				'arguments',
-				'_arguments',
-				'arguments',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'arguments',
-									kind: TSKindId.ArgumentList as const,
-									items: 'arguments',
-									optional: false,
-									make: buildArgumentList
-								},
-								(value: Admit<NonNullable<T.NameInvocationPattern.Config>['arguments']>) =>
-									buildNameInvocationPattern$set(node, 'arguments', { arguments: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ArgumentList
-			);
-	}
-	throw new Error(`name_invocation_pattern has no $with.${setter}`);
-}
-
-export function buildComplexInvocationExpression<
-	FunctionSlot extends T.ComplexInvocationExpression.Config['function'],
-	ArgumentsSlot extends T.ComplexInvocationExpression.Config['arguments']
->(
-	config: RefusingConfig<T.ComplexInvocationExpression.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>
-): T.ComplexInvocationExpression.Bound;
-export function buildComplexInvocationExpression(
-	config: T.ComplexInvocationExpression.Config
-): T.ComplexInvocationExpression.Bound {
-	currentHandle()?.admit?.(TSKindId.ComplexInvocationExpression, [config]);
-	const _function = config.function;
-	const _arguments = orDefault(
-		wrapHoisted(
-			config.arguments,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildArgumentList()
-					: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.ArgumentList
-		),
-		() => buildArgumentList()
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'complex_invocation_expression', { function: _function, arguments: _arguments });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ComplexInvocationExpression as const, { _function, _arguments });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ComplexInvocationExpression as const);
-		storeCell(arena, record, 2, _function);
-		storeCell(arena, record, 3, _arguments);
-		const node = arena.view(record);
-		return node as unknown as T.ComplexInvocationExpression.Bound;
-	});
-}
-
-function buildComplexInvocationExpression$patch(
-	source: object,
-	config: T.ComplexInvocationExpression.Config
-): T.ComplexInvocationExpression.Bound {
-	currentHandle()?.admit?.(TSKindId.ComplexInvocationExpression, [config]);
-	const _function = config.function;
-	const _arguments = orDefault(
-		wrapHoisted(
-			config.arguments,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildArgumentList()
-					: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.ArgumentList
-		),
-		() => buildArgumentList()
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'complex_invocation_expression', { function: _function, arguments: _arguments });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ComplexInvocationExpression as const, { _function, _arguments });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ComplexInvocationExpression as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, carriedSlot(source, 'arguments', _arguments));
-		const node = arena.view(record);
-		return node as unknown as T.ComplexInvocationExpression.Bound;
-	});
-}
-function buildComplexInvocationExpression$set(
-	source: object,
-	...[slot, input]:
-		| ['function', Partial<T.ComplexInvocationExpression.Config>]
-		| ['arguments', Partial<T.ComplexInvocationExpression.Config>]
-): T.ComplexInvocationExpression.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'function':
-			case 'arguments':
-				return buildComplexInvocationExpression$patch(source, {
-					...(inputs.config as T.ComplexInvocationExpression.Config),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'function': {
-			const config = input;
-			const _function = config.function;
-			return setSlot(
-				source,
-				TSKindId.ComplexInvocationExpression as const,
-				'complex_invocation_expression',
-				0,
-				'function',
-				_function
-			) as unknown as T.ComplexInvocationExpression.Bound;
-		}
-		case 'arguments': {
-			const config = input;
-			const _arguments = orDefault(
-				wrapHoisted(
-					config.arguments,
-					(v: readonly never[]) =>
-						v.length === 0
-							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])),
-					TSKindId.ArgumentList
-				),
-				() => buildArgumentList()
-			);
-			return setSlot(
-				source,
-				TSKindId.ComplexInvocationExpression as const,
-				'complex_invocation_expression',
-				1,
-				'arguments',
-				_arguments
-			) as unknown as T.ComplexInvocationExpression.Bound;
-		}
-	}
-}
-function withComplexInvocationExpression(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'function':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						| T.MemberAccessExpression
-						| T.ElementAccessExpression
-						| T.InvocationExpression
-						| T.ParenthesizedExpression
-						| T.ConditionalAccessExpression
-						| T.CastExpression
-					>
-				) => rebuilt(node, handle, () => buildComplexInvocationExpression$set(node, 'function', { function: value }))
-			);
-		case 'arguments':
-			return hoistedWith(
-				node,
-				'arguments',
-				'_arguments',
-				'arguments',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'arguments',
-									kind: TSKindId.ArgumentList as const,
-									items: 'arguments',
-									optional: false,
-									make: buildArgumentList
-								},
-								(value: Admit<NonNullable<T.ComplexInvocationExpression.Config>['arguments']>) =>
-									buildComplexInvocationExpression$set(node, 'arguments', { arguments: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ArgumentList
-			);
-	}
-	throw new Error(`complex_invocation_expression has no $with.${setter}`);
 }
 
 export const buildDiscard: TSKindId.Discard = TSKindId.Discard;
@@ -15768,21 +15345,92 @@ function withPrefixUnaryExpression(node: object, setter: string, args: readonly 
 	throw new Error(`prefix_unary_expression has no $with.${setter}`);
 }
 
-export function buildPointerIndirectionExpression<V extends Admit<T.LvalueExpression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerIndirectionExpression, 'lvalueExpression'>>
+export function buildPointerIndirectionExpression<
+	V extends Admit<
+		| TSKindId.BaseKeyword
+		| TSKindId.ThisKeyword
+		| T.Identifier
+		| T.GenericName
+		| T.Literal
+		| T.InterpolatedStringExpression
+		| T.ParenthesizedExpression
+		| T.ParenthesizedLvalueExpression
+		| T.TupleExpression
+		| T.MemberAccessExpression
+		| T.ConditionalAccessExpression
+		| T.InvocationExpression
+		| T.ElementAccessExpression
+		| T.PostfixUnaryExpression
+		| T.ObjectCreationExpression
+		| T.ImplicitObjectCreationExpression
+		| T.AnonymousObjectCreationExpression
+		| T.ArrayCreationExpression
+		| T.ImplicitArrayCreationExpression
+		| T.StackallocExpression
+		| T.ImplicitStackallocExpression
+		| T.CollectionExpression
+		| T.AnonymousMethodExpression
+		| T.CheckedExpression
+		| T.DefaultExpression
+		| T.SizeofExpression
+		| T.TypeofExpression
+		| T.MakerefExpression
+		| T.ReftypeExpression
+		| T.RefvalueExpression
+		| T.PrefixUnaryExpression
+		| T.CastExpression
+		| T.AwaitExpression
+		| T.PointerIndirectionExpression
+	>
+>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerIndirectionExpression, 'expression'>>
 ): T.PointerIndirectionExpression.Bound;
 export function buildPointerIndirectionExpression(
-	value: Admit<T.LvalueExpression>
+	value: Admit<
+		| TSKindId.BaseKeyword
+		| TSKindId.ThisKeyword
+		| T.Identifier
+		| T.GenericName
+		| T.Literal
+		| T.InterpolatedStringExpression
+		| T.ParenthesizedExpression
+		| T.ParenthesizedLvalueExpression
+		| T.TupleExpression
+		| T.MemberAccessExpression
+		| T.ConditionalAccessExpression
+		| T.InvocationExpression
+		| T.ElementAccessExpression
+		| T.PostfixUnaryExpression
+		| T.ObjectCreationExpression
+		| T.ImplicitObjectCreationExpression
+		| T.AnonymousObjectCreationExpression
+		| T.ArrayCreationExpression
+		| T.ImplicitArrayCreationExpression
+		| T.StackallocExpression
+		| T.ImplicitStackallocExpression
+		| T.CollectionExpression
+		| T.AnonymousMethodExpression
+		| T.CheckedExpression
+		| T.DefaultExpression
+		| T.SizeofExpression
+		| T.TypeofExpression
+		| T.MakerefExpression
+		| T.ReftypeExpression
+		| T.RefvalueExpression
+		| T.PrefixUnaryExpression
+		| T.CastExpression
+		| T.AwaitExpression
+		| T.PointerIndirectionExpression
+	>
 ): T.PointerIndirectionExpression.Bound {
-	const _lvalue_expression = kindIdStorage<NonNullable<T.PointerIndirectionExpression['_lvalue_expression']>>(value);
+	const _expression = kindIdStorage<NonNullable<T.PointerIndirectionExpression['_expression']>>(value);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'pointer_indirection_expression', { lvalueExpression: _lvalue_expression });
+	if (handle !== undefined) admitChildren(handle, 'pointer_indirection_expression', { expression: _expression });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.PointerIndirectionExpression as const, { _lvalue_expression });
+	handle?.verifyStored?.(TSKindId.PointerIndirectionExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PointerIndirectionExpression as const);
-		storeCell(arena, record, 2, _lvalue_expression);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.PointerIndirectionExpression.Bound;
 	});
@@ -15790,17 +15438,51 @@ export function buildPointerIndirectionExpression(
 
 function buildPointerIndirectionExpression$patch(
 	source: object,
-	value: Admit<T.LvalueExpression>
+	value: Admit<
+		| TSKindId.BaseKeyword
+		| TSKindId.ThisKeyword
+		| T.Identifier
+		| T.GenericName
+		| T.Literal
+		| T.InterpolatedStringExpression
+		| T.ParenthesizedExpression
+		| T.ParenthesizedLvalueExpression
+		| T.TupleExpression
+		| T.MemberAccessExpression
+		| T.ConditionalAccessExpression
+		| T.InvocationExpression
+		| T.ElementAccessExpression
+		| T.PostfixUnaryExpression
+		| T.ObjectCreationExpression
+		| T.ImplicitObjectCreationExpression
+		| T.AnonymousObjectCreationExpression
+		| T.ArrayCreationExpression
+		| T.ImplicitArrayCreationExpression
+		| T.StackallocExpression
+		| T.ImplicitStackallocExpression
+		| T.CollectionExpression
+		| T.AnonymousMethodExpression
+		| T.CheckedExpression
+		| T.DefaultExpression
+		| T.SizeofExpression
+		| T.TypeofExpression
+		| T.MakerefExpression
+		| T.ReftypeExpression
+		| T.RefvalueExpression
+		| T.PrefixUnaryExpression
+		| T.CastExpression
+		| T.AwaitExpression
+		| T.PointerIndirectionExpression
+	>
 ): T.PointerIndirectionExpression.Bound {
-	const _lvalue_expression = kindIdStorage<NonNullable<T.PointerIndirectionExpression['_lvalue_expression']>>(value);
+	const _expression = kindIdStorage<NonNullable<T.PointerIndirectionExpression['_expression']>>(value);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'pointer_indirection_expression', { lvalueExpression: _lvalue_expression });
+	if (handle !== undefined) admitChildren(handle, 'pointer_indirection_expression', { expression: _expression });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.PointerIndirectionExpression as const, { _lvalue_expression });
+	handle?.verifyStored?.(TSKindId.PointerIndirectionExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PointerIndirectionExpression as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'lvalueExpression', _lvalue_expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.PointerIndirectionExpression.Bound;
 	});
@@ -15808,9 +15490,49 @@ function buildPointerIndirectionExpression$patch(
 function withPointerIndirectionExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'lvalueExpression':
-			return applySetter(args, (value: Admit<NonNullable<T.LvalueExpression>>) =>
-				rebuilt(node, handle, () => buildPointerIndirectionExpression$patch(node, value))
+		case 'expression':
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							| TSKindId.BaseKeyword
+							| TSKindId.ThisKeyword
+							| T.Identifier
+							| T.GenericName
+							| T.Literal
+							| T.InterpolatedStringExpression
+							| T.ParenthesizedExpression
+							| T.ParenthesizedLvalueExpression
+							| T.TupleExpression
+							| T.MemberAccessExpression
+							| T.ConditionalAccessExpression
+							| T.InvocationExpression
+							| T.ElementAccessExpression
+							| T.PostfixUnaryExpression
+							| T.ObjectCreationExpression
+							| T.ImplicitObjectCreationExpression
+							| T.AnonymousObjectCreationExpression
+							| T.ArrayCreationExpression
+							| T.ImplicitArrayCreationExpression
+							| T.StackallocExpression
+							| T.ImplicitStackallocExpression
+							| T.CollectionExpression
+							| T.AnonymousMethodExpression
+							| T.CheckedExpression
+							| T.DefaultExpression
+							| T.SizeofExpression
+							| T.TypeofExpression
+							| T.MakerefExpression
+							| T.ReftypeExpression
+							| T.RefvalueExpression
+							| T.PrefixUnaryExpression
+							| T.CastExpression
+							| T.AwaitExpression
+							| T.PointerIndirectionExpression
+						>
+					>
+				) => rebuilt(node, handle, () => buildPointerIndirectionExpression$patch(node, value))
 			);
 	}
 	throw new Error(`pointer_indirection_expression has no $with.${setter}`);
@@ -28097,173 +27819,19 @@ function withForStatementConditionsInitializer(node: object, setter: string, arg
 	throw new Error(`for_statement_conditions_initializer has no $with.${setter}`);
 }
 
-export function buildSwitchSectionArm1<
-	PatternSlot extends T.SwitchSectionArm1.Config['pattern'],
-	WhenClauseSlot extends T.SwitchSectionArm1.Config['whenClause']
->(
-	config: RefusingConfig<T.SwitchSectionArm1.Config, { pattern: PatternSlot; whenClause: WhenClauseSlot }>
-): T.SwitchSectionArm1.Bound;
-export function buildSwitchSectionArm1(config: T.SwitchSectionArm1.Config): T.SwitchSectionArm1.Bound {
-	currentHandle()?.admit?.(TSKindId.SwitchSectionArm1, [config]);
-	const _pattern = kindIdStorage<NonNullable<T.SwitchSectionArm1['_pattern']>>(config.pattern);
-	const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'switch_section_arm1', { pattern: _pattern, whenClause: _when_clause });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.SwitchSectionArm1 as const, { _pattern, _when_clause });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.SwitchSectionArm1 as const);
-		storeCell(arena, record, 2, _pattern);
-		storeCell(arena, record, 3, _when_clause);
-		const node = arena.view(record);
-		return node as unknown as T.SwitchSectionArm1.Bound;
-	});
-}
-
-function buildSwitchSectionArm1$patch(source: object, config: T.SwitchSectionArm1.Config): T.SwitchSectionArm1.Bound {
-	currentHandle()?.admit?.(TSKindId.SwitchSectionArm1, [config]);
-	const _pattern = kindIdStorage<NonNullable<T.SwitchSectionArm1['_pattern']>>(config.pattern);
-	const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'switch_section_arm1', { pattern: _pattern, whenClause: _when_clause });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.SwitchSectionArm1 as const, { _pattern, _when_clause });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.SwitchSectionArm1 as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
-		patchCell(arena, record, 3, carriedSlot(source, 'whenClause', _when_clause));
-		const node = arena.view(record);
-		return node as unknown as T.SwitchSectionArm1.Bound;
-	});
-}
-function buildSwitchSectionArm1$set(
-	source: object,
-	...[slot, input]:
-		| ['pattern', Partial<T.SwitchSectionArm1.Config>]
-		| ['whenClause', Partial<T.SwitchSectionArm1.Config>]
-): T.SwitchSectionArm1.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'pattern':
-			case 'whenClause':
-				return buildSwitchSectionArm1$patch(source, { ...(inputs.config as T.SwitchSectionArm1.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'pattern': {
-			const config = input;
-			const _pattern = kindIdStorage<NonNullable<T.SwitchSectionArm1['_pattern']>>(config.pattern);
-			return setSlot(
-				source,
-				TSKindId.SwitchSectionArm1 as const,
-				'switch_section_arm1',
-				0,
-				'pattern',
-				_pattern
-			) as unknown as T.SwitchSectionArm1.Bound;
-		}
-		case 'whenClause': {
-			const config = input;
-			const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
-			return setSlot(
-				source,
-				TSKindId.SwitchSectionArm1 as const,
-				'switch_section_arm1',
-				1,
-				'whenClause',
-				_when_clause
-			) as unknown as T.SwitchSectionArm1.Bound;
-		}
-	}
-}
-function withSwitchSectionArm1(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.SwitchSectionArm1.Config>['pattern']>) =>
-				rebuilt(node, handle, () => buildSwitchSectionArm1$set(node, 'pattern', { pattern: value }))
-			);
-		case 'whenClause':
-			return hoistedWith(
-				node,
-				'whenClause',
-				'_when_clause',
-				'expression',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.SwitchSectionArm1.Config>['whenClause']>) =>
-						rebuilt(node, handle, () => buildSwitchSectionArm1$set(node, 'whenClause', { whenClause: value }))
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildWhenClause(v), TSKindId.WhenClause)),
-				TSKindId.WhenClause
-			);
-	}
-	throw new Error(`switch_section_arm1 has no $with.${setter}`);
-}
-
-export function buildSwitchSectionArm2<V extends Admit<T.Expression | T.SwitchSectionArm1>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.SwitchSectionArm2, 'content'>>
-): T.SwitchSectionArm2.Bound;
-export function buildSwitchSectionArm2(value: Admit<T.Expression | T.SwitchSectionArm1>): T.SwitchSectionArm2.Bound {
-	const _content = kindIdStorage<NonNullable<T.SwitchSectionArm2['_content']>>(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'switch_section_arm2', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.SwitchSectionArm2 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.SwitchSectionArm2 as const);
-		storeCell(arena, record, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.SwitchSectionArm2.Bound;
-	});
-}
-
-function buildSwitchSectionArm2$patch(
-	source: object,
-	value: Admit<T.Expression | T.SwitchSectionArm1>
-): T.SwitchSectionArm2.Bound {
-	const _content = kindIdStorage<NonNullable<T.SwitchSectionArm2['_content']>>(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'switch_section_arm2', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.SwitchSectionArm2 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.SwitchSectionArm2 as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.SwitchSectionArm2.Bound;
-	});
-}
-function withSwitchSectionArm2(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.SwitchSectionArm1>>) =>
-				rebuilt(node, handle, () => buildSwitchSectionArm2$patch(node, value))
-			);
-	}
-	throw new Error(`switch_section_arm2 has no $with.${setter}`);
-}
-
-export function buildListPatternElements<A extends NonEmptyArgs<Admit<T.Pattern | TSKindId.DotDot>>>(
+export function buildListPatternElements<A extends NonEmptyArgs<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternElements>;
-export function buildListPatternElements<V extends ListItems<NonEmptyArgs<Admit<T.Pattern | TSKindId.DotDot>>>>(
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildListPatternElements>;
-export function buildListPatternElements<A extends NonEmptyArgs<Admit<T.Pattern | TSKindId.DotDot>>>(
+export function buildListPatternElements<
+	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildListPatternElements>;
+export function buildListPatternElements<A extends NonEmptyArgs<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternElements>;
-export function buildListPatternElements<V extends ListItems<NonEmptyArgs<Admit<T.Pattern | TSKindId.DotDot>>>>(
+export function buildListPatternElements<
+	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>>
+>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildListPatternElements>;
@@ -28278,15 +27846,15 @@ export function buildListPatternElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>;
 	return _buildListPatternElements(elements, options);
 }
 function _buildListPatternElements(
-	elements: NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternElements, elements);
-	const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern');
+	const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern / SlicePattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_elements', { items: _item });
@@ -28303,11 +27871,11 @@ function _buildListPatternElements(
 
 function _buildListPatternElements$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternElements, elements);
-	const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern');
+	const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern / SlicePattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_elements', { items: _item });
@@ -28324,7 +27892,7 @@ function _buildListPatternElements$patch(
 function _buildListPatternElements$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>]
+		| ['items', NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.ListPatternElements.Bound {
 	if (!patchesByCopy(source)) {
@@ -28339,7 +27907,7 @@ function _buildListPatternElements$set(
 			case 'delimiter':
 				return _buildListPatternElements$patch(
 					source,
-					inputs.elements as NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>,
+					inputs.elements as NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>,
 					{
 						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
 						...input
@@ -28350,7 +27918,7 @@ function _buildListPatternElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern');
+			const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern / SlicePattern');
 			return setSlot(
 				source,
 				TSKindId.ListPatternElements as const,
@@ -28382,7 +27950,7 @@ function withListPatternElements(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>) =>
 				rebuilt(node, handle, () =>
 					typeof vs[0] === 'object' &&
 					vs[0] !== null &&
@@ -30704,6 +30272,45 @@ function withAnonymousObjectMemberDeclaratorArm(node: object, setter: string, ar
 	throw new Error(`anonymous_object_member_declarator_arm has no $with.${setter}`);
 }
 
+export function buildSlicePattern<V extends Admit<T.Pattern>>(value: V & RefuseUndeclared<V>): T.SlicePattern.Bound;
+export function buildSlicePattern(value: Admit<T.Pattern>): T.SlicePattern.Bound {
+	const _pattern = kindIdStorage<NonNullable<T.SlicePattern['_pattern']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'slice_pattern', { pattern: _pattern });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.SlicePattern as const, { _pattern });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.SlicePattern as const);
+		storeCell(arena, record, 2, _pattern);
+		const node = arena.view(record);
+		return node as unknown as T.SlicePattern.Bound;
+	});
+}
+
+function buildSlicePattern$patch(source: object, value: Admit<T.Pattern>): T.SlicePattern.Bound {
+	const _pattern = kindIdStorage<NonNullable<T.SlicePattern['_pattern']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'slice_pattern', { pattern: _pattern });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.SlicePattern as const, { _pattern });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.SlicePattern as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
+		const node = arena.view(record);
+		return node as unknown as T.SlicePattern.Bound;
+	});
+}
+function withSlicePattern(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'pattern':
+			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
+				rebuilt(node, handle, () => buildSlicePattern$patch(node, value))
+			);
+	}
+	throw new Error(`slice_pattern has no $with.${setter}`);
+}
+
 export const buildRefReadonly: TSKindId.RefReadonly = TSKindId.RefReadonly;
 
 export function buildOrdering<ExpressionSlot extends ConfigOf<T.Ordering>['expression']>(
@@ -32497,6 +32104,118 @@ function withUsingDirectiveAlias(node: object, setter: string, args: readonly un
 	throw new Error(`using_directive_alias has no $with.${setter}`);
 }
 
+export function buildSwitchSectionCase<
+	PatternSlot extends T.SwitchSectionCase.Config['pattern'],
+	WhenClauseSlot extends T.SwitchSectionCase.Config['whenClause']
+>(
+	config: RefusingConfig<T.SwitchSectionCase.Config, { pattern: PatternSlot; whenClause: WhenClauseSlot }>
+): T.SwitchSectionCase.Bound;
+export function buildSwitchSectionCase(config: T.SwitchSectionCase.Config): T.SwitchSectionCase.Bound {
+	currentHandle()?.admit?.(TSKindId.SwitchSectionCase, [config]);
+	const _pattern = kindIdStorage<NonNullable<T.SwitchSectionCase['_pattern']>>(config.pattern);
+	const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'switch_section_case', { pattern: _pattern, whenClause: _when_clause });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.SwitchSectionCase as const, { _pattern, _when_clause });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.SwitchSectionCase as const);
+		storeCell(arena, record, 2, _pattern);
+		storeCell(arena, record, 3, _when_clause);
+		const node = arena.view(record);
+		return node as unknown as T.SwitchSectionCase.Bound;
+	});
+}
+
+function buildSwitchSectionCase$patch(source: object, config: T.SwitchSectionCase.Config): T.SwitchSectionCase.Bound {
+	currentHandle()?.admit?.(TSKindId.SwitchSectionCase, [config]);
+	const _pattern = kindIdStorage<NonNullable<T.SwitchSectionCase['_pattern']>>(config.pattern);
+	const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'switch_section_case', { pattern: _pattern, whenClause: _when_clause });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.SwitchSectionCase as const, { _pattern, _when_clause });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.SwitchSectionCase as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 3, carriedSlot(source, 'whenClause', _when_clause));
+		const node = arena.view(record);
+		return node as unknown as T.SwitchSectionCase.Bound;
+	});
+}
+function buildSwitchSectionCase$set(
+	source: object,
+	...[slot, input]:
+		| ['pattern', Partial<T.SwitchSectionCase.Config>]
+		| ['whenClause', Partial<T.SwitchSectionCase.Config>]
+): T.SwitchSectionCase.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'pattern':
+			case 'whenClause':
+				return buildSwitchSectionCase$patch(source, { ...(inputs.config as T.SwitchSectionCase.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'pattern': {
+			const config = input;
+			const _pattern = kindIdStorage<NonNullable<T.SwitchSectionCase['_pattern']>>(config.pattern);
+			return setSlot(
+				source,
+				TSKindId.SwitchSectionCase as const,
+				'switch_section_case',
+				0,
+				'pattern',
+				_pattern
+			) as unknown as T.SwitchSectionCase.Bound;
+		}
+		case 'whenClause': {
+			const config = input;
+			const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
+			return setSlot(
+				source,
+				TSKindId.SwitchSectionCase as const,
+				'switch_section_case',
+				1,
+				'whenClause',
+				_when_clause
+			) as unknown as T.SwitchSectionCase.Bound;
+		}
+	}
+}
+function withSwitchSectionCase(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'pattern':
+			return applySetter(args, (value: Admit<NonNullable<T.SwitchSectionCase.Config>['pattern']>) =>
+				rebuilt(node, handle, () => buildSwitchSectionCase$set(node, 'pattern', { pattern: value }))
+			);
+		case 'whenClause':
+			return hoistedWith(
+				node,
+				'whenClause',
+				'_when_clause',
+				'expression',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.SwitchSectionCase.Config>['whenClause']>) =>
+						rebuilt(node, handle, () => buildSwitchSectionCase$set(node, 'whenClause', { whenClause: value }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildWhenClause(v), TSKindId.WhenClause)),
+				TSKindId.WhenClause
+			);
+	}
+	throw new Error(`switch_section_case has no $with.${setter}`);
+}
+
 export function buildInterpolationRegularStart(text: string): LeafLiteral<T.InterpolationRegularStart.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`interpolation_regular_start: text must be a string: ${describeValue(text)}`);
@@ -33178,8 +32897,6 @@ export type FluentKindMap = {
 	local_function_statement: T.LocalFunctionStatement.Bound;
 	parenthesized_pattern_with_designation: T.ParenthesizedPatternWithDesignation.Bound;
 	constant_pattern: T.ConstantPattern.Bound;
-	name_invocation_pattern: T.NameInvocationPattern.Bound;
-	complex_invocation_expression: T.ComplexInvocationExpression.Bound;
 	discard: T.Discard;
 	parenthesized_pattern: T.ParenthesizedPattern.Bound;
 	var_pattern: T.VarPattern.Bound;
@@ -33315,8 +33032,6 @@ export type FluentKindMap = {
 	enum_member_declaration_list_elements: T.EnumMemberDeclarationListElements.Bound;
 	arguments: T.Arguments.Bound;
 	for_statement_conditions_initializer: T.ForStatementConditionsInitializer.Bound;
-	switch_section_arm1: T.SwitchSectionArm1.Bound;
-	switch_section_arm2: T.SwitchSectionArm2.Bound;
 	list_pattern_elements: T.ListPatternElements.Bound;
 	subpatterns: T.Subpatterns.Bound;
 	switch_expression_arms: T.SwitchExpressionArms.Bound;
@@ -33335,6 +33050,7 @@ export type FluentKindMap = {
 	subpattern_arm: T.SubpatternArm.Bound;
 	query_body_group: T.QueryBodyGroup.Bound;
 	anonymous_object_member_declarator_arm: T.AnonymousObjectMemberDeclaratorArm.Bound;
+	slice_pattern: T.SlicePattern.Bound;
 	ref_readonly: T.RefReadonly;
 	ordering: T.Ordering.Bound;
 	switch_statement_parenthesized: T.SwitchStatementParenthesized.Bound;
@@ -33353,6 +33069,7 @@ export type FluentKindMap = {
 	record_base_names: T.RecordBaseNames.Bound;
 	record_base_primary_constructor: T.RecordBasePrimaryConstructor.Bound;
 	using_directive_alias: T.UsingDirectiveAlias.Bound;
+	switch_section_case: T.SwitchSectionCase.Bound;
 	interpolation_regular_start: T.InterpolationRegularStart;
 	interpolation_verbatim_start: T.InterpolationVerbatimStart;
 	interpolation_raw_start: T.InterpolationRawStart;
@@ -33475,8 +33192,6 @@ export const _factoryMap = {
 	local_function_statement: buildLocalFunctionStatement,
 	parenthesized_pattern_with_designation: buildParenthesizedPatternWithDesignation,
 	constant_pattern: buildConstantPattern,
-	name_invocation_pattern: buildNameInvocationPattern,
-	complex_invocation_expression: buildComplexInvocationExpression,
 	discard: buildDiscard,
 	parenthesized_pattern: buildParenthesizedPattern,
 	var_pattern: buildVarPattern,
@@ -33612,8 +33327,6 @@ export const _factoryMap = {
 	enum_member_declaration_list_elements: buildEnumMemberDeclarationListElements,
 	arguments: buildArguments,
 	for_statement_conditions_initializer: buildForStatementConditionsInitializer,
-	switch_section_arm1: buildSwitchSectionArm1,
-	switch_section_arm2: buildSwitchSectionArm2,
 	list_pattern_elements: buildListPatternElements,
 	subpatterns: buildSubpatterns,
 	switch_expression_arms: buildSwitchExpressionArms,
@@ -33632,6 +33345,7 @@ export const _factoryMap = {
 	subpattern_arm: buildSubpatternArm,
 	query_body_group: buildQueryBodyGroup,
 	anonymous_object_member_declarator_arm: buildAnonymousObjectMemberDeclaratorArm,
+	slice_pattern: buildSlicePattern,
 	ref_readonly: buildRefReadonly,
 	ordering: buildOrdering,
 	switch_statement_parenthesized: buildSwitchStatementParenthesized,
@@ -33650,6 +33364,7 @@ export const _factoryMap = {
 	record_base_names: buildRecordBaseNames,
 	record_base_primary_constructor: buildRecordBasePrimaryConstructor,
 	using_directive_alias: buildUsingDirectiveAlias,
+	switch_section_case: buildSwitchSectionCase,
 	interpolation_regular_start: buildInterpolationRegularStart,
 	interpolation_verbatim_start: buildInterpolationVerbatimStart,
 	interpolation_raw_start: buildInterpolationRawStart,
@@ -33675,387 +33390,384 @@ export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
 	withs: Object.freeze({
-		169: withVerbatimStringLiteral,
-		194: withShebangDirective,
-		199: withRealLiteralArm1,
-		200: withRealLiteralArm2,
-		201: withRealLiteralArm3,
-		202: withRealLiteralArm4,
-		207: withCommentArm1,
-		208: withCommentArm2,
-		252: withCompilationUnit,
-		254: withGlobalStatement,
-		255: withExternAliasDirective,
-		256: withUsingDirective,
-		257: withGlobalAttribute,
-		258: withAttribute,
-		259: withAttributeArgumentList,
-		260: withAttributeArgument,
-		261: withAttributeList,
-		264: withNamespaceDeclaration,
-		265: withFileScopedNamespaceDeclaration,
-		267: withClassDeclaration,
-		269: withStructDeclaration,
-		273: withEnumMemberDeclarationList,
-		274: withEnumMemberDeclaration,
-		275: withInterfaceDeclaration,
-		277: withDelegateDeclaration,
-		279: withRecordDeclaration,
-		283: withPrimaryConstructorBaseType,
-		285: withTypeParameterList,
-		286: withTypeParameter,
-		287: withBaseList,
-		288: withTypeParameterConstraintsClause,
-		291: withOperatorDeclaration,
-		292: withConversionOperatorDeclaration,
-		293: withDeclarationList,
-		295: withFieldDeclaration,
-		296: withConstructorDeclaration,
-		298: withDestructorDeclaration,
-		299: withMethodDeclaration,
-		300: withEventDeclaration,
-		301: withEventFieldDeclaration,
-		302: withAccessorList,
-		303: withAccessorDeclaration,
-		304: withIndexerDeclaration,
-		305: withBracketedParameterList,
-		306: withPropertyDeclaration,
-		307: withExplicitInterfaceSpecifier,
-		308: withParameterList,
-		309: withParameter,
-		310: withParameterArray,
-		311: withConstructorInitializer,
-		312: withArgumentList,
-		313: withTuplePattern,
-		314: withArgument,
-		315: withBlock,
-		316: withArrowExpressionClause,
-		318: withVariableDeclaration,
-		319: withUsingVariableDeclaration,
-		320: withVariableDeclarator,
-		321: withUsingVariableDeclarator,
-		322: withBracketedArgumentList,
-		324: withAliasQualifiedName,
-		326: withQualifiedName,
-		327: withGenericName,
-		331: withArrayType,
-		333: withArrayRankSpecifier,
-		334: withNullableType,
-		335: withPointerType,
-		337: withFunctionPointerType,
-		338: withCallingConvention,
-		339: withFunctionPointerParameter,
-		341: withRefType,
-		343: withScopedType,
-		345: withTupleType,
-		346: withTupleElement,
-		349: withCheckedStatement,
-		351: withDoStatement,
-		353: withExpressionStatement,
-		354: withFixedStatement,
-		355: withForStatement,
-		357: withReturnStatement,
-		358: withLockStatement,
-		359: withYieldStatement,
-		361: withSwitchBody,
-		362: withSwitchSection,
-		363: withThrowStatement,
-		364: withTryStatement,
-		365: withCatchClause,
-		366: withCatchDeclaration,
-		367: withCatchFilterClause,
-		368: withFinallyClause,
-		369: withUnsafeStatement,
-		370: withUsingStatement,
-		371: withForeachStatement,
-		373: withGotoStatement,
-		374: withLabeledStatement,
-		375: withIfStatement,
-		376: withWhileStatement,
-		377: withLocalDeclarationStatement,
-		378: withLocalFunctionStatement,
-		381: withParenthesizedPatternWithDesignation,
-		382: withConstantPattern,
-		383: withNameInvocationPattern,
-		384: withComplexInvocationExpression,
-		385: withParenthesizedPattern,
-		386: withVarPattern,
-		387: withTypePattern,
-		388: withListPattern,
-		389: withRecursivePattern,
-		390: withPositionalPatternClause,
-		391: withPropertyPatternClause,
-		392: withSubpattern,
-		393: withRelationalPattern,
-		394: withNegatedPattern,
-		395: withAndPattern,
-		396: withOrPattern,
-		397: withDeclarationPattern,
-		398: withVariableDesignation,
-		399: withParenthesizedVariableDesignation,
-		404: withAssignmentExpression,
-		405: withBinaryExpression,
-		406: withPostfixUnaryExpression,
-		407: withPrefixUnaryExpression,
-		408: withPointerIndirectionExpression,
-		409: withQueryExpression,
-		410: withFromClause,
-		413: withJoinClause,
-		416: withJoinIntoClause,
-		417: withLetClause,
-		418: withOrderByClause,
-		419: withWhereClause,
-		421: withGroupClause,
-		422: withSelectClause,
-		423: withConditionalExpression,
-		424: withConditionalAccessExpression,
-		425: withAsExpression,
-		426: withIsExpression,
-		427: withIsPatternExpression,
-		428: withCastExpression,
-		429: withCheckedExpression,
-		430: withInvocationExpression,
-		431: withSwitchExpression,
-		433: withSwitchExpressionArm,
-		434: withWhenClause,
-		435: withAwaitExpression,
-		436: withThrowExpression,
-		437: withElementAccessExpression,
-		438: withInterpolatedStringExpression,
-		442: withInterpolation,
-		443: withInterpolationAlignmentClause,
-		445: withMemberAccessExpression,
-		446: withMemberBindingExpression,
-		447: withObjectCreationExpression,
-		448: withParenthesizedExpression,
-		449: withParenthesizedLvalueExpression,
-		450: withLambdaExpression,
-		453: withArrayCreationExpression,
-		454: withAnonymousMethodExpression,
-		455: withAnonymousObjectCreationExpression,
-		457: withImplicitArrayCreationExpression,
-		458: withImplicitObjectCreationExpression,
-		459: withImplicitStackallocExpression,
-		460: withCollectionExpression,
-		461: withCollectionElement,
-		462: withExpressionElement,
-		463: withSpreadElement,
-		464: withInitializerExpression,
-		465: withDeclarationExpression,
-		466: withDefaultExpression,
-		467: withWithExpression,
-		469: withWithInitializer,
-		470: withSizeofExpression,
-		471: withTypeofExpression,
-		472: withMakerefExpression,
-		473: withRefExpression,
-		474: withReftypeExpression,
-		475: withRefvalueExpression,
-		476: withStackallocExpression,
-		477: withRangeExpression,
-		478: withTupleExpression,
-		480: withCharacterLiteral,
-		483: withStringLiteral,
-		485: withRawStringLiteral,
-		487: withPreprocIf,
-		488: withPreprocElse,
-		489: withPreprocElif,
-		490: withPreprocIfInTopLevel,
-		491: withPreprocElseInTopLevel,
-		492: withPreprocElifInTopLevel,
-		493: withPreprocIfInExpression,
-		494: withPreprocElseInExpression,
-		495: withPreprocElifInExpression,
-		496: withPreprocIfInEnumMemberDeclaration,
-		497: withPreprocElseInEnumMemberDeclaration,
-		498: withPreprocElifInEnumMemberDeclaration,
-		499: withPreprocIfInAttributeList,
-		500: withPreprocElseInAttributeList,
-		501: withPreprocElifInAttributeList,
-		503: withPreprocParenthesizedExpression,
-		504: withUnaryExpression,
-		505: withPreprocBinaryExpression,
-		506: withPreprocRegion,
-		507: withPreprocEndregion,
-		508: withPreprocLine,
-		509: withPreprocPragma,
-		510: withPreprocNullable,
-		511: withPreprocError,
-		512: withPreprocWarning,
-		513: withPreprocDefine,
-		514: withPreprocUndef,
-		515: withAttributes,
-		516: withEnumMemberDeclarationListElements,
-		518: withArguments,
-		519: withForStatementConditionsInitializer,
-		520: withSwitchSectionArm1,
-		521: withSwitchSectionArm2,
-		522: withListPatternElements,
-		523: withSubpatterns,
-		524: withSwitchExpressionArms,
-		525: withAnonymousObjectMemberDeclarators,
-		526: withCollectionElements,
-		527: withExpressions,
-		528: withWithInitializers,
-		529: withPreprocLineArm1,
-		530: withPreprocLineArm2,
-		531: withPreprocPragmaArm1,
-		532: withPreprocPragmaArm2,
-		533: withAttributeArgumentArm,
-		534: withPropertyDeclarationArm,
-		535: withCallingConventionArm,
-		536: withForeachStatementInitializerArm,
-		537: withSubpatternArm,
-		538: withQueryBodyGroup,
-		539: withAnonymousObjectMemberDeclaratorArm,
-		542: withOrdering,
-		543: withSwitchStatementParenthesized,
-		544: withSwitchStatementTuple,
-		549: withTypeParameterConstraintDefault,
-		550: withEnumDeclarationWithBody,
-		551: withEnumDeclarationWithoutBody,
-		552: withDeclarationListBodyWithBody,
-		554: withTypeArgumentListUnbound,
-		555: withTypeArgumentListBound,
-		556: withRecordBaseNames,
-		557: withRecordBasePrimaryConstructor,
-		558: withUsingDirectiveAlias,
-		610: withElementBindingExpression
+		170: withVerbatimStringLiteral,
+		195: withShebangDirective,
+		200: withRealLiteralArm1,
+		201: withRealLiteralArm2,
+		202: withRealLiteralArm3,
+		203: withRealLiteralArm4,
+		208: withCommentArm1,
+		209: withCommentArm2,
+		253: withCompilationUnit,
+		255: withGlobalStatement,
+		256: withExternAliasDirective,
+		257: withUsingDirective,
+		258: withGlobalAttribute,
+		259: withAttribute,
+		260: withAttributeArgumentList,
+		261: withAttributeArgument,
+		262: withAttributeList,
+		265: withNamespaceDeclaration,
+		266: withFileScopedNamespaceDeclaration,
+		268: withClassDeclaration,
+		270: withStructDeclaration,
+		274: withEnumMemberDeclarationList,
+		275: withEnumMemberDeclaration,
+		276: withInterfaceDeclaration,
+		278: withDelegateDeclaration,
+		280: withRecordDeclaration,
+		284: withPrimaryConstructorBaseType,
+		286: withTypeParameterList,
+		287: withTypeParameter,
+		288: withBaseList,
+		289: withTypeParameterConstraintsClause,
+		292: withOperatorDeclaration,
+		293: withConversionOperatorDeclaration,
+		294: withDeclarationList,
+		296: withFieldDeclaration,
+		297: withConstructorDeclaration,
+		299: withDestructorDeclaration,
+		300: withMethodDeclaration,
+		301: withEventDeclaration,
+		302: withEventFieldDeclaration,
+		303: withAccessorList,
+		304: withAccessorDeclaration,
+		305: withIndexerDeclaration,
+		306: withBracketedParameterList,
+		307: withPropertyDeclaration,
+		308: withExplicitInterfaceSpecifier,
+		309: withParameterList,
+		310: withParameter,
+		311: withParameterArray,
+		312: withConstructorInitializer,
+		313: withArgumentList,
+		314: withTuplePattern,
+		315: withArgument,
+		316: withBlock,
+		317: withArrowExpressionClause,
+		319: withVariableDeclaration,
+		320: withUsingVariableDeclaration,
+		321: withVariableDeclarator,
+		322: withUsingVariableDeclarator,
+		323: withBracketedArgumentList,
+		325: withAliasQualifiedName,
+		327: withQualifiedName,
+		328: withGenericName,
+		332: withArrayType,
+		334: withArrayRankSpecifier,
+		335: withNullableType,
+		336: withPointerType,
+		338: withFunctionPointerType,
+		339: withCallingConvention,
+		340: withFunctionPointerParameter,
+		342: withRefType,
+		344: withScopedType,
+		346: withTupleType,
+		347: withTupleElement,
+		350: withCheckedStatement,
+		352: withDoStatement,
+		354: withExpressionStatement,
+		355: withFixedStatement,
+		356: withForStatement,
+		358: withReturnStatement,
+		359: withLockStatement,
+		360: withYieldStatement,
+		362: withSwitchBody,
+		363: withSwitchSection,
+		364: withThrowStatement,
+		365: withTryStatement,
+		366: withCatchClause,
+		367: withCatchDeclaration,
+		368: withCatchFilterClause,
+		369: withFinallyClause,
+		370: withUnsafeStatement,
+		371: withUsingStatement,
+		372: withForeachStatement,
+		374: withGotoStatement,
+		375: withLabeledStatement,
+		376: withIfStatement,
+		377: withWhileStatement,
+		378: withLocalDeclarationStatement,
+		379: withLocalFunctionStatement,
+		382: withParenthesizedPatternWithDesignation,
+		383: withConstantPattern,
+		384: withParenthesizedPattern,
+		385: withVarPattern,
+		386: withTypePattern,
+		387: withListPattern,
+		388: withRecursivePattern,
+		389: withPositionalPatternClause,
+		390: withPropertyPatternClause,
+		391: withSubpattern,
+		392: withRelationalPattern,
+		393: withNegatedPattern,
+		394: withAndPattern,
+		395: withOrPattern,
+		396: withDeclarationPattern,
+		397: withVariableDesignation,
+		398: withParenthesizedVariableDesignation,
+		403: withAssignmentExpression,
+		404: withBinaryExpression,
+		405: withPostfixUnaryExpression,
+		406: withPrefixUnaryExpression,
+		407: withPointerIndirectionExpression,
+		408: withQueryExpression,
+		409: withFromClause,
+		412: withJoinClause,
+		415: withJoinIntoClause,
+		416: withLetClause,
+		417: withOrderByClause,
+		418: withWhereClause,
+		420: withGroupClause,
+		421: withSelectClause,
+		422: withConditionalExpression,
+		423: withConditionalAccessExpression,
+		424: withAsExpression,
+		425: withIsExpression,
+		426: withIsPatternExpression,
+		427: withCastExpression,
+		428: withCheckedExpression,
+		429: withInvocationExpression,
+		430: withSwitchExpression,
+		432: withSwitchExpressionArm,
+		433: withWhenClause,
+		434: withAwaitExpression,
+		435: withThrowExpression,
+		436: withElementAccessExpression,
+		437: withInterpolatedStringExpression,
+		441: withInterpolation,
+		442: withInterpolationAlignmentClause,
+		444: withMemberAccessExpression,
+		445: withMemberBindingExpression,
+		446: withObjectCreationExpression,
+		447: withParenthesizedExpression,
+		448: withParenthesizedLvalueExpression,
+		449: withLambdaExpression,
+		452: withArrayCreationExpression,
+		453: withAnonymousMethodExpression,
+		454: withAnonymousObjectCreationExpression,
+		456: withImplicitArrayCreationExpression,
+		457: withImplicitObjectCreationExpression,
+		458: withImplicitStackallocExpression,
+		459: withCollectionExpression,
+		460: withCollectionElement,
+		461: withExpressionElement,
+		462: withSpreadElement,
+		463: withInitializerExpression,
+		464: withDeclarationExpression,
+		465: withDefaultExpression,
+		466: withWithExpression,
+		468: withWithInitializer,
+		469: withSizeofExpression,
+		470: withTypeofExpression,
+		471: withMakerefExpression,
+		472: withRefExpression,
+		473: withReftypeExpression,
+		474: withRefvalueExpression,
+		475: withStackallocExpression,
+		476: withRangeExpression,
+		477: withTupleExpression,
+		479: withCharacterLiteral,
+		482: withStringLiteral,
+		484: withRawStringLiteral,
+		486: withPreprocIf,
+		487: withPreprocElse,
+		488: withPreprocElif,
+		489: withPreprocIfInTopLevel,
+		490: withPreprocElseInTopLevel,
+		491: withPreprocElifInTopLevel,
+		492: withPreprocIfInExpression,
+		493: withPreprocElseInExpression,
+		494: withPreprocElifInExpression,
+		495: withPreprocIfInEnumMemberDeclaration,
+		496: withPreprocElseInEnumMemberDeclaration,
+		497: withPreprocElifInEnumMemberDeclaration,
+		498: withPreprocIfInAttributeList,
+		499: withPreprocElseInAttributeList,
+		500: withPreprocElifInAttributeList,
+		502: withPreprocParenthesizedExpression,
+		503: withUnaryExpression,
+		504: withPreprocBinaryExpression,
+		505: withPreprocRegion,
+		506: withPreprocEndregion,
+		507: withPreprocLine,
+		508: withPreprocPragma,
+		509: withPreprocNullable,
+		510: withPreprocError,
+		511: withPreprocWarning,
+		512: withPreprocDefine,
+		513: withPreprocUndef,
+		514: withAttributes,
+		515: withEnumMemberDeclarationListElements,
+		517: withArguments,
+		518: withForStatementConditionsInitializer,
+		519: withListPatternElements,
+		520: withSubpatterns,
+		521: withSwitchExpressionArms,
+		522: withAnonymousObjectMemberDeclarators,
+		523: withCollectionElements,
+		524: withExpressions,
+		525: withWithInitializers,
+		526: withPreprocLineArm1,
+		527: withPreprocLineArm2,
+		528: withPreprocPragmaArm1,
+		529: withPreprocPragmaArm2,
+		530: withAttributeArgumentArm,
+		531: withPropertyDeclarationArm,
+		532: withCallingConventionArm,
+		533: withForeachStatementInitializerArm,
+		534: withSubpatternArm,
+		535: withQueryBodyGroup,
+		536: withAnonymousObjectMemberDeclaratorArm,
+		540: withSlicePattern,
+		544: withOrdering,
+		545: withSwitchStatementParenthesized,
+		546: withSwitchStatementTuple,
+		551: withTypeParameterConstraintDefault,
+		552: withEnumDeclarationWithBody,
+		553: withEnumDeclarationWithoutBody,
+		554: withDeclarationListBodyWithBody,
+		556: withTypeArgumentListUnbound,
+		557: withTypeArgumentListBound,
+		558: withRecordBaseNames,
+		559: withRecordBasePrimaryConstructor,
+		560: withUsingDirectiveAlias,
+		561: withSwitchSectionCase,
+		615: withElementBindingExpression
 	}),
 	words: Object.freeze({
-		169: 5,
-		194: 4,
-		199: 9,
-		200: 8,
+		170: 5,
+		195: 4,
+		200: 9,
 		201: 8,
-		202: 5,
-		207: 4,
+		202: 8,
+		203: 5,
 		208: 4,
-		252: 4,
-		254: 3,
+		209: 4,
+		253: 4,
 		255: 3,
-		256: 4,
+		256: 3,
 		257: 4,
 		258: 4,
-		259: 3,
-		260: 4,
+		259: 4,
+		260: 3,
 		261: 4,
-		264: 5,
-		265: 3,
-		267: 8,
-		269: 9,
-		273: 3,
-		274: 5,
-		275: 9,
-		277: 9,
-		279: 10,
-		283: 4,
-		285: 3,
-		286: 5,
-		287: 3,
-		288: 4,
-		291: 10,
-		292: 9,
-		293: 3,
-		295: 5,
-		296: 8,
-		298: 7,
-		299: 11,
-		300: 8,
-		301: 5,
-		302: 3,
-		303: 6,
-		304: 9,
-		305: 3,
-		306: 8,
-		307: 3,
+		262: 4,
+		265: 5,
+		266: 3,
+		268: 8,
+		270: 9,
+		274: 3,
+		275: 5,
+		276: 9,
+		278: 9,
+		280: 10,
+		284: 4,
+		286: 3,
+		287: 5,
+		288: 3,
+		289: 4,
+		292: 10,
+		293: 9,
+		294: 3,
+		296: 5,
+		297: 8,
+		299: 7,
+		300: 11,
+		301: 8,
+		302: 5,
+		303: 3,
+		304: 6,
+		305: 9,
+		306: 3,
+		307: 8,
 		308: 3,
-		309: 8,
-		310: 5,
-		311: 4,
-		312: 3,
+		309: 3,
+		310: 8,
+		311: 5,
+		312: 4,
 		313: 3,
-		314: 5,
-		315: 3,
+		314: 3,
+		315: 5,
 		316: 3,
-		318: 4,
+		317: 3,
 		319: 4,
-		320: 5,
-		321: 4,
-		322: 3,
-		324: 4,
-		326: 4,
+		320: 4,
+		321: 5,
+		322: 4,
+		323: 3,
+		325: 4,
 		327: 4,
-		331: 4,
-		333: 3,
+		328: 4,
+		332: 4,
 		334: 3,
 		335: 3,
-		337: 5,
-		338: 3,
-		339: 4,
-		341: 4,
-		343: 3,
-		345: 3,
-		346: 4,
-		349: 4,
-		351: 4,
-		353: 3,
-		354: 4,
-		355: 6,
-		357: 3,
-		358: 4,
-		359: 3,
-		361: 3,
-		362: 4,
-		363: 3,
-		364: 5,
-		365: 4,
+		336: 3,
+		338: 5,
+		339: 3,
+		340: 4,
+		342: 4,
+		344: 3,
+		346: 3,
+		347: 4,
+		350: 4,
+		352: 4,
+		354: 3,
+		355: 4,
+		356: 6,
+		358: 3,
+		359: 4,
+		360: 3,
+		362: 3,
+		363: 4,
+		364: 3,
+		365: 5,
 		366: 4,
-		367: 3,
+		367: 4,
 		368: 3,
 		369: 3,
-		370: 5,
-		371: 6,
-		373: 4,
+		370: 3,
+		371: 5,
+		372: 6,
 		374: 4,
-		375: 5,
-		376: 4,
-		377: 5,
-		378: 10,
-		381: 4,
-		382: 3,
-		383: 4,
-		384: 4,
+		375: 4,
+		376: 5,
+		377: 4,
+		378: 5,
+		379: 10,
+		382: 4,
+		383: 3,
+		384: 3,
 		385: 3,
 		386: 3,
-		387: 3,
-		388: 4,
-		389: 6,
+		387: 4,
+		388: 6,
+		389: 3,
 		390: 3,
-		391: 3,
+		391: 4,
 		392: 4,
-		393: 4,
-		394: 3,
+		393: 3,
+		394: 4,
 		395: 4,
 		396: 4,
-		397: 4,
+		397: 3,
 		398: 3,
-		399: 3,
+		403: 5,
 		404: 5,
-		405: 5,
+		405: 4,
 		406: 4,
-		407: 4,
-		408: 3,
-		409: 6,
-		410: 5,
-		413: 8,
-		416: 3,
-		417: 4,
+		407: 3,
+		408: 6,
+		409: 5,
+		412: 8,
+		415: 3,
+		416: 4,
+		417: 3,
 		418: 3,
-		419: 3,
-		421: 4,
-		422: 3,
-		423: 5,
+		420: 4,
+		421: 3,
+		422: 5,
+		423: 4,
 		424: 4,
 		425: 4,
 		426: 4,
@@ -34063,152 +33775,150 @@ export const builtViews: BuiltViews = Object.freeze({
 		428: 4,
 		429: 4,
 		430: 4,
-		431: 4,
-		433: 5,
+		432: 5,
+		433: 3,
 		434: 3,
 		435: 3,
-		436: 3,
-		437: 4,
-		438: 10,
-		442: 7,
-		443: 3,
-		445: 5,
-		446: 3,
-		447: 5,
+		436: 4,
+		437: 10,
+		441: 7,
+		442: 3,
+		444: 5,
+		445: 3,
+		446: 5,
+		447: 3,
 		448: 3,
-		449: 3,
-		450: 7,
-		453: 4,
-		454: 5,
-		455: 3,
+		449: 7,
+		452: 4,
+		453: 5,
+		454: 3,
+		456: 4,
 		457: 4,
-		458: 4,
+		458: 3,
 		459: 3,
 		460: 3,
 		461: 3,
 		462: 3,
 		463: 3,
-		464: 3,
-		465: 4,
-		466: 3,
-		467: 4,
-		469: 4,
+		464: 4,
+		465: 3,
+		466: 4,
+		468: 4,
+		469: 3,
 		470: 3,
 		471: 3,
 		472: 3,
 		473: 3,
-		474: 3,
+		474: 4,
 		475: 4,
 		476: 4,
-		477: 4,
-		478: 3,
-		480: 3,
-		483: 4,
-		485: 6,
-		487: 6,
-		488: 3,
+		477: 3,
+		479: 3,
+		482: 4,
+		484: 6,
+		486: 6,
+		487: 3,
+		488: 6,
 		489: 6,
-		490: 6,
-		491: 3,
+		490: 3,
+		491: 6,
 		492: 6,
-		493: 6,
-		494: 3,
+		493: 3,
+		494: 6,
 		495: 6,
-		496: 6,
-		497: 3,
+		496: 3,
+		497: 6,
 		498: 6,
-		499: 6,
-		500: 3,
-		501: 6,
+		499: 3,
+		500: 6,
+		502: 3,
 		503: 3,
-		504: 3,
-		505: 5,
+		504: 5,
+		505: 4,
 		506: 4,
 		507: 4,
 		508: 4,
-		509: 4,
-		510: 5,
+		509: 5,
+		510: 4,
 		511: 4,
 		512: 4,
 		513: 4,
-		514: 4,
+		514: 3,
 		515: 3,
-		516: 3,
+		517: 3,
 		518: 3,
 		519: 3,
-		520: 4,
+		520: 3,
 		521: 3,
 		522: 3,
 		523: 3,
 		524: 3,
 		525: 3,
-		526: 3,
-		527: 3,
-		528: 3,
-		529: 4,
-		530: 8,
+		526: 4,
+		527: 8,
+		528: 4,
+		529: 5,
+		530: 4,
 		531: 4,
-		532: 5,
+		532: 3,
 		533: 4,
 		534: 4,
-		535: 3,
+		535: 5,
 		536: 4,
-		537: 4,
-		538: 5,
-		539: 4,
-		542: 4,
-		543: 4,
+		540: 3,
 		544: 4,
-		549: 3,
-		550: 8,
-		551: 6,
-		552: 4,
-		554: 3,
-		555: 3,
+		545: 4,
+		546: 4,
+		551: 3,
+		552: 8,
+		553: 6,
+		554: 4,
 		556: 3,
-		557: 4,
-		558: 4,
-		610: 3
+		557: 3,
+		558: 3,
+		559: 4,
+		560: 4,
+		561: 4,
+		615: 3
 	}),
 	cells: Object.freeze({
-		169: 2,
-		194: 2,
-		199: 2,
+		170: 2,
+		195: 2,
 		200: 2,
 		201: 2,
 		202: 2,
-		207: 2,
+		203: 2,
 		208: 2,
-		252: 2,
-		254: 2,
+		209: 2,
+		253: 2,
 		255: 2,
-		256: 3,
-		257: 2,
+		256: 2,
+		257: 3,
 		258: 2,
 		259: 2,
 		260: 2,
 		261: 2,
-		264: 2,
+		262: 2,
 		265: 2,
-		267: 2,
-		269: 3,
-		273: 2,
+		266: 2,
+		268: 2,
+		270: 3,
 		274: 2,
 		275: 2,
-		277: 2,
-		279: 2,
-		283: 2,
-		285: 2,
+		276: 2,
+		278: 2,
+		280: 2,
+		284: 2,
 		286: 2,
 		287: 2,
 		288: 2,
-		291: 3,
-		292: 2,
+		289: 2,
+		292: 3,
 		293: 2,
-		295: 2,
+		294: 2,
 		296: 2,
-		298: 3,
-		299: 2,
+		297: 2,
+		299: 3,
 		300: 2,
 		301: 2,
 		302: 2,
@@ -34218,42 +33928,42 @@ export const builtViews: BuiltViews = Object.freeze({
 		306: 2,
 		307: 2,
 		308: 2,
-		309: 3,
-		310: 2,
+		309: 2,
+		310: 3,
 		311: 2,
 		312: 2,
 		313: 2,
 		314: 2,
 		315: 2,
 		316: 2,
-		318: 2,
+		317: 2,
 		319: 2,
 		320: 2,
 		321: 2,
 		322: 2,
-		324: 2,
-		326: 2,
+		323: 2,
+		325: 2,
 		327: 2,
-		331: 2,
-		333: 2,
+		328: 2,
+		332: 2,
 		334: 2,
 		335: 2,
-		337: 2,
+		336: 2,
 		338: 2,
 		339: 2,
-		341: 3,
-		343: 2,
-		345: 2,
+		340: 2,
+		342: 3,
+		344: 2,
 		346: 2,
-		349: 2,
-		351: 2,
-		353: 2,
+		347: 2,
+		350: 2,
+		352: 2,
 		354: 2,
 		355: 2,
-		357: 2,
+		356: 2,
 		358: 2,
 		359: 2,
-		361: 2,
+		360: 2,
 		362: 2,
 		363: 2,
 		364: 2,
@@ -34262,15 +33972,15 @@ export const builtViews: BuiltViews = Object.freeze({
 		367: 2,
 		368: 2,
 		369: 2,
-		370: 3,
+		370: 2,
 		371: 3,
-		373: 2,
+		372: 3,
 		374: 2,
 		375: 2,
 		376: 2,
-		377: 3,
-		378: 2,
-		381: 2,
+		377: 2,
+		378: 3,
+		379: 2,
 		382: 2,
 		383: 2,
 		384: 2,
@@ -34288,19 +33998,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		396: 2,
 		397: 2,
 		398: 2,
-		399: 2,
+		403: 2,
 		404: 2,
 		405: 2,
 		406: 2,
 		407: 2,
 		408: 2,
 		409: 2,
-		410: 2,
-		413: 2,
+		412: 2,
+		415: 2,
 		416: 2,
 		417: 2,
 		418: 2,
-		419: 2,
+		420: 2,
 		421: 2,
 		422: 2,
 		423: 2,
@@ -34311,25 +34021,25 @@ export const builtViews: BuiltViews = Object.freeze({
 		428: 2,
 		429: 2,
 		430: 2,
-		431: 2,
+		432: 2,
 		433: 2,
 		434: 2,
 		435: 2,
 		436: 2,
 		437: 2,
-		438: 2,
+		441: 2,
 		442: 2,
-		443: 2,
+		444: 2,
 		445: 2,
 		446: 2,
 		447: 2,
 		448: 2,
-		449: 2,
-		450: 3,
-		453: 2,
-		454: 3,
-		455: 2,
-		457: 3,
+		449: 3,
+		452: 2,
+		453: 3,
+		454: 2,
+		456: 3,
+		457: 2,
 		458: 2,
 		459: 2,
 		460: 2,
@@ -34339,7 +34049,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		464: 2,
 		465: 2,
 		466: 2,
-		467: 2,
+		468: 2,
 		469: 2,
 		470: 2,
 		471: 2,
@@ -34349,10 +34059,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		475: 2,
 		476: 2,
 		477: 2,
-		478: 2,
-		480: 2,
-		483: 2,
-		485: 2,
+		479: 2,
+		482: 2,
+		484: 2,
+		486: 2,
 		487: 2,
 		488: 2,
 		489: 2,
@@ -34367,7 +34077,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		498: 2,
 		499: 2,
 		500: 2,
-		501: 2,
+		502: 2,
 		503: 2,
 		504: 2,
 		505: 2,
@@ -34381,7 +34091,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		513: 2,
 		514: 2,
 		515: 2,
-		516: 2,
+		517: 2,
 		518: 2,
 		519: 2,
 		520: 2,
@@ -34401,30 +34111,29 @@ export const builtViews: BuiltViews = Object.freeze({
 		534: 2,
 		535: 2,
 		536: 2,
-		537: 2,
-		538: 2,
-		539: 2,
-		542: 2,
-		543: 2,
+		540: 2,
 		544: 2,
-		549: 2,
-		550: 2,
+		545: 2,
+		546: 2,
 		551: 2,
 		552: 2,
-		554: 3,
-		555: 2,
-		556: 2,
+		553: 2,
+		554: 2,
+		556: 3,
 		557: 2,
 		558: 2,
-		610: 2
+		559: 2,
+		560: 2,
+		561: 2,
+		615: 2
 	}),
 	places: Object.freeze({
-		169: [
+		170: [
 			[2, false, '_content'],
 			[3, false, '_content3']
 		],
-		194: [[2, false, '_content']],
-		199: [
+		195: [[2, false, '_content']],
+		200: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
@@ -34432,15 +34141,8 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_exponent'],
 			[7, false, '_content']
 		],
-		200: [
-			[2, false, '_fraction'],
-			[3, false, '_marker'],
-			[4, false, '_exponent_sign'],
-			[5, false, '_exponent'],
-			[6, false, '_content']
-		],
 		201: [
-			[2, false, '_integer'],
+			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent'],
@@ -34448,46 +34150,53 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		202: [
 			[2, false, '_integer'],
+			[3, false, '_marker'],
+			[4, false, '_exponent_sign'],
+			[5, false, '_exponent'],
+			[6, false, '_content']
+		],
+		203: [
+			[2, false, '_integer'],
 			[3, false, '_content']
 		],
-		207: [[2, false, '_content']],
 		208: [[2, false, '_content']],
-		252: [
+		209: [[2, false, '_content']],
+		253: [
 			[2, false, '_shebang_directive'],
 			[3, true, '_top_level_items']
 		],
-		254: [[2, false, '_statement']],
-		255: [[2, false, '_name']],
-		256: [
+		255: [[2, false, '_statement']],
+		256: [[2, false, '_name']],
+		257: [
 			[2, 0, '_global'],
 			[2, 1, '_static'],
 			[2, 2, '_unsafe'],
 			[3, false, '_content']
 		],
-		257: [
+		258: [
 			[2, false, '_operator'],
 			[3, false, '_attributes']
 		],
-		258: [
+		259: [
 			[2, false, '_name'],
 			[3, false, '_attribute_argument_list']
 		],
-		259: [[2, true, '_attribute_argument']],
-		260: [
+		260: [[2, true, '_attribute_argument']],
+		261: [
 			[2, false, '_attribute_argument_arm'],
 			[3, false, '_expression']
 		],
-		261: [
+		262: [
 			[2, false, '_attribute_target_specifier'],
 			[3, false, '_attributes']
 		],
-		264: [
+		265: [
 			[2, false, '_name'],
 			[3, false, '_body'],
 			[4, false, '_terminator']
 		],
-		265: [[2, false, '_name']],
-		267: [
+		266: [[2, false, '_name']],
+		268: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_name'],
@@ -34495,7 +34204,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, true, '_type_parameter_constraints_clause'],
 			[7, false, '_declaration_list_body']
 		],
-		269: [
+		270: [
 			[3, true, '_attribute_lists'],
 			[4, true, '_modifier'],
 			[2, 0, '_ref'],
@@ -34504,13 +34213,13 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, true, '_type_parameter_constraints_clause'],
 			[8, false, '_declaration_list_body']
 		],
-		273: [[2, false, '_elements']],
-		274: [
+		274: [[2, false, '_elements']],
+		275: [
 			[2, true, '_attribute_lists'],
 			[3, false, '_name'],
 			[4, false, '_value']
 		],
-		275: [
+		276: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_name'],
@@ -34519,7 +34228,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, true, '_type_parameter_constraints_clause'],
 			[8, false, '_declaration_list_body']
 		],
-		277: [
+		278: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_type'],
@@ -34528,7 +34237,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_parameters'],
 			[8, true, '_type_parameter_constraints_clause']
 		],
-		279: [
+		280: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_operator'],
@@ -34538,22 +34247,22 @@ export const builtViews: BuiltViews = Object.freeze({
 			[8, true, '_type_parameter_constraints_clause'],
 			[9, false, '_declaration_list_body']
 		],
-		283: [
+		284: [
 			[2, false, '_type'],
 			[3, false, '_argument_list']
 		],
-		285: [[2, true, '_type_parameter']],
-		286: [
+		286: [[2, true, '_type_parameter']],
+		287: [
 			[2, true, '_attribute_lists'],
 			[3, false, '_operator'],
 			[4, false, '_name']
 		],
-		287: [[2, true, '_type']],
-		288: [
+		288: [[2, true, '_type']],
+		289: [
 			[2, false, '_identifier'],
 			[3, true, '_type_parameter_constraint']
 		],
-		291: [
+		292: [
 			[3, true, '_attribute_lists'],
 			[4, true, '_modifier'],
 			[5, false, '_type'],
@@ -34563,7 +34272,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[8, false, '_parameters'],
 			[9, false, '_body']
 		],
-		292: [
+		293: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_operator'],
@@ -34572,13 +34281,13 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_parameters'],
 			[8, false, '_body']
 		],
-		293: [[2, true, '_declarations']],
-		295: [
+		294: [[2, true, '_declarations']],
+		296: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_variable_declaration']
 		],
-		296: [
+		297: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_name'],
@@ -34586,14 +34295,14 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_constructor_initializer'],
 			[7, false, '_body']
 		],
-		298: [
+		299: [
 			[3, true, '_attribute_lists'],
 			[2, 0, '_extern'],
 			[4, false, '_name'],
 			[5, false, '_parameters'],
 			[6, false, '_body']
 		],
-		299: [
+		300: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_returns'],
@@ -34604,7 +34313,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[9, true, '_type_parameter_constraints_clause'],
 			[10, false, '_body']
 		],
-		300: [
+		301: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_type'],
@@ -34612,19 +34321,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_name'],
 			[7, false, '_accessors']
 		],
-		301: [
+		302: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_variable_declaration']
 		],
-		302: [[2, true, '_accessor_declaration']],
-		303: [
+		303: [[2, true, '_accessor_declaration']],
+		304: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_name'],
 			[5, false, '_body']
 		],
-		304: [
+		305: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_type'],
@@ -34633,8 +34342,8 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_accessors'],
 			[8, false, '_value']
 		],
-		305: [[2, true, '_element']],
-		306: [
+		306: [[2, true, '_element']],
+		307: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_type'],
@@ -34642,9 +34351,9 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_name'],
 			[7, false, '_content']
 		],
-		307: [[2, false, '_name']],
-		308: [[2, true, '_element']],
-		309: [
+		308: [[2, false, '_name']],
+		309: [[2, true, '_element']],
+		310: [
 			[3, true, '_attribute_lists'],
 			[2, 0, '_this'],
 			[2, 1, '_scoped'],
@@ -34653,163 +34362,163 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_name'],
 			[7, false, '_expression']
 		],
-		310: [
+		311: [
 			[2, true, '_attribute_lists'],
 			[3, false, '_type'],
 			[4, false, '_name']
 		],
-		311: [
+		312: [
 			[2, false, '_operator'],
 			[3, false, '_argument_list']
 		],
-		312: [[2, true, '_argument']],
-		313: [[2, true, '_element']],
-		314: [
+		313: [[2, true, '_argument']],
+		314: [[2, true, '_element']],
+		315: [
 			[2, false, '_name'],
 			[3, false, '_modifier'],
 			[4, false, '_content']
 		],
-		315: [[2, true, '_statements']],
-		316: [[2, false, '_expression']],
-		318: [
+		316: [[2, true, '_statements']],
+		317: [[2, false, '_expression']],
+		319: [
 			[2, false, '_type'],
 			[3, true, '_variable_declarator']
 		],
-		319: [
+		320: [
 			[2, false, '_type'],
 			[3, true, '_using_variable_declarator']
 		],
-		320: [
+		321: [
 			[2, false, '_content'],
 			[3, false, '_bracketed_argument_list'],
 			[4, false, '_expression']
 		],
-		321: [
+		322: [
 			[2, false, '_name'],
 			[3, false, '_expression']
 		],
-		322: [[2, false, '_arguments']],
-		324: [
+		323: [[2, false, '_arguments']],
+		325: [
 			[2, false, '_alias'],
 			[3, false, '_name']
 		],
-		326: [
+		327: [
 			[2, false, '_qualifier'],
 			[3, false, '_name']
 		],
-		327: [
+		328: [
 			[2, false, '_identifier'],
 			[3, false, '_type_argument_list']
 		],
-		331: [
+		332: [
 			[2, false, '_type'],
 			[3, false, '_rank']
 		],
-		333: [[2, true, '_expressions']],
-		334: [[2, false, '_type']],
+		334: [[2, true, '_expressions']],
 		335: [[2, false, '_type']],
-		337: [
+		336: [[2, false, '_type']],
+		338: [
 			[2, false, '_calling_convention'],
 			[3, true, '_function_pointer_parameter'],
 			[4, false, '_returns']
 		],
-		338: [[2, false, '_calling_convention_arm']],
-		339: [
+		339: [[2, false, '_calling_convention_arm']],
+		340: [
 			[2, false, '_operator'],
 			[3, false, '_type']
 		],
-		341: [
+		342: [
 			[2, 0, '_readonly'],
 			[3, false, '_type']
 		],
-		343: [[2, false, '_type']],
-		345: [[2, true, '_tuple_element']],
-		346: [
+		344: [[2, false, '_type']],
+		346: [[2, true, '_tuple_element']],
+		347: [
 			[2, false, '_type'],
 			[3, false, '_name']
 		],
-		349: [
+		350: [
 			[2, false, '_operator'],
 			[3, false, '_block']
 		],
-		351: [
+		352: [
 			[2, false, '_body'],
 			[3, false, '_condition']
 		],
-		353: [[2, false, '_expression_statement_expression']],
-		354: [
+		354: [[2, false, '_expression_statement_expression']],
+		355: [
 			[2, false, '_variable_declaration'],
 			[3, false, '_statement']
 		],
-		355: [
+		356: [
 			[2, false, '_initializer'],
 			[3, false, '_condition'],
 			[4, true, '_update'],
 			[5, false, '_body']
 		],
-		357: [[2, false, '_expression']],
-		358: [
+		358: [[2, false, '_expression']],
+		359: [
 			[2, false, '_expression'],
 			[3, false, '_statement']
 		],
-		359: [[2, false, '_expression']],
-		361: [[2, true, '_switch_section']],
-		362: [
-			[2, false, '_switch_section_arm2'],
+		360: [[2, false, '_expression']],
+		362: [[2, true, '_switch_section']],
+		363: [
+			[2, false, '_switch_section_case'],
 			[3, true, '_statements']
 		],
-		363: [[2, false, '_expression']],
-		364: [
+		364: [[2, false, '_expression']],
+		365: [
 			[2, false, '_body'],
 			[3, true, '_catch_clause'],
 			[4, false, '_finally_clause']
 		],
-		365: [
+		366: [
 			[2, true, '_elements'],
 			[3, false, '_body']
 		],
-		366: [
+		367: [
 			[2, false, '_type'],
 			[3, false, '_name']
 		],
-		367: [[2, false, '_expression']],
-		368: [[2, false, '_block']],
+		368: [[2, false, '_expression']],
 		369: [[2, false, '_block']],
-		370: [
+		370: [[2, false, '_block']],
+		371: [
 			[2, 0, '_await'],
 			[3, false, '_content'],
 			[4, false, '_body']
 		],
-		371: [
+		372: [
 			[2, 0, '_await'],
 			[3, false, '_content'],
 			[4, false, '_right'],
 			[5, false, '_body']
 		],
-		373: [
+		374: [
 			[2, false, '_operator'],
 			[3, false, '_expression']
 		],
-		374: [
+		375: [
 			[2, false, '_identifier'],
 			[3, false, '_statement']
 		],
-		375: [
+		376: [
 			[2, false, '_condition'],
 			[3, false, '_consequence'],
 			[4, false, '_alternative']
 		],
-		376: [
+		377: [
 			[2, false, '_condition'],
 			[3, false, '_body']
 		],
-		377: [
+		378: [
 			[2, 0, '_await'],
 			[2, 1, '_using'],
 			[3, true, '_modifier'],
 			[4, false, '_variable_declaration']
 		],
-		378: [
+		379: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_type'],
@@ -34819,88 +34528,80 @@ export const builtViews: BuiltViews = Object.freeze({
 			[8, true, '_type_parameter_constraints_clause'],
 			[9, false, '_body']
 		],
-		381: [
+		382: [
 			[2, false, '_pattern'],
 			[3, false, '_variable_designation']
 		],
-		382: [[2, false, '_content']],
-		383: [
-			[2, false, '_function'],
-			[3, false, '_arguments']
-		],
-		384: [
-			[2, false, '_function'],
-			[3, false, '_arguments']
-		],
-		385: [[2, false, '_pattern']],
-		386: [[2, false, '_variable_designation']],
-		387: [[2, false, '_type']],
-		388: [
+		383: [[2, false, '_expression']],
+		384: [[2, false, '_pattern']],
+		385: [[2, false, '_variable_designation']],
+		386: [[2, false, '_type']],
+		387: [
 			[2, false, '_elements'],
 			[3, false, '_variable_designation']
 		],
-		389: [
+		388: [
 			[2, false, '_type'],
 			[3, false, '_positional_pattern_clause'],
 			[4, false, '_property_pattern_clause'],
 			[5, false, '_variable_designation']
 		],
-		390: [[2, true, '_subpattern']],
-		391: [[2, false, '_subpatterns']],
-		392: [
+		389: [[2, true, '_subpattern']],
+		390: [[2, false, '_subpatterns']],
+		391: [
 			[2, false, '_subpattern_arm'],
 			[3, false, '_pattern']
 		],
-		393: [
+		392: [
 			[2, false, '_operator'],
 			[3, false, '_expression']
 		],
-		394: [[2, false, '_pattern']],
+		393: [[2, false, '_pattern']],
+		394: [
+			[2, false, '_left'],
+			[3, false, '_right']
+		],
 		395: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
 		396: [
-			[2, false, '_left'],
-			[3, false, '_right']
-		],
-		397: [
 			[2, false, '_type'],
 			[3, false, '_variable_designation']
 		],
-		398: [[2, false, '_content']],
-		399: [[2, true, '_variable_designation']],
+		397: [[2, false, '_content']],
+		398: [[2, true, '_variable_designation']],
+		403: [
+			[2, false, '_left'],
+			[3, false, '_operator'],
+			[4, false, '_right']
+		],
 		404: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
 		405: [
-			[2, false, '_left'],
-			[3, false, '_operator'],
-			[4, false, '_right']
-		],
-		406: [
 			[2, false, '_expression'],
 			[3, false, '_operator']
 		],
-		407: [
+		406: [
 			[2, false, '_operator'],
 			[3, false, '_expression']
 		],
-		408: [[2, false, '_lvalue_expression']],
-		409: [
+		407: [[2, false, '_expression']],
+		408: [
 			[2, false, '_from_clause'],
 			[3, true, '_query_clauses'],
 			[4, false, '_select_or_group_clause'],
 			[5, true, '_query_body_group']
 		],
-		410: [
+		409: [
 			[2, false, '_type'],
 			[3, false, '_name'],
 			[4, false, '_expression']
 		],
-		413: [
+		412: [
 			[2, false, '_type'],
 			[3, false, '_name'],
 			[4, false, '_source'],
@@ -34908,68 +34609,68 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_right'],
 			[7, false, '_join_into_clause']
 		],
-		416: [[2, false, '_identifier']],
-		417: [
+		415: [[2, false, '_identifier']],
+		416: [
 			[2, false, '_identifier'],
 			[3, false, '_expression']
 		],
-		418: [[2, true, '_orderings']],
-		419: [[2, false, '_expression']],
-		421: [
+		417: [[2, true, '_orderings']],
+		418: [[2, false, '_expression']],
+		420: [
 			[2, false, '_expression1'],
 			[3, false, '_expression2']
 		],
-		422: [[2, false, '_expression']],
-		423: [
+		421: [[2, false, '_expression']],
+		422: [
 			[2, false, '_condition'],
 			[3, false, '_consequence'],
 			[4, false, '_alternative']
 		],
-		424: [
+		423: [
 			[2, false, '_condition'],
 			[3, false, '_content']
+		],
+		424: [
+			[2, false, '_left'],
+			[3, false, '_right']
 		],
 		425: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
 		426: [
-			[2, false, '_left'],
-			[3, false, '_right']
-		],
-		427: [
 			[2, false, '_expression'],
 			[3, false, '_pattern']
 		],
-		428: [
+		427: [
 			[2, false, '_type'],
 			[3, false, '_value']
 		],
-		429: [
+		428: [
 			[2, false, '_operator'],
 			[3, false, '_expression']
 		],
-		430: [
+		429: [
 			[2, false, '_function'],
 			[3, false, '_arguments']
 		],
-		431: [
+		430: [
 			[2, false, '_expression'],
 			[3, false, '_switch_expression_arms']
 		],
-		433: [
+		432: [
 			[2, false, '_pattern'],
 			[3, false, '_when_clause'],
 			[4, false, '_expression']
 		],
+		433: [[2, false, '_expression']],
 		434: [[2, false, '_expression']],
 		435: [[2, false, '_expression']],
-		436: [[2, false, '_expression']],
-		437: [
+		436: [
 			[2, false, '_expression'],
 			[3, false, '_subscript']
 		],
-		438: [
+		437: [
 			[2, true, '_interpolated_string_contents'],
 			[3, true, '_interpolated_verbatim_string_contents'],
 			[4, true, '_interpolated_raw_string_contents'],
@@ -34979,28 +34680,28 @@ export const builtViews: BuiltViews = Object.freeze({
 			[8, false, '_interpolation_start_quote'],
 			[9, false, '_interpolation_end_quote']
 		],
-		442: [
+		441: [
 			[2, false, '_interpolation_open_brace'],
 			[3, false, '_expression'],
 			[4, false, '_interpolation_alignment_clause'],
 			[5, false, '_interpolation_format_clause'],
 			[6, false, '_interpolation_close_brace']
 		],
-		443: [[2, false, '_expression']],
-		445: [
+		442: [[2, false, '_expression']],
+		444: [
 			[2, false, '_expression'],
 			[3, false, '_operator'],
 			[4, false, '_name']
 		],
-		446: [[2, false, '_name']],
-		447: [
+		445: [[2, false, '_name']],
+		446: [
 			[2, false, '_type'],
 			[3, false, '_arguments'],
 			[4, false, '_initializer']
 		],
-		448: [[2, false, '_non_lvalue_expression']],
-		449: [[2, false, '_lvalue_expression']],
-		450: [
+		447: [[2, false, '_non_lvalue_expression']],
+		448: [[2, false, '_lvalue_expression']],
+		449: [
 			[3, true, '_attribute_lists'],
 			[2, 0, '_static'],
 			[2, 1, '_async'],
@@ -35008,141 +34709,145 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_parameters'],
 			[6, false, '_body']
 		],
-		453: [
+		452: [
 			[2, false, '_type'],
 			[3, false, '_initializer_expression']
 		],
-		454: [
+		453: [
 			[2, 0, '_static'],
 			[2, 1, '_async'],
 			[3, false, '_parameters'],
 			[4, false, '_block']
 		],
-		455: [[2, false, '_anonymous_object_member_declarators']],
-		457: [[2], [3, false, '_initializer_expression']],
-		458: [
+		454: [[2, false, '_anonymous_object_member_declarators']],
+		456: [[2], [3, false, '_initializer_expression']],
+		457: [
 			[2, false, '_argument_list'],
 			[3, false, '_initializer_expression']
 		],
-		459: [[2, false, '_initializer_expression']],
-		460: [[2, false, '_collection_elements']],
-		461: [[2, false, '_content']],
+		458: [[2, false, '_initializer_expression']],
+		459: [[2, false, '_collection_elements']],
+		460: [[2, false, '_content']],
+		461: [[2, false, '_expression']],
 		462: [[2, false, '_expression']],
-		463: [[2, false, '_expression']],
-		464: [[2, false, '_expressions']],
-		465: [
+		463: [[2, false, '_expressions']],
+		464: [
 			[2, false, '_type'],
 			[3, false, '_name']
 		],
-		466: [[2, false, '_type']],
-		467: [
+		465: [[2, false, '_type']],
+		466: [
 			[2, false, '_expression'],
 			[3, false, '_with_initializers']
 		],
-		469: [
+		468: [
 			[2, false, '_identifier'],
 			[3, false, '_expression']
 		],
+		469: [[2, false, '_type']],
 		470: [[2, false, '_type']],
-		471: [[2, false, '_type']],
+		471: [[2, false, '_expression']],
 		472: [[2, false, '_expression']],
 		473: [[2, false, '_expression']],
-		474: [[2, false, '_expression']],
-		475: [
+		474: [
 			[2, false, '_value'],
 			[3, false, '_type']
 		],
-		476: [
+		475: [
 			[2, false, '_type'],
 			[3, false, '_initializer_expression']
 		],
-		477: [
+		476: [
 			[2, false, '_expression1'],
 			[3, false, '_expression2']
 		],
-		478: [[2, true, '_argument']],
-		480: [[2, false, '_content']],
-		483: [
+		477: [[2, true, '_argument']],
+		479: [[2, false, '_content']],
+		482: [
 			[2, true, '_elements'],
 			[3, false, '_string_literal_encoding']
 		],
-		485: [
+		484: [
 			[2, false, '_raw_string_start'],
 			[3, false, '_raw_string_content'],
 			[4, false, '_raw_string_end'],
 			[5, false, '_raw_string_literal_text']
 		],
-		487: [
+		486: [
 			[2, false, '_condition'],
 			[3, false, '_preproc_if_text2'],
 			[4, true, '_declarations'],
 			[5, false, '_alternative']
 		],
-		488: [[2, true, '_declarations']],
+		487: [[2, true, '_declarations']],
+		488: [
+			[2, false, '_condition'],
+			[3, false, '_preproc_if_text2'],
+			[4, true, '_declarations'],
+			[5, false, '_alternative']
+		],
 		489: [
 			[2, false, '_condition'],
 			[3, false, '_preproc_if_text2'],
-			[4, true, '_declarations'],
+			[4, true, '_elements'],
 			[5, false, '_alternative']
 		],
-		490: [
+		490: [[2, true, '_elements']],
+		491: [
 			[2, false, '_condition'],
 			[3, false, '_preproc_if_text2'],
 			[4, true, '_elements'],
 			[5, false, '_alternative']
 		],
-		491: [[2, true, '_elements']],
 		492: [
 			[2, false, '_condition'],
 			[3, false, '_preproc_if_text2'],
-			[4, true, '_elements'],
+			[4, false, '_expression'],
 			[5, false, '_alternative']
 		],
-		493: [
+		493: [[2, false, '_expression']],
+		494: [
 			[2, false, '_condition'],
 			[3, false, '_preproc_if_text2'],
 			[4, false, '_expression'],
 			[5, false, '_alternative']
 		],
-		494: [[2, false, '_expression']],
 		495: [
 			[2, false, '_condition'],
 			[3, false, '_preproc_if_text2'],
-			[4, false, '_expression'],
+			[4, false, '_enum_member_declaration'],
 			[5, false, '_alternative']
 		],
-		496: [
+		496: [[2, false, '_enum_member_declaration']],
+		497: [
 			[2, false, '_condition'],
 			[3, false, '_preproc_if_text2'],
 			[4, false, '_enum_member_declaration'],
 			[5, false, '_alternative']
 		],
-		497: [[2, false, '_enum_member_declaration']],
 		498: [
 			[2, false, '_condition'],
 			[3, false, '_preproc_if_text2'],
-			[4, false, '_enum_member_declaration'],
+			[4, false, '_attribute_list'],
 			[5, false, '_alternative']
 		],
-		499: [
+		499: [[2, false, '_attribute_list']],
+		500: [
 			[2, false, '_condition'],
 			[3, false, '_preproc_if_text2'],
 			[4, false, '_attribute_list'],
 			[5, false, '_alternative']
 		],
-		500: [[2, false, '_attribute_list']],
-		501: [
-			[2, false, '_condition'],
-			[3, false, '_preproc_if_text2'],
-			[4, false, '_attribute_list'],
-			[5, false, '_alternative']
-		],
-		503: [[2, false, '_preproc_expression']],
-		504: [[2, false, '_argument']],
-		505: [
+		502: [[2, false, '_preproc_expression']],
+		503: [[2, false, '_argument']],
+		504: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
+		],
+		505: [
+			[2, false, '_content'],
+			[3, false, '_preproc_if_text2']
 		],
 		506: [
 			[2, false, '_content'],
@@ -35157,13 +34862,13 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_preproc_if_text2']
 		],
 		509: [
-			[2, false, '_content'],
-			[3, false, '_preproc_if_text2']
-		],
-		510: [
 			[2, false, '_setting'],
 			[3, false, '_target'],
 			[4, false, '_preproc_if_text2']
+		],
+		510: [
+			[2, false, '_preproc_arg'],
+			[3, false, '_preproc_if_text2']
 		],
 		511: [
 			[2, false, '_preproc_arg'],
@@ -35178,27 +34883,30 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_preproc_if_text2']
 		],
 		514: [
-			[2, false, '_preproc_arg'],
-			[3, false, '_preproc_if_text2']
+			[2, true, '_item'],
+			['side', true, false]
 		],
 		515: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		516: [
+		517: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		518: [
+		518: [[2, true, '_content']],
+		519: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		519: [[2, true, '_content']],
 		520: [
-			[2, false, '_pattern'],
-			[3, false, '_when_clause']
+			[2, true, '_item'],
+			['side', true, false]
 		],
-		521: [[2, false, '_content']],
+		521: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
 		522: [
 			[2, true, '_item'],
 			['side', true, false]
@@ -35216,22 +34924,10 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		526: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		527: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		528: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		529: [
 			[2, false, '_integer_literal'],
 			[3, false, '_string_literal']
 		],
-		530: [
+		527: [
 			[2, false, '_start_line'],
 			[3, false, '_start_character'],
 			[4, false, '_end_line'],
@@ -35239,55 +34935,56 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_character_offset'],
 			[7, false, '_string_literal']
 		],
-		531: [
+		528: [
 			[2, false, '_operator'],
 			[3, true, '_element']
 		],
-		532: [
+		529: [
 			[2, false, '_file_name'],
 			[3, false, '_guid'],
 			[4, false, '_checksum']
 		],
-		533: [
+		530: [
 			[2, false, '_name'],
 			[3, false, '_operator']
 		],
-		534: [
+		531: [
 			[2, false, '_accessors'],
 			[3, false, '_value']
 		],
-		535: [[2, true, '_element']],
-		536: [
+		532: [[2, true, '_element']],
+		533: [
 			[2, false, '_type'],
 			[3, false, '_left']
 		],
-		537: [
+		534: [
 			[2, false, '_expression'],
 			[3, false, '_identifier']
 		],
-		538: [
+		535: [
 			[2, false, '_identifier'],
 			[3, true, '_query_clauses'],
 			[4, false, '_select_or_group_clause']
 		],
-		539: [
+		536: [
 			[2, false, '_name'],
 			[3, false, '_value']
 		],
-		542: [
+		540: [[2, false, '_pattern']],
+		544: [
 			[2, false, '_expression'],
 			[3, false, '_direction']
 		],
-		543: [
+		545: [
 			[2, false, '_value'],
 			[3, false, '_body']
 		],
-		544: [
+		546: [
 			[2, false, '_value'],
 			[3, false, '_body']
 		],
-		549: [[2, false, '_content']],
-		550: [
+		551: [[2, false, '_content']],
+		552: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_name'],
@@ -35295,57 +34992,61 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_body'],
 			[7, false, '_terminator']
 		],
-		551: [
+		553: [
 			[2, true, '_attribute_lists'],
 			[3, true, '_modifier'],
 			[4, false, '_name'],
 			[5, false, '_base_list']
 		],
-		552: [
+		554: [
 			[2, false, '_body'],
 			[3, false, '_terminator']
 		],
-		554: [[2]],
-		555: [[2, true, '_type']],
-		556: [[2, true, '_name']],
-		557: [
+		556: [[2]],
+		557: [[2, true, '_type']],
+		558: [[2, true, '_name']],
+		559: [
 			[2, false, '_primary_constructor_base_type'],
 			[3, true, '_name']
 		],
-		558: [
+		560: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		610: [[2, false, '_arguments']]
+		561: [
+			[2, false, '_pattern'],
+			[3, false, '_when_clause']
+		],
+		615: [[2, false, '_arguments']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,
-		165: leafCharacterLiteralContent,
-		167: leafStringLiteralContent,
-		168: leafStringLiteralEncoding,
-		170: leafRawStringLiteralText,
-		174: leafPreprocIfText2,
-		178: leafPreprocArg,
-		196: leafIntegerLiteralArm1,
-		197: leafIntegerLiteralArm2,
-		198: leafIntegerLiteralArm3,
-		203: leafEscapeSequenceArm1,
-		204: leafEscapeSequenceArm2,
-		205: leafEscapeSequenceArm3,
-		206: leafEscapeSequenceArm4,
-		233: leafInterpolationRegularStart,
-		234: leafInterpolationVerbatimStart,
-		235: leafInterpolationRawStart,
-		236: leafInterpolationStartQuote,
-		237: leafInterpolationEndQuote,
-		238: leafInterpolationOpenBrace,
-		239: leafInterpolationCloseBrace,
-		240: leafStringContent,
-		241: leafRawStringStart,
-		242: leafRawStringEnd,
-		243: leafRawStringContent,
-		263: leafAttributeTargetSpecifier,
-		444: leafInterpolationFormatClause,
-		545: leafTypeParameterConstraintClass
+		166: leafCharacterLiteralContent,
+		168: leafStringLiteralContent,
+		169: leafStringLiteralEncoding,
+		171: leafRawStringLiteralText,
+		175: leafPreprocIfText2,
+		179: leafPreprocArg,
+		197: leafIntegerLiteralArm1,
+		198: leafIntegerLiteralArm2,
+		199: leafIntegerLiteralArm3,
+		204: leafEscapeSequenceArm1,
+		205: leafEscapeSequenceArm2,
+		206: leafEscapeSequenceArm3,
+		207: leafEscapeSequenceArm4,
+		234: leafInterpolationRegularStart,
+		235: leafInterpolationVerbatimStart,
+		236: leafInterpolationRawStart,
+		237: leafInterpolationStartQuote,
+		238: leafInterpolationEndQuote,
+		239: leafInterpolationOpenBrace,
+		240: leafInterpolationCloseBrace,
+		241: leafStringContent,
+		242: leafRawStringStart,
+		243: leafRawStringEnd,
+		244: leafRawStringContent,
+		264: leafAttributeTargetSpecifier,
+		443: leafInterpolationFormatClause,
+		547: leafTypeParameterConstraintClass
 	})
 });

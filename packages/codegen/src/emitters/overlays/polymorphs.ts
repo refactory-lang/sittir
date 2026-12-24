@@ -160,14 +160,23 @@ interface OverlayChunk {
 	readonly uses: ReadonlySet<string>;
 }
 
-function inDependencyOrder(chunks: readonly OverlayChunk[]): OverlayChunk[] {
+export function inDependencyOrder<C extends { readonly kind: string; readonly uses: ReadonlySet<string> }>(chunks: readonly C[]): C[] {
 	const provided = new Set(chunks.map((chunk) => chunk.kind));
 	const placed = new Set<string>();
 	const pending = [...chunks];
-	const ordered: OverlayChunk[] = [];
+	const ordered: C[] = [];
 	while (pending.length > 0) {
 		const ready = pending.findIndex((chunk) => [...chunk.uses].every((kind) => kind === chunk.kind || !provided.has(kind) || placed.has(kind)));
-		const [next] = pending.splice(ready === -1 ? 0 : ready, 1);
+		if (ready === -1) {
+			const waiting = pending.map((chunk) => chunk.kind);
+			throw emitShapeFailure({
+				code: 'overlay-dependency-cycle',
+				ownerKind: waiting[0]!,
+				message: `the build overlay has no order: each of '${waiting.join("', '")}' reads the wiring of another of them before it is declared`,
+				details: { kinds: waiting }
+			});
+		}
+		const [next] = pending.splice(ready, 1);
 		placed.add(next!.kind);
 		ordered.push(next!);
 	}
