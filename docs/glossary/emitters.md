@@ -1276,7 +1276,7 @@ A parameter list with the options parameter put first, typed `ListOptions<option
 
 ### `packages/codegen/src/emitters/factories.ts::leadingOptionsSplit`
 
-The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list. The coercer also passes `keyed` (`KeyedConfigSplit`: the kind and its list key): when the sole argument is a keyed config, each of the kind's option keys is read from it by name and becomes an option, as a nested config's are, so a keyed config passed directly honours its option keys; one given there and in the leading options is refused as given twice.
+The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list. A coercer whose sole argument is a config of the list reads the option keys the config holds with `configArguments`.
 
 ### `packages/codegen/src/emitters/shared.ts::pruneUnusedImports`
 
@@ -1557,7 +1557,7 @@ The `SiblingLeadRefusal` a polymorph coercer's input is intersected with: the fu
 
 ### `packages/codegen/src/emitters/from.ts::emitRestParamFromResolver`
 
-Emits a rest-parameter `from()` resolver for a container kind: `fn(...input: T.<X>.LooseArgs)`, declared by its row seat (`seatFunction` over `refusingParam`). The body runs the kind's admit statement and, when the kind has leading options (`leadingOptions`), splits them off the rest input (`leadingOptionsSplit`). The rest input is read through `restItems`: one array in place of the items is the item list, and with `unwrapConfigKey` a single non-node object carrying that key unwraps to its elements. A kind with a numeric discriminant that does not hold its own kind also checks for a single node of the kind and returns that node as it is, never rebuilt from its storage, so it keeps its identity and everything it holds; with leading options it comes back through `withOptions`. Every other input calls `buildCallExpr` on the fresh input. The two callers, `emitRepeatedChildrenFrom` and `emitSeparatedListFrom`, supply `buildCallExpr`.
+Emits a rest-parameter `from()` resolver for a container kind: `fn(...input: T.<X>.LooseArgs)`, declared by its row seat (`seatFunction` over `refusingParam`). The body runs the kind's admit statement and, when the kind has leading options (`leadingOptions`), splits them off the rest input (`leadingOptionsSplit`). A sole argument that is a config of the list itself, told by `isWrapperConfig` as a wrapper's own config is, is called again as the options and items it holds (`configArguments`). A config with another kind's tag is an item, though it may hold the same key. The rest input is then read through `restItems`: one array in place of the items is the item list. A kind with a numeric discriminant that does not hold its own kind also checks for a single node of the kind and returns that node as it is, never rebuilt from its storage, so it keeps its identity and everything it holds; with leading options it comes back through `withOptions`. Every other input calls `buildCallExpr` on the fresh input. The two callers, `emitRepeatedChildrenFrom` and `emitSeparatedListFrom`, supply `buildCallExpr`.
 
 /**
  * Shared body for a rest-param (`...input`) from() resolver: a sole node of
@@ -1600,6 +1600,12 @@ A separated list's rest parameter is its `LooseArgs` row, which `listBuiltTypeSu
 A kind with an empty form gets a zero-argument form annotated `EmptyForm<…>` ahead of the rest-parameter signature (`emptyOverloads`).
 
 With leading options (`leadingOptionsOf` for a spread kind, the list's option keys for a list), the coercer first splits a leading options object off `input` (`leadingOptionsSplit`) and resolves the rest, passing the options to the builder first. Given a node of its own kind, it sets each passed option over the node's own through `$with` (`withOptions`) and reads nothing from storage; options it was not given keep the node's values.
+
+### `packages/codegen/src/emitters/from.ts::assertItemConfigApart`
+
+Fails generation (`list-item-shares-key`) when a list's one item kind with a config has a key that is also the list's: the key its items go under, or one of its options. A config without a tag is told apart by its keys. With the list's own key it is the list, with an item's key it is an item, so a key both have would be decided in silence. The message names the list, the item kind and the key.
+
+A list that holds its own kind is left out. There the two configs always share the key, and the place decides: a config given alone is the list, and one beside other items is an item (csharp's `tuple_pattern`). A list with several item kinds that have a config needs a tag on each, so no key decides anything there.
 
 ### `packages/codegen/src/emitters/from.ts::emitRepeatedChildrenFrom`
 
@@ -1713,7 +1719,7 @@ the strict factory wraps the elements itself. A list whose elements are
 literals is not resolvable and spreads as it is. `_listElements` sees only the
 elements: the leading options object is split off before it is called.
 
-`_listElements` dispatches a tagged bag on its tag first, whether or not the element slot is resolvable: the tag names the kind, so it needs no slot knowledge. It reads the tag against `tagKinds` (the wrapper and the element slot's leaf and branch kinds). A list that seats a wrapper also passes `bagKinds`, the wrapper and the element slot's branch kinds: an untagged bag with several of them throws naming them, and an untagged bag with one is that kind's.
+`_listElements` dispatches a tagged bag on its tag first, whether or not the element slot is resolvable: the tag names the kind, so it needs no slot knowledge. It reads the tag against `tagKinds` (the wrapper and the element slot's leaf and branch kinds). A list that seats a wrapper also passes `bagKinds`, the wrapper and the element slot's branch kinds: an untagged config that has the wrapper's content key (`itemKey`) is the wrapper's own, as the config of a slot's only kind is. Any other untagged config throws and names the kinds when there are several, and is the wrapper's when there is one.
 
 ### `packages/codegen/src/emitters/from.ts::buildSingleKindFastPath`
 
@@ -1921,7 +1927,7 @@ A bag's `$type` tag is a kind id, never a name and never a supertype: the tag al
 // narrow the string parameter without an unchecked cast.
 ```
 
-It emits `_fromOfTag(tag, candidates)`, the one reading of a `$type` tag: a numeric tag that is the id of a kind with a from() coercer, and that the slot admits, names that kind. The slot admits a tag exactly when it would admit the node the tag builds: the tag is a candidate itself, or its id is in `_BARE_ACCEPTS[candidate]`, the table `bareAcceptClosure` derives for bare routing (a candidate's bare-input slot kinds, expanded through enum members and followed down every admitted kind). Any other tag throws `the $type tag <tag> is not a kind id of [<candidates>]`, at every resolver site: `_resolveOne`, `_resolveOneBranch`, `_resolveOneLeaf` and `_listElements` (which passes the wrapper and the element slot's leaf and branch kinds as `tagKinds`). `_splitTag` is the one test for a tagged bag: a plain object that is neither a node (`isNode`) nor a coordinate (`isCoordinate`) and has a `$type` key, split into the tag and the rest. A coordinate also carries `$type`, so without the second test an unread child of a parsed node would be split into its kind and a bag holding only its handle and span.
+It emits `_fromOfTag(tag, candidates)`, the one reading of a `$type` tag: a numeric tag that is the id of a kind with a from() coercer, and that the slot admits, names that kind. The slot admits a tag exactly when it would admit the node the tag builds: the tag is a candidate itself, or its id is in `_BARE_ACCEPTS[candidate]`, the table `bareAcceptClosure` derives for bare routing (a candidate's bare-input slot kinds, expanded through enum members and followed down every admitted kind). `_resolveOneBranch` adds the item kinds of a kind that takes its items one by one (`_wrapItemKinds`), because it wraps such an item's node into the kind. Any other tag throws `the $type tag <tag> is not a kind id of [<candidates>]`, at every resolver site: `_resolveOne`, `_resolveOneBranch`, `_resolveOneLeaf` and `_listElements` (which passes the wrapper and the element slot's leaf and branch kinds as `tagKinds`). `_splitTag` is the one test for a tagged bag: a plain object that is neither a node (`isNode`) nor a coordinate (`isCoordinate`) and has a `$type` key, split into the tag and the rest. A coordinate also carries `$type`, so without the second test an unread child of a parsed node would be split into its kind and a bag holding only its handle and span.
 
 Bare-accept closure per grammar (kinds with a closure row, largest closure, and resolver call sites `_resolveOne` / `_resolveMany` / `_resolveOneBranch` / `_resolveOneLeaf` / `_listElements`): rust 88 rows, largest 114, sites 215/45/183/39/18; typescript 73 rows, largest 122, sites 281/37/142/50/8; python 71 rows, largest 89, sites 171/31/93/22/20; regex 12 rows, largest 3, sites 22/2/17/19/0; scm 5 rows, largest 9, sites 19/14/8/11/0.
 
@@ -1990,14 +1996,15 @@ A `$type` config builds its named kind and then goes back through the same routi
 
 #### `_listElements`
 
-`_listElements(input, wrapperKind, resolve, tagKinds, bagKinds?)`: the loose list
+`_listElements(input, wrapperKind, resolve, tagKinds, bagKinds, itemKey)`: the loose list
 call's elements, resolved. Every argument is an element: the coercer splits
 a leading options object off with `leadingOptionsSplit` before calling it. When the list's content is one
-transparent wrapper (`wrapperKind`), a kind-less plain object among the
-elements is that wrapper's own config and builds through the wrapper's
-coercer before the slot resolver sees it, since the element slot is the
-wrapper's content and a kind-less config there would have no single kind to
-take it; every other element goes to `resolve`, the element slot's resolver
+transparent wrapper (`wrapperKind`), a kind-less plain object with the
+wrapper's content key (`itemKey`) among the elements is that wrapper's own
+config and builds through the wrapper's coercer before the slot resolver sees
+it, since the element slot is the wrapper's content and a kind-less config
+there would have no single kind to take it; one without that key throws and
+names the kinds it could be; every other element goes to `resolve`, the element slot's resolver
 supplied by `emitSeparatedListFrom`.
 
 ### `packages/codegen/src/emitters/from.ts::soleElementKindOf`
@@ -2047,11 +2054,6 @@ supplied by `emitSeparatedListFrom`.
  * `emitSeparatedListFrom`'s doc comment (this file) documents; every
  * `'list'` kind unconditionally gets an `'array'` entry regardless
  * of what that classifier would have returned for it.
- *
- * Each entry also carries `elementKind` (see `soleElementKindOf`) — the
- * kind a bare config object among those children resolves to. The
- * container kind is NOT that answer; using it nests a container inside
- * itself.
  *
  * @param nodeMap - The assembled node map.
  * @param kindEntries - Kind enum entries for TSKindId emission.
@@ -2115,19 +2117,7 @@ supplied by `emitSeparatedListFrom`.
 // Emit _wrapWithChildren dispatcher
 ```
 
-#### body
-
-```text
-// 'list' — the factory's spread-with-leading-options
-// signature takes the elements as REST arguments; spread the array
-// into the call (the `unknown` launder is unavoidable here: the
-// overloaded signature's Parameters<> resolves to the
-// options-leading overload, not the rest tuple).
-```
-
-`_wrapElementKinds` names each wrapper kind's element kind, and is read only to ask whether that element kind is itself in `_wrapKindIds`. A supertype copy (`node-map.ts::isSupertypeCopy`) never is, so a wrapper whose element kind is one gets no row and the copy's name stays out of the module.
-
-`_wrapOptionalSoleKinds` names the direct wrapper kinds whose sole slot is optional. `_wrapArray` given an empty array for one of them builds the wrapper with no children rather than an empty inner elements node, which is the same optional-slot rule applied through the wrapper (`arguments: []` on a call).
+`_wrapItemKinds` names, for each kind that takes its items one by one (`'spread'`), the kinds one item may be. `_resolveOneBranch` reads it to check the tag of a config: at a slot that holds go's `expression_list`, a config tagged `binary_expression` is one item of the list and is wrapped as the item's node is. `_BARE_ACCEPTS` can't answer this. It leaves these kinds out on purpose, and `_resolveOne` picks an arm by it.
 
 #### spread and array kinds build through their coercer
 
@@ -2136,9 +2126,22 @@ from-coercer to that coercer, laundered through `(...args: unknown[]) =>
 unknown` the way the strict-factory array call already was, so children given
 as an array resolve through the kind's element slot exactly as a direct call
 would. A `'direct'` kind still takes `children[0]` into its strict factory.
-`_wrapArray` therefore carries no element resolution of its own: it recurses
-into a direct kind's list target and otherwise hands the array to
-`_wrapWithChildren`. One element resolver per kind, in its coercer.
+`_wrapArray` therefore carries no element resolution of its own: it hands the
+array of a direct kind to that kind's coercer, which reads it as its child's
+slot does, and any other to `_wrapWithChildren`. One element resolver per
+kind, in its coercer.
+
+A list builder called with one array takes that array for its items (`restItems`), so `_wrapWithChildren` passes the
+children as the one array they are. Spread into the call, an only child would be read as the builder's own argument, and
+a level would be lost: java's `arrayInitializer([[1, 2]])` is `{ { 1 , 2 } }`, and a config of rust's token tree in an
+array of one is a tree inside the tree, not the tree itself. An only child that is a node is passed alone: the builder
+knows whether it is an item or, where the list holds no list of its own kind, the list already built.
+
+An array for a direct kind without a list inside goes to a slot that takes one thing, and that slot refuses it, an array
+of one item too. The types refuse it as well.
+
+`_filled` stands around the value of a slot where an empty array is the slot left out (`shared.ts::emptyArrayIsAbsent`):
+the default list there needs an item, so building it from none would throw.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::collectCatalogKinds`
 
@@ -4656,39 +4659,13 @@ mark instead of referencing the slot.
  */
 ```
 
-### `packages/codegen/src/emitters/test.ts::emitBranchTest`
+### `packages/codegen/src/emitters/test.ts::branchBlocks`
 
-```text
-/**
- * Emit a branch test — dispatches to the container calling convention
- * (positional element args) when `classifyChildFactorySurface` recognizes
- * an unnamed child slot, otherwise falls through to the regular
- * field-carrying config-object test below. Single entry point so
- * `emitTests`' dispatch loop doesn't have to know about the two shapes.
- */
-```
+The blocks of a kind built from its parts. A kind `testConstructsWithChildren` accepts takes its child as an argument (`childrenBlocks`); every other takes a config object. One entry point, so the dispatch loop in `nodeTestsEmitInput` doesn't know the two shapes.
 
-#### body
+### `packages/codegen/src/emitters/test.ts::subFactoryBlocks`
 
-```text
-// Render test. Two variants depending on whether the minimal config
-// produces renderable content:
-//
-// - If renderConfig has any injected content (required fields,
-//   required children, or a dummy child for kinds with a children
-//   slot), the render output is expected to be non-empty.
-//
-// - If renderConfig is `{}` (no required content and no children
-//   slot — kinds whose fields are ALL optional, like self_parameter
-//   or field_pattern_shorthand), rendering with no input legitimately
-//   produces an empty string. We still invoke render() to catch
-//   template-walker crashes, but don't assert non-empty — the empty
-//   output is the correct behavior.
-```
-
-### `packages/codegen/src/emitters/test.ts::emitSubFactoryTests`
-
-One generated test per wired sub-factory, driven by `collectPolymorphWires` — the same derivation the overlay emits from, so tests exist exactly for wires that exist. Call arguments come from the dummy machinery, following the wire shapes (positional seat, residual config, merged config, seated tuple; list children lead with an options object when their surface takes one). `expectTestFailures["<kind>.<name>"]` skips a case and loosens its call target so a pinned, unwired name never type-errors. Alias wires get a form case each — the hoisted call with the child's bare-call arguments, asserting the child's discriminant (the form is its own node kind, not the parent's) — skipped when the dummy machinery cannot produce arguments for the child. A keyword or punctuation child is built as its kind-id value, not a node (as `emitKeywordTest` asserts for the kind itself), so its form case asserts the returned value is that kind id.
+One generated test per wired sub-factory, driven by `collectPolymorphWires` — the same derivation the overlay emits from, so tests exist exactly for wires that exist. Call arguments come from the dummy machinery, following the wire shapes (positional seat, residual config, merged config, seated tuple; list children lead with an options object when their surface takes one). `expectTestFailures["<kind>.<name>"]` skips a case and loosens its call target so a pinned, unwired name never type-errors. Alias wires get a form case each — the hoisted call with the child's bare-call arguments, asserting the child's discriminant (the form is its own node kind, not the parent's) — skipped when the dummy machinery cannot produce arguments for the child. A keyword or punctuation child is built as its kind-id value, not a node (as `keywordBlocks` asserts for the kind itself), so its form case asserts the returned value is that kind id.
 
 A case whose seated slot is a list owner's list slot asserts the slot reads back non-empty items, not a node: the accessor of that slot hoists the list away, so there is no child node whose discriminant could be checked.
 
@@ -4720,36 +4697,9 @@ flavor that spelling needs: the flat `ir` key (callable) for a bundled kind,
 the flattened-parent route plus `.coerce` for a variant reached only through
 its parent, or `undefined` when the kind has no public path.
 
-### `packages/codegen/src/emitters/test.ts::emitSeparatedListTest`
+### `packages/codegen/src/emitters/test.ts::separatedListBlocks`
 
-```text
-/**
- * SeparatedList factories (`emitSeparatedListFactory`, factories.ts) take a
- * positional `elements` array — never a config object — so this mirrors that
- * function's reading of the list's slot (`canonicalSeparatedListField`)
- * rather than routing through
- * `emitBranchTest`'s field-config-object shape. Builds a dummy for ONE
- * element via `dummyValueForField` and wraps it in an array literal here,
- * rather than delegating to `dummyValue` — `dummyValue`'s keyword-presence
- * fast path returns a bare scalar (`true` / `0 as never`) for the WHOLE
- * field before checking multiplicity, which is correct for a genuine
- * Config-object field but wrong for a list's slot (every
- * separatedList factory requires a real array, even when its content is
- * keyword/literal-shaped). This both satisfies `nonEmpty` lists'
- * types and the native repeat1 decode, and guarantees non-empty render output —
- * so no separate empty-config render-test branch is needed here (unlike
- * `emitBranchTest`, which must accommodate an all-optional minimal config).
- */
-```
-
-#### body
-
-```text
-// `ir.<key>` resolves to the coerceTo* resolver (see emitRestParamFromResolver,
-// from.ts), whose signature is `...input: readonly T[]` — rest params, not a
-// single array param like the underlying factory. Spread the elements here or
-// TS sees a lone `T[]` argument failing to match the first rest slot's `T`.
-```
+A list kind's builder takes its items as rest arguments, so the test spreads an array of `storage.minimum` items, at least one. One item's value comes from `dummyValueForField` and not `dummyValue`, whose keyword-presence shortcut answers for the whole slot with a scalar. The items satisfy a non-empty list, so the render is always asserted non-empty.
 
 ### `packages/codegen/src/emitters/test.ts::subFactoryChildrenArgs`
 
@@ -5408,12 +5358,6 @@ A slot's type parts, one per distinct component in the order `fieldTypeComponent
 
 The literal component of a slot's type, as `fieldTypeComponents` gives it: its text and the kind id it resolves to, if any.
 
-### `packages/codegen/src/emitters/shared.ts::quoteKey`
-
-```text
-/** Quote a type/object key if it is not a plain identifier. */
-```
-
 ### `packages/codegen/src/emitters/types.ts::namespaceSugarOf`
 
 ```text
@@ -5450,6 +5394,10 @@ The literal component of a slot's type, as `fieldTypeComponents` gives it: its t
 // The NamespaceMap key — the kind's id. `Kind` below stays the NAME,
 // which is the grammar's own spelling and what a reader recognises.
 ```
+
+#### loose config
+
+`Loose` and `LooseConfig` read the kind's namespace row and add only what the row can't say: the numbers a text slot takes, and the options of a kind whose option has no field (python's `string` and its `quote`). What a config may leave out is said once, on the interface (`__looseHints__`, `__defaultForm__`), so a config reads the same alone and in a slot. When the namespace made the options optional by itself, a statement in a block had to name its terminator, though the builder writes the default.
 
 ### `packages/codegen/src/emitters/types.ts::kindIdOrNeverType`
 
@@ -6771,6 +6719,14 @@ still requires a child factory surface (`classifyChildFactorySurface`), which
 a hoisted kind does not have today, so its `_wrapKindIds` entry is decided
 there, not by the hoisted flag here.
 
+### `packages/codegen/src/emitters/shared.ts::defaultArrayKind`
+
+The kind an array at the slot builds, where the slot's default (`bare-text.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default. A default with no bare slot (rust's token trees, a quoted string) is left out: its coercer takes an array, and the types refuse it.
+
+### `packages/codegen/src/emitters/shared.ts::emptyArrayIsAbsent`
+
+Whether an empty array at the slot is the slot left out: it is optional, holds one thing, and its default list needs an item. Rust's `parameters([])` is `()`, as `parameters()` is. Where the default list may be empty, an empty array builds the empty list, which can differ from leaving the slot out: python's `body: []` is a block with no statements.
+
 ### `packages/codegen/src/emitters/shared.ts::classifyTemplateEmission`
 
 #### body
@@ -7464,10 +7420,7 @@ Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint`
 
 #### body
 
-```text
-// Same rule `canonicalSeparatedListField` applies: the repeated slot is
-// the element carrier, and a single-slot wrapper has only the one.
-```
+A kind with a repeated slot takes an array of what that slot holds. A kind with one child takes the arrays its child's slot takes (`shared.ts::defaultArrayKind`), and none where that slot has no default list.
 
 #### body
 
@@ -9104,7 +9057,7 @@ A compound target whose builder takes leading options declares both forms as `pa
 
 ### `packages/codegen/src/emitters/factories.ts::listBuiltTypeSurface`
 
-The construction surface of a separated list. Its `BuildArgs` / `LooseArgs` are every argument list the list's public call takes, spelled once here by `listRestParamType`; the coercer takes the `LooseArgs` row by name. The forms are the elements alone, and the options bag first when the list has options. An element is the list's own element type, on the loose row also the list's own loose type (`looseNodeOf`: the list itself or its config, which the coercer unwraps), or, when the list seats a hoisted group (`emittedElementsSeats`), that group's config (`T.<Group>.BuildArgs[0]` / `.LooseArgs[0]`), by name. A kind that forwards to the list unions these rows into its own (`fieldCarryingBuiltTypeSurface`), so an owner's row takes whatever its list's row takes without a second spelling.
+The construction surface of a separated list. Its `BuildArgs` / `LooseArgs` are every argument list the list's public call takes, spelled once here by `listRestParamType`; the coercer takes the `LooseArgs` row by name. The forms are the elements alone, and the options bag first when the list has options. An element is the list's own element type, on the loose row also the config of the wrapper its items are held in, or, when the list seats a hoisted group (`emittedElementsSeats`), that group's config (`T.<Group>.BuildArgs[0]` / `.LooseArgs[0]`), by name. The loose row ends with the list itself or its config, given alone (`looseListOf`): among other items neither one is an item. A kind that forwards to the list unions these rows into its own (`fieldCarryingBuiltTypeSurface`), so an owner's row takes whatever its list's row takes without a second spelling.
 
 ### `packages/codegen/src/emitters/factories.ts::builtTypeSurfaceOf`
 
@@ -9179,17 +9132,7 @@ A slot's setter as parts: the accessor `name`, the `input` type text, whether th
  *  alone can decide what a mixed slot's token arm seats. */
 ```
 
-### `packages/codegen/src/emitters/factories.ts::kindEnumTextExpr`
-
-```text
-/** The discriminant for a bare text with no value in hand — the generated
- *  tests' dummy-value path reads a kind-enum slot's first text without
- *  walking its values, so the only handle is the text: matched against the
- *  catalog's literal entries, else quoted. The one place a text match is
- *  the lookup; every value-bearing site goes through `valueKindIdExpr`. */
-```
-
-### `packages/codegen/src/emitters/shared.ts::parenthesizeUnion`
+### `packages/codegen/src/emitters/type-expression.ts::parenthesizeUnion`
 
 Wraps an element type in parentheses only when it has a union at its top level. A union inside generic arguments (`Admit<A | B>`) is atomic and stays bare before an array suffix.
 
@@ -9354,55 +9297,6 @@ The structure table the emitter recorded while emitting builders: each emitted c
  */
 ```
 
-### `packages/codegen/src/emitters/test.ts::emitTests`
-
-An alias kind gets no test of its own: it is not on `ir`, and every parent test that seats one exercises its builder.
-
-Every node a test builds passes through the file's `expectBuiltNode`: `sourceOf` gives `Factory`, it has no `$source` member, `isNode` takes it, and its string-key twin (`Object.fromEntries(Object.entries(node))`), the same keys without the stamp, is no node. That pins the node fact for every built kind of the grammar.
-
-#### body
-
-```text
-// Use catalog kinds (parser-symbol universe) as the basis for kindEntries.
-// TSGrammar-only kinds (no parser symbol) are excluded from the catalog
-// and therefore have no factory to test.
-```
-
-#### body
-
-```text
-// Branch/container/polymorph tests
-```
-
-#### body
-
-```text
-// TSGrammar-only kinds (no parser symbol — tree-sitter inlined) can
-// never appear at runtime; no factory was emitted for them, so no test.
-```
-
-```text
-// synthesised group or skipped kind
-```
-
-#### body
-
-```text
-// Skip kinds whose irKey isn't a valid JS identifier — those are
-// anonymous tokens that surface as leaves but can't be accessed
-// via `ir.<key>(...)` syntax. The external externals-inheritance
-// pass surfaces new such kinds for grammars that declare them.
-```
-
-#### body
-
-```text
-// Known-failing kind (`expectTestFailures:` in grammar.sittir.ts): emit the
-// tests into a scratch buffer, then splice them in as `describe.skip`
-// with the declared reason. Skipping at the describe level (rather than
-// per-`it`) keeps the override surface to one kind→reason entry.
-```
-
 ### `packages/codegen/src/emitters/test.ts::rendersText`
 
 True when a kind's render writes non-whitespace text for the arguments the dummy machinery samples. A layout member (`layoutSymbolsOf`) writes none: its text is whitespace, and at a node's edge the engine writes it as a gap. A kind is read through its layout node, its slots and its body (`templates.ts::renderBodyOf`) alike, so a kind under a fold answers as the fold. Any other kind with no body is a leaf and writes its text; a body that `writesText` writes it directly; a supertype writes text when every subtype does; any other kind writes text when some slot of `minimalSlots` referenced in its body holds only values that write text. A cycle reads as `false`.
@@ -9531,62 +9425,23 @@ The owner's own kind is the path handed to `resolveConcreteKind`, so a slot that
 
 Required registered slots get an options object, placed where the builder takes it: before the children on a builder with leading options, after the value otherwise.
 
-### `packages/codegen/src/emitters/test.ts::pushRenderTest`
+### `packages/codegen/src/emitters/test.ts::renderCase`
 
-The render test shared by the config-shaped and children-constructed blocks. An argument that carries content (`emitBranchTest`'s render config with required slots, or a children placeholder) asserts a non-empty render, but only for a kind whose render writes text (`rendersText`). A kind whose only content is layout — a lone newline, a token seam — can render empty at a root, as can an empty argument or `{}` for a kind whose slots are all optional; those cases assert only that render does not throw.
+The render case shared by the config-built and child-built blocks. An argument that carries content (a config with required slots, or a child) asserts a non-empty render, but only for a kind whose render writes text (`rendersText`). A kind whose only content is layout can render empty at a root, as can no argument or `{}` for a kind whose slots are all optional; those cases assert only that render does not throw.
 
-### `packages/codegen/src/emitters/test.ts::emitChildrenTest`
+### `packages/codegen/src/emitters/test.ts::childrenBlocks`
 
-The block carries the shared render test (`pushRenderTest`) after the type test, so a children-constructed kind asserts a non-empty render the way a config-shaped one does.
+The blocks of a kind built from a child argument. They carry the shared render case (`renderCase`) after the type case.
 
-The placeholder seats the optional single-valued slots of the top-level stub as well as the required ones, and collects the text of every leaf it seats (`DummyOptions.texts`). `pushRenderTest` then asserts the render contains each of them, so a slot that stops reaching the output (extends_clause_single's `type_arguments` is the case that motivated it) fails the generated test rather than only the aggregate validate counts. A stub with no optional slot is unchanged.
+The argument seats the optional single-valued slots of the top-level stub as well as the required ones, and collects the text of every leaf it seats (`DummyOptions.texts`). The render case then asserts the render contains each of them, so a slot that stops reaching the output fails the generated test and not only the aggregate validate counts.
 
-#### body
+### `packages/codegen/src/emitters/test.ts::keywordBlocks`
 
-```text
-// Container-shape branch factories take positional args: singular-
-// child containers require one `child?` and repeated containers take
-// `...children` rest args. We need a placeholder element when:
-//   - the singular child is required, OR
-//   - the multi children slot is `nonEmpty` (repeat1-sourced)
-//     — an empty list fails the native decode at render (and a
-//     `'runtime'` engine's verifier at the call), so the no-arg form
-//     `ir.kind()` would not render.
-//
-// `soleSlotFacts` is the same canonical derivation
-// `emitFieldCarryingFactory` (factories.ts) bases its real signature
-// on. Read it here too, so the test placeholder matches what the
-// factory actually requires.
-```
+A keyword kind's build entry is its kind id: there is no node, so the only fact to assert is that the entry is the id.
 
-### `packages/codegen/src/emitters/test.ts::emitKeywordTest`
+### `packages/codegen/src/emitters/test.ts::leafBlocks`
 
-```text
-/** A keyword kind's build entry is its kind id — there is no node, so the
- *  only fact to pin is that the entry is the id itself. */
-```
-
-### `packages/codegen/src/emitters/test.ts::emitLeafTest`
-
-#### body
-
-```text
-// Find a sample text that satisfies the leaf's regex pattern (if
-// any). The factory enforces patterns at runtime now — passing
-// `'test'` to a shebang or metavariable factory would throw at
-// construction time. Try a list of common shapes against the
-// pattern and pick the first match; if none match, the leaf has
-// an exotic shape and we skip the construction test (the regex
-// check itself is the test).
-```
-
-#### body
-
-```text
-// No working sample found — skip this leaf's construction
-// test rather than emit a known-failing assertion. The
-// pattern guard is exercised by other tests anyway.
-```
+The block of a pattern leaf. The builder checks its pattern at run time, so the sample must match it (`pickSampleForPattern`); a leaf with no working sample gets no block.
 
 ### `packages/codegen/src/emitters/test.ts::dummyValue`
 
@@ -11075,7 +10930,8 @@ itself: an object literal is checked for excess keys against the whole union,
 so a partial group would otherwise pass as the parent's own input. The wrapped `strict` must satisfy the bundle's
 signature too, which is why the parent's own input stays accepted. For a positional parent (a forwarded wrapper such as
 `match_block`) there is nothing to partition: a built value or `undefined`
-passes straight to the parent, anything else is the group's config and is
+passes straight to the parent, and so does a config with the group's own slot
+key, which is the parent's config. Anything else is the group's config and is
 built first. The `$type` probe (`_built`) is what the raw forwarded wrapper
 used to do; it lives here now, once, because the seating is the overlay's.
 
@@ -12306,7 +12162,7 @@ counts as an option.
 
 ### `packages/codegen/src/emitters/shared.ts::listRestParamType`
 
-The argument tuples of a separated list, from one place: its `BuildArgs` / `LooseArgs` rows, its loose coercer's rest parameter and its seated overlay all spell them here. It is a union of labelled tuples, one per call form (`listRows`). The items come as rest arguments (`[...elements: E[]]`, `NonEmptyArgs<E>` for a never-empty list, or `[...A[], B]` where the last position takes other kinds than the ones before it, so the empty call is a type error, matching the non-empty guard the raw builder runs) or as one array (`[elements: ListItems<…>]`; its element type is given separately where the loose row leaves out the list's own node). With options there is also the options-first form of each; on an empty-capable list the options object alone is a valid call, on a never-empty list it is a type error. When the options are required (`separatorRequired`: a separator site with no declared default), only the options-first forms exist, so an elements-only call is a type error, matching the raw builder's throw.
+The argument tuples of a separated list, from one place: its `BuildArgs` / `LooseArgs` rows, its loose coercer's rest parameter and its seated overlay all spell them here. It is a union of labelled tuples, one per call form (`listRows`). The items come as rest arguments (`[...elements: E[]]`, `NonEmptyArgs<E>` for a never-empty list, or `[...A[], B]` where the last position takes other kinds than the ones before it, so the empty call is a type error, matching the non-empty guard the raw builder runs) or as one array (`[elements: ListItems<…>]`; its element type can be given separately). A loose row adds the list itself, given alone (`lone`). With options there is also the options-first form of each; on an empty-capable list the options object alone is a valid call, on a never-empty list it is a type error. When the options are required (`separatorRequired`: a separator site with no declared default), only the options-first forms exist, so an elements-only call is a type error, matching the raw builder's throw.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::MethodReturn`
 
@@ -12420,9 +12276,9 @@ The call arguments for one sub-factory case, following the arm shapes `shape` em
 
 ### `packages/codegen/src/emitters/factories.ts::resolveConfigFactorySurface`
 
-The loose row of a kind that takes one argument is that kind's own `Loose`, by name: a config kind's, a single-slot kind's and a single-child kind's alike. `Loose` is what the coercer accepts (the config, the built or parsed node itself, and the bare value of the kind's sole slot), so the row and the coercer's parameter are one type and a wrapper's row takes its target's config with no second spelling. A child of a supertype given as a config must carry its `$type`, because nothing else says which kind it is; the row does not admit an untagged one. A kind that spreads its children takes, per element, its own `Loose`, the strict element widened through `LooseValue`, and the element the coercer resolves (`coercedChildElementType`).
+The loose row of a kind that takes one argument is that kind's own `Loose`, by name: a config kind's, a single-slot kind's and a single-child kind's alike. `Loose` is what the coercer accepts (the config, the built or parsed node itself, and the bare value of the kind's sole slot), so the row and the coercer's parameter are one type and a wrapper's row takes its target's config with no second spelling. A child of a supertype given as a config must carry its `$type`, because nothing else says which kind it is; the row does not admit an untagged one. A kind that spreads its children takes, per element, the strict element widened through `LooseValue` and the element the coercer resolves (`coercedChildElementType`), with `null` where the list has holes. It takes the kind itself or its config alone (`looseListOf`), never beside an item.
 
-The rest parameter of a spreading kind is typed from the slot's own cardinality, with the function a list's elements use (`elementsTypeOf`): a slot the model marks non-empty takes `NonEmptyArray` of the admitted element (strict) and the `$with` setter takes the same, so the empty call is a compile-time refusal beside the runtime guard; the loose spread row uses that same cardinality around the union of its own loose form and the widened element. The lone-array row derives from the loose rest parameter, admitting both strict and coerced element spellings and preserving non-empty cardinality.
+The rest parameter of a spreading kind is typed from the slot's own cardinality, with the function a list's elements use (`elementsTypeOf`): a slot the model marks non-empty takes `NonEmptyArray` of the admitted element (strict) and the `$with` setter takes the same, so the empty call is a compile-time refusal beside the runtime guard; the loose spread row uses that same cardinality around the widened element. The lone-array row derives from the loose rest parameter, admitting both strict and coerced element spellings and preserving non-empty cardinality.
 
 #### body
 
@@ -12469,7 +12325,7 @@ The declarations of a kind's `Bound` and `Parsed` interfaces. Every `Parsed` ext
 
 The options parameter type of a generated list builder, a forwarding constructor's list overload and a list's argument rows: the list's options type under `ListOptions`, so a node is never taken as the options. The list view hint keeps the bare options type.
 
-### `packages/codegen/src/emitters/shared.ts::hasTopLevelUnion`
+### `packages/codegen/src/emitters/type-expression.ts::hasTopLevelUnion`
 
 Whether a type text has ` | ` outside every bracket pair, the test `parenthesizeUnion` applies.
 
@@ -12609,7 +12465,7 @@ The storage of a refine form's narrowed slot: the kind id the narrowing literal 
 
 ### `packages/codegen/src/emitters/node-members.ts::seatedSetters`
 
-The setters of a node as its literal writes them, after its seats. A list slot's setter runs through `listSlotWith`, an elements slot's through `elementsWith`, nested once per group the slot seats, each building its own group's configs and passing the rest on. Each key a group seat flattens onto the node gets a setter that runs `seatWith` over the seat's slot setter, and a key that spells its slot replaces that slot's own setter. A seat with no slot setter to wrap, a wrapped list owner among them, adds no keys.
+The setters of a node as its literal writes them, after its seats. A list slot's setter runs through `listSlotWith`, an elements slot's through `elementsWith`, both given the node, since what it holds decides where a given item goes; an elements slot's is nested once per group the slot seats, each building its own group's configs and passing the rest on. Each key a group seat flattens onto the node gets a setter that runs `seatWith` over the seat's slot setter, and a key that spells its slot replaces that slot's own setter. A seat with no slot setter to wrap, a wrapped list owner among them, adds no keys.
 
 ### `packages/codegen/src/emitters/node-members.ts::ownerViewParts`
 
@@ -12646,10 +12502,6 @@ The kind ids of a slot's drop set, for the reader: the `separatorKindId` stamped
 ### `packages/codegen/src/emitters/shared.ts::reportSkippedParserSymbol`
 
 Says why an emitter skipped a kind `classifyParserSymbolEmission` found no parser symbol for, when there is something to say. A kind the grammar inlines is named on stdout, as a note rather than a warning, since inlining is the grammar's choice. A synthesized kind and a kind tree-sitter left out of the parser are skipped silently. The kinds left out are unreachable by construction: rust's `comment` is a choice over `line_comment` and `block_comment`, which extras name directly, and `_layout` is sittir's layout-trivia union. A kind that goes missing by mistake shows up in the phantom-kind ratchet (`packages/codegen/src/__tests__/phantom-kind-ratchet.test.ts`), which only tightens.
-
-### `packages/codegen/src/emitters/shared.ts::isIdentifierKey`
-
-Whether a key can be written bare, as an object key or after a dot. `quoteKey` and the coercers' storage reads (`emitSingularChildrenFrom`) share it.
 
 ### `packages/codegen/src/emitters/shared.ts::typeExpressionOf`
 
@@ -13090,6 +12942,14 @@ A slot's factory metadata read back from the slot itself: its model name (`slotP
 
 The kinds a value of any of `names` can read as, each once: a supertype's transitive parse kinds (`expandToConcreteParseKinds`), with each enum kind among them replaced by its members (`memberKindsOf`). The enum kind's own id is left out: a read stores the member id and never the enum's, a query walk yields such a node as that member id rather than as a coordinate, and a coordinate's `$type` is the shared stamp, so no value a guard or `ofType` meets has the enum's kind. It is the one membership derivation: the `is` guards' rows in `_members` (so `isMember`, `membersOf` and a query's `ofType` read the same sets), the same rows as types in `KindMembers` (which the guards and a query view's `ofType` narrow through), and the portable flag tables' kinds (`emitPortable`'s `typesOf`, `slotFlagsOf`'s `kindsOf`) all come from it.
 
+### `packages/codegen/src/emitters/membership.ts::nestsIn`
+
+Whether a value of one of `wholes`, the kinds that stand for all a slot holds, can also be found inside it: as its content (`contents`), as an item of a list among them, or as what such an item's transparent wrapper holds. A setter given one such node cannot tell from its kind which was meant, so it asks what the slot holds, and only the slots this names pay for the question.
+
+### `packages/codegen/src/emitters/membership.ts::listNests`
+
+`nestsIn` for a list slot: whether an item of `list` can be of the list's own kind or of another kind the slot takes in its place (`forms`).
+
 ### `packages/codegen/src/emitters/record-construction.ts::recordPlacesOf`
 
 The record cell of each of a node's slots, by storage key, from the one layout pass (`nodeRecordLayout`), found by the slot's Rust field name (`rustFieldIdent` of its storage name): the places a record view reads and a record builder writes. `undefined` for a kind with no record view: one whose seat plan has groups, or one with a slot the layout gives no cell.
@@ -13397,9 +13257,10 @@ The type of a fold member's narrowing: the fold's kind discriminant as `$type`, 
 ### `packages/codegen/src/emitters/types.ts::fieldInputHintMembers`
 
 Returns an interface's input-hint members, each present only when some slot has one:
+- `__defaultForm__`: the fields the kind's declared default form pins, when it pins several. A loose config gives all of them or none.
 - `__inputHints__`: the strict config input, keyed by raw field name.
 - `__wrapperHints__`: the wrapper a hoisted slot also admits.
-- `__looseHints__`: the loose widening.
+- `__looseHints__`: the loose widening. An option is always here, as an optional entry: the node always holds a value for it, and a loose config may leave it out wherever it stands. The one field a default form pins is here for the same reason.
 - `__refusedWords__`: the node's words table, each word slot's key mapped to the interned union of the words it refuses.
 - `__foldKeywords__`: on a fold, the keywords only some kinds under it refuse (`foldKeywordEntries`), each text with its kind id.
 - `__shadowedTexts__`: the member texts each slot shadows (`shadowedSlotTexts`).
@@ -14526,10 +14387,6 @@ The object entries that clear slots an arm-crossing setter leaves behind (`armCr
 
 The type a slot's stored value has: `NonNullable<T.<Kind>['<storage key>']>`, the kind's storage entry for the slot. Every typed storage call and admission of a slot reads it: `storedSlotValueExpr`'s storage call, `admitSplicedEnvelope` and `admitAliasContent` in `admittedSlotInput`, and the wrap's rest and single setter types (`inlineSetters`).
 
-### `packages/codegen/src/emitters/factories.ts::KeyedConfigSplit`
-
-What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, has its option keys read by name: they become the call's options, and the config stays the one rest argument. Without it the split reads only a leading options bag.
-
 ### `packages/codegen/src/emitters/factories.ts::armRowsOf`
 
 A kind's `arms` structure entry: each arm `exclusiveArmsOf` reads from the kind's slots, as the `[storageKey, slot]` pairs it holds and the storage keys it needs. The runtime check reads the same arms the builder's `ArmRows` types do. Empty for a kind with no choice of arms, so `structureRow` drops it.
@@ -14704,7 +14561,11 @@ The nodes at the end of a forwarding chain, whose constructors give the argument
 
 ### `packages/codegen/src/emitters/factories.ts::looseNodeOf`
 
-The loose type of a node passed whole: the kind's `T.<Kind>.Loose`, or for a kind folded into another, which has no namespace, the loose form of its narrowed type (`foldMemberTypeText`).
+The loose type of a node passed whole: the kind's `T.<Kind>.Loose` (or `own`, where the caller names another), or for a kind folded into another, which has no namespace, the loose form of its narrowed type (`foldMemberTypeText`).
+
+### `packages/codegen/src/emitters/factories.ts::looseListOf`
+
+What a list builder takes for the list itself: its node or its config, given as the only argument. It is not the list's `Loose`. That also holds the bare forms of the items, which the row already spells as arguments and as one array, and naming them again goes past the compiler's depth limit on python's patterns.
 
 ### `packages/codegen/src/emitters/factories.ts::forwardedKindsOf`
 
@@ -14716,7 +14577,9 @@ How a list whose one item always spells its separator treats a `Delimiter.None`,
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
-What a hoisted slot's `$with` setter takes from the emitter: the storage key, the wrapper slot it sets through, whether the holder slot is optional, the list spec, the wrap expression, the kind the value may already be, and the placed setter bodies for a whole wrapper and for a list.
+What a hoisted slot's `$with` setter takes from the emitter: the storage key, the wrapper slot it sets through, whether the holder slot is optional, whether the slot reads as many values (`multiple`), the list spec, the wrap expression, the kind the value may already be, whether a wrapper of that kind can hold one of its own (`nests`), and the placed setter bodies for a whole wrapper and for a list.
+
+The setter of a slot with `multiple` turns a lone array into its items before anything else looks at them. A read value then passes straight back, and an empty array empties the slot as no arguments do.
 
 ### `packages/codegen/src/emitters/node-members.ts::StoredHoist`
 
@@ -14982,3 +14845,110 @@ One grammar's shape file as data: the constant's name, its type alias's name and
 ### `packages/codegen/src/emitters/pinned/grammar-shape.ts::emitGrammarShape`
 
 A grammar shape module through the pinned typescript builders: the `GrammarJson` type import, the shape as a literal asserted `as const` and checked with `satisfies`, and the alias of its type. A negative number is a unary minus over its magnitude, which is how the grammar reads it.
+
+### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestMatcher`
+
+What a test asserts about a value: equality, presence, a length above zero, a substring, or that a call does not throw.
+
+### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestStatement`
+
+One statement of a generated node test: a binding, an expectation, or the check that a node was factory-built.
+
+### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestCase`
+
+One `it` of a generated node test. `knownFailure` is the reason it is skipped, written above it.
+
+### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestBlock`
+
+One `describe` of a generated node test. `knownFailure` is the reason the whole block is skipped.
+
+### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestsEmitInput`
+
+What `tests/nodes.test.ts` says for one grammar: its blocks, and the cases no builder call can build, listed in the file as untested.
+
+### `packages/codegen/src/emitters/value-expression.ts::assertedValue`
+
+A value asserted to `any` or `never`, for an argument or receiver a test passes outside its declared type.
+
+### `packages/codegen/src/emitters/value-expression.ts::nonNullValue`
+
+A value followed by `!`.
+
+### `packages/codegen/src/emitters/value-expression.ts::nullishValue`
+
+`left ?? right`.
+
+### `packages/codegen/src/emitters/value-expression.ts::spreadValue`
+
+`...expression`, as a call argument.
+
+### `packages/codegen/src/emitters/test.ts::nodeTestsEmitInput`
+
+Decides every block of a grammar's node tests from the node map: which kinds are tested, the arguments each builder is given and what is asserted. The values it states are data, so the text of the file is left to whatever writes it.
+
+An alias kind gets no test of its own: it is not on `ir`, and every parent test that seats one exercises its builder.
+
+Every node a test builds passes through the file's `expectBuiltNode`: `sourceOf` gives `Factory`, it has no `$source` member, `isNode` takes it, and its string-key twin (`Object.fromEntries(Object.entries(node))`), the same keys without the stamp, is no node. That pins the node fact for every built kind of the grammar.
+
+#### body
+
+```text
+// Use catalog kinds (parser-symbol universe) as the basis for kindEntries.
+// TSGrammar-only kinds (no parser symbol) are excluded from the catalog
+// and therefore have no factory to test.
+```
+
+#### body
+
+```text
+// Branch/container/polymorph tests
+```
+
+#### body
+
+```text
+// TSGrammar-only kinds (no parser symbol — tree-sitter inlined) can
+// never appear at runtime; no factory was emitted for them, so no test.
+```
+
+```text
+// synthesised group or skipped kind
+```
+
+#### body
+
+```text
+// Skip kinds whose irKey isn't a valid JS identifier — those are
+// anonymous tokens that surface as leaves but can't be accessed
+// via `ir.<key>(...)` syntax. The external externals-inheritance
+// pass surfaces new such kinds for grammars that declare them.
+```
+
+#### body
+
+```text
+// Known-failing kind (`expectTestFailures:` in grammar.sittir.ts): emit the
+// tests into a scratch buffer, then splice them in as `describe.skip`
+// with the declared reason. Skipping at the describe level (rather than
+// per-`it`) keeps the override surface to one kind→reason entry.
+```
+
+### `packages/codegen/src/emitters/factories.ts::valueStorageValue`
+
+The value a slot stores for a fixed text: the kind id where the slot stores ids, else the text.
+
+### `packages/codegen/src/emitters/factories.ts::kindEnumTextValue`
+
+The value a kind-enum slot takes for a bare text with no value in hand: the generated tests read a slot's first text without walking its values, so the text is matched against the catalog's literal entries and is kept as a string where none spells it. It is the one place a text match is the lookup; every value-bearing site goes through `valueKindIdExpr`.
+
+### `packages/codegen/src/emitters/pinned/tests.ts::emitNodeTests`
+
+Builds `tests/nodes.test.ts` from its emit input: the imports, the two engines and `expectBuiltNode`, which every grammar spells the same way, then one `describe` per block inside a `describe.each` over the engines. The `build` parameter is destructured through an explicit `lhsExpression`, because the parameter builder does not choose that layer for a bare object pattern.
+
+### `packages/codegen/src/emitters/value-expression.ts::needsReceiverParentheses`
+
+Whether a value needs parentheses where it is called, constructed, read from or followed by `!`: an assertion, a nullish or an arrow would otherwise take what follows into itself. The text printer and the pinned builder both ask it, as the two type printers ask `needsOperandParentheses`.
+
+### `packages/codegen/src/emitters/value-expression.ts::needsAssertedParentheses`
+
+Whether a value needs parentheses before `as`: a nullish or an arrow would otherwise assert only its last operand.

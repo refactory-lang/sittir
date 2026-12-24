@@ -9,8 +9,12 @@ export interface ArrowParameter {
 
 export type ValueExpression =
 	| { readonly kind: 'nameValue'; readonly name: string }
-	| { readonly kind: 'memberValue'; readonly object: ValueExpression; readonly property: string }
-	| { readonly kind: 'callValue'; readonly callee: ValueExpression; readonly arguments: readonly ValueExpression[] }
+	| { readonly kind: 'memberValue'; readonly object: ValueExpression; readonly property: string; readonly optional?: true }
+	| { readonly kind: 'callValue'; readonly callee: ValueExpression; readonly arguments: readonly ValueExpression[]; readonly optional?: true }
+	| { readonly kind: 'assertedValue'; readonly expression: ValueExpression; readonly type: 'any' | 'never' }
+	| { readonly kind: 'nonNullValue'; readonly expression: ValueExpression }
+	| { readonly kind: 'nullishValue'; readonly left: ValueExpression; readonly right: ValueExpression }
+	| { readonly kind: 'spreadValue'; readonly expression: ValueExpression }
 	| { readonly kind: 'newValue'; readonly callee: ValueExpression; readonly arguments: readonly ValueExpression[] }
 	| { readonly kind: 'arrowValue'; readonly parameters: readonly ArrowParameter[]; readonly body: ValueExpression }
 	| { readonly kind: 'subscriptValue'; readonly object: ValueExpression; readonly index: ValueExpression }

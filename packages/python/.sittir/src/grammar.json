@@ -5000,7 +5000,10 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "argument_list"
+                  "name": "argument_list",
+                  "annotations": {
+                    "default": true
+                  }
                 }
               ]
             }

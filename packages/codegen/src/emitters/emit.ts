@@ -26,7 +26,8 @@ import { addressTablesFor, optionsEmitInput } from './options.ts';
 import { collectSitePreferences } from '../compiler/model/site-preferences.ts';
 import { isEmitInput } from './is.ts';
 import type { IsEmitInput } from './inputs/guards.ts';
-import { emitTests } from './test.ts';
+import { nodeTestsEmitInput } from './test.ts';
+import type { NodeTestsEmitInput } from './inputs/tests.ts';
 import { TemplateEmitter, stampStaticSpacing } from './templates.ts';
 import { utilsEmitInput } from './client-utils.ts';
 import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -73,7 +74,7 @@ export interface EmitAllResult {
 	consts: ConstsEmitInput;
 	options: OptionsEmitInput;
 	is: IsEmitInput;
-	tests: string;
+	tests: NodeTestsEmitInput;
 	templates: EmittedTemplates;
 	utils: UtilsEmitInput;
 	reparseHosts?: ReparseHostsEmitInput;
@@ -221,7 +222,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const consts = collector.guard(() => constsEmitInput({ grammar, nodeMap, tight }));
 	const options = collector.guard(() => optionsEmitInput({ nodeMap, kindEntries, renderRules, options: optionsBlock, layout, sites: sitePreferences, addresses: addressTables }));
 	const is = collector.guard(() => isEmitInput({ grammar, nodeMap, generatedIdTables }));
-	const tests = templates === undefined ? undefined : collector.guard(() => emitTests({ grammar, nodeMap, generatedIdTables, expectTestFailures, renderBodies: templates.bodies }));
+	const tests = templates === undefined ? undefined : collector.guard(() => nodeTestsEmitInput({ grammar, nodeMap, generatedIdTables, expectTestFailures, renderBodies: templates.bodies }));
 	const utils = collector.guard(() => utilsEmitInput({ grammar, nodeMap, tight, triviaKinds, structure: factoryEmitter.structure }));
 
 	collector.assertClear();

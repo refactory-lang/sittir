@@ -7,6 +7,7 @@ import { emitApi, emitBackend, emitRenderEngine } from './engine-modules.ts';
 import { emitConsts } from './consts.ts';
 import { emitKinds } from './kinds.ts';
 import { emitUtils } from './utils.ts';
+import { emitNodeTests } from './tests.ts';
 import { emitTypes } from './types.ts';
 import { emitIs } from './guards.ts';
 import { emitOptions } from './options.ts';
@@ -37,6 +38,7 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/is.ts': emitIs,
 	'src/kinds.ts': emitKinds,
 	'src/utils.ts': emitUtils,
+	'tests/nodes.test.ts': emitNodeTests,
 	'src/types.ts': emitTypes,
 	'src/types-internal.ts': emitTypes,
 	'src/factories/overlays/routes.ts': emitTypes,

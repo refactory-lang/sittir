@@ -120,23 +120,23 @@ describe('list members', () => {
 });
 
 describe('setter bodies', () => {
-	const slot = { kind: 3, optional: true, make: (...items: unknown[]) => ({ $type: 3, items }) };
+	const slot = { slot: 'list', kind: 3, items: 'items', optional: true, make: (...items: unknown[]) => ({ $type: 3, items }) };
 
 	it('listSlotWith: no arguments clear an optional slot, the list itself is set whole, items build the list', () => {
 		const set = vi.fn((value?: unknown) => value);
-		expect(listSlotWith([], slot, set)).toBeUndefined();
-		expect(listSlotWith([], { ...slot, optional: false }, set)).toEqual({ $type: 3, items: [] });
+		expect(listSlotWith({}, [], slot, set)).toBeUndefined();
+		expect(listSlotWith({}, [], { ...slot, optional: false }, set)).toEqual({ $type: 3, items: [] });
 		const whole = { $type: 3, items: [1] };
-		expect(listSlotWith([whole], slot, set)).toBe(whole);
-		expect(listSlotWith([1, 2], slot, set)).toEqual({ $type: 3, items: [1, 2] });
+		expect(listSlotWith({}, [whole], slot, set)).toBe(whole);
+		expect(listSlotWith({}, [1, 2], slot, set)).toEqual({ $type: 3, items: [1, 2] });
 	});
 
 	it('elementsWith: takes its elements or one array of them, refuses an array among them, and builds element groups into elements', () => {
 		const set = vi.fn((...values: unknown[]) => values);
 		const spec = { slot: 'items', keys: ['a'], make: (config: never) => ({ built: config }) };
-		expect(elementsWith([{ a: 1 }, 'x'], spec, set)).toEqual([{ built: { a: 1 } }, 'x']);
-		expect(elementsWith([[{ a: 1 }, 'x']], spec, set)).toEqual([{ built: { a: 1 } }, 'x']);
-		expect(() => elementsWith(['x', [1, 2]], spec, set)).toThrow('an element is never an array');
+		expect(elementsWith({}, [{ a: 1 }, 'x'], spec, set)).toEqual([{ built: { a: 1 } }, 'x']);
+		expect(elementsWith({}, [[{ a: 1 }, 'x']], spec, set)).toEqual([{ built: { a: 1 } }, 'x']);
+		expect(() => elementsWith({}, ['x', [1, 2]], spec, set)).toThrow('an element is never an array');
 	});
 
 	it('seatWith: writes through a present group, and builds an absent one from a lone field', () => {

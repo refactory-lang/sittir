@@ -555,6 +555,12 @@ type FieldInputType<T, K extends keyof FieldsOf<T>> = K extends keyof InputHints
  *  never reach it. */
 type LooseHintsOf<T> = T extends { readonly __looseHints__?: infer H } ? H : {};
 
+/** @internal — the fields a kind's declared default form pins together (`__defaultForm__`): a loose config gives all of them, or none for the default form. */
+type DefaultFormKeys<T> = T extends { readonly __defaultForm__?: infer K } ? Extract<K, keyof FieldsOf<T>> : never;
+
+/** @internal — the fields a loose config may leave out though the node always holds a value: those whose loose hint is optional, which are the kind's options and the one field a default form pins. */
+type OmittableKeys<T> = LooseHintsOf<T> extends infer H ? { [K in keyof H]-?: {} extends Pick<H, K> ? K : never }[keyof H] : never;
+
 type WrapperLooseValue<T, K extends keyof FieldsOf<T>, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> =
 	| WrapperInput<T, K>
 	| (K extends keyof WrapperHintsOf<T> ? Exclude<WidenSlotValue<WrapperHintsOf<T>[K], Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]> : never);
@@ -641,8 +647,13 @@ export type ChildOf<T> = T extends { readonly $other?: infer C }
  * A builder parameter that IS a kind's config object does NOT go through
  * here: its loose counterpart is that kind's `Loose`, which is the only
  * projection that reads the from-only (`__looseHints__`) widenings.
+ *
+ * `V` is decided whole, as a slot's kinds are, so a config needs its tag where
+ * `V` holds several kinds. The test on `V` keeps this a conditional type: as a
+ * plain alias of the widening, the check of a refused call recurses until the
+ * compiler gives up (TS2589).
  */
-export type LooseValue<V, Scalars = {}, Strings = {}, NsMap = {}> = WidenChildSlot<V, Scalars, Strings, [], NsMap>;
+export type LooseValue<V, Scalars = {}, Strings = {}, NsMap = {}> = [V] extends [never] ? never : WidenValue<V, Scalars, Strings, [], NsMap>;
 
 /**
  * ConfigOf<T> — factory input shape, keyed by each slot's model name ({@link SlotKey}).
@@ -888,16 +899,21 @@ type LooseConfigBody<
 }
 	? { readonly $type?: K }
 	: {}) & {
-	readonly [K in keyof FieldsOf<T> as K extends RequiredKeys<FieldsOf<T>>
+	readonly [K in keyof FieldsOf<T> as K extends Exclude<RequiredKeys<FieldsOf<T>>, OmittableKeys<T> | DefaultFormKeys<T>>
 		? SlotKey<T, K & string>
 		: never]: WithRefusedWords<Exclude<WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Visited>, undefined>, T, SlotKey<T, K & string>>;
 } & {
-	readonly [K in keyof FieldsOf<T> as K extends OptionalKeys<FieldsOf<T>>
+	readonly [K in keyof FieldsOf<T> as K extends OptionalKeys<FieldsOf<T>> | OmittableKeys<T>
 		? SlotKey<T, K & string>
 		: never]?: WithRefusedWords<WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Visited>, T, SlotKey<T, K & string>>;
-} & (T extends { readonly $other?: infer C }
+} & ([DefaultFormKeys<T>] extends [never]
+		? {}
+		:
+				| { readonly [K in DefaultFormKeys<T> as SlotKey<T, K & string>]?: never }
+				| { readonly [K in DefaultFormKeys<T> as SlotKey<T, K & string>]: WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Visited> }) &
+	(T extends { readonly $other?: infer C }
 		? {
-				readonly children?: WidenChildSlot<C, Scalars, Strings, [...Depth, 0], NsMap, Visited>;
+				readonly children?: WidenValue<C, Scalars, Strings, [...Depth, 0], NsMap, Visited>;
 			}
 		: {});
 
@@ -1097,6 +1113,7 @@ type WidenValue<
 			| WidenScalarKindId<BareKindId<T>, Scalars>
 			| WidenStringKindId<BareKindId<T>, Strings>
 			| WidenBranches<BranchMembers<T>, Scalars, Strings, Depth, NsMap, Visited>
+			| WidenBareArrays<T, Scalars, Strings, Depth, NsMap, Visited>
 			| OtherMembers<T>;
 
 /** @internal — the keyword-presence brand members (boolean keyword, counted
@@ -1166,6 +1183,7 @@ type BranchMembers<T> = T extends { readonly $type: number }
 type OtherMembers<T> = T extends
 	| readonly unknown[]
 	| number
+	| BareArray<unknown>
 	| { readonly __booleanKeyword__?: unknown }
 	| { readonly $type: number }
 	? never
@@ -1184,10 +1202,36 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 	? never
 	:
 			| TagEachArm<T, Scalars, Strings, Depth, NsMap, Visited>
-			| ([NarrowedKindsOf<T>] extends [never]
-					? BareArms<T, Scalars, Strings, Depth, NsMap, Visited>
-					: ExceptKinds<BareArms<T, Scalars, Strings, Depth, NsMap, Visited>, NarrowedKindsOf<T>>)
-			| (IsSingleType<T> extends true ? LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited> : never);
+			| (IsSingleType<T> extends true
+					? BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
+					: ExceptBagsAndArrays<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited>>);
+
+/** @internal — the bare slots of the kinds in `T`, without the kinds `T` holds only in a narrower form. */
+type BareArmsHeld<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> = [NarrowedKindsOf<T>] extends [never]
+	? BareArms<T, Scalars, Strings, Depth, NsMap, Visited>
+	: ExceptKinds<BareArms<T, Scalars, Strings, Depth, NsMap, Visited>, NarrowedKindsOf<T>>;
+
+/** @internal — `V` without the config bags that have no tag, and without the arrays. Among several kinds the resolver
+ *  reads a bag by its tag alone, so one a neighbour's bare slot would take untagged never gets there; and it hands an
+ *  array to the slot's default kind alone, whose arrays come with its {@link BareArray}. */
+type ExceptBagsAndArrays<V> = V extends string | number | bigint | boolean | null | undefined | { readonly $type: unknown } ? V : never;
+
+/**
+ * A bare array of the items of `T`. Among the kinds of a slot it stands for the arrays the slot takes: the grammar names
+ * `T` the slot's default, so an array there is `T`'s items. The generator writes it into loose types only, and the
+ * widening replaces it, so no value has this type.
+ */
+export interface BareArray<T> {
+	readonly __bareArray__: T;
+}
+
+/** @internal — the arrays of the kinds a slot names by {@link BareArray}: those of each kind's bare slot. A list may
+ *  hold its own kind, so a kind entered before is entered again, up to {@link MaxBareHops} hops. */
+type WidenBareArrays<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> = Visited['length'] extends MaxBareHops
+	? never
+	: T extends BareArray<infer K>
+		? Extract<HeldBareLoose<K, Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]>
+		: never;
 
 /** @internal — the kind ids of the nodes in `T`. */
 type KindsOf<T> = T extends { readonly $type: infer K } ? K : never;
@@ -1236,22 +1280,6 @@ type WidenKindId<I, NsMap> = I extends keyof NsMap ? (NsMap[I] extends { readonl
 type WidenScalarKindId<I, Scalars> = I extends keyof Scalars ? Scalars[I] : never;
 type WidenStringKindId<I, Strings> = I extends keyof Strings ? Strings[I] : never;
 
-/** Widen a child slot type for the loose-config surface: each member of a union on its own, without the kinds the slot holds
- *  only in the narrower form of another member. */
-type WidenChildSlot<
-	T,
-	Scalars = {},
-	Strings = {},
-	Depth extends number[] = [],
-	NsMap = {},
-	Visited extends number[] = [],
-	Narrowed = NarrowedKindsOf<T>
-> = T extends readonly unknown[]
-	? WidenArrayMembers<T, Scalars, Strings, Depth, NsMap, Visited>
-	: [Exclude<Narrowed, KindsOf<T>>] extends [never]
-		? WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>
-		: ExceptKinds<WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>, Exclude<Narrowed, KindsOf<T>>>;
-
 // ---------------------------------------------------------------------------
 // NodeNs<T> — single computed base per-kind namespace
 // ---------------------------------------------------------------------------
@@ -1285,7 +1313,7 @@ type BareLoose<
 	Depth extends number[],
 	NsMap,
 	Visited extends number[] = []
-> = Key extends keyof FieldsOf<T> ? WidenLooseFieldValue<T, Key, Scalars, Strings, Depth, NsMap, Visited> : never;
+> = Key extends keyof FieldsOf<T> ? Exclude<WidenLooseFieldValue<T, Key, Scalars, Strings, Depth, NsMap, Visited>, undefined> : never;
 
 /**
  * BareArm<T, …> — the {@link BareLoose} arm for a SINGLE kind reached through
@@ -1302,9 +1330,16 @@ type BareArm<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends
 		? never
 		: Contains<Visited, K> extends true
 			? never
-			: NsMap[K] extends { readonly HeldBare: infer Key }
-				? BareLoose<T, Key, Scalars, Strings, Depth, NsMap, [...Visited, K]>
-				: never
+			: HeldBareLoose<T, Scalars, Strings, Depth, NsMap, Visited>
+	: never;
+
+/** @internal — the {@link BareLoose} of the slot a holder reaches bare through `T`, one hop on from `Visited`. */
+type HeldBareLoose<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> = T extends {
+	readonly $type: infer K extends keyof NsMap & number;
+}
+	? NsMap[K] extends { readonly HeldBare: infer Key }
+		? BareLoose<T, Key, Scalars, Strings, Depth, NsMap, [...Visited, K]>
+		: never
 	: never;
 
 /**

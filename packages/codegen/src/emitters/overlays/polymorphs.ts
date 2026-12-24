@@ -6,7 +6,8 @@ import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
 import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode } from '../../compiler/model/node-map.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
-import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, quoteKey, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
+import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
+import { quoteKey } from '../../util/identifier-shape.ts';
 import { classifyFactoryShape, ownTextLeaf, registeredSlots, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
 import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, listHasOptions, omitRegistered, rowTuple, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
@@ -700,7 +701,7 @@ function flattenShape(
 			method: [
 				`export const ${m} = <${PFV}, ${CF}>(parent: PF, child: CF) =>`,
 				`	(config?: unknown, ${OPTS}): ReturnType<PF> =>`,
-				`		config === undefined || _built(config) ? ${CALL_PO('config')} : ${CALL_PO(`${CALL_C}(config)`)};`
+				`		config === undefined || _built(config) || ${asciiJson(k)} in Object(config) ? ${CALL_PO('config')} : ${CALL_PO(`${CALL_C}(config)`)};`
 			],
 			typeFor
 		};

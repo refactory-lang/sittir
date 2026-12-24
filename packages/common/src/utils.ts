@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, EngineIdentity, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
+import { arenaOf, carryParsed, carryPlace, coordinateOf, couldHold, heldUnitSides, indexOf, inOwnWrappers, isParsed, isSameItem, isStorageKey, PLAIN_KINDS, realignedUnits, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle, admitEngines } from './engine-scope.ts';
@@ -42,13 +42,8 @@ const NO_SAVE_ENGINE = 'node has no engine; write it with engine.write(path, nod
  * @param key - The items key of the list kind's config, for a builder that takes its config.
  * @returns The item list.
  */
-export function restItems<A extends readonly unknown[]>(items: A, key?: string): A {
-	if (items.length !== 1) return items;
-	const head: unknown = items[0];
-	if (Array.isArray(head)) return head as unknown as A;
-	if (key === undefined || typeof head !== 'object' || head === null || isNodeValue(head) || !(key in head)) return items;
-	const value = (head as Record<string, unknown>)[key];
-	return (Array.isArray(value) ? value : [value]) as unknown as A;
+export function restItems<A extends readonly unknown[]>(items: A): A {
+	return items.length === 1 && Array.isArray(items[0]) ? (items[0] as unknown as A) : items;
 }
 
 export function queryOf(handle: EngineHandle, node: object): object {
@@ -544,6 +539,8 @@ interface ElementConfig {
 interface ListSlotSpec {
 	readonly slot: string;
 	readonly kind: number;
+	readonly items: string;
+	readonly nests?: boolean;
 	readonly optional: boolean;
 	readonly make: (...args: never[]) => unknown;
 	readonly element?: ElementConfig;
@@ -722,15 +719,16 @@ const convertElements = (args: readonly unknown[], element: ElementConfig | unde
 /**
  * A list slot's `$with` setter: no arguments clear an optional slot or build the empty list, one
  * argument that is the list itself (or `undefined`) sets it as it is, anything else is the list's
- * items and builds the list.
+ * items, set on the list the slot holds or, where it holds none, building one.
  */
 export function listSlotWith(
+	node: object,
 	args: readonly unknown[],
-	spec: Omit<ListSlotSpec, 'slot'>,
+	spec: ListSlotSpec,
 	set: (...args: never[]) => unknown
 ): unknown {
 	const run = set as (...args: unknown[]) => unknown;
-	return args.length === 0 && spec.optional ? run() : run(listSlotValue(args, spec));
+	return args.length === 0 && spec.optional ? run() : run(listSlotValue(args, spec, node, spec.slot));
 }
 
 function isWholeListSlotValue(value: unknown, spec: Omit<ListSlotSpec, 'slot'>): boolean {
@@ -740,11 +738,28 @@ function isWholeListSlotValue(value: unknown, spec: Omit<ListSlotSpec, 'slot'>):
 	return type === spec.kind || spec.forms?.includes(type as number) === true;
 }
 
-function listSlotValue(args: readonly unknown[], spec: Omit<ListSlotSpec, 'slot'>): unknown {
+function listSlotValue(args: readonly unknown[], spec: Omit<ListSlotSpec, 'slot'>, holder?: object, slot?: string): unknown {
 	const make = spec.make as (...args: unknown[]) => unknown;
 	if (args.length === 0) return make();
-	return args.length === 1 && isWholeListSlotValue(args[0], spec) ? args[0] : make(...convertElements(restItems(args), spec.element));
+	const whole = args.length === 1 && isWholeListSlotValue(args[0], spec);
+	if (whole && !(spec.nests === true && couldHold(holder, args[0]))) return args[0];
+	const held = holder === undefined ? undefined : readSlot(holder, slot!);
+	const list = isNodeOfKind(held, spec.kind) ? (held as object) : undefined;
+	if (whole && (list === undefined || !givesItem(readSlot(list, spec.items), args[0], arenaOf(list)))) return args[0];
+	const items = restItems(args);
+	return list === undefined ? make(...convertElements(items, spec.element)) : settersOf(list)![spec.items]!(...items);
 }
+
+function givesItem(content: unknown, item: unknown, arena: Arena | undefined): boolean {
+	const items = typeof content === 'object' && content !== null && Symbol.iterator in content ? [...(content as Iterable<unknown>)] : [content];
+	return typeof item !== 'number' && items.some((own) => isSameItem(own, item, arena));
+}
+
+type Setters = Readonly<Record<string, ((...args: unknown[]) => unknown) | undefined>>;
+
+const settersOf = (node: unknown): Setters | undefined => (node as { readonly $with?: Setters }).$with;
+
+const readSlot = (node: object, accessor: string): unknown => (node as Readonly<Record<string, (() => unknown) | undefined>>)[accessor]?.call(node);
 
 interface ElementsSeatSpec extends ElementConfig {
 	readonly slot: string;
@@ -752,11 +767,13 @@ interface ElementsSeatSpec extends ElementConfig {
 
 /** An elements slot's `$with` setter: its elements, or one array of them, each element group built into its element. */
 export function elementsWith(
+	node: object,
 	args: readonly unknown[],
 	spec: ElementsSeatSpec,
 	set: (...args: never[]) => unknown
 ): unknown {
-	const items = restItems(args);
+	const given = restItems(args);
+	const items = spec.wrapper === undefined || !('length' in node) ? given : inOwnWrappers(given, arenaOf(node), () => ({ wrappers: readSlot(node, spec.slot) as readonly unknown[], contents: node as ArrayLike<unknown> }), node);
 	if (items.some(Array.isArray)) {
 		throw new TypeError(`$with.${spec.slot} takes its elements, $with.${spec.slot}(a, b), or one array of them, $with.${spec.slot}([a, b]); an element is never an array`);
 	}
@@ -894,6 +911,19 @@ export function isWrapperConfig(
 	);
 }
 
+export function configArguments(config: Readonly<Record<string, unknown>>, key: string, optionKeys?: readonly string[], given?: object): readonly unknown[] {
+	const value = config[key];
+	const items = value === undefined ? [] : Array.isArray(value) ? value : [value];
+	if (optionKeys === undefined) return [items];
+	const options: Record<string, unknown> = { ...given };
+	for (const name of optionKeys) {
+		if (config[name] === undefined) continue;
+		if (options[name] !== undefined) throw new TypeError(`${name} is given twice: in the options and in the config`);
+		options[name] = config[name];
+	}
+	return [options, items];
+}
+
 export function isItemConfig(input: unknown, ...holders: readonly unknown[]): boolean {
 	return input !== null && typeof input === 'object' && !Array.isArray(input) && !isNodeValue(input) && '$type' in input && !holders.includes(input.$type);
 }
@@ -977,10 +1007,11 @@ export function hoistedWith(
 	place: ((value: unknown) => unknown) | undefined = undefined,
 	wrap: ((args: readonly never[]) => readonly unknown[]) | undefined = undefined,
 	kind: number | undefined = undefined,
-	inner: ((args: readonly never[]) => readonly unknown[]) | undefined = undefined
+	inner: ((args: readonly never[]) => readonly unknown[]) | undefined = undefined,
+	nests = false
 ): unknown {
 	try {
-		return hoistedWithUnchecked(node, accessor, storage, slot, optional, list, handle, args, apply, place, wrap, kind, inner);
+		return hoistedWithUnchecked(node, accessor, storage, slot, optional, list, handle, args, apply, place, wrap, kind, inner, nests);
 	} catch (error) {
 		throw new TypeError(`$with.${accessor} takes the items of the slot, its list node or a wrapper on its chain; this value was refused: ${(error as Error).message}`, { cause: error });
 	}
@@ -994,23 +1025,37 @@ function hoistedWithUnchecked(
 	optional: boolean,
 	list: Omit<ListSlotSpec, 'slot'> | undefined,
 	handle: EngineHandle | undefined,
-	args: readonly unknown[],
+	given: readonly unknown[],
 	apply: (args: readonly unknown[]) => unknown,
 	place: ((value: unknown) => unknown) | undefined,
 	wrap: ((args: readonly never[]) => readonly unknown[]) | undefined,
 	kind: number | undefined,
-	inner: ((args: readonly never[]) => readonly unknown[]) | undefined
+	inner: ((args: readonly never[]) => readonly unknown[]) | undefined,
+	nests: boolean
 ): unknown {
-	const clears = optional && (args.length === 0 || (args.length === 1 && args[0] === undefined));
-	if (!clears) handle?.admitHoisted?.((node as { readonly $type: number }).$type, accessor, args);
-	if (!clears && args.length === 1 && kind !== undefined && isNodeOfKind(args[0], kind)) return (place ?? ((placed: unknown) => apply([placed])))(args[0]);
+	const clears = optional && (given.length === 0 || (given.length === 1 && given[0] === undefined));
+	if (!clears) handle?.admitHoisted?.((node as { readonly $type: number }).$type, accessor, given);
+	const put = place ?? ((value: unknown) => apply([value]));
+	const isWhole = (values: readonly unknown[]): boolean => values.length === 1 && kind !== undefined && isNodeOfKind(values[0], kind);
+	if (isWhole(given) && !(nests && couldHold(node, given[0]))) return put(given[0]);
 	const existing = clears ? undefined : storedSlotRead(node, accessor, storage, false);
-	const set = existing === undefined || existing === null || Array.isArray(existing) ? undefined : (existing as { readonly $with?: Record<string, (...args: unknown[]) => unknown> }).$with;
-	const through = inner !== undefined && list === undefined && !clears && args.length > 0 && !(kind !== undefined && args.length === 1 && isNodeOfKind(args[0], kind));
-	const value = through ? (handle === undefined ? inner(args as readonly never[]) : inEngine(handle, () => inner(args as readonly never[]))) : list === undefined || clears || args.length === 0 ? args : [handle === undefined ? listSlotValue(args, list) : inEngine(handle, () => listSlotValue(args, list))];
-	if (set?.[slot] !== undefined) return (place ?? ((placed: unknown) => apply([placed])))(set[slot](...value));
-	if (wrap === undefined || clears || (kind !== undefined && value.length === 1 && isNodeOfKind(value[0], kind))) return apply(value);
-	return apply(handle === undefined ? wrap(value as readonly never[]) : inEngine(handle, () => wrap(value as readonly never[])));
+	const wrapper = existing == null || Array.isArray(existing) ? undefined : (existing as object);
+	const args = Array.isArray(existing) ? inOwnWrappers(given, handle?.arena, () => ({ wrappers: storedSlotRead(node, accessor, storage, true) as readonly unknown[], contents: readSlot(node, accessor) as readonly unknown[] }), node) : given;
+	if (wrapper !== undefined && args.length === 1 && couldHold(node, args[0])) {
+		const content = readSlot(wrapper, slot);
+		if (isSameItem(content, args[0], handle?.arena)) return put(wrapper);
+		if (isWhole(args) && !givesItem(content, args[0], handle?.arena)) return put(args[0]);
+	} else if (isWhole(args)) return put(args[0]);
+	const setters = wrapper === undefined ? undefined : settersOf(wrapper);
+	const built = <R>(build: () => R): R => (handle === undefined ? build() : inEngine(handle, build));
+	const through = inner !== undefined && list === undefined && !clears && args.length > 0;
+	if (setters?.[slot] !== undefined) {
+		const placed = through ? built(() => inner(args as readonly never[])) : list?.forms === undefined || args.length === 0 ? args : [built(() => listSlotValue(args, list, wrapper, slot))];
+		return put(setters[slot](...placed));
+	}
+	const value = through ? built(() => inner(args as readonly never[])) : list === undefined || clears || args.length === 0 ? args : [built(() => listSlotValue(args, list))];
+	if (wrap === undefined || clears || isWhole(value)) return apply(value);
+	return apply(built(() => wrap(value as readonly never[])));
 }
 
 export function wrapHoisted<R>(value: unknown, wrap: (value: never) => R, kind: number): R | undefined {

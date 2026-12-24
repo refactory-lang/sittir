@@ -1,7 +1,7 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
-import { listSpreadTarget } from '../compiler/model/factories.ts';
+import { constructorHolderOf, listSpreadTarget } from '../compiler/model/factories.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { TaggedLiteral, StorageNode } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -98,16 +98,16 @@ import type { TypeExpression } from './inputs/type-expression.ts';
 import type { NumericArguments } from './interior.ts';
 import type { SignatureInput, SignatureParameter, TypeParameter } from './inputs/types.ts';
 import { printParameter, printSignatureLine, printTypeParameters } from './type-items.ts';
-import { arrayType, genericType, intersectionType, literalType, objectType, parenthesizedType, predefinedType, printTypeExpression, qualifiedIdentifier, readonlyType, restType, tupleParameter, tupleType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import { parenthesizeUnion, arrayType, genericType, intersectionType, literalType, objectType, parenthesizedType, predefinedType, printTypeExpression, qualifiedIdentifier, readonlyType, restType, tupleParameter, tupleType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
 import { kindIdType, kindIdRef, kindDiscriminantEntry, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
-import { bareContentSlot, bareTextTables, isAffixedLeaf } from '../compiler/model/bare-text.ts';
+import { bareContentSlot, bareTextTables, defaultArmKindOf, isAffixedLeaf } from '../compiler/model/bare-text.ts';
 import { slotResolverKinds } from '../compiler/model/from.ts';
-import { bareValueSlot, classifyChildFactorySurface, fromBareInput, soleSlotFacts } from '../compiler/model/shared.ts';
+import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
@@ -377,21 +377,6 @@ export function coercerShadow(node: AssembledNode, nodeMap: NodeMap, kindEntries
 
 export function listOptionsParam(optionsType: string): string {
 	return `ListOptions<${optionsType}>`;
-}
-
-export function hasTopLevelUnion(type: string): boolean {
-	let depth = 0;
-	for (let i = 0; i < type.length; i++) {
-		const ch = type[i]!;
-		if (ch === '<' || ch === '(' || ch === '{' || ch === '[') depth++;
-		else if (ch === '>' || ch === ')' || ch === '}' || ch === ']') depth--;
-		else if (depth === 0 && type.startsWith(' | ', i)) return true;
-	}
-	return false;
-}
-
-export function parenthesizeUnion(elemType: string): string {
-	return hasTopLevelUnion(elemType) ? `(${elemType})` : elemType;
 }
 
 export function arrayTypeExpression(minimum: 0 | 1 | 2, element: TypeExpression, form: 'readonly' | 'mutable'): TypeExpression {
@@ -777,6 +762,20 @@ export function isWrapChildrenKind(
 	return nodeStorage instanceof AssembledList || classifyChildFactorySurface(node, nodeMap) !== null;
 }
 
+export function defaultArrayKind(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): AssembledNode | undefined {
+	const kind = defaultArmKindOf(slot, nodeMap);
+	const node = kind === undefined ? undefined : nodeMap.nodes.get(kind);
+	if (kind === undefined || node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries) || fromBareInput(node, nodeMap) === null) return undefined;
+	const target = storageNodeOf(constructorHolderOf(slot, node, nodeMap).kind);
+	return target instanceof AssembledList || (isSlotBearingCompound(target) && target.slots.some(isMultiple)) ? node : undefined;
+}
+
+export function emptyArrayIsAbsent(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {
+	if (isRequired(slot) || isMultiple(slot)) return false;
+	const list = storageNodeOf(defaultArrayKind(slot, nodeMap, kindEntries));
+	return list instanceof AssembledList ? list.minimum > 0 : list !== undefined && isSlotBearingCompound(list) && list.slots.some(isNonEmpty);
+}
+
 export type WrapEmission = 'emit' | Exclude<ParserSymbolEmission, 'emit'> | 'skip-folded-kind';
 
 export function classifyWrapEmission(
@@ -938,16 +937,6 @@ export function pruneUnusedImports(lines: readonly string[], names: readonly str
 		if (kept.length === specifiers.length) return [l];
 		return kept.length === 0 ? [] : [`${m[1]}{ ${kept.join(', ')} }${m[3]}`];
 	});
-}
-
-const IDENTIFIER_KEY = /^[A-Za-z_$][\w$]*$/;
-
-export function isIdentifierKey(key: string): boolean {
-	return IDENTIFIER_KEY.test(key);
-}
-
-export function quoteKey(key: string): string {
-	return isIdentifierKey(key) ? key : asciiJson(key);
 }
 
 export interface LooseRefusal {

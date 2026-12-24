@@ -22,7 +22,7 @@ describe('what lies between the tokens of a unit', () => {
 				expect(items).toEqual([rs.kinds.UnitExpression]);
 				expect(rs.render(root).toString()).toBe(source);
 				expect(args.$with.elements!(elements).$render()).toBe(`(${unit})`);
-				expect(args.$with.elements!(...items).$render()).toBe('(())');
+				expect(args.$with.elements!(...items).$render()).toBe(`(${unit})`);
 				expect(rs.build.arguments!(...items).$render()).toBe('(())');
 				expect(rs.render(root.$snapshot()).toString()).toBe('fn f() {\n    g(());\n}');
 			});
