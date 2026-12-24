@@ -750,7 +750,7 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildImportStatement$set(node, 'typeOnly', { typeOnly: value }))
 			);
 		case 'moduleSpecifier':
-			return applySetter(args, (value: Admit<T.ImportStatementClauseFrom | T.String>) =>
+			return applySetter(args, (value: Admit<T.ImportStatementClause | T.String>) =>
 				rebuilt(node, handle, () => buildImportStatement$set(node, 'moduleSpecifier', { moduleSpecifier: value }))
 			);
 		case 'attributes':
@@ -1927,7 +1927,11 @@ export function buildIfStatement<
 ): T.IfStatement.Bound;
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _consequence = config.consequence;
 	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
 	const handle = currentHandle();
@@ -1951,7 +1955,11 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 
 function buildIfStatement$patch(source: object, config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _consequence = config.consequence;
 	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
 	const handle = currentHandle();
@@ -1991,7 +1999,11 @@ function buildIfStatement$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = config.condition;
+			const _condition = wrapHoisted(
+				config.condition,
+				(v: never) => buildParenthesizedExpression(v),
+				TSKindId.ParenthesizedExpression
+			);
 			return setSlot(
 				source,
 				TSKindId.IfStatement as const,
@@ -2031,8 +2043,105 @@ function withIfStatement(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'condition':
-			return applySetter(args, (value: Admit<T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildIfStatement$set(node, 'condition', { condition: value }))
+			return hoistedWith(
+				node,
+				'condition',
+				'_condition',
+				'expression',
+				false,
+				{
+					kind: TSKindId.SequenceExpression as const,
+					items: 'expressions',
+					nests: true,
+					optional: false,
+					make: buildSequenceExpression,
+					forms: [
+						TSKindId.AsExpression,
+						TSKindId.SatisfiesExpression,
+						TSKindId.InstantiationExpression,
+						TSKindId.TypeAssertion,
+						TSKindId.SubscriptExpression,
+						TSKindId.MemberExpression,
+						TSKindId.ParenthesizedExpression,
+						TSKindId.Undefined,
+						TSKindId.Identifier,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.NumberHex,
+						TSKindId.NumberFloatPoint,
+						TSKindId.NumberFloatLeadingPoint,
+						TSKindId.NumberFloatScientific,
+						TSKindId.NumberLegacyOctal,
+						TSKindId.NumberDecimal,
+						TSKindId.NumberBinary,
+						TSKindId.NumberOctal,
+						TSKindId.NumberBigintHex,
+						TSKindId.NumberBigintBinary,
+						TSKindId.NumberBigintOctal,
+						TSKindId.NumberBigintDecimal,
+						TSKindId.StringDouble,
+						TSKindId.StringSingle,
+						TSKindId.TemplateString,
+						TSKindId.Regex,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.Object,
+						TSKindId.Array,
+						TSKindId.FunctionExpression,
+						TSKindId.GeneratorFunction,
+						TSKindId.Class,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta,
+						TSKindId.CallExpressionCall,
+						TSKindId.CallExpressionTemplateCall,
+						TSKindId.CallExpressionMember,
+						TSKindId.NonNullExpression,
+						TSKindId.AssignmentExpression,
+						TSKindId.AugmentedAssignmentExpression,
+						TSKindId.AwaitExpression,
+						TSKindId.UnaryExpression,
+						TSKindId.BinaryExpressionDefault,
+						TSKindId.BinaryExpressionIn,
+						TSKindId.TernaryExpression,
+						TSKindId.UpdateExpressionPostfix,
+						TSKindId.UpdateExpressionPrefix,
+						TSKindId.NewExpression,
+						TSKindId.YieldExpression,
+						TSKindId.ArrowFunction
+					],
+					units: [
+						TSKindId.Undefined,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta
+					]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.IfStatement.Config>['condition']>) =>
+								rebuilt(node, handle, () => buildIfStatement$set(node, 'condition', { condition: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.IfStatement.Config>['condition']>) =>
+										buildIfStatement$set(node, 'condition', { condition: value }))(
+										(list === undefined ? undefined : buildParenthesizedExpression(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.IfStatement.Config>['condition']>) =>
+						rebuilt(node, handle, () => buildIfStatement$set(node, 'condition', { condition: value }))
+					),
+				undefined,
+				TSKindId.ParenthesizedExpression
 			);
 		case 'consequence':
 			return applySetter(
@@ -2085,7 +2194,11 @@ export function buildSwitchStatement<
 >(config: RefusingConfig<T.SwitchStatement.Config, { value: ValueSlot; body: BodySlot }>): T.SwitchStatement.Bound;
 export function buildSwitchStatement(config: T.SwitchStatement.Config): T.SwitchStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchStatement, [config]);
-	const _value = config.value;
+	const _value = wrapHoisted(
+		config.value,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -2112,7 +2225,11 @@ export function buildSwitchStatement(config: T.SwitchStatement.Config): T.Switch
 
 function buildSwitchStatement$patch(source: object, config: T.SwitchStatement.Config): T.SwitchStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchStatement, [config]);
-	const _value = config.value;
+	const _value = wrapHoisted(
+		config.value,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -2151,7 +2268,11 @@ function buildSwitchStatement$set(
 	switch (slot) {
 		case 'value': {
 			const config = input;
-			const _value = config.value;
+			const _value = wrapHoisted(
+				config.value,
+				(v: never) => buildParenthesizedExpression(v),
+				TSKindId.ParenthesizedExpression
+			);
 			return setSlot(
 				source,
 				TSKindId.SwitchStatement as const,
@@ -2189,8 +2310,105 @@ function withSwitchStatement(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildSwitchStatement$set(node, 'value', { value: value }))
+			return hoistedWith(
+				node,
+				'value',
+				'_value',
+				'expression',
+				false,
+				{
+					kind: TSKindId.SequenceExpression as const,
+					items: 'expressions',
+					nests: true,
+					optional: false,
+					make: buildSequenceExpression,
+					forms: [
+						TSKindId.AsExpression,
+						TSKindId.SatisfiesExpression,
+						TSKindId.InstantiationExpression,
+						TSKindId.TypeAssertion,
+						TSKindId.SubscriptExpression,
+						TSKindId.MemberExpression,
+						TSKindId.ParenthesizedExpression,
+						TSKindId.Undefined,
+						TSKindId.Identifier,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.NumberHex,
+						TSKindId.NumberFloatPoint,
+						TSKindId.NumberFloatLeadingPoint,
+						TSKindId.NumberFloatScientific,
+						TSKindId.NumberLegacyOctal,
+						TSKindId.NumberDecimal,
+						TSKindId.NumberBinary,
+						TSKindId.NumberOctal,
+						TSKindId.NumberBigintHex,
+						TSKindId.NumberBigintBinary,
+						TSKindId.NumberBigintOctal,
+						TSKindId.NumberBigintDecimal,
+						TSKindId.StringDouble,
+						TSKindId.StringSingle,
+						TSKindId.TemplateString,
+						TSKindId.Regex,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.Object,
+						TSKindId.Array,
+						TSKindId.FunctionExpression,
+						TSKindId.GeneratorFunction,
+						TSKindId.Class,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta,
+						TSKindId.CallExpressionCall,
+						TSKindId.CallExpressionTemplateCall,
+						TSKindId.CallExpressionMember,
+						TSKindId.NonNullExpression,
+						TSKindId.AssignmentExpression,
+						TSKindId.AugmentedAssignmentExpression,
+						TSKindId.AwaitExpression,
+						TSKindId.UnaryExpression,
+						TSKindId.BinaryExpressionDefault,
+						TSKindId.BinaryExpressionIn,
+						TSKindId.TernaryExpression,
+						TSKindId.UpdateExpressionPostfix,
+						TSKindId.UpdateExpressionPrefix,
+						TSKindId.NewExpression,
+						TSKindId.YieldExpression,
+						TSKindId.ArrowFunction
+					],
+					units: [
+						TSKindId.Undefined,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta
+					]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.SwitchStatement.Config>['value']>) =>
+								rebuilt(node, handle, () => buildSwitchStatement$set(node, 'value', { value: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.SwitchStatement.Config>['value']>) =>
+										buildSwitchStatement$set(node, 'value', { value: value }))(
+										(list === undefined ? undefined : buildParenthesizedExpression(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.SwitchStatement.Config>['value']>) =>
+						rebuilt(node, handle, () => buildSwitchStatement$set(node, 'value', { value: value }))
+					),
+				undefined,
+				TSKindId.ParenthesizedExpression
 			);
 		case 'body':
 			return hoistedWith(
@@ -2578,7 +2796,11 @@ export function buildWhileStatement<
 ): T.WhileStatement.Bound;
 export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WhileStatement, [config]);
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = kindIdStorage<NonNullable<T.WhileStatement['_body']>>(config.body);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'while_statement', { condition: _condition, body: _body });
@@ -2595,7 +2817,11 @@ export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileSta
 
 function buildWhileStatement$patch(source: object, config: T.WhileStatement.Config): T.WhileStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WhileStatement, [config]);
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = kindIdStorage<NonNullable<T.WhileStatement['_body']>>(config.body);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'while_statement', { condition: _condition, body: _body });
@@ -2624,7 +2850,11 @@ function buildWhileStatement$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = config.condition;
+			const _condition = wrapHoisted(
+				config.condition,
+				(v: never) => buildParenthesizedExpression(v),
+				TSKindId.ParenthesizedExpression
+			);
 			return setSlot(
 				source,
 				TSKindId.WhileStatement as const,
@@ -2652,8 +2882,105 @@ function withWhileStatement(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'condition':
-			return applySetter(args, (value: Admit<T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildWhileStatement$set(node, 'condition', { condition: value }))
+			return hoistedWith(
+				node,
+				'condition',
+				'_condition',
+				'expression',
+				false,
+				{
+					kind: TSKindId.SequenceExpression as const,
+					items: 'expressions',
+					nests: true,
+					optional: false,
+					make: buildSequenceExpression,
+					forms: [
+						TSKindId.AsExpression,
+						TSKindId.SatisfiesExpression,
+						TSKindId.InstantiationExpression,
+						TSKindId.TypeAssertion,
+						TSKindId.SubscriptExpression,
+						TSKindId.MemberExpression,
+						TSKindId.ParenthesizedExpression,
+						TSKindId.Undefined,
+						TSKindId.Identifier,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.NumberHex,
+						TSKindId.NumberFloatPoint,
+						TSKindId.NumberFloatLeadingPoint,
+						TSKindId.NumberFloatScientific,
+						TSKindId.NumberLegacyOctal,
+						TSKindId.NumberDecimal,
+						TSKindId.NumberBinary,
+						TSKindId.NumberOctal,
+						TSKindId.NumberBigintHex,
+						TSKindId.NumberBigintBinary,
+						TSKindId.NumberBigintOctal,
+						TSKindId.NumberBigintDecimal,
+						TSKindId.StringDouble,
+						TSKindId.StringSingle,
+						TSKindId.TemplateString,
+						TSKindId.Regex,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.Object,
+						TSKindId.Array,
+						TSKindId.FunctionExpression,
+						TSKindId.GeneratorFunction,
+						TSKindId.Class,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta,
+						TSKindId.CallExpressionCall,
+						TSKindId.CallExpressionTemplateCall,
+						TSKindId.CallExpressionMember,
+						TSKindId.NonNullExpression,
+						TSKindId.AssignmentExpression,
+						TSKindId.AugmentedAssignmentExpression,
+						TSKindId.AwaitExpression,
+						TSKindId.UnaryExpression,
+						TSKindId.BinaryExpressionDefault,
+						TSKindId.BinaryExpressionIn,
+						TSKindId.TernaryExpression,
+						TSKindId.UpdateExpressionPostfix,
+						TSKindId.UpdateExpressionPrefix,
+						TSKindId.NewExpression,
+						TSKindId.YieldExpression,
+						TSKindId.ArrowFunction
+					],
+					units: [
+						TSKindId.Undefined,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta
+					]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.WhileStatement.Config>['condition']>) =>
+								rebuilt(node, handle, () => buildWhileStatement$set(node, 'condition', { condition: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.WhileStatement.Config>['condition']>) =>
+										buildWhileStatement$set(node, 'condition', { condition: value }))(
+										(list === undefined ? undefined : buildParenthesizedExpression(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.WhileStatement.Config>['condition']>) =>
+						rebuilt(node, handle, () => buildWhileStatement$set(node, 'condition', { condition: value }))
+					),
+				undefined,
+				TSKindId.ParenthesizedExpression
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.WhileStatement.Config>['body']>) =>
@@ -2673,7 +3000,11 @@ export function buildDoStatement<
 export function buildDoStatement(config: T.DoStatement.Config, options?: T.DoStatement.Options): T.DoStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.DoStatement, [config]);
 	const _body = kindIdStorage<NonNullable<T.DoStatement['_body']>>(config.body);
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.DoStatement['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
@@ -2700,7 +3031,11 @@ function buildDoStatement$patch(
 ): T.DoStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.DoStatement, [config]);
 	const _body = kindIdStorage<NonNullable<T.DoStatement['_body']>>(config.body);
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.DoStatement['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
@@ -2758,7 +3093,11 @@ function buildDoStatement$set(
 		}
 		case 'condition': {
 			const config = input;
-			const _condition = config.condition;
+			const _condition = wrapHoisted(
+				config.condition,
+				(v: never) => buildParenthesizedExpression(v),
+				TSKindId.ParenthesizedExpression
+			);
 			return setSlot(
 				source,
 				TSKindId.DoStatement as const,
@@ -2793,8 +3132,105 @@ function withDoStatement(node: object, setter: string, args: readonly unknown[])
 				rebuilt(node, handle, () => buildDoStatement$set(node, 'body', { body: value }))
 			);
 		case 'condition':
-			return applySetter(args, (value: Admit<T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildDoStatement$set(node, 'condition', { condition: value }))
+			return hoistedWith(
+				node,
+				'condition',
+				'_condition',
+				'expression',
+				false,
+				{
+					kind: TSKindId.SequenceExpression as const,
+					items: 'expressions',
+					nests: true,
+					optional: false,
+					make: buildSequenceExpression,
+					forms: [
+						TSKindId.AsExpression,
+						TSKindId.SatisfiesExpression,
+						TSKindId.InstantiationExpression,
+						TSKindId.TypeAssertion,
+						TSKindId.SubscriptExpression,
+						TSKindId.MemberExpression,
+						TSKindId.ParenthesizedExpression,
+						TSKindId.Undefined,
+						TSKindId.Identifier,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.NumberHex,
+						TSKindId.NumberFloatPoint,
+						TSKindId.NumberFloatLeadingPoint,
+						TSKindId.NumberFloatScientific,
+						TSKindId.NumberLegacyOctal,
+						TSKindId.NumberDecimal,
+						TSKindId.NumberBinary,
+						TSKindId.NumberOctal,
+						TSKindId.NumberBigintHex,
+						TSKindId.NumberBigintBinary,
+						TSKindId.NumberBigintOctal,
+						TSKindId.NumberBigintDecimal,
+						TSKindId.StringDouble,
+						TSKindId.StringSingle,
+						TSKindId.TemplateString,
+						TSKindId.Regex,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.Object,
+						TSKindId.Array,
+						TSKindId.FunctionExpression,
+						TSKindId.GeneratorFunction,
+						TSKindId.Class,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta,
+						TSKindId.CallExpressionCall,
+						TSKindId.CallExpressionTemplateCall,
+						TSKindId.CallExpressionMember,
+						TSKindId.NonNullExpression,
+						TSKindId.AssignmentExpression,
+						TSKindId.AugmentedAssignmentExpression,
+						TSKindId.AwaitExpression,
+						TSKindId.UnaryExpression,
+						TSKindId.BinaryExpressionDefault,
+						TSKindId.BinaryExpressionIn,
+						TSKindId.TernaryExpression,
+						TSKindId.UpdateExpressionPostfix,
+						TSKindId.UpdateExpressionPrefix,
+						TSKindId.NewExpression,
+						TSKindId.YieldExpression,
+						TSKindId.ArrowFunction
+					],
+					units: [
+						TSKindId.Undefined,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta
+					]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.DoStatement.Config>['condition']>) =>
+								rebuilt(node, handle, () => buildDoStatement$set(node, 'condition', { condition: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.DoStatement.Config>['condition']>) =>
+										buildDoStatement$set(node, 'condition', { condition: value }))(
+										(list === undefined ? undefined : buildParenthesizedExpression(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.DoStatement.Config>['condition']>) =>
+						rebuilt(node, handle, () => buildDoStatement$set(node, 'condition', { condition: value }))
+					),
+				undefined,
+				TSKindId.ParenthesizedExpression
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi | null) =>
@@ -2980,7 +3416,11 @@ export function buildWithStatement<
 >(config: RefusingConfig<T.WithStatement.Config, { object: ObjectSlot; body: BodySlot }>): T.WithStatement.Bound;
 export function buildWithStatement(config: T.WithStatement.Config): T.WithStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WithStatement, [config]);
-	const _object = config.object;
+	const _object = wrapHoisted(
+		config.object,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = kindIdStorage<NonNullable<T.WithStatement['_body']>>(config.body);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_statement', { object: _object, body: _body });
@@ -2997,7 +3437,11 @@ export function buildWithStatement(config: T.WithStatement.Config): T.WithStatem
 
 function buildWithStatement$patch(source: object, config: T.WithStatement.Config): T.WithStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WithStatement, [config]);
-	const _object = config.object;
+	const _object = wrapHoisted(
+		config.object,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = kindIdStorage<NonNullable<T.WithStatement['_body']>>(config.body);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_statement', { object: _object, body: _body });
@@ -3026,7 +3470,11 @@ function buildWithStatement$set(
 	switch (slot) {
 		case 'object': {
 			const config = input;
-			const _object = config.object;
+			const _object = wrapHoisted(
+				config.object,
+				(v: never) => buildParenthesizedExpression(v),
+				TSKindId.ParenthesizedExpression
+			);
 			return setSlot(
 				source,
 				TSKindId.WithStatement as const,
@@ -3054,8 +3502,105 @@ function withWithStatement(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'object':
-			return applySetter(args, (value: Admit<T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildWithStatement$set(node, 'object', { object: value }))
+			return hoistedWith(
+				node,
+				'object',
+				'_object',
+				'expression',
+				false,
+				{
+					kind: TSKindId.SequenceExpression as const,
+					items: 'expressions',
+					nests: true,
+					optional: false,
+					make: buildSequenceExpression,
+					forms: [
+						TSKindId.AsExpression,
+						TSKindId.SatisfiesExpression,
+						TSKindId.InstantiationExpression,
+						TSKindId.TypeAssertion,
+						TSKindId.SubscriptExpression,
+						TSKindId.MemberExpression,
+						TSKindId.ParenthesizedExpression,
+						TSKindId.Undefined,
+						TSKindId.Identifier,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.NumberHex,
+						TSKindId.NumberFloatPoint,
+						TSKindId.NumberFloatLeadingPoint,
+						TSKindId.NumberFloatScientific,
+						TSKindId.NumberLegacyOctal,
+						TSKindId.NumberDecimal,
+						TSKindId.NumberBinary,
+						TSKindId.NumberOctal,
+						TSKindId.NumberBigintHex,
+						TSKindId.NumberBigintBinary,
+						TSKindId.NumberBigintOctal,
+						TSKindId.NumberBigintDecimal,
+						TSKindId.StringDouble,
+						TSKindId.StringSingle,
+						TSKindId.TemplateString,
+						TSKindId.Regex,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.Object,
+						TSKindId.Array,
+						TSKindId.FunctionExpression,
+						TSKindId.GeneratorFunction,
+						TSKindId.Class,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta,
+						TSKindId.CallExpressionCall,
+						TSKindId.CallExpressionTemplateCall,
+						TSKindId.CallExpressionMember,
+						TSKindId.NonNullExpression,
+						TSKindId.AssignmentExpression,
+						TSKindId.AugmentedAssignmentExpression,
+						TSKindId.AwaitExpression,
+						TSKindId.UnaryExpression,
+						TSKindId.BinaryExpressionDefault,
+						TSKindId.BinaryExpressionIn,
+						TSKindId.TernaryExpression,
+						TSKindId.UpdateExpressionPostfix,
+						TSKindId.UpdateExpressionPrefix,
+						TSKindId.NewExpression,
+						TSKindId.YieldExpression,
+						TSKindId.ArrowFunction
+					],
+					units: [
+						TSKindId.Undefined,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta
+					]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.WithStatement.Config>['object']>) =>
+								rebuilt(node, handle, () => buildWithStatement$set(node, 'object', { object: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.WithStatement.Config>['object']>) =>
+										buildWithStatement$set(node, 'object', { object: value }))(
+										(list === undefined ? undefined : buildParenthesizedExpression(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.WithStatement.Config>['object']>) =>
+						rebuilt(node, handle, () => buildWithStatement$set(node, 'object', { object: value }))
+					),
+				undefined,
+				TSKindId.ParenthesizedExpression
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.WithStatement.Config>['body']>) =>
@@ -4157,6 +4702,52 @@ function withFinallyClause(node: object, setter: string, args: readonly unknown[
 			);
 	}
 	throw new Error(`finally_clause has no $with.${setter}`);
+}
+
+export function buildParenthesizedExpression<V extends Admit<T.Expression | T.SequenceExpression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedExpression, 'expression'>>
+): T.ParenthesizedExpression.Bound;
+export function buildParenthesizedExpression(
+	value: Admit<T.Expression | T.SequenceExpression>
+): T.ParenthesizedExpression.Bound {
+	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpression['_expression']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_expression', { expression: _expression });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ParenthesizedExpression as const, { _expression });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ParenthesizedExpression as const);
+		storeCell(arena, record, 2, _expression);
+		const node = arena.view(record);
+		return node as unknown as T.ParenthesizedExpression.Bound;
+	});
+}
+
+function buildParenthesizedExpression$patch(
+	source: object,
+	value: Admit<T.Expression | T.SequenceExpression>
+): T.ParenthesizedExpression.Bound {
+	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpression['_expression']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_expression', { expression: _expression });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ParenthesizedExpression as const, { _expression });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ParenthesizedExpression as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
+		const node = arena.view(record);
+		return node as unknown as T.ParenthesizedExpression.Bound;
+	});
+}
+function withParenthesizedExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'expression':
+			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.SequenceExpression>>) =>
+				rebuilt(node, handle, () => buildParenthesizedExpression$patch(node, value))
+			);
+	}
+	throw new Error(`parenthesized_expression has no $with.${setter}`);
 }
 
 export function buildYieldExpression<V extends Admit<T.YieldExpressionDelegate | T.Expression>>(
@@ -8953,10 +9544,10 @@ function withArguments(node: object, setter: string, args: readonly unknown[]): 
 }
 
 export function buildDecorator<
-	V extends Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression>
+	V extends Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>
 >(value: V & RefuseUndeclared<V, RefusedWordsAt<T.Decorator, 'expression'>>): T.Decorator.Bound;
 export function buildDecorator(
-	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>
 ): T.Decorator.Bound {
 	const _expression = value;
 	const handle = currentHandle();
@@ -8973,7 +9564,7 @@ export function buildDecorator(
 
 function buildDecorator$patch(
 	source: object,
-	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>
 ): T.Decorator.Bound {
 	const _expression = value;
 	const handle = currentHandle();
@@ -8993,11 +9584,8 @@ function withDecorator(node: object, setter: string, args: readonly unknown[]): 
 		case 'expression':
 			return applySetter(
 				args,
-				(
-					value: Admit<
-						T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-					>
-				) => rebuilt(node, handle, () => buildDecorator$patch(node, value))
+				(value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>) =>
+					rebuilt(node, handle, () => buildDecorator$patch(node, value))
 			);
 	}
 	throw new Error(`decorator has no $with.${setter}`);
@@ -10249,52 +10837,6 @@ function withFunctionSignature(node: object, setter: string, args: readonly unkn
 			);
 	}
 	throw new Error(`function_signature has no $with.${setter}`);
-}
-
-export function buildDecoratorParenthesizedExpression<V extends Admit<T.Expression | T.SequenceExpression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.DecoratorParenthesizedExpression, 'expression'>>
-): T.DecoratorParenthesizedExpression.Bound;
-export function buildDecoratorParenthesizedExpression(
-	value: Admit<T.Expression | T.SequenceExpression>
-): T.DecoratorParenthesizedExpression.Bound {
-	const _expression = kindIdStorage<NonNullable<T.DecoratorParenthesizedExpression['_expression']>>(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'decorator_parenthesized_expression', { expression: _expression });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DecoratorParenthesizedExpression as const, { _expression });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.DecoratorParenthesizedExpression as const);
-		storeCell(arena, record, 2, _expression);
-		const node = arena.view(record);
-		return node as unknown as T.DecoratorParenthesizedExpression.Bound;
-	});
-}
-
-function buildDecoratorParenthesizedExpression$patch(
-	source: object,
-	value: Admit<T.Expression | T.SequenceExpression>
-): T.DecoratorParenthesizedExpression.Bound {
-	const _expression = kindIdStorage<NonNullable<T.DecoratorParenthesizedExpression['_expression']>>(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'decorator_parenthesized_expression', { expression: _expression });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DecoratorParenthesizedExpression as const, { _expression });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.DecoratorParenthesizedExpression as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
-		const node = arena.view(record);
-		return node as unknown as T.DecoratorParenthesizedExpression.Bound;
-	});
-}
-function withDecoratorParenthesizedExpression(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'expression':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.SequenceExpression>>) =>
-				rebuilt(node, handle, () => buildDecoratorParenthesizedExpression$patch(node, value))
-			);
-	}
-	throw new Error(`decorator_parenthesized_expression has no $with.${setter}`);
 }
 
 export function buildTypeAssertion<
@@ -22898,65 +23440,63 @@ function withAmbientDeclarationGlobal(node: object, setter: string, args: readon
 	throw new Error(`ambient_declaration_global has no $with.${setter}`);
 }
 
-export function buildImportStatementClauseFrom<
-	ImportClauseSlot extends T.ImportStatementClauseFrom.Config['importClause'],
-	SourceSlot extends T.ImportStatementClauseFrom.Config['source']
+export function buildImportStatementClause<
+	ImportClauseSlot extends T.ImportStatementClause.Config['importClause'],
+	SourceSlot extends T.ImportStatementClause.Config['source']
 >(
-	config: RefusingConfig<T.ImportStatementClauseFrom.Config, { importClause: ImportClauseSlot; source: SourceSlot }>
-): T.ImportStatementClauseFrom.Bound;
-export function buildImportStatementClauseFrom(
-	config: T.ImportStatementClauseFrom.Config
-): T.ImportStatementClauseFrom.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportStatementClauseFrom, [config]);
+	config: RefusingConfig<T.ImportStatementClause.Config, { importClause: ImportClauseSlot; source: SourceSlot }>
+): T.ImportStatementClause.Bound;
+export function buildImportStatementClause(config: T.ImportStatementClause.Config): T.ImportStatementClause.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportStatementClause, [config]);
 	const _import_clause = wrapHoisted(config.importClause, (v: never) => buildImportClause(v), TSKindId.ImportClause);
 	const _source = config.source;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_statement_clause_from', { importClause: _import_clause, source: _source });
+		admitChildren(handle, 'import_statement_clause', { importClause: _import_clause, source: _source });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportStatementClauseFrom as const, { _import_clause, _source });
+	handle?.verifyStored?.(TSKindId.ImportStatementClause as const, { _import_clause, _source });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ImportStatementClauseFrom as const);
+		const record = arena.record(TSKindId.ImportStatementClause as const);
 		storeCell(arena, record, 2, _import_clause);
 		storeCell(arena, record, 3, _source);
 		const node = arena.view(record);
-		return node as unknown as T.ImportStatementClauseFrom.Bound;
+		return node as unknown as T.ImportStatementClause.Bound;
 	});
 }
 
-function buildImportStatementClauseFrom$patch(
+function buildImportStatementClause$patch(
 	source: object,
-	config: T.ImportStatementClauseFrom.Config
-): T.ImportStatementClauseFrom.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportStatementClauseFrom, [config]);
+	config: T.ImportStatementClause.Config
+): T.ImportStatementClause.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportStatementClause, [config]);
 	const _import_clause = wrapHoisted(config.importClause, (v: never) => buildImportClause(v), TSKindId.ImportClause);
 	const _source = config.source;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_statement_clause_from', { importClause: _import_clause, source: _source });
+		admitChildren(handle, 'import_statement_clause', { importClause: _import_clause, source: _source });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportStatementClauseFrom as const, { _import_clause, _source });
+	handle?.verifyStored?.(TSKindId.ImportStatementClause as const, { _import_clause, _source });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ImportStatementClauseFrom as const);
+		const record = arena.copy(source, TSKindId.ImportStatementClause as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'importClause', _import_clause));
 		patchCell(arena, record, 3, carriedSlot(source, 'source', _source));
 		const node = arena.view(record);
-		return node as unknown as T.ImportStatementClauseFrom.Bound;
+		return node as unknown as T.ImportStatementClause.Bound;
 	});
 }
-function buildImportStatementClauseFrom$set(
+function buildImportStatementClause$set(
 	source: object,
 	...[slot, input]:
-		| ['importClause', Partial<T.ImportStatementClauseFrom.Config>]
-		| ['source', Partial<T.ImportStatementClauseFrom.Config>]
-): T.ImportStatementClauseFrom.Bound {
+		| ['importClause', Partial<T.ImportStatementClause.Config>]
+		| ['source', Partial<T.ImportStatementClause.Config>]
+): T.ImportStatementClause.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'importClause':
 			case 'source':
-				return buildImportStatementClauseFrom$patch(source, {
-					...(inputs.config as T.ImportStatementClauseFrom.Config),
+				return buildImportStatementClause$patch(source, {
+					...(inputs.config as T.ImportStatementClause.Config),
 					...input
 				});
 		}
@@ -22971,28 +23511,28 @@ function buildImportStatementClauseFrom$set(
 			);
 			return setSlot(
 				source,
-				TSKindId.ImportStatementClauseFrom as const,
-				'import_statement_clause_from',
+				TSKindId.ImportStatementClause as const,
+				'import_statement_clause',
 				0,
 				'importClause',
 				_import_clause
-			) as unknown as T.ImportStatementClauseFrom.Bound;
+			) as unknown as T.ImportStatementClause.Bound;
 		}
 		case 'source': {
 			const config = input;
 			const _source = config.source;
 			return setSlot(
 				source,
-				TSKindId.ImportStatementClauseFrom as const,
-				'import_statement_clause_from',
+				TSKindId.ImportStatementClause as const,
+				'import_statement_clause',
 				1,
 				'source',
 				_source
-			) as unknown as T.ImportStatementClauseFrom.Bound;
+			) as unknown as T.ImportStatementClause.Bound;
 		}
 	}
 }
-function withImportStatementClauseFrom(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImportStatementClause(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'importClause':
@@ -23013,34 +23553,32 @@ function withImportStatementClauseFrom(node: object, setter: string, args: reado
 				args,
 				(args) =>
 					args.length === 0
-						? applySetter(args, (value: Admit<NonNullable<T.ImportStatementClauseFrom.Config>['importClause']>) =>
+						? applySetter(args, (value: Admit<NonNullable<T.ImportStatementClause.Config>['importClause']>) =>
 								rebuilt(node, handle, () =>
-									buildImportStatementClauseFrom$set(node, 'importClause', { importClause: value })
+									buildImportStatementClause$set(node, 'importClause', { importClause: value })
 								)
 							)
 						: applySetter(args, (list: never) =>
 								rebuilt(node, handle, () =>
-									((value: Admit<NonNullable<T.ImportStatementClauseFrom.Config>['importClause']>) =>
-										buildImportStatementClauseFrom$set(node, 'importClause', { importClause: value }))(
+									((value: Admit<NonNullable<T.ImportStatementClause.Config>['importClause']>) =>
+										buildImportStatementClause$set(node, 'importClause', { importClause: value }))(
 										(list === undefined ? undefined : buildImportClause(list)) as never
 									)
 								)
 							),
 				(value) =>
-					applySetter([value], (value: Admit<NonNullable<T.ImportStatementClauseFrom.Config>['importClause']>) =>
-						rebuilt(node, handle, () =>
-							buildImportStatementClauseFrom$set(node, 'importClause', { importClause: value })
-						)
+					applySetter([value], (value: Admit<NonNullable<T.ImportStatementClause.Config>['importClause']>) =>
+						rebuilt(node, handle, () => buildImportStatementClause$set(node, 'importClause', { importClause: value }))
 					),
 				undefined,
 				TSKindId.ImportClause
 			);
 		case 'source':
 			return applySetter(args, (value: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildImportStatementClauseFrom$set(node, 'source', { source: value }))
+				rebuilt(node, handle, () => buildImportStatementClause$set(node, 'source', { source: value }))
 			);
 	}
-	throw new Error(`import_statement_clause_from has no $with.${setter}`);
+	throw new Error(`import_statement_clause has no $with.${setter}`);
 }
 
 export function buildYieldExpressionDelegate<V extends Admit<T.Expression>>(
@@ -23311,247 +23849,6 @@ function withImportSpecifierRenamed(node: object, setter: string, args: readonly
 			);
 	}
 	throw new Error(`import_specifier_renamed has no $with.${setter}`);
-}
-
-export function buildParenthesizedExpressionTyped<
-	ExpressionSlot extends T.ParenthesizedExpressionTyped.Config['expression'],
-	TypeSlot extends T.ParenthesizedExpressionTyped.Config['type']
->(
-	config: RefusingConfig<
-		T.ParenthesizedExpressionTyped.Config,
-		{ expression: ExpressionSlot; type: TypeSlot },
-		T.ParenthesizedExpressionTyped
-	>
-): T.ParenthesizedExpressionTyped.Bound;
-export function buildParenthesizedExpressionTyped(
-	config: T.ParenthesizedExpressionTyped.Config
-): T.ParenthesizedExpressionTyped.Bound {
-	currentHandle()?.admit?.(TSKindId.ParenthesizedExpressionTyped, [config]);
-	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpressionTyped['_expression']>>(config.expression);
-	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'parenthesized_expression_typed', { expression: _expression, type: _type });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ParenthesizedExpressionTyped as const, { _expression, _type });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ParenthesizedExpressionTyped as const);
-		storeCell(arena, record, 2, _expression);
-		storeCell(arena, record, 3, _type);
-		const node = arena.view(record);
-		return node as unknown as T.ParenthesizedExpressionTyped.Bound;
-	});
-}
-
-function buildParenthesizedExpressionTyped$patch(
-	source: object,
-	config: T.ParenthesizedExpressionTyped.Config
-): T.ParenthesizedExpressionTyped.Bound {
-	currentHandle()?.admit?.(TSKindId.ParenthesizedExpressionTyped, [config]);
-	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpressionTyped['_expression']>>(config.expression);
-	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'parenthesized_expression_typed', { expression: _expression, type: _type });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ParenthesizedExpressionTyped as const, { _expression, _type });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ParenthesizedExpressionTyped as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
-		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
-		const node = arena.view(record);
-		return node as unknown as T.ParenthesizedExpressionTyped.Bound;
-	});
-}
-function buildParenthesizedExpressionTyped$set(
-	source: object,
-	...[slot, input]:
-		| ['expression', Partial<T.ParenthesizedExpressionTyped.Config>]
-		| ['type', Partial<T.ParenthesizedExpressionTyped.Config>]
-): T.ParenthesizedExpressionTyped.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'expression':
-			case 'type':
-				return buildParenthesizedExpressionTyped$patch(source, {
-					...(inputs.config as T.ParenthesizedExpressionTyped.Config),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'expression': {
-			const config = input;
-			const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpressionTyped['_expression']>>(config.expression);
-			return setSlot(
-				source,
-				TSKindId.ParenthesizedExpressionTyped as const,
-				'parenthesized_expression_typed',
-				0,
-				'expression',
-				_expression
-			) as unknown as T.ParenthesizedExpressionTyped.Bound;
-		}
-		case 'type': {
-			const config = input;
-			const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
-			return setSlot(
-				source,
-				TSKindId.ParenthesizedExpressionTyped as const,
-				'parenthesized_expression_typed',
-				1,
-				'type',
-				_type
-			) as unknown as T.ParenthesizedExpressionTyped.Bound;
-		}
-	}
-}
-function withParenthesizedExpressionTyped(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'expression':
-			return applySetter(args, (value: Admit<NonNullable<T.ParenthesizedExpressionTyped.Config>['expression']>) =>
-				rebuilt(node, handle, () => buildParenthesizedExpressionTyped$set(node, 'expression', { expression: value }))
-			);
-		case 'type':
-			return hoistedWith(
-				node,
-				'type',
-				'_type',
-				'type',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.ParenthesizedExpressionTyped.Config>['type']>) =>
-						rebuilt(node, handle, () => buildParenthesizedExpressionTyped$set(node, 'type', { type: value }))
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation)),
-				TSKindId.TypeAnnotation
-			);
-	}
-	throw new Error(`parenthesized_expression_typed has no $with.${setter}`);
-}
-
-export function buildParenthesizedExpressionSequence<V extends Admit<T.SequenceExpression>>(
-	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildParenthesizedExpressionSequence>;
-export function buildParenthesizedExpressionSequence<A extends NonEmptyArgs<Admit<T.Expression>>>(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.SequenceExpression, 'expressions'>>
-): ReturnType<typeof _buildParenthesizedExpressionSequence>;
-export function buildParenthesizedExpressionSequence<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
-	children: V & RefuseUndeclared<V, RefusedWordsAt<T.SequenceExpression, 'expressions'>>
-): ReturnType<typeof _buildParenthesizedExpressionSequence>;
-export function buildParenthesizedExpressionSequence(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildParenthesizedExpressionSequence(
-			args[0] as Parameters<typeof _buildParenthesizedExpressionSequence>[0]
-		);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.SequenceExpression as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ParenthesizedExpressionSequence as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'ParenthesizedExpressionSequence: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildParenthesizedExpressionSequence(args[0] as Parameters<typeof _buildParenthesizedExpressionSequence>[0])
-		: _buildParenthesizedExpressionSequence(
-				(buildSequenceExpression as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildParenthesizedExpressionSequence
-				>[0]
-			);
-}
-function _buildParenthesizedExpressionSequence(
-	value: Admit<T.SequenceExpression>
-): T.ParenthesizedExpressionSequence.Bound {
-	const _sequence_expression = value;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'parenthesized_expression_sequence', { sequenceExpression: _sequence_expression });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ParenthesizedExpressionSequence as const, { _sequence_expression });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ParenthesizedExpressionSequence as const);
-		storeCell(arena, record, 2, _sequence_expression);
-		const node = arena.view(record);
-		return node as unknown as T.ParenthesizedExpressionSequence.Bound;
-	});
-}
-
-function _buildParenthesizedExpressionSequence$patch(
-	source: object,
-	value: Admit<T.SequenceExpression>
-): T.ParenthesizedExpressionSequence.Bound {
-	const _sequence_expression = value;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'parenthesized_expression_sequence', { sequenceExpression: _sequence_expression });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ParenthesizedExpressionSequence as const, { _sequence_expression });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ParenthesizedExpressionSequence as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'sequenceExpression', _sequence_expression));
-		const node = arena.view(record);
-		return node as unknown as T.ParenthesizedExpressionSequence.Bound;
-	});
-}
-function withParenthesizedExpressionSequence(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'sequenceExpression':
-			return hoistedWith(
-				node,
-				'sequenceExpression',
-				'_sequence_expression',
-				'expressions',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'sequenceExpression',
-									kind: TSKindId.SequenceExpression as const,
-									items: 'expressions',
-									optional: false,
-									make: buildSequenceExpression
-								},
-								(value: Admit<NonNullable<T.SequenceExpression>>) =>
-									_buildParenthesizedExpressionSequence$patch(node, value)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(buildSequenceExpression as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.SequenceExpression
-			);
-	}
-	throw new Error(`parenthesized_expression_sequence has no $with.${setter}`);
 }
 
 export function buildExportStatementAssignment<V extends Admit<T.Expression>>(
@@ -33423,6 +33720,7 @@ export type FluentKindMap = {
 	switch_default: T.SwitchDefault.Bound;
 	catch_clause: T.CatchClause.Bound;
 	finally_clause: T.FinallyClause.Bound;
+	parenthesized_expression: T.ParenthesizedExpression.Bound;
 	yield_expression: T.YieldExpression.Bound;
 	object: T.Object.Bound;
 	object_pattern: T.ObjectPattern.Bound;
@@ -33478,7 +33776,6 @@ export type FluentKindMap = {
 	computed_property_name: T.ComputedPropertyName.Bound;
 	non_null_expression: T.NonNullExpression.Bound;
 	function_signature: T.FunctionSignature.Bound;
-	decorator_parenthesized_expression: T.DecoratorParenthesizedExpression.Bound;
 	type_assertion: T.TypeAssertion.Bound;
 	as_expression: T.AsExpression.Bound;
 	satisfies_expression: T.SatisfiesExpression.Bound;
@@ -33579,13 +33876,11 @@ export type FluentKindMap = {
 	class_body_member_method_sig: T.ClassBodyMemberMethodSig.Bound;
 	class_body_member_declaration: T.ClassBodyMemberDeclaration.Bound;
 	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
-	import_statement_clause_from: T.ImportStatementClauseFrom.Bound;
+	import_statement_clause: T.ImportStatementClause.Bound;
 	yield_expression_delegate: T.YieldExpressionDelegate.Bound;
 	optional_chain_marker: T.OptionalChainMarker;
 	import_specifier_name: T.ImportSpecifierName.Bound;
 	import_specifier_renamed: T.ImportSpecifierRenamed.Bound;
-	parenthesized_expression_typed: T.ParenthesizedExpressionTyped.Bound;
-	parenthesized_expression_sequence: T.ParenthesizedExpressionSequence.Bound;
 	export_statement_assignment: T.ExportStatementAssignment.Bound;
 	export_statement_namespace_export: T.ExportStatementNamespaceExport.Bound;
 	call_expression_call: T.CallExpressionCall.Bound;
@@ -33697,6 +33992,7 @@ export const _factoryMap = {
 	switch_default: buildSwitchDefault,
 	catch_clause: buildCatchClause,
 	finally_clause: buildFinallyClause,
+	parenthesized_expression: buildParenthesizedExpression,
 	yield_expression: buildYieldExpression,
 	object: buildObject,
 	object_pattern: buildObjectPattern,
@@ -33752,7 +34048,6 @@ export const _factoryMap = {
 	computed_property_name: buildComputedPropertyName,
 	non_null_expression: buildNonNullExpression,
 	function_signature: buildFunctionSignature,
-	decorator_parenthesized_expression: buildDecoratorParenthesizedExpression,
 	type_assertion: buildTypeAssertion,
 	as_expression: buildAsExpression,
 	satisfies_expression: buildSatisfiesExpression,
@@ -33853,13 +34148,11 @@ export const _factoryMap = {
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
 	class_body_member_declaration: buildClassBodyMemberDeclaration,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,
-	import_statement_clause_from: buildImportStatementClauseFrom,
+	import_statement_clause: buildImportStatementClause,
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,
 	import_specifier_name: buildImportSpecifierName,
 	import_specifier_renamed: buildImportSpecifierRenamed,
-	parenthesized_expression_typed: buildParenthesizedExpressionTyped,
-	parenthesized_expression_sequence: buildParenthesizedExpressionSequence,
 	export_statement_assignment: buildExportStatementAssignment,
 	export_statement_namespace_export: buildExportStatementNamespaceExport,
 	call_expression_call: buildCallExpressionCall,
@@ -33986,6 +34279,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		229: withSwitchDefault,
 		230: withCatchClause,
 		231: withFinallyClause,
+		232: withParenthesizedExpression,
 		235: withYieldExpression,
 		236: withObject,
 		237: withObjectPattern,
@@ -34028,148 +34322,145 @@ export const builtViews: BuiltViews = Object.freeze({
 		294: withComputedPropertyName,
 		297: withNonNullExpression,
 		300: withFunctionSignature,
-		301: withDecoratorParenthesizedExpression,
-		302: withTypeAssertion,
-		303: withAsExpression,
-		304: withSatisfiesExpression,
-		305: withInstantiationExpression,
-		306: withExtendsClause,
-		307: withExtendsClauseSingle,
-		308: withImplementsClause,
-		309: withAmbientDeclaration,
-		310: withAbstractClassDeclaration,
-		311: withModule,
-		312: withInternalModule,
-		316: withInterfaceDeclaration,
-		317: withExtendsTypeClause,
-		318: withEnumDeclaration,
-		319: withEnumBody,
-		320: withEnumAssignment,
-		321: withTypeAliasDeclaration,
-		324: withRequiredParameter,
-		325: withOptionalParameter,
-		327: withTypeAnnotation,
-		328: withAsserts,
-		329: withAssertsAnnotation,
-		331: withTupleParameter,
-		332: withOptionalTupleParameter,
-		333: withOptionalType,
-		334: withRestType,
-		336: withConstructorType,
-		338: withTemplateType,
-		339: withTemplateLiteralType,
-		340: withInferType,
-		341: withConditionalType,
-		342: withGenericType,
-		343: withTypePredicate,
-		344: withTypePredicateAnnotation,
-		345: withTypeQueryMemberExpression,
-		346: withTypeQuerySubscriptExpression,
-		347: withTypeQueryInstantiationExpression,
-		348: withTypeQuery,
-		349: withIndexTypeQuery,
-		350: withLookupType,
-		351: withLiteralType,
-		353: withParenthesizedType,
-		355: withTypeArguments,
-		356: withObjectType,
-		357: withCallSignature,
-		358: withPropertySignature,
-		359: withTypeParameters,
-		360: withTypeParameter,
-		361: withDefaultType,
-		362: withConstraint,
-		363: withConstructSignature,
-		364: withIndexSignature,
-		365: withArrayType,
-		366: withTupleType,
-		367: withReadonlyType,
-		370: withFunctionType,
-		371: withExportSpecifiers,
-		372: withImportSpecifiers,
-		374: withFormalParametersElements,
-		375: withEnumBodyElementName,
-		377: withEnumBodyElements,
-		378: withTypes,
-		379: withTypeParametersElements,
-		380: withTupleTypeMembers,
-		381: withImportClauseGroup,
-		382: withCatchClauseGroup,
-		383: withGetAccessorSignature,
-		386: withImportAttributeElements,
-		389: withImportTypeAttributes,
-		392: withImportType,
-		393: withMappedTypeTypeParameter,
-		395: withMappedTypeReadonlyToken,
-		396: withMappedTypeQuestionToken,
-		397: withMappedType,
-		400: withForBinding,
-		401: withObjectTypeContent,
-		402: withLiteralTypeNegativeNumber,
-		404: withBinaryExpressionIn,
-		405: withBinaryExpressionDefault,
-		408: withClassBodyMemberMethod,
-		409: withClassBodyMemberMethodSig,
-		410: withClassBodyMemberDeclaration,
-		411: withAmbientDeclarationGlobal,
-		412: withImportStatementClauseFrom,
-		413: withYieldExpressionDelegate,
-		415: withImportSpecifierName,
-		416: withImportSpecifierRenamed,
-		417: withParenthesizedExpressionTyped,
-		418: withParenthesizedExpressionSequence,
-		420: withExportStatementAssignment,
-		421: withExportStatementNamespaceExport,
-		422: withCallExpressionCall,
-		423: withCallExpressionTemplateCall,
-		424: withCallExpressionMember,
-		425: withStringDouble,
-		426: withStringSingle,
-		427: withUpdateExpressionPostfix,
-		428: withUpdateExpressionPrefix,
-		429: withArrowFunctionParameter,
-		430: withClassHeritageExtendsClause,
-		431: withImportClauseDefaultImport,
-		432: withExportStatementDefaultFrom,
-		433: withExportStatementDefaultDeclaration,
-		434: withExportStatementDefaultFromAll,
-		435: withExportStatementDefaultFromNamespace,
-		436: withExportStatementDefaultFromNamed,
-		437: withExportStatementDefaultDeclarationDefault,
-		438: withExportStatementDefaultDeclarationDefaultValue,
-		439: withVariableDeclaratorPlain,
-		440: withVariableDeclaratorDefinite,
-		443: withForDeclarationFunctionScoped,
-		444: withForDeclarationBlockScoped,
-		445: withForDeclarationDisposable,
-		446: withForInitializerBlockScoped,
-		447: withForInitializerFunctionScoped,
-		448: withForInitializerDisposable,
-		449: withOrTypeExpression,
-		451: withAndTypeExpression,
-		455: withSetterParameters,
-		456: withSetterParameter,
-		472: withMethodDefinitionPlain,
-		473: withMethodDefinitionGetter,
-		474: withMethodDefinitionSetter,
-		475: withMethodSignaturePlain,
-		476: withMethodSignatureGetter,
-		477: withMethodSignatureSetter,
-		478: withImportAliasEntityName,
-		479: withImportAliasExternalModuleReference,
-		480: withAbstractMethodSignaturePlain,
-		481: withAbstractMethodSignatureGetter,
-		482: withAbstractMethodSignatureSetter,
-		483: withPublicFieldDefinitionPlain,
-		484: withPublicFieldDefinitionAccessor,
-		485: withPublicFieldDefinitionAccessorDefinite,
-		486: withObjectProperties,
-		487: withObjectPatternProperties,
-		492: withConstructorDeclaration,
-		496: withReceiverParameterDeclaration,
-		498: withFormalParametersElementsReceiver,
-		499: withFormalParametersElementsReceiverGroup,
-		530: withInterfaceBody
+		301: withTypeAssertion,
+		302: withAsExpression,
+		303: withSatisfiesExpression,
+		304: withInstantiationExpression,
+		305: withExtendsClause,
+		306: withExtendsClauseSingle,
+		307: withImplementsClause,
+		308: withAmbientDeclaration,
+		309: withAbstractClassDeclaration,
+		310: withModule,
+		311: withInternalModule,
+		315: withInterfaceDeclaration,
+		316: withExtendsTypeClause,
+		317: withEnumDeclaration,
+		318: withEnumBody,
+		319: withEnumAssignment,
+		320: withTypeAliasDeclaration,
+		323: withRequiredParameter,
+		324: withOptionalParameter,
+		326: withTypeAnnotation,
+		327: withAsserts,
+		328: withAssertsAnnotation,
+		330: withTupleParameter,
+		331: withOptionalTupleParameter,
+		332: withOptionalType,
+		333: withRestType,
+		335: withConstructorType,
+		337: withTemplateType,
+		338: withTemplateLiteralType,
+		339: withInferType,
+		340: withConditionalType,
+		341: withGenericType,
+		342: withTypePredicate,
+		343: withTypePredicateAnnotation,
+		344: withTypeQueryMemberExpression,
+		345: withTypeQuerySubscriptExpression,
+		346: withTypeQueryInstantiationExpression,
+		347: withTypeQuery,
+		348: withIndexTypeQuery,
+		349: withLookupType,
+		350: withLiteralType,
+		352: withParenthesizedType,
+		354: withTypeArguments,
+		355: withObjectType,
+		356: withCallSignature,
+		357: withPropertySignature,
+		358: withTypeParameters,
+		359: withTypeParameter,
+		360: withDefaultType,
+		361: withConstraint,
+		362: withConstructSignature,
+		363: withIndexSignature,
+		364: withArrayType,
+		365: withTupleType,
+		366: withReadonlyType,
+		369: withFunctionType,
+		370: withExportSpecifiers,
+		371: withImportSpecifiers,
+		373: withFormalParametersElements,
+		374: withEnumBodyElementName,
+		376: withEnumBodyElements,
+		377: withTypes,
+		378: withTypeParametersElements,
+		379: withTupleTypeMembers,
+		380: withImportClauseGroup,
+		381: withCatchClauseGroup,
+		382: withGetAccessorSignature,
+		385: withImportAttributeElements,
+		388: withImportTypeAttributes,
+		391: withImportType,
+		392: withMappedTypeTypeParameter,
+		394: withMappedTypeReadonlyToken,
+		395: withMappedTypeQuestionToken,
+		396: withMappedType,
+		399: withForBinding,
+		400: withObjectTypeContent,
+		401: withLiteralTypeNegativeNumber,
+		403: withBinaryExpressionIn,
+		404: withBinaryExpressionDefault,
+		407: withClassBodyMemberMethod,
+		408: withClassBodyMemberMethodSig,
+		409: withClassBodyMemberDeclaration,
+		410: withAmbientDeclarationGlobal,
+		411: withImportStatementClause,
+		412: withYieldExpressionDelegate,
+		414: withImportSpecifierName,
+		415: withImportSpecifierRenamed,
+		417: withExportStatementAssignment,
+		418: withExportStatementNamespaceExport,
+		419: withCallExpressionCall,
+		420: withCallExpressionTemplateCall,
+		421: withCallExpressionMember,
+		422: withStringDouble,
+		423: withStringSingle,
+		424: withUpdateExpressionPostfix,
+		425: withUpdateExpressionPrefix,
+		426: withArrowFunctionParameter,
+		427: withClassHeritageExtendsClause,
+		428: withImportClauseDefaultImport,
+		429: withExportStatementDefaultFrom,
+		430: withExportStatementDefaultDeclaration,
+		431: withExportStatementDefaultFromAll,
+		432: withExportStatementDefaultFromNamespace,
+		433: withExportStatementDefaultFromNamed,
+		434: withExportStatementDefaultDeclarationDefault,
+		435: withExportStatementDefaultDeclarationDefaultValue,
+		436: withVariableDeclaratorPlain,
+		437: withVariableDeclaratorDefinite,
+		440: withForDeclarationFunctionScoped,
+		441: withForDeclarationBlockScoped,
+		442: withForDeclarationDisposable,
+		443: withForInitializerBlockScoped,
+		444: withForInitializerFunctionScoped,
+		445: withForInitializerDisposable,
+		446: withOrTypeExpression,
+		448: withAndTypeExpression,
+		452: withSetterParameters,
+		453: withSetterParameter,
+		469: withMethodDefinitionPlain,
+		470: withMethodDefinitionGetter,
+		471: withMethodDefinitionSetter,
+		472: withMethodSignaturePlain,
+		473: withMethodSignatureGetter,
+		474: withMethodSignatureSetter,
+		475: withImportAliasEntityName,
+		476: withImportAliasExternalModuleReference,
+		477: withAbstractMethodSignaturePlain,
+		478: withAbstractMethodSignatureGetter,
+		479: withAbstractMethodSignatureSetter,
+		480: withPublicFieldDefinitionPlain,
+		481: withPublicFieldDefinitionAccessor,
+		482: withPublicFieldDefinitionAccessorDefinite,
+		483: withObjectProperties,
+		484: withObjectPatternProperties,
+		489: withConstructorDeclaration,
+		493: withReceiverParameterDeclaration,
+		495: withFormalParametersElementsReceiver,
+		496: withFormalParametersElementsReceiverGroup,
+		527: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
@@ -34222,6 +34513,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		229: 3,
 		230: 4,
 		231: 3,
+		232: 3,
 		235: 3,
 		236: 3,
 		237: 3,
@@ -34264,148 +34556,145 @@ export const builtViews: BuiltViews = Object.freeze({
 		294: 3,
 		297: 3,
 		300: 8,
-		301: 3,
+		301: 4,
 		302: 4,
 		303: 4,
 		304: 4,
-		305: 4,
-		306: 3,
-		307: 4,
+		305: 3,
+		306: 4,
+		307: 3,
 		308: 3,
-		309: 3,
-		310: 7,
+		309: 7,
+		310: 4,
 		311: 4,
-		312: 4,
-		316: 6,
-		317: 3,
-		318: 5,
-		319: 3,
-		320: 4,
-		321: 6,
+		315: 6,
+		316: 3,
+		317: 5,
+		318: 3,
+		319: 4,
+		320: 6,
+		323: 8,
 		324: 8,
-		325: 8,
+		326: 3,
 		327: 3,
 		328: 3,
-		329: 3,
+		330: 4,
 		331: 4,
-		332: 4,
+		332: 3,
 		333: 3,
-		334: 3,
-		336: 6,
+		335: 6,
+		337: 3,
 		338: 3,
-		339: 3,
-		340: 4,
-		341: 6,
+		339: 4,
+		340: 6,
+		341: 4,
 		342: 4,
-		343: 4,
-		344: 3,
+		343: 3,
+		344: 5,
 		345: 5,
-		346: 5,
-		347: 4,
+		346: 4,
+		347: 3,
 		348: 3,
-		349: 3,
-		350: 4,
-		351: 3,
-		353: 3,
-		355: 3,
+		349: 4,
+		350: 3,
+		352: 3,
+		354: 3,
+		355: 5,
 		356: 5,
-		357: 5,
-		358: 6,
-		359: 3,
-		360: 6,
-		361: 3,
-		362: 4,
+		357: 6,
+		358: 3,
+		359: 6,
+		360: 3,
+		361: 4,
+		362: 6,
 		363: 6,
-		364: 6,
+		364: 3,
 		365: 3,
 		366: 3,
-		367: 3,
-		370: 5,
+		369: 5,
+		370: 3,
 		371: 3,
-		372: 3,
+		373: 3,
 		374: 3,
-		375: 3,
+		376: 3,
 		377: 3,
 		378: 3,
 		379: 3,
 		380: 3,
-		381: 3,
-		382: 4,
-		383: 3,
-		386: 3,
-		389: 4,
-		392: 6,
-		393: 4,
+		381: 4,
+		382: 3,
+		385: 3,
+		388: 4,
+		391: 6,
+		392: 4,
+		394: 3,
 		395: 3,
-		396: 3,
-		397: 9,
+		396: 9,
+		399: 3,
 		400: 3,
 		401: 3,
-		402: 3,
-		404: 4,
-		405: 5,
-		408: 5,
+		403: 4,
+		404: 5,
+		407: 5,
+		408: 4,
 		409: 4,
-		410: 4,
-		411: 3,
-		412: 4,
-		413: 3,
-		415: 4,
-		416: 5,
+		410: 3,
+		411: 4,
+		412: 3,
+		414: 4,
+		415: 5,
 		417: 4,
-		418: 3,
+		418: 4,
+		419: 5,
 		420: 4,
-		421: 4,
-		422: 5,
-		423: 4,
-		424: 5,
-		425: 3,
+		421: 5,
+		422: 3,
+		423: 3,
+		424: 4,
+		425: 4,
 		426: 3,
 		427: 4,
 		428: 4,
-		429: 3,
+		429: 5,
 		430: 4,
-		431: 4,
-		432: 5,
+		431: 3,
+		432: 4,
 		433: 4,
 		434: 3,
 		435: 4,
-		436: 4,
-		437: 3,
-		438: 4,
-		439: 5,
-		440: 4,
-		443: 3,
-		444: 5,
-		445: 5,
-		446: 4,
-		447: 3,
-		448: 4,
-		449: 3,
-		451: 3,
-		455: 4,
-		456: 7,
-		472: 9,
-		473: 7,
-		474: 7,
-		475: 8,
+		436: 5,
+		437: 4,
+		440: 3,
+		441: 5,
+		442: 5,
+		443: 4,
+		444: 3,
+		445: 4,
+		446: 3,
+		448: 3,
+		452: 4,
+		453: 7,
+		469: 9,
+		470: 7,
+		471: 7,
+		472: 8,
+		473: 6,
+		474: 6,
+		475: 5,
 		476: 6,
-		477: 6,
-		478: 5,
+		477: 8,
+		478: 6,
 		479: 6,
-		480: 8,
-		481: 6,
-		482: 6,
-		483: 9,
-		484: 8,
-		485: 7,
-		486: 3,
-		487: 3,
-		492: 5,
-		496: 7,
-		498: 4,
-		499: 3,
-		530: 5
+		480: 9,
+		481: 8,
+		482: 7,
+		483: 3,
+		484: 3,
+		489: 5,
+		493: 7,
+		495: 4,
+		496: 3,
+		527: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
@@ -34458,6 +34747,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		229: 2,
 		230: 2,
 		231: 2,
+		232: 2,
 		235: 2,
 		236: 2,
 		237: 2,
@@ -34511,23 +34801,23 @@ export const builtViews: BuiltViews = Object.freeze({
 		309: 2,
 		310: 2,
 		311: 2,
-		312: 2,
+		315: 2,
 		316: 2,
-		317: 2,
-		318: 3,
+		317: 3,
+		318: 2,
 		319: 2,
 		320: 2,
-		321: 2,
+		323: 3,
 		324: 3,
-		325: 3,
+		326: 2,
 		327: 2,
 		328: 2,
-		329: 2,
+		330: 2,
 		331: 2,
 		332: 2,
 		333: 2,
-		334: 2,
-		336: 3,
+		335: 3,
+		337: 2,
 		338: 2,
 		339: 2,
 		340: 2,
@@ -34535,61 +34825,61 @@ export const builtViews: BuiltViews = Object.freeze({
 		342: 2,
 		343: 2,
 		344: 2,
-		345: 2,
-		346: 3,
+		345: 3,
+		346: 2,
 		347: 2,
 		348: 2,
 		349: 2,
 		350: 2,
-		351: 2,
-		353: 2,
+		352: 2,
+		354: 2,
 		355: 2,
 		356: 2,
-		357: 2,
-		358: 3,
-		359: 2,
-		360: 3,
+		357: 3,
+		358: 2,
+		359: 3,
+		360: 2,
 		361: 2,
-		362: 2,
+		362: 3,
 		363: 3,
-		364: 3,
+		364: 2,
 		365: 2,
 		366: 2,
-		367: 2,
+		369: 2,
 		370: 2,
 		371: 2,
-		372: 2,
+		373: 2,
 		374: 2,
-		375: 2,
+		376: 2,
 		377: 2,
 		378: 2,
 		379: 2,
 		380: 2,
 		381: 2,
 		382: 2,
-		383: 2,
-		386: 2,
-		389: 2,
+		385: 2,
+		388: 2,
+		391: 2,
 		392: 2,
-		393: 2,
+		394: 2,
 		395: 2,
 		396: 2,
-		397: 2,
+		399: 2,
 		400: 2,
 		401: 2,
-		402: 2,
+		403: 2,
 		404: 2,
-		405: 2,
+		407: 2,
 		408: 2,
 		409: 2,
 		410: 2,
 		411: 2,
 		412: 2,
-		413: 2,
+		414: 3,
 		415: 3,
-		416: 3,
 		417: 2,
 		418: 2,
+		419: 2,
 		420: 2,
 		421: 2,
 		422: 2,
@@ -34599,49 +34889,46 @@ export const builtViews: BuiltViews = Object.freeze({
 		426: 2,
 		427: 2,
 		428: 2,
-		429: 2,
+		429: 3,
 		430: 2,
 		431: 2,
-		432: 3,
+		432: 2,
 		433: 2,
 		434: 2,
 		435: 2,
 		436: 2,
 		437: 2,
-		438: 2,
-		439: 2,
 		440: 2,
+		441: 2,
+		442: 3,
 		443: 2,
 		444: 2,
 		445: 3,
 		446: 2,
-		447: 2,
-		448: 3,
-		449: 2,
-		451: 2,
-		455: 2,
-		456: 3,
+		448: 2,
+		452: 2,
+		453: 3,
+		469: 3,
+		470: 3,
+		471: 3,
 		472: 3,
 		473: 3,
 		474: 3,
-		475: 3,
+		475: 2,
 		476: 3,
 		477: 3,
-		478: 2,
+		478: 3,
 		479: 3,
 		480: 3,
 		481: 3,
 		482: 3,
-		483: 3,
-		484: 3,
-		485: 3,
-		486: 2,
-		487: 2,
-		492: 2,
-		496: 3,
-		498: 2,
-		499: 2,
-		530: 2
+		483: 2,
+		484: 2,
+		489: 2,
+		493: 3,
+		495: 2,
+		496: 2,
+		527: 2
 	}),
 	places: Object.freeze({
 		2: [[2, false, '_content']],
@@ -34804,6 +35091,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_body']
 		],
 		231: [[2, false, '_body']],
+		232: [[2, false, '_expression']],
 		235: [[2, false, '_expression']],
 		236: [[2, false, '_properties']],
 		237: [[2, false, '_properties']],
@@ -34951,67 +35239,75 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_return_type'],
 			[7, false, '_terminator']
 		],
-		301: [[2, false, '_expression']],
-		302: [
+		301: [
 			[2, false, '_type'],
 			[3, false, '_expression']
+		],
+		302: [
+			[2, false, '_expression'],
+			[3, false, '_type']
 		],
 		303: [
 			[2, false, '_expression'],
 			[3, false, '_type']
 		],
 		304: [
-			[2, false, '_expression'],
-			[3, false, '_type']
-		],
-		305: [
 			[2, false, '_function'],
 			[3, false, '_type_arguments']
 		],
-		306: [[2, true, '_types']],
-		307: [
+		305: [[2, true, '_types']],
+		306: [
 			[2, false, '_value'],
 			[3, false, '_type_arguments']
 		],
-		308: [[2, true, '_type']],
-		309: [[2, false, '_content']],
-		310: [
+		307: [[2, true, '_type']],
+		308: [[2, false, '_content']],
+		309: [
 			[2, true, '_attributes'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_heritage'],
 			[6, false, '_body']
 		],
+		310: [
+			[2, false, '_name'],
+			[3, false, '_body']
+		],
 		311: [
 			[2, false, '_name'],
 			[3, false, '_body']
 		],
-		312: [
-			[2, false, '_name'],
-			[3, false, '_body']
-		],
-		316: [
+		315: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_extends_type_clause'],
 			[5, false, '_body']
 		],
-		317: [[2, true, '_type']],
-		318: [
+		316: [[2, true, '_type']],
+		317: [
 			[2, 0, '_const'],
 			[3, false, '_name'],
 			[4, false, '_body']
 		],
-		319: [[2, false, '_elements']],
-		320: [
+		318: [[2, false, '_elements']],
+		319: [
 			[2, false, '_name'],
 			[3, false, '_value']
 		],
-		321: [
+		320: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_value'],
 			[5, false, '_terminator']
+		],
+		323: [
+			[3, true, '_attributes'],
+			[4, false, '_accessibility_modifier'],
+			[2, 0, '_override'],
+			[2, 1, '_readonly'],
+			[5, false, '_name'],
+			[6, false, '_type'],
+			[7, false, '_value']
 		],
 		324: [
 			[3, true, '_attributes'],
@@ -35022,89 +35318,80 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		325: [
-			[3, true, '_attributes'],
-			[4, false, '_accessibility_modifier'],
-			[2, 0, '_override'],
-			[2, 1, '_readonly'],
-			[5, false, '_name'],
-			[6, false, '_type'],
-			[7, false, '_value']
+		326: [[2, false, '_type']],
+		327: [[2, false, '_content']],
+		328: [[2, false, '_asserts']],
+		330: [
+			[2, false, '_name'],
+			[3, false, '_type']
 		],
-		327: [[2, false, '_type']],
-		328: [[2, false, '_content']],
-		329: [[2, false, '_asserts']],
 		331: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		332: [
-			[2, false, '_name'],
-			[3, false, '_type']
-		],
+		332: [[2, false, '_type']],
 		333: [[2, false, '_type']],
-		334: [[2, false, '_type']],
-		336: [
+		335: [
 			[2, 0, '_abstract'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_type']
 		],
-		338: [[2, false, '_type']],
-		339: [[2, true, '_elements']],
-		340: [
+		337: [[2, false, '_type']],
+		338: [[2, true, '_elements']],
+		339: [
 			[2, false, '_name'],
 			[3, false, '_bounds']
 		],
-		341: [
+		340: [
 			[2, false, '_check_type'],
 			[3, false, '_extends_type'],
 			[4, false, '_consequence'],
 			[5, false, '_alternative']
 		],
-		342: [
+		341: [
 			[2, false, '_type'],
 			[3, false, '_type_arguments']
 		],
-		343: [
+		342: [
 			[2, false, '_parameter'],
 			[3, false, '_type']
 		],
-		344: [[2, false, '_type_predicate']],
-		345: [
+		343: [[2, false, '_type_predicate']],
+		344: [
 			[2, false, '_object'],
 			[3, false, '_operator'],
 			[4, false, '_property']
 		],
-		346: [
+		345: [
 			[3, false, '_object'],
 			[2, 0, '_optional_chain'],
 			[4, false, '_index']
 		],
-		347: [
+		346: [
 			[2, false, '_function'],
 			[3, false, '_type_arguments']
 		],
-		348: [[2, false, '_expression']],
-		349: [[2, false, '_type']],
-		350: [
+		347: [[2, false, '_expression']],
+		348: [[2, false, '_type']],
+		349: [
 			[2, false, '_object_type'],
 			[3, false, '_index_type']
 		],
-		351: [[2, false, '_content']],
-		353: [[2, false, '_type']],
-		355: [[2, false, '_types']],
-		356: [
+		350: [[2, false, '_content']],
+		352: [[2, false, '_type']],
+		354: [[2, false, '_types']],
+		355: [
 			[2, false, '_opening'],
 			[3, false, '_members'],
 			[4, false, '_closing']
 		],
-		357: [
+		356: [
 			[2, false, '_type_parameters'],
 			[3, false, '_parameters'],
 			[4, false, '_return_type']
 		],
-		358: [
+		357: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35113,51 +35400,55 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 3, '_optional'],
 			[5, false, '_type']
 		],
-		359: [[2, false, '_elements']],
-		360: [
+		358: [[2, false, '_elements']],
+		359: [
 			[2, 0, '_const'],
 			[3, false, '_name'],
 			[4, false, '_constraint'],
 			[5, false, '_default']
 		],
-		361: [[2, false, '_type']],
-		362: [
+		360: [[2, false, '_type']],
+		361: [
 			[2, false, '_operator'],
 			[3, false, '_type']
 		],
-		363: [
+		362: [
 			[2, 0, '_abstract'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_type']
 		],
-		364: [
+		363: [
 			[2, 0, '_readonly'],
 			[3, false, '_name'],
 			[4, false, '_index_type'],
 			[5, false, '_type']
 		],
-		365: [[2, false, '_element']],
-		366: [[2, false, '_tuple_type_members']],
-		367: [[2, false, '_type']],
-		370: [
+		364: [[2, false, '_element']],
+		365: [[2, false, '_tuple_type_members']],
+		366: [[2, false, '_type']],
+		369: [
 			[2, false, '_type_parameters'],
 			[3, false, '_parameters'],
 			[4, false, '_return_type']
+		],
+		370: [
+			[2, true, '_item'],
+			['side', true, false]
 		],
 		371: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		372: [
+		373: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		374: [
+		374: [[2, false, '_name']],
+		376: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		375: [[2, false, '_name']],
 		377: [
 			[2, true, '_item'],
 			['side', true, false]
@@ -35170,37 +35461,33 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		380: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		381: [[2, false, '_content']],
-		382: [
+		380: [[2, false, '_content']],
+		381: [
 			[2, false, '_parameter'],
 			[3, false, '_type']
 		],
-		383: [[2, false, '_type']],
-		386: [
+		382: [[2, false, '_type']],
+		385: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		389: [
+		388: [
 			[2, false, '_elements'],
 			[3, false, '_trailing_comma']
 		],
-		392: [
+		391: [
 			[2, false, '_source'],
 			[3, false, '_attributes'],
 			[4, false, '_qualifier'],
 			[5, false, '_type_arguments']
 		],
-		393: [
+		392: [
 			[2, false, '_name'],
 			[3, false, '_bounds']
 		],
+		394: [[2, false, '_sign']],
 		395: [[2, false, '_sign']],
-		396: [[2, false, '_sign']],
-		397: [
+		396: [
 			[2, false, '_readonly_token'],
 			[3, false, '_type_parameter'],
 			[4, false, '_name_type'],
@@ -35209,160 +35496,155 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_terminator'],
 			[8, false, '_members']
 		],
-		400: [[2, false, '_name']],
-		401: [
+		399: [[2, false, '_name']],
+		400: [
 			[2, true, '_item'],
 			['side', true, true]
 		],
-		402: [[2, false, '_value']],
-		404: [
+		401: [[2, false, '_value']],
+		403: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		405: [
+		404: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		408: [
+		407: [
 			[2, true, '_decorator'],
 			[3, false, '_method_definition'],
 			[4, false, '_terminator']
 		],
-		409: [
+		408: [
 			[2, false, '_method_signature'],
 			[3, false, '_terminator']
 		],
-		410: [
+		409: [
 			[2, false, '_member'],
 			[3, false, '_terminator']
 		],
-		411: [[2, false, '_body']],
-		412: [
+		410: [[2, false, '_body']],
+		411: [
 			[2, false, '_import_clause'],
 			[3, false, '_source']
 		],
-		413: [[2, false, '_expression']],
-		415: [
+		412: [[2, false, '_expression']],
+		414: [
 			[2, 0, '_type_only'],
 			[3, false, '_name']
 		],
-		416: [
+		415: [
 			[2, 0, '_type_only'],
 			[3, false, '_export'],
 			[4, false, '_name']
 		],
 		417: [
-			[2, false, '_expression'],
-			[3, false, '_type']
-		],
-		418: [[2, false, '_sequence_expression']],
-		420: [
 			[2, false, '_value'],
 			[3, false, '_terminator']
 		],
-		421: [
+		418: [
 			[2, false, '_name'],
 			[3, false, '_terminator']
 		],
-		422: [
+		419: [
 			[2, false, '_callee'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
-		423: [
+		420: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
-		424: [
+		421: [
 			[2, false, '_callee'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
-		425: [[2, true, '_elements']],
-		426: [[2, true, '_elements']],
-		427: [
+		422: [[2, true, '_elements']],
+		423: [[2, true, '_elements']],
+		424: [
 			[2, false, '_argument'],
 			[3, false, '_operator']
 		],
-		428: [
+		425: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		429: [[2, false, '_parameter']],
-		430: [
+		426: [[2, false, '_parameter']],
+		427: [
 			[2, false, '_extends_clause'],
 			[3, false, '_implements_clause']
 		],
-		431: [
+		428: [
 			[2, false, '_identifier'],
 			[3, false, '_import_clause_group']
 		],
-		432: [
+		429: [
 			[2, 0, '_type_only'],
 			[3, false, '_content'],
 			[4, false, '_terminator']
 		],
-		433: [
+		430: [
 			[2, true, '_attributes'],
 			[3, false, '_content']
 		],
-		434: [[2, false, '_source']],
-		435: [
+		431: [[2, false, '_source']],
+		432: [
 			[2, false, '_namespace_export'],
 			[3, false, '_source']
 		],
-		436: [
+		433: [
 			[2, false, '_export_clause'],
 			[3, false, '_source']
 		],
-		437: [[2, false, '_content']],
-		438: [
+		434: [[2, false, '_content']],
+		435: [
 			[2, false, '_value'],
 			[3, false, '_automatic_semicolon']
 		],
-		439: [
+		436: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_value']
 		],
-		440: [
+		437: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		443: [[2, false, '_declarators']],
-		444: [
+		440: [[2, false, '_declarators']],
+		441: [
 			[2, false, '_kind'],
 			[3, false, '_declarators'],
 			[4, false, '_terminator']
 		],
+		442: [
+			[2, 0, '_async'],
+			[3, false, '_declarators'],
+			[4, false, '_terminator']
+		],
+		443: [
+			[2, false, '_kind'],
+			[3, true, '_declarators']
+		],
+		444: [[2, true, '_declarators']],
 		445: [
 			[2, 0, '_async'],
-			[3, false, '_declarators'],
-			[4, false, '_terminator']
+			[3, true, '_declarators']
 		],
 		446: [
-			[2, false, '_kind'],
-			[3, true, '_declarators']
+			[2, true, '_types'],
+			['side', true, false]
 		],
-		447: [[2, true, '_declarators']],
 		448: [
-			[2, 0, '_async'],
-			[3, true, '_declarators']
-		],
-		449: [
 			[2, true, '_types'],
 			['side', true, false]
 		],
-		451: [
-			[2, true, '_types'],
-			['side', true, false]
-		],
-		455: [
+		452: [
 			[2, false, '_parameter'],
 			[3, false, '_trailing_comma']
 		],
-		456: [
+		453: [
 			[3, true, '_decorator'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -35370,7 +35652,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_pattern'],
 			[6, false, '_type']
 		],
-		472: [
+		469: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35384,7 +35666,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_return_type'],
 			[8, false, '_body']
 		],
-		473: [
+		470: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35392,7 +35674,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_body']
 		],
-		474: [
+		471: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35400,7 +35682,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_parameter'],
 			[6, false, '_body']
 		],
-		475: [
+		472: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35413,32 +35695,32 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		476: [
+		473: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		477: [
+		474: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		478: [
+		475: [
 			[2, false, '_name'],
 			[3, false, '_path'],
 			[4, false, '_terminator']
 		],
-		479: [
+		476: [
 			[2, 0, '_type_only'],
 			[3, false, '_name'],
 			[4, false, '_module'],
 			[5, false, '_terminator']
 		],
-		480: [
+		477: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[2, 1, '_generator'],
@@ -35448,19 +35730,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		481: [
+		478: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		482: [
+		479: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		483: [
+		480: [
 			[3, true, '_attributes'],
 			[2, 0, '_ambient'],
 			[4, false, '_accessibility_modifier'],
@@ -35473,7 +35755,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_type'],
 			[8, false, '_value']
 		],
-		484: [
+		481: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
@@ -35483,27 +35765,27 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		485: [
+		482: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[5, false, '_name'],
 			[6, false, '_type']
 		],
-		486: [
+		483: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		487: [
+		484: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		492: [
+		489: [
 			[2, false, '_accessibility_modifier'],
 			[3, false, '_parameters'],
 			[4, false, '_body']
 		],
-		496: [
+		493: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -35511,12 +35793,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_value']
 		],
-		498: [
+		495: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		499: [[2, false, '_elements']],
-		530: [
+		496: [[2, false, '_elements']],
+		527: [
 			[2, false, '_opening'],
 			[3, false, '_members'],
 			[4, false, '_closing']

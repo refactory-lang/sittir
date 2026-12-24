@@ -775,17 +775,26 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
   - **Grammar.** `variant('typed')` and `variant('sequence')` go with the arm, and the rule says what stands between the parentheses once:
     ```ts
     const FLOW_CAST_WITNESSES = [
-    	{ text: '(x: any);\n', form: ['(', { symbol: 'expression' }, { symbol: 'type_annotation' }, ')'], kind: 'parenthesized_expression', production: "Flow's `(x: T)`, a form TypeScript's grammar doesn't have (tsc TS1005)" }
+    	{ text: '(x: any);\n', form: ['(', { symbol: 'expression' }, { symbol: 'type_annotation' }, ')'], kind: 'parenthesized_expression', production: "TypeScript ParenthesizedExpression: `(x: T)` is Flow's cast, which TypeScript writes `x as T` (tsc TS1005)" }
     ] as const;
 
     parenthesized_expression: reauthored('accepts-invalid-syntax', FLOW_CAST_WITNESSES, ($) => seq('(', field('expression', $._expressions), ')')),
     ```
     `decorator_parenthesized_expression` is this same rule today, so a decorator holds `parenthesized_expression` instead and the second rule goes. In a trial generation (2026-12-24) 18 decorator texts read as before, and the parser keeps its 8,579 states and has one symbol fewer.
   - **Parse.** One corpus entry holds the form, upstream's "Type annotations in parenthesized expressions" (`types.txt`). It parses with an error, and `local.txt` gains it with the cast respelled `(document as any)`. If the baseline check refuses the drop, stop. No other tree changes: over 4,111 files (this repository's own and the corpus) the trial's 29,813 parenthesized nodes keep their spans, and only that entry is newly refused. A parameter keeps its type: `(x: any) => x;` still parses.
-  - **API rows** (approved, 2026-12-23): `parenthesizedExpression` has one slot, `expression`, which takes an expression or a sequence; `parenthesizedExpression.typed`, `.sequence` and the `type` slot go. A slot that holds only this kind takes what stands between the parentheses, so `ifStatement({ condition: call, … })` builds `if (f())`. That `decoratorParenthesizedExpression` goes as well is a row of its own for the user.
-  - **Tests, red first:** `packages/typescript/tests/acceptance.test.ts` rejects `(x: any);\n`, and accepts `(x as any);`, `(a, b);`, `(x: any) => x;` and `a ? (b) : c;`.
-  - **The loose coercer.** `parenthesized_expression` takes every expression, so `assignmentExpression({ left: a.b, … })` has two takers, and on `master` a node with two takers stays as it is and throws at render. engine-api's rule sends it to the kind that writes nothing of its own, `lhs_expression`, so V12 lands after that PR. No slot that lists other kinds starts to add parentheses.
-  - **Placement:** its own commit, on `master` after engine-api's PR. The parser goes from 8,610 states to 8,579.
+  - **API rows** (the user, 2026-12-23 for the first and 2026-12-24 for the rest):
+    1. `parenthesizedExpression` has one slot, `expression`, which takes an expression or a sequence; `parenthesizedExpression.typed`, `.sequence` and the `type` slot go.
+    2. A slot that holds only this kind is read and built without its parentheses: the conditions of `if`, `while` and `do`, the `value` of `switch` and the `object` of `with`. `ifStatement({ condition: call, … })` builds `if (f())`, and `condition()` returns the call. In a new build a parenthesized expression given there is the slot's own pair, as in Java, so `if ((x))` is built from two. What `condition()` read goes back inside the pair, so `$with.condition(node.condition())` keeps `if ((x))`.
+    3. `decoratorParenthesizedExpression` goes, and a decorator holds `parenthesizedExpression`.
+    4. The default `augmentedAssignmentExpression` no longer puts `!` after a target that is none: `{ left: call, operator: '+=', … }` compiled and wrote `f()! += x`, and is now a type error, as in the strict builder. `parenthesized_expression` takes a call too, and nothing picks between the two. The user approved it once it had been run (2026-12-24, "Yes, refuse it"), in place of a first wording about `f() = x`, which was a type error in both builders already.
+    5. The portable `expression.parenthesized` loses its `type` slot, the Flow cast's, which nothing fills any more (with the user).
+  - **Three defects on `master` its tests found**, all fixed in the same PR; the last two are commits of their own, after the grammar's:
+    - **A built `++` or `--` could change the program** (a behaviour row, with the user). `y + ++i` was written `y +++i`, which JavaScript reads as `y++ + i`, and `y - --i` had the same fault. Four shared layout lines pulled in the space on both sides of the two tokens, though each form sets its own side; they go. `i++ as T` and `a ? ++i : --i` get their spaces back too.
+    - **A setter whose slot also takes a list forgot that its wrapper can hold one of its own kind** (a behaviour row for Go, with the user). The generator worked the fact out and dropped it (`emitters/node-members.ts::appliedSetter`). In Go, `$with.value` of `map[string][]int{"a": {1}}`'s element, given the one item of that list, wrote `"a": 1`, a number where the list stood, which Go refuses; two items kept their braces. The same on `key`. TypeScript's five condition slots would have lost a pair of `if ((x))`.
+    - **`bindings-inventory --write` threw on Go**, whose conversion witness is judged by our own parser. The portable engine's PR (sittir-tooling) has the fix, and V12 takes its two lines as they are; the test of what the inventory writes now covers every grammar with bindings.
+  - **Tests, red first:** `packages/typescript/tests/acceptance.test.ts` rejects `(x: any);\n`, and accepts `(x as any);`, `(a, b);`, `(x: any) => x;` and `a ? (b) : c;`. `packages/common/tests/list-own-items.test.ts` sets each of the five condition slots, and Go's `key` and `value`, from what it read, in both storages and both builders, and `packages/typescript/tests/update-expression-spacing.test.ts` holds the space around `++` and `--`.
+  - **The loose coercer.** `parenthesized_expression` takes every expression, so `assignmentExpression({ left: a.b, … })` has two takers. engine-api's rule, on `master` since `e8b85a86c`, sends it to the kind that writes nothing of its own, `lhs_expression`. No slot that lists other kinds starts to add parentheses.
+  - **Placement:** a PR of its own, on `master` after F1 to F16, built on `fix/typescript-parenthesized-expression` (2026-12-24) with F17. The parser goes from 8,610 states to 8,579.
 
 ### E: a comma with no meaning to name
 
@@ -1095,7 +1104,7 @@ On the rest, the user asked for "a cohesive standard for imports and exports" fi
 
 ### F: builder forms named after a token (the user, 2026-12-23)
 
-A form is named for what it means, never for the token that tells it from its siblings. The user approved the names ("Yes, all 16"). They are one small PR of sittir-design's, after issue 1550's: built on `refactor/form-names` (2026-12-24). V12 is a commit of its own, after engine-api's PR for a kind that writes nothing of its own. Each row is an API row.
+A form is named for what it means, never for the token that tells it from its siblings. The user approved the names ("Yes, all 16"). F1 to F16 are one small PR of sittir-design's, after issue 1550's: built on `refactor/form-names` (2026-12-24). F17, decided the same day, is in V12's PR. Each row is an API row.
 
 | # | language, source | today → after | the word comes from |
 |---|---|---|---|
@@ -1115,6 +1124,7 @@ A form is named for what it means, never for the token that tells it from its si
 | F14 | py `x = 1`, `x: int = 1`, `x: int` | `assignmentEq`, `assignmentTyped`, `assignmentType` → `assignmentUntyped`, `assignmentTyped`, `assignmentUninitialized` | what tells each from the other two; CPython has no separate words for the last two, both `AnnAssign` |
 | F15 | py `except E as e` | `exceptClause.exception.as` → `.named` | CPython `ExceptHandler.name` |
 | F16 | py `with (a, b):` | `withClauseParen` → `withClauseParenthesized` | only the abbreviation goes |
+| F17 | ts `import a from "m"` | `importStatement.clauseFrom` → `importStatement.clause` | our `declaration.import.clause` (the user, 2026-12-24) |
 
 **Kept, because the token is the meaning:** `paren`, `bracket` and `brace` of rust's token trees and macro definitions (rustc's `Delimiter`), typescript's `binaryExpressionIn`, `stringDouble` and `stringSingle`, and go's `little_u` and `big_u` (the Go spec's words). Rust's `lineCommentExtraSlashes` (`//// x`), which rustc reads as an ordinary comment, isn't in the list: whether it folds into `lineCommentRegular` isn't checked. Names that say nothing at all, such as `intLiteralArm1`, are a list of their own.
 

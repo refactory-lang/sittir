@@ -366,9 +366,17 @@ const DECORATOR_CALL_NAME_WITNESSES = [
 	{ text: '@a.b(x) class C {}\n', form: [{ symbol: 'nested_identifier' }, { symbol: 'arguments' }], kind: 'nested_identifier', read: 'member_expression' }
 ] as const;
 const DECORATOR_PARENTHESIZED_WITNESSES = [
-	{ text: '@(a[0]) class C {}\n', form: ['(', { symbol: 'subscript_expression' }, ')'], kind: 'decorator_parenthesized_expression' },
-	{ text: '@(a ?? b) class C {}\n', form: ['(', { symbol: 'binary_expression' }, ')'], kind: 'decorator_parenthesized_expression' },
-	{ text: 'class C extends B {\n  @(super.decorate) m() {}\n}\n', form: ['(', { symbol: 'member_expression' }, ')'], kind: 'decorator_parenthesized_expression' }
+	{ text: '@(a[0]) class C {}\n', form: ['@', { symbol: 'parenthesized_expression' }], kind: 'decorator' },
+	{ text: '@(a ?? b) class C {}\n', form: ['@', { symbol: 'parenthesized_expression' }], kind: 'decorator' },
+	{ text: 'class C extends B {\n  @(super.decorate) m() {}\n}\n', form: ['@', { symbol: 'parenthesized_expression' }], kind: 'decorator' }
+] as const;
+const FLOW_CAST_WITNESSES = [
+	{
+		text: '(x: any);\n',
+		form: ['(', { symbol: 'expression' }, { symbol: 'type_annotation' }, ')'],
+		kind: 'parenthesized_expression',
+		production: "TypeScript ParenthesizedExpression: `(x: T)` is Flow's cast, which TypeScript writes `x as T` (tsc TS1005)"
+	}
 ] as const;
 const KEYOF_OPERAND_WITNESSES = [
 	{ text: 'type A = keyof readonly B[];\n', form: ['keyof', { symbol: 'readonly_type' }], kind: 'index_type_query' },
@@ -567,10 +575,6 @@ export default grammar(enrich(base), wire({
 			'"<"/before': preference('tight'),
 			'"<"/after': preference('tight'),
 			'">"/before': preference('tight'),
-			'"++"/before': preference('tight'),
-			'"++"/after': preference('tight'),
-			'"--"/before': preference('tight'),
-			'"--"/after': preference('tight'),
 			'"?."/before': preference('tight'),
 			'"?."/after': preference('tight'),
 			'"..."/after': preference('tight'),
@@ -785,7 +789,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		import_statement: [
-			{ '2/0': variant('clause_from') },
+			{ '2/0': variant('clause') },
 			{
 				1: field('type_keyword'),
 				2: field('module_specifier'),
@@ -900,11 +904,6 @@ export default grammar(enrich(base), wire({
 		import_specifier: [{ '0/0': field('type_keyword') }, { '1/0': variant('name'), '1/1': variant('renamed') }],
 
 		_parameter_name: { '2/0': field('override') },
-
-		parenthesized_expression: {
-			'1/0': variant('typed'),
-			'1/1': variant('sequence')
-		},
 
 		// export_statement: variant() adoption on all three branches.
 		// Path 0 is the JS-inherited `previous` (export default,
@@ -1365,11 +1364,15 @@ export default grammar(enrich(base), wire({
 			($, original) => edit(original, { 'object:': leftHandSide($, $.import), 'property:': choice($.private_property_identifier, $._identifier_name) })
 		),
 
-		decorator: reauthored('misreads-valid-syntax', DECORATOR_NAME_WITNESSES, ($) =>
-			seq('@', choice($.identifier, $.nested_identifier, $.decorator_call_expression, $.decorator_parenthesized_expression))
+		decorator: reauthored(
+			[
+				['misreads-valid-syntax', DECORATOR_NAME_WITNESSES],
+				['rejects-valid-syntax', DECORATOR_PARENTHESIZED_WITNESSES]
+			],
+			($) => seq('@', choice($.identifier, $.nested_identifier, $.decorator_call_expression, $.parenthesized_expression))
 		),
 		decorator_call_expression: reauthored('misreads-valid-syntax', DECORATOR_CALL_NAME_WITNESSES, ($, original) => edit(original, { 'function:': choice($.identifier, $.nested_identifier) })),
-		decorator_parenthesized_expression: reauthored('rejects-valid-syntax', DECORATOR_PARENTHESIZED_WITNESSES, ($) => seq('(', field('expression', $._expressions), ')')),
+		parenthesized_expression: reauthored('accepts-invalid-syntax', FLOW_CAST_WITNESSES, ($) => seq('(', field('expression', $._expressions), ')')),
 
 		lexical_declaration: reauthored('misreads-valid-syntax', LET_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: (_$: unknown, kind: GrammarRule) => seq(kind, optional($._after_let)) })),
 
@@ -1504,7 +1507,6 @@ export default grammar(enrich(base), wire({
 			index_signature: 'type _T = { $r }',
 			interface_body: 'interface _I $r',
 			decorator_call_expression: '@$r\nclass _W {}',
-			decorator_parenthesized_expression: '@$r\nclass _W {}',
 			rest_pattern: 'const [$r] = [];',
 			lhs_expression: '($r = null);'
 		}
