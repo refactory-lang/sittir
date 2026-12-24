@@ -432,9 +432,9 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 
 ### Task 12: A slot reads a path as the arms its place holds
 
-**Status:** not started. Executor: sittir-tooling, right after Task 6's second PR and before its third. It is the read side of the narrowing the generated builds already have.
+**Status:** done, in the PR that carries this change. Executor: sittir-tooling, right after Task 6's second PR and before its third. It is the read side of the narrowing the generated builds already have.
 
-**Today.** `engine.build.file(engine.parse(source))` works at run time in python, rust and typescript, and type-checks only for rust. The spec shows it as the round trip, and by decision 1 a projection is the build's input as it stands, so `build.file`'s input isn't loosened (brainstorm, 2026-12-24). A path has one read type wherever it occurs, the union of all its arms, and the build's item types take only the arms a place can hold. It concerns paths that more than one kind reads as: 29 in typescript and 16 in python. Examples:
+**Before.** `engine.build.file(engine.parse(source))` worked at run time in python, rust and typescript, and type-checked only for rust. The spec shows it as the round trip, and by decision 1 a projection is the build's input as it stands, so `build.file`'s input isn't loosened (brainstorm, 2026-12-24). A path has one read type wherever it occurs, the union of all its arms, and the build's item types take only the arms a place can hold. It concerns paths that more than one kind reads as: 29 in typescript and 16 in python. Examples:
 - python's bare tuple holds slices only inside a subscript;
 - python's `case` patterns and its assignment targets share four paths;
 - typescript's `element.pair` in an object pattern takes no computed key;
@@ -442,15 +442,17 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 
 A slot's type listing paths its own route never reads was a second cause, fixed with Task 6's second PR.
 
-**End state.** A slot's read type gives each path as the arms the slot's seats hold. It comes from the derivation that narrows the build's item types (`heldOf` in `emitters/pinned/portable-build.ts`), not from a second one.
+**End state.** A slot's read type gives each path as the arms the slot's seats hold: `V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>`. The arms come from the walk that already derives each slot's exact set (`exactSetsOf` in `overlays/portable/exact.ts`), which now keeps the kinds each path was reached through. The build's own narrowing (`heldOf`) runs in the emitter that takes the map's exact sets as input, so the map can't use it; the two agree on all 9,100 or so pairs of a slot and a path over the five bound grammars.
+
+The same check, a read printed as a literal and judged by the compiler, found three more places where the types refused what runs, and they are fixed here: a list hole is `null` in the read and the input, python's imaginary integer reads as a number, and a feature can no longer require a member of a kind another feature adds.
 
 **Files:**
 - Modify: `packages/codegen/src/emitters/overlays/portable/{exact,grammar-map}.ts`, and the emitter whose derivation they share
-- Test: `packages/{python,rust,typescript}/tests/portable-engine.test-d.ts`
+- Test: `packages/{python,rust,typescript}/tests/*.portable.test-d.ts`, `packages/tools/tests/portable/reads-fit-types.test.ts`
 
-- [ ] **Step 1: The failing tests.** `engine.build.file(engine.parse(source))` type-checks in python and typescript; and one type test per example above, at the narrow place and at the wide one.
-- [ ] **Step 2: Implement** on the shared derivation, and regenerate.
-- [ ] **Step 3: Prove the reads still fit their types:** over each corpus and the real files Task 6 used, every path and arm read at a slot is one the slot's type lists.
+- [x] **Step 1: The failing tests.** `engine.build.file(engine.parse(source))` type-checks in python and typescript; and one type test per example above, at the narrow place and at the wide one.
+- [x] **Step 2: Implement** on the shared derivation, and regenerate.
+- [x] **Step 3: Prove the reads still fit their types:** over each corpus and the real files Task 6 used, every path and arm read at a slot is one the slot's type lists.
 - [ ] **Step 4: Three-way verification,** the type-check times against the baseline, and the PR with its API rows: each narrowed read type, before and after.
 
 ## Follow-ups

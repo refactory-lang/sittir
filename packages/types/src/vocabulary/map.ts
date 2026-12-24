@@ -125,6 +125,13 @@ export type Formed<G extends GrammarMap, R> = R extends { readonly $path: infer 
 		: R
 	: R;
 
+/**
+ * What the portable reader returns for the path `P` in the language whose map is `G`: `V.Read<PythonMap, 'expression.call'>`.
+ *
+ * Some paths read from several kinds of node, and a place may hold only some of them. The generated map writes those kinds
+ * as the third argument. To name what a place holds, index the place instead of writing kinds yourself:
+ * `V.Read<PythonMap, 'expression.subscript'>['index']`.
+ */
 export type Read<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> =
 	| NamedModifiers<G, [A] extends [never] ? Formed<G, Paths<G>[P]> : Applied<Paths<G>[P], ArmsAt<G, P, A>>>
 	| Valued<G, Paths<G>[P]>;

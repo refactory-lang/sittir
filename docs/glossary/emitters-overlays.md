@@ -355,6 +355,16 @@ What `mapFactsOf` returns: per path, each fact the path's arms spell and the tex
 
 Each path's forms, one `V.Form` per build arm, from the arm's pick tests: the members it requires present or absent, the members a kinds test narrows, a member a `spelled` test states, typed as its text, and the list members it requires to hold at least one item or at least two, by the least `minimum` of the member's routes in the arm (none where a route has none) where the arm has no `owners`. A path with an arm that has no form is left unformed, so its read and input stay as the vocabulary declares them. It also returns the slots a kinds test names that have no exact set.
 
+`arms` holds the same forms for each arm of a path in `ExactArms`, by kind, with every slot narrowed to what that arm holds. A build arm belongs to the kind its node reads by (`ExactReads::readerOf`). An arm whose forms can't be stated is left out, and a slot holding it reads as the whole path.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapForms::arms`
+
+The forms of each arm of a path, by the kind it is read from. The map writes them at the path as `$arms`.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapArmsOf`
+
+The type of each thing a slot's exact set holds: a path as `V.Read`, `V.Text` or both, a text, a scalar, `null` for a hole, an unmapped kind, and the low-level nodes a raw arm keeps. A path is read with a third argument, the kinds of the arms the slot holds, where the slot holds some of the path's arms and not all, and the map states a form for each of them.
+
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::tailsOf`
 
 The tails of the paths one slot admits: for each admitted path, its shortest dot-suffix that no other admitted path ends with or is, when that is shorter than the path itself. A slot admitting one path has no tails, and a path that is another admitted path's suffix (`x` beside `a.x`) keeps only its full name, as `a.x` does. Rust's return `expression` gives `expression.binary.arithmetic.add` the tail `arithmetic.add`, since `expression.assignment.compound.add` also ends with `add`.
@@ -561,11 +571,33 @@ One spelling of a fact a container spells, from the read entry whose tests on th
 
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::refinedBy`
 
-The kinds a read entry's refinements take at a path: the entries of the same kind, unplaced, that refine it (`ReadEntry.refines`), whose one test is a child test, with no pins, no absent or present slot and no predicate. The reader tries such a refinement first and it holds on every node whose slot holds what its test names, so the entry never reads those kinds there. An entry placed `within` another has none. The exact sets leave them out of a base path's slot (`exactSlotsOf`), so the slot's type holds only what a read of it gives. typescript's `declaration.variable.pattern` takes `array_pattern` and `object_pattern` at a declarator's `name`; python's `expression.call.member` takes `attribute` at a call's `function`.
+The kinds a read entry's refinements take at a path: the entries of the same kind, unplaced, that refine it (`ReadEntry.refines`), whose one test is a child test, with no pins, no absent or present slot and no predicate. The reader tries such a refinement first and it holds on every node whose slot holds what its test names, so the entry never reads those kinds there. An entry placed `within` another has none. The exact sets leave them out of a base path's slot (`exactSetsOf`), so the slot's type holds only what a read of it gives. typescript's `declaration.variable.pattern` takes `array_pattern` and `object_pattern` at a declarator's `name`; python's `expression.call.member` takes `attribute` at a call's `function`.
 
-### `packages/codegen/src/emitters/overlays/portable/exact.ts::exactSlotsOf`
+### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactSets`
+
+What `exactSetsOf` derives: `slots`, the exact set of each path's slots, and `arms`, the same for each arm of a path that several kinds read as.
+
+### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactArms`
+
+The exact sets of a path's arms, by path, by the kind an arm is read from, and by slot. It holds only the paths that slots read from two or more kinds.
+
+### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactSet::readers`
+
+For each path the slot holds, the kinds its place holds that read as it. A place may hold fewer kinds than the path has: python's dotted name takes only a dotted name as its `qualifier`, where a member type takes a member type.
+
+### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactSet::holes`
+
+Whether the slot's list may leave a position empty, which reads as `null`: the grammar's list has optional elements (`hasOptionalElements`) and the slot's declared type admits `null` (`VocabularySlot::admitsNull`). Neither is enough alone. TypeScript's grammar also takes `f(a, , b)`, which JavaScript refuses, and the vocabulary admits `null` for every language with elisions.
+
+### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactReads::readerOf`
+
+The kind whose read entries a kind reads by: the kind itself, or the one it is a copy of. A slot's `readers` name these, so a copy counts as the arm it reads as.
+
+### `packages/codegen/src/emitters/overlays/portable/exact.ts::exactSetsOf`
 
 The exact set of each declared, non-flag slot of every vocabulary path the grammar reads or claims: the paths, texts, scalars and unmapped kinds the slot holds, and the raw arms with the reasons their kinds don't build back. A claim placed inside a container (`within`) counts where the slot reaches the kind through that container, and nowhere else: a python class's `members` hold `declaration.member.accessor.getter`, which a method reads as only inside its decorated definition, and a function's `statements` do not. A slot's kinds are those its read entries' routes reach at that path, narrowed by each entry's own tests (`guaranteedBy`). A base path's slot leaves out the kinds its entry's refinements take there (`refinedBy`), since the base never reads them. So typescript's `declaration.variable.name` holds only `identifier`, and `pattern.expression.collection.list` and `pattern.expression.collection.object` are `declaration.variable.pattern`'s. The grammar map types each slot from these sets. A raw arm's reasons follow what the portable reader keeps raw (`emitPortableProjection`). A kind the build table lists under `tokens` reads `opaque`. A kind gets `scalar` when one of its arms reads a number that can fail, and when its path reads a number (`PortableBuildPath::scalar`) but none of its own arms there has a number shape (`portable-value-unshaped`): java's `0` keeps its `decimal_integer_literal_arm1` raw. A slot only a flag's route steps into counts as unread, since the reader tests it only when that flag is set: java's `public class A {}` keeps its `class_declaration` raw, as `unread` at `modifiers`, where only `abstract` is claimed. Where a slot's arms narrow a fold differently, the set's `narrowings` lists the combinations every arm admits; two narrowings of a list slot never combine. A narrower copy of a container narrows only the paths the container itself reads as, if it has any: its items go in without it, so java's type arguments that need a type leave the types they hold as they are. An empty list means no node of the fold fits every arm, so the fold goes in there as a structure only, whose kind its holder's arm picks. Generation stops only where such a slot has nothing left to take: no text, scalar or unmapped kind, and no path whose arms build a structure.
+
+For a path that slots read from two or more kinds, `arms` holds the sets once more per kind, from that kind's own read entries and the containers that hold it. They agree with the kinds the generated builds take at a place (`heldOf` in `emitters/pinned/portable-build.ts`), which is what lets a read go back into a build.
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm`
 

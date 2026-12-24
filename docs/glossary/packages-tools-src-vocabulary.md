@@ -56,7 +56,8 @@ At each kind, collects each member's declarations: the kind's own (from the base
 
 These are issues:
 - two optional gated declarations, meaning two features own the member;
-- several required declarations and no optional one.
+- several required declarations and no optional one;
+- a required owner on a kind another feature adds, unless that feature extends the owner's. A language may compose the kind's feature alone, and the member would then be required with a type no value has (`Missing`), which leaves the kind impossible to write.
 
 Every other declaration must restate the owner: required, gated, with the same printed type as the owner's optional declaration, and from a feature that extends the owner's feature. This is how a feature that needs a member requires it. Each restating feature is recorded against the kind in `restated`.
 

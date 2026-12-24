@@ -1636,7 +1636,7 @@ The constrained-type-parameters feature marker: an interface extending `BoundedQ
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/constrained-type-parameters/type.ts::Type::Constrained`
 
-The `type.constrained` node: a type whose `constraint` slot holds the single type its parameter is restricted to. The slot takes any `Type.Any`.
+The `type.constrained` node: a type parameter's annotation (`T: int`), the parameter in `baseType` and the type it is restricted to in `constraint`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/declaration.ts::Declaration::Type::Enum`
 
@@ -1685,10 +1685,6 @@ Higher-rank polymorphism: an interface extending `BoundedQuantification` with `'
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/index.ts::BoundedQuantification`
 
 Bounded quantification: an interface extending `ParametricPolymorphism` with `'bounded-quantification': true`. It joins the declaration, element and type arms, and the bounds a type parameter must satisfy appear in its constraint and in where clauses.
-
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/type.ts::Type::Constrained`
-
-The `type.constrained` arm under bounded quantification. It declares no slots of its own.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::Predicate`
 
@@ -2136,6 +2132,10 @@ The type of a path's slot in a grammar: what the grammar's map states for it, or
 
 The vocabulary's side stands in the conditional's branch, so the compiler expands it only where someone reads the slot. A slot's declared type can hold more than a hundred paths, and every program that imports a language checks every slot's declaration. Passed to a helper type as an argument, that side is expanded at each declaration, and the vocabulary takes seven times the types and memory to check. `packages/tools/tests/vocabulary/type-count.test.ts` holds the count.
 
+### `packages/types/src/vocabulary/map.ts::ArmsAt`
+
+The forms the grammar's map states at a path under `$arms`, for the named arms.
+
 ### `packages/types/src/vocabulary/map.ts::Valued`
 
 For a type `D` shaped `{ $path; $value: string }`, the text input of that path. Any other `D` gives `never`.
@@ -2166,7 +2166,7 @@ The scoped-visibility feature's marker: the `scoped-visibility` flag on a type t
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier`
 
-The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `path` slot names the module the visibility is limited to.
+The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `path` slot names the module the visibility is limited to. A language without the feature has no such level.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier::Visibility`
 
@@ -2178,11 +2178,11 @@ The module-visibility feature's marker: the `module-visibility` flag on a type t
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/modifier.ts::Modifier`
 
-The namespace of the module-visibility modifier. It holds `Visibility.Public` and its `Internal`, `Parent` and `Restricted` refinements, each keyed by its `modifier.visibility.public.*` path.
+The namespace of the module-visibility modifier. It holds `Visibility.Public` and its `Internal` and `Parent` refinements, each keyed by its `modifier.visibility.public.*` path.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/modifier.ts::Modifier::Visibility`
 
-The visibility namespace of the module-visibility modifier. It holds `Public`, which nests `Internal`, `Parent` and `Restricted`. The `Private` modifier the declarations refine is not declared here; it comes from the shared visibility modifier.
+The visibility namespace of the module-visibility modifier. It holds `Public`, which nests `Internal` and `Parent`; the restricted level is scoped visibility's. The `Private` modifier the declarations refine is not declared here; it comes from the shared visibility modifier.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/statement.ts::Statement`
 
@@ -2514,7 +2514,7 @@ The declaration-patterns pattern of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/declaration-patterns/pattern.ts::Pattern::Declaration`
 
-The `Declaration` namespace of declaration patterns, beneath `pattern.declaration`. It adds `type` to `pattern.declaration.variable`: a type pattern (Java's `String s`) declares a variable of the type it tests, as javac's `JCBindingPattern` holds a variable declaration.
+The `Declaration` namespace of declaration patterns, beneath `pattern.declaration`. It adds `type` to `pattern.declaration.variable`: a type pattern (Java's `String s`) declares a variable of the type it tests, as javac's `JCBindingPattern` holds a variable declaration. It is optional, since match expressions add the path and a language may have them without declaration patterns.
 
 ### `packages/types/src/vocabulary/features/match-expressions/pattern.ts::Pattern::Or`
 
