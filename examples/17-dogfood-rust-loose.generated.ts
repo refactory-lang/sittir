@@ -18,7 +18,7 @@ export function rebuildSpliceLoose() {
 			path: "derive",
 			arguments: rs.build.delimTokenTreeParen(rs.build.identifier("Debug"), rs.kinds.Comma, rs.build.identifier("Clone"), rs.kinds.Comma, rs.build.identifier("PartialEq"), rs.kinds.Comma, rs.build.identifier("Eq")),
 		})).$trivia.leading(rs.build.lineComment.docOuter(" Error returned from [`apply_edits`] when an edit is invalid.\n")), rs.build.enumItem({
-			visibilityModifier: rs.build.visibilityModifier.pub(),
+			visibilityModifier: rs.build.visibilityModifier.public(),
 			name: "SpliceError",
 			body: [rs.build.enumVariant({
 				name: "InvalidRange",
@@ -90,7 +90,7 @@ export function rebuildSpliceLoose() {
 				body: rs.build.block({
 					statements: [rs.build.matchExpression({
 						subject: rs.kinds.Self,
-						body: [rs.build.matchArmBlockEnding({
+						body: [rs.build.matchArmBlock({
 							pattern: rs.build.structPattern({
 								type: rs.build.qualifiedIdentifier({
 									qualifier: "SpliceError",
@@ -111,7 +111,7 @@ export function rebuildSpliceLoose() {
 									})),
 								}),
 							}),
-						}), rs.build.matchArmWithComma({
+						}), rs.build.matchArmExpression({
 							pattern: rs.build.structPattern({
 								type: rs.build.qualifiedIdentifier({
 									qualifier: "SpliceError",
@@ -166,7 +166,7 @@ export function rebuildSpliceLoose() {
 			type: "SpliceError",
 			body: rs.build.extensionDeclarationBody(),
 		}), rs.build.functionItem({
-			visibilityModifier: rs.build.visibilityModifier.pub(),
+			visibilityModifier: rs.build.visibilityModifier.public(),
 			name: "apply_edits",
 			parameters: rs.build.parametersElements(rs.build.parameter({
 				name: "source",
@@ -212,7 +212,7 @@ export function rebuildSpliceLoose() {
 								}),
 							}),
 							consequence: rs.build.block({
-								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
+								statements: [rs.build.expressionStatement.terminated(rs.build.returnExpression(rs.build.callExpression({
 									function: "Err",
 									arguments: rs.build.structExpression({
 										type: rs.build.qualifiedIdentifier({
@@ -248,7 +248,7 @@ export function rebuildSpliceLoose() {
 								right: "source_len",
 							}),
 							consequence: rs.build.block({
-								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
+								statements: [rs.build.expressionStatement.terminated(rs.build.returnExpression(rs.build.callExpression({
 									function: "Err",
 									arguments: rs.build.structExpression({
 										type: rs.build.qualifiedIdentifier({
@@ -304,7 +304,7 @@ export function rebuildSpliceLoose() {
 								}),
 							}),
 							consequence: rs.build.block({
-								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
+								statements: [rs.build.expressionStatement.terminated(rs.build.returnExpression(rs.build.callExpression({
 									function: "Err",
 									arguments: rs.build.structExpression({
 										type: rs.build.qualifiedIdentifier({
@@ -329,7 +329,7 @@ export function rebuildSpliceLoose() {
 							}),
 						})],
 					}),
-				}), rs.build.expressionStatement.withSemi(rs.build.callExpression({
+				}), rs.build.expressionStatement.terminated(rs.build.callExpression({
 					function: rs.build.fieldExpression({
 						object: "edits",
 						property: "sort_by",
@@ -405,7 +405,7 @@ export function rebuildSpliceLoose() {
 								}),
 								type: rs.kinds.UsizeKeyword,
 							}),
-						}), rs.build.expressionStatement.withSemi(rs.build.callExpression({
+						}), rs.build.expressionStatement.terminated(rs.build.callExpression({
 							function: rs.build.fieldExpression({
 								object: "buf",
 								property: "replace_range",

@@ -169,9 +169,9 @@ export interface FoldFacts {
 }
 
 export interface SubBuilderRowKind {
-	'assignment.eq': TSKindId.AssignmentEq;
-	'assignment.type': TSKindId.AssignmentType;
 	'assignment.typed': TSKindId.AssignmentTyped;
+	'assignment.uninitialized': TSKindId.AssignmentUninitialized;
+	'assignment.untyped': TSKindId.AssignmentUntyped;
 	'compoundStatement.class': TSKindId.ClassDefinition;
 	'compoundStatement.decorated': TSKindId.DecoratedDefinition;
 	'compoundStatement.for': TSKindId.ForStatement;
@@ -363,5 +363,5 @@ export interface SubBuilderRowKind {
 	'typeParam.typeVarTuple': TSKindId.TypeParamTypeVarTuple;
 	withClause: TSKindId.WithClauseBare;
 	'withClause.bare': TSKindId.WithClauseBare;
-	'withClause.paren': TSKindId.WithClauseParen;
+	'withClause.parenthesized': TSKindId.WithClauseParenthesized;
 }

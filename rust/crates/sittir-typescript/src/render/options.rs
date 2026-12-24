@@ -409,48 +409,48 @@ pub const SITE_EXPORT_SPECIFIERS_ITEM_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(39
 pub const SITE_EXPORT_SPECIFIERS_ITEM_SEPARATOR_SPACE_AFTER: SiteId = SiteId(400);
 pub const SITE_EXPORT_SPECIFIERS_EXPORT_SPECIFIERS_BEFORE: SiteId = SiteId(401);
 pub const SITE_EXPORT_SPECIFIERS_EXPORT_SPECIFIERS_AFTER: SiteId = SiteId(402);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_ATTRIBUTES_DECORATOR_AFTER: SiteId = SiteId(403);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_ATTRIBUTES_END: SiteId = SiteId(404);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_ATTRIBUTES_START: SiteId = SiteId(405);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_ATTRIBUTES_SEPARATOR_SPACE: SiteId = SiteId(406);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_EXPORT_KEYWORD_BEFORE: SiteId = SiteId(407);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_EXPORT_KEYWORD_AFTER: SiteId = SiteId(408);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_EXPORT_STATEMENT_DEFAULT_DECLARATION_BEFORE: SiteId = SiteId(409);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER: SiteId = SiteId(410);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_DEFAULT_KEYWORD_AFTER: SiteId = SiteId(411);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_BEFORE: SiteId = SiteId(412);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_AFTER: SiteId = SiteId(413);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_AUTOMATIC_SEMICOLON: SiteId = SiteId(414);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_SEMI_BEFORE: SiteId = SiteId(415);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_BEFORE: SiteId = SiteId(416);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_AFTER: SiteId = SiteId(417);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_TERMINATOR: SiteId = SiteId(418);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_TYPE_ONLY_BEFORE: SiteId = SiteId(419);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_TYPE_ONLY_AFTER: SiteId = SiteId(420);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_SEMI_BEFORE: SiteId = SiteId(421);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_EXPORT_KEYWORD_AFTER: SiteId = SiteId(422);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_EXPORT_STATEMENT_DEFAULT_FROM_BEFORE: SiteId = SiteId(423);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_EXPORT_STATEMENT_DEFAULT_FROM_AFTER: SiteId = SiteId(424);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_FROM_KEYWORD_BEFORE: SiteId = SiteId(425);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_FROM_KEYWORD_AFTER: SiteId = SiteId(426);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_BEFORE: SiteId = SiteId(427);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_AFTER: SiteId = SiteId(428);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_FROM_KEYWORD_BEFORE: SiteId = SiteId(429);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_FROM_KEYWORD_AFTER: SiteId = SiteId(430);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_BEFORE: SiteId = SiteId(431);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_AFTER: SiteId = SiteId(432);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_STAR_AFTER: SiteId = SiteId(433);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_FROM_KEYWORD_BEFORE: SiteId = SiteId(434);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_FROM_KEYWORD_AFTER: SiteId = SiteId(435);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_BEFORE: SiteId = SiteId(436);
-pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_AFTER: SiteId = SiteId(437);
-pub const SITE_EXPORT_STATEMENT_EQUALS_EXPORT_TERMINATOR: SiteId = SiteId(438);
-pub const SITE_EXPORT_STATEMENT_EQUALS_EXPORT_SEMI_BEFORE: SiteId = SiteId(439);
-pub const SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EQ_BEFORE: SiteId = SiteId(440);
-pub const SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EQ_AFTER: SiteId = SiteId(441);
-pub const SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EXPORT_KEYWORD_AFTER: SiteId = SiteId(442);
-pub const SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EXPORT_STATEMENT_EQUALS_EXPORT_BEFORE: SiteId = SiteId(443);
-pub const SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EXPORT_STATEMENT_EQUALS_EXPORT_AFTER: SiteId = SiteId(444);
+pub const SITE_EXPORT_STATEMENT_ASSIGNMENT_TERMINATOR: SiteId = SiteId(403);
+pub const SITE_EXPORT_STATEMENT_ASSIGNMENT_SEMI_BEFORE: SiteId = SiteId(404);
+pub const SITE_EXPORT_STATEMENT_ASSIGNMENT_EQ_BEFORE: SiteId = SiteId(405);
+pub const SITE_EXPORT_STATEMENT_ASSIGNMENT_EQ_AFTER: SiteId = SiteId(406);
+pub const SITE_EXPORT_STATEMENT_ASSIGNMENT_EXPORT_KEYWORD_AFTER: SiteId = SiteId(407);
+pub const SITE_EXPORT_STATEMENT_ASSIGNMENT_EXPORT_STATEMENT_ASSIGNMENT_BEFORE: SiteId = SiteId(408);
+pub const SITE_EXPORT_STATEMENT_ASSIGNMENT_EXPORT_STATEMENT_ASSIGNMENT_AFTER: SiteId = SiteId(409);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_ATTRIBUTES_DECORATOR_AFTER: SiteId = SiteId(410);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_ATTRIBUTES_END: SiteId = SiteId(411);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_ATTRIBUTES_START: SiteId = SiteId(412);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_ATTRIBUTES_SEPARATOR_SPACE: SiteId = SiteId(413);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_EXPORT_KEYWORD_BEFORE: SiteId = SiteId(414);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_EXPORT_KEYWORD_AFTER: SiteId = SiteId(415);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_EXPORT_STATEMENT_DEFAULT_DECLARATION_BEFORE: SiteId = SiteId(416);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER: SiteId = SiteId(417);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_DEFAULT_KEYWORD_AFTER: SiteId = SiteId(418);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_BEFORE: SiteId = SiteId(419);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_AFTER: SiteId = SiteId(420);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_AUTOMATIC_SEMICOLON: SiteId = SiteId(421);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_SEMI_BEFORE: SiteId = SiteId(422);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_BEFORE: SiteId = SiteId(423);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_AFTER: SiteId = SiteId(424);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_TERMINATOR: SiteId = SiteId(425);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_TYPE_ONLY_BEFORE: SiteId = SiteId(426);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_TYPE_ONLY_AFTER: SiteId = SiteId(427);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_SEMI_BEFORE: SiteId = SiteId(428);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_EXPORT_KEYWORD_AFTER: SiteId = SiteId(429);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_EXPORT_STATEMENT_DEFAULT_FROM_BEFORE: SiteId = SiteId(430);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_EXPORT_STATEMENT_DEFAULT_FROM_AFTER: SiteId = SiteId(431);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_STAR_AFTER: SiteId = SiteId(432);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_FROM_KEYWORD_BEFORE: SiteId = SiteId(433);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_FROM_KEYWORD_AFTER: SiteId = SiteId(434);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_EXPORT_STATEMENT_DEFAULT_FROM_ALL_BEFORE: SiteId = SiteId(435);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_EXPORT_STATEMENT_DEFAULT_FROM_ALL_AFTER: SiteId = SiteId(436);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_FROM_KEYWORD_BEFORE: SiteId = SiteId(437);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_FROM_KEYWORD_AFTER: SiteId = SiteId(438);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_BEFORE: SiteId = SiteId(439);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_AFTER: SiteId = SiteId(440);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_FROM_KEYWORD_BEFORE: SiteId = SiteId(441);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_FROM_KEYWORD_AFTER: SiteId = SiteId(442);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_BEFORE: SiteId = SiteId(443);
+pub const SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_AFTER: SiteId = SiteId(444);
 pub const SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_TERMINATOR: SiteId = SiteId(445);
 pub const SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_SEMI_BEFORE: SiteId = SiteId(446);
 pub const SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_AS_KEYWORD_BEFORE: SiteId = SiteId(447);
@@ -486,21 +486,21 @@ pub const SITE_EXTENDS_TYPE_CLAUSE_EXTENDS_TYPE_CLAUSE_AFTER: SiteId = SiteId(47
 pub const SITE_FINALLY_CLAUSE_FINALLY_KEYWORD_AFTER: SiteId = SiteId(477);
 pub const SITE_FINALLY_CLAUSE_FINALLY_CLAUSE_BEFORE: SiteId = SiteId(478);
 pub const SITE_FINALLY_CLAUSE_FINALLY_CLAUSE_AFTER: SiteId = SiteId(479);
-pub const SITE_FOR_DECLARATION_LET_CONST_KIND_KIND_AFTER: SiteId = SiteId(480);
-pub const SITE_FOR_DECLARATION_LET_CONST_KIND_TERMINATOR: SiteId = SiteId(481);
-pub const SITE_FOR_DECLARATION_LET_CONST_KIND_CONST_KEYWORD_BEFORE: SiteId = SiteId(482);
-pub const SITE_FOR_DECLARATION_LET_CONST_KIND_LET_KEYWORD_BEFORE: SiteId = SiteId(483);
-pub const SITE_FOR_DECLARATION_LET_CONST_KIND_FOR_DECLARATION_LET_CONST_KIND_BEFORE: SiteId = SiteId(484);
-pub const SITE_FOR_DECLARATION_LET_CONST_KIND_FOR_DECLARATION_LET_CONST_KIND_AFTER: SiteId = SiteId(485);
-pub const SITE_FOR_DECLARATION_USING_KIND_ASYNC_AFTER: SiteId = SiteId(486);
-pub const SITE_FOR_DECLARATION_USING_KIND_DISPOSABLE_BEFORE: SiteId = SiteId(487);
-pub const SITE_FOR_DECLARATION_USING_KIND_DISPOSABLE_AFTER: SiteId = SiteId(488);
-pub const SITE_FOR_DECLARATION_USING_KIND_TERMINATOR: SiteId = SiteId(489);
-pub const SITE_FOR_DECLARATION_USING_KIND_FOR_DECLARATION_USING_KIND_BEFORE: SiteId = SiteId(490);
-pub const SITE_FOR_DECLARATION_USING_KIND_FOR_DECLARATION_USING_KIND_AFTER: SiteId = SiteId(491);
-pub const SITE_FOR_DECLARATION_VAR_KIND_KIND_AFTER: SiteId = SiteId(492);
-pub const SITE_FOR_DECLARATION_VAR_KIND_FOR_DECLARATION_VAR_KIND_BEFORE: SiteId = SiteId(493);
-pub const SITE_FOR_DECLARATION_VAR_KIND_FOR_DECLARATION_VAR_KIND_AFTER: SiteId = SiteId(494);
+pub const SITE_FOR_DECLARATION_BLOCK_SCOPED_KIND_AFTER: SiteId = SiteId(480);
+pub const SITE_FOR_DECLARATION_BLOCK_SCOPED_TERMINATOR: SiteId = SiteId(481);
+pub const SITE_FOR_DECLARATION_BLOCK_SCOPED_CONST_KEYWORD_BEFORE: SiteId = SiteId(482);
+pub const SITE_FOR_DECLARATION_BLOCK_SCOPED_LET_KEYWORD_BEFORE: SiteId = SiteId(483);
+pub const SITE_FOR_DECLARATION_BLOCK_SCOPED_FOR_DECLARATION_BLOCK_SCOPED_BEFORE: SiteId = SiteId(484);
+pub const SITE_FOR_DECLARATION_BLOCK_SCOPED_FOR_DECLARATION_BLOCK_SCOPED_AFTER: SiteId = SiteId(485);
+pub const SITE_FOR_DECLARATION_DISPOSABLE_ASYNC_AFTER: SiteId = SiteId(486);
+pub const SITE_FOR_DECLARATION_DISPOSABLE_DISPOSABLE_BEFORE: SiteId = SiteId(487);
+pub const SITE_FOR_DECLARATION_DISPOSABLE_DISPOSABLE_AFTER: SiteId = SiteId(488);
+pub const SITE_FOR_DECLARATION_DISPOSABLE_TERMINATOR: SiteId = SiteId(489);
+pub const SITE_FOR_DECLARATION_DISPOSABLE_FOR_DECLARATION_DISPOSABLE_BEFORE: SiteId = SiteId(490);
+pub const SITE_FOR_DECLARATION_DISPOSABLE_FOR_DECLARATION_DISPOSABLE_AFTER: SiteId = SiteId(491);
+pub const SITE_FOR_DECLARATION_FUNCTION_SCOPED_KIND_AFTER: SiteId = SiteId(492);
+pub const SITE_FOR_DECLARATION_FUNCTION_SCOPED_FOR_DECLARATION_FUNCTION_SCOPED_BEFORE: SiteId = SiteId(493);
+pub const SITE_FOR_DECLARATION_FUNCTION_SCOPED_FOR_DECLARATION_FUNCTION_SCOPED_AFTER: SiteId = SiteId(494);
 pub const SITE_FOR_IN_STATEMENT_ASYNC_BEFORE: SiteId = SiteId(495);
 pub const SITE_FOR_IN_STATEMENT_ASYNC_AFTER: SiteId = SiteId(496);
 pub const SITE_FOR_IN_STATEMENT_OPERATOR_BEFORE: SiteId = SiteId(497);
@@ -512,37 +512,37 @@ pub const SITE_FOR_IN_STATEMENT_RPAREN_AFTER: SiteId = SiteId(502);
 pub const SITE_FOR_IN_STATEMENT_FOR_KEYWORD_AFTER: SiteId = SiteId(503);
 pub const SITE_FOR_IN_STATEMENT_FOR_IN_STATEMENT_BEFORE: SiteId = SiteId(504);
 pub const SITE_FOR_IN_STATEMENT_FOR_IN_STATEMENT_AFTER: SiteId = SiteId(505);
-pub const SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER: SiteId = SiteId(506);
-pub const SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER: SiteId = SiteId(507);
-pub const SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_END: SiteId = SiteId(508);
-pub const SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_START: SiteId = SiteId(509);
-pub const SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(510);
-pub const SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER: SiteId = SiteId(511);
-pub const SITE_FOR_INITIALIZER_LET_CONST_KIND_KIND_AFTER: SiteId = SiteId(512);
-pub const SITE_FOR_INITIALIZER_LET_CONST_KIND_CONST_KEYWORD_BEFORE: SiteId = SiteId(513);
-pub const SITE_FOR_INITIALIZER_LET_CONST_KIND_LET_KEYWORD_BEFORE: SiteId = SiteId(514);
-pub const SITE_FOR_INITIALIZER_LET_CONST_KIND_FOR_INITIALIZER_LET_CONST_KIND_BEFORE: SiteId = SiteId(515);
-pub const SITE_FOR_INITIALIZER_LET_CONST_KIND_FOR_INITIALIZER_LET_CONST_KIND_AFTER: SiteId = SiteId(516);
-pub const SITE_FOR_INITIALIZER_USING_KIND_ASYNC_AFTER: SiteId = SiteId(517);
-pub const SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER: SiteId = SiteId(518);
-pub const SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER: SiteId = SiteId(519);
-pub const SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_END: SiteId = SiteId(520);
-pub const SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_START: SiteId = SiteId(521);
-pub const SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(522);
-pub const SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER: SiteId = SiteId(523);
-pub const SITE_FOR_INITIALIZER_USING_KIND_DISPOSABLE_BEFORE: SiteId = SiteId(524);
-pub const SITE_FOR_INITIALIZER_USING_KIND_DISPOSABLE_AFTER: SiteId = SiteId(525);
-pub const SITE_FOR_INITIALIZER_USING_KIND_FOR_INITIALIZER_USING_KIND_BEFORE: SiteId = SiteId(526);
-pub const SITE_FOR_INITIALIZER_USING_KIND_FOR_INITIALIZER_USING_KIND_AFTER: SiteId = SiteId(527);
-pub const SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER: SiteId = SiteId(528);
-pub const SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER: SiteId = SiteId(529);
-pub const SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_END: SiteId = SiteId(530);
-pub const SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_START: SiteId = SiteId(531);
-pub const SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(532);
-pub const SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER: SiteId = SiteId(533);
-pub const SITE_FOR_INITIALIZER_VAR_KIND_VAR_KEYWORD_AFTER: SiteId = SiteId(534);
-pub const SITE_FOR_INITIALIZER_VAR_KIND_FOR_INITIALIZER_VAR_KIND_BEFORE: SiteId = SiteId(535);
-pub const SITE_FOR_INITIALIZER_VAR_KIND_FOR_INITIALIZER_VAR_KIND_AFTER: SiteId = SiteId(536);
+pub const SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER: SiteId = SiteId(506);
+pub const SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER: SiteId = SiteId(507);
+pub const SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_END: SiteId = SiteId(508);
+pub const SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_START: SiteId = SiteId(509);
+pub const SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(510);
+pub const SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_SEPARATOR_SPACE_AFTER: SiteId = SiteId(511);
+pub const SITE_FOR_INITIALIZER_BLOCK_SCOPED_KIND_AFTER: SiteId = SiteId(512);
+pub const SITE_FOR_INITIALIZER_BLOCK_SCOPED_CONST_KEYWORD_BEFORE: SiteId = SiteId(513);
+pub const SITE_FOR_INITIALIZER_BLOCK_SCOPED_LET_KEYWORD_BEFORE: SiteId = SiteId(514);
+pub const SITE_FOR_INITIALIZER_BLOCK_SCOPED_FOR_INITIALIZER_BLOCK_SCOPED_BEFORE: SiteId = SiteId(515);
+pub const SITE_FOR_INITIALIZER_BLOCK_SCOPED_FOR_INITIALIZER_BLOCK_SCOPED_AFTER: SiteId = SiteId(516);
+pub const SITE_FOR_INITIALIZER_DISPOSABLE_ASYNC_AFTER: SiteId = SiteId(517);
+pub const SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER: SiteId = SiteId(518);
+pub const SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER: SiteId = SiteId(519);
+pub const SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_END: SiteId = SiteId(520);
+pub const SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_START: SiteId = SiteId(521);
+pub const SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(522);
+pub const SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_SEPARATOR_SPACE_AFTER: SiteId = SiteId(523);
+pub const SITE_FOR_INITIALIZER_DISPOSABLE_DISPOSABLE_BEFORE: SiteId = SiteId(524);
+pub const SITE_FOR_INITIALIZER_DISPOSABLE_DISPOSABLE_AFTER: SiteId = SiteId(525);
+pub const SITE_FOR_INITIALIZER_DISPOSABLE_FOR_INITIALIZER_DISPOSABLE_BEFORE: SiteId = SiteId(526);
+pub const SITE_FOR_INITIALIZER_DISPOSABLE_FOR_INITIALIZER_DISPOSABLE_AFTER: SiteId = SiteId(527);
+pub const SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER: SiteId = SiteId(528);
+pub const SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER: SiteId = SiteId(529);
+pub const SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_END: SiteId = SiteId(530);
+pub const SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_START: SiteId = SiteId(531);
+pub const SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(532);
+pub const SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_SEPARATOR_SPACE_AFTER: SiteId = SiteId(533);
+pub const SITE_FOR_INITIALIZER_FUNCTION_SCOPED_VAR_KEYWORD_AFTER: SiteId = SiteId(534);
+pub const SITE_FOR_INITIALIZER_FUNCTION_SCOPED_FOR_INITIALIZER_FUNCTION_SCOPED_BEFORE: SiteId = SiteId(535);
+pub const SITE_FOR_INITIALIZER_FUNCTION_SCOPED_FOR_INITIALIZER_FUNCTION_SCOPED_AFTER: SiteId = SiteId(536);
 pub const SITE_FOR_STATEMENT_LPAREN_BEFORE: SiteId = SiteId(537);
 pub const SITE_FOR_STATEMENT_LPAREN_AFTER: SiteId = SiteId(538);
 pub const SITE_FOR_STATEMENT_RPAREN_BEFORE: SiteId = SiteId(539);
@@ -691,18 +691,18 @@ pub const SITE_IMPORT_CLAUSE_DEFAULT_IMPORT_IMPORT_CLAUSE_DEFAULT_IMPORT_AFTER: 
 pub const SITE_IMPORT_CLAUSE_GROUP_COMMA_AFTER: SiteId = SiteId(682);
 pub const SITE_IMPORT_CLAUSE_GROUP_IMPORT_CLAUSE_GROUP_BEFORE: SiteId = SiteId(683);
 pub const SITE_IMPORT_CLAUSE_GROUP_IMPORT_CLAUSE_GROUP_AFTER: SiteId = SiteId(684);
-pub const SITE_IMPORT_SPECIFIER_AS_TYPE_ONLY_AFTER: SiteId = SiteId(685);
-pub const SITE_IMPORT_SPECIFIER_AS_AS_KEYWORD_BEFORE: SiteId = SiteId(686);
-pub const SITE_IMPORT_SPECIFIER_AS_AS_KEYWORD_AFTER: SiteId = SiteId(687);
-pub const SITE_IMPORT_SPECIFIER_AS_DEFAULT_KEYWORD_BEFORE: SiteId = SiteId(688);
-pub const SITE_IMPORT_SPECIFIER_AS_DEFAULT_KEYWORD_AFTER: SiteId = SiteId(689);
-pub const SITE_IMPORT_SPECIFIER_AS_IMPORT_SPECIFIER_AS_BEFORE: SiteId = SiteId(690);
-pub const SITE_IMPORT_SPECIFIER_AS_IMPORT_SPECIFIER_AS_AFTER: SiteId = SiteId(691);
-pub const SITE_IMPORT_SPECIFIER_NAME_TYPE_ONLY_AFTER: SiteId = SiteId(692);
-pub const SITE_IMPORT_SPECIFIER_NAME_IMPORT_SPECIFIER_NAME_BEFORE: SiteId = SiteId(693);
-pub const SITE_IMPORT_SPECIFIER_NAME_IMPORT_SPECIFIER_NAME_AFTER: SiteId = SiteId(694);
-pub const SITE_IMPORT_SPECIFIERS_ITEM_IMPORT_SPECIFIER_AS_AFTER: SiteId = SiteId(695);
-pub const SITE_IMPORT_SPECIFIERS_ITEM_IMPORT_SPECIFIER_NAME_AFTER: SiteId = SiteId(696);
+pub const SITE_IMPORT_SPECIFIER_NAME_TYPE_ONLY_AFTER: SiteId = SiteId(685);
+pub const SITE_IMPORT_SPECIFIER_NAME_IMPORT_SPECIFIER_NAME_BEFORE: SiteId = SiteId(686);
+pub const SITE_IMPORT_SPECIFIER_NAME_IMPORT_SPECIFIER_NAME_AFTER: SiteId = SiteId(687);
+pub const SITE_IMPORT_SPECIFIER_RENAMED_TYPE_ONLY_AFTER: SiteId = SiteId(688);
+pub const SITE_IMPORT_SPECIFIER_RENAMED_AS_KEYWORD_BEFORE: SiteId = SiteId(689);
+pub const SITE_IMPORT_SPECIFIER_RENAMED_AS_KEYWORD_AFTER: SiteId = SiteId(690);
+pub const SITE_IMPORT_SPECIFIER_RENAMED_DEFAULT_KEYWORD_BEFORE: SiteId = SiteId(691);
+pub const SITE_IMPORT_SPECIFIER_RENAMED_DEFAULT_KEYWORD_AFTER: SiteId = SiteId(692);
+pub const SITE_IMPORT_SPECIFIER_RENAMED_IMPORT_SPECIFIER_RENAMED_BEFORE: SiteId = SiteId(693);
+pub const SITE_IMPORT_SPECIFIER_RENAMED_IMPORT_SPECIFIER_RENAMED_AFTER: SiteId = SiteId(694);
+pub const SITE_IMPORT_SPECIFIERS_ITEM_IMPORT_SPECIFIER_NAME_AFTER: SiteId = SiteId(695);
+pub const SITE_IMPORT_SPECIFIERS_ITEM_IMPORT_SPECIFIER_RENAMED_AFTER: SiteId = SiteId(696);
 pub const SITE_IMPORT_SPECIFIERS_ITEM_END: SiteId = SiteId(697);
 pub const SITE_IMPORT_SPECIFIERS_ITEM_START: SiteId = SiteId(698);
 pub const SITE_IMPORT_SPECIFIERS_ITEM_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(699);
@@ -965,9 +965,9 @@ pub const SITE_OBJECT_TYPE_OBJECT_TYPE_BEFORE: SiteId = SiteId(955);
 pub const SITE_OBJECT_TYPE_OBJECT_TYPE_AFTER: SiteId = SiteId(956);
 pub const SITE_OBJECT_TYPE_CONTENT_ITEM_CALL_SIGNATURE_AFTER: SiteId = SiteId(957);
 pub const SITE_OBJECT_TYPE_CONTENT_ITEM_CONSTRUCT_SIGNATURE_AFTER: SiteId = SiteId(958);
-pub const SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER: SiteId = SiteId(959);
-pub const SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_DEFAULT_FROM_AFTER: SiteId = SiteId(960);
-pub const SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_EQUALS_EXPORT_AFTER: SiteId = SiteId(961);
+pub const SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_ASSIGNMENT_AFTER: SiteId = SiteId(959);
+pub const SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER: SiteId = SiteId(960);
+pub const SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_DEFAULT_FROM_AFTER: SiteId = SiteId(961);
 pub const SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_NAMESPACE_EXPORT_AFTER: SiteId = SiteId(962);
 pub const SITE_OBJECT_TYPE_CONTENT_ITEM_INDEX_SIGNATURE_AFTER: SiteId = SiteId(963);
 pub const SITE_OBJECT_TYPE_CONTENT_ITEM_METHOD_SIGNATURE_GETTER_AFTER: SiteId = SiteId(964);
@@ -1079,9 +1079,9 @@ pub const SITE_PROGRAM_STATEMENTS_DEBUGGER_STATEMENT_AFTER: SiteId = SiteId(1069
 pub const SITE_PROGRAM_STATEMENTS_DO_STATEMENT_AFTER: SiteId = SiteId(1070);
 pub const SITE_PROGRAM_STATEMENTS_EMPTY_STATEMENT_AFTER: SiteId = SiteId(1071);
 pub const SITE_PROGRAM_STATEMENTS_ENUM_DECLARATION_AFTER: SiteId = SiteId(1072);
-pub const SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER: SiteId = SiteId(1073);
-pub const SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_DEFAULT_FROM_AFTER: SiteId = SiteId(1074);
-pub const SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_EQUALS_EXPORT_AFTER: SiteId = SiteId(1075);
+pub const SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_ASSIGNMENT_AFTER: SiteId = SiteId(1073);
+pub const SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER: SiteId = SiteId(1074);
+pub const SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_DEFAULT_FROM_AFTER: SiteId = SiteId(1075);
 pub const SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_NAMESPACE_EXPORT_AFTER: SiteId = SiteId(1076);
 pub const SITE_PROGRAM_STATEMENTS_EXPRESSION_STATEMENT_AFTER: SiteId = SiteId(1077);
 pub const SITE_PROGRAM_STATEMENTS_FOR_IN_STATEMENT_AFTER: SiteId = SiteId(1078);
@@ -1305,9 +1305,9 @@ pub const SITE_STATEMENT_BLOCK_STATEMENTS_DEBUGGER_STATEMENT_AFTER: SiteId = Sit
 pub const SITE_STATEMENT_BLOCK_STATEMENTS_DO_STATEMENT_AFTER: SiteId = SiteId(1296);
 pub const SITE_STATEMENT_BLOCK_STATEMENTS_EMPTY_STATEMENT_AFTER: SiteId = SiteId(1297);
 pub const SITE_STATEMENT_BLOCK_STATEMENTS_ENUM_DECLARATION_AFTER: SiteId = SiteId(1298);
-pub const SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER: SiteId = SiteId(1299);
-pub const SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_DEFAULT_FROM_AFTER: SiteId = SiteId(1300);
-pub const SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_EQUALS_EXPORT_AFTER: SiteId = SiteId(1301);
+pub const SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_ASSIGNMENT_AFTER: SiteId = SiteId(1299);
+pub const SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER: SiteId = SiteId(1300);
+pub const SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_DEFAULT_FROM_AFTER: SiteId = SiteId(1301);
 pub const SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_NAMESPACE_EXPORT_AFTER: SiteId = SiteId(1302);
 pub const SITE_STATEMENT_BLOCK_STATEMENTS_EXPRESSION_STATEMENT_AFTER: SiteId = SiteId(1303);
 pub const SITE_STATEMENT_BLOCK_STATEMENTS_FOR_IN_STATEMENT_AFTER: SiteId = SiteId(1304);
@@ -2080,6 +2080,13 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("export_specifiers", "item_separator_space_after", "comma_separator_space_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
     ("export_specifiers", "export_specifiers_before", "export_specifiers_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_specifiers", "export_specifiers_after", "export_specifiers_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_assignment", "terminator", "terminator", &[KindId(171), KindId(47)]),
+    ("export_statement_assignment", "semi_before", "semi_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_assignment", "eq_before", "eq_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_assignment", "eq_after", "eq_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_assignment", "export_keyword_after", "export_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_assignment", "export_statement_assignment_before", "export_statement_assignment_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_assignment", "export_statement_assignment_after", "export_statement_assignment_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_statement_default_declaration", "attributes_decorator_after", "decorator_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_statement_default_declaration", "export_statement_default_declaration_end", "export_statement_default_declaration_end", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_statement_default_declaration", "export_statement_default_declaration_start", "export_statement_default_declaration_start", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
@@ -2088,13 +2095,13 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("export_statement_default_declaration", "export_keyword_after", "export_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_statement_default_declaration", "export_statement_default_declaration_before", "export_statement_default_declaration_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_statement_default_declaration", "export_statement_default_declaration_after", "export_statement_default_declaration_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_declaration_default_kw", "default_keyword_after", "default_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_declaration_default_kw", "export_statement_default_declaration_default_kw_before", "export_statement_default_declaration_default_kw_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_declaration_default_kw", "export_statement_default_declaration_default_kw_after", "export_statement_default_declaration_default_kw_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_declaration_default_kw_value", "automatic_semicolon", "automatic_semicolon", &[KindId(171), KindId(47)]),
-    ("export_statement_default_declaration_default_kw_value", "semi_before", "semi_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_declaration_default_kw_value", "export_statement_default_declaration_default_kw_value_before", "export_statement_default_declaration_default_kw_value_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_declaration_default_kw_value", "export_statement_default_declaration_default_kw_value_after", "export_statement_default_declaration_default_kw_value_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_declaration_default", "default_keyword_after", "default_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_declaration_default", "export_statement_default_declaration_default_before", "export_statement_default_declaration_default_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_declaration_default", "export_statement_default_declaration_default_after", "export_statement_default_declaration_default_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_declaration_default_value", "automatic_semicolon", "automatic_semicolon", &[KindId(171), KindId(47)]),
+    ("export_statement_default_declaration_default_value", "semi_before", "semi_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_declaration_default_value", "export_statement_default_declaration_default_value_before", "export_statement_default_declaration_default_value_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_declaration_default_value", "export_statement_default_declaration_default_value_after", "export_statement_default_declaration_default_value_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_statement_default_from", "terminator", "terminator", &[KindId(171), KindId(47)]),
     ("export_statement_default_from", "type_only_before", "type_only_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_statement_default_from", "type_only_after", "type_only_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
@@ -2102,26 +2109,19 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("export_statement_default_from", "export_keyword_after", "export_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_statement_default_from", "export_statement_default_from_before", "export_statement_default_from_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_statement_default_from", "export_statement_default_from_after", "export_statement_default_from_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_clause_from", "from_keyword_before", "from_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_clause_from", "from_keyword_after", "from_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_clause_from", "export_statement_default_from_clause_from_before", "export_statement_default_from_clause_from_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_clause_from", "export_statement_default_from_clause_from_after", "export_statement_default_from_clause_from_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_ns_from", "from_keyword_before", "from_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_ns_from", "from_keyword_after", "from_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_ns_from", "export_statement_default_from_ns_from_before", "export_statement_default_from_ns_from_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_ns_from", "export_statement_default_from_ns_from_after", "export_statement_default_from_ns_from_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_star_from", "star_after", "star_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_star_from", "from_keyword_before", "from_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_star_from", "from_keyword_after", "from_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_star_from", "export_statement_default_from_star_from_before", "export_statement_default_from_star_from_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_default_from_star_from", "export_statement_default_from_star_from_after", "export_statement_default_from_star_from_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_equals_export", "terminator", "terminator", &[KindId(171), KindId(47)]),
-    ("export_statement_equals_export", "semi_before", "semi_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_equals_export", "eq_before", "eq_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_equals_export", "eq_after", "eq_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_equals_export", "export_keyword_after", "export_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_equals_export", "export_statement_equals_export_before", "export_statement_equals_export_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("export_statement_equals_export", "export_statement_equals_export_after", "export_statement_equals_export_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_all", "star_after", "star_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_all", "from_keyword_before", "from_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_all", "from_keyword_after", "from_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_all", "export_statement_default_from_all_before", "export_statement_default_from_all_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_all", "export_statement_default_from_all_after", "export_statement_default_from_all_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_named", "from_keyword_before", "from_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_named", "from_keyword_after", "from_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_named", "export_statement_default_from_named_before", "export_statement_default_from_named_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_named", "export_statement_default_from_named_after", "export_statement_default_from_named_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_namespace", "from_keyword_before", "from_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_namespace", "from_keyword_after", "from_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_namespace", "export_statement_default_from_namespace_before", "export_statement_default_from_namespace_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("export_statement_default_from_namespace", "export_statement_default_from_namespace_after", "export_statement_default_from_namespace_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_statement_namespace_export", "terminator", "terminator", &[KindId(171), KindId(47)]),
     ("export_statement_namespace_export", "semi_before", "semi_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("export_statement_namespace_export", "as_keyword_before", "as_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
@@ -2157,21 +2157,21 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("finally_clause", "finally_keyword_after", "finally_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("finally_clause", "finally_clause_before", "finally_clause_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("finally_clause", "finally_clause_after", "finally_clause_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_let_const_kind", "kind_after", "kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_let_const_kind", "terminator", "terminator", &[KindId(171), KindId(0)]),
-    ("for_declaration_let_const_kind", "const_keyword_before", "const_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_let_const_kind", "let_keyword_before", "let_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_let_const_kind", "for_declaration_let_const_kind_before", "for_declaration_let_const_kind_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_let_const_kind", "for_declaration_let_const_kind_after", "for_declaration_let_const_kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_using_kind", "async_after", "async_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_using_kind", "disposable_before", "disposable_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_using_kind", "disposable_after", "disposable_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_using_kind", "terminator", "terminator", &[KindId(171), KindId(0)]),
-    ("for_declaration_using_kind", "for_declaration_using_kind_before", "for_declaration_using_kind_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_using_kind", "for_declaration_using_kind_after", "for_declaration_using_kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_var_kind", "kind_after", "kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_var_kind", "for_declaration_var_kind_before", "for_declaration_var_kind_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_declaration_var_kind", "for_declaration_var_kind_after", "for_declaration_var_kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_block_scoped", "kind_after", "kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_block_scoped", "terminator", "terminator", &[KindId(171), KindId(0)]),
+    ("for_declaration_block_scoped", "const_keyword_before", "const_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_block_scoped", "let_keyword_before", "let_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_block_scoped", "for_declaration_block_scoped_before", "for_declaration_block_scoped_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_block_scoped", "for_declaration_block_scoped_after", "for_declaration_block_scoped_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_disposable", "async_after", "async_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_disposable", "disposable_before", "disposable_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_disposable", "disposable_after", "disposable_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_disposable", "terminator", "terminator", &[KindId(171), KindId(0)]),
+    ("for_declaration_disposable", "for_declaration_disposable_before", "for_declaration_disposable_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_disposable", "for_declaration_disposable_after", "for_declaration_disposable_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_function_scoped", "kind_after", "kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_function_scoped", "for_declaration_function_scoped_before", "for_declaration_function_scoped_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_declaration_function_scoped", "for_declaration_function_scoped_after", "for_declaration_function_scoped_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("for_in_statement", "async_before", "async_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("for_in_statement", "async_after", "async_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("for_in_statement", "operator_before", "operator_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
@@ -2183,37 +2183,37 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("for_in_statement", "for_keyword_after", "for_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("for_in_statement", "for_in_statement_before", "for_in_statement_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("for_in_statement", "for_in_statement_after", "for_in_statement_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_let_const_kind", "declarators_variable_declarator_definite_after", "variable_declarator_definite_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_let_const_kind", "declarators_variable_declarator_plain_after", "variable_declarator_plain_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_let_const_kind", "for_initializer_let_const_kind_end", "for_initializer_let_const_kind_end", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_let_const_kind", "for_initializer_let_const_kind_start", "for_initializer_let_const_kind_start", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_let_const_kind", "declarators_separator_space_before", "comma_separator_space_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
-    ("for_initializer_let_const_kind", "declarators_separator_space_after", "comma_separator_space_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
-    ("for_initializer_let_const_kind", "kind_after", "kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_let_const_kind", "const_keyword_before", "const_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_let_const_kind", "let_keyword_before", "let_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_let_const_kind", "for_initializer_let_const_kind_before", "for_initializer_let_const_kind_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_let_const_kind", "for_initializer_let_const_kind_after", "for_initializer_let_const_kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_using_kind", "async_after", "async_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_using_kind", "declarators_variable_declarator_definite_after", "variable_declarator_definite_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_using_kind", "declarators_variable_declarator_plain_after", "variable_declarator_plain_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_using_kind", "for_initializer_using_kind_end", "for_initializer_using_kind_end", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_using_kind", "for_initializer_using_kind_start", "for_initializer_using_kind_start", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_using_kind", "declarators_separator_space_before", "comma_separator_space_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
-    ("for_initializer_using_kind", "declarators_separator_space_after", "comma_separator_space_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
-    ("for_initializer_using_kind", "disposable_before", "disposable_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_using_kind", "disposable_after", "disposable_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_using_kind", "for_initializer_using_kind_before", "for_initializer_using_kind_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_using_kind", "for_initializer_using_kind_after", "for_initializer_using_kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_var_kind", "declarators_variable_declarator_definite_after", "variable_declarator_definite_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_var_kind", "declarators_variable_declarator_plain_after", "variable_declarator_plain_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_var_kind", "for_initializer_var_kind_end", "for_initializer_var_kind_end", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_var_kind", "for_initializer_var_kind_start", "for_initializer_var_kind_start", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_var_kind", "declarators_separator_space_before", "comma_separator_space_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
-    ("for_initializer_var_kind", "declarators_separator_space_after", "comma_separator_space_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
-    ("for_initializer_var_kind", "var_keyword_after", "var_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_var_kind", "for_initializer_var_kind_before", "for_initializer_var_kind_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("for_initializer_var_kind", "for_initializer_var_kind_after", "for_initializer_var_kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_block_scoped", "declarators_variable_declarator_definite_after", "variable_declarator_definite_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_block_scoped", "declarators_variable_declarator_plain_after", "variable_declarator_plain_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_block_scoped", "for_initializer_block_scoped_end", "for_initializer_block_scoped_end", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_block_scoped", "for_initializer_block_scoped_start", "for_initializer_block_scoped_start", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_block_scoped", "declarators_separator_space_before", "comma_separator_space_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
+    ("for_initializer_block_scoped", "declarators_separator_space_after", "comma_separator_space_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
+    ("for_initializer_block_scoped", "kind_after", "kind_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_block_scoped", "const_keyword_before", "const_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_block_scoped", "let_keyword_before", "let_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_block_scoped", "for_initializer_block_scoped_before", "for_initializer_block_scoped_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_block_scoped", "for_initializer_block_scoped_after", "for_initializer_block_scoped_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_disposable", "async_after", "async_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_disposable", "declarators_variable_declarator_definite_after", "variable_declarator_definite_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_disposable", "declarators_variable_declarator_plain_after", "variable_declarator_plain_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_disposable", "for_initializer_disposable_end", "for_initializer_disposable_end", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_disposable", "for_initializer_disposable_start", "for_initializer_disposable_start", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_disposable", "declarators_separator_space_before", "comma_separator_space_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
+    ("for_initializer_disposable", "declarators_separator_space_after", "comma_separator_space_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
+    ("for_initializer_disposable", "disposable_before", "disposable_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_disposable", "disposable_after", "disposable_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_disposable", "for_initializer_disposable_before", "for_initializer_disposable_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_disposable", "for_initializer_disposable_after", "for_initializer_disposable_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_function_scoped", "declarators_variable_declarator_definite_after", "variable_declarator_definite_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_function_scoped", "declarators_variable_declarator_plain_after", "variable_declarator_plain_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_function_scoped", "for_initializer_function_scoped_end", "for_initializer_function_scoped_end", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_function_scoped", "for_initializer_function_scoped_start", "for_initializer_function_scoped_start", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_function_scoped", "declarators_separator_space_before", "comma_separator_space_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
+    ("for_initializer_function_scoped", "declarators_separator_space_after", "comma_separator_space_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
+    ("for_initializer_function_scoped", "var_keyword_after", "var_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_function_scoped", "for_initializer_function_scoped_before", "for_initializer_function_scoped_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("for_initializer_function_scoped", "for_initializer_function_scoped_after", "for_initializer_function_scoped_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("for_statement", "lparen_before", "lparen_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("for_statement", "lparen_after", "lparen_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("for_statement", "rparen_before", "rparen_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
@@ -2362,18 +2362,18 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("import_clause_group", "comma_after", "comma_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("import_clause_group", "import_clause_group_before", "import_clause_group_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("import_clause_group", "import_clause_group_after", "import_clause_group_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("import_specifier_as", "type_only_after", "type_only_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("import_specifier_as", "as_keyword_before", "as_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("import_specifier_as", "as_keyword_after", "as_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("import_specifier_as", "default_keyword_before", "default_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("import_specifier_as", "default_keyword_after", "default_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("import_specifier_as", "import_specifier_as_before", "import_specifier_as_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("import_specifier_as", "import_specifier_as_after", "import_specifier_as_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("import_specifier_name", "type_only_after", "type_only_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("import_specifier_name", "import_specifier_name_before", "import_specifier_name_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("import_specifier_name", "import_specifier_name_after", "import_specifier_name_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("import_specifiers", "item_import_specifier_as_after", "import_specifier_as_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("import_specifier_renamed", "type_only_after", "type_only_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("import_specifier_renamed", "as_keyword_before", "as_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("import_specifier_renamed", "as_keyword_after", "as_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("import_specifier_renamed", "default_keyword_before", "default_keyword_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("import_specifier_renamed", "default_keyword_after", "default_keyword_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("import_specifier_renamed", "import_specifier_renamed_before", "import_specifier_renamed_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("import_specifier_renamed", "import_specifier_renamed_after", "import_specifier_renamed_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("import_specifiers", "item_import_specifier_name_after", "import_specifier_name_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("import_specifiers", "item_import_specifier_renamed_after", "import_specifier_renamed_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("import_specifiers", "import_specifiers_end", "import_specifiers_end", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("import_specifiers", "import_specifiers_start", "import_specifiers_start", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("import_specifiers", "item_separator_space_before", "comma_separator_space_before", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183)]),
@@ -2636,9 +2636,9 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("object_type", "object_type_after", "object_type_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("object_type_content", "item_call_signature_after", "call_signature_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("object_type_content", "item_construct_signature_after", "construct_signature_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("object_type_content", "item_export_statement_assignment_after", "export_statement_assignment_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("object_type_content", "item_export_statement_default_declaration_after", "export_statement_default_declaration_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("object_type_content", "item_export_statement_default_from_after", "export_statement_default_from_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("object_type_content", "item_export_statement_equals_export_after", "export_statement_equals_export_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("object_type_content", "item_export_statement_namespace_export_after", "export_statement_namespace_export_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("object_type_content", "item_index_signature_after", "index_signature_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("object_type_content", "item_method_signature_getter_after", "method_signature_getter_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
@@ -2750,9 +2750,9 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("program", "statements_do_statement_after", "do_statement_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("program", "statements_empty_statement_after", "empty_statement_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("program", "statements_enum_declaration_after", "enum_declaration_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("program", "statements_export_statement_assignment_after", "export_statement_assignment_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("program", "statements_export_statement_default_declaration_after", "export_statement_default_declaration_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("program", "statements_export_statement_default_from_after", "export_statement_default_from_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("program", "statements_export_statement_equals_export_after", "export_statement_equals_export_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("program", "statements_export_statement_namespace_export_after", "export_statement_namespace_export_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("program", "statements_expression_statement_after", "expression_statement_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("program", "statements_for_in_statement_after", "for_in_statement_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
@@ -2976,9 +2976,9 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("statement_block", "statements_do_statement_after", "do_statement_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("statement_block", "statements_empty_statement_after", "empty_statement_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("statement_block", "statements_enum_declaration_after", "enum_declaration_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
+    ("statement_block", "statements_export_statement_assignment_after", "export_statement_assignment_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("statement_block", "statements_export_statement_default_declaration_after", "export_statement_default_declaration_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("statement_block", "statements_export_statement_default_from_after", "export_statement_default_from_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
-    ("statement_block", "statements_export_statement_equals_export_after", "export_statement_equals_export_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("statement_block", "statements_export_statement_namespace_export_after", "export_statement_namespace_export_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("statement_block", "statements_expression_statement_after", "expression_statement_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
     ("statement_block", "statements_for_in_statement_after", "for_in_statement_after", &[KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185)]),
@@ -3491,11 +3491,11 @@ pub static EDGE_SITES: &[::sittir_core::options::EdgeSite] = &[
     ::sittir_core::options::EdgeSite { before: Some(SiteId(43)), after: Some(SiteId(44)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(712)), after: Some(SiteId(713)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(1653)), after: Some(SiteId(1654)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(686)), after: Some(SiteId(687)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(693)), after: Some(SiteId(694)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(690)), after: Some(SiteId(691)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(1038)), after: Some(SiteId(1039)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(1034)), after: Some(SiteId(1035)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(443)), after: Some(SiteId(444)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(408)), after: Some(SiteId(409)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(452)), after: Some(SiteId(453)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(230)), after: Some(SiteId(231)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(236)), after: Some(SiteId(237)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
@@ -3506,13 +3506,13 @@ pub static EDGE_SITES: &[::sittir_core::options::EdgeSite] = &[
     ::sittir_core::options::EdgeSite { before: Some(SiteId(1609)), after: Some(SiteId(1610)), before_arms: &[::sittir_core::options::ArmSite { arm: KindId(165), site: SiteId(1607) }, ::sittir_core::options::ArmSite { arm: KindId(166), site: SiteId(1608) }], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(293)), after: Some(SiteId(294)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(680)), after: Some(SiteId(681)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(430)), after: Some(SiteId(431)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(416)), after: Some(SiteId(417)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(18), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(414))] }, ::sittir_core::options::BoundaryArm { next: KindId(283), field: None, marks: &[::sittir_core::options::BoundaryMark::Flank(SiteId(412))] }], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(435)), after: Some(SiteId(436)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(443)), after: Some(SiteId(444)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(439)), after: Some(SiteId(440)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(419)), after: Some(SiteId(420)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(423)), after: Some(SiteId(424)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(409)), after: Some(SiteId(410)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(18), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(407))] }, ::sittir_core::options::BoundaryArm { next: KindId(283), field: None, marks: &[::sittir_core::options::BoundaryMark::Flank(SiteId(405))] }], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(436)), after: Some(SiteId(437)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(431)), after: Some(SiteId(432)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(427)), after: Some(SiteId(428)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(412)), after: Some(SiteId(413)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(416)), after: Some(SiteId(417)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(1641)), after: Some(SiteId(1642)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(1637)), after: Some(SiteId(1638)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(493)), after: Some(SiteId(494)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
@@ -3693,27 +3693,27 @@ pub static DEPTH_SITES: &[(&str, &[SiteId])] = &[
     ("export_clause", &[SiteId(387), SiteId(385), SiteId(386), SiteId(388)]),
     ("export_specifier", &[SiteId(394), SiteId(389), SiteId(392), SiteId(393), SiteId(390), SiteId(391), SiteId(395)]),
     ("export_specifiers", &[SiteId(401), SiteId(398), SiteId(397), SiteId(402), SiteId(396)]),
-    ("export_statement_default_declaration", &[SiteId(409), SiteId(405), SiteId(404), SiteId(407), SiteId(408), SiteId(410), SiteId(403)]),
-    ("export_statement_default_declaration_default_kw", &[SiteId(412), SiteId(411), SiteId(413)]),
-    ("export_statement_default_declaration_default_kw_value", &[SiteId(416), SiteId(415), SiteId(417)]),
-    ("export_statement_default_from", &[SiteId(423), SiteId(422), SiteId(419), SiteId(420), SiteId(421), SiteId(424)]),
-    ("export_statement_default_from_clause_from", &[SiteId(427), SiteId(425), SiteId(426), SiteId(428)]),
-    ("export_statement_default_from_ns_from", &[SiteId(431), SiteId(429), SiteId(430), SiteId(432)]),
-    ("export_statement_default_from_star_from", &[SiteId(436), SiteId(433), SiteId(434), SiteId(435), SiteId(437)]),
-    ("export_statement_equals_export", &[SiteId(443), SiteId(442), SiteId(440), SiteId(441), SiteId(439), SiteId(444)]),
+    ("export_statement_assignment", &[SiteId(408), SiteId(407), SiteId(405), SiteId(406), SiteId(404), SiteId(409)]),
+    ("export_statement_default_declaration", &[SiteId(416), SiteId(412), SiteId(411), SiteId(414), SiteId(415), SiteId(417), SiteId(410)]),
+    ("export_statement_default_declaration_default", &[SiteId(419), SiteId(418), SiteId(420)]),
+    ("export_statement_default_declaration_default_value", &[SiteId(423), SiteId(422), SiteId(424)]),
+    ("export_statement_default_from", &[SiteId(430), SiteId(429), SiteId(426), SiteId(427), SiteId(428), SiteId(431)]),
+    ("export_statement_default_from_all", &[SiteId(435), SiteId(432), SiteId(433), SiteId(434), SiteId(436)]),
+    ("export_statement_default_from_named", &[SiteId(439), SiteId(437), SiteId(438), SiteId(440)]),
+    ("export_statement_default_from_namespace", &[SiteId(443), SiteId(441), SiteId(442), SiteId(444)]),
     ("export_statement_namespace_export", &[SiteId(452), SiteId(449), SiteId(447), SiteId(448), SiteId(450), SiteId(451), SiteId(446), SiteId(453)]),
     ("expression_statement", &[SiteId(456), SiteId(455), SiteId(457)]),
     ("extends_clause", &[SiteId(464), SiteId(463), SiteId(460), SiteId(459), SiteId(465), SiteId(458)]),
     ("extends_clause_single", &[SiteId(466), SiteId(467)]),
     ("extends_type_clause", &[SiteId(475), SiteId(474), SiteId(471), SiteId(470), SiteId(476), SiteId(468), SiteId(469)]),
     ("finally_clause", &[SiteId(478), SiteId(477), SiteId(479)]),
-    ("for_declaration_let_const_kind", &[SiteId(484), SiteId(483), SiteId(482), SiteId(480), SiteId(485)]),
-    ("for_declaration_using_kind", &[SiteId(490), SiteId(486), SiteId(487), SiteId(488), SiteId(491)]),
-    ("for_declaration_var_kind", &[SiteId(493), SiteId(492), SiteId(494)]),
+    ("for_declaration_block_scoped", &[SiteId(484), SiteId(483), SiteId(482), SiteId(480), SiteId(485)]),
+    ("for_declaration_disposable", &[SiteId(490), SiteId(486), SiteId(487), SiteId(488), SiteId(491)]),
+    ("for_declaration_function_scoped", &[SiteId(493), SiteId(492), SiteId(494)]),
     ("for_in_statement", &[SiteId(504), SiteId(503), SiteId(495), SiteId(496), SiteId(499), SiteId(500), SiteId(497), SiteId(498), SiteId(501), SiteId(502), SiteId(505)]),
-    ("for_initializer_let_const_kind", &[SiteId(515), SiteId(514), SiteId(513), SiteId(512), SiteId(509), SiteId(508), SiteId(516), SiteId(506), SiteId(507)]),
-    ("for_initializer_using_kind", &[SiteId(526), SiteId(517), SiteId(524), SiteId(525), SiteId(521), SiteId(520), SiteId(527), SiteId(518), SiteId(519)]),
-    ("for_initializer_var_kind", &[SiteId(535), SiteId(534), SiteId(531), SiteId(530), SiteId(536), SiteId(528), SiteId(529)]),
+    ("for_initializer_block_scoped", &[SiteId(515), SiteId(514), SiteId(513), SiteId(512), SiteId(509), SiteId(508), SiteId(516), SiteId(506), SiteId(507)]),
+    ("for_initializer_disposable", &[SiteId(526), SiteId(517), SiteId(524), SiteId(525), SiteId(521), SiteId(520), SiteId(527), SiteId(518), SiteId(519)]),
+    ("for_initializer_function_scoped", &[SiteId(535), SiteId(534), SiteId(531), SiteId(530), SiteId(536), SiteId(528), SiteId(529)]),
     ("for_statement", &[SiteId(544), SiteId(543), SiteId(537), SiteId(538), SiteId(541), SiteId(542), SiteId(539), SiteId(540), SiteId(545)]),
     ("formal_parameters", &[SiteId(550), SiteId(546), SiteId(548), SiteId(551), SiteId(547), SiteId(549)]),
     ("formal_parameters_elements", &[SiteId(558), SiteId(555), SiteId(554), SiteId(559), SiteId(552), SiteId(553)]),
@@ -3735,8 +3735,8 @@ pub static DEPTH_SITES: &[(&str, &[SiteId])] = &[
     ("import_attribute_elements", &[SiteId(678), SiteId(675), SiteId(674), SiteId(679), SiteId(673)]),
     ("import_clause_default_import", &[SiteId(680), SiteId(681)]),
     ("import_clause_group", &[SiteId(683), SiteId(682), SiteId(684)]),
-    ("import_specifier_as", &[SiteId(690), SiteId(685), SiteId(688), SiteId(689), SiteId(686), SiteId(687), SiteId(691)]),
-    ("import_specifier_name", &[SiteId(693), SiteId(692), SiteId(694)]),
+    ("import_specifier_name", &[SiteId(686), SiteId(685), SiteId(687)]),
+    ("import_specifier_renamed", &[SiteId(693), SiteId(688), SiteId(691), SiteId(692), SiteId(689), SiteId(690), SiteId(694)]),
     ("import_specifiers", &[SiteId(701), SiteId(698), SiteId(697), SiteId(702), SiteId(695), SiteId(696)]),
     ("import_statement", &[SiteId(708), SiteId(707), SiteId(704), SiteId(705), SiteId(706), SiteId(709)]),
     ("import_statement_clause_from", &[SiteId(712), SiteId(710), SiteId(711), SiteId(713)]),
@@ -4284,6 +4284,13 @@ pub static SITE_SPECS: &[::sittir_core::options::SiteSpec] = &[
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(47), strength: ::sittir_core::spacing::SeamStrength::Declared },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(178), strength: ::sittir_core::spacing::SeamStrength::Declared },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(181), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(181), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
@@ -4306,22 +4313,15 @@ pub static SITE_SPECS: &[::sittir_core::options::SiteSpec] = &[
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(47), strength: ::sittir_core::spacing::SeamStrength::Declared },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(178), strength: ::sittir_core::spacing::SeamStrength::Declared },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
@@ -4567,12 +4567,12 @@ pub static SITE_SPECS: &[::sittir_core::options::SiteSpec] = &[
     ::sittir_core::options::SiteSpec { default_arm: KindId(178), strength: ::sittir_core::spacing::SeamStrength::Cascade },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(179), strength: ::sittir_core::spacing::SeamStrength::Fallback },
@@ -4954,8 +4954,8 @@ pub static SITE_SPECS: &[::sittir_core::options::SiteSpec] = &[
     ::sittir_core::options::SiteSpec { default_arm: KindId(181), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(181), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(182), strength: ::sittir_core::spacing::SeamStrength::Declared },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(182), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(181), strength: ::sittir_core::spacing::SeamStrength::Declared },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(182), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(181), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(181), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(181), strength: ::sittir_core::spacing::SeamStrength::Declared },
@@ -5835,7 +5835,7 @@ pub static SEATS_EXPORT_STATEMENT_DEFAULT_DECLARATION_ATTRIBUTES: &[Option<SiteI
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
-    None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(403)),
+    None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(410)),
 ];
 
 /// Per kind id, the site a seated element's after gap reads.
@@ -5889,7 +5889,7 @@ pub static SEATS_EXTENDS_TYPE_CLAUSE_TYPE: &[Option<SiteId>] = &[
 ];
 
 /// Per kind id, the site a seated element's after gap reads.
-pub static SEATS_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS: &[Option<SiteId>] = &[
+pub static SEATS_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS: &[Option<SiteId>] = &[
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
@@ -5921,7 +5921,7 @@ pub static SEATS_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS: &[Option<SiteId>] =
 ];
 
 /// Per kind id, the site a seated element's after gap reads.
-pub static SEATS_FOR_INITIALIZER_USING_KIND_DECLARATORS: &[Option<SiteId>] = &[
+pub static SEATS_FOR_INITIALIZER_DISPOSABLE_DECLARATORS: &[Option<SiteId>] = &[
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
@@ -5953,7 +5953,7 @@ pub static SEATS_FOR_INITIALIZER_USING_KIND_DECLARATORS: &[Option<SiteId>] = &[
 ];
 
 /// Per kind id, the site a seated element's after gap reads.
-pub static SEATS_FOR_INITIALIZER_VAR_KIND_DECLARATORS: &[Option<SiteId>] = &[
+pub static SEATS_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS: &[Option<SiteId>] = &[
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
@@ -6092,8 +6092,8 @@ pub static SEATS_IMPORT_SPECIFIERS_ITEM: &[Option<SiteId>] = &[
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
-    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(696)),
-    Some(SiteId(695)),
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(695)),
+    Some(SiteId(696)),
 ];
 
 /// Per kind id, the site a seated element's after gap reads.
@@ -6213,8 +6213,8 @@ pub static SEATS_OBJECT_TYPE_CONTENT_ITEM: &[Option<SiteId>] = &[
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
-    None, None, None, None, Some(SiteId(961)), Some(SiteId(962)), None, None, None, None, None, None, None, None, None, None,
-    Some(SiteId(960)), Some(SiteId(959)), None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, Some(SiteId(959)), Some(SiteId(962)), None, None, None, None, None, None, None, None, None, None,
+    Some(SiteId(961)), Some(SiteId(960)), None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(965)), Some(SiteId(964)), Some(SiteId(966)),
 ];
@@ -6302,8 +6302,8 @@ pub static SEATS_PROGRAM_STATEMENTS: &[Option<SiteId>] = &[
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
-    None, None, None, None, Some(SiteId(1075)), Some(SiteId(1076)), None, None, None, None, None, None, None, None, None, None,
-    Some(SiteId(1074)), Some(SiteId(1073)), None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, Some(SiteId(1073)), Some(SiteId(1076)), None, None, None, None, None, None, None, None, None, None,
+    Some(SiteId(1075)), Some(SiteId(1074)), None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(1084)), Some(SiteId(1085)),
 ];
@@ -6500,8 +6500,8 @@ pub static SEATS_STATEMENT_BLOCK_STATEMENTS: &[Option<SiteId>] = &[
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
-    None, None, None, None, Some(SiteId(1301)), Some(SiteId(1302)), None, None, None, None, None, None, None, None, None, None,
-    Some(SiteId(1300)), Some(SiteId(1299)), None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, Some(SiteId(1299)), Some(SiteId(1302)), None, None, None, None, None, None, None, None, None, None,
+    Some(SiteId(1301)), Some(SiteId(1300)), None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(1310)), Some(SiteId(1311)),
 ];
@@ -7817,6 +7817,21 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ::sittir_core::options::AddressNode::Spacing { key: "start", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_SPECIFIERS_ITEM_START, path: "(export_specifiers)/item:/start" }] },
         ] },
     ] },
+    ::sittir_core::options::AddressNode::Branch { key: "exportStatementAssignment", path: "(export_statement_assignment)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_ASSIGNMENT_EXPORT_STATEMENT_ASSIGNMENT_AFTER, path: "(export_statement_assignment)/after" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_ASSIGNMENT_EXPORT_STATEMENT_ASSIGNMENT_BEFORE, path: "(export_statement_assignment)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "eq", path: "(export_statement_assignment)/\"=\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_ASSIGNMENT_EQ_AFTER, path: "(export_statement_assignment)/\"=\"/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_ASSIGNMENT_EQ_BEFORE, path: "(export_statement_assignment)/\"=\"/before" }] },
+        ] },
+        ::sittir_core::options::AddressNode::Branch { key: "exportKeyword", path: "(export_statement_assignment)/\"export\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_ASSIGNMENT_EXPORT_KEYWORD_AFTER, path: "(export_statement_assignment)/\"export\"/after" }] },
+        ] },
+        ::sittir_core::options::AddressNode::Branch { key: "semi", path: "(export_statement_assignment)/\";\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_ASSIGNMENT_SEMI_BEFORE, path: "(export_statement_assignment)/\";\"/before" }] },
+        ] },
+        ::sittir_core::options::AddressNode::Spacing { key: "terminator", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_ASSIGNMENT_TERMINATOR, path: "(export_statement_assignment)/terminator:" }] },
+    ] },
     ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultDeclaration", path: "(export_statement_default_declaration)", children: &[
         ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER, path: "(export_statement_default_declaration)/after" }] },
         ::sittir_core::options::AddressNode::Branch { key: "attributes", path: "(export_statement_default_declaration)/attributes:", children: &[
@@ -7833,19 +7848,19 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_EXPORT_KEYWORD_BEFORE, path: "(export_statement_default_declaration)/\"export\"/before" }] },
         ] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultDeclarationDefaultKw", path: "(export_statement_default_declaration_default_kw)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_AFTER, path: "(export_statement_default_declaration_default_kw)/after" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_BEFORE, path: "(export_statement_default_declaration_default_kw)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "defaultKeyword", path: "(export_statement_default_declaration_default_kw)/\"default\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_DEFAULT_KEYWORD_AFTER, path: "(export_statement_default_declaration_default_kw)/\"default\"/after" }] },
+    ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultDeclarationDefault", path: "(export_statement_default_declaration_default)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_AFTER, path: "(export_statement_default_declaration_default)/after" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_BEFORE, path: "(export_statement_default_declaration_default)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "defaultKeyword", path: "(export_statement_default_declaration_default)/\"default\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_DEFAULT_KEYWORD_AFTER, path: "(export_statement_default_declaration_default)/\"default\"/after" }] },
         ] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultDeclarationDefaultKwValue", path: "(export_statement_default_declaration_default_kw_value)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_AFTER, path: "(export_statement_default_declaration_default_kw_value)/after" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "automaticSemicolon", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_AUTOMATIC_SEMICOLON, path: "(export_statement_default_declaration_default_kw_value)/automatic_semicolon:" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_BEFORE, path: "(export_statement_default_declaration_default_kw_value)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "semi", path: "(export_statement_default_declaration_default_kw_value)/\";\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_SEMI_BEFORE, path: "(export_statement_default_declaration_default_kw_value)/\";\"/before" }] },
+    ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultDeclarationDefaultValue", path: "(export_statement_default_declaration_default_value)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_AFTER, path: "(export_statement_default_declaration_default_value)/after" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "automaticSemicolon", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_AUTOMATIC_SEMICOLON, path: "(export_statement_default_declaration_default_value)/automatic_semicolon:" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_BEFORE, path: "(export_statement_default_declaration_default_value)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "semi", path: "(export_statement_default_declaration_default_value)/\";\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_SEMI_BEFORE, path: "(export_statement_default_declaration_default_value)/\";\"/before" }] },
         ] },
     ] },
     ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultFrom", path: "(export_statement_default_from)", children: &[
@@ -7863,47 +7878,32 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_TYPE_ONLY_BEFORE, path: "(export_statement_default_from)/type_only:/before" }] },
         ] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultFromClauseFrom", path: "(export_statement_default_from_clause_from)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_AFTER, path: "(export_statement_default_from_clause_from)/after" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_BEFORE, path: "(export_statement_default_from_clause_from)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "fromKeyword", path: "(export_statement_default_from_clause_from)/\"from\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_FROM_KEYWORD_AFTER, path: "(export_statement_default_from_clause_from)/\"from\"/after" }] },
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_FROM_KEYWORD_BEFORE, path: "(export_statement_default_from_clause_from)/\"from\"/before" }] },
+    ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultFromAll", path: "(export_statement_default_from_all)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_EXPORT_STATEMENT_DEFAULT_FROM_ALL_AFTER, path: "(export_statement_default_from_all)/after" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_EXPORT_STATEMENT_DEFAULT_FROM_ALL_BEFORE, path: "(export_statement_default_from_all)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "fromKeyword", path: "(export_statement_default_from_all)/\"from\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_FROM_KEYWORD_AFTER, path: "(export_statement_default_from_all)/\"from\"/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_FROM_KEYWORD_BEFORE, path: "(export_statement_default_from_all)/\"from\"/before" }] },
+        ] },
+        ::sittir_core::options::AddressNode::Branch { key: "star", path: "(export_statement_default_from_all)/\"*\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_STAR_AFTER, path: "(export_statement_default_from_all)/\"*\"/after" }] },
         ] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultFromNsFrom", path: "(export_statement_default_from_ns_from)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_AFTER, path: "(export_statement_default_from_ns_from)/after" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_BEFORE, path: "(export_statement_default_from_ns_from)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "fromKeyword", path: "(export_statement_default_from_ns_from)/\"from\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_FROM_KEYWORD_AFTER, path: "(export_statement_default_from_ns_from)/\"from\"/after" }] },
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_FROM_KEYWORD_BEFORE, path: "(export_statement_default_from_ns_from)/\"from\"/before" }] },
+    ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultFromNamed", path: "(export_statement_default_from_named)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_AFTER, path: "(export_statement_default_from_named)/after" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_BEFORE, path: "(export_statement_default_from_named)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "fromKeyword", path: "(export_statement_default_from_named)/\"from\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_FROM_KEYWORD_AFTER, path: "(export_statement_default_from_named)/\"from\"/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_FROM_KEYWORD_BEFORE, path: "(export_statement_default_from_named)/\"from\"/before" }] },
         ] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultFromStarFrom", path: "(export_statement_default_from_star_from)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_AFTER, path: "(export_statement_default_from_star_from)/after" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_BEFORE, path: "(export_statement_default_from_star_from)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "fromKeyword", path: "(export_statement_default_from_star_from)/\"from\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_FROM_KEYWORD_AFTER, path: "(export_statement_default_from_star_from)/\"from\"/after" }] },
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_FROM_KEYWORD_BEFORE, path: "(export_statement_default_from_star_from)/\"from\"/before" }] },
+    ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultFromNamespace", path: "(export_statement_default_from_namespace)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_AFTER, path: "(export_statement_default_from_namespace)/after" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_BEFORE, path: "(export_statement_default_from_namespace)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "fromKeyword", path: "(export_statement_default_from_namespace)/\"from\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_FROM_KEYWORD_AFTER, path: "(export_statement_default_from_namespace)/\"from\"/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_FROM_KEYWORD_BEFORE, path: "(export_statement_default_from_namespace)/\"from\"/before" }] },
         ] },
-        ::sittir_core::options::AddressNode::Branch { key: "star", path: "(export_statement_default_from_star_from)/\"*\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_STAR_AFTER, path: "(export_statement_default_from_star_from)/\"*\"/after" }] },
-        ] },
-    ] },
-    ::sittir_core::options::AddressNode::Branch { key: "exportStatementEqualsExport", path: "(export_statement_equals_export)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EXPORT_STATEMENT_EQUALS_EXPORT_AFTER, path: "(export_statement_equals_export)/after" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EXPORT_STATEMENT_EQUALS_EXPORT_BEFORE, path: "(export_statement_equals_export)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "eq", path: "(export_statement_equals_export)/\"=\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EQ_AFTER, path: "(export_statement_equals_export)/\"=\"/after" }] },
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EQ_BEFORE, path: "(export_statement_equals_export)/\"=\"/before" }] },
-        ] },
-        ::sittir_core::options::AddressNode::Branch { key: "exportKeyword", path: "(export_statement_equals_export)/\"export\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EXPORT_KEYWORD_AFTER, path: "(export_statement_equals_export)/\"export\"/after" }] },
-        ] },
-        ::sittir_core::options::AddressNode::Branch { key: "semi", path: "(export_statement_equals_export)/\";\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_EQUALS_EXPORT_SEMI_BEFORE, path: "(export_statement_equals_export)/\";\"/before" }] },
-        ] },
-        ::sittir_core::options::AddressNode::Spacing { key: "terminator", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_EQUALS_EXPORT_TERMINATOR, path: "(export_statement_equals_export)/terminator:" }] },
     ] },
     ::sittir_core::options::AddressNode::Branch { key: "exportStatementNamespaceExport", path: "(export_statement_namespace_export)", children: &[
         ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_EXPORT_STATEMENT_NAMESPACE_EXPORT_AFTER, path: "(export_statement_namespace_export)/after" }] },
@@ -7986,37 +7986,37 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FINALLY_CLAUSE_FINALLY_KEYWORD_AFTER, path: "(finally_clause)/\"finally\"/after" }] },
         ] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "forDeclarationLetConstKind", path: "(for_declaration_let_const_kind)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_LET_CONST_KIND_FOR_DECLARATION_LET_CONST_KIND_AFTER, path: "(for_declaration_let_const_kind)/after" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_LET_CONST_KIND_FOR_DECLARATION_LET_CONST_KIND_BEFORE, path: "(for_declaration_let_const_kind)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "constKeyword", path: "(for_declaration_let_const_kind)/\"const\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_LET_CONST_KIND_CONST_KEYWORD_BEFORE, path: "(for_declaration_let_const_kind)/\"const\"/before" }] },
+    ::sittir_core::options::AddressNode::Branch { key: "forDeclarationBlockScoped", path: "(for_declaration_block_scoped)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_BLOCK_SCOPED_FOR_DECLARATION_BLOCK_SCOPED_AFTER, path: "(for_declaration_block_scoped)/after" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_BLOCK_SCOPED_FOR_DECLARATION_BLOCK_SCOPED_BEFORE, path: "(for_declaration_block_scoped)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "constKeyword", path: "(for_declaration_block_scoped)/\"const\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_BLOCK_SCOPED_CONST_KEYWORD_BEFORE, path: "(for_declaration_block_scoped)/\"const\"/before" }] },
         ] },
-        ::sittir_core::options::AddressNode::Branch { key: "kind", path: "(for_declaration_let_const_kind)/kind:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_LET_CONST_KIND_KIND_AFTER, path: "(for_declaration_let_const_kind)/kind:/after" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "kind", path: "(for_declaration_block_scoped)/kind:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_BLOCK_SCOPED_KIND_AFTER, path: "(for_declaration_block_scoped)/kind:/after" }] },
         ] },
-        ::sittir_core::options::AddressNode::Branch { key: "letKeyword", path: "(for_declaration_let_const_kind)/\"let\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_LET_CONST_KIND_LET_KEYWORD_BEFORE, path: "(for_declaration_let_const_kind)/\"let\"/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "letKeyword", path: "(for_declaration_block_scoped)/\"let\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_BLOCK_SCOPED_LET_KEYWORD_BEFORE, path: "(for_declaration_block_scoped)/\"let\"/before" }] },
         ] },
-        ::sittir_core::options::AddressNode::Spacing { key: "terminator", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_LET_CONST_KIND_TERMINATOR, path: "(for_declaration_let_const_kind)/terminator:" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "terminator", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_BLOCK_SCOPED_TERMINATOR, path: "(for_declaration_block_scoped)/terminator:" }] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "forDeclarationUsingKind", path: "(for_declaration_using_kind)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_USING_KIND_FOR_DECLARATION_USING_KIND_AFTER, path: "(for_declaration_using_kind)/after" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "async", path: "(for_declaration_using_kind)/async:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_USING_KIND_ASYNC_AFTER, path: "(for_declaration_using_kind)/async:/after" }] },
+    ::sittir_core::options::AddressNode::Branch { key: "forDeclarationDisposable", path: "(for_declaration_disposable)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_DISPOSABLE_FOR_DECLARATION_DISPOSABLE_AFTER, path: "(for_declaration_disposable)/after" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "async", path: "(for_declaration_disposable)/async:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_DISPOSABLE_ASYNC_AFTER, path: "(for_declaration_disposable)/async:/after" }] },
         ] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_USING_KIND_FOR_DECLARATION_USING_KIND_BEFORE, path: "(for_declaration_using_kind)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "disposable", path: "(for_declaration_using_kind)/disposable:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_USING_KIND_DISPOSABLE_AFTER, path: "(for_declaration_using_kind)/disposable:/after" }] },
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_USING_KIND_DISPOSABLE_BEFORE, path: "(for_declaration_using_kind)/disposable:/before" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_DISPOSABLE_FOR_DECLARATION_DISPOSABLE_BEFORE, path: "(for_declaration_disposable)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "disposable", path: "(for_declaration_disposable)/disposable:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_DISPOSABLE_DISPOSABLE_AFTER, path: "(for_declaration_disposable)/disposable:/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_DISPOSABLE_DISPOSABLE_BEFORE, path: "(for_declaration_disposable)/disposable:/before" }] },
         ] },
-        ::sittir_core::options::AddressNode::Spacing { key: "terminator", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_USING_KIND_TERMINATOR, path: "(for_declaration_using_kind)/terminator:" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "terminator", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_DISPOSABLE_TERMINATOR, path: "(for_declaration_disposable)/terminator:" }] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "forDeclarationVarKind", path: "(for_declaration_var_kind)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_VAR_KIND_FOR_DECLARATION_VAR_KIND_AFTER, path: "(for_declaration_var_kind)/after" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_VAR_KIND_FOR_DECLARATION_VAR_KIND_BEFORE, path: "(for_declaration_var_kind)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "kind", path: "(for_declaration_var_kind)/kind:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_VAR_KIND_KIND_AFTER, path: "(for_declaration_var_kind)/kind:/after" }] },
+    ::sittir_core::options::AddressNode::Branch { key: "forDeclarationFunctionScoped", path: "(for_declaration_function_scoped)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_FUNCTION_SCOPED_FOR_DECLARATION_FUNCTION_SCOPED_AFTER, path: "(for_declaration_function_scoped)/after" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_FUNCTION_SCOPED_FOR_DECLARATION_FUNCTION_SCOPED_BEFORE, path: "(for_declaration_function_scoped)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "kind", path: "(for_declaration_function_scoped)/kind:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_DECLARATION_FUNCTION_SCOPED_KIND_AFTER, path: "(for_declaration_function_scoped)/kind:/after" }] },
         ] },
     ] },
     ::sittir_core::options::AddressNode::Branch { key: "forInStatement", path: "(for_in_statement)", children: &[
@@ -8042,83 +8042,83 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_IN_STATEMENT_RPAREN_BEFORE, path: "(for_in_statement)/\")\"/before" }] },
         ] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "forInitializerLetConstKind", path: "(for_initializer_let_const_kind)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_LET_CONST_KIND_FOR_INITIALIZER_LET_CONST_KIND_AFTER, path: "(for_initializer_let_const_kind)/after" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_LET_CONST_KIND_FOR_INITIALIZER_LET_CONST_KIND_BEFORE, path: "(for_initializer_let_const_kind)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "constKeyword", path: "(for_initializer_let_const_kind)/\"const\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_LET_CONST_KIND_CONST_KEYWORD_BEFORE, path: "(for_initializer_let_const_kind)/\"const\"/before" }] },
+    ::sittir_core::options::AddressNode::Branch { key: "forInitializerBlockScoped", path: "(for_initializer_block_scoped)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_BLOCK_SCOPED_FOR_INITIALIZER_BLOCK_SCOPED_AFTER, path: "(for_initializer_block_scoped)/after" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_BLOCK_SCOPED_FOR_INITIALIZER_BLOCK_SCOPED_BEFORE, path: "(for_initializer_block_scoped)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "constKeyword", path: "(for_initializer_block_scoped)/\"const\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_BLOCK_SCOPED_CONST_KEYWORD_BEFORE, path: "(for_initializer_block_scoped)/\"const\"/before" }] },
         ] },
-        ::sittir_core::options::AddressNode::Branch { key: "declarators", path: "(for_initializer_let_const_kind)/declarators:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "end", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_END, path: "(for_initializer_let_const_kind)/declarators:/end" }] },
-            ::sittir_core::options::AddressNode::Branch { key: "separator", path: "(for_initializer_let_const_kind)/declarators:/separator", children: &[
-                ::sittir_core::options::AddressNode::Branch { key: "comma", path: "(for_initializer_let_const_kind)/declarators:/separator/\",\"", children: &[
-                    ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER, path: "(for_initializer_let_const_kind)/declarators:/separator/\",\"/after" }] },
-                    ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE, path: "(for_initializer_let_const_kind)/declarators:/separator/\",\"/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "declarators", path: "(for_initializer_block_scoped)/declarators:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "end", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_END, path: "(for_initializer_block_scoped)/declarators:/end" }] },
+            ::sittir_core::options::AddressNode::Branch { key: "separator", path: "(for_initializer_block_scoped)/declarators:/separator", children: &[
+                ::sittir_core::options::AddressNode::Branch { key: "comma", path: "(for_initializer_block_scoped)/declarators:/separator/\",\"", children: &[
+                    ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_SEPARATOR_SPACE_AFTER, path: "(for_initializer_block_scoped)/declarators:/separator/\",\"/after" }] },
+                    ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_SEPARATOR_SPACE_BEFORE, path: "(for_initializer_block_scoped)/declarators:/separator/\",\"/before" }] },
                 ] },
             ] },
-            ::sittir_core::options::AddressNode::Spacing { key: "start", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_START, path: "(for_initializer_let_const_kind)/declarators:/start" }] },
-            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorDefinite", path: "(for_initializer_let_const_kind)/declarators:/(variable_declarator_definite)", children: &[
-                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER, path: "(for_initializer_let_const_kind)/declarators:/(variable_declarator_definite)/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "start", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_START, path: "(for_initializer_block_scoped)/declarators:/start" }] },
+            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorDefinite", path: "(for_initializer_block_scoped)/declarators:/(variable_declarator_definite)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER, path: "(for_initializer_block_scoped)/declarators:/(variable_declarator_definite)/after" }] },
             ] },
-            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorPlain", path: "(for_initializer_let_const_kind)/declarators:/(variable_declarator_plain)", children: &[
-                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER, path: "(for_initializer_let_const_kind)/declarators:/(variable_declarator_plain)/after" }] },
+            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorPlain", path: "(for_initializer_block_scoped)/declarators:/(variable_declarator_plain)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER, path: "(for_initializer_block_scoped)/declarators:/(variable_declarator_plain)/after" }] },
             ] },
         ] },
-        ::sittir_core::options::AddressNode::Branch { key: "kind", path: "(for_initializer_let_const_kind)/kind:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_LET_CONST_KIND_KIND_AFTER, path: "(for_initializer_let_const_kind)/kind:/after" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "kind", path: "(for_initializer_block_scoped)/kind:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_BLOCK_SCOPED_KIND_AFTER, path: "(for_initializer_block_scoped)/kind:/after" }] },
         ] },
-        ::sittir_core::options::AddressNode::Branch { key: "letKeyword", path: "(for_initializer_let_const_kind)/\"let\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_LET_CONST_KIND_LET_KEYWORD_BEFORE, path: "(for_initializer_let_const_kind)/\"let\"/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "letKeyword", path: "(for_initializer_block_scoped)/\"let\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_BLOCK_SCOPED_LET_KEYWORD_BEFORE, path: "(for_initializer_block_scoped)/\"let\"/before" }] },
         ] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "forInitializerUsingKind", path: "(for_initializer_using_kind)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_USING_KIND_FOR_INITIALIZER_USING_KIND_AFTER, path: "(for_initializer_using_kind)/after" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "async", path: "(for_initializer_using_kind)/async:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_USING_KIND_ASYNC_AFTER, path: "(for_initializer_using_kind)/async:/after" }] },
+    ::sittir_core::options::AddressNode::Branch { key: "forInitializerDisposable", path: "(for_initializer_disposable)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_DISPOSABLE_FOR_INITIALIZER_DISPOSABLE_AFTER, path: "(for_initializer_disposable)/after" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "async", path: "(for_initializer_disposable)/async:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_DISPOSABLE_ASYNC_AFTER, path: "(for_initializer_disposable)/async:/after" }] },
         ] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_USING_KIND_FOR_INITIALIZER_USING_KIND_BEFORE, path: "(for_initializer_using_kind)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "declarators", path: "(for_initializer_using_kind)/declarators:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "end", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_END, path: "(for_initializer_using_kind)/declarators:/end" }] },
-            ::sittir_core::options::AddressNode::Branch { key: "separator", path: "(for_initializer_using_kind)/declarators:/separator", children: &[
-                ::sittir_core::options::AddressNode::Branch { key: "comma", path: "(for_initializer_using_kind)/declarators:/separator/\",\"", children: &[
-                    ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER, path: "(for_initializer_using_kind)/declarators:/separator/\",\"/after" }] },
-                    ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE, path: "(for_initializer_using_kind)/declarators:/separator/\",\"/before" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_DISPOSABLE_FOR_INITIALIZER_DISPOSABLE_BEFORE, path: "(for_initializer_disposable)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "declarators", path: "(for_initializer_disposable)/declarators:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "end", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_END, path: "(for_initializer_disposable)/declarators:/end" }] },
+            ::sittir_core::options::AddressNode::Branch { key: "separator", path: "(for_initializer_disposable)/declarators:/separator", children: &[
+                ::sittir_core::options::AddressNode::Branch { key: "comma", path: "(for_initializer_disposable)/declarators:/separator/\",\"", children: &[
+                    ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_SEPARATOR_SPACE_AFTER, path: "(for_initializer_disposable)/declarators:/separator/\",\"/after" }] },
+                    ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_SEPARATOR_SPACE_BEFORE, path: "(for_initializer_disposable)/declarators:/separator/\",\"/before" }] },
                 ] },
             ] },
-            ::sittir_core::options::AddressNode::Spacing { key: "start", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_START, path: "(for_initializer_using_kind)/declarators:/start" }] },
-            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorDefinite", path: "(for_initializer_using_kind)/declarators:/(variable_declarator_definite)", children: &[
-                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER, path: "(for_initializer_using_kind)/declarators:/(variable_declarator_definite)/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "start", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_START, path: "(for_initializer_disposable)/declarators:/start" }] },
+            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorDefinite", path: "(for_initializer_disposable)/declarators:/(variable_declarator_definite)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER, path: "(for_initializer_disposable)/declarators:/(variable_declarator_definite)/after" }] },
             ] },
-            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorPlain", path: "(for_initializer_using_kind)/declarators:/(variable_declarator_plain)", children: &[
-                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER, path: "(for_initializer_using_kind)/declarators:/(variable_declarator_plain)/after" }] },
+            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorPlain", path: "(for_initializer_disposable)/declarators:/(variable_declarator_plain)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER, path: "(for_initializer_disposable)/declarators:/(variable_declarator_plain)/after" }] },
             ] },
         ] },
-        ::sittir_core::options::AddressNode::Branch { key: "disposable", path: "(for_initializer_using_kind)/disposable:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_USING_KIND_DISPOSABLE_AFTER, path: "(for_initializer_using_kind)/disposable:/after" }] },
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_USING_KIND_DISPOSABLE_BEFORE, path: "(for_initializer_using_kind)/disposable:/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "disposable", path: "(for_initializer_disposable)/disposable:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_DISPOSABLE_DISPOSABLE_AFTER, path: "(for_initializer_disposable)/disposable:/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_DISPOSABLE_DISPOSABLE_BEFORE, path: "(for_initializer_disposable)/disposable:/before" }] },
         ] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "forInitializerVarKind", path: "(for_initializer_var_kind)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_VAR_KIND_FOR_INITIALIZER_VAR_KIND_AFTER, path: "(for_initializer_var_kind)/after" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_VAR_KIND_FOR_INITIALIZER_VAR_KIND_BEFORE, path: "(for_initializer_var_kind)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "declarators", path: "(for_initializer_var_kind)/declarators:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "end", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_END, path: "(for_initializer_var_kind)/declarators:/end" }] },
-            ::sittir_core::options::AddressNode::Branch { key: "separator", path: "(for_initializer_var_kind)/declarators:/separator", children: &[
-                ::sittir_core::options::AddressNode::Branch { key: "comma", path: "(for_initializer_var_kind)/declarators:/separator/\",\"", children: &[
-                    ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER, path: "(for_initializer_var_kind)/declarators:/separator/\",\"/after" }] },
-                    ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE, path: "(for_initializer_var_kind)/declarators:/separator/\",\"/before" }] },
+    ::sittir_core::options::AddressNode::Branch { key: "forInitializerFunctionScoped", path: "(for_initializer_function_scoped)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_FUNCTION_SCOPED_FOR_INITIALIZER_FUNCTION_SCOPED_AFTER, path: "(for_initializer_function_scoped)/after" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_FUNCTION_SCOPED_FOR_INITIALIZER_FUNCTION_SCOPED_BEFORE, path: "(for_initializer_function_scoped)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "declarators", path: "(for_initializer_function_scoped)/declarators:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "end", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_END, path: "(for_initializer_function_scoped)/declarators:/end" }] },
+            ::sittir_core::options::AddressNode::Branch { key: "separator", path: "(for_initializer_function_scoped)/declarators:/separator", children: &[
+                ::sittir_core::options::AddressNode::Branch { key: "comma", path: "(for_initializer_function_scoped)/declarators:/separator/\",\"", children: &[
+                    ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_SEPARATOR_SPACE_AFTER, path: "(for_initializer_function_scoped)/declarators:/separator/\",\"/after" }] },
+                    ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_SEPARATOR_SPACE_BEFORE, path: "(for_initializer_function_scoped)/declarators:/separator/\",\"/before" }] },
                 ] },
             ] },
-            ::sittir_core::options::AddressNode::Spacing { key: "start", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_START, path: "(for_initializer_var_kind)/declarators:/start" }] },
-            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorDefinite", path: "(for_initializer_var_kind)/declarators:/(variable_declarator_definite)", children: &[
-                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER, path: "(for_initializer_var_kind)/declarators:/(variable_declarator_definite)/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "start", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_START, path: "(for_initializer_function_scoped)/declarators:/start" }] },
+            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorDefinite", path: "(for_initializer_function_scoped)/declarators:/(variable_declarator_definite)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_VARIABLE_DECLARATOR_DEFINITE_AFTER, path: "(for_initializer_function_scoped)/declarators:/(variable_declarator_definite)/after" }] },
             ] },
-            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorPlain", path: "(for_initializer_var_kind)/declarators:/(variable_declarator_plain)", children: &[
-                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER, path: "(for_initializer_var_kind)/declarators:/(variable_declarator_plain)/after" }] },
+            ::sittir_core::options::AddressNode::Branch { key: "variableDeclaratorPlain", path: "(for_initializer_function_scoped)/declarators:/(variable_declarator_plain)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_VARIABLE_DECLARATOR_PLAIN_AFTER, path: "(for_initializer_function_scoped)/declarators:/(variable_declarator_plain)/after" }] },
             ] },
         ] },
-        ::sittir_core::options::AddressNode::Branch { key: "varKeyword", path: "(for_initializer_var_kind)/\"var\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_VAR_KIND_VAR_KEYWORD_AFTER, path: "(for_initializer_var_kind)/\"var\"/after" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "varKeyword", path: "(for_initializer_function_scoped)/\"var\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_FOR_INITIALIZER_FUNCTION_SCOPED_VAR_KEYWORD_AFTER, path: "(for_initializer_function_scoped)/\"var\"/after" }] },
         ] },
     ] },
     ::sittir_core::options::AddressNode::Branch { key: "forStatement", path: "(for_statement)", children: &[
@@ -8466,26 +8466,26 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_CLAUSE_GROUP_COMMA_AFTER, path: "(import_clause_group)/\",\"/after" }] },
         ] },
     ] },
-    ::sittir_core::options::AddressNode::Branch { key: "importSpecifierAs", path: "(import_specifier_as)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_AS_IMPORT_SPECIFIER_AS_AFTER, path: "(import_specifier_as)/after" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "asKeyword", path: "(import_specifier_as)/\"as\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_AS_AS_KEYWORD_AFTER, path: "(import_specifier_as)/\"as\"/after" }] },
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_AS_AS_KEYWORD_BEFORE, path: "(import_specifier_as)/\"as\"/before" }] },
-        ] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_AS_IMPORT_SPECIFIER_AS_BEFORE, path: "(import_specifier_as)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "defaultKeyword", path: "(import_specifier_as)/\"default\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_AS_DEFAULT_KEYWORD_AFTER, path: "(import_specifier_as)/\"default\"/after" }] },
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_AS_DEFAULT_KEYWORD_BEFORE, path: "(import_specifier_as)/\"default\"/before" }] },
-        ] },
-        ::sittir_core::options::AddressNode::Branch { key: "typeOnly", path: "(import_specifier_as)/type_only:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_AS_TYPE_ONLY_AFTER, path: "(import_specifier_as)/type_only:/after" }] },
-        ] },
-    ] },
     ::sittir_core::options::AddressNode::Branch { key: "importSpecifierName", path: "(import_specifier_name)", children: &[
         ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_NAME_IMPORT_SPECIFIER_NAME_AFTER, path: "(import_specifier_name)/after" }] },
         ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_NAME_IMPORT_SPECIFIER_NAME_BEFORE, path: "(import_specifier_name)/before" }] },
         ::sittir_core::options::AddressNode::Branch { key: "typeOnly", path: "(import_specifier_name)/type_only:", children: &[
             ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_NAME_TYPE_ONLY_AFTER, path: "(import_specifier_name)/type_only:/after" }] },
+        ] },
+    ] },
+    ::sittir_core::options::AddressNode::Branch { key: "importSpecifierRenamed", path: "(import_specifier_renamed)", children: &[
+        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_RENAMED_IMPORT_SPECIFIER_RENAMED_AFTER, path: "(import_specifier_renamed)/after" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "asKeyword", path: "(import_specifier_renamed)/\"as\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_RENAMED_AS_KEYWORD_AFTER, path: "(import_specifier_renamed)/\"as\"/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_RENAMED_AS_KEYWORD_BEFORE, path: "(import_specifier_renamed)/\"as\"/before" }] },
+        ] },
+        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_RENAMED_IMPORT_SPECIFIER_RENAMED_BEFORE, path: "(import_specifier_renamed)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "defaultKeyword", path: "(import_specifier_renamed)/\"default\"", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_RENAMED_DEFAULT_KEYWORD_AFTER, path: "(import_specifier_renamed)/\"default\"/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_RENAMED_DEFAULT_KEYWORD_BEFORE, path: "(import_specifier_renamed)/\"default\"/before" }] },
+        ] },
+        ::sittir_core::options::AddressNode::Branch { key: "typeOnly", path: "(import_specifier_renamed)/type_only:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIER_RENAMED_TYPE_ONLY_AFTER, path: "(import_specifier_renamed)/type_only:/after" }] },
         ] },
     ] },
     ::sittir_core::options::AddressNode::Branch { key: "importSpecifiers", path: "(import_specifiers)", children: &[
@@ -8494,11 +8494,11 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
         ::sittir_core::options::AddressNode::Branch { key: "item", path: "(import_specifiers)/item:", children: &[
             ::sittir_core::options::AddressNode::Delimiter { key: "delimiter", sites: &[::sittir_core::options::SiteRef { site: DELIM_IMPORT_SPECIFIERS_ITEM, path: "(import_specifiers)/item:/delimiter" }] },
             ::sittir_core::options::AddressNode::Spacing { key: "end", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIERS_ITEM_END, path: "(import_specifiers)/item:/end" }] },
-            ::sittir_core::options::AddressNode::Branch { key: "importSpecifierAs", path: "(import_specifiers)/item:/(import_specifier_as)", children: &[
-                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIERS_ITEM_IMPORT_SPECIFIER_AS_AFTER, path: "(import_specifiers)/item:/(import_specifier_as)/after" }] },
-            ] },
             ::sittir_core::options::AddressNode::Branch { key: "importSpecifierName", path: "(import_specifiers)/item:/(import_specifier_name)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIERS_ITEM_IMPORT_SPECIFIER_NAME_AFTER, path: "(import_specifiers)/item:/(import_specifier_name)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "importSpecifierRenamed", path: "(import_specifiers)/item:/(import_specifier_renamed)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_IMPORT_SPECIFIERS_ITEM_IMPORT_SPECIFIER_RENAMED_AFTER, path: "(import_specifiers)/item:/(import_specifier_renamed)/after" }] },
             ] },
             ::sittir_core::options::AddressNode::Branch { key: "separator", path: "(import_specifiers)/item:/separator", children: &[
                 ::sittir_core::options::AddressNode::Branch { key: "comma", path: "(import_specifiers)/item:/separator/\",\"", children: &[
@@ -9095,14 +9095,14 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ] },
             ::sittir_core::options::AddressNode::Delimiter { key: "delimiter", sites: &[::sittir_core::options::SiteRef { site: DELIM_OBJECT_TYPE_CONTENT_ITEM, path: "(object_type_content)/item:/delimiter" }] },
             ::sittir_core::options::AddressNode::Spacing { key: "end", sites: &[::sittir_core::options::SiteRef { site: SITE_OBJECT_TYPE_CONTENT_ITEM_END, path: "(object_type_content)/item:/end" }] },
+            ::sittir_core::options::AddressNode::Branch { key: "exportStatementAssignment", path: "(object_type_content)/item:/(export_statement_assignment)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_ASSIGNMENT_AFTER, path: "(object_type_content)/item:/(export_statement_assignment)/after" }] },
+            ] },
             ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultDeclaration", path: "(object_type_content)/item:/(export_statement_default_declaration)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER, path: "(object_type_content)/item:/(export_statement_default_declaration)/after" }] },
             ] },
             ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultFrom", path: "(object_type_content)/item:/(export_statement_default_from)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_DEFAULT_FROM_AFTER, path: "(object_type_content)/item:/(export_statement_default_from)/after" }] },
-            ] },
-            ::sittir_core::options::AddressNode::Branch { key: "exportStatementEqualsExport", path: "(object_type_content)/item:/(export_statement_equals_export)", children: &[
-                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_EQUALS_EXPORT_AFTER, path: "(object_type_content)/item:/(export_statement_equals_export)/after" }] },
             ] },
             ::sittir_core::options::AddressNode::Branch { key: "exportStatementNamespaceExport", path: "(object_type_content)/item:/(export_statement_namespace_export)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_OBJECT_TYPE_CONTENT_ITEM_EXPORT_STATEMENT_NAMESPACE_EXPORT_AFTER, path: "(object_type_content)/item:/(export_statement_namespace_export)/after" }] },
@@ -9374,14 +9374,14 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ::sittir_core::options::AddressNode::Branch { key: "enumDeclaration", path: "(program)/statements:/(enum_declaration)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_PROGRAM_STATEMENTS_ENUM_DECLARATION_AFTER, path: "(program)/statements:/(enum_declaration)/after" }] },
             ] },
+            ::sittir_core::options::AddressNode::Branch { key: "exportStatementAssignment", path: "(program)/statements:/(export_statement_assignment)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_ASSIGNMENT_AFTER, path: "(program)/statements:/(export_statement_assignment)/after" }] },
+            ] },
             ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultDeclaration", path: "(program)/statements:/(export_statement_default_declaration)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER, path: "(program)/statements:/(export_statement_default_declaration)/after" }] },
             ] },
             ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultFrom", path: "(program)/statements:/(export_statement_default_from)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_DEFAULT_FROM_AFTER, path: "(program)/statements:/(export_statement_default_from)/after" }] },
-            ] },
-            ::sittir_core::options::AddressNode::Branch { key: "exportStatementEqualsExport", path: "(program)/statements:/(export_statement_equals_export)", children: &[
-                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_EQUALS_EXPORT_AFTER, path: "(program)/statements:/(export_statement_equals_export)/after" }] },
             ] },
             ::sittir_core::options::AddressNode::Branch { key: "exportStatementNamespaceExport", path: "(program)/statements:/(export_statement_namespace_export)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_PROGRAM_STATEMENTS_EXPORT_STATEMENT_NAMESPACE_EXPORT_AFTER, path: "(program)/statements:/(export_statement_namespace_export)/after" }] },
@@ -9924,14 +9924,14 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ::sittir_core::options::AddressNode::Branch { key: "enumDeclaration", path: "(statement_block)/statements:/(enum_declaration)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_STATEMENT_BLOCK_STATEMENTS_ENUM_DECLARATION_AFTER, path: "(statement_block)/statements:/(enum_declaration)/after" }] },
             ] },
+            ::sittir_core::options::AddressNode::Branch { key: "exportStatementAssignment", path: "(statement_block)/statements:/(export_statement_assignment)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_ASSIGNMENT_AFTER, path: "(statement_block)/statements:/(export_statement_assignment)/after" }] },
+            ] },
             ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultDeclaration", path: "(statement_block)/statements:/(export_statement_default_declaration)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_DEFAULT_DECLARATION_AFTER, path: "(statement_block)/statements:/(export_statement_default_declaration)/after" }] },
             ] },
             ::sittir_core::options::AddressNode::Branch { key: "exportStatementDefaultFrom", path: "(statement_block)/statements:/(export_statement_default_from)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_DEFAULT_FROM_AFTER, path: "(statement_block)/statements:/(export_statement_default_from)/after" }] },
-            ] },
-            ::sittir_core::options::AddressNode::Branch { key: "exportStatementEqualsExport", path: "(statement_block)/statements:/(export_statement_equals_export)", children: &[
-                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_EQUALS_EXPORT_AFTER, path: "(statement_block)/statements:/(export_statement_equals_export)/after" }] },
             ] },
             ::sittir_core::options::AddressNode::Branch { key: "exportStatementNamespaceExport", path: "(statement_block)/statements:/(export_statement_namespace_export)", children: &[
                 ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_STATEMENT_BLOCK_STATEMENTS_EXPORT_STATEMENT_NAMESPACE_EXPORT_AFTER, path: "(statement_block)/statements:/(export_statement_namespace_export)/after" }] },
@@ -10017,7 +10017,7 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
         ::sittir_core::options::AddressNode::Spacing { key: "terminator", sites: &[::sittir_core::options::SiteRef { site: SITE_STATEMENT_BLOCK_TERMINATOR, path: "(statement_block)/terminator:" }] },
     ] },
     ::sittir_core::options::AddressNode::Branch { key: "statements", path: "statements", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "terminator", sites: &[::sittir_core::options::SiteRef { site: SITE_BREAK_STATEMENT_TERMINATOR, path: "(break_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_CLASS_BODY_MEMBER_DECLARATION_TERMINATOR, path: "(class_body_member_declaration)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_CLASS_BODY_MEMBER_METHOD_TERMINATOR, path: "(class_body_member_method)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_CONTINUE_STATEMENT_TERMINATOR, path: "(continue_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_DEBUGGER_STATEMENT_TERMINATOR, path: "(debugger_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_DO_STATEMENT_TERMINATOR, path: "(do_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_TERMINATOR, path: "(export_statement_default_from)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_EQUALS_EXPORT_TERMINATOR, path: "(export_statement_equals_export)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_TERMINATOR, path: "(export_statement_namespace_export)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_EXPRESSION_STATEMENT_TERMINATOR, path: "(expression_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_FUNCTION_SIGNATURE_TERMINATOR, path: "(function_signature)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_IMPORT_ALIAS_ENTITY_NAME_TERMINATOR, path: "(import_alias_entity_name)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_IMPORT_ALIAS_EXTERNAL_MODULE_REFERENCE_TERMINATOR, path: "(import_alias_external_module_reference)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_IMPORT_STATEMENT_TERMINATOR, path: "(import_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_LEXICAL_DECLARATION_TERMINATOR, path: "(lexical_declaration)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_MAPPED_TYPE_TERMINATOR, path: "(mapped_type)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_RETURN_STATEMENT_TERMINATOR, path: "(return_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_THROW_STATEMENT_TERMINATOR, path: "(throw_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_TYPE_ALIAS_DECLARATION_TERMINATOR, path: "(type_alias_declaration)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_USING_DECLARATION_TERMINATOR, path: "(using_declaration)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_VARIABLE_DECLARATION_TERMINATOR, path: "(variable_declaration)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_AUTOMATIC_SEMICOLON, path: "(export_statement_default_declaration_default_kw_value)/automatic_semicolon:" }] },
+        ::sittir_core::options::AddressNode::Spacing { key: "terminator", sites: &[::sittir_core::options::SiteRef { site: SITE_BREAK_STATEMENT_TERMINATOR, path: "(break_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_CLASS_BODY_MEMBER_DECLARATION_TERMINATOR, path: "(class_body_member_declaration)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_CLASS_BODY_MEMBER_METHOD_TERMINATOR, path: "(class_body_member_method)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_CONTINUE_STATEMENT_TERMINATOR, path: "(continue_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_DEBUGGER_STATEMENT_TERMINATOR, path: "(debugger_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_DO_STATEMENT_TERMINATOR, path: "(do_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_ASSIGNMENT_TERMINATOR, path: "(export_statement_assignment)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_FROM_TERMINATOR, path: "(export_statement_default_from)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_TERMINATOR, path: "(export_statement_namespace_export)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_EXPRESSION_STATEMENT_TERMINATOR, path: "(expression_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_FUNCTION_SIGNATURE_TERMINATOR, path: "(function_signature)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_IMPORT_ALIAS_ENTITY_NAME_TERMINATOR, path: "(import_alias_entity_name)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_IMPORT_ALIAS_EXTERNAL_MODULE_REFERENCE_TERMINATOR, path: "(import_alias_external_module_reference)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_IMPORT_STATEMENT_TERMINATOR, path: "(import_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_LEXICAL_DECLARATION_TERMINATOR, path: "(lexical_declaration)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_MAPPED_TYPE_TERMINATOR, path: "(mapped_type)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_RETURN_STATEMENT_TERMINATOR, path: "(return_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_THROW_STATEMENT_TERMINATOR, path: "(throw_statement)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_TYPE_ALIAS_DECLARATION_TERMINATOR, path: "(type_alias_declaration)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_USING_DECLARATION_TERMINATOR, path: "(using_declaration)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_VARIABLE_DECLARATION_TERMINATOR, path: "(variable_declaration)/terminator:" }, ::sittir_core::options::SiteRef { site: SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_AUTOMATIC_SEMICOLON, path: "(export_statement_default_declaration_default_value)/automatic_semicolon:" }] },
     ] },
     ::sittir_core::options::AddressNode::Branch { key: "string", path: "(string)", children: &[
         ::sittir_core::options::AddressNode::Spacing { key: "variant", sites: &[::sittir_core::options::SiteRef { site: SITE_STRING_VARIANT, path: "(string)/variant" }] },

@@ -41,7 +41,7 @@ something else is already open in these emitters. Not worth opening them for.
 If it IS built, the enhancement is smaller than the design below suggests, and
 it must not undo the rule above. Setters keep taking the slot type; what the
 `ir`-entry binding adds is the SUB-FACTORIES beside it — `$with.<field>.doc`,
-`$with.<field>.withSemi` — and a `.strict` that is already what the plain call
+`$with.<field>.terminated` — and a `.strict` that is already what the plain call
 does. Nothing special is required to make that work: a setter returns whatever
 the factory function returned. The stages below are then each independently
 sound, and the early ones are cheap.
@@ -136,7 +136,7 @@ and it already exists as the place where the two are married for construction.
 ```ts
 const _b$expressionStatement = attachProps(FR.coerceToExpressionStatement, {
 	strict: F.buildExpressionStatement,
-	withSemi: FR.coerceToExpressionStatement.withSemi
+	terminated: FR.coerceToExpressionStatement.terminated
 });
 ```
 
@@ -147,7 +147,7 @@ const _b$expressionStatement = addNamespace(
 	makeMutable(FR.coerceToExpressionStatement, F.buildExpressionStatement, {
 		content: FR.resolveExpressionStatement_content
 	}),
-	{ strict: F.buildExpressionStatement, withSemi: … }
+	{ strict: F.buildExpressionStatement, terminated: … }
 );
 ```
 
@@ -200,8 +200,8 @@ $with.name = bindTo(node, ir.identifier);
 
 Everything the entry carries comes with it — the coercing call, `.strict`, and
 the kind's named sub-factories. `ir.lineComment.doc` and
-`ir.expressionStatement.withSemi` become `$with.<field>.doc` and
-`$with.<field>.withSemi` without the setter emitter knowing those variants
+`ir.expressionStatement.terminated` become `$with.<field>.doc` and
+`$with.<field>.terminated` without the setter emitter knowing those variants
 exist. The surface is inherited rather than restated, which is the whole point
 of putting setters at the layer where `ir` lives.
 

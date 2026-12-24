@@ -27,7 +27,7 @@ describe.each(['object', 'arena'] as const)('root.$save (%s)', (nodeStorage) => 
 
 	it('a built root saves', async () => {
 		using engine = await createEngine(rust, { nodeStorage });
-		const root = engine.build.sourceFile({ statements: [engine.build.expressionStatement.withSemi(engine.build.identifier('a'))] });
+		const root = engine.build.sourceFile({ statements: [engine.build.expressionStatement.terminated(engine.build.identifier('a'))] });
 		await root.$save(at('a.rs'));
 		expect(readFileSync(at('a.rs'), 'utf8')).toBe(engine.render(root).toString());
 	});
@@ -52,7 +52,7 @@ describe.each(['object', 'arena'] as const)('root.$save (%s)', (nodeStorage) => 
 		using engine = await createEngine(rust, { nodeStorage });
 		const [statement] = engine.parse('fn a() {}\n').statements();
 		expect((statement as unknown as { readonly $save?: unknown }).$save).toBeUndefined();
-		expect((engine.build.expressionStatement.withSemi(engine.build.identifier('a')) as unknown as { readonly $save?: unknown }).$save).toBeUndefined();
+		expect((engine.build.expressionStatement.terminated(engine.build.identifier('a')) as unknown as { readonly $save?: unknown }).$save).toBeUndefined();
 	});
 
 	it('refuses a root whose engine is disposed', async () => {

@@ -411,6 +411,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 			['UnionInIntersection', intersectionType(verbatimType('A | B'), typeIdentifier('C')), '(A | B) & C'],
 			['UnionElement', arrayType(verbatimType('A | B')), '(A | B)[]'],
 			['PlainElement', arrayType(verbatimType('A')), 'A[]'],
+			['UnionMember', unionType([verbatimType('A | B'), typeIdentifier('C')]), 'A | B | C'],
+			['IntersectionMember', intersectionType(verbatimType('A & B'), typeIdentifier('C')), 'A & B & C'],
 			['UnionLookup', lookupType(verbatimType('A | B'), literalType('k')), "(A | B)['k']"]
 		];
 		const text = await written('src/types.ts', { items: shapes.map(([name, type]) => ({ kind: 'typeAlias', name, exported: true, type })) });

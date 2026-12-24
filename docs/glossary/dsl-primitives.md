@@ -357,16 +357,16 @@ tree-sitter's CLI.
  *   1. **Two-arg** — `alias(rule, $.name)` or `alias(rule, 'name')`:
  *      delegates directly to the runtime's native `alias()`.
  *
- *   2. **One-arg placeholder** — `alias('assignment_eq')`:
+ *   2. **One-arg placeholder** — `alias('assignment_untyped')`:
  *      returns an `AliasPlaceholder` that `transform()`'s
  *      `resolvePatch` fills in with the original content at the
  *      patch target. Same pattern as `field('name')`.
  *
  *      In the override file:
- *        edit(original, { '1/0': alias('assignment_eq') })
+ *        edit(original, { '1/0': alias('assignment_untyped') })
  *
  *      resolvePatch produces:
- *        alias(original_content_at_1_0, { type: 'SYMBOL', name: 'assignment_eq' })
+ *        alias(original_content_at_1_0, { type: 'SYMBOL', name: 'assignment_untyped' })
  *
  * Import explicitly when you want the placeholder form:
  *
@@ -616,7 +616,7 @@ It carries no data; it is a placeholder like `arm.default`, recognised by
 
 The enclosing variants' names, outermost first, when this one is minted
 inside another variant's subtree. The minted rule composes through them
-(`_except_clause_exception_as`); the arm keeps its own short name.
+(`_except_clause_exception_named`); the arm keeps its own short name.
 
 #### `variantMintName`
 

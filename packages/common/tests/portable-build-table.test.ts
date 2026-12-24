@@ -63,10 +63,10 @@ describe('the portable build table', () => {
 	});
 
 	it('tells a struct form apart by the kinds its fields hold, through the list that holds them, or by the fields missing', () => {
-		const brace = armOf('rust', 'declaration.type.struct', rust.kinds.StructItemBrace);
+		const brace = armOf('rust', 'declaration.type.struct', rust.kinds.StructItemNamed);
 		const tuple = armOf('rust', 'declaration.type.struct', rust.kinds.StructItemTuple);
 		const unit = armOf('rust', 'declaration.type.struct', rust.kinds.StructItemUnit);
-		expect(brace.builder).toBe('structItemBrace');
+		expect(brace.builder).toBe('structItemNamed');
 		expect(brace.when).toContainEqual({ slot: 'fields', kinds: [rust.kinds.FieldDeclaration] });
 		expect(tuple.when).toContainEqual({ slot: 'fields', kinds: [rust.kinds.AttributedOrderedField] });
 		expect(unit.when).toContainEqual(expect.objectContaining({ absent: expect.arrayContaining(['fields']) }));
@@ -120,7 +120,7 @@ describe('the portable build table', () => {
 	});
 
 	it('picks a form that implies a modifier by the modifier', () => {
-		expect(armOf('rust', 'expression.reference', rust.kinds.ReferenceExpressionMut).when).toEqual([{ modifier: 'exclusive', set: true }, { absent: [], required: ['argument'] }]);
+		expect(armOf('rust', 'expression.reference', rust.kinds.ReferenceExpressionMutable).when).toEqual([{ modifier: 'exclusive', set: true }, { absent: [], required: ['argument'] }]);
 	});
 
 	it('gives the empty-list pick only to a seated envelope that holds nothing but layout: python\'s empty suite', () => {
@@ -135,8 +135,8 @@ describe('the portable build table', () => {
 	});
 
 	it("orders a match arm by its body's kinds, narrower first, and keys the last arm by the slot that holds it", () => {
-		expect(armsOf('rust', 'clause.case.match').map((arm) => arm.kind)).toEqual([rust.kinds.MatchArmBlockEnding, rust.kinds.MatchArmWithComma, rust.kinds.LastMatchArm]);
-		expect(armOf('rust', 'clause.case.match', rust.kinds.MatchArmBlockEnding).when).toContainEqual(expect.objectContaining({ slot: 'body' }));
+		expect(armsOf('rust', 'clause.case.match').map((arm) => arm.kind)).toEqual([rust.kinds.MatchArmBlock, rust.kinds.MatchArmExpression, rust.kinds.LastMatchArm]);
+		expect(armOf('rust', 'clause.case.match', rust.kinds.MatchArmBlock).when).toContainEqual(expect.objectContaining({ slot: 'body' }));
 		expect(armOf('rust', 'clause.case.match', rust.kinds.LastMatchArm).holders).toEqual([[rust.kinds.MatchBlockArms, 'arms']]);
 	});
 
@@ -187,12 +187,12 @@ describe('the portable build table', () => {
 		expect(tables.typescript.table.builders['importClause.defaultImport']).toBe('config');
 		const clause = armsOf('typescript', 'statement.export')
 			.flatMap((arm) => arm.slots)
-			.find((slot) => slot.name === 'exportClause' && slot.steps[0]?.builder === 'exportStatementDefaultFrom.clauseFrom');
+			.find((slot) => slot.name === 'exportClause' && slot.steps[0]?.builder === 'exportStatementDefaultFrom.named');
 		expect(clause!.steps[0]).toEqual({
 			key: 'content',
-			builder: 'exportStatementDefaultFrom.clauseFrom',
+			builder: 'exportStatementDefaultFrom.named',
 			mounted: { call: 'merge', key: 'content' },
-			kinds: [typescript.kinds.ExportStatementDefaultFromClauseFrom]
+			kinds: [typescript.kinds.ExportStatementDefaultFromNamed]
 		});
 	});
 
@@ -200,11 +200,11 @@ describe('the portable build table', () => {
 		const value = armsOf('typescript', 'statement.export.default')[0]!.slots.find((slot) => slot.name === 'value')!;
 		expect(value.steps[1]).toEqual({
 			key: 'content',
-			builder: 'exportStatementDefaultDeclaration.defaultKw.value',
+			builder: 'exportStatementDefaultDeclaration.default.value',
 			mounted: { call: 'child', key: 'content', outer: { call: 'keyedArgs', key: 'content', seats: 'direct' } },
-			kinds: [typescript.kinds.ExportStatementDefaultDeclarationDefaultKwValue]
+			kinds: [typescript.kinds.ExportStatementDefaultDeclarationDefaultValue]
 		});
-		expect(tables.typescript.table.builders['exportStatementDefaultDeclaration.defaultKw.value']).toBe('config');
+		expect(tables.typescript.table.builders['exportStatementDefaultDeclaration.default.value']).toBe('config');
 		const list = armsOf('python', 'clause.catch')[0]!.slots.flatMap((slot) => slot.seats.flatMap((seat) => seat.within ?? []));
 		expect(list).toContainEqual({
 			builder: 'exceptClause.exception.list',
@@ -216,8 +216,8 @@ describe('the portable build table', () => {
 
 	it("keys an arm built through its holder's mount by its own kind, and names the holder", () => {
 		const pub = armsOf('rust', 'modifier.visibility.public')[0]!;
-		expect(pub.kind).toBe(rust.kinds.VisibilityModifierPub);
-		expect(pub.builder).toBe('visibilityModifier.pub');
+		expect(pub.kind).toBe(rust.kinds.VisibilityModifierPublic);
+		expect(pub.builder).toBe('visibilityModifier.public');
 		expect(pub.mounted).toEqual({ call: 'child', key: 'content', holder: rust.kinds.VisibilityModifier });
 	});
 
@@ -269,7 +269,7 @@ describe('the portable build table', () => {
 
 	it('builds a function type through its two forms, each its own kind with nothing to preset', () => {
 		const [traitForm, fnForm] = armsOf('rust', 'type.expression.function');
-		expect([traitForm!.kind, fnForm!.kind]).toEqual([rust.kinds.FunctionTypeTraitForm, rust.kinds.FunctionTypeFnForm]);
+		expect([traitForm!.kind, fnForm!.kind]).toEqual([rust.kinds.FunctionTypeTrait, rust.kinds.FunctionTypePointer]);
 		expect([traitForm!.presets, fnForm!.presets]).toEqual([[], []]);
 		expect(traitForm!.when).toEqual([{ absent: ['extern', 'typeParameters'], required: ['trait'] }]);
 		expect(fnForm!.when).toEqual([{ absent: ['trait'], required: [] }]);

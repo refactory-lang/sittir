@@ -16,7 +16,7 @@ describe('the query modifier table', () => {
 	it("tests a function's keyword modifier by the presence of the function's own slot for it, default by the slot rustc names defaultness", () => {
 		for (const [flag, slot] of [['default', 'defaultness'], ['const', 'const'], ['async', 'async'], ['unsafe', 'unsafe']] as const)
 			expect(queryModifiers[TSKindId.FunctionItem]![flag]).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionItem, slot) });
-		expect(queryModifiers[TSKindId.FunctionTypeFnForm]!['unsafe']).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionTypeFnForm, 'unsafe') });
+		expect(queryModifiers[TSKindId.FunctionTypePointer]!['unsafe']).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionTypePointer, 'unsafe') });
 	});
 
 	it('declares no static on a function, a method or a method signature: a method\'s receiver is kept in its path', () => {
@@ -24,9 +24,9 @@ describe('the query modifier table', () => {
 	});
 
 	it('holds always for a modifier a variant form spells, whether captured as a token or a node', () => {
-		expect(queryModifiers[TSKindId.ReferenceExpressionRawConst]!['raw']).toEqual({ op: 'and', of: [] });
-		expect(queryModifiers[TSKindId.ReferenceExpressionMut]!['exclusive']).toEqual({ op: 'and', of: [] });
-		expect(queryModifiers[TSKindId.ReferenceExpressionRawMut]).toEqual({ raw: { op: 'and', of: [] }, writable: { op: 'and', of: [] } });
+		expect(queryModifiers[TSKindId.ReferenceExpressionRaw]!['raw']).toEqual({ op: 'and', of: [] });
+		expect(queryModifiers[TSKindId.ReferenceExpressionMutable]!['exclusive']).toEqual({ op: 'and', of: [] });
+		expect(queryModifiers[TSKindId.ReferenceExpressionRawMutable]).toEqual({ raw: { op: 'and', of: [] }, writable: { op: 'and', of: [] } });
 	});
 
 	it('tests a captured node by its stamped kind', () => {

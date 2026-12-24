@@ -139,12 +139,12 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly floatPoint: Overlay.Routes<Builders>['floatPoint'];
 	readonly floatLeadingPoint: Overlay.Routes<Builders>['floatLeadingPoint'];
 	readonly floatScientific: Builders['buildFloatScientific'];
-	readonly assignmentEq: Builders['buildAssignmentEq'];
-	readonly assignmentType: Builders['buildAssignmentType'];
+	readonly assignmentUntyped: Builders['buildAssignmentUntyped'];
+	readonly assignmentUninitialized: Builders['buildAssignmentUninitialized'];
 	readonly assignmentTyped: Builders['buildAssignmentTyped'];
 	readonly expressionStatementTuple: Builders['buildExpressionStatementTuple'];
 	readonly withClauseBare: Builders['buildWithClauseBare'];
-	readonly withClauseParen: Builders['buildWithClauseParen'];
+	readonly withClauseParenthesized: Builders['buildWithClauseParenthesized'];
 	readonly suiteInline: Builders['buildSuiteInline'];
 	readonly suiteBlock: Builders['buildSuiteBlock'];
 	readonly suiteEmpty: Builders['buildSuiteEmpty'];
@@ -270,31 +270,27 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const namedExpression: Overlay.Routes<Builders>['namedExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildNamedExpression')), { identifier: namedExpression$identifier } as const)
 	);
-	const exceptClauseException$as: Overlay.Routes<Builders>['exceptClauseException$as'] = K.exceptClauseException$as(
-		F.buildExceptClauseException,
-		$at('buildExceptClauseExceptionAs')
-	);
+	const exceptClauseException$named: Overlay.Routes<Builders>['exceptClauseException$named'] =
+		K.exceptClauseException$named(F.buildExceptClauseException, $at('buildExceptClauseExceptionNamed'));
 	const exceptClauseException$list: Overlay.Routes<Builders>['exceptClauseException$list'] =
 		K.exceptClauseException$list(F.buildExceptClauseException, $at('buildExceptClauseExceptionList'));
 	const exceptClauseException: Overlay.Routes<Builders>['exceptClauseException'] = Object.freeze({
-		as: exceptClauseException$as,
+		named: exceptClauseException$named,
 		list: exceptClauseException$list
 	} as const);
 	const exceptClause$exception: Overlay.Routes<Builders>['exceptClause$exception'] = K.exceptClause$exception(
 		$at('buildExceptClause'),
 		$at('buildExceptClauseException')
 	);
-	const exceptClause$exception$as: Overlay.Routes<Builders>['exceptClause$exception$as'] = K.exceptClause$exception$as(
-		$at('buildExceptClause'),
-		exceptClauseException.as
-	);
+	const exceptClause$exception$named: Overlay.Routes<Builders>['exceptClause$exception$named'] =
+		K.exceptClause$exception$named($at('buildExceptClause'), exceptClauseException.named);
 	const exceptClause$exception$list: Overlay.Routes<Builders>['exceptClause$exception$list'] =
 		K.exceptClause$exception$list($at('buildExceptClause'), exceptClauseException.list);
 	const exceptClause: Overlay.Routes<Builders>['exceptClause'] = Object.freeze(
 		Object.assign(delegate($at('buildExceptClause')), {
 			exception: Object.freeze(
 				Object.assign(exceptClause$exception, {
-					as: exceptClause$exception$as,
+					named: exceptClause$exception$named,
 					list: exceptClause$exception$list
 				} as const)
 			)
@@ -318,9 +314,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const withClause: Overlay.Routes<Builders>['withClause'] = Object.freeze(
 		Object.assign(
 			choiceBuilder($at('buildWithClauseBare'), $loose, (input: unknown) =>
-				nodeOfKind(input, TSKindId.WithClauseParen)
+				nodeOfKind(input, TSKindId.WithClauseParenthesized)
 			),
-			{ bare: $at('buildWithClauseBare'), paren: $at('buildWithClauseParen') } as const
+			{ bare: $at('buildWithClauseBare'), parenthesized: $at('buildWithClauseParenthesized') } as const
 		)
 	);
 	const suite: Overlay.Routes<Builders>['suite'] = Object.freeze(
@@ -358,8 +354,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		parenthesized: $at('buildParenthesizedPattern')
 	} as const);
 	const assignment: Overlay.Routes<Builders>['assignment'] = Object.freeze({
-		eq: $at('buildAssignmentEq'),
-		type: $at('buildAssignmentType'),
+		untyped: $at('buildAssignmentUntyped'),
+		uninitialized: $at('buildAssignmentUninitialized'),
 		typed: $at('buildAssignmentTyped')
 	} as const);
 	const escapeSequence: Overlay.Routes<Builders>['escapeSequence'] = Object.freeze(
@@ -1560,14 +1556,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		F.buildExpressionStatement,
 		$at('buildExpressionStatementTuple')
 	);
-	const expressionStatement$eq: Overlay.Routes<Builders>['expressionStatement$eq'] = K.expressionStatement$eq(
-		F.buildExpressionStatement,
-		$at('buildAssignmentEq')
-	);
-	const expressionStatement$type: Overlay.Routes<Builders>['expressionStatement$type'] = K.expressionStatement$type(
-		F.buildExpressionStatement,
-		$at('buildAssignmentType')
-	);
+	const expressionStatement$untyped: Overlay.Routes<Builders>['expressionStatement$untyped'] =
+		K.expressionStatement$untyped(F.buildExpressionStatement, $at('buildAssignmentUntyped'));
+	const expressionStatement$uninitialized: Overlay.Routes<Builders>['expressionStatement$uninitialized'] =
+		K.expressionStatement$uninitialized(F.buildExpressionStatement, $at('buildAssignmentUninitialized'));
 	const expressionStatement$typed: Overlay.Routes<Builders>['expressionStatement$typed'] = K.expressionStatement$typed(
 		F.buildExpressionStatement,
 		$at('buildAssignmentTyped')
@@ -1810,8 +1802,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				Object.assign(expressionStatement$named, { identifier: expressionStatement$named$identifier } as const)
 			),
 			tuple: expressionStatement$tuple,
-			eq: expressionStatement$eq,
-			type: expressionStatement$type,
+			untyped: expressionStatement$untyped,
+			uninitialized: expressionStatement$uninitialized,
 			typed: expressionStatement$typed,
 			augmentedAssignment: expressionStatement$augmentedAssignment,
 			yield: Object.freeze(
@@ -2504,12 +2496,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		floatPoint: floatPoint,
 		floatLeadingPoint: floatLeadingPoint,
 		floatScientific: $at('buildFloatScientific'),
-		assignmentEq: $at('buildAssignmentEq'),
-		assignmentType: $at('buildAssignmentType'),
+		assignmentUntyped: $at('buildAssignmentUntyped'),
+		assignmentUninitialized: $at('buildAssignmentUninitialized'),
 		assignmentTyped: $at('buildAssignmentTyped'),
 		expressionStatementTuple: $at('buildExpressionStatementTuple'),
 		withClauseBare: $at('buildWithClauseBare'),
-		withClauseParen: $at('buildWithClauseParen'),
+		withClauseParenthesized: $at('buildWithClauseParenthesized'),
 		suiteInline: $at('buildSuiteInline'),
 		suiteBlock: $at('buildSuiteBlock'),
 		suiteEmpty: $at('buildSuiteEmpty'),

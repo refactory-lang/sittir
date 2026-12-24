@@ -1,6 +1,6 @@
 /**
  * polymorph-dispatcher-throw.test.ts — asserts generated from() resolver
- * error behavior for a variant kind (python `assignment.eq`, the arm that
+ * error behavior for a variant kind (python `assignment.untyped`, the arm that
  * carries the parent's `left`; the parent itself is a pure choice).
  *
  * An unresolvable object/array slot value throws a clear error naming the
@@ -22,9 +22,9 @@ let assignment: Dispatcher;
 
 beforeAll(async () => {
 	const mod = (await import('../../../python/src/ir.ts' as string)) as {
-		ir: { assignment: Dispatcher & { eq: Dispatcher } };
+		ir: { assignment: Dispatcher & { untyped: Dispatcher } };
 	};
-	assignment = mod.ir.assignment.eq;
+	assignment = mod.ir.assignment.untyped;
 });
 
 describe('generated from() resolver — silent-failure gaps', () => {

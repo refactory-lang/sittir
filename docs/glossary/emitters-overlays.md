@@ -447,6 +447,10 @@ A slot whose route has a `minimum` builds its items through `atLeast` (`packages
 
 An arm a holder picks (one with `holders`) cases only the paths its own seats place, the seats of the slots its container owns among them (python's decorators, which `decorated_definition` fills for the definition it wraps): the others leave its slot's item type, their nodes with them, rather than being cased only to be refused (`heldOf` computes each arm's dropped and held paths once, for the cases and the item types alike). A slot's item type is the union of what any slot with the same paths takes (`InternedUnions`), with the members that name its own path beside it: the narrowings of the nodes a fold's path takes in that slot. A seat's item type narrows each held path's input to the arms that place it there (`ArmInput` over those arms' `$Slots`), and an arm whose slot holds a narrowed path narrows in turn, up to the root path functions. Inside a slot that is narrowed, every arm, holder or not, drops the paths its seats don't place. A path's root arms share one narrowing, the root input's. Arms that one seat picks between by the value, or that one owner's arms place in one slot, form a group the types can't tell apart: their arm functions and slot functions take the union of the group's narrowings, so each accepts whatever can reach it, and each still refuses at run time what its seats don't place (the `identifier.qualified` arms typescript picks between by the qualifier's kind; rust's `pattern.expression.call.construct`, whose tuple-struct and struct arms hold `identifier.qualified` in the expression and the type family). A seat's item type and an exported path function's parameter stay the union of only the arms that place the path at that seat. A group member states every slot its group narrows: its own items, `never` when none of its arms routes the slot (they refuse it as unrouted), or else the group's. A slot function's parameter is its group's `$Slots` entry where the group narrows the slot, and its own item type elsewhere. How far a narrowing climbs is worked out apart from the writing: a pass records each slot whose item type it writes, and `settle` applies `heldOf` to those records until nothing changes. The module is written again while a pass finds one more function that fails, or was written with other narrowed slots than its own records give. So it takes two or three passes, however long its chains of holders are.
 
+An arm's function, or the kind function of a slot, is written before the body that calls it goes on (`writtenFirst`), because what a body chooses depends on which of them can be built at all. Where a body names one that isn't written yet, it stops (`NamesUnwritten`); `writeFirst` writes that function, from its own list of the ones it has started, and then writes the body again. What the body had finished stays: its slots' functions, and in an unfinished one each case of the `switch` over the paths (`keptCases`), so a slot with many paths still writes each case once. A path's root function stops and is written again in the same way (`withNamesWritten`): besides the path's own arms, it names those of the container it builds for a fact. The functions of the generated module call each other along paths of more than a hundred arms, and written one inside the other they would need that depth of stack. A slot's own function is still written where a body names it: one slot function leads to another only through a container that holds slots, and the table spells those inside the seat, so they nest no deeper than the table does. A function that is started and not finished counts as one that can be built; if it fails after all, the next pass knows.
+
+A slot's function belongs to one route. Where an arm has several routes for a slot, or several containers hold a slot of that name for it, each has its own function, numbered in the order of the table (`slotFunctionStem`): python's class decorators have two, one for each container of a decorated class.
+
 A route with `reads` places only what its read keeps, as the interpreter's builder admits it. Before a route's steps become the containers it is wrapped in, each seat not inside a container of its own keeps only the kinds, leaf and tokens the route reads: the read walks the steps to the value itself. So python's docstring places a string and refuses a text, a number or another node. A seat inside a container narrows the same way unless the route reads its outer container whole (`readsWhole`): python's `statement.if` refuses a block on its elif route's else seat.
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::Frame`
@@ -547,11 +551,11 @@ The node a pinned builder returns.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::Expression`
 
-Any expression the pinned builders take: what a pair's `value` takes.
+Any expression the pinned builders take: the pinned build's expression supertype, with the built forms of an identifier, a decimal number, `true` and `false`.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::Primary`
 
-An expression a member access or a call can stand on: what a member expression's `object` takes.
+An expression a member access or a call can stand on: the pinned build's primary expression supertype, or a built identifier.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::Argument`
 
@@ -571,7 +575,11 @@ A `Statement` an `if` takes as its consequence: any but a declaration.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::TypeNode`
 
-The types the emitters write: a type name, a generic, a literal, a union, a lookup, a `typeof` query, an object type or a readonly type.
+The types the emitters write: a type identifier given as its name, any of the pinned build's types (a keyword type is its kind id), or a rest type.
+
+### `packages/codegen/src/emitters/pinned/code.ts::UnionArm`
+
+A type a union or an intersection takes as one member. The pinned `or_type_expression` holds no union of its own, so `codeKit`'s `union` spreads the members of a union it is handed before it builds.
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEntry`
 

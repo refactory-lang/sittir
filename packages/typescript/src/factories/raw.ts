@@ -204,10 +204,10 @@ export const buildImportStatementClauseFrom = dispatched(() => backend().buildIm
 export const buildYieldExpressionDelegate = dispatched(() => backend().buildYieldExpressionDelegate);
 export const buildOptionalChainMarker = O.buildOptionalChainMarker;
 export const buildImportSpecifierName = dispatched(() => backend().buildImportSpecifierName);
-export const buildImportSpecifierAs = dispatched(() => backend().buildImportSpecifierAs);
+export const buildImportSpecifierRenamed = dispatched(() => backend().buildImportSpecifierRenamed);
 export const buildParenthesizedExpressionTyped = dispatched(() => backend().buildParenthesizedExpressionTyped);
 export const buildParenthesizedExpressionSequence = dispatched(() => backend().buildParenthesizedExpressionSequence);
-export const buildExportStatementEqualsExport = dispatched(() => backend().buildExportStatementEqualsExport);
+export const buildExportStatementAssignment = dispatched(() => backend().buildExportStatementAssignment);
 export const buildExportStatementNamespaceExport = dispatched(() => backend().buildExportStatementNamespaceExport);
 export const buildCallExpressionCall = dispatched(() => backend().buildCallExpressionCall);
 export const buildCallExpressionTemplateCall = dispatched(() => backend().buildCallExpressionTemplateCall);
@@ -223,29 +223,27 @@ export const buildExportStatementDefaultFrom = dispatched(() => backend().buildE
 export const buildExportStatementDefaultDeclaration = dispatched(
 	() => backend().buildExportStatementDefaultDeclaration
 );
-export const buildExportStatementDefaultFromStarFrom = dispatched(
-	() => backend().buildExportStatementDefaultFromStarFrom
+export const buildExportStatementDefaultFromAll = dispatched(() => backend().buildExportStatementDefaultFromAll);
+export const buildExportStatementDefaultFromNamespace = dispatched(
+	() => backend().buildExportStatementDefaultFromNamespace
 );
-export const buildExportStatementDefaultFromNsFrom = dispatched(() => backend().buildExportStatementDefaultFromNsFrom);
-export const buildExportStatementDefaultFromClauseFrom = dispatched(
-	() => backend().buildExportStatementDefaultFromClauseFrom
+export const buildExportStatementDefaultFromNamed = dispatched(() => backend().buildExportStatementDefaultFromNamed);
+export const buildExportStatementDefaultDeclarationDefault = dispatched(
+	() => backend().buildExportStatementDefaultDeclarationDefault
 );
-export const buildExportStatementDefaultDeclarationDefaultKw = dispatched(
-	() => backend().buildExportStatementDefaultDeclarationDefaultKw
-);
-export const buildExportStatementDefaultDeclarationDefaultKwValue = dispatched(
-	() => backend().buildExportStatementDefaultDeclarationDefaultKwValue
+export const buildExportStatementDefaultDeclarationDefaultValue = dispatched(
+	() => backend().buildExportStatementDefaultDeclarationDefaultValue
 );
 export const buildVariableDeclaratorPlain = dispatched(() => backend().buildVariableDeclaratorPlain);
 export const buildVariableDeclaratorDefinite = dispatched(() => backend().buildVariableDeclaratorDefinite);
 export const buildMetaPropertyNewTarget = O.buildMetaPropertyNewTarget;
 export const buildMetaPropertyImportMeta = O.buildMetaPropertyImportMeta;
-export const buildForDeclarationVarKind = dispatched(() => backend().buildForDeclarationVarKind);
-export const buildForDeclarationLetConstKind = dispatched(() => backend().buildForDeclarationLetConstKind);
-export const buildForDeclarationUsingKind = dispatched(() => backend().buildForDeclarationUsingKind);
-export const buildForInitializerLetConstKind = dispatched(() => backend().buildForInitializerLetConstKind);
-export const buildForInitializerVarKind = dispatched(() => backend().buildForInitializerVarKind);
-export const buildForInitializerUsingKind = dispatched(() => backend().buildForInitializerUsingKind);
+export const buildForDeclarationFunctionScoped = dispatched(() => backend().buildForDeclarationFunctionScoped);
+export const buildForDeclarationBlockScoped = dispatched(() => backend().buildForDeclarationBlockScoped);
+export const buildForDeclarationDisposable = dispatched(() => backend().buildForDeclarationDisposable);
+export const buildForInitializerBlockScoped = dispatched(() => backend().buildForInitializerBlockScoped);
+export const buildForInitializerFunctionScoped = dispatched(() => backend().buildForInitializerFunctionScoped);
+export const buildForInitializerDisposable = dispatched(() => backend().buildForInitializerDisposable);
 export const buildSetterParameters = dispatched(() => backend().buildSetterParameters);
 export const buildSetterParameter = dispatched(() => backend().buildSetterParameter);
 export const buildMethodDefinitionPlain = dispatched(() => backend().buildMethodDefinitionPlain);
@@ -493,10 +491,10 @@ export const _factoryMap = {
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,
 	import_specifier_name: buildImportSpecifierName,
-	import_specifier_as: buildImportSpecifierAs,
+	import_specifier_renamed: buildImportSpecifierRenamed,
 	parenthesized_expression_typed: buildParenthesizedExpressionTyped,
 	parenthesized_expression_sequence: buildParenthesizedExpressionSequence,
-	export_statement_equals_export: buildExportStatementEqualsExport,
+	export_statement_assignment: buildExportStatementAssignment,
 	export_statement_namespace_export: buildExportStatementNamespaceExport,
 	call_expression_call: buildCallExpressionCall,
 	call_expression_template_call: buildCallExpressionTemplateCall,
@@ -510,21 +508,21 @@ export const _factoryMap = {
 	import_clause_default_import: buildImportClauseDefaultImport,
 	export_statement_default_from: buildExportStatementDefaultFrom,
 	export_statement_default_declaration: buildExportStatementDefaultDeclaration,
-	export_statement_default_from_star_from: buildExportStatementDefaultFromStarFrom,
-	export_statement_default_from_ns_from: buildExportStatementDefaultFromNsFrom,
-	export_statement_default_from_clause_from: buildExportStatementDefaultFromClauseFrom,
-	export_statement_default_declaration_default_kw: buildExportStatementDefaultDeclarationDefaultKw,
-	export_statement_default_declaration_default_kw_value: buildExportStatementDefaultDeclarationDefaultKwValue,
+	export_statement_default_from_all: buildExportStatementDefaultFromAll,
+	export_statement_default_from_namespace: buildExportStatementDefaultFromNamespace,
+	export_statement_default_from_named: buildExportStatementDefaultFromNamed,
+	export_statement_default_declaration_default: buildExportStatementDefaultDeclarationDefault,
+	export_statement_default_declaration_default_value: buildExportStatementDefaultDeclarationDefaultValue,
 	variable_declarator_plain: buildVariableDeclaratorPlain,
 	variable_declarator_definite: buildVariableDeclaratorDefinite,
 	meta_property_new_target: buildMetaPropertyNewTarget,
 	meta_property_import_meta: buildMetaPropertyImportMeta,
-	for_declaration_var_kind: buildForDeclarationVarKind,
-	for_declaration_let_const_kind: buildForDeclarationLetConstKind,
-	for_declaration_using_kind: buildForDeclarationUsingKind,
-	for_initializer_let_const_kind: buildForInitializerLetConstKind,
-	for_initializer_var_kind: buildForInitializerVarKind,
-	for_initializer_using_kind: buildForInitializerUsingKind,
+	for_declaration_function_scoped: buildForDeclarationFunctionScoped,
+	for_declaration_block_scoped: buildForDeclarationBlockScoped,
+	for_declaration_disposable: buildForDeclarationDisposable,
+	for_initializer_block_scoped: buildForInitializerBlockScoped,
+	for_initializer_function_scoped: buildForInitializerFunctionScoped,
+	for_initializer_disposable: buildForInitializerDisposable,
 	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,

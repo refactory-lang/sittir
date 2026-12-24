@@ -48,12 +48,12 @@
 (type_param_type_var (type) @bounds)
 (type_param_type_var_tuple) @declaration.type_parameter.variadic
 (type_param_param_spec) @declaration.type_parameter.parameters
-(assignment_eq left: (_) @name right: (_) @value) @declaration.variable
+(assignment_untyped left: (_) @name right: (_) @value) @declaration.variable
 (assignment_typed left: (_) @name right: (_) @value) @declaration.variable
-(assignment_type left: (_) @name) @declaration.variable
-((assignment_eq left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
+(assignment_uninitialized left: (_) @name) @declaration.variable
+((assignment_untyped left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
 ((assignment_typed left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
-((assignment_type left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
+((assignment_uninitialized left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
 (type_alias_statement) @declaration.type.type_alias
 (type_alias_statement type_parameters: (type_params (_) @typeParameters))
 
@@ -138,8 +138,8 @@
 (elif_clause alternative: (else_clause body: (suite_inline elements: (_) @alternative)))
 (elif_clause alternative: (else_clause body: (_) @dropped))
 (except_clause) @clause.except
-(except_clause (except_clause_exception (except_clause_exception_as value: (_) @type)))
-(except_clause (except_clause_exception (except_clause_exception_as alias: (_) @name)))
+(except_clause (except_clause_exception (except_clause_exception_named value: (_) @type)))
+(except_clause (except_clause_exception (except_clause_exception_named alias: (_) @name)))
 (except_clause (except_clause_exception (except_clause_exception_list) @type))
 (except_clause body: (suite_block (block statements: (_) @statements)))
 (except_clause body: (suite_inline elements: (_) @statements))

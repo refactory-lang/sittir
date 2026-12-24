@@ -20,7 +20,7 @@ describe('statement terminator', () => {
 describe('an authored field over a rule with variant forms', () => {
 	it('takes a variant form as the field value', () => {
 		const built = tsStrict.build.forInStatement({
-			target: tsStrict.build.forDeclaration.letConstKind({
+			target: tsStrict.build.forDeclaration.blockScoped({
 				kind: ts.kinds.ConstKeyword,
 				declarators: tsStrict.build.forBinding(tsStrict.build.identifier('item'))
 			}),

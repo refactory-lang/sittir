@@ -285,7 +285,7 @@ factories from the forwarding shape; that overload is this seating, derived
 from the hoisted fact instead, and emitted where the rest of it is.
 
 Kinds: typescript `_catch_clause_group`; rust `_match_block_arms`; and, once
-the four field-less declared groups carry the stamp, `_visibility_modifier_pub`,
+the four field-less declared groups carry the stamp, `_visibility_modifier_public`,
 `_visibility_modifier_in_path` and `_yield_from_clause` as arms of their
 parents' choices (shape 1) rather than kinds of their own.
 
@@ -391,7 +391,7 @@ case for a hoisted non-form kind, which the element seat replaces.
   `packages/tools/src/emit/factory-source.ts` (the three spellings), the
   generated examples, their ceiling and the package `examples-verify` rows.
 - Overrides: none. Surface change for the field-less declared groups: `ir.typeArgument`,
-  `ir.attributedParameter`, `ir.visibilityModifierPub`,
+  `ir.attributedParameter`, `ir.visibilityModifierPublic`,
   `ir.visibilityModifierInPath`, `ir.yieldFromClause` leave `ir`; their
   callers in examples and tests move to the parent.
 - All three generated packages, the generated examples and their ceiling,

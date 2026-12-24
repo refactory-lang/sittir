@@ -652,7 +652,7 @@ the arm index, and whether the choice was reached through an optional.
 // which wire's placeholder never looked up, leaving the hidden
 // rule BLANK → tree-sitter "Undefined symbol" on compile.
 // Nested-variant naming: when `parentKind` is already a hidden
-// rule (e.g. `_visibility_modifier_pub`, produced as an arm of
+// rule (e.g. `_visibility_modifier_public`, produced as an arm of
 // an outer polymorph), strip its leading underscore before
 // building the variant's visible kind name. Without stripping,
 // the inner visible name inherits the leading `_` and

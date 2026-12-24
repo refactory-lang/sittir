@@ -98,14 +98,14 @@ polymorph helpers need to appear explicitly.
 				// Body (unchanged from the 3-entry cascade this replaces):
 				//   `choice(
 				//     seq('export', choice(         // path 0 — from_arm
-				//       seq('*', _from_clause),                    // 0/1/0 — star_from
-				//       seq(namespace_export, _from_clause),       // 0/1/1 — ns_from
-				//       seq(export_clause, _from_clause),          // 0/1/2 — clause_from
+				//       seq('*', _from_clause),                    // 0/1/0 — all
+				//       seq(namespace_export, _from_clause),       // 0/1/1 — namespace
+				//       seq(export_clause, _from_clause),          // 0/1/2 — named
 				//       export_clause,                             // 0/1/3 — left unlabeled
 				//     ), _semicolon),
 				//     seq(repeat(field('decorator',…)), 'export', choice(  // path 1 — decl_arm
 				//       field('declaration', declaration),
-				//       seq('default', choice(                     // 1/2/1 — default_kw
+				//       seq('default', choice(                     // 1/2/1 — default
 				//         field('declaration', declaration),
 				//         seq(field('value', expression), _semicolon),  // 1/2/1/1/1 — value
 				//       )),
@@ -781,7 +781,7 @@ takes one patch per set.
 				// the `field('declaration', $.declaration)` arm of the two
 				// declaration-or-value choices with the bare `$.declaration`
 				// symbol (a literal rule object). Each choice is one union slot:
-				// its other arm is a lifted group (`default_kw`, then `value`), so
+				// its other arm is a lifted group (`default`, then `value`), so
 				// the slot spans two kinds and is stored as `content`. With the
 				// field in place the parser reported the declaration under the
 				// label `declaration` while storage held it in `content`, and the

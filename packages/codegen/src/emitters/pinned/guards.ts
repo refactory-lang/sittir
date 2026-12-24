@@ -10,14 +10,15 @@ import type {
 	PredicateInput
 } from '../inputs/guards.ts';
 import { codeKit, pinnedGapsOf, type Annotated, type B, type Built, type Expression, type Statement } from './code.ts';
+import type { PinnedKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 
 type AsType = Extract<Parameters<B['asExpression']>[0], { readonly expression: unknown }>['type'];
 
-export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt {
+export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const kit = codeKit(t);
-	const { id, dot, call, str, num, block, ret, header, specifier, typeSpecifier, imported, values, types, typeRef, union, shaped, binary, paren, constant, freeze, when } = kit;
+	const kit = codeKit(t, kinds);
+	const { id, dot, call, str, num, block, ret, header, specifier, typeSpecifier, imported, values, types, typeRef, union, shaped, binary, paren, constant, freeze, when, objectOf: objectLiteral } = kit;
 
 	const refExpr = (ref: KindRefInput) => ('id' in ref ? num(ref.id) : dot(id('TSKindId'), ref.member));
 	const refType = (ref: KindRefInput) => ('id' in ref ? t.literalType(num(ref.id)) : t.qualifiedIdentifier({ qualifier: 'TSKindId', name: ref.member }));
@@ -25,7 +26,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 	const typeOfDiscriminant = (discriminant: DiscriminantInput) => {
 		if (discriminant.form === 'number') return 'number';
 		if (discriminant.form === 'kinds') return unionOf(discriminant.refs);
-		return t.lookupType({ type: 'KindMembers', indexType: refType(discriminant.key) });
+		return t.lookupType({ objectType: 'KindMembers', indexType: refType(discriminant.key) });
 	};
 	const tagged = shaped('$type', 'number');
 	const subject = t.typeParameters(t.typeParameter({ name: 'T', constraint: t.constraint.extends(union([tagged, 'number'])) }));
@@ -33,24 +34,24 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 	const predicateParts = (predicate: PredicateInput) => {
 		if (predicate.form === 'seated') {
 			const seated = t.typeParameters(t.typeParameter({ name: 'T', constraint: t.constraint.extends(tagged) }));
-			return { typeParameters: seated, narrowed: t.intersectionType({ left: 'T', right: tagOf(unionOf(predicate.refs)) }) };
+			return { typeParameters: seated, narrowed: t.andTypeExpression('T', tagOf(unionOf(predicate.refs))) };
 		}
 		const discriminant = typeOfDiscriminant(predicate.discriminant);
 		if (predicate.form === 'narrow') return { typeParameters: subject, narrowed: typeRef('NarrowTo', 'T', discriminant) };
-		return { typeParameters: subject, narrowed: t.intersectionType({ left: typeRef('Extract', 'T', tagged), right: tagOf(discriminant) }) };
+		return { typeParameters: subject, narrowed: t.andTypeExpression(typeRef('Extract', 'T', tagged), tagOf(discriminant)) };
 	};
 	const signature = (predicate: PredicateInput) => {
 		const { typeParameters, narrowed } = predicateParts(predicate);
 		return {
 			typeParameters,
 			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'v', type: t.typeAnnotation('T') }))),
-			returnType: t.typePredicateAnnotation(t.typePredicate({ name: 'v', type: narrowed }))
+			returnType: t.typePredicateAnnotation(t.typePredicate({ parameter: 'v', type: narrowed }))
 		};
 	};
 	const memberKey = (name: string) => (/^\d+$/.test(name) ? num(Number(name)) : name === 'constructor' ? str(name) : name);
 	const memberTypeOf = (member: GuardMemberTypeInput): Built<B['propertySignature']> | Built<B['methodSignaturePlain']> | Built<B['callSignature']> => {
 		if (member.form === 'method') return t.methodSignaturePlain({ name: memberKey(member.name), ...signature(member.predicate) });
-		if (member.form === 'nested') return t.propertySignature({ name: member.name, type: t.typeAnnotation(t.lookupType({ type: 'IsGuards', indexType: t.literalType(str(member.guardKey)) })) });
+		if (member.form === 'nested') return t.propertySignature({ name: member.name, type: t.typeAnnotation(t.lookupType({ objectType: 'IsGuards', indexType: t.literalType(str(member.guardKey)) })) });
 		return t.propertySignature({ readonly: true, name: member.name, type: t.typeAnnotation(objectOf(member.predicate, member.members)) });
 	};
 	const objectOf = (predicate: PredicateInput, members: readonly GuardMemberTypeInput[]) =>
@@ -65,7 +66,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 		parameters: t.formalParameters(
 			t.formalParametersElements(t.requiredParameter({ name: 'v', type: t.typeAnnotation(tagged) }), t.requiredParameter({ name: 'kind', type: t.typeAnnotation('K') }))
 		),
-		returnType: t.typePredicateAnnotation(t.typePredicate({ name: 'v', type: tagged }))
+		returnType: t.typePredicateAnnotation(t.typePredicate({ parameter: 'v', type: tagged }))
 	});
 	const rowOf = (row: MemberRowInput) => t.propertySignature({ name: t.computedPropertyName(refExpr(row.key)), type: t.typeAnnotation(unionOf(row.members)) });
 	const interfaceOf = (name: string, members: readonly (Built<B['propertySignature']> | Built<B['methodSignaturePlain']> | Built<B['callSignature']>)[]) => {
@@ -80,13 +81,13 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 	};
 	const fn = (name: string, params: Built<B['formalParameters']>, returns: Annotated, statements: readonly Statement[], typeParameters?: Built<B['typeParameters']>) =>
 		t.functionDeclaration({ name, ...(typeParameters === undefined ? {} : { typeParameters }), parameters: params, returnType: t.typeAnnotation(returns), body: block(...statements) });
-	const newSet = (...items: Expression[]) => t.newExpression({ function: 'Set', typeArguments: t.typeArguments('number'), arguments: t.arguments(t.array(...items)) });
+	const newSet = (...items: Expression[]) => t.newExpression({ callee: 'Set', typeArguments: t.typeArguments(kinds.NumberKeyword), arguments: t.arguments(t.array(...items)) });
 	const setOfIds = (ids: readonly number[]) => newSet(...ids.map(num));
 	const readonlyNumbers = typeRef('ReadonlySet', 'number');
 	const mapOfNumbers = (rows?: readonly (readonly [Expression, Expression])[]) =>
 		t.newExpression({
-			function: 'Map',
-			typeArguments: t.typeArguments('number', readonlyNumbers),
+			callee: 'Map',
+			typeArguments: t.typeArguments(kinds.NumberKeyword, readonlyNumbers),
 			arguments: rows === undefined ? t.arguments() : t.arguments(t.array(...rows.map(([key, value]) => t.array(key, value))))
 		});
 	const valueOf = (value: GuardValueInput): Expression => {
@@ -100,9 +101,9 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 			case 'set':
 				return call(id('_sg'), id(value.set));
 			case 'empty':
-				return call(id('_sg'), t.newExpression({ function: 'Set', typeArguments: t.typeArguments('number'), arguments: t.arguments() }));
+				return call(id('_sg'), t.newExpression({ callee: 'Set', typeArguments: t.typeArguments(kinds.NumberKeyword), arguments: t.arguments() }));
 			case 'tree':
-				return call(id('_vg'), valueOf(value.base), t.object(...value.members.map(({ name, value: member }) => t.pair({ key: key(name), value: valueOf(member) }))));
+				return call(id('_vg'), valueOf(value.base), objectLiteral(value.members.map(({ name, value: member }) => t.pair({ key: key(name), value: valueOf(member) }))));
 			case 'seat':
 				return call(
 					id('_at'),
@@ -116,8 +117,8 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 	const key = (name: string) => (/^\d+$/.test(name) ? num(Number(name)) : kit.key(name));
 	const declared = (list: readonly GuardConstInput[]) => list.map(({ name, value }) => constant(name, valueOf(value)));
 	const tableOf = (list: readonly { readonly key: string; readonly value: GuardValueInput }[]) => list.map((entry) => t.pair({ key: key(entry.key), value: valueOf(entry.value) }));
-	const unknown = 'unknown';
-	const boolean = 'boolean';
+	const unknown = kinds.UnknownKeyword;
+	const boolean = kinds.BooleanKeyword;
 	const asUnknown = (value: Expression, type: AsType) =>
 		t.asExpression({ expression: t.asExpression({ expression: value, type: unknown }), type });
 	const predicateType = t.functionType({ parameters: parameters(parameter('v', unknown)), returnType: boolean });
@@ -138,12 +139,12 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 		t.lexicalDeclaration({ kind: 'let', declarators: [t.variableDeclaratorPlain({ name: 'single', value: call(dot(id('_single'), 'get'), id('kind')) })] }),
 		when(
 			binary(id('single'), '===', undefinedId),
-			t.expressionStatement(call(dot(id('_single'), 'set'), id('kind'), paren(t.assignmentExpression({ left: id('single'), right: t.newExpression({ function: 'Set', arguments: t.arguments(t.array(id('kind'))) }) }))))
+			t.expressionStatement(call(dot(id('_single'), 'set'), id('kind'), paren(t.assignmentExpression({ left: id('single'), right: t.newExpression({ callee: 'Set', arguments: t.arguments(t.array(id('kind'))) }) }))))
 		),
 		ret(id('single'))
 	]);
 	const isMember = exported(fn('isMember', parameters(parameter('kind', 'number'), parameter('type', 'number')), boolean, [ret(call(dot(call(id('_kinds'), id('kind')), 'has'), id('type')))]));
-	const membersOf = exported(fn('membersOf', parameters(parameter('kind', 'number')), t.readonlyType(t.arrayType('number')), [ret(t.array(t.spreadElement(call(id('_kinds'), id('kind')))))]));
+	const membersOf = exported(fn('membersOf', parameters(parameter('kind', 'number')), t.readonlyType(t.arrayType(kinds.NumberKeyword)), [ret(t.array(t.spreadElement(call(id('_kinds'), id('kind')))))]));
 	const generic = (name: string, constraint: Parameters<typeof t.constraint.extends>[0]) => t.typeParameters(t.typeParameter({ name, constraint: t.constraint.extends(constraint) }));
 	const variantFn = fn(
 		'_vg',
@@ -159,7 +160,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 			parameter('seat', 'string'),
 			parameter('guard', 'G'),
 			t.requiredParameter({ name: 'hoisted', value: t.false }),
-			t.optionalParameter({ name: 'stored', type: t.typeAnnotation('string') })
+			t.optionalParameter({ name: 'stored', type: t.typeAnnotation(kinds.StringKeyword) })
 		),
 		'G',
 		[
@@ -167,7 +168,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 			t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: 'forms', type: t.typeAnnotation(typeRef('Record', 'string', 'object')), value: t.object() })] }),
 			t.forInStatement({
 				operator: 'of',
-				target: t.forDeclaration.letConstKind({ kind: 'const', declarators: ['name'] }),
+				target: t.forDeclaration.letConstKind({ kind: 'const', declarators: 'name' }),
 				iterable: call(dot(id('Object'), 'keys'), id('guard')),
 				body: t.expressionStatement(
 					t.assignmentExpression({
@@ -195,13 +196,13 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 										'&&',
 										paren(
 											binary(
-												call(id('inner'), call(t.nonNullExpression(t.subscriptExpression({ object: paren(t.asExpression({ expression: id('v'), type: t.genericType({ name: 'Record', typeArguments: t.typeArguments('string', t.functionType({ parameters: parameters(), returnType: unknown })) }) })), index: id('seat') })))),
+												call(id('inner'), call(t.nonNullExpression(t.subscriptExpression({ object: paren(t.asExpression({ expression: id('v'), type: t.genericType({ type: 'Record', typeArguments: t.typeArguments(kinds.StringKeyword, t.functionType({ parameters: parameters(), returnType: unknown })) }) })), index: id('seat') })))),
 												'||',
 												paren(
 													binary(
 														binary(id('stored'), '!==', undefinedId),
 														'&&',
-														call(id('inner'), call(id('storedSlotRead'), t.asExpression({ expression: id('v'), type: 'object' }), id('seat'), id('stored'), t.false))
+														call(id('inner'), call(id('storedSlotRead'), t.asExpression({ expression: id('v'), type: kinds.ObjectKeyword }), id('seat'), id('stored'), t.false))
 													)
 												)
 											)
@@ -230,7 +231,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 		ret(
 			asUnknown(
 				freeze(
-					t.object(
+					objectLiteral([
 						...tableOf(input.structuralTable),
 						t.pair({
 							key: 'kind',
@@ -241,7 +242,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 							})
 						}),
 						...tableOf(input.otherTable)
-					)
+					])
 				),
 				'IsGuards'
 			)

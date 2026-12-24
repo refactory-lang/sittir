@@ -660,11 +660,11 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[413, 'yield_expression_delegate'],
 	[414, 'optional_chain_marker'],
 	[415, 'import_specifier_name'],
-	[416, 'import_specifier_as'],
+	[416, 'import_specifier_renamed'],
 	[417, 'parenthesized_expression_typed'],
 	[418, 'parenthesized_expression_sequence'],
 	[419, 'export_statement_default'],
-	[420, 'export_statement_equals_export'],
+	[420, 'export_statement_assignment'],
 	[421, 'export_statement_namespace_export'],
 	[422, 'call_expression_call'],
 	[423, 'call_expression_template_call'],
@@ -678,21 +678,21 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[431, 'import_clause_default_import'],
 	[432, 'export_statement_default_from'],
 	[433, 'export_statement_default_declaration'],
-	[434, 'export_statement_default_from_star_from'],
-	[435, 'export_statement_default_from_ns_from'],
-	[436, 'export_statement_default_from_clause_from'],
-	[437, 'export_statement_default_declaration_default_kw'],
-	[438, 'export_statement_default_declaration_default_kw_value'],
+	[434, 'export_statement_default_from_all'],
+	[435, 'export_statement_default_from_namespace'],
+	[436, 'export_statement_default_from_named'],
+	[437, 'export_statement_default_declaration_default'],
+	[438, 'export_statement_default_declaration_default_value'],
 	[439, 'variable_declarator_plain'],
 	[440, 'variable_declarator_definite'],
 	[441, 'meta_property_new_target'],
 	[442, 'meta_property_import_meta'],
-	[443, 'for_declaration_var_kind'],
-	[444, 'for_declaration_let_const_kind'],
-	[445, 'for_declaration_using_kind'],
-	[446, 'for_initializer_let_const_kind'],
-	[447, 'for_initializer_var_kind'],
-	[448, 'for_initializer_using_kind'],
+	[443, 'for_declaration_function_scoped'],
+	[444, 'for_declaration_block_scoped'],
+	[445, 'for_declaration_disposable'],
+	[446, 'for_initializer_block_scoped'],
+	[447, 'for_initializer_function_scoped'],
+	[448, 'for_initializer_disposable'],
 	[449, 'or_type_expression'],
 	[450, 'union_type_prefix'],
 	[451, 'and_type_expression'],
@@ -1179,11 +1179,11 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[413, 'yield_expression_delegate'],
 	[414, 'optional_chain_marker'],
 	[415, 'import_specifier_name'],
-	[416, 'import_specifier_as'],
+	[416, 'import_specifier_renamed'],
 	[417, 'parenthesized_expression_typed'],
 	[418, 'parenthesized_expression_sequence'],
 	[419, 'export_statement_default'],
-	[420, 'export_statement_equals_export'],
+	[420, 'export_statement_assignment'],
 	[421, 'export_statement_namespace_export'],
 	[422, 'call_expression_call'],
 	[423, 'call_expression_template_call'],
@@ -1197,21 +1197,21 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[431, 'import_clause_default_import'],
 	[432, 'export_statement_default_from'],
 	[433, 'export_statement_default_declaration'],
-	[434, 'export_statement_default_from_star_from'],
-	[435, 'export_statement_default_from_ns_from'],
-	[436, 'export_statement_default_from_clause_from'],
-	[437, 'export_statement_default_declaration_default_kw'],
-	[438, 'export_statement_default_declaration_default_kw_value'],
+	[434, 'export_statement_default_from_all'],
+	[435, 'export_statement_default_from_namespace'],
+	[436, 'export_statement_default_from_named'],
+	[437, 'export_statement_default_declaration_default'],
+	[438, 'export_statement_default_declaration_default_value'],
 	[439, 'variable_declarator_plain'],
 	[440, 'variable_declarator_definite'],
 	[441, 'meta_property_new_target'],
 	[442, 'meta_property_import_meta'],
-	[443, 'for_declaration_var_kind'],
-	[444, 'for_declaration_let_const_kind'],
-	[445, 'for_declaration_using_kind'],
-	[446, 'for_initializer_let_const_kind'],
-	[447, 'for_initializer_var_kind'],
-	[448, 'for_initializer_using_kind'],
+	[443, 'for_declaration_function_scoped'],
+	[444, 'for_declaration_block_scoped'],
+	[445, 'for_declaration_disposable'],
+	[446, 'for_initializer_block_scoped'],
+	[447, 'for_initializer_function_scoped'],
+	[448, 'for_initializer_disposable'],
 	[449, 'or_type_expression'],
 	[450, 'or_type_expression'],
 	[451, 'and_type_expression'],
@@ -2119,16 +2119,16 @@ export function kindIdFromName(kindName: string): TSKindId | 454 {
 			return TSKindId.OptionalChainMarker;
 		case 'import_specifier_name':
 			return TSKindId.ImportSpecifierName;
-		case 'import_specifier_as':
-			return TSKindId.ImportSpecifierAs;
+		case 'import_specifier_renamed':
+			return TSKindId.ImportSpecifierRenamed;
 		case 'parenthesized_expression_typed':
 			return TSKindId.ParenthesizedExpressionTyped;
 		case 'parenthesized_expression_sequence':
 			return TSKindId.ParenthesizedExpressionSequence;
 		case 'export_statement_default':
 			return TSKindId.ExportStatementDefault;
-		case 'export_statement_equals_export':
-			return TSKindId.ExportStatementEqualsExport;
+		case 'export_statement_assignment':
+			return TSKindId.ExportStatementAssignment;
 		case 'export_statement_namespace_export':
 			return TSKindId.ExportStatementNamespaceExport;
 		case 'call_expression_call':
@@ -2155,16 +2155,16 @@ export function kindIdFromName(kindName: string): TSKindId | 454 {
 			return TSKindId.ExportStatementDefaultFrom;
 		case 'export_statement_default_declaration':
 			return TSKindId.ExportStatementDefaultDeclaration;
-		case 'export_statement_default_from_star_from':
-			return TSKindId.ExportStatementDefaultFromStarFrom;
-		case 'export_statement_default_from_ns_from':
-			return TSKindId.ExportStatementDefaultFromNsFrom;
-		case 'export_statement_default_from_clause_from':
-			return TSKindId.ExportStatementDefaultFromClauseFrom;
-		case 'export_statement_default_declaration_default_kw':
-			return TSKindId.ExportStatementDefaultDeclarationDefaultKw;
-		case 'export_statement_default_declaration_default_kw_value':
-			return TSKindId.ExportStatementDefaultDeclarationDefaultKwValue;
+		case 'export_statement_default_from_all':
+			return TSKindId.ExportStatementDefaultFromAll;
+		case 'export_statement_default_from_namespace':
+			return TSKindId.ExportStatementDefaultFromNamespace;
+		case 'export_statement_default_from_named':
+			return TSKindId.ExportStatementDefaultFromNamed;
+		case 'export_statement_default_declaration_default':
+			return TSKindId.ExportStatementDefaultDeclarationDefault;
+		case 'export_statement_default_declaration_default_value':
+			return TSKindId.ExportStatementDefaultDeclarationDefaultValue;
 		case 'variable_declarator_plain':
 			return TSKindId.VariableDeclaratorPlain;
 		case 'variable_declarator_definite':
@@ -2173,18 +2173,18 @@ export function kindIdFromName(kindName: string): TSKindId | 454 {
 			return TSKindId.MetaPropertyNewTarget;
 		case 'meta_property_import_meta':
 			return TSKindId.MetaPropertyImportMeta;
-		case 'for_declaration_var_kind':
-			return TSKindId.ForDeclarationVarKind;
-		case 'for_declaration_let_const_kind':
-			return TSKindId.ForDeclarationLetConstKind;
-		case 'for_declaration_using_kind':
-			return TSKindId.ForDeclarationUsingKind;
-		case 'for_initializer_let_const_kind':
-			return TSKindId.ForInitializerLetConstKind;
-		case 'for_initializer_var_kind':
-			return TSKindId.ForInitializerVarKind;
-		case 'for_initializer_using_kind':
-			return TSKindId.ForInitializerUsingKind;
+		case 'for_declaration_function_scoped':
+			return TSKindId.ForDeclarationFunctionScoped;
+		case 'for_declaration_block_scoped':
+			return TSKindId.ForDeclarationBlockScoped;
+		case 'for_declaration_disposable':
+			return TSKindId.ForDeclarationDisposable;
+		case 'for_initializer_block_scoped':
+			return TSKindId.ForInitializerBlockScoped;
+		case 'for_initializer_function_scoped':
+			return TSKindId.ForInitializerFunctionScoped;
+		case 'for_initializer_disposable':
+			return TSKindId.ForInitializerDisposable;
 		case 'or_type_expression':
 			return TSKindId.OrTypeExpression;
 		case 'union_type_prefix':
@@ -2607,7 +2607,7 @@ export type LayoutKindId =
 // Scoped enums per supertype
 export enum ExportStatementKind {
 	ExportStatementDefault = 'export_statement_default',
-	ExportStatementEqualsExport = 'export_statement_equals_export',
+	ExportStatementAssignment = 'export_statement_assignment',
 	ExportStatementNamespaceExport = 'export_statement_namespace_export'
 }
 
@@ -2637,7 +2637,7 @@ export enum DeclarationKind {
 
 export enum ImportSpecifierKind {
 	ImportSpecifierName = 'import_specifier_name',
-	ImportSpecifierAs = 'import_specifier_as'
+	ImportSpecifierRenamed = 'import_specifier_renamed'
 }
 
 export enum StatementKind {
@@ -2880,9 +2880,9 @@ export enum EnumBodyElementKind {
 }
 
 export enum ForInitializerKind {
-	ForInitializerLetConstKind = 'for_initializer_let_const_kind',
-	ForInitializerVarKind = 'for_initializer_var_kind',
-	ForInitializerUsingKind = 'for_initializer_using_kind'
+	ForInitializerBlockScoped = 'for_initializer_block_scoped',
+	ForInitializerFunctionScoped = 'for_initializer_function_scoped',
+	ForInitializerDisposable = 'for_initializer_disposable'
 }
 
 export enum UnionTypeMemberKind {
@@ -2899,9 +2899,9 @@ export enum IntersectionTypeMemberKind {
 }
 
 export enum ForDeclarationKind {
-	ForDeclarationVarKind = 'for_declaration_var_kind',
-	ForDeclarationLetConstKind = 'for_declaration_let_const_kind',
-	ForDeclarationUsingKind = 'for_declaration_using_kind'
+	ForDeclarationFunctionScoped = 'for_declaration_function_scoped',
+	ForDeclarationBlockScoped = 'for_declaration_block_scoped',
+	ForDeclarationDisposable = 'for_declaration_disposable'
 }
 
 export enum NumberBigintKind {
@@ -10506,8 +10506,8 @@ export interface ImportSpecifierName {
 	readonly name: () => Identifier;
 }
 
-export interface ImportSpecifierAs {
-	readonly $type: TSKindId.ImportSpecifierAs;
+export interface ImportSpecifierRenamed {
+	readonly $type: TSKindId.ImportSpecifierRenamed;
 	readonly _type_only: boolean;
 	readonly _export: Identifier | String | TSKindId.DefaultKeyword;
 	readonly _name: Identifier;
@@ -10531,8 +10531,8 @@ export interface ImportSpecifierAs {
 		readonly name: _W1;
 	};
 	readonly __slotHints__?: {
-		readonly typeOnly: SlotHint<NonNullable<T.ImportSpecifierAs.Config>['typeOnly'], true>;
-		readonly export: SlotHint<NonNullable<T.ImportSpecifierAs.Config>['export']>;
+		readonly typeOnly: SlotHint<NonNullable<T.ImportSpecifierRenamed.Config>['typeOnly'], true>;
+		readonly export: SlotHint<NonNullable<T.ImportSpecifierRenamed.Config>['export']>;
 		readonly name: SlotHint<T.Identifier>;
 		readonly $listSlots: {
 			readonly export: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
@@ -10613,8 +10613,8 @@ export interface ParenthesizedExpressionSequence {
 	readonly sequenceExpression: () => NonEmptyArray<Expression>;
 }
 
-export interface ExportStatementEqualsExport {
-	readonly $type: TSKindId.ExportStatementEqualsExport;
+export interface ExportStatementAssignment {
+	readonly $type: TSKindId.ExportStatementAssignment;
 	readonly _value: Expression;
 	readonly _terminator: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	readonly __slotNames__?: {
@@ -10646,7 +10646,7 @@ export interface ExportStatementEqualsExport {
 	};
 	readonly __slotHints__?: {
 		readonly value: SlotHint<NonNullable<T.Expression>>;
-		readonly terminator: SlotHint<NonNullable<T.ExportStatementEqualsExport.Options>['terminator']>;
+		readonly terminator: SlotHint<NonNullable<T.ExportStatementAssignment.Options>['terminator']>;
 	};
 	readonly value: () => Expression;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
@@ -11049,9 +11049,9 @@ export interface ExportStatementDefaultFrom {
 	readonly $type: TSKindId.ExportStatementDefaultFrom;
 	readonly _type_only: boolean;
 	readonly _content:
-		| ExportStatementDefaultFromStarFrom
-		| ExportStatementDefaultFromNsFrom
-		| ExportStatementDefaultFromClauseFrom;
+		| ExportStatementDefaultFromAll
+		| ExportStatementDefaultFromNamespace
+		| ExportStatementDefaultFromNamed;
 	readonly _terminator: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	readonly __slotNames__?: {
 		readonly _type_only: 'typeOnly';
@@ -11071,22 +11071,22 @@ export interface ExportStatementDefaultFrom {
 	readonly __slotHints__?: {
 		readonly typeOnly: SlotHint<NonNullable<T.ExportStatementDefaultFrom.Config>['typeOnly'], true>;
 		readonly content: SlotHint<
-			T.ExportStatementDefaultFromStarFrom | T.ExportStatementDefaultFromNsFrom | T.ExportStatementDefaultFromClauseFrom
+			T.ExportStatementDefaultFromAll | T.ExportStatementDefaultFromNamespace | T.ExportStatementDefaultFromNamed
 		>;
 		readonly terminator: SlotHint<NonNullable<T.ExportStatementDefaultFrom.Options>['terminator']>;
 	};
 	readonly typeOnly: () => boolean;
 	readonly content: () =>
-		| ExportStatementDefaultFromStarFrom
-		| ExportStatementDefaultFromNsFrom
-		| ExportStatementDefaultFromClauseFrom;
+		| ExportStatementDefaultFromAll
+		| ExportStatementDefaultFromNamespace
+		| ExportStatementDefaultFromNamed;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
 }
 
 export interface ExportStatementDefaultDeclaration {
 	readonly $type: TSKindId.ExportStatementDefaultDeclaration;
 	readonly _attributes: readonly Decorator[];
-	readonly _content: Exclude<Declaration, UsingDeclaration> | ExportStatementDefaultDeclarationDefaultKw;
+	readonly _content: Exclude<Declaration, UsingDeclaration> | ExportStatementDefaultDeclarationDefault;
 	readonly __slotNames__?: {
 		readonly _attributes: 'attributes';
 		readonly _content: 'content';
@@ -11124,9 +11124,7 @@ export interface ExportStatementDefaultDeclaration {
 			true,
 			true
 		>;
-		readonly content: SlotHint<
-			Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKw
-		>;
+		readonly content: SlotHint<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefault>;
 	};
 	readonly attributes: () => readonly (
 		| Identifier
@@ -11134,11 +11132,11 @@ export interface ExportStatementDefaultDeclaration {
 		| DecoratorCallExpression
 		| DecoratorParenthesizedExpression
 	)[];
-	readonly content: () => Exclude<Declaration, UsingDeclaration> | ExportStatementDefaultDeclarationDefaultKw;
+	readonly content: () => Exclude<Declaration, UsingDeclaration> | ExportStatementDefaultDeclarationDefault;
 }
 
-export interface ExportStatementDefaultFromStarFrom {
-	readonly $type: TSKindId.ExportStatementDefaultFromStarFrom;
+export interface ExportStatementDefaultFromAll {
+	readonly $type: TSKindId.ExportStatementDefaultFromAll;
 	readonly _source: String;
 	readonly __slotNames__?: {
 		readonly _source: 'source';
@@ -11158,8 +11156,8 @@ export interface ExportStatementDefaultFromStarFrom {
 	readonly source: () => String;
 }
 
-export interface ExportStatementDefaultFromNsFrom {
-	readonly $type: TSKindId.ExportStatementDefaultFromNsFrom;
+export interface ExportStatementDefaultFromNamespace {
+	readonly $type: TSKindId.ExportStatementDefaultFromNamespace;
 	readonly _namespace_export: NamespaceExport;
 	readonly _source: String;
 	readonly __slotNames__?: {
@@ -11185,8 +11183,8 @@ export interface ExportStatementDefaultFromNsFrom {
 	readonly source: () => String;
 }
 
-export interface ExportStatementDefaultFromClauseFrom {
-	readonly $type: TSKindId.ExportStatementDefaultFromClauseFrom;
+export interface ExportStatementDefaultFromNamed {
+	readonly $type: TSKindId.ExportStatementDefaultFromNamed;
 	readonly _export_clause: ExportClause;
 	readonly _source?: String;
 	readonly __slotNames__?: {
@@ -11208,7 +11206,7 @@ export interface ExportStatementDefaultFromClauseFrom {
 		readonly source: _N1;
 	};
 	readonly __slotHints__?: {
-		readonly exportClause: SlotHint<NonNullable<T.ExportStatementDefaultFromClauseFrom.Config>['exportClause']>;
+		readonly exportClause: SlotHint<NonNullable<T.ExportStatementDefaultFromNamed.Config>['exportClause']>;
 		readonly source: SlotHint<T.String, true>;
 		readonly $listSlots: {
 			readonly exportClause: ListSlotHint<T.ExportClause.BuildArgs | [readonly []]>;
@@ -11219,8 +11217,8 @@ export interface ExportStatementDefaultFromClauseFrom {
 	readonly source: () => String | undefined;
 }
 
-export interface ExportStatementDefaultDeclarationDefaultKw {
-	readonly $type: TSKindId.ExportStatementDefaultDeclarationDefaultKw;
+export interface ExportStatementDefaultDeclarationDefault {
+	readonly $type: TSKindId.ExportStatementDefaultDeclarationDefault;
 	readonly _content:
 		| Exclude<
 				Declaration,
@@ -11234,7 +11232,7 @@ export interface ExportStatementDefaultDeclarationDefaultKw {
 				| UsingDeclaration
 				| VariableDeclaration
 		  >
-		| ExportStatementDefaultDeclarationDefaultKwValue;
+		| ExportStatementDefaultDeclarationDefaultValue;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
@@ -11255,7 +11253,7 @@ export interface ExportStatementDefaultDeclarationDefaultKw {
 					| T.UsingDeclaration
 					| T.VariableDeclaration
 			  >
-			| T.ExportStatementDefaultDeclarationDefaultKwValue
+			| T.ExportStatementDefaultDeclarationDefaultValue
 		>;
 	};
 	readonly content: () =>
@@ -11271,11 +11269,11 @@ export interface ExportStatementDefaultDeclarationDefaultKw {
 				| UsingDeclaration
 				| VariableDeclaration
 		  >
-		| ExportStatementDefaultDeclarationDefaultKwValue;
+		| ExportStatementDefaultDeclarationDefaultValue;
 }
 
-export interface ExportStatementDefaultDeclarationDefaultKwValue {
-	readonly $type: TSKindId.ExportStatementDefaultDeclarationDefaultKwValue;
+export interface ExportStatementDefaultDeclarationDefaultValue {
+	readonly $type: TSKindId.ExportStatementDefaultDeclarationDefaultValue;
 	readonly _value: Expression;
 	readonly _automatic_semicolon: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	readonly __slotNames__?: {
@@ -11308,7 +11306,7 @@ export interface ExportStatementDefaultDeclarationDefaultKwValue {
 	readonly __slotHints__?: {
 		readonly value: SlotHint<NonNullable<T.Expression>>;
 		readonly automaticSemicolon: SlotHint<
-			NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue.Options>['automaticSemicolon']
+			NonNullable<T.ExportStatementDefaultDeclarationDefaultValue.Options>['automaticSemicolon']
 		>;
 	};
 	readonly value: () => Expression;
@@ -11395,8 +11393,8 @@ export interface VariableDeclaratorDefinite {
 	readonly type: () => Type;
 }
 
-export interface ForDeclarationVarKind {
-	readonly $type: TSKindId.ForDeclarationVarKind;
+export interface ForDeclarationFunctionScoped {
+	readonly $type: TSKindId.ForDeclarationFunctionScoped;
 	readonly _declarators: ForBinding;
 	readonly __slotNames__?: {
 		readonly _declarators: 'declarators';
@@ -11416,8 +11414,8 @@ export interface ForDeclarationVarKind {
 	readonly declarators: () => Identifier | ObjectPattern | ArrayPattern;
 }
 
-export interface ForDeclarationLetConstKind {
-	readonly $type: TSKindId.ForDeclarationLetConstKind;
+export interface ForDeclarationBlockScoped {
+	readonly $type: TSKindId.ForDeclarationBlockScoped;
 	readonly _kind: TSKindId.LetKeyword | TSKindId.ConstKeyword;
 	readonly _declarators: ForBinding;
 	readonly _terminator?: TSKindId.AutomaticSemicolon | 0;
@@ -11441,17 +11439,17 @@ export interface ForDeclarationLetConstKind {
 		readonly declarators: _N14;
 	};
 	readonly __slotHints__?: {
-		readonly kind: SlotHint<NonNullable<T.ForDeclarationLetConstKind.Config>['kind']>;
-		readonly declarators: SlotHint<NonNullable<T.ForDeclarationLetConstKind.Config>['declarators']>;
-		readonly terminator: SlotHint<NonNullable<T.ForDeclarationLetConstKind.Options>['terminator'], true>;
+		readonly kind: SlotHint<NonNullable<T.ForDeclarationBlockScoped.Config>['kind']>;
+		readonly declarators: SlotHint<NonNullable<T.ForDeclarationBlockScoped.Config>['declarators']>;
+		readonly terminator: SlotHint<NonNullable<T.ForDeclarationBlockScoped.Options>['terminator'], true>;
 	};
 	readonly kind: () => TSKindId.LetKeyword | TSKindId.ConstKeyword;
 	readonly declarators: () => Identifier | ObjectPattern | ArrayPattern;
-	readonly terminator: () => NonNullable<T.ForDeclarationLetConstKind.Options>['terminator'] | undefined;
+	readonly terminator: () => NonNullable<T.ForDeclarationBlockScoped.Options>['terminator'] | undefined;
 }
 
-export interface ForDeclarationUsingKind {
-	readonly $type: TSKindId.ForDeclarationUsingKind;
+export interface ForDeclarationDisposable {
+	readonly $type: TSKindId.ForDeclarationDisposable;
 	readonly _async: boolean;
 	readonly _declarators: ForBinding;
 	readonly _terminator?: TSKindId.AutomaticSemicolon | 0;
@@ -11475,17 +11473,17 @@ export interface ForDeclarationUsingKind {
 		readonly declarators: _N14;
 	};
 	readonly __slotHints__?: {
-		readonly async: SlotHint<NonNullable<T.ForDeclarationUsingKind.Config>['async'], true>;
-		readonly declarators: SlotHint<NonNullable<T.ForDeclarationUsingKind.Config>['declarators']>;
-		readonly terminator: SlotHint<NonNullable<T.ForDeclarationUsingKind.Options>['terminator'], true>;
+		readonly async: SlotHint<NonNullable<T.ForDeclarationDisposable.Config>['async'], true>;
+		readonly declarators: SlotHint<NonNullable<T.ForDeclarationDisposable.Config>['declarators']>;
+		readonly terminator: SlotHint<NonNullable<T.ForDeclarationDisposable.Options>['terminator'], true>;
 	};
 	readonly async: () => boolean;
 	readonly declarators: () => Identifier | ObjectPattern | ArrayPattern;
-	readonly terminator: () => NonNullable<T.ForDeclarationUsingKind.Options>['terminator'] | undefined;
+	readonly terminator: () => NonNullable<T.ForDeclarationDisposable.Options>['terminator'] | undefined;
 }
 
-export interface ForInitializerLetConstKind {
-	readonly $type: TSKindId.ForInitializerLetConstKind;
+export interface ForInitializerBlockScoped {
+	readonly $type: TSKindId.ForInitializerBlockScoped;
 	readonly _kind: TSKindId.LetKeyword | TSKindId.ConstKeyword;
 	readonly _declarators: NonEmptyArray<VariableDeclarator>;
 	readonly __slotNames__?: {
@@ -11499,15 +11497,15 @@ export interface ForInitializerLetConstKind {
 		readonly declarators: _N5;
 	};
 	readonly __slotHints__?: {
-		readonly kind: SlotHint<NonNullable<T.ForInitializerLetConstKind.Config>['kind']>;
+		readonly kind: SlotHint<NonNullable<T.ForInitializerBlockScoped.Config>['kind']>;
 		readonly declarators: SlotHint<NonEmptyArray<T.VariableDeclarator>, false, true>;
 	};
 	readonly kind: () => TSKindId.LetKeyword | TSKindId.ConstKeyword;
 	readonly declarators: () => NonEmptyArray<VariableDeclarator>;
 }
 
-export interface ForInitializerVarKind {
-	readonly $type: TSKindId.ForInitializerVarKind;
+export interface ForInitializerFunctionScoped {
+	readonly $type: TSKindId.ForInitializerFunctionScoped;
 	readonly _declarators: NonEmptyArray<VariableDeclarator>;
 	readonly __slotNames__?: {
 		readonly _declarators: 'declarators';
@@ -11521,8 +11519,8 @@ export interface ForInitializerVarKind {
 	readonly declarators: () => NonEmptyArray<VariableDeclarator>;
 }
 
-export interface ForInitializerUsingKind {
-	readonly $type: TSKindId.ForInitializerUsingKind;
+export interface ForInitializerDisposable {
+	readonly $type: TSKindId.ForInitializerDisposable;
 	readonly _async: boolean;
 	readonly _declarators: NonEmptyArray<VariableDeclarator>;
 	readonly __slotNames__?: {
@@ -11536,7 +11534,7 @@ export interface ForInitializerUsingKind {
 		readonly declarators: _N5;
 	};
 	readonly __slotHints__?: {
-		readonly async: SlotHint<NonNullable<T.ForInitializerUsingKind.Config>['async'], true>;
+		readonly async: SlotHint<NonNullable<T.ForInitializerDisposable.Config>['async'], true>;
 		readonly declarators: SlotHint<NonEmptyArray<T.VariableDeclarator>, false, true>;
 	};
 	readonly async: () => boolean;
@@ -13314,7 +13312,11 @@ type _N2 =
 	| TSKindId.EscapeSequence
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle;
-type _N3 = TSKindId.Identifier | TSKindId.ImportSpecifiers | TSKindId.ImportSpecifierName | TSKindId.ImportSpecifierAs;
+type _N3 =
+	| TSKindId.Identifier
+	| TSKindId.ImportSpecifiers
+	| TSKindId.ImportSpecifierName
+	| TSKindId.ImportSpecifierRenamed;
 type _N4 = TSKindId.Identifier;
 type _N5 = TSKindId.Identifier | TSKindId.ObjectPattern | TSKindId.ArrayPattern;
 type _N6 =
@@ -14020,7 +14022,7 @@ type _N35 =
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
 	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.ExportStatementDefaultDeclarationDefaultKwValue;
+	| TSKindId.ExportStatementDefaultDeclarationDefaultValue;
 type _N36 =
 	| TSKindId.Identifier
 	| TSKindId.NumberHex
@@ -14185,7 +14187,7 @@ export type DefaultKeyword = TSKindId.DefaultKeyword;
 export type ConstKeyword = TSKindId.ConstKeyword;
 
 // Supertype unions
-export type ExportStatement = ExportStatementDefault | ExportStatementEqualsExport | ExportStatementNamespaceExport;
+export type ExportStatement = ExportStatementDefault | ExportStatementAssignment | ExportStatementNamespaceExport;
 
 export type Declaration =
 	| FunctionDeclaration
@@ -14204,7 +14206,7 @@ export type Declaration =
 	| ImportAlias
 	| AmbientDeclaration;
 
-export type ImportSpecifier = ImportSpecifierName | ImportSpecifierAs;
+export type ImportSpecifier = ImportSpecifierName | ImportSpecifierRenamed;
 
 export type Statement =
 	| ExportStatement
@@ -14356,9 +14358,9 @@ export type ClassBodyMember =
 
 export type EnumBodyElement = EnumBodyElementName | EnumAssignment;
 
-export type ForInitializer = ForInitializerLetConstKind | ForInitializerVarKind | ForInitializerUsingKind;
+export type ForInitializer = ForInitializerBlockScoped | ForInitializerFunctionScoped | ForInitializerDisposable;
 
-export type ForDeclaration = ForDeclarationVarKind | ForDeclarationLetConstKind | ForDeclarationUsingKind;
+export type ForDeclaration = ForDeclarationFunctionScoped | ForDeclarationBlockScoped | ForDeclarationDisposable;
 
 export type NumberBigint = NumberBigintHex | NumberBigintBinary | NumberBigintOctal | NumberBigintDecimal;
 
@@ -14718,10 +14720,10 @@ export interface OptionsHintMap {
 	importStatementClauseFrom: ImportStatementClauseFrom.Hints;
 	yieldExpressionDelegate: YieldExpressionDelegate.Hints;
 	importSpecifierName: ImportSpecifierName.Hints;
-	importSpecifierAs: ImportSpecifierAs.Hints;
+	importSpecifierRenamed: ImportSpecifierRenamed.Hints;
 	parenthesizedExpressionTyped: ParenthesizedExpressionTyped.Hints;
 	parenthesizedExpressionSequence: ParenthesizedExpressionSequence.Hints;
-	exportStatementEqualsExport: ExportStatementEqualsExport.Hints;
+	exportStatementAssignment: ExportStatementAssignment.Hints;
 	exportStatementNamespaceExport: ExportStatementNamespaceExport.Hints;
 	callExpressionCall: CallExpressionCall.Hints;
 	callExpressionTemplateCall: CallExpressionTemplateCall.Hints;
@@ -14734,19 +14736,19 @@ export interface OptionsHintMap {
 	importClauseDefaultImport: ImportClauseDefaultImport.Hints;
 	exportStatementDefaultFrom: ExportStatementDefaultFrom.Hints;
 	exportStatementDefaultDeclaration: ExportStatementDefaultDeclaration.Hints;
-	exportStatementDefaultFromStarFrom: ExportStatementDefaultFromStarFrom.Hints;
-	exportStatementDefaultFromNsFrom: ExportStatementDefaultFromNsFrom.Hints;
-	exportStatementDefaultFromClauseFrom: ExportStatementDefaultFromClauseFrom.Hints;
-	exportStatementDefaultDeclarationDefaultKw: ExportStatementDefaultDeclarationDefaultKw.Hints;
-	exportStatementDefaultDeclarationDefaultKwValue: ExportStatementDefaultDeclarationDefaultKwValue.Hints;
+	exportStatementDefaultFromAll: ExportStatementDefaultFromAll.Hints;
+	exportStatementDefaultFromNamespace: ExportStatementDefaultFromNamespace.Hints;
+	exportStatementDefaultFromNamed: ExportStatementDefaultFromNamed.Hints;
+	exportStatementDefaultDeclarationDefault: ExportStatementDefaultDeclarationDefault.Hints;
+	exportStatementDefaultDeclarationDefaultValue: ExportStatementDefaultDeclarationDefaultValue.Hints;
 	variableDeclaratorPlain: VariableDeclaratorPlain.Hints;
 	variableDeclaratorDefinite: VariableDeclaratorDefinite.Hints;
-	forDeclarationVarKind: ForDeclarationVarKind.Hints;
-	forDeclarationLetConstKind: ForDeclarationLetConstKind.Hints;
-	forDeclarationUsingKind: ForDeclarationUsingKind.Hints;
-	forInitializerLetConstKind: ForInitializerLetConstKind.Hints;
-	forInitializerVarKind: ForInitializerVarKind.Hints;
-	forInitializerUsingKind: ForInitializerUsingKind.Hints;
+	forDeclarationFunctionScoped: ForDeclarationFunctionScoped.Hints;
+	forDeclarationBlockScoped: ForDeclarationBlockScoped.Hints;
+	forDeclarationDisposable: ForDeclarationDisposable.Hints;
+	forInitializerBlockScoped: ForInitializerBlockScoped.Hints;
+	forInitializerFunctionScoped: ForInitializerFunctionScoped.Hints;
+	forInitializerDisposable: ForInitializerDisposable.Hints;
 	setterParameters: SetterParameters.Hints;
 	setterParameter: SetterParameter.Hints;
 	methodDefinitionPlain: MethodDefinitionPlain.Hints;
@@ -14812,13 +14814,13 @@ export namespace Program {
 				readonly enumDeclaration?: {
 					readonly after?: LayoutKindId;
 				};
+				readonly exportStatementAssignment?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly exportStatementDefaultDeclaration?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly exportStatementDefaultFrom?: {
-					readonly after?: LayoutKindId;
-				};
-				readonly exportStatementEqualsExport?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly exportStatementNamespaceExport?: {
@@ -15195,13 +15197,13 @@ export namespace StatementBlock {
 				readonly enumDeclaration?: {
 					readonly after?: LayoutKindId;
 				};
+				readonly exportStatementAssignment?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly exportStatementDefaultDeclaration?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly exportStatementDefaultFrom?: {
-					readonly after?: LayoutKindId;
-				};
-				readonly exportStatementEqualsExport?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly exportStatementNamespaceExport?: {
@@ -17810,10 +17812,10 @@ export namespace ImportSpecifiers {
 			readonly item?: {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
-				readonly importSpecifierAs?: {
+				readonly importSpecifierName?: {
 					readonly after?: LayoutKindId;
 				};
-				readonly importSpecifierName?: {
+				readonly importSpecifierRenamed?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly separator?: {
@@ -18319,13 +18321,13 @@ export namespace ObjectTypeContent {
 					| Delimiter.Both
 					| Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
+				readonly exportStatementAssignment?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly exportStatementDefaultDeclaration?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly exportStatementDefaultFrom?: {
-					readonly after?: LayoutKindId;
-				};
-				readonly exportStatementEqualsExport?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly exportStatementNamespaceExport?: {
@@ -18494,7 +18496,7 @@ export namespace ImportSpecifierName {
 	}
 }
 
-export namespace ImportSpecifierAs {
+export namespace ImportSpecifierRenamed {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18544,7 +18546,7 @@ export namespace ParenthesizedExpressionSequence {
 	}
 }
 
-export namespace ExportStatementEqualsExport {
+export namespace ExportStatementAssignment {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18732,7 +18734,7 @@ export namespace ExportStatementDefaultDeclaration {
 	}
 }
 
-export namespace ExportStatementDefaultFromStarFrom {
+export namespace ExportStatementDefaultFromAll {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18748,7 +18750,7 @@ export namespace ExportStatementDefaultFromStarFrom {
 	}
 }
 
-export namespace ExportStatementDefaultFromNsFrom {
+export namespace ExportStatementDefaultFromNamespace {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18761,7 +18763,7 @@ export namespace ExportStatementDefaultFromNsFrom {
 	}
 }
 
-export namespace ExportStatementDefaultFromClauseFrom {
+export namespace ExportStatementDefaultFromNamed {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18774,7 +18776,7 @@ export namespace ExportStatementDefaultFromClauseFrom {
 	}
 }
 
-export namespace ExportStatementDefaultDeclarationDefaultKw {
+export namespace ExportStatementDefaultDeclarationDefault {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18786,7 +18788,7 @@ export namespace ExportStatementDefaultDeclarationDefaultKw {
 	}
 }
 
-export namespace ExportStatementDefaultDeclarationDefaultKwValue {
+export namespace ExportStatementDefaultDeclarationDefaultValue {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18825,7 +18827,7 @@ export namespace VariableDeclaratorDefinite {
 	}
 }
 
-export namespace ForDeclarationVarKind {
+export namespace ForDeclarationFunctionScoped {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18837,7 +18839,7 @@ export namespace ForDeclarationVarKind {
 	}
 }
 
-export namespace ForDeclarationLetConstKind {
+export namespace ForDeclarationBlockScoped {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18856,7 +18858,7 @@ export namespace ForDeclarationLetConstKind {
 	}
 }
 
-export namespace ForDeclarationUsingKind {
+export namespace ForDeclarationDisposable {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18873,7 +18875,7 @@ export namespace ForDeclarationUsingKind {
 	}
 }
 
-export namespace ForInitializerLetConstKind {
+export namespace ForInitializerBlockScoped {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18907,7 +18909,7 @@ export namespace ForInitializerLetConstKind {
 	}
 }
 
-export namespace ForInitializerVarKind {
+export namespace ForInitializerFunctionScoped {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -18935,7 +18937,7 @@ export namespace ForInitializerVarKind {
 	}
 }
 
-export namespace ForInitializerUsingKind {
+export namespace ForInitializerDisposable {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -22531,19 +22533,19 @@ export interface ImportSpecifierNameNs extends NodeNs<
 	readonly LooseArgs: ImportSpecifierName.LooseArgs;
 }
 
-export interface ImportSpecifierAsNs extends NodeNs<
-	ImportSpecifierAs,
+export interface ImportSpecifierRenamedNs extends NodeNs<
+	ImportSpecifierRenamed,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ImportSpecifierAs.Bound,
+	ImportSpecifierRenamed.Bound,
 	never,
-	TSKindId.ImportSpecifierAs,
-	ImportSpecifierAs.Parsed,
+	TSKindId.ImportSpecifierRenamed,
+	ImportSpecifierRenamed.Parsed,
 	never
 > {
-	readonly BuildArgs: ImportSpecifierAs.BuildArgs;
-	readonly LooseArgs: ImportSpecifierAs.LooseArgs;
+	readonly BuildArgs: ImportSpecifierRenamed.BuildArgs;
+	readonly LooseArgs: ImportSpecifierRenamed.LooseArgs;
 }
 
 export interface ParenthesizedExpressionTypedNs extends NodeNs<
@@ -22576,19 +22578,19 @@ export interface ParenthesizedExpressionSequenceNs extends NodeNs<
 	readonly LooseArgs: ParenthesizedExpressionSequence.LooseArgs;
 }
 
-export interface ExportStatementEqualsExportNs extends NodeNs<
-	ExportStatementEqualsExport,
+export interface ExportStatementAssignmentNs extends NodeNs<
+	ExportStatementAssignment,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ExportStatementEqualsExport.Bound,
+	ExportStatementAssignment.Bound,
 	'value',
-	TSKindId.ExportStatementEqualsExport,
-	ExportStatementEqualsExport.Parsed,
+	TSKindId.ExportStatementAssignment,
+	ExportStatementAssignment.Parsed,
 	never
 > {
-	readonly BuildArgs: ExportStatementEqualsExport.BuildArgs;
-	readonly LooseArgs: ExportStatementEqualsExport.LooseArgs;
+	readonly BuildArgs: ExportStatementAssignment.BuildArgs;
+	readonly LooseArgs: ExportStatementAssignment.LooseArgs;
 }
 
 export interface ExportStatementNamespaceExportNs extends NodeNs<
@@ -22788,80 +22790,80 @@ export interface ExportStatementDefaultDeclarationNs extends NodeNs<
 	readonly LooseArgs: ExportStatementDefaultDeclaration.LooseArgs;
 }
 
-export interface ExportStatementDefaultFromStarFromNs extends NodeNs<
-	ExportStatementDefaultFromStarFrom,
+export interface ExportStatementDefaultFromAllNs extends NodeNs<
+	ExportStatementDefaultFromAll,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ExportStatementDefaultFromStarFrom.Bound,
+	ExportStatementDefaultFromAll.Bound,
 	'source',
-	TSKindId.ExportStatementDefaultFromStarFrom,
-	ExportStatementDefaultFromStarFrom.Parsed,
+	TSKindId.ExportStatementDefaultFromAll,
+	ExportStatementDefaultFromAll.Parsed,
 	never
 > {
-	readonly BuildArgs: ExportStatementDefaultFromStarFrom.BuildArgs;
-	readonly LooseArgs: ExportStatementDefaultFromStarFrom.LooseArgs;
+	readonly BuildArgs: ExportStatementDefaultFromAll.BuildArgs;
+	readonly LooseArgs: ExportStatementDefaultFromAll.LooseArgs;
 }
 
-export interface ExportStatementDefaultFromNsFromNs extends NodeNs<
-	ExportStatementDefaultFromNsFrom,
+export interface ExportStatementDefaultFromNamespaceNs extends NodeNs<
+	ExportStatementDefaultFromNamespace,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ExportStatementDefaultFromNsFrom.Bound,
+	ExportStatementDefaultFromNamespace.Bound,
 	never,
-	TSKindId.ExportStatementDefaultFromNsFrom,
-	ExportStatementDefaultFromNsFrom.Parsed,
+	TSKindId.ExportStatementDefaultFromNamespace,
+	ExportStatementDefaultFromNamespace.Parsed,
 	never
 > {
-	readonly BuildArgs: ExportStatementDefaultFromNsFrom.BuildArgs;
-	readonly LooseArgs: ExportStatementDefaultFromNsFrom.LooseArgs;
+	readonly BuildArgs: ExportStatementDefaultFromNamespace.BuildArgs;
+	readonly LooseArgs: ExportStatementDefaultFromNamespace.LooseArgs;
 }
 
-export interface ExportStatementDefaultFromClauseFromNs extends NodeNs<
-	ExportStatementDefaultFromClauseFrom,
+export interface ExportStatementDefaultFromNamedNs extends NodeNs<
+	ExportStatementDefaultFromNamed,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ExportStatementDefaultFromClauseFrom.Bound,
+	ExportStatementDefaultFromNamed.Bound,
 	never,
-	TSKindId.ExportStatementDefaultFromClauseFrom,
-	ExportStatementDefaultFromClauseFrom.Parsed,
+	TSKindId.ExportStatementDefaultFromNamed,
+	ExportStatementDefaultFromNamed.Parsed,
 	never,
 	'export_clause'
 > {
-	readonly BuildArgs: ExportStatementDefaultFromClauseFrom.BuildArgs;
-	readonly LooseArgs: ExportStatementDefaultFromClauseFrom.LooseArgs;
+	readonly BuildArgs: ExportStatementDefaultFromNamed.BuildArgs;
+	readonly LooseArgs: ExportStatementDefaultFromNamed.LooseArgs;
 }
 
-export interface ExportStatementDefaultDeclarationDefaultKwNs extends NodeNs<
-	ExportStatementDefaultDeclarationDefaultKw,
+export interface ExportStatementDefaultDeclarationDefaultNs extends NodeNs<
+	ExportStatementDefaultDeclarationDefault,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ExportStatementDefaultDeclarationDefaultKw.Bound,
+	ExportStatementDefaultDeclarationDefault.Bound,
 	'content',
-	TSKindId.ExportStatementDefaultDeclarationDefaultKw,
-	ExportStatementDefaultDeclarationDefaultKw.Parsed,
+	TSKindId.ExportStatementDefaultDeclarationDefault,
+	ExportStatementDefaultDeclarationDefault.Parsed,
 	never
 > {
-	readonly BuildArgs: ExportStatementDefaultDeclarationDefaultKw.BuildArgs;
-	readonly LooseArgs: ExportStatementDefaultDeclarationDefaultKw.LooseArgs;
+	readonly BuildArgs: ExportStatementDefaultDeclarationDefault.BuildArgs;
+	readonly LooseArgs: ExportStatementDefaultDeclarationDefault.LooseArgs;
 }
 
-export interface ExportStatementDefaultDeclarationDefaultKwValueNs extends NodeNs<
-	ExportStatementDefaultDeclarationDefaultKwValue,
+export interface ExportStatementDefaultDeclarationDefaultValueNs extends NodeNs<
+	ExportStatementDefaultDeclarationDefaultValue,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ExportStatementDefaultDeclarationDefaultKwValue.Bound,
+	ExportStatementDefaultDeclarationDefaultValue.Bound,
 	'value',
-	TSKindId.ExportStatementDefaultDeclarationDefaultKwValue,
-	ExportStatementDefaultDeclarationDefaultKwValue.Parsed,
+	TSKindId.ExportStatementDefaultDeclarationDefaultValue,
+	ExportStatementDefaultDeclarationDefaultValue.Parsed,
 	never
 > {
-	readonly BuildArgs: ExportStatementDefaultDeclarationDefaultKwValue.BuildArgs;
-	readonly LooseArgs: ExportStatementDefaultDeclarationDefaultKwValue.LooseArgs;
+	readonly BuildArgs: ExportStatementDefaultDeclarationDefaultValue.BuildArgs;
+	readonly LooseArgs: ExportStatementDefaultDeclarationDefaultValue.LooseArgs;
 }
 
 export interface VariableDeclaratorPlainNs extends NodeNs<
@@ -22895,95 +22897,95 @@ export interface VariableDeclaratorDefiniteNs extends NodeNs<
 	readonly LooseArgs: VariableDeclaratorDefinite.LooseArgs;
 }
 
-export interface ForDeclarationVarKindNs extends NodeNs<
-	ForDeclarationVarKind,
+export interface ForDeclarationFunctionScopedNs extends NodeNs<
+	ForDeclarationFunctionScoped,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ForDeclarationVarKind.Bound,
+	ForDeclarationFunctionScoped.Bound,
 	'declarators',
-	TSKindId.ForDeclarationVarKind,
-	ForDeclarationVarKind.Parsed,
+	TSKindId.ForDeclarationFunctionScoped,
+	ForDeclarationFunctionScoped.Parsed,
 	never,
 	never
 > {
-	readonly BuildArgs: ForDeclarationVarKind.BuildArgs;
-	readonly LooseArgs: ForDeclarationVarKind.LooseArgs;
+	readonly BuildArgs: ForDeclarationFunctionScoped.BuildArgs;
+	readonly LooseArgs: ForDeclarationFunctionScoped.LooseArgs;
 }
 
-export interface ForDeclarationLetConstKindNs extends NodeNs<
-	ForDeclarationLetConstKind,
+export interface ForDeclarationBlockScopedNs extends NodeNs<
+	ForDeclarationBlockScoped,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ForDeclarationLetConstKind.Bound,
+	ForDeclarationBlockScoped.Bound,
 	never,
-	TSKindId.ForDeclarationLetConstKind,
-	ForDeclarationLetConstKind.Parsed,
+	TSKindId.ForDeclarationBlockScoped,
+	ForDeclarationBlockScoped.Parsed,
 	never
 > {
-	readonly BuildArgs: ForDeclarationLetConstKind.BuildArgs;
-	readonly LooseArgs: ForDeclarationLetConstKind.LooseArgs;
+	readonly BuildArgs: ForDeclarationBlockScoped.BuildArgs;
+	readonly LooseArgs: ForDeclarationBlockScoped.LooseArgs;
 }
 
-export interface ForDeclarationUsingKindNs extends NodeNs<
-	ForDeclarationUsingKind,
+export interface ForDeclarationDisposableNs extends NodeNs<
+	ForDeclarationDisposable,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ForDeclarationUsingKind.Bound,
+	ForDeclarationDisposable.Bound,
 	never,
-	TSKindId.ForDeclarationUsingKind,
-	ForDeclarationUsingKind.Parsed,
+	TSKindId.ForDeclarationDisposable,
+	ForDeclarationDisposable.Parsed,
 	never
 > {
-	readonly BuildArgs: ForDeclarationUsingKind.BuildArgs;
-	readonly LooseArgs: ForDeclarationUsingKind.LooseArgs;
+	readonly BuildArgs: ForDeclarationDisposable.BuildArgs;
+	readonly LooseArgs: ForDeclarationDisposable.LooseArgs;
 }
 
-export interface ForInitializerLetConstKindNs extends NodeNs<
-	ForInitializerLetConstKind,
+export interface ForInitializerBlockScopedNs extends NodeNs<
+	ForInitializerBlockScoped,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ForInitializerLetConstKind.Bound,
+	ForInitializerBlockScoped.Bound,
 	never,
-	TSKindId.ForInitializerLetConstKind,
-	ForInitializerLetConstKind.Parsed,
+	TSKindId.ForInitializerBlockScoped,
+	ForInitializerBlockScoped.Parsed,
 	never
 > {
-	readonly BuildArgs: ForInitializerLetConstKind.BuildArgs;
-	readonly LooseArgs: ForInitializerLetConstKind.LooseArgs;
+	readonly BuildArgs: ForInitializerBlockScoped.BuildArgs;
+	readonly LooseArgs: ForInitializerBlockScoped.LooseArgs;
 }
 
-export interface ForInitializerVarKindNs extends NodeNs<
-	ForInitializerVarKind,
+export interface ForInitializerFunctionScopedNs extends NodeNs<
+	ForInitializerFunctionScoped,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ForInitializerVarKind.Bound,
+	ForInitializerFunctionScoped.Bound,
 	never,
-	TSKindId.ForInitializerVarKind,
-	ForInitializerVarKind.Parsed,
+	TSKindId.ForInitializerFunctionScoped,
+	ForInitializerFunctionScoped.Parsed,
 	never
 > {
-	readonly BuildArgs: ForInitializerVarKind.BuildArgs;
-	readonly LooseArgs: ForInitializerVarKind.LooseArgs;
+	readonly BuildArgs: ForInitializerFunctionScoped.BuildArgs;
+	readonly LooseArgs: ForInitializerFunctionScoped.LooseArgs;
 }
 
-export interface ForInitializerUsingKindNs extends NodeNs<
-	ForInitializerUsingKind,
+export interface ForInitializerDisposableNs extends NodeNs<
+	ForInitializerDisposable,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ForInitializerUsingKind.Bound,
+	ForInitializerDisposable.Bound,
 	never,
-	TSKindId.ForInitializerUsingKind,
-	ForInitializerUsingKind.Parsed,
+	TSKindId.ForInitializerDisposable,
+	ForInitializerDisposable.Parsed,
 	never
 > {
-	readonly BuildArgs: ForInitializerUsingKind.BuildArgs;
-	readonly LooseArgs: ForInitializerUsingKind.LooseArgs;
+	readonly BuildArgs: ForInitializerDisposable.BuildArgs;
+	readonly LooseArgs: ForInitializerDisposable.LooseArgs;
 }
 
 export interface SetterParametersNs extends NodeNs<
@@ -23679,10 +23681,10 @@ export interface NamespaceMap {
 	[TSKindId.ImportStatementClauseFrom]: ImportStatementClauseFromNs;
 	[TSKindId.YieldExpressionDelegate]: YieldExpressionDelegateNs;
 	[TSKindId.ImportSpecifierName]: ImportSpecifierNameNs;
-	[TSKindId.ImportSpecifierAs]: ImportSpecifierAsNs;
+	[TSKindId.ImportSpecifierRenamed]: ImportSpecifierRenamedNs;
 	[TSKindId.ParenthesizedExpressionTyped]: ParenthesizedExpressionTypedNs;
 	[TSKindId.ParenthesizedExpressionSequence]: ParenthesizedExpressionSequenceNs;
-	[TSKindId.ExportStatementEqualsExport]: ExportStatementEqualsExportNs;
+	[TSKindId.ExportStatementAssignment]: ExportStatementAssignmentNs;
 	[TSKindId.ExportStatementNamespaceExport]: ExportStatementNamespaceExportNs;
 	[TSKindId.CallExpressionCall]: CallExpressionCallNs;
 	[TSKindId.CallExpressionTemplateCall]: CallExpressionTemplateCallNs;
@@ -23696,19 +23698,19 @@ export interface NamespaceMap {
 	[TSKindId.ImportClauseDefaultImport]: ImportClauseDefaultImportNs;
 	[TSKindId.ExportStatementDefaultFrom]: ExportStatementDefaultFromNs;
 	[TSKindId.ExportStatementDefaultDeclaration]: ExportStatementDefaultDeclarationNs;
-	[TSKindId.ExportStatementDefaultFromStarFrom]: ExportStatementDefaultFromStarFromNs;
-	[TSKindId.ExportStatementDefaultFromNsFrom]: ExportStatementDefaultFromNsFromNs;
-	[TSKindId.ExportStatementDefaultFromClauseFrom]: ExportStatementDefaultFromClauseFromNs;
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKw]: ExportStatementDefaultDeclarationDefaultKwNs;
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKwValue]: ExportStatementDefaultDeclarationDefaultKwValueNs;
+	[TSKindId.ExportStatementDefaultFromAll]: ExportStatementDefaultFromAllNs;
+	[TSKindId.ExportStatementDefaultFromNamespace]: ExportStatementDefaultFromNamespaceNs;
+	[TSKindId.ExportStatementDefaultFromNamed]: ExportStatementDefaultFromNamedNs;
+	[TSKindId.ExportStatementDefaultDeclarationDefault]: ExportStatementDefaultDeclarationDefaultNs;
+	[TSKindId.ExportStatementDefaultDeclarationDefaultValue]: ExportStatementDefaultDeclarationDefaultValueNs;
 	[TSKindId.VariableDeclaratorPlain]: VariableDeclaratorPlainNs;
 	[TSKindId.VariableDeclaratorDefinite]: VariableDeclaratorDefiniteNs;
-	[TSKindId.ForDeclarationVarKind]: ForDeclarationVarKindNs;
-	[TSKindId.ForDeclarationLetConstKind]: ForDeclarationLetConstKindNs;
-	[TSKindId.ForDeclarationUsingKind]: ForDeclarationUsingKindNs;
-	[TSKindId.ForInitializerLetConstKind]: ForInitializerLetConstKindNs;
-	[TSKindId.ForInitializerVarKind]: ForInitializerVarKindNs;
-	[TSKindId.ForInitializerUsingKind]: ForInitializerUsingKindNs;
+	[TSKindId.ForDeclarationFunctionScoped]: ForDeclarationFunctionScopedNs;
+	[TSKindId.ForDeclarationBlockScoped]: ForDeclarationBlockScopedNs;
+	[TSKindId.ForDeclarationDisposable]: ForDeclarationDisposableNs;
+	[TSKindId.ForInitializerBlockScoped]: ForInitializerBlockScopedNs;
+	[TSKindId.ForInitializerFunctionScoped]: ForInitializerFunctionScopedNs;
+	[TSKindId.ForInitializerDisposable]: ForInitializerDisposableNs;
 	[TSKindId.SetterParameters]: SetterParametersNs;
 	[TSKindId.SetterParameter]: SetterParameterNs;
 	[TSKindId.MethodDefinitionPlain]: MethodDefinitionPlainNs;
@@ -23955,10 +23957,10 @@ export interface BoundByKindId {
 	[TSKindId.ImportStatementClauseFrom]: ImportStatementClauseFrom.Bound;
 	[TSKindId.YieldExpressionDelegate]: YieldExpressionDelegate.Bound;
 	[TSKindId.ImportSpecifierName]: ImportSpecifierName.Bound;
-	[TSKindId.ImportSpecifierAs]: ImportSpecifierAs.Bound;
+	[TSKindId.ImportSpecifierRenamed]: ImportSpecifierRenamed.Bound;
 	[TSKindId.ParenthesizedExpressionTyped]: ParenthesizedExpressionTyped.Bound;
 	[TSKindId.ParenthesizedExpressionSequence]: ParenthesizedExpressionSequence.Bound;
-	[TSKindId.ExportStatementEqualsExport]: ExportStatementEqualsExport.Bound;
+	[TSKindId.ExportStatementAssignment]: ExportStatementAssignment.Bound;
 	[TSKindId.ExportStatementNamespaceExport]: ExportStatementNamespaceExport.Bound;
 	[TSKindId.CallExpressionCall]: CallExpressionCall.Bound;
 	[TSKindId.CallExpressionTemplateCall]: CallExpressionTemplateCall.Bound;
@@ -23972,19 +23974,19 @@ export interface BoundByKindId {
 	[TSKindId.ImportClauseDefaultImport]: ImportClauseDefaultImport.Bound;
 	[TSKindId.ExportStatementDefaultFrom]: ExportStatementDefaultFrom.Bound;
 	[TSKindId.ExportStatementDefaultDeclaration]: ExportStatementDefaultDeclaration.Bound;
-	[TSKindId.ExportStatementDefaultFromStarFrom]: ExportStatementDefaultFromStarFrom.Bound;
-	[TSKindId.ExportStatementDefaultFromNsFrom]: ExportStatementDefaultFromNsFrom.Bound;
-	[TSKindId.ExportStatementDefaultFromClauseFrom]: ExportStatementDefaultFromClauseFrom.Bound;
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKw]: ExportStatementDefaultDeclarationDefaultKw.Bound;
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKwValue]: ExportStatementDefaultDeclarationDefaultKwValue.Bound;
+	[TSKindId.ExportStatementDefaultFromAll]: ExportStatementDefaultFromAll.Bound;
+	[TSKindId.ExportStatementDefaultFromNamespace]: ExportStatementDefaultFromNamespace.Bound;
+	[TSKindId.ExportStatementDefaultFromNamed]: ExportStatementDefaultFromNamed.Bound;
+	[TSKindId.ExportStatementDefaultDeclarationDefault]: ExportStatementDefaultDeclarationDefault.Bound;
+	[TSKindId.ExportStatementDefaultDeclarationDefaultValue]: ExportStatementDefaultDeclarationDefaultValue.Bound;
 	[TSKindId.VariableDeclaratorPlain]: VariableDeclaratorPlain.Bound;
 	[TSKindId.VariableDeclaratorDefinite]: VariableDeclaratorDefinite.Bound;
-	[TSKindId.ForDeclarationVarKind]: ForDeclarationVarKind.Bound;
-	[TSKindId.ForDeclarationLetConstKind]: ForDeclarationLetConstKind.Bound;
-	[TSKindId.ForDeclarationUsingKind]: ForDeclarationUsingKind.Bound;
-	[TSKindId.ForInitializerLetConstKind]: ForInitializerLetConstKind.Bound;
-	[TSKindId.ForInitializerVarKind]: ForInitializerVarKind.Bound;
-	[TSKindId.ForInitializerUsingKind]: ForInitializerUsingKind.Bound;
+	[TSKindId.ForDeclarationFunctionScoped]: ForDeclarationFunctionScoped.Bound;
+	[TSKindId.ForDeclarationBlockScoped]: ForDeclarationBlockScoped.Bound;
+	[TSKindId.ForDeclarationDisposable]: ForDeclarationDisposable.Bound;
+	[TSKindId.ForInitializerBlockScoped]: ForInitializerBlockScoped.Bound;
+	[TSKindId.ForInitializerFunctionScoped]: ForInitializerFunctionScoped.Bound;
+	[TSKindId.ForInitializerDisposable]: ForInitializerDisposable.Bound;
 	[TSKindId.SetterParameters]: SetterParameters.Bound;
 	[TSKindId.SetterParameter]: SetterParameter.Bound;
 	[TSKindId.MethodDefinitionPlain]: MethodDefinitionPlain.Bound;
@@ -24203,10 +24205,10 @@ export interface ParsedByKindId {
 	[TSKindId.ImportStatementClauseFrom]: ImportStatementClauseFrom.Parsed;
 	[TSKindId.YieldExpressionDelegate]: YieldExpressionDelegate.Parsed;
 	[TSKindId.ImportSpecifierName]: ImportSpecifierName.Parsed;
-	[TSKindId.ImportSpecifierAs]: ImportSpecifierAs.Parsed;
+	[TSKindId.ImportSpecifierRenamed]: ImportSpecifierRenamed.Parsed;
 	[TSKindId.ParenthesizedExpressionTyped]: ParenthesizedExpressionTyped.Parsed;
 	[TSKindId.ParenthesizedExpressionSequence]: ParenthesizedExpressionSequence.Parsed;
-	[TSKindId.ExportStatementEqualsExport]: ExportStatementEqualsExport.Parsed;
+	[TSKindId.ExportStatementAssignment]: ExportStatementAssignment.Parsed;
 	[TSKindId.ExportStatementNamespaceExport]: ExportStatementNamespaceExport.Parsed;
 	[TSKindId.CallExpressionCall]: CallExpressionCall.Parsed;
 	[TSKindId.CallExpressionTemplateCall]: CallExpressionTemplateCall.Parsed;
@@ -24220,19 +24222,19 @@ export interface ParsedByKindId {
 	[TSKindId.ImportClauseDefaultImport]: ImportClauseDefaultImport.Parsed;
 	[TSKindId.ExportStatementDefaultFrom]: ExportStatementDefaultFrom.Parsed;
 	[TSKindId.ExportStatementDefaultDeclaration]: ExportStatementDefaultDeclaration.Parsed;
-	[TSKindId.ExportStatementDefaultFromStarFrom]: ExportStatementDefaultFromStarFrom.Parsed;
-	[TSKindId.ExportStatementDefaultFromNsFrom]: ExportStatementDefaultFromNsFrom.Parsed;
-	[TSKindId.ExportStatementDefaultFromClauseFrom]: ExportStatementDefaultFromClauseFrom.Parsed;
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKw]: ExportStatementDefaultDeclarationDefaultKw.Parsed;
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKwValue]: ExportStatementDefaultDeclarationDefaultKwValue.Parsed;
+	[TSKindId.ExportStatementDefaultFromAll]: ExportStatementDefaultFromAll.Parsed;
+	[TSKindId.ExportStatementDefaultFromNamespace]: ExportStatementDefaultFromNamespace.Parsed;
+	[TSKindId.ExportStatementDefaultFromNamed]: ExportStatementDefaultFromNamed.Parsed;
+	[TSKindId.ExportStatementDefaultDeclarationDefault]: ExportStatementDefaultDeclarationDefault.Parsed;
+	[TSKindId.ExportStatementDefaultDeclarationDefaultValue]: ExportStatementDefaultDeclarationDefaultValue.Parsed;
 	[TSKindId.VariableDeclaratorPlain]: VariableDeclaratorPlain.Parsed;
 	[TSKindId.VariableDeclaratorDefinite]: VariableDeclaratorDefinite.Parsed;
-	[TSKindId.ForDeclarationVarKind]: ForDeclarationVarKind.Parsed;
-	[TSKindId.ForDeclarationLetConstKind]: ForDeclarationLetConstKind.Parsed;
-	[TSKindId.ForDeclarationUsingKind]: ForDeclarationUsingKind.Parsed;
-	[TSKindId.ForInitializerLetConstKind]: ForInitializerLetConstKind.Parsed;
-	[TSKindId.ForInitializerVarKind]: ForInitializerVarKind.Parsed;
-	[TSKindId.ForInitializerUsingKind]: ForInitializerUsingKind.Parsed;
+	[TSKindId.ForDeclarationFunctionScoped]: ForDeclarationFunctionScoped.Parsed;
+	[TSKindId.ForDeclarationBlockScoped]: ForDeclarationBlockScoped.Parsed;
+	[TSKindId.ForDeclarationDisposable]: ForDeclarationDisposable.Parsed;
+	[TSKindId.ForInitializerBlockScoped]: ForInitializerBlockScoped.Parsed;
+	[TSKindId.ForInitializerFunctionScoped]: ForInitializerFunctionScoped.Parsed;
+	[TSKindId.ForInitializerDisposable]: ForInitializerDisposable.Parsed;
 	[TSKindId.SetterParameters]: SetterParameters.Parsed;
 	[TSKindId.SetterParameter]: SetterParameter.Parsed;
 	[TSKindId.MethodDefinitionPlain]: MethodDefinitionPlain.Parsed;
@@ -24623,10 +24625,10 @@ export interface TypeKeyOf {
 	[TSKindId.ImportStatementClauseFrom]: 'importStatementClauseFrom';
 	[TSKindId.YieldExpressionDelegate]: 'yieldExpressionDelegate';
 	[TSKindId.ImportSpecifierName]: 'importSpecifierName';
-	[TSKindId.ImportSpecifierAs]: 'importSpecifierAs';
+	[TSKindId.ImportSpecifierRenamed]: 'importSpecifierRenamed';
 	[TSKindId.ParenthesizedExpressionTyped]: 'parenthesizedExpressionTyped';
 	[TSKindId.ParenthesizedExpressionSequence]: 'parenthesizedExpressionSequence';
-	[TSKindId.ExportStatementEqualsExport]: 'exportStatementEqualsExport';
+	[TSKindId.ExportStatementAssignment]: 'exportStatementAssignment';
 	[TSKindId.ExportStatementNamespaceExport]: 'exportStatementNamespaceExport';
 	[TSKindId.CallExpressionCall]: 'callExpressionCall';
 	[TSKindId.CallExpressionTemplateCall]: 'callExpressionTemplateCall';
@@ -24640,19 +24642,19 @@ export interface TypeKeyOf {
 	[TSKindId.ImportClauseDefaultImport]: 'importClauseDefaultImport';
 	[TSKindId.ExportStatementDefaultFrom]: 'exportStatementDefaultFrom';
 	[TSKindId.ExportStatementDefaultDeclaration]: 'exportStatementDefaultDeclaration';
-	[TSKindId.ExportStatementDefaultFromStarFrom]: 'exportStatementDefaultFromStarFrom';
-	[TSKindId.ExportStatementDefaultFromNsFrom]: 'exportStatementDefaultFromNsFrom';
-	[TSKindId.ExportStatementDefaultFromClauseFrom]: 'exportStatementDefaultFromClauseFrom';
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKw]: 'exportStatementDefaultDeclarationDefaultKw';
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKwValue]: 'exportStatementDefaultDeclarationDefaultKwValue';
+	[TSKindId.ExportStatementDefaultFromAll]: 'exportStatementDefaultFromAll';
+	[TSKindId.ExportStatementDefaultFromNamespace]: 'exportStatementDefaultFromNamespace';
+	[TSKindId.ExportStatementDefaultFromNamed]: 'exportStatementDefaultFromNamed';
+	[TSKindId.ExportStatementDefaultDeclarationDefault]: 'exportStatementDefaultDeclarationDefault';
+	[TSKindId.ExportStatementDefaultDeclarationDefaultValue]: 'exportStatementDefaultDeclarationDefaultValue';
 	[TSKindId.VariableDeclaratorPlain]: 'variableDeclaratorPlain';
 	[TSKindId.VariableDeclaratorDefinite]: 'variableDeclaratorDefinite';
-	[TSKindId.ForDeclarationVarKind]: 'forDeclarationVarKind';
-	[TSKindId.ForDeclarationLetConstKind]: 'forDeclarationLetConstKind';
-	[TSKindId.ForDeclarationUsingKind]: 'forDeclarationUsingKind';
-	[TSKindId.ForInitializerLetConstKind]: 'forInitializerLetConstKind';
-	[TSKindId.ForInitializerVarKind]: 'forInitializerVarKind';
-	[TSKindId.ForInitializerUsingKind]: 'forInitializerUsingKind';
+	[TSKindId.ForDeclarationFunctionScoped]: 'forDeclarationFunctionScoped';
+	[TSKindId.ForDeclarationBlockScoped]: 'forDeclarationBlockScoped';
+	[TSKindId.ForDeclarationDisposable]: 'forDeclarationDisposable';
+	[TSKindId.ForInitializerBlockScoped]: 'forInitializerBlockScoped';
+	[TSKindId.ForInitializerFunctionScoped]: 'forInitializerFunctionScoped';
+	[TSKindId.ForInitializerDisposable]: 'forInitializerDisposable';
 	[TSKindId.SetterParameters]: 'setterParameters';
 	[TSKindId.SetterParameter]: 'setterParameter';
 	[TSKindId.MethodDefinitionPlain]: 'methodDefinitionPlain';
@@ -30942,14 +30944,15 @@ export namespace ImportSpecifierName {
 	export type Kind = TSKindId.ImportSpecifierName;
 }
 
-export namespace ImportSpecifierAs {
-	export type Config = ConfigFor<TSKindId.ImportSpecifierAs>;
-	export interface Bound extends BoundOf<T.ImportSpecifierAs, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ImportSpecifierAs['$type'];
+export namespace ImportSpecifierRenamed {
+	export type Config = ConfigFor<TSKindId.ImportSpecifierRenamed>;
+	export interface Bound extends BoundOf<T.ImportSpecifierRenamed, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ImportSpecifierRenamed['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ImportSpecifierAs, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ImportSpecifierAs['$type'];
+	export interface Parsed
+		extends ParsedOf<T.ImportSpecifierRenamed, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ImportSpecifierRenamed['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -30958,13 +30961,13 @@ export namespace ImportSpecifierAs {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ImportSpecifierAs['$type']>;
+		readonly $snapshot: () => Snapshot<T.ImportSpecifierRenamed['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ImportSpecifierAs>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ImportSpecifierAs>;
-	export type BuildArgs = [config: ConfigOf<T.ImportSpecifierAs>];
-	export type LooseArgs = [config: T.ImportSpecifierAs.Loose];
-	export type Kind = TSKindId.ImportSpecifierAs;
+	export type Loose = LooseFor<TSKindId.ImportSpecifierRenamed>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ImportSpecifierRenamed>;
+	export type BuildArgs = [config: ConfigOf<T.ImportSpecifierRenamed>];
+	export type LooseArgs = [config: T.ImportSpecifierRenamed.Loose];
+	export type Kind = TSKindId.ImportSpecifierRenamed;
 }
 
 export namespace ParenthesizedExpressionTyped {
@@ -31019,18 +31022,18 @@ export namespace ParenthesizedExpressionSequence {
 	export type Kind = TSKindId.ParenthesizedExpressionSequence;
 }
 
-export namespace ExportStatementEqualsExport {
-	export type Config = OmitEach<ConfigFor<TSKindId.ExportStatementEqualsExport>, 'terminator'>;
+export namespace ExportStatementAssignment {
+	export type Config = OmitEach<ConfigFor<TSKindId.ExportStatementAssignment>, 'terminator'>;
 	export type Options = {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
-	export interface Bound extends BoundOf<T.ExportStatementEqualsExport, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ExportStatementEqualsExport['$type'];
+	export interface Bound extends BoundOf<T.ExportStatementAssignment, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ExportStatementAssignment['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ExportStatementEqualsExport, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ExportStatementEqualsExport['$type'];
+		extends ParsedOf<T.ExportStatementAssignment, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ExportStatementAssignment['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31039,13 +31042,13 @@ export namespace ExportStatementEqualsExport {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ExportStatementEqualsExport['$type']>;
+		readonly $snapshot: () => Snapshot<T.ExportStatementAssignment['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ExportStatementEqualsExport>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementEqualsExport>;
-	export type BuildArgs = [value: Admit<T.Expression>, options?: T.ExportStatementEqualsExport.Options];
-	export type LooseArgs = [value: T.ExportStatementEqualsExport.Loose, options?: T.ExportStatementEqualsExport.Options];
-	export type Kind = TSKindId.ExportStatementEqualsExport;
+	export type Loose = LooseFor<TSKindId.ExportStatementAssignment>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementAssignment>;
+	export type BuildArgs = [value: Admit<T.Expression>, options?: T.ExportStatementAssignment.Options];
+	export type LooseArgs = [value: T.ExportStatementAssignment.Loose, options?: T.ExportStatementAssignment.Options];
+	export type Kind = TSKindId.ExportStatementAssignment;
 }
 
 export namespace ExportStatementNamespaceExport {
@@ -31445,16 +31448,15 @@ export namespace ExportStatementDefaultDeclaration {
 	export type Kind = TSKindId.ExportStatementDefaultDeclaration;
 }
 
-export namespace ExportStatementDefaultFromStarFrom {
-	export type Config = ConfigFor<TSKindId.ExportStatementDefaultFromStarFrom>;
-	export interface Bound
-		extends BoundOf<T.ExportStatementDefaultFromStarFrom, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ExportStatementDefaultFromStarFrom['$type'];
+export namespace ExportStatementDefaultFromAll {
+	export type Config = ConfigFor<TSKindId.ExportStatementDefaultFromAll>;
+	export interface Bound extends BoundOf<T.ExportStatementDefaultFromAll, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ExportStatementDefaultFromAll['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ExportStatementDefaultFromStarFrom, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ExportStatementDefaultFromStarFrom['$type'];
+		extends ParsedOf<T.ExportStatementDefaultFromAll, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ExportStatementDefaultFromAll['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31463,25 +31465,25 @@ export namespace ExportStatementDefaultFromStarFrom {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ExportStatementDefaultFromStarFrom['$type']>;
+		readonly $snapshot: () => Snapshot<T.ExportStatementDefaultFromAll['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ExportStatementDefaultFromStarFrom>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementDefaultFromStarFrom>;
+	export type Loose = LooseFor<TSKindId.ExportStatementDefaultFromAll>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementDefaultFromAll>;
 	export type BuildArgs = [value: Admit<T.String>];
-	export type LooseArgs = [value: T.ExportStatementDefaultFromStarFrom.Loose];
-	export type Kind = TSKindId.ExportStatementDefaultFromStarFrom;
+	export type LooseArgs = [value: T.ExportStatementDefaultFromAll.Loose];
+	export type Kind = TSKindId.ExportStatementDefaultFromAll;
 }
 
-export namespace ExportStatementDefaultFromNsFrom {
-	export type Config = ConfigFor<TSKindId.ExportStatementDefaultFromNsFrom>;
+export namespace ExportStatementDefaultFromNamespace {
+	export type Config = ConfigFor<TSKindId.ExportStatementDefaultFromNamespace>;
 	export interface Bound
-		extends BoundOf<T.ExportStatementDefaultFromNsFrom, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ExportStatementDefaultFromNsFrom['$type'];
+		extends BoundOf<T.ExportStatementDefaultFromNamespace, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ExportStatementDefaultFromNamespace['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ExportStatementDefaultFromNsFrom, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ExportStatementDefaultFromNsFrom['$type'];
+		extends ParsedOf<T.ExportStatementDefaultFromNamespace, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ExportStatementDefaultFromNamespace['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31490,25 +31492,24 @@ export namespace ExportStatementDefaultFromNsFrom {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ExportStatementDefaultFromNsFrom['$type']>;
+		readonly $snapshot: () => Snapshot<T.ExportStatementDefaultFromNamespace['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ExportStatementDefaultFromNsFrom>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementDefaultFromNsFrom>;
-	export type BuildArgs = [config: ConfigOf<T.ExportStatementDefaultFromNsFrom>];
-	export type LooseArgs = [config: T.ExportStatementDefaultFromNsFrom.Loose];
-	export type Kind = TSKindId.ExportStatementDefaultFromNsFrom;
+	export type Loose = LooseFor<TSKindId.ExportStatementDefaultFromNamespace>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementDefaultFromNamespace>;
+	export type BuildArgs = [config: ConfigOf<T.ExportStatementDefaultFromNamespace>];
+	export type LooseArgs = [config: T.ExportStatementDefaultFromNamespace.Loose];
+	export type Kind = TSKindId.ExportStatementDefaultFromNamespace;
 }
 
-export namespace ExportStatementDefaultFromClauseFrom {
-	export type Config = ConfigFor<TSKindId.ExportStatementDefaultFromClauseFrom>;
-	export interface Bound
-		extends BoundOf<T.ExportStatementDefaultFromClauseFrom, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ExportStatementDefaultFromClauseFrom['$type'];
+export namespace ExportStatementDefaultFromNamed {
+	export type Config = ConfigFor<TSKindId.ExportStatementDefaultFromNamed>;
+	export interface Bound extends BoundOf<T.ExportStatementDefaultFromNamed, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ExportStatementDefaultFromNamed['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ExportStatementDefaultFromClauseFrom, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ExportStatementDefaultFromClauseFrom['$type'];
+		extends ParsedOf<T.ExportStatementDefaultFromNamed, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ExportStatementDefaultFromNamed['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31517,29 +31518,29 @@ export namespace ExportStatementDefaultFromClauseFrom {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ExportStatementDefaultFromClauseFrom['$type']>;
+		readonly $snapshot: () => Snapshot<T.ExportStatementDefaultFromNamed['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ExportStatementDefaultFromClauseFrom>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementDefaultFromClauseFrom>;
-	export type BuildArgs = [config?: Partial<ConfigOf<T.ExportStatementDefaultFromClauseFrom>>];
-	export type LooseArgs = [config?: T.ExportStatementDefaultFromClauseFrom.Loose];
-	export type Kind = TSKindId.ExportStatementDefaultFromClauseFrom;
+	export type Loose = LooseFor<TSKindId.ExportStatementDefaultFromNamed>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementDefaultFromNamed>;
+	export type BuildArgs = [config?: Partial<ConfigOf<T.ExportStatementDefaultFromNamed>>];
+	export type LooseArgs = [config?: T.ExportStatementDefaultFromNamed.Loose];
+	export type Kind = TSKindId.ExportStatementDefaultFromNamed;
 }
 
-export namespace ExportStatementDefaultDeclarationDefaultKw {
-	export type Config = ConfigFor<TSKindId.ExportStatementDefaultDeclarationDefaultKw>;
+export namespace ExportStatementDefaultDeclarationDefault {
+	export type Config = ConfigFor<TSKindId.ExportStatementDefaultDeclarationDefault>;
 	export interface Bound
-		extends BoundOf<T.ExportStatementDefaultDeclarationDefaultKw, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ExportStatementDefaultDeclarationDefaultKw['$type'];
+		extends BoundOf<T.ExportStatementDefaultDeclarationDefault, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ExportStatementDefaultDeclarationDefault['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
 		extends
-			ParsedOf<T.ExportStatementDefaultDeclarationDefaultKw, ParsedByKindId>,
+			ParsedOf<T.ExportStatementDefaultDeclarationDefault, ParsedByKindId>,
 			NodeMethodsOf,
 			HoldsSource,
 			HoldsTree {
-		readonly $type: T.ExportStatementDefaultDeclarationDefaultKw['$type'];
+		readonly $type: T.ExportStatementDefaultDeclarationDefault['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31548,10 +31549,10 @@ export namespace ExportStatementDefaultDeclarationDefaultKw {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ExportStatementDefaultDeclarationDefaultKw['$type']>;
+		readonly $snapshot: () => Snapshot<T.ExportStatementDefaultDeclarationDefault['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ExportStatementDefaultDeclarationDefaultKw>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementDefaultDeclarationDefaultKw>;
+	export type Loose = LooseFor<TSKindId.ExportStatementDefaultDeclarationDefault>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementDefaultDeclarationDefault>;
 	export type BuildArgs = [
 		value: Admit<
 			| Exclude<
@@ -31566,33 +31567,33 @@ export namespace ExportStatementDefaultDeclarationDefaultKw {
 					| T.UsingDeclaration
 					| T.VariableDeclaration
 			  >
-			| T.ExportStatementDefaultDeclarationDefaultKwValue
+			| T.ExportStatementDefaultDeclarationDefaultValue
 		>
 	];
-	export type LooseArgs = [value: T.ExportStatementDefaultDeclarationDefaultKw.Loose];
-	export type Kind = TSKindId.ExportStatementDefaultDeclarationDefaultKw;
+	export type LooseArgs = [value: T.ExportStatementDefaultDeclarationDefault.Loose];
+	export type Kind = TSKindId.ExportStatementDefaultDeclarationDefault;
 }
 
-export namespace ExportStatementDefaultDeclarationDefaultKwValue {
+export namespace ExportStatementDefaultDeclarationDefaultValue {
 	export type Config = OmitEach<
-		ConfigFor<TSKindId.ExportStatementDefaultDeclarationDefaultKwValue>,
+		ConfigFor<TSKindId.ExportStatementDefaultDeclarationDefaultValue>,
 		'automaticSemicolon'
 	>;
 	export type Options = {
 		readonly automaticSemicolon?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	export interface Bound
-		extends BoundOf<T.ExportStatementDefaultDeclarationDefaultKwValue, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ExportStatementDefaultDeclarationDefaultKwValue['$type'];
+		extends BoundOf<T.ExportStatementDefaultDeclarationDefaultValue, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ExportStatementDefaultDeclarationDefaultValue['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
 		extends
-			ParsedOf<T.ExportStatementDefaultDeclarationDefaultKwValue, ParsedByKindId>,
+			ParsedOf<T.ExportStatementDefaultDeclarationDefaultValue, ParsedByKindId>,
 			NodeMethodsOf,
 			HoldsSource,
 			HoldsTree {
-		readonly $type: T.ExportStatementDefaultDeclarationDefaultKwValue['$type'];
+		readonly $type: T.ExportStatementDefaultDeclarationDefaultValue['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31601,19 +31602,19 @@ export namespace ExportStatementDefaultDeclarationDefaultKwValue {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ExportStatementDefaultDeclarationDefaultKwValue['$type']>;
+		readonly $snapshot: () => Snapshot<T.ExportStatementDefaultDeclarationDefaultValue['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ExportStatementDefaultDeclarationDefaultKwValue>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementDefaultDeclarationDefaultKwValue>;
+	export type Loose = LooseFor<TSKindId.ExportStatementDefaultDeclarationDefaultValue>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementDefaultDeclarationDefaultValue>;
 	export type BuildArgs = [
 		value: Admit<T.Expression>,
-		options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
+		options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
 	];
 	export type LooseArgs = [
-		value: T.ExportStatementDefaultDeclarationDefaultKwValue.Loose,
-		options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
+		value: T.ExportStatementDefaultDeclarationDefaultValue.Loose,
+		options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
 	];
-	export type Kind = TSKindId.ExportStatementDefaultDeclarationDefaultKwValue;
+	export type Kind = TSKindId.ExportStatementDefaultDeclarationDefaultValue;
 }
 
 export namespace VariableDeclaratorPlain {
@@ -31668,15 +31669,15 @@ export namespace VariableDeclaratorDefinite {
 	export type Kind = TSKindId.VariableDeclaratorDefinite;
 }
 
-export namespace ForDeclarationVarKind {
-	export type Config = ConfigFor<TSKindId.ForDeclarationVarKind>;
-	export interface Bound extends BoundOf<T.ForDeclarationVarKind, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ForDeclarationVarKind['$type'];
+export namespace ForDeclarationFunctionScoped {
+	export type Config = ConfigFor<TSKindId.ForDeclarationFunctionScoped>;
+	export interface Bound extends BoundOf<T.ForDeclarationFunctionScoped, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ForDeclarationFunctionScoped['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ForDeclarationVarKind, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ForDeclarationVarKind['$type'];
+		extends ParsedOf<T.ForDeclarationFunctionScoped, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ForDeclarationFunctionScoped['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31685,29 +31686,29 @@ export namespace ForDeclarationVarKind {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ForDeclarationVarKind['$type']>;
+		readonly $snapshot: () => Snapshot<T.ForDeclarationFunctionScoped['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ForDeclarationVarKind>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ForDeclarationVarKind>;
+	export type Loose = LooseFor<TSKindId.ForDeclarationFunctionScoped>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ForDeclarationFunctionScoped>;
 	export type BuildArgs =
 		| [value: Admit<T.ForBinding>]
 		| [value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>];
-	export type LooseArgs = [value: T.ForDeclarationVarKind.Loose];
-	export type Kind = TSKindId.ForDeclarationVarKind;
+	export type LooseArgs = [value: T.ForDeclarationFunctionScoped.Loose];
+	export type Kind = TSKindId.ForDeclarationFunctionScoped;
 }
 
-export namespace ForDeclarationLetConstKind {
-	export type Config = OmitEach<ConfigFor<TSKindId.ForDeclarationLetConstKind>, 'terminator'>;
+export namespace ForDeclarationBlockScoped {
+	export type Config = OmitEach<ConfigFor<TSKindId.ForDeclarationBlockScoped>, 'terminator'>;
 	export type Options = {
 		readonly terminator?: TSKindId.AutomaticSemicolon | null;
 	};
-	export interface Bound extends BoundOf<T.ForDeclarationLetConstKind, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ForDeclarationLetConstKind['$type'];
+	export interface Bound extends BoundOf<T.ForDeclarationBlockScoped, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ForDeclarationBlockScoped['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ForDeclarationLetConstKind, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ForDeclarationLetConstKind['$type'];
+		extends ParsedOf<T.ForDeclarationBlockScoped, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ForDeclarationBlockScoped['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31716,30 +31717,30 @@ export namespace ForDeclarationLetConstKind {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ForDeclarationLetConstKind['$type']>;
+		readonly $snapshot: () => Snapshot<T.ForDeclarationBlockScoped['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ForDeclarationLetConstKind>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ForDeclarationLetConstKind>;
+	export type Loose = LooseFor<TSKindId.ForDeclarationBlockScoped>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ForDeclarationBlockScoped>;
 	export type BuildArgs = [
-		config: OmitRegistered<ConfigOf<T.ForDeclarationLetConstKind>, 'terminator'>,
-		options?: T.ForDeclarationLetConstKind.Options
+		config: OmitRegistered<ConfigOf<T.ForDeclarationBlockScoped>, 'terminator'>,
+		options?: T.ForDeclarationBlockScoped.Options
 	];
-	export type LooseArgs = [config: T.ForDeclarationLetConstKind.Loose, options?: T.ForDeclarationLetConstKind.Options];
-	export type Kind = TSKindId.ForDeclarationLetConstKind;
+	export type LooseArgs = [config: T.ForDeclarationBlockScoped.Loose, options?: T.ForDeclarationBlockScoped.Options];
+	export type Kind = TSKindId.ForDeclarationBlockScoped;
 }
 
-export namespace ForDeclarationUsingKind {
-	export type Config = OmitEach<ConfigFor<TSKindId.ForDeclarationUsingKind>, 'terminator'>;
+export namespace ForDeclarationDisposable {
+	export type Config = OmitEach<ConfigFor<TSKindId.ForDeclarationDisposable>, 'terminator'>;
 	export type Options = {
 		readonly terminator?: TSKindId.AutomaticSemicolon | null;
 	};
-	export interface Bound extends BoundOf<T.ForDeclarationUsingKind, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ForDeclarationUsingKind['$type'];
+	export interface Bound extends BoundOf<T.ForDeclarationDisposable, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ForDeclarationDisposable['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ForDeclarationUsingKind, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ForDeclarationUsingKind['$type'];
+		extends ParsedOf<T.ForDeclarationDisposable, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ForDeclarationDisposable['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31748,27 +31749,27 @@ export namespace ForDeclarationUsingKind {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ForDeclarationUsingKind['$type']>;
+		readonly $snapshot: () => Snapshot<T.ForDeclarationDisposable['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ForDeclarationUsingKind>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ForDeclarationUsingKind>;
+	export type Loose = LooseFor<TSKindId.ForDeclarationDisposable>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ForDeclarationDisposable>;
 	export type BuildArgs = [
-		config: OmitRegistered<ConfigOf<T.ForDeclarationUsingKind>, 'terminator'>,
-		options?: T.ForDeclarationUsingKind.Options
+		config: OmitRegistered<ConfigOf<T.ForDeclarationDisposable>, 'terminator'>,
+		options?: T.ForDeclarationDisposable.Options
 	];
-	export type LooseArgs = [config: T.ForDeclarationUsingKind.Loose, options?: T.ForDeclarationUsingKind.Options];
-	export type Kind = TSKindId.ForDeclarationUsingKind;
+	export type LooseArgs = [config: T.ForDeclarationDisposable.Loose, options?: T.ForDeclarationDisposable.Options];
+	export type Kind = TSKindId.ForDeclarationDisposable;
 }
 
-export namespace ForInitializerLetConstKind {
-	export type Config = ConfigFor<TSKindId.ForInitializerLetConstKind>;
-	export interface Bound extends BoundOf<T.ForInitializerLetConstKind, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ForInitializerLetConstKind['$type'];
+export namespace ForInitializerBlockScoped {
+	export type Config = ConfigFor<TSKindId.ForInitializerBlockScoped>;
+	export interface Bound extends BoundOf<T.ForInitializerBlockScoped, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ForInitializerBlockScoped['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ForInitializerLetConstKind, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ForInitializerLetConstKind['$type'];
+		extends ParsedOf<T.ForInitializerBlockScoped, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ForInitializerBlockScoped['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31777,13 +31778,13 @@ export namespace ForInitializerLetConstKind {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ForInitializerLetConstKind['$type']>;
+		readonly $snapshot: () => Snapshot<T.ForInitializerBlockScoped['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ForInitializerLetConstKind>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ForInitializerLetConstKind>;
-	export type BuildArgs = [config: ConfigOf<T.ForInitializerLetConstKind>];
-	export type LooseArgs = [config: T.ForInitializerLetConstKind.Loose];
-	export type Kind = TSKindId.ForInitializerLetConstKind;
+	export type Loose = LooseFor<TSKindId.ForInitializerBlockScoped>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ForInitializerBlockScoped>;
+	export type BuildArgs = [config: ConfigOf<T.ForInitializerBlockScoped>];
+	export type LooseArgs = [config: T.ForInitializerBlockScoped.Loose];
+	export type Kind = TSKindId.ForInitializerBlockScoped;
 	type NonEmptySlots = Proven<
 		[
 			KeyRefusesEmpty<Config, 'declarators'>,
@@ -31793,15 +31794,15 @@ export namespace ForInitializerLetConstKind {
 	>;
 }
 
-export namespace ForInitializerVarKind {
-	export type Config = ConfigFor<TSKindId.ForInitializerVarKind>;
-	export interface Bound extends BoundOf<T.ForInitializerVarKind, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ForInitializerVarKind['$type'];
+export namespace ForInitializerFunctionScoped {
+	export type Config = ConfigFor<TSKindId.ForInitializerFunctionScoped>;
+	export interface Bound extends BoundOf<T.ForInitializerFunctionScoped, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ForInitializerFunctionScoped['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ForInitializerVarKind, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ForInitializerVarKind['$type'];
+		extends ParsedOf<T.ForInitializerFunctionScoped, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ForInitializerFunctionScoped['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31810,10 +31811,10 @@ export namespace ForInitializerVarKind {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ForInitializerVarKind['$type']>;
+		readonly $snapshot: () => Snapshot<T.ForInitializerFunctionScoped['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ForInitializerVarKind>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ForInitializerVarKind>;
+	export type Loose = LooseFor<TSKindId.ForInitializerFunctionScoped>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ForInitializerFunctionScoped>;
 	export type BuildArgs =
 		| [...children: NonEmptyArgs<Admit<T.VariableDeclarator>>]
 		| [children: ListItems<NonEmptyArgs<Admit<T.VariableDeclarator>>>];
@@ -31826,10 +31827,10 @@ export namespace ForInitializerVarKind {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.ForInitializerVarKind, 'declarators'>
+								BareNodesAt<T.ForInitializerFunctionScoped, 'declarators'>
 							>
 					  >
-					| [Admit<T.ForInitializerVarKind> | T.ForInitializerVarKind.LooseConfig]
+					| [Admit<T.ForInitializerFunctionScoped> | T.ForInitializerFunctionScoped.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -31839,12 +31840,12 @@ export namespace ForInitializerVarKind {
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
-							BareNodesAt<T.ForInitializerVarKind, 'declarators'>
+							BareNodesAt<T.ForInitializerFunctionScoped, 'declarators'>
 						>
 					>
 				>
 		  ];
-	export type Kind = TSKindId.ForInitializerVarKind;
+	export type Kind = TSKindId.ForInitializerFunctionScoped;
 	type NonEmptySlots = Proven<
 		[
 			KeyRefusesEmpty<Config, 'declarators'>,
@@ -31854,15 +31855,15 @@ export namespace ForInitializerVarKind {
 	>;
 }
 
-export namespace ForInitializerUsingKind {
-	export type Config = ConfigFor<TSKindId.ForInitializerUsingKind>;
-	export interface Bound extends BoundOf<T.ForInitializerUsingKind, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ForInitializerUsingKind['$type'];
+export namespace ForInitializerDisposable {
+	export type Config = ConfigFor<TSKindId.ForInitializerDisposable>;
+	export interface Bound extends BoundOf<T.ForInitializerDisposable, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ForInitializerDisposable['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ForInitializerUsingKind, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ForInitializerUsingKind['$type'];
+		extends ParsedOf<T.ForInitializerDisposable, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ForInitializerDisposable['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -31871,13 +31872,13 @@ export namespace ForInitializerUsingKind {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ForInitializerUsingKind['$type']>;
+		readonly $snapshot: () => Snapshot<T.ForInitializerDisposable['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ForInitializerUsingKind>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ForInitializerUsingKind>;
-	export type BuildArgs = [config: ConfigOf<T.ForInitializerUsingKind>];
-	export type LooseArgs = [config: T.ForInitializerUsingKind.Loose];
-	export type Kind = TSKindId.ForInitializerUsingKind;
+	export type Loose = LooseFor<TSKindId.ForInitializerDisposable>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ForInitializerDisposable>;
+	export type BuildArgs = [config: ConfigOf<T.ForInitializerDisposable>];
+	export type LooseArgs = [config: T.ForInitializerDisposable.Loose];
+	export type Kind = TSKindId.ForInitializerDisposable;
 	type NonEmptySlots = Proven<
 		[
 			KeyRefusesEmpty<Config, 'declarators'>,

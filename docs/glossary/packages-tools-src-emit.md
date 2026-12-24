@@ -24,7 +24,7 @@ so this must mirror `KindEntryLike` exactly, not just `symbolName`/`anon`.
 
 ### `packages/tools/src/emit/factory-source.ts::mountArmPrinters`
 
-Attaches a printer (`mountPrinter`) for every arm mount a host kind's seats declare, then recurses into the mounted kind's own arm seats, so a route composed across several hops (`pub.scope.inPath`) has a printer at every step. This mirrors the `ir` surface, where each arm's child carries its own arms under it. The recursion is cut by a kind-keyed cycle guard only, with no depth cap.
+Attaches a printer (`mountPrinter`) for every arm mount a host kind's seats declare, then recurses into the mounted kind's own arm seats, so a route composed across several hops (`public.scope.path`) has a printer at every step. This mirrors the `ir` surface, where each arm's child carries its own arms under it. The recursion is cut by a kind-keyed cycle guard only, with no depth cap.
 
 ### `packages/tools/src/emit/factory-source.ts::mountPrinter`
 

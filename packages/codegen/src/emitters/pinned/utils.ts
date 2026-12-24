@@ -1,12 +1,13 @@
+import type { PinnedKinds } from './engine.ts';
 import type { QuerySlotInput, UtilsEmitInput } from '../inputs/utils.ts';
 import { arrayType, literalType, lookupType, predefinedType, readonlyType, typeIdentifier } from '../type-expression.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Expression } from './code.ts';
 import type { EmitBuilt } from './index.ts';
 import { typeNodeOf } from './type-expression.ts';
 
-export function emitUtils(builders: B, input: UtilsEmitInput, pin: string): EmitBuilt {
+export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, num, str, obj, key, header, imported, typeImported, specifier, typeSpecifier, freeze, ternary, typeIs, paren, typeRef } = codeKit(t);
+	const { id, dot, call, num, str, obj, objectOf, key, header, imported, typeImported, specifier, typeSpecifier, freeze, ternary, typeIs, paren, typeRef } = codeKit(t, kinds);
 	const jsonOf = (value: unknown): Expression => {
 		if (value === undefined) return id('undefined');
 		if (value === null) return t.null;
@@ -14,11 +15,11 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string): Emit
 		if (typeof value === 'number') return num(value);
 		if (typeof value === 'boolean') return value ? t.true : t.false;
 		if (Array.isArray(value)) return t.array(...value.map(jsonOf));
-		return t.object(...Object.entries(value as Record<string, unknown>).map(([name, entry]) => t.pair({ key: key(name), value: jsonOf(entry) })));
+		return obj(Object.entries(value as Record<string, unknown>).map(([name, entry]) => [name, jsonOf(entry)] as const));
 	};
 	const numbers = (values: readonly number[]) => t.array(...values.map(num));
-	const setOf = (item: 'string' | 'number', values: Expression) => t.newExpression({ function: 'Set', typeArguments: t.typeArguments(item), arguments: t.arguments(values) });
-	const tableOf = (rows: readonly (readonly [number, Expression])[]) => freeze(t.object(...rows.map(([kindId, value]) => t.pair({ key: num(kindId), value }))));
+	const setOf = (item: PinnedKinds['StringKeyword'] | PinnedKinds['NumberKeyword'], values: Expression) => t.newExpression({ callee: 'Set', typeArguments: t.typeArguments(item), arguments: t.arguments(values) });
+	const tableOf = (rows: readonly (readonly [number, Expression])[]) => freeze(objectOf(rows.map(([kindId, value]) => t.pair({ key: num(kindId), value }))));
 	const slotEntry = (slot: QuerySlotInput): Expression => {
 		const base = [slot.accessor, slot.slot, slot.keyword, slot.storageKey];
 		if (slot.spellings !== undefined) return jsonOf([...base, slot.keywordKind, slot.blank === true ? true : undefined, slot.spellings]);
@@ -30,13 +31,13 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string): Emit
 	const { trivia } = input;
 	const kindName = t.arrowFunction.callSignature({
 		parameters: t.formalParameters(
-			t.formalParametersElements(t.requiredParameter({ name: 'type', type: t.typeAnnotation(typeNodeOf(t, lookupType(typeIdentifier('AnyUntypedNode'), literalType('$type'))) as never) }))
+			t.formalParametersElements(t.requiredParameter({ name: 'type', type: t.typeAnnotation(typeNodeOf(t, kinds, lookupType(typeIdentifier('AnyUntypedNode'), literalType('$type'))) as never) }))
 		),
 		body: paren(ternary(typeIs(id('type'), 'number'), call(dot(id('KIND_NAMES'), 'get'), id('type')), id('type')))
 	});
 	const innerRegions = t.newExpression({
-		function: 'Map',
-		typeArguments: t.typeArguments('number', typeNodeOf(t, readonlyType(arrayType(predefinedType('string')))) as never),
+		callee: 'Map',
+		typeArguments: t.typeArguments(kinds.NumberKeyword, typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('string')))) as never),
 		arguments: t.arguments(t.array(...trivia.innerRegions.map(([kindId, regions]) => t.array(num(kindId), t.array(...regions.map(str))))))
 	});
 	const whitespace =
@@ -48,20 +49,20 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string): Emit
 						freeze(
 							obj([
 								['run', regexOf(t, trivia.whitespace.run) as Expression],
-								['kindIdByText', freeze(t.object(...trivia.whitespace.kindIdByText.map(([text, kindId]) => t.pair({ key: key(text), value: num(kindId) }))))]
+								['kindIdByText', freeze(objectOf(trivia.whitespace.kindIdByText.map(([text, kindId]) => t.pair({ key: key(text), value: num(kindId) }))))]
 							])
 						)
 					] as const
 				];
 	const facts = obj([
 		['kindName', kindName],
-		['kinds', setOf('string', t.array(...trivia.kinds.map(str)))],
+		['kinds', setOf(kinds.StringKeyword, t.array(...trivia.kinds.map(str)))],
 		['innerKinds', id('INNER_SITES')],
-		['rebuildWrappers', setOf('number', numbers(trivia.rebuildWrappers))],
-		['listKinds', setOf('number', numbers(trivia.listKinds))],
-		['layout', setOf('number', numbers(trivia.layout))],
+		['rebuildWrappers', setOf(kinds.NumberKeyword, numbers(trivia.rebuildWrappers))],
+		['listKinds', setOf(kinds.NumberKeyword, numbers(trivia.listKinds))],
+		['layout', setOf(kinds.NumberKeyword, numbers(trivia.layout))],
 		['innerRegions', innerRegions],
-		['namedUnits', setOf('number', numbers(trivia.namedUnits))],
+		['namedUnits', setOf(kinds.NumberKeyword, numbers(trivia.namedUnits))],
 		...whitespace
 	]);
 	const root = t.program({
@@ -77,7 +78,7 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string): Emit
 			t.exportStatementDefaultDeclaration({
 				content: t.lexicalDeclaration({
 					kind: 'const',
-					declarators: [t.variableDeclaratorPlain({ name: t.objectPattern('isNode'), value: t.callExpressionCall({ function: 'bindRuntime', typeArguments: t.typeArguments(input.typeMap), arguments: t.arguments() }) })]
+					declarators: [t.variableDeclaratorPlain({ name: t.objectPattern('isNode'), value: t.callExpressionCall({ callee: 'bindRuntime', typeArguments: t.typeArguments(input.typeMap), arguments: t.arguments() }) })]
 				})
 			})
 		]
