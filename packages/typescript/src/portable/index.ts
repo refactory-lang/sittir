@@ -8753,7 +8753,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	},
 	255: {
 		callee: {
-			async: { types: [], kinds: [246, 248, 250] },
+			async: { types: [], kinds: [246, 248] },
 			generator: { types: [248], kinds: [] },
 			optionalChain: { types: [424], kinds: [257, 258] },
 			privateName: { types: [], kinds: [257] }
@@ -8770,19 +8770,17 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	},
 	257: {
 		object: {
-			async: { types: [], kinds: [246, 248, 250] },
+			async: { types: [], kinds: [246, 248] },
 			generator: { types: [248], kinds: [] },
 			optionalChain: { types: [424], kinds: [257, 258] },
-			prefix: { types: [428], kinds: [] },
 			privateName: { types: [], kinds: [257] }
 		}
 	},
 	258: {
 		object: {
-			async: { types: [], kinds: [246, 248, 250] },
+			async: { types: [], kinds: [246, 248] },
 			generator: { types: [248], kinds: [] },
 			optionalChain: { types: [424], kinds: [257, 258] },
-			prefix: { types: [428], kinds: [] },
 			privateName: { types: [], kinds: [257] }
 		},
 		index: {
@@ -8902,10 +8900,9 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	},
 	297: {
 		expression: {
-			async: { types: [], kinds: [246, 248, 250] },
+			async: { types: [], kinds: [246, 248] },
 			generator: { types: [248], kinds: [] },
 			optionalChain: { types: [424], kinds: [257, 258] },
-			prefix: { types: [428], kinds: [] },
 			privateName: { types: [], kinds: [257] }
 		}
 	},
@@ -8950,10 +8947,9 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	},
 	305: {
 		function: {
-			async: { types: [], kinds: [246, 248, 250] },
+			async: { types: [], kinds: [246, 248] },
 			generator: { types: [248], kinds: [] },
 			optionalChain: { types: [424], kinds: [257, 258] },
-			prefix: { types: [428], kinds: [] },
 			privateName: { types: [], kinds: [257] }
 		}
 	},
@@ -9152,16 +9148,15 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	},
 	422: {
 		callee: {
-			async: { types: [], kinds: [246, 248, 250] },
+			async: { types: [], kinds: [246, 248] },
 			generator: { types: [248], kinds: [] },
 			optionalChain: { types: [424], kinds: [257, 258] },
-			prefix: { types: [428], kinds: [] },
 			privateName: { types: [], kinds: [257] }
 		}
 	},
 	423: {
 		callee: {
-			async: { types: [], kinds: [246, 248, 250] },
+			async: { types: [], kinds: [246, 248] },
 			generator: { types: [248], kinds: [] },
 			optionalChain: { types: [424], kinds: [257, 258] },
 			privateName: { types: [], kinds: [257] }
@@ -9169,7 +9164,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	},
 	424: {
 		callee: {
-			async: { types: [], kinds: [246, 248, 250] },
+			async: { types: [], kinds: [246, 248] },
 			generator: { types: [248], kinds: [] },
 			optionalChain: { types: [424], kinds: [257, 258] },
 			privateName: { types: [], kinds: [257] }
@@ -9534,13 +9529,11 @@ declare module '../types.js' {
 		};
 	}
 	interface MemberExpression {
-		readonly __slotModifiers__?: {
-			readonly object: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
-		};
+		readonly __slotModifiers__?: { readonly object: 'async' | 'generator' | 'optionalChain' | 'privateName' };
 	}
 	interface SubscriptExpression {
 		readonly __slotModifiers__?: {
-			readonly object: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+			readonly object: 'async' | 'generator' | 'optionalChain' | 'privateName';
 			readonly index: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
 		};
 	}
@@ -9600,9 +9593,7 @@ declare module '../types.js' {
 		};
 	}
 	interface NonNullExpression {
-		readonly __slotModifiers__?: {
-			readonly expression: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
-		};
+		readonly __slotModifiers__?: { readonly expression: 'async' | 'generator' | 'optionalChain' | 'privateName' };
 	}
 	interface DecoratorParenthesizedExpression {
 		readonly __slotModifiers__?: {
@@ -9628,9 +9619,7 @@ declare module '../types.js' {
 		};
 	}
 	interface InstantiationExpression {
-		readonly __slotModifiers__?: {
-			readonly function: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
-		};
+		readonly __slotModifiers__?: { readonly function: 'async' | 'generator' | 'optionalChain' | 'privateName' };
 	}
 	interface ExtendsClauseSingle {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
@@ -9812,9 +9801,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface CallExpressionCall {
-		readonly __slotModifiers__?: {
-			readonly callee: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
-		};
+		readonly __slotModifiers__?: { readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName' };
 	}
 	interface CallExpressionTemplateCall {
 		readonly __slotModifiers__?: { readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName' };

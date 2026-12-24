@@ -3091,11 +3091,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "target",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "target"
 		},
 		{
 			"kind": "seam",
@@ -3418,11 +3414,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "item",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "item"
 		},
 		{
 			"kind": "seam",
@@ -3478,11 +3470,7 @@
 						},
 						{
 							"kind": "slot",
-							"name": "elements",
-							"join": {
-								"previous": false,
-								"next": true
-							}
+							"name": "elements"
 						}
 					]
 				}
@@ -8754,11 +8742,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "pattern",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "pattern"
 		},
 		{
 			"kind": "if",
@@ -8794,11 +8778,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "parameter",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "parameter"
 		},
 		{
 			"kind": "if",
@@ -9596,11 +9576,7 @@
 		},
 		{
 			"kind": "text",
-			"text": ">",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"text": ">"
 		},
 		{
 			"kind": "seam",

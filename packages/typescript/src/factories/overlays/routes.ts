@@ -161,23 +161,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly assert: Overlay.Routes<Builders>['importAttribute$assert'];
 	};
 	readonly catchClause: Builders['catchClause$seated'];
-	readonly classHeritage$extendsClause: Seat<
-		ArgsOf<Builders['buildClassHeritageExtendsClause']>,
-		ReturnType<typeof F.buildClassHeritage>
-	>;
-	readonly classHeritage$implementsClause: Seat<
-		ArgsOf<Builders['buildImplementsClause']>,
-		ReturnType<typeof F.buildClassHeritage>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.ImplementsClause, 'types'>
-	>;
-	readonly classHeritage: Builders['buildClassHeritage'] & {
-		readonly extendsClause: Overlay.Routes<Builders>['classHeritage$extendsClause'];
-		readonly implementsClause: Overlay.Routes<Builders>['classHeritage$implementsClause'];
-	};
 	readonly arrowFunction$parameter: <
 		const V extends OmitEach<ArgsOf<Builders['buildArrowFunction']>[0], 'content'> & {
 			content: ArgsOf<Builders['buildArrowFunctionParameter']>[0];
@@ -207,6 +190,23 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly arrowFunction: Builders['buildArrowFunction'] & {
 		readonly parameter: Overlay.Routes<Builders>['arrowFunction$parameter'];
 		readonly callSignature: Overlay.Routes<Builders>['arrowFunction$callSignature'];
+	};
+	readonly classHeritage$extendsClause: Seat<
+		ArgsOf<Builders['buildClassHeritageExtendsClause']>,
+		ReturnType<typeof F.buildClassHeritage>
+	>;
+	readonly classHeritage$implementsClause: Seat<
+		ArgsOf<Builders['buildImplementsClause']>,
+		ReturnType<typeof F.buildClassHeritage>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ImplementsClause, 'types'>
+	>;
+	readonly classHeritage: Builders['buildClassHeritage'] & {
+		readonly extendsClause: Overlay.Routes<Builders>['classHeritage$extendsClause'];
+		readonly implementsClause: Overlay.Routes<Builders>['classHeritage$implementsClause'];
 	};
 	readonly memberExpression$dot: <const V extends OmitEach<ArgsOf<Builders['buildMemberExpression']>[0], 'operator'>>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMemberExpression']>[0], 'operator'>>,
@@ -624,6 +624,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildYieldExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
+	readonly yieldExpressionDelegate$arrowFunction: Seat<
+		ArgsOf<Builders['buildArrowFunction']>,
+		ReturnType<typeof F.buildYieldExpressionDelegate>
+	>;
 	readonly yieldExpressionDelegate$binary$in: Seat<
 		ArgsOf<Builders['buildBinaryExpressionIn']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
@@ -634,6 +638,14 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly yieldExpressionDelegate$update$prefix: Seat<
 		ArgsOf<Builders['buildUpdateExpressionPrefix']>,
+		ReturnType<typeof F.buildYieldExpressionDelegate>
+	>;
+	readonly yieldExpressionDelegate$arrowFunction$parameter: Seat<
+		ArgsOf<Overlay.Routes<Builders>['arrowFunction$parameter']>,
+		ReturnType<typeof F.buildYieldExpressionDelegate>
+	>;
+	readonly yieldExpressionDelegate$arrowFunction$callSignature: Seat<
+		ArgsOf<Overlay.Routes<Builders>['arrowFunction$callSignature']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate: {
@@ -655,6 +667,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		};
 		readonly new: Overlay.Routes<Builders>['yieldExpressionDelegate$new'];
 		readonly yield: Overlay.Routes<Builders>['yieldExpressionDelegate$yield'];
+		readonly arrowFunction: Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction'] & {
+			readonly parameter: Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction$parameter'];
+			readonly callSignature: Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction$callSignature'];
+		};
 	};
 	readonly yieldExpression$delegate: Seat<
 		ArgsOf<Builders['buildYieldExpressionDelegate']>,
@@ -721,6 +737,15 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$yield']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
+	readonly yieldExpression$delegate$arrowFunction: Seat<
+		ArgsOf<
+			Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction'] & {
+				readonly parameter: Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction$parameter'];
+				readonly callSignature: Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction$callSignature'];
+			}
+		>,
+		ReturnType<typeof F.buildYieldExpression>
+	>;
 	readonly yieldExpression$delegate$binary$in: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$binary$in']>,
 		ReturnType<typeof F.buildYieldExpression>
@@ -731,6 +756,14 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly yieldExpression$delegate$update$prefix: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$update$prefix']>,
+		ReturnType<typeof F.buildYieldExpression>
+	>;
+	readonly yieldExpression$delegate$arrowFunction$parameter: Seat<
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction$parameter']>,
+		ReturnType<typeof F.buildYieldExpression>
+	>;
+	readonly yieldExpression$delegate$arrowFunction$callSignature: Seat<
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction$callSignature']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression: Builders['buildYieldExpression'] & {
@@ -753,6 +786,10 @@ export interface Routes<Builders extends AnyBuilders> {
 			};
 			readonly new: Overlay.Routes<Builders>['yieldExpression$delegate$new'];
 			readonly yield: Overlay.Routes<Builders>['yieldExpression$delegate$yield'];
+			readonly arrowFunction: Overlay.Routes<Builders>['yieldExpression$delegate$arrowFunction'] & {
+				readonly parameter: Overlay.Routes<Builders>['yieldExpression$delegate$arrowFunction$parameter'];
+				readonly callSignature: Overlay.Routes<Builders>['yieldExpression$delegate$arrowFunction$callSignature'];
+			};
 		};
 	};
 	readonly string: {
@@ -1800,16 +1837,6 @@ export const catchClause$flatten$catchClauseGroup =
 		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, catchClauseGroup: _c(child)(inner) } : rest, options);
 	};
 
-export const classHeritage$extendsClause =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const classHeritage$implementsClause =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
 export const arrowFunction$parameter =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -1834,6 +1861,16 @@ export const arrowFunction$callSignature =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
+
+export const classHeritage$extendsClause =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const classHeritage$implementsClause =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const memberExpression$dot =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
@@ -2323,6 +2360,11 @@ export const yieldExpressionDelegate$yield =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
+export const yieldExpressionDelegate$arrowFunction =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldExpressionDelegate$binary$in =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -2334,6 +2376,16 @@ export const yieldExpressionDelegate$update$postfix =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const yieldExpressionDelegate$update$prefix =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const yieldExpressionDelegate$arrowFunction$parameter =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const yieldExpressionDelegate$arrowFunction$callSignature =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -2408,6 +2460,11 @@ export const yieldExpression$delegate$yield =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
+export const yieldExpression$delegate$arrowFunction =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const yieldExpression$delegate$binary$in =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -2419,6 +2476,16 @@ export const yieldExpression$delegate$update$postfix =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const yieldExpression$delegate$update$prefix =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const yieldExpression$delegate$arrowFunction$parameter =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const yieldExpression$delegate$arrowFunction$callSignature =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));

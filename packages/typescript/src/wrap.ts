@@ -22244,7 +22244,7 @@ function viewArrowFunction(data: RecordPosition, tree: TreeHandle): T.ArrowFunct
 }
 
 function viewNewExpression$callee(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression>(this, 2);
+	return viewSlot<T.PrimaryExpression | T.NewExpression>(this, 2);
 }
 function viewNewExpression$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments | undefined>(this, 3), [listElementsHop('types', 'items')], true);
@@ -22316,7 +22316,7 @@ function viewAwaitExpression(data: RecordPosition, tree: TreeHandle): T.AwaitExp
 }
 
 function viewMemberExpression$object(this: RecordHandle) {
-	return viewSlot<T.Expression | T.PrimaryExpression | TSKindId.Import>(this, 2);
+	return viewSlot<T.PrimaryExpression | T.NewExpression | TSKindId.Import>(this, 2);
 }
 function viewMemberExpression$operator(this: RecordHandle) {
 	return childSlot(this, 3);
@@ -22352,7 +22352,7 @@ function viewMemberExpression(data: RecordPosition, tree: TreeHandle): T.MemberE
 }
 
 function viewSubscriptExpression$object(this: RecordHandle) {
-	return viewSlot<T.Expression | T.PrimaryExpression>(this, 3);
+	return viewSlot<T.PrimaryExpression | T.NewExpression>(this, 3);
 }
 function viewSubscriptExpression$optionalChain(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
@@ -23103,7 +23103,7 @@ function viewComputedPropertyName(data: RecordPosition, tree: TreeHandle): T.Com
 }
 
 function viewNonNullExpression$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
+	return viewSlot<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>(this, 2);
 }
 function viewNonNullExpression(data: RecordPosition, tree: TreeHandle): T.NonNullExpression.Parsed {
 	const node = {
@@ -23328,7 +23328,7 @@ function viewSatisfiesExpression(data: RecordPosition, tree: TreeHandle): T.Sati
 }
 
 function viewInstantiationExpression$function(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
+	return viewSlot<T.PrimaryExpression | T.NewExpression>(this, 2);
 }
 function viewInstantiationExpression$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments>(this, 3), [listElementsHop('types', 'items')], true);
@@ -27699,7 +27699,7 @@ function viewExportStatementNamespaceExport(
 }
 
 function viewCallExpressionCall$callee(this: RecordHandle) {
-	return viewSlot<T.Expression | TSKindId.Import>(this, 2);
+	return viewSlot<T.PrimaryExpression | T.NewExpression | TSKindId.Import>(this, 2);
 }
 function viewCallExpressionCall$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments | undefined>(this, 3), [listElementsHop('types', 'items')], true);
