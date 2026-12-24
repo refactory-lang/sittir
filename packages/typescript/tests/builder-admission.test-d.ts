@@ -70,3 +70,7 @@ export function thisTypeInATypePosition(): void {
 	ts.build.typeAnnotation(ts.build.thisType);
 	ts.build.typeAnnotation('this');
 }
+
+export function anOptionalSlotTakesItsArgumentListOrUndefined(receiver: T.ReceiverParameterDeclaration.Parsed, group: T.FormalParametersElementsReceiverGroup.BuildArgs | undefined): string {
+	return tsStrict.build.formalParametersElementsReceiver({ receiver, formalParametersElementsReceiverGroup: group }).$render();
+}

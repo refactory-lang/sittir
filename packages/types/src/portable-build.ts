@@ -230,6 +230,18 @@ export interface PortableDecimalParts {
 	readonly exponentSign?: string;
 }
 
+/** A test on the text a slot holds, or, with `first`, on the text of its first item: the text is `text`, or it matches `pattern`. Without `first`, one item of a list slot is enough. */
+export type PortableSlotText = { readonly slot: string; readonly first?: true } & ({ readonly text: string } | { readonly pattern: string });
+
+/**
+ * The slot texts that decide whether a node an arm builds reads as the arm's path: every test of `own` holds, as the path's claim asks, and no group
+ * of `others` holds whole, each being the tests of another claim on the arm's kind, which would read the node as its own path.
+ */
+export interface PortableReadTexts {
+	readonly own: readonly PortableSlotText[];
+	readonly others: readonly (readonly PortableSlotText[])[];
+}
+
 /**
  * One way a vocabulary path builds: the kind and its builder, the tests that pick it, the holder slots it is picked in, and what it builds from the
  * structure. A fixed literal has no builder and builds as its kind id; a kind its holder's builder builds has none either, and says by `seated`
@@ -275,6 +287,7 @@ export interface PortableBuildArm {
 	readonly presets: readonly PortablePreset[];
 	readonly modifiers: Readonly<Record<string, PortableModifierStep>>;
 	readonly template?: PortableTemplate;
+	readonly readTexts?: PortableReadTexts;
 	readonly facts?: readonly PortableSpelledFact[];
 	readonly sole?: { readonly slot: string; readonly delimiter: number };
 	readonly content?: PortableSlotRoute;

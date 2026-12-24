@@ -6,7 +6,8 @@ import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
 import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode } from '../../compiler/model/node-map.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
-import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, quoteKey, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
+import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
+import { quoteKey } from '../../util/identifier-shape.ts';
 import { classifyFactoryShape, ownTextLeaf, registeredSlots, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
 import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, listHasOptions, omitRegistered, rowTuple, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
@@ -823,9 +824,9 @@ function elementsShape(
 	};
 }
 
-function tupleShape(k: string, m: string): SeatShape {
+function tupleShape(k: string, m: string, optional: boolean): SeatShape {
 	const seated = (p: string, c: string): string =>
-		`${p} | (OmitEach<NonNullable<${p}>, '${k}'> & { ${k}: ${c} })`;
+		`${p} | (OmitEach<NonNullable<${p}>, '${k}'> & { ${k}: ${c}${optional ? ' | undefined' : ''} })`;
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) => {`,
@@ -882,7 +883,7 @@ function seatEmission(
 	const child: FlavorRefs<ValueExpression> = refs.coerce === undefined && 'always' in seat && seat.always ? { ...refs, coerce: refs.strict } : refs;
 	const s =
 		kind === 'tuple'
-			? tupleShape(seat.slot.propertyName, m)
+			? tupleShape(seat.slot.propertyName, m, !isRequired(seat.slot))
 			: kind === 'flatten'
 			? flattenShape(
 					seat.slot.propertyName,

@@ -1,6 +1,7 @@
 import type { PortableBuildTable } from '@sittir/types/portable-build';
 import type { GrammarShapeEmitInput } from './grammar-shape.ts';
 import type { KindsEmitInput } from './kinds.ts';
+import type { NodeTestsEmitInput } from './tests.ts';
 import type { UtilsEmitInput } from './utils.ts';
 import type { TypesEmitInput } from './types.ts';
 import type { ConstsEmitInput, OptionsEmitInput } from './consts-options.ts';
@@ -25,6 +26,7 @@ export interface EmitInputs {
 	'src/is.ts': IsEmitInput;
 	'src/kinds.ts': KindsEmitInput;
 	'src/utils.ts': UtilsEmitInput;
+	'tests/nodes.test.ts': NodeTestsEmitInput;
 	'src/types.ts': TypesEmitInput;
 	'src/types-internal.ts': TypesEmitInput;
 	'src/factories/overlays/routes.ts': TypesEmitInput;

@@ -195,11 +195,12 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 				: await emitGenerated(cfg.grammar, { module: 'src/portable/build.ts', input: portable.emit });
 		const moduleText = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]): Promise<string> =>
 			(await emitGenerated(cfg.grammar, { module, input })).text;
-		const [descriptor, index, config, reparseHosts] = await Promise.all([
+		const [descriptor, index, config, reparseHosts, tests] = await Promise.all([
 			moduleText('src/descriptor.ts', 'descriptor.ts', descriptorEmitInput({ grammar: cfg.grammar, nodeMap, portable: portable !== undefined })),
 			moduleText('src/index.ts', 'index.ts', indexEmitInput()),
 			moduleText('vitest.config.ts', join('..', 'vitest.config.ts'), configEmitInput({ grammar: cfg.grammar, stable: isStableGrammar(cfg.grammar) })),
-			emitted.reparseHosts === undefined ? undefined : moduleText('src/reparse-hosts.ts', 'reparse-hosts.ts', emitted.reparseHosts)
+			emitted.reparseHosts === undefined ? undefined : moduleText('src/reparse-hosts.ts', 'reparse-hosts.ts', emitted.reparseHosts),
+			moduleText('tests/nodes.test.ts', join('..', 'tests', 'nodes.test.ts'), emitted.tests)
 		]);
 		const emitDiagnostics = (portableModule?.diagnostics ?? []).map(
 			(diagnostic): GrammarDiagnostic => ({ scope: 'grammar', grammar: cfg.grammar, code: diagnostic.code, severity: 'warning', canProceed: true, message: emitMessage(diagnostic) })
@@ -307,7 +308,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			consts,
 			options,
 			index,
-			tests: emitted.tests,
+			tests,
 			config,
 			nodeModel,
 			portableNodeModel: portable?.nodeModel,

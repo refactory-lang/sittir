@@ -17732,13 +17732,15 @@ export namespace EnumBody {
 		config?:
 			| Partial<ConfigOf<T.EnumBody>>
 			| (OmitEach<NonNullable<Partial<ConfigOf<T.EnumBody>>>, 'enumConstants'> & {
-					enumConstants: T.EnumConstants.BuildArgs;
+					enumConstants: T.EnumConstants.BuildArgs | undefined;
 			  })
 	];
 	export type LooseArgs = [
 		config?:
 			| T.EnumBody.Loose
-			| (OmitEach<NonNullable<T.EnumBody.Loose>, 'enumConstants'> & { enumConstants: T.EnumConstants.LooseArgs })
+			| (OmitEach<NonNullable<T.EnumBody.Loose>, 'enumConstants'> & {
+					enumConstants: T.EnumConstants.LooseArgs | undefined;
+			  })
 	];
 	export type Kind = TSKindId.EnumBody;
 }

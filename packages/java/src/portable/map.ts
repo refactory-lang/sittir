@@ -6985,6 +6985,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'declaration.member.method.private': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.protected': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.public': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.signature': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.signature.abstract': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.static': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.static.private': TSKindId.MethodDeclaration;

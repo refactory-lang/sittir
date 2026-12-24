@@ -333,8 +333,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'expression',
 									builder: 'decoratorCallExpression',
-									kinds: [284],
-									empty: 'identifier'
+									kinds: [284]
 								},
 								{
 									key: 'function'
@@ -364,8 +363,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'expression',
 									builder: 'decoratorCallExpression',
-									kinds: [284],
-									empty: 'identifier'
+									kinds: [284]
 								},
 								{
 									key: 'typeArguments',
@@ -457,8 +455,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'expression',
 									builder: 'decoratorCallExpression',
-									kinds: [284],
-									empty: 'identifier'
+									kinds: [284]
 								},
 								{
 									key: 'arguments',
@@ -514,8 +511,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'expression',
 									builder: 'decoratorParenthesizedExpression',
-									kinds: [301],
-									empty: 'identifier'
+									kinds: [301]
 								},
 								{
 									key: 'expression'
@@ -53405,8 +53401,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'content',
 									builder: 'typePredicate',
-									kinds: [343],
-									empty: 'identifier'
+									kinds: [343]
 								},
 								{
 									key: 'parameter'
@@ -53449,8 +53444,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'content',
 									builder: 'typePredicate',
-									kinds: [343],
-									empty: 'identifier'
+									kinds: [343]
 								},
 								{
 									key: 'type'

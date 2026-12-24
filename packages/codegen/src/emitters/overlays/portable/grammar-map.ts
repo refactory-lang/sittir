@@ -308,7 +308,7 @@ export function mapNodesOf({ nodeMap, kindEntries }: PortableTypedInput, reads: 
 	const ids = new Map<string, string[]>();
 	for (const [kind, list] of reads.entries) {
 		const id = kindDiscriminantExpr(surfaceNodeOf(nodeMap.nodes.get(kind))?.kind ?? kind, nodeMap, kindEntries);
-		for (const path of reads.readPathsOf(list)) {
+		for (const path of [...reads.readPathsOf(list), ...reads.placedPathsOf(list)]) {
 			const at = ids.get(path) ?? ids.set(path, []).get(path)!;
 			if (!at.includes(id)) at.push(id);
 		}
