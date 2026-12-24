@@ -630,6 +630,25 @@
     "code": "conflict-dynamic-precedence-authored",
     "severity": "info",
     "grammar": "java",
+    "ownerKind": "cast_expression",
+    "message": "the authored 'cast_expression' changes its dynamic precedence from [] upstream to [-1]",
+    "canProceed": true,
+    "details": {
+      "rule": "cast_expression",
+      "upstream": [],
+      "landed": [
+        -1
+      ],
+      "landedIn": [
+        "cast_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "java",
     "ownerKind": "method_reference",
     "message": "the authored 'method_reference' changes its dynamic precedence from [] upstream to [1]",
     "canProceed": true,
@@ -662,29 +681,6 @@
         "qualified_this"
       ]
     }
-  },
-  {
-    "scope": "grammar",
-    "code": "unclassifiable-shape",
-    "severity": "error",
-    "grammar": "java",
-    "ownerKind": "cast_expression",
-    "message": "[collect-slots] kind 'cast_expression': member rule:cast_expression:root is not a leaf or a choice of leaves (choice-with-structured-arms: choice[2]). Resolve with rule(name, body) in edits: naming the structured arm as its own rule",
-    "canProceed": false,
-    "details": {
-      "bucket": "choice-with-structured-arms",
-      "shape": "choice[2]",
-      "ruleId": "rule:cast_expression:root"
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "union-slot-mixed-row",
-    "severity": "error",
-    "grammar": "java",
-    "ownerKind": "cast_expression",
-    "message": "[collect-slots] kind 'cast_expression': choice rule:cast_expression:root is a singular mixed row — structured named arm(s) [seq[2](_type choice)] alongside union arm(s) [cast_expression_arm]. Resolve with variant(name) in edits: splitting the row, until the structured-arm enrich mint gives each structured arm a kind of its own in the union slot.",
-    "canProceed": false
   },
   {
     "scope": "grammar",
@@ -1564,14 +1560,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.cast.castExpressionArm: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "expression.cast.types: routed, but its interface does not declare it"
   },
   {
@@ -2030,16 +2018,6 @@
     "ownerKind": "assert_statement_arm",
     "slotName": "content",
     "message": "statement.assert.content: assert_statement_arm is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "cast_expression_arm",
-    "slotName": "castExpressionArm",
-    "message": "expression.cast.castExpressionArm: cast_expression_arm is seated here, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",

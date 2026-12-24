@@ -2,8 +2,8 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { ReplacingFn } from '@sittir/model/transform';
-import type { ChoiceRule } from '@sittir/model/grammar-json';
-import { alias, enrich, field, prec, preference, reauthored, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import type { ChoiceRule, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
+import { alias, copy, edit, enrich, field, prec, preference, reauthored, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const TEXT_BLOCK_PRODUCTION = 'JLS TextBlock: `"""` {TextBlockWhiteSpace} LineTerminator {TextBlockCharacter} `"""`';
 
@@ -203,10 +203,22 @@ const RESERVED_WORDS = [
 
 const IDENTIFIER_PRODUCTION = 'JLS 3.8 Identifier: IdentifierChars but not a ReservedKeyword, BooleanLiteral or NullLiteral';
 
+const expressionSymbol = { symbol: 'expression' } as const;
+const CAST_MISREAD = [
+	{ text: 'class C { byte f(int a) { return (byte) a++; } }\n', form: ['(', { symbol: '_type' }, ')', { symbol: 'primary_expression' }], kind: 'update_expression', nodeText: 'a++' }
+] as const;
+const CAST_OPERAND_REJECTED = [
+	{ text: 'class C { Object q = (A & B) (C) x; }\n', form: ['(', { symbol: '_type' }, '&', { symbol: '_type' }, ')', { symbol: 'cast_expression' }], kind: 'cast_expression' }
+] as const;
+const POSTFIX_MISREAD = [{ text: 'class C { int f(int a) { return -a++; } }\n', form: [expressionSymbol, '++'], kind: 'update_expression', nodeText: 'a++' }] as const;
+
 const RESERVED_WORD_WITNESSES = [
 	{ text: 'class C { void f() { int class = 1; } }\n', form: ['class'], kind: 'identifier', production: IDENTIFIER_PRODUCTION },
 	{ text: 'class C { int null; }\n', form: ['null'], kind: 'identifier', production: IDENTIFIER_PRODUCTION }
 ] as const;
+
+const typeArguments = ($: Readonly<Record<string, SymbolRule<string>>>) => field('type_arguments', alias($._non_empty_type_arguments, $.type_arguments));
+const optionalTypeArguments = ($: Readonly<Record<string, SymbolRule<string>>>) => optional(alias($._non_empty_type_arguments, $.type_arguments));
 
 export default grammar(enrich(base), wire({
 	resolutions,
@@ -214,8 +226,6 @@ export default grammar(enrich(base), wire({
 	options: { indent: preference('    ') },
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['hex_floating_point_literal_arm1'],
-		'unclassifiable-shape': ['cast_expression'],
-		'union-slot-mixed-row': ['cast_expression'],
 		'union-slot-routed-repeated': ['annotation_argument_list', 'switch_label_arm'],
 		'portable-kind-unclaimed': [
 			'annotated_type',
@@ -223,7 +233,6 @@ export default grammar(enrich(base), wire({
 			'array_creation_expression_arm1',
 			'array_creation_expression_arm2',
 			'assert_statement_arm',
-			'cast_expression_arm',
 			'catch_formal_parameter',
 			'constructor_body',
 			'enum_body',
@@ -255,8 +264,10 @@ export default grammar(enrich(base), wire({
 		class_literal: { 0: ($) => orVoid($, $._unannotated_type) },
 		primary_expression: { 2: ($, original) => choice(original, $.qualified_this) },
 		formal_parameters: { '1/0': variant('receiver'), '1/1': variant('list') },
-		method_invocation_arm: { '0/0': orQualifiedSuper, 2: blank() },
-		method_reference: { 0: orQualifiedSuper, 3: field('name') },
+		method_invocation_arm: { '0/0': orQualifiedSuper, 2: blank(), 'type_arguments:': optionalTypeArguments },
+		method_reference: { 0: orQualifiedSuper, 2: ($) => optional(typeArguments($)), 3: field('name') },
+		explicit_constructor_invocation_arm1: { 'type_arguments:': optionalTypeArguments },
+		explicit_constructor_invocation_arm2: { 'type_arguments:': optionalTypeArguments },
 		scoped_type_identifier: { 0: field('qualifier'), 3: field('name') },
 		string_literal: { 0: variant('line', { default: true }), 1: variant('text_block') },
 		try_statement: { '2/0': variant('catches'), '2/1': variant('finally') },
@@ -270,6 +281,16 @@ export default grammar(enrich(base), wire({
 			const [keyword, modifier, , , end] = original.members;
 			return seq(keyword, modifier, field('argument', choice($._name, $.asterisk)), end);
 		}),
+		cast_expression: reauthored(
+			[
+				['misreads-valid-syntax', CAST_MISREAD],
+				['rejects-valid-syntax', CAST_OPERAND_REJECTED]
+			],
+			($, original) => prec(original.value, prec.dynamic(-1, edit(original.content.members[1], { 'value:': $.expression })))
+		),
+		update_expression: reauthored('misreads-valid-syntax', POSTFIX_MISREAD, (_$, original) =>
+			choice(...original.content.members.map((arm: GrammarRule, index: number) => prec.left(index < 2 ? original.value + 1 : original.value, arm)))
+		),
 		asterisk: reauthored('semantic-gap', WILDCARD_WITNESSES, ($) => seq(field('path', $._name), '.', '*')),
 		instanceof_expression: reauthored(
 			[
@@ -295,9 +316,10 @@ export default grammar(enrich(base), wire({
 		qualified_this: vocabulary(($) => prec.dynamic(1, seq(field('object', $._name), '.', field('field', $.this)))),
 		_unqualified_object_creation_expression: reauthored('accepts-invalid-syntax', CLASS_INSTANCE_CREATION_WITNESSES, ($, original) => {
 			const [keyword, forms, type, args, body] = original.content.members;
-			const [annotations, typeArguments] = forms.members[0].members;
-			return prec.right(original.value, seq(keyword, optional(typeArguments), annotations, type, args, body));
+			const [annotations] = forms.members[0].members;
+			return prec.right(original.value, seq(keyword, optional(typeArguments($)), annotations, type, args, body));
 		}),
+		_non_empty_type_arguments: vocabulary(($) => edit(copy('type_arguments', { name: '_non_empty_type_arguments' }), { 1: $._type_arguments_optional1 })),
 		_simple_type: reauthored('accepts-invalid-syntax', VOID_TYPE_WITNESSES, ($, original) => {
 			const [, ...types] = original.members;
 			return choice(...types);

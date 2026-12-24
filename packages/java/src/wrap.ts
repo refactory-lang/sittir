@@ -2,8 +2,6 @@
 
 import {
 	restItems,
-	fillsSlot,
-	refuseLostArm,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -491,7 +489,6 @@ export function wrapCastExpression(data: T.CastExpression, tree: TreeHandle): T.
 		$with: undefined as unknown as object,
 		types: O.objectCastExpression$types,
 		value: O.objectCastExpression$value,
-		castExpressionArm: O.objectCastExpression$castExpressionArm,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -508,12 +505,7 @@ export function wrapCastExpression(data: T.CastExpression, tree: TreeHandle): T.
 		[WITH]: wrapCastExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		types: O.objectCastExpression$with$types,
-		value: O.objectCastExpression$with$value,
-		castExpressionArm: O.objectCastExpression$with$castExpressionArm,
-		[RECEIVER]: node
-	};
+	node.$with = { types: O.objectCastExpression$with$types, value: O.objectCastExpression$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CastExpression.Parsed;
 }
@@ -525,64 +517,16 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 		case 'types':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.CastExpression['_type']>[number]>) =>
 				rebuilt(node, handle, () =>
-					fillsSlot(restItems(v))
-						? (fillsSlot(data._value) || refuseLostArm(node, handle, '_type', true),
-							wrapCastExpression(
-								{
-									...$edited(data),
-									_cast_expression_arm: undefined,
-									_type: admitSlot(handle, TSKindId.CastExpression, 'types', restItems(v))
-								},
-								tree
-							))
-						: (refuseLostArm(node, handle, '_type', false),
-							wrapCastExpression(
-								{ ...$edited(data), _type: admitSlot(handle, TSKindId.CastExpression, 'types', restItems(v)) },
-								tree
-							))
+					wrapCastExpression(
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.CastExpression, 'types', restItems(v)) },
+						tree
+					)
 				)
 			);
 		case 'value':
 			return applySetter(args, (v: NonNullable<T.CastExpression['_value']>) =>
 				rebuilt(node, handle, () =>
-					fillsSlot(v)
-						? (fillsSlot(data._type) || refuseLostArm(node, handle, '_value', true),
-							wrapCastExpression(
-								{
-									...$edited(data),
-									_cast_expression_arm: undefined,
-									_value: admitSlot(handle, TSKindId.CastExpression, 'value', v)
-								},
-								tree
-							))
-						: (refuseLostArm(node, handle, '_value', false),
-							wrapCastExpression(
-								{ ...$edited(data), _value: admitSlot(handle, TSKindId.CastExpression, 'value', v) },
-								tree
-							))
-				)
-			);
-		case 'castExpressionArm':
-			return applySetter(args, (v: NonNullable<T.CastExpression['_cast_expression_arm']>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(v)
-						? wrapCastExpression(
-								{
-									...$edited(data),
-									_type: [],
-									_value: undefined,
-									_cast_expression_arm: admitSlot(handle, TSKindId.CastExpression, 'castExpressionArm', v)
-								},
-								tree
-							)
-						: (refuseLostArm(node, handle, '_cast_expression_arm', false),
-							wrapCastExpression(
-								{
-									...$edited(data),
-									_cast_expression_arm: admitSlot(handle, TSKindId.CastExpression, 'castExpressionArm', v)
-								},
-								tree
-							))
+					wrapCastExpression({ ...$edited(data), _value: admitSlot(handle, TSKindId.CastExpression, 'value', v) }, tree)
 				)
 			);
 	}
@@ -10392,65 +10336,6 @@ function wrapVariableInitializers$with(node: Held, setter: string, args: readonl
 	throw new Error(`variable_initializers has no $with.${setter}`);
 }
 
-export function wrapCastExpressionArm(data: T.CastExpressionArm, tree: TreeHandle): T.CastExpressionArm.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.CastExpressionArm as const,
-		$with: undefined as unknown as object,
-		type: O.objectCastExpressionArm$type,
-		value: O.objectCastExpressionArm$value,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapCastExpressionArm$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		type: O.objectCastExpressionArm$with$type,
-		value: O.objectCastExpressionArm$with$value,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.CastExpressionArm.Parsed;
-}
-function wrapCastExpressionArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.CastExpressionArm;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.CastExpressionArm['_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapCastExpressionArm(
-						{ ...$edited(data), _type: admitSlot(handle, TSKindId.CastExpressionArm, 'type', v) },
-						tree
-					)
-				)
-			);
-		case 'value':
-			return applySetter(args, (v: NonNullable<T.CastExpressionArm['_value']>) =>
-				rebuilt(node, handle, () =>
-					wrapCastExpressionArm(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.CastExpressionArm, 'value', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`cast_expression_arm has no $with.${setter}`);
-}
-
 export function wrapObjectCreationExpressionArm(
 	data: T.ObjectCreationExpressionArm,
 	tree: TreeHandle
@@ -11986,10 +11871,7 @@ function viewCastExpression$types(this: RecordHandle) {
 	return viewSlots<T.Type>(this, 2, true);
 }
 function viewCastExpression$value(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression | T.LambdaExpression | undefined>(this, 3);
-}
-function viewCastExpression$castExpressionArm(this: RecordHandle) {
-	return viewSlot<T.CastExpressionArm | undefined>(this, 4);
+	return viewSlot<T.Expression>(this, 3);
 }
 function viewCastExpression(data: RecordPosition, tree: TreeHandle): T.CastExpression.Parsed {
 	const node = {
@@ -12001,7 +11883,6 @@ function viewCastExpression(data: RecordPosition, tree: TreeHandle): T.CastExpre
 		$_layout: data.$_layout,
 		types: viewCastExpression$types,
 		value: viewCastExpression$value,
-		castExpressionArm: viewCastExpression$castExpressionArm,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12013,7 +11894,7 @@ function viewCastExpression(data: RecordPosition, tree: TreeHandle): T.CastExpre
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { types: $with$types, value: $with$value, castExpressionArm: $with$castExpressionArm, [RECEIVER]: node };
+	node.$with = { types: $with$types, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.CastExpression.Parsed;
 }
@@ -12408,7 +12289,9 @@ function viewObjectCreationExpression(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewUnqualifiedObjectCreationExpression$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 2);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 2);
 }
 function viewUnqualifiedObjectCreationExpression$annotations(this: RecordHandle) {
 	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 3, true);
@@ -12636,7 +12519,9 @@ function viewMethodReference$content(this: RecordHandle) {
 	return viewSlot<T.Type | T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2);
 }
 function viewMethodReference$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 3);
 }
 function viewMethodReference$method(this: RecordHandle) {
 	return viewSlot<TSKindId.NewKeyword | T.Identifier>(this, 4);
@@ -17174,7 +17059,9 @@ function viewEnumConstants(data: RecordPosition, tree: TreeHandle): T.EnumConsta
 }
 
 function viewExplicitConstructorInvocationArm1$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 2);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 2);
 }
 function viewExplicitConstructorInvocationArm1$constructor_(this: RecordHandle) {
 	return childSlot(this, 3);
@@ -17212,7 +17099,9 @@ function viewExplicitConstructorInvocationArm2$object(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression>(this, 2);
 }
 function viewExplicitConstructorInvocationArm2$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 3);
 }
 function viewExplicitConstructorInvocationArm2(
 	data: RecordPosition,
@@ -17309,43 +17198,13 @@ function viewVariableInitializers(data: RecordPosition, tree: TreeHandle): T.Var
 	return node as unknown as T.VariableInitializers.Parsed;
 }
 
-function viewCastExpressionArm$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
-}
-function viewCastExpressionArm$value(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3);
-}
-function viewCastExpressionArm(data: RecordPosition, tree: TreeHandle): T.CastExpressionArm.Parsed {
-	const node = {
-		$type: TSKindId.CastExpressionArm as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		type: viewCastExpressionArm$type,
-		value: viewCastExpressionArm$value,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { type: $with$type, value: $with$value, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.CastExpressionArm.Parsed;
-}
-
 function viewObjectCreationExpressionArm$primaryExpression(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression>(this, 2);
 }
 function viewObjectCreationExpressionArm$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 3);
 }
 function viewObjectCreationExpressionArm$annotations(this: RecordHandle) {
 	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 4, true);
@@ -17412,7 +17271,9 @@ function viewMethodInvocationArm$object(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2);
 }
 function viewMethodInvocationArm$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 3);
 }
 function viewMethodInvocationArm$property(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 4);
@@ -18040,9 +17901,6 @@ function $with$body(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$bounds(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.bounds'), _wrap, 'bounds', args);
 }
-function $with$castExpressionArm(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.castExpressionArm'), _wrap, 'castExpressionArm', args);
-}
 function $with$catchClauses(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.catchClauses'), _wrap, 'catchClauses', args);
 }
@@ -18392,6 +18250,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ArgumentList]: (d, t) => wrapArgumentList(d as unknown as T.ArgumentList, t),
 	[TSKindId.MethodReference]: (d, t) => wrapMethodReference(d as unknown as T.MethodReference, t),
 	[TSKindId.TypeArguments]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
+	[335]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
 	[TSKindId.Wildcard]: (d, t) => wrapWildcard(d as unknown as T.Wildcard, t),
 	[TSKindId.WildcardBounds]: (d, t) => wrapWildcardBounds(d as unknown as T.WildcardBounds, t),
 	[TSKindId.Dimensions]: (d, t) => wrapDimensions(d as unknown as T.Dimensions, t),
@@ -18523,7 +18382,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ExplicitConstructorInvocationArm2]: (d, t) =>
 		wrapExplicitConstructorInvocationArm2(d as unknown as T.ExplicitConstructorInvocationArm2, t),
 	[TSKindId.VariableInitializers]: (d, t) => wrapVariableInitializers(d as unknown as T.VariableInitializers, t),
-	[TSKindId.CastExpressionArm]: (d, t) => wrapCastExpressionArm(d as unknown as T.CastExpressionArm, t),
 	[TSKindId.ObjectCreationExpressionArm]: (d, t) =>
 		wrapObjectCreationExpressionArm(d as unknown as T.ObjectCreationExpressionArm, t),
 	[TSKindId.MethodInvocationArm]: (d, t) => wrapMethodInvocationArm(d as unknown as T.MethodInvocationArm, t),
@@ -18588,6 +18446,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ArgumentList]: viewArgumentList,
 	[TSKindId.MethodReference]: viewMethodReference,
 	[TSKindId.TypeArguments]: viewTypeArguments,
+	[335]: viewTypeArguments,
 	[TSKindId.Wildcard]: viewWildcard,
 	[TSKindId.WildcardBounds]: viewWildcardBounds,
 	[TSKindId.Dimensions]: viewDimensions,
@@ -18700,7 +18559,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ExplicitConstructorInvocationArm1]: viewExplicitConstructorInvocationArm1,
 	[TSKindId.ExplicitConstructorInvocationArm2]: viewExplicitConstructorInvocationArm2,
 	[TSKindId.VariableInitializers]: viewVariableInitializers,
-	[TSKindId.CastExpressionArm]: viewCastExpressionArm,
 	[TSKindId.ObjectCreationExpressionArm]: viewObjectCreationExpressionArm,
 	[TSKindId.MethodInvocationArm]: viewMethodInvocationArm,
 	[TSKindId.WildcardBoundsArm]: viewWildcardBoundsArm,

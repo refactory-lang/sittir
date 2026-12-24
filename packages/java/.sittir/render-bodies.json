@@ -861,72 +861,8 @@
 	],
 	"cast_expression": [
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "cast_expression_arm",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "cast_expression_arm"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "type",
-					"body": [
-						{
-							"kind": "text",
-							"text": "("
-						},
-						{
-							"kind": "seam",
-							"field": "lparen_after"
-						},
-						{
-							"kind": "slot",
-							"name": "type"
-						},
-						{
-							"kind": "seam",
-							"field": "rparen_before"
-						},
-						{
-							"kind": "text",
-							"text": ")"
-						},
-						{
-							"kind": "seam",
-							"field": "rparen_after"
-						},
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "value",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "value"
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		}
-	],
-	"cast_expression_arm": [
-		{
 			"kind": "seam",
-			"field": "cast_expression_arm_before"
+			"field": "cast_expression_before"
 		},
 		{
 			"kind": "text",
@@ -962,7 +898,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "cast_expression_arm_after"
+			"field": "cast_expression_after"
 		}
 	],
 	"catch_clause": [

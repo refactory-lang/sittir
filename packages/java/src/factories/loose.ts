@@ -162,7 +162,6 @@ export {
 	coerceToExplicitConstructorInvocationArm1 as buildExplicitConstructorInvocationArm1,
 	coerceToExplicitConstructorInvocationArm2 as buildExplicitConstructorInvocationArm2,
 	coerceToVariableInitializers as buildVariableInitializers,
-	coerceToCastExpressionArm as buildCastExpressionArm,
 	coerceToObjectCreationExpressionArm as buildObjectCreationExpressionArm,
 	coerceToMethodInvocationArm as buildMethodInvocationArm,
 	coerceToWildcardBoundsArm as buildWildcardBoundsArm,
@@ -191,11 +190,6 @@ export {
 	coerceToIndent as buildIndent,
 	coerceToDedent as buildDedent
 } from './coerce.js';
-export const castExpression$seated: Seat<
-	T.CastExpression.LooseArgs,
-	ReturnType<typeof C.coerceToCastExpression>
-> = K.castExpression$branch(C.coerceToCastExpression);
-
 export const enumBody$seated: EmptyForm<
 	T.EmptyEnumBody,
 	Seat<T.EnumBody.LooseArgs, ReturnType<typeof C.coerceToEnumBody>>

@@ -1256,46 +1256,6 @@
     "fields": {
       "type": {
         "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "_type",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "lambda_expression",
-            "named": true
-          },
-          {
-            "type": "primary_expression",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "cast_expression_arm",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "cast_expression_arm",
-    "named": true,
-    "fields": {
-      "type": {
-        "multiple": false,
         "required": true,
         "types": [
           {
