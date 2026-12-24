@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "627cbd5428666441b45b88ad90039d622742aa6ae69300e49d5cbc3ef6211467",
-		"wasm": "b9845f237fd6187649154c885a2098e0ab12df998720e4f56efcf40fe60f58f2"
+		"source": "82702974fcc868f1593f496ee86c0b50979fd83d5892263e8ededd70640bbd50",
+		"wasm": "7107f87313f9f50d3e411d767d6689ea570bf3ec11bdb6eb123ef3bd3e604deb"
 	},
-	"inputs": "2e1f85b9fdbd4a90010af05c278a27de033a069958bf8abc1c49be011a7234d5",
+	"inputs": "be8e0040d09c6d9e8ba8b11d55fc231d6d28c501ce7f3439b3e9cfec14339229",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven"},
 		{"seam":"_expressions:members.1","next":"proven"},
@@ -101,7 +101,6 @@
 		{"seam":"constructor_type:members.2","next":"proven"},
 		{"seam":"constructor_type:members.2/members.0","next":"proven"},
 		{"seam":"constructor_type:members.5","next":"proven"},
-		{"seam":"decorator_parenthesized_expression:members.1","next":"proven"},
 		{"seam":"default_type:members.1","next":"proven"},
 		{"seam":"do_statement:members.1","next":"proven"},
 		{"seam":"else_clause:members.1","next":"proven"},
@@ -163,9 +162,7 @@
 		{"seam":"pair_pattern:members.2","next":"proven"},
 		{"seam":"pair_pattern:members.2/members.0","next":"proven"},
 		{"seam":"pair_pattern:members.2/members.1","next":"proven"},
-		{"seam":"parenthesized_expression_sequence:members.1","next":"proven"},
-		{"seam":"parenthesized_expression_typed:members.1","next":"proven"},
-		{"seam":"parenthesized_expression_typed:members.1/members.0","next":"proven"},
+		{"seam":"parenthesized_expression:members.1","next":"proven"},
 		{"seam":"parenthesized_type:members.1","next":"proven"},
 		{"seam":"program:members.1","next":"unproven"},
 		{"seam":"program:members.1/content","next":"proven"},
@@ -308,7 +305,7 @@
 		"yield_expression_delegate"
 	],
 	"blocked": [
-		{"seam":"regex:members.1","pair":"/=","states":[43,44,45,46,47,48,49,50,51,52,53,54,56,57,58,59,60,107,108,109,111,115,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,333,334],"reasons":["the tight text does not parse as built"]}
+		{"seam":"regex:members.1","pair":"/=","states":[43,44,45,46,47,48,49,50,51,52,53,55,56,57,58,59,106,107,110,114,116,117,118,119,120,121,122,123,124,125,127,128,129,130,131,132,328,329],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},
