@@ -33,6 +33,12 @@ export const statedTextOf = (value: unknown): unknown => {
 
 export const textIsOneOf = (value: unknown, texts: readonly string[]): boolean => (texts as readonly unknown[]).includes(statedTextOf(value));
 
+export const textMatches = (value: unknown, pattern: RegExp): boolean =>
+	(Array.isArray(value) ? value : [value]).some((item) => {
+		const text = statedTextOf(item);
+		return typeof text === 'string' && pattern.test(text);
+	});
+
 export type TextPick = Extract<PortablePickTest, { readonly texts: readonly string[] }>;
 
 export const textPickOf = (arm: PortableBuildArm): TextPick | undefined => arm.when.find((test): test is TextPick => 'texts' in test);

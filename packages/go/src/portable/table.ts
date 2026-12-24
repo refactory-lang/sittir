@@ -10100,6 +10100,22 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'names',
+								pattern: '^[a-z_]'
+							}
+						],
+						others: [
+							[
+								{
+									slot: 'names',
+									pattern: '^[A-Z]'
+								}
+							]
+						]
+					},
 					when: [
 						{
 							absent: [],
@@ -10160,6 +10176,15 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'names',
+								pattern: '^[A-Z]'
+							}
+						],
+						others: []
+					},
 					when: [
 						{
 							absent: [],
@@ -16715,6 +16740,22 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^[a-z_]'
+							}
+						],
+						others: [
+							[
+								{
+									slot: 'name',
+									pattern: '^[A-Z]'
+								}
+							]
+						]
+					},
 					when: [
 						{
 							absent: [],
@@ -19993,6 +20034,15 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^[A-Z]'
+							}
+						],
+						others: []
+					},
 					when: [
 						{
 							absent: [],
@@ -23256,6 +23306,23 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [],
+						others: [
+							[
+								{
+									slot: 'name',
+									pattern: '^[A-Z]'
+								}
+							],
+							[
+								{
+									slot: 'name',
+									pattern: '^[a-z_]'
+								}
+							]
+						]
+					},
 					when: [
 						{
 							absent: [],
@@ -29752,6 +29819,22 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'names',
+								pattern: '^[a-z_]'
+							}
+						],
+						others: [
+							[
+								{
+									slot: 'names',
+									pattern: '^[A-Z]'
+								}
+							]
+						]
+					},
 					when: [
 						{
 							absent: [],
@@ -32971,6 +33054,15 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'names',
+								pattern: '^[A-Z]'
+							}
+						],
+						others: []
+					},
 					when: [
 						{
 							absent: [],
@@ -39530,6 +39622,22 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^[a-z_]'
+							}
+						],
+						others: [
+							[
+								{
+									slot: 'name',
+									pattern: '^[A-Z]'
+								}
+							]
+						]
+					},
 					when: [
 						{
 							absent: [],
@@ -42810,6 +42918,15 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^[A-Z]'
+							}
+						],
+						others: []
+					},
 					when: [
 						{
 							absent: [],
@@ -55835,6 +55952,22 @@ export const build: PortableBuildTable = {
 						}
 					],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^[a-z_]'
+							}
+						],
+						others: [
+							[
+								{
+									slot: 'name',
+									pattern: '^[A-Z]'
+								}
+							]
+						]
+					},
 					when: [
 						{
 							absent: [],
@@ -59056,6 +59189,15 @@ export const build: PortableBuildTable = {
 						}
 					],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^[A-Z]'
+							}
+						],
+						others: []
+					},
 					when: [
 						{
 							absent: [],
@@ -65480,6 +65622,22 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^[a-z_]'
+							}
+						],
+						others: [
+							[
+								{
+									slot: 'name',
+									pattern: '^[A-Z]'
+								}
+							]
+						]
+					},
 					when: [
 						{
 							absent: [],
@@ -68692,6 +68850,15 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^[A-Z]'
+							}
+						],
+						others: []
+					},
 					when: [
 						{
 							absent: [],
@@ -69050,6 +69217,22 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'names',
+								pattern: '^[a-z_]'
+							}
+						],
+						others: [
+							[
+								{
+									slot: 'names',
+									pattern: '^[A-Z]'
+								}
+							]
+						]
+					},
 					when: [
 						{
 							absent: [],
@@ -69139,6 +69322,15 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'names',
+								pattern: '^[A-Z]'
+							}
+						],
+						others: []
+					},
 					when: [
 						{
 							absent: [],

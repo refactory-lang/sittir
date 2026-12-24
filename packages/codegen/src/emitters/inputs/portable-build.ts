@@ -31,6 +31,7 @@ export interface PortableEmitInput<Table> {
 	readonly holes: readonly (readonly [holder: number, key: string])[];
 	readonly readsEmptyWhenAbsent?: Readonly<Record<string, readonly string[]>>;
 	readonly textChoices?: Readonly<Record<string, readonly string[]>>;
+	readonly valueBuilds?: Readonly<Record<string, Readonly<Partial<Record<'integer' | 'float' | 'true' | 'false', string>>>>>;
 	readonly ownTextClaims?: Readonly<Record<string, Readonly<Record<number, PortableOwnTextClaim>>>>;
 	readonly decided: Readonly<Record<string, Readonly<Record<string, string>>>>;
 	readonly narrowings: Readonly<Record<number, string>>;

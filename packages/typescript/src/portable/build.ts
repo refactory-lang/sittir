@@ -180691,6 +180691,11 @@ const type_rest = (input: ArmInput<PathInput<TypeScriptMap, 'type.rest'>, type_r
 const type_template = (input: ArmInput<PathInput<TypeScriptMap, 'type.template'>, type_template$Slots>) => {
 	return type_template$339(input);
 };
+const literal_boolean = (input: PathInput<TypeScriptMap, 'literal.boolean'>) => {
+	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
+	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
+	return unbuilt('literal.boolean', input);
+};
 export const portableBuild = {
 	attribute: attribute,
 	clause: {
@@ -180929,7 +180934,7 @@ export const portableBuild = {
 	file: file,
 	identifier: Object.assign(identifier, { receiver: identifier_receiver, super: identifier_super }),
 	literal: {
-		boolean: { false: literal_boolean_false, true: literal_boolean_true },
+		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		null: Object.assign(literal_null, { undefined: literal_null_undefined }),
 		number: Object.assign(literal_number, {
 			float: Object.assign(literal_number_float, {

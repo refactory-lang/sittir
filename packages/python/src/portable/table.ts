@@ -1473,6 +1473,15 @@ export const build: PortableBuildTable = {
 						}
 					],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^[A-Z][A-Z_0-9]*$'
+							}
+						],
+						others: []
+					},
 					when: [
 						{
 							absent: ['type'],
@@ -1564,6 +1573,15 @@ export const build: PortableBuildTable = {
 						}
 					],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^[A-Z][A-Z_0-9]*$'
+							}
+						],
+						others: []
+					},
 					when: [
 						{
 							absent: ['value'],
@@ -1689,6 +1707,15 @@ export const build: PortableBuildTable = {
 						}
 					],
 					modifiers: {},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^[A-Z][A-Z_0-9]*$'
+							}
+						],
+						others: []
+					},
 					when: [
 						{
 							absent: [],
@@ -2159,6 +2186,18 @@ export const build: PortableBuildTable = {
 								}
 							]
 						}
+					},
+					readTexts: {
+						own: [],
+						others: [
+							[
+								{
+									slot: 'parameters',
+									first: true,
+									text: 'self'
+								}
+							]
+						]
 					},
 					when: [
 						{
@@ -3145,6 +3184,42 @@ export const build: PortableBuildTable = {
 								}
 							]
 						}
+					},
+					readTexts: {
+						own: [],
+						others: [
+							[
+								{
+									slot: 'parameters',
+									first: true,
+									text: 'self'
+								}
+							],
+							[
+								{
+									slot: 'name',
+									text: '__new__'
+								}
+							],
+							[
+								{
+									slot: 'name',
+									text: '__init_subclass__'
+								}
+							],
+							[
+								{
+									slot: 'name',
+									text: '__class_getitem__'
+								}
+							],
+							[
+								{
+									slot: 'name',
+									text: '__init__'
+								}
+							]
+						]
 					},
 					when: [
 						{
@@ -6932,6 +7007,15 @@ export const build: PortableBuildTable = {
 							]
 						}
 					},
+					readTexts: {
+						own: [
+							{
+								slot: 'name',
+								pattern: '^__.*__$'
+							}
+						],
+						others: []
+					},
 					facts: [
 						{
 							name: 'override',
@@ -8572,6 +8656,17 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [],
+						others: [
+							[
+								{
+									slot: 'name',
+									pattern: '^[A-Z][A-Z_0-9]*$'
+								}
+							]
+						]
+					},
 					when: [
 						{
 							absent: ['type'],
@@ -8654,6 +8749,17 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [],
+						others: [
+							[
+								{
+									slot: 'name',
+									pattern: '^[A-Z][A-Z_0-9]*$'
+								}
+							]
+						]
+					},
 					when: [
 						{
 							absent: ['value'],
@@ -8770,6 +8876,17 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
+					readTexts: {
+						own: [],
+						others: [
+							[
+								{
+									slot: 'name',
+									pattern: '^[A-Z][A-Z_0-9]*$'
+								}
+							]
+						]
+					},
 					when: [
 						{
 							absent: [],

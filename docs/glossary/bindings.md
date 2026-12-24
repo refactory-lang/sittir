@@ -2381,6 +2381,10 @@ The read claims that test a node's own text, by path and kind id (`ownTextClaims
 
 The fixed texts each enum slot of a token's interior admits, keyed by the holder's kind id and the slot's key. A text value bound for a direct builder at such a seat is narrowed to them and any other text is refused, because that builder's parameter is the union of those texts rather than `string`.
 
+### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::valueBuilds`
+
+The paths no kind reads as, which build by their `$value` alone: for an integer, a float, `true` and `false`, the path under it that takes the value (python's `literal.number` builds `42` as `literal.number.integer`). Only the paths whose vocabulary declares a `$value` are here, so each one's function is typed. A path whose arms pick by the value has a build row of its own instead, as typescript's `literal.number` does.
+
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::readsEmptyWhenAbsent`
 
 Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@sittir/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs, as the interpreter's do.

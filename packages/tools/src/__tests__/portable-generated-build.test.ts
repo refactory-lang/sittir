@@ -80,6 +80,25 @@ describe.each(GRAMMARS)('the generated portable build of %s, on a number path', 
 	});
 });
 
+describe('a path with no kind of its own, built by its value', () => {
+	const PATHS = { python: ['literal.boolean', 'literal.number'], rust: ['literal.number'], typescript: ['literal.boolean'] } as const;
+
+	it.each(GRAMMARS)('%s: builds each value as the path under it that takes it, and refuses any other, alike in both builds', async (grammar) => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+		const written = PATHS[grammar].flatMap(($path) =>
+			[true, false, ...EDGE_SCALARS].map(($value) => {
+				const given: PortableStructure = { $path, $value };
+				const [byRuntime, byFunction] = [() => runtime.build(given), () => (functionAt(generated, $path) as PathFunction)(given)].map((run) => textOrRefused(engine.render, run));
+				expect(byFunction, `${$path} ${String($value)}`).toBe(byRuntime);
+				return byFunction;
+			})
+		);
+		expect(written.filter((text) => text !== 'refused').length).toBeGreaterThan(1);
+	});
+});
+
 describe.each(GRAMMARS)('the generated portable build of %s, given a key no arm routes', (grammar) => {
 	it('refuses it on every root path as the interpreter does, a text input in its object form included', async () => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
@@ -1247,6 +1266,31 @@ describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', 
 		using engine = await strictEngine();
 		for (const build of await reservedAt(engine, 'b', stated)) expect(build()).toBe(text);
 		expect(engine.parse(text, { errors: 'throw' }).$render()).toBe(text);
+	});
+});
+
+describe("python: a declaration whose slots' texts read it as another path", () => {
+	const inClass = (member: Readonly<Record<string, unknown>>) => ({ $path: 'declaration.type.class', name: 'A', bases: [], members: [{ statements: ['pass'], ...member }] });
+	const plain = (name: string, ...parameters: readonly string[]) => inClass({ $path: 'declaration.function', name, parameters });
+	const cases: readonly (readonly [shown: string, structure: object, written: string])[] = [
+		['a constant with a constant name', { $path: 'declaration.constant', name: 'FOO', value: 1 }, 'FOO = 1'],
+		['a constant with a variable name', { $path: 'declaration.constant', name: 'x', value: 1 }, 'refused'],
+		['a variable with a constant name', { $path: 'declaration.variable', name: 'FOO', value: 1 }, 'refused'],
+		['a typed variable with a constant name', { $path: 'declaration.variable', name: { $path: 'identifier', $value: 'FOO' }, type: 'int' }, 'refused'],
+		['a special method with a plain name', { $path: 'declaration.member.method.special', name: 'x', parameters: [], statements: ['pass'] }, 'refused'],
+		['a function of a class with no receiver', plain('__x', 'a'), 'class A:\n    def __x(a):\n        pass\n'],
+		['a function of a class with the receiver of a method', plain('x', 'self', 'a'), 'refused'],
+		['a function of a class with the name of a special method', plain('__new__', 'cls'), 'refused'],
+		['a function of a class with the name and receiver of a constructor', plain('__init__', 'self'), 'refused']
+	];
+
+	it.each(cases)('%s builds or is refused alike in both builds', async (_shown, structure, written) => {
+		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
+		const given = structure as PortableStructure;
+		expect(textOrRefused(engine.render, () => runtime.build(given))).toBe(written);
+		expect(textOrRefused(engine.render, () => (functionAt(generated, given.$path) as PathFunction)(given))).toBe(written);
 	});
 });
 

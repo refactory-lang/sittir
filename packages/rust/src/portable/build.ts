@@ -175303,6 +175303,13 @@ const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'
 const type_qualified = (input: ArmInput<PathInput<RustMap, 'type.qualified'>, type_qualified$Slots>) => {
 	return type_qualified$236(input);
 };
+const literal_number = (input: PathInput<RustMap, 'literal.number'>) => {
+	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
+		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
+	if (typeof input.$value === 'number')
+		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
+	return unbuilt('literal.number', input);
+};
 export const portableBuild = {
 	attribute: attribute,
 	clause: {
@@ -175583,7 +175590,7 @@ export const portableBuild = {
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		character: literal_character,
-		number: {
+		number: Object.assign(literal_number, {
 			float: literal_number_float,
 			integer: Object.assign(literal_number_integer, {
 				binary: literal_number_integer_binary,
@@ -175591,7 +175598,7 @@ export const portableBuild = {
 				octal: literal_number_integer_octal
 			}),
 			negative: literal_number_negative
-		},
+		}),
 		string: Object.assign(literal_string, {
 			bytes: Object.assign(literal_string_bytes, { raw: literal_string_bytes_raw }),
 			c: Object.assign(literal_string_c, { raw: literal_string_c_raw }),

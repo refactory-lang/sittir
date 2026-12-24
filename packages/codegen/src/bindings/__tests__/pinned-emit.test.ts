@@ -1,7 +1,7 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { PortableBuildArm, PortableBuildTable, PortableContainer, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSpelledFact } from '@sittir/types';
+import type { PortableBuildArm, PortableBuildTable, PortableContainer, PortableReadTexts, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSpelledFact } from '@sittir/types';
 import { describe, expect, it } from 'vitest';
 import { runPinned } from '../read.ts';
 import type { EmitInputs } from '../../emitters/inputs/index.ts';
@@ -1944,6 +1944,38 @@ describe('the generated build of a slot spelled from holes', () => {
 		for (const given of [{ name: '__len__' }, { name: '__len__', stem: 'len' }]) expect(special(given)).toEqual({ method: { name: { identifier: '__len__' }, generics: undefined } });
 		expect(() => special({ name: 'len' })).toThrow(/does not read as declaration\.special/);
 		expect(() => special({ stem: 'len' })).toThrow(/declaration\.special\.name is required/);
+	}, 60_000);
+
+	const reading = async (readTexts: PortableReadTexts, more: Partial<PortableBuildArm> = {}) => {
+		const { text, diagnostics } = await emitBuild({ ...input, table: { ...input.table, paths: { ...input.table.paths, 'declaration.special': { root: true, arms: [arm({ readTexts, ...more })] } } } });
+		return { diagnostics, build: async (given: object) => ((await imported(text)) as { readonly declaration: Record<'special', (input: object) => unknown> }).declaration.special({ $path: 'declaration.special', ...given }) };
+	};
+	const special = (name: string) => ({ method: { name: { identifier: name }, generics: undefined } });
+
+	it('builds a slot text its own claim takes, a structure or a text, and refuses any other', async () => {
+		const { diagnostics, build } = await reading({ own: [{ slot: 'name', pattern: '^[A-Z]' }], others: [] });
+		expect(diagnostics).toEqual([]);
+		expect(await build({ name: 'A' })).toEqual(special('A'));
+		expect(await build({ name: { $path: 'identifier', $value: 'A' } })).toEqual(special('A'));
+		for (const name of ['a', { $path: 'identifier', $value: 'a' }]) await expect(build({ name })).rejects.toThrow('declaration.special with the stated name does not read as declaration.special');
+		await expect(build({})).rejects.toThrow(/declaration\.special\.name is required/);
+	}, 60_000);
+
+	it("refuses the slot texts another claim takes, and builds where one of that claim's tests fails", async () => {
+		const { diagnostics, build } = await reading({ own: [], others: [[{ slot: 'name', pattern: '^__' }, { slot: 'generics', first: true, text: 'self' }], [{ slot: 'name', text: 'new' }], [{ slot: 'name', text: 'init' }]] });
+		expect(diagnostics).toEqual([]);
+		expect(await build({ name: 'a', generics: ['self'] })).toEqual({ method: { name: { identifier: 'a' }, generics: { generics: { identifier: 'self' } } } });
+		expect(await build({ name: '__a' })).toEqual(special('__a'));
+		await expect(build({ name: '__a', generics: ['self', 'T'] })).rejects.toThrow('declaration.special with the stated name and generics does not read as declaration.special');
+		for (const name of ['new', 'init']) await expect(build({ name })).rejects.toThrow('declaration.special with the stated name does not read as declaration.special');
+	}, 60_000);
+
+	it("tests a pattern on every item of a list slot, and leaves out a path whose claim compares any item with one text", async () => {
+		const { build } = await reading({ own: [{ slot: 'generics', pattern: '^[A-Z]' }], others: [] });
+		expect(await build({ name: 'a', generics: ['t', 'T'] })).toMatchObject({ method: { name: { identifier: 'a' }, generics: { generics: expect.anything() } } });
+		await expect(build({ name: 'a', generics: ['t'] })).rejects.toThrow('declaration.special with the stated generics does not read as declaration.special');
+		const { diagnostics } = await reading({ own: [], others: [[{ slot: 'generics', text: 'T' }]] });
+		expect(diagnostics.map(({ code, path, message }) => [code, path, message])).toEqual([['portable-emit-unfit-slot', 'declaration.special', 'declaration.special compares any item of generics with a text']]);
 	}, 60_000);
 });
 

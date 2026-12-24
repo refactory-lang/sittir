@@ -20353,6 +20353,11 @@ const type_primitive_integral_int8 = (input: PathInput<JavaMap, 'type.primitive.
 const type_primitive_void = (input: PathInput<JavaMap, 'type.primitive.void'>) => {
 	return type_primitive_void$110(input);
 };
+const literal_number = (input: PathInput<JavaMap, 'literal.number'>) => {
+	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
+		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
+	return unbuilt('literal.number', input);
+};
 export const portableBuild = {
 	argument: { named: argument_named },
 	attribute: attribute,
@@ -20421,13 +20426,13 @@ export const portableBuild = {
 		character: literal_character,
 		class: literal_class,
 		null: literal_null,
-		number: {
+		number: Object.assign(literal_number, {
 			integer: Object.assign(literal_number_integer, {
 				binary: literal_number_integer_binary,
 				hex: literal_number_integer_hex,
 				octal: literal_number_integer_octal
 			})
-		},
+		}),
 		string: Object.assign(literal_string, { escape: literal_string_escape, multiline: literal_string_multiline })
 	},
 	pattern: { wildcard: pattern_wildcard },

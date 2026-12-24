@@ -6,10 +6,13 @@ import type {
 	PortableContainer,
 	PortablePreset,
 	PortableSlotRoute,
+	PortableReadTexts,
+	PortableSlotText,
 	PortableSlotStep,
 	PortablePickTest,
 	PortableSeat,
-	PortableSpelledFact
+	PortableSpelledFact,
+	PortableValueBuild
 } from '@sittir/types/portable-build';
 import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFlat, writeFrame, type FrameCode, type Given, type Part } from './portable-frames.ts';
 import { InternedUnions } from '../interned-unions.ts';
@@ -51,7 +54,7 @@ interface Trie {
 	readonly children: Map<string, Trie>;
 }
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'respelled', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'respelled', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -1660,6 +1663,27 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			return [when(and([flagged(value, flag), binary(dot(listOf(dot(value, route.name)), 'length'), '===', num(0))])!, raise(str(`portable build: ${path}: ${flag} is the trailing separator of ${route.name}, which holds nothing`)))];
 		});
 
+	const readTextGuards = (path: string, arm: PortableBuildArm, { own, others }: PortableReadTexts, value: Primary): Statement[] => {
+		const givenOf = ({ slot, first }: PortableSlotText): Primary => (first === true ? t.subscriptExpression({ object: listOf(dot(value, slot)), index: num(0) }) : dot(value, slot));
+		const listed = ({ slot, first }: PortableSlotText): boolean => first !== true && arm.slots.some((route) => route.name === slot && (route.list === true || route.multiple));
+		const isOneOf = (test: PortableSlotText, texts: readonly string[]): Operand =>
+			listed(test) ? fail(`${path} compares any item of ${test.slot} with a text`) : call(id(uses('textIsOneOf')), givenOf(test), t.array(...texts.map(str)));
+		const holdsText = (test: PortableSlotText): Operand => ('text' in test ? isOneOf(test, [test.text]) : call(id(uses('textMatches')), givenOf(test), regexOf(t, { source: test.pattern, flags: 'u' })));
+		const refusal = (tests: readonly PortableSlotText[]): Statement => raise(str(`portable build: ${path} with the stated ${[...new Set(tests.map(({ slot }) => slot))].join(' and ')} does not read as ${path}`));
+		const fixed = new Map<string, { readonly test: PortableSlotText; readonly texts: string[] }>();
+		const grouped = others.filter(([only, ...more]) => {
+			if (only === undefined || more.length > 0 || !('text' in only)) return true;
+			const at = `${only.slot} ${only.first === true}`;
+			(fixed.get(at) ?? fixed.set(at, { test: only, texts: [] }).get(at)!).texts.push(only.text);
+			return false;
+		});
+		return [
+			...own.flatMap((test) => [when(binary(dot(value, test.slot), '===', id('undefined')), ret(call(id(uses('missing')), str(`${path}.${test.slot}`)))), when(not(holdsText(test)), refusal([test]))]),
+			...[...fixed.values()].map(({ test, texts }) => when(isOneOf(test, texts.sort()), refusal([test]))),
+			...grouped.map((tests) => when(and(tests.map(holdsText))!, refusal(tests)))
+		];
+	};
+
 	const armBody = (path: string, given: PortableBuildArm, input: () => Built<B['identifier']>): Statement[] => {
 		const arm = byArity(dividedRoutes(path, given, input));
 		if (arm.builder === undefined && arm.seated === undefined) {
@@ -1681,12 +1705,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		}
 		if (arm.template !== undefined) {
 			const { slot, match } = arm.template;
-			const stated = call(id('String'), call(id(uses('statedTextOf')), dot(input(), slot)));
-			const unspelled = not(call(dot(regexOf(t, { source: match, flags: 'u' }), 'test'), stated));
-			const refusal = raise(str(`portable build: the ${path} name in ${slot} does not read as ${path}`));
-			const missing = when(binary(dot(input(), slot), '===', id('undefined')), ret(call(id(uses('missing')), str(`${path}.${slot}`))));
-			return [missing, when(unspelled, refusal), ...armBody(path, derivedArm(arm, { template: undefined }), input)];
+			return armBody(path, derivedArm(arm, { template: undefined, readTexts: { own: [{ slot, pattern: match }, ...(arm.readTexts?.own ?? [])], others: arm.readTexts?.others ?? [] } }), input);
 		}
+		if (arm.readTexts !== undefined) return [...readTextGuards(path, arm, arm.readTexts, input()), ...armBody(path, derivedArm(arm, { readTexts: undefined }), input)];
 		if (arm.scalar !== undefined) return numberBody(path, arm, input);
 		if (arm.content !== undefined) {
 			const { route: content, flat } = entered(arm.content);
@@ -1962,6 +1983,29 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		settled = narrowing;
 		return changed;
 	};
+	const rooted = (path: string, type: TypeNode, statements: readonly Statement[], returns?: TypeNode): void => {
+		pathFunctions.push(constant(identifierOf(path), arrow('input', type, block(...statements), returns)));
+		roots.push(identifierOf(path));
+		let node = root;
+		for (const segment of path.split('.')) {
+			let next = node.children.get(segment);
+			if (next === undefined) node.children.set(segment, (next = { children: new Map() }));
+			node = next;
+		}
+		node.path = path;
+	};
+	const valueChoice = (path: string, build: PortableValueBuild, value: Primary): Statement[] => {
+		const given = dot(value, '$value');
+		const built = (target: string): Consequence => ret(call(id(uses(identifierOf(target))), obj([['$path', str(target)], ['$value', given]])));
+		const whole = binary(typeIs(given, 'bigint'), '||', call(dot(id('Number'), 'isSafeInteger'), given));
+		return [
+			...(build.integer === undefined ? [] : [when(whole, built(build.integer))]),
+			...(build.float === undefined ? [] : [when(typeIs(given, 'number'), built(build.float))]),
+			...BOOLEANS.flatMap((scalar) => (build[scalar] === undefined ? [] : [when(binary(given, '===', scalar === 'true' ? t.true : t.false), built(build[scalar]))])),
+			unbuilt(path, value)
+		];
+	};
+
 	do {
 		grew = false;
 		found.length = 0;
@@ -2028,15 +2072,15 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				found.push([unfitRow(path, reason), undefined]);
 				continue;
 			}
-			pathFunctions.push(constant(identifierOf(path), arrow('input', type, block(...statements), returns)));
-			roots.push(identifierOf(path));
-			let node = root;
-			for (const segment of path.split('.')) {
-				let next = node.children.get(segment);
-				if (next === undefined) node.children.set(segment, (next = { children: new Map() }));
-				node = next;
+			rooted(path, type, statements, returns);
+		}
+		for (const [path, build] of sorted(Object.entries(input.valueBuilds ?? {}), ([path]) => path)) {
+			const untargeted = Object.values(build).find((target) => !roots.includes(identifierOf(target)));
+			if (untargeted !== undefined) {
+				found.push([{ code: 'portable-emit-unfit-slot', path, message: `its value builds as ${untargeted}, which has no build at the root` }, undefined]);
+				continue;
 			}
-			node.path = path;
+			tracked(identifierOf(path), () => rooted(path, pathInputType(path), valueChoice(path, build, id('input'))));
 		}
 	} while (settle() || grew);
 	const live = new Set<string>();

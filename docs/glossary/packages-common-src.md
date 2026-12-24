@@ -1819,6 +1819,10 @@ Whether a structure states a member as an arm's `spelled` test spells it: the wo
 
 Whether the text a slot's value states is one of `texts`. The value is a string, a structure stating `$value`, or a built node stating `$text`, so a name given in any of the three forms picks the same arm. Both builds and both reads call it.
 
+### `packages/common/src/portable/facts.ts::textMatches`
+
+Whether the text a slot's value states matches a pattern; for a list, whether one item's does, as a `#match?` over a repeated capture holds. A generated build calls it where a claim on the slot's text decides the path the built node reads as.
+
 ### `packages/common/src/portable/facts.ts::TextPick`
 
 The pick test that chooses an arm by the text of one of its slots, `{ slot, texts }`.

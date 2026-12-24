@@ -26,7 +26,8 @@ import {
 	spelledValueIs,
 	statedTextOf,
 	statesOnly,
-	textIsOneOf
+	textIsOneOf,
+	textMatches
 } from '@sittir/common/portable/utils';
 import type { PythonNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -87953,6 +87954,9 @@ const declaration_constant$302 = (
 ): ReturnType<typeof b.assignmentEq> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.constant', unroutedSlot);
+	if (input.name === undefined) return missing('declaration.constant.name');
+	if (!textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
+		throw new Error('portable build: declaration.constant with the stated name does not read as declaration.constant');
 	return b.assignmentEq({
 		name:
 			input.name === undefined
@@ -87969,6 +87973,9 @@ const declaration_constant$303 = (
 ): ReturnType<typeof b.assignmentType> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.constant', unroutedSlot);
+	if (input.name === undefined) return missing('declaration.constant.name');
+	if (!textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
+		throw new Error('portable build: declaration.constant with the stated name does not read as declaration.constant');
 	return b.assignmentType({
 		name:
 			input.name === undefined
@@ -87984,6 +87991,9 @@ const declaration_constant$304 = (
 ): ReturnType<typeof b.assignmentTyped> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.constant', unroutedSlot);
+	if (input.name === undefined) return missing('declaration.constant.name');
+	if (!textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
+		throw new Error('portable build: declaration.constant with the stated name does not read as declaration.constant');
 	return b.assignmentTyped({
 		name:
 			input.name === undefined
@@ -88078,6 +88088,10 @@ const declaration_function$327 = (
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
+	if (textIsOneOf((input.parameters ?? [])[0], ['self']))
+		throw new Error(
+			'portable build: declaration.function with the stated parameters does not read as declaration.function'
+		);
 	return b.constructorDeclaration({
 		typeParameters: listed(input.typeParameters)
 			? typeParameters$first === undefined
@@ -88140,6 +88154,12 @@ const declaration_function$373 = (
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
+	if (textIsOneOf((input.parameters ?? [])[0], ['self']))
+		throw new Error(
+			'portable build: declaration.function with the stated parameters does not read as declaration.function'
+		);
+	if (textIsOneOf(input.name, ['__class_getitem__', '__init__', '__init_subclass__', '__new__']))
+		throw new Error('portable build: declaration.function with the stated name does not read as declaration.function');
 	return b.methodDeclaration({
 		name: declaration_function$373_name(input.name),
 		typeParameters: listed(input.typeParameters)
@@ -88609,6 +88629,11 @@ const declaration_member_method_special$373$1 = (
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
+	if (input.name === undefined) return missing('declaration.member.method.special.name');
+	if (!textMatches(input.name, /^__.*__$/u))
+		throw new Error(
+			'portable build: declaration.member.method.special with the stated name does not read as declaration.member.method.special'
+		);
 	return b.methodDeclaration({
 		name: declaration_member_method_special$373$1_name(input.name),
 		typeParameters: listed(input.typeParameters)
@@ -88879,6 +88904,8 @@ const declaration_variable$302 = (
 ): ReturnType<typeof b.assignmentEq> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
+	if (textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
+		throw new Error('portable build: declaration.variable with the stated name does not read as declaration.variable');
 	return b.assignmentEq({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$302_name(input.name),
 		value:
@@ -88890,6 +88917,8 @@ const declaration_variable$303 = (
 ): ReturnType<typeof b.assignmentType> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
+	if (textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
+		throw new Error('portable build: declaration.variable with the stated name does not read as declaration.variable');
 	return b.assignmentType({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$303_name(input.name),
 		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$303_type(input.type)
@@ -88900,6 +88929,8 @@ const declaration_variable$304 = (
 ): ReturnType<typeof b.assignmentTyped> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
+	if (textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
+		throw new Error('portable build: declaration.variable with the stated name does not read as declaration.variable');
 	return b.assignmentTyped({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$304_name(input.name),
 		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$304_type(input.type),
@@ -92738,6 +92769,18 @@ const type_expression_instantiation_nullable = (
 const type_rest = (input: ArmInput<PathInput<PythonMap, 'type.rest'>, type_rest$Slots>) => {
 	return type_rest$231(input);
 };
+const literal_boolean = (input: PathInput<PythonMap, 'literal.boolean'>) => {
+	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
+	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
+	return unbuilt('literal.boolean', input);
+};
+const literal_number = (input: PathInput<PythonMap, 'literal.number'>) => {
+	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
+		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
+	if (typeof input.$value === 'number')
+		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
+	return unbuilt('literal.number', input);
+};
 export const portableBuild = {
 	argument: { named: argument_named },
 	clause: {
@@ -92855,10 +92898,10 @@ export const portableBuild = {
 	file: file,
 	identifier: identifier,
 	literal: {
-		boolean: { false: literal_boolean_false, true: literal_boolean_true },
+		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		ellipsis: literal_ellipsis,
 		null: literal_null,
-		number: {
+		number: Object.assign(literal_number, {
 			float: Object.assign(literal_number_float, {
 				leading_point: literal_number_float_leading_point,
 				scientific: literal_number_float_scientific
@@ -92874,7 +92917,7 @@ export const portableBuild = {
 				imaginary: literal_number_integer_imaginary,
 				octal: literal_number_integer_octal
 			})
-		},
+		}),
 		string: Object.assign(literal_string, {
 			bytes: Object.assign(literal_string_bytes, {
 				multiline: literal_string_bytes_multiline,

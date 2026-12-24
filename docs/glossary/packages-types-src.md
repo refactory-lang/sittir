@@ -1386,6 +1386,14 @@ The enclosing holders the seat sits within, by number, or null.
 
 Whether the seat takes many values.
 
+### `packages/types/src/portable-build.ts::PortableSlotText`
+
+One test on the text a slot holds, or on the text of its first item (`first`): equal to `text`, or matching `pattern`.
+
+### `packages/types/src/portable-build.ts::PortableReadTexts`
+
+The slot texts that decide whether a node an arm builds reads as the arm's path. The bindings tell some paths of one kind apart only by a text: a Python assignment is `declaration.constant` when its name is in capitals and `declaration.variable` when it is not, and a method whose first parameter is `self` is no `declaration.function`. No type states that, so the generated build tests the texts and refuses, as the run-time build does by reading the built node back. `own` holds the patterns of the arm's own claim; a text it compares whole picks the arm or is a preset, so it is not repeated here. `others` holds, for each claim that would be read before the arm's, the tests that must not all hold.
+
 ### `packages/types/src/portable-build.ts::PortableSlotRoute`
 
 One member step: its name, its slot steps, whether it is repeated, its seats and what it requires.
