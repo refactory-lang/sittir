@@ -85,10 +85,11 @@ export declare class SittirEngine {
   get buildProfile(): import('@sittir/types').EngineDiagnostics['buildProfile']
   findAndRead(source: string, pattern: string): string
   /**
-   * Read and validate a file once. An interceptor can ask for its
-   * text after parsing, so only that case retains the snapshot.
+   * Read and validate a file, or bytes already in memory, once. An
+   * interceptor can ask for its text after parsing, so only that
+   * case retains the snapshot.
    */
-  readSource(path: string, retain: boolean): object
+  readSource(from: string | Uint8Array, retain: boolean): object
   /** The snapshot a parse interceptor explicitly asked to see. */
   sourceText(source: object): string
   /**

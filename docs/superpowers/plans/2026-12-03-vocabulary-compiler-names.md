@@ -227,7 +227,7 @@ The clause dissolves, as "a bounds clause is its bounds, read at its holder" alr
 
 ### V: syntax tree-sitter accepts and tsc rejects (grammar patches)
 
-Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9, copies for V5, V6, V8, V10 and V11, since their arms sit under supertypes, and for V7 sub-supertypes written out in the layer. For V1–V4 a local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
+Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9, the rule written out for V12, copies for V5, V6, V8, V10 and V11, since their arms sit under supertypes, and for V7 sub-supertypes written out in the layer. For V1–V4 a local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
 
 **No API name comes from a hidden copy** (the user, 2026-12-07, "Types too").
 - No type, kind-id entry, `is` guard or builder is named after a hidden copy. A slot that holds one is typed as its source narrowed: `_declaration_without_using`'s slot is `Exclude<Declaration, UsingDeclaration>`. This completes the authoring spec §4.1's "a slot that holds a copy takes the copy's own shape".
@@ -771,6 +771,21 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
   - **Tests, red first:** `packages/typescript/tests/acceptance.test.ts` gains `describe('module takes a string name')`. It rejects the five witness texts, red at 6a56399a6, and accepts the four texts above. The five corpus entries above.
   - **Placement:** in the same PR, its own commit after V10's: the grammar, the tests, the corpus entries and the regenerated outputs.
 
+- **V12:** Flow's type cast, `(x: T)`. Upstream's `parenthesized_expression` holds either an expression with an optional `type_annotation` or a sequence, and the annotation is Flow's cast, which TypeScript writes `x as T`. tsc 7.1.0-beta and 6.0.3 refuse `(x: any);` in a `.ts`, a `.tsx` and a `.js` file (TS1005, checked 2026-12-23). The user approved the removal (2026-12-23, "Yes").
+  - **Grammar.** `variant('typed')` and `variant('sequence')` go with the arm, and the rule says what stands between the parentheses once:
+    ```ts
+    const FLOW_CAST_WITNESSES = [
+    	{ text: '(x: any);\n', form: ['(', { symbol: 'expression' }, { symbol: 'type_annotation' }, ')'], kind: 'parenthesized_expression', production: "Flow's `(x: T)`, a form TypeScript's grammar doesn't have (tsc TS1005)" }
+    ] as const;
+
+    parenthesized_expression: reauthored('accepts-invalid-syntax', FLOW_CAST_WITNESSES, ($) => seq('(', field('expression', $._expressions), ')')),
+    ```
+    `decorator_parenthesized_expression` is this same rule today, so a decorator holds `parenthesized_expression` instead and the second rule goes (read, not built).
+  - **Parse.** One corpus entry holds the form, upstream's "Type annotations in parenthesized expressions" (`types.txt`). It parses with an error, and `local.txt` gains it with the cast respelled `(document as any)`. If the baseline check refuses the drop, stop. No other corpus tree should change (not measured). A parameter keeps its type: `(x: any) => x;` still parses.
+  - **API rows** (approved, 2026-12-23): `parenthesizedExpression` has one slot, `expression`, which takes an expression or a sequence; `parenthesizedExpression.typed`, `.sequence` and the `type` slot go. A slot that holds only this kind takes what stands between the parentheses, so `ifStatement({ condition: call, … })` builds `if (f())`. That `decoratorParenthesizedExpression` goes as well is a row of its own for the user.
+  - **Tests, red first:** `packages/typescript/tests/acceptance.test.ts` rejects `(x: any);\n`, and accepts `(x as any);`, `(a, b);`, `(x: any) => x;` and `a ? (b) : c;`.
+  - **Placement:** in the PR of § F, its own commit. Parser size and states are measured against the commit before it.
+
 ### E: a comma with no meaning to name
 
 - **E1:** python's `trailingComma` goes from the portable API at bindings lines 80, 96, 230, 249, 260 and 263, and from `clause.comprehension.for`. Render writes the comma where the form requires it, a one-element tuple, and otherwise as a preference. Each site gets `for_in_clause`'s low-level treatment: a `trailing_comma` field with `preference('blank')` (grammar lines 217 and 431), and the bindings capture it `@dropped` with a reason. The field keeps its token name; the 12-01 ruling keeps token names at the low level.
@@ -1079,12 +1094,12 @@ On the rest, the user asked for "a cohesive standard for imports and exports" fi
 
 ### F: builder forms named after a token (the user, 2026-12-23)
 
-A form is named for what it means, never for the token that tells it from its siblings. The user approved the names ("Yes, all 16"). They are one small PR of sittir-design's, after issue 1550's. Nothing is built. Each row is an API row.
+A form is named for what it means, never for the token that tells it from its siblings. The user approved the names ("Yes, all 16"). They are one small PR of sittir-design's, after issue 1550's, and V12 rides in it. Nothing is built. Each row is an API row.
 
 | # | language, source | today → after | the word comes from |
 |---|---|---|---|
 | F1 | rust `x;` | `expressionStatement.withSemi` → `.terminated` | our modifier `terminated` (rustc's own `StmtKind::Semi` is a token) |
-| F2 | rust `extern "C";` | `foreignModItemSemi` goes, and `foreignModItemBody` becomes `foreignModItem` | rustc 1.100.1 refuses it ("expected `{}`, found `;`"). **Waits for the user:** this drops a form and what it parses, which the question didn't say |
+| F2 | rust `extern "C";` | `foreignModItemSemi` goes, and `foreignModItemBody` becomes `foreignModItem` | rustc 1.100.1's parser refuses it ("expected `{}`, found `;`"), under `#[cfg(any())]` and as a macro's `item` too. So the `;` arm of `foreign_mod_item` goes as `accepts-invalid-syntax`, and `extern "C";` no longer parses (the user, 2026-12-23: "Yes"). No corpus entry holds one |
 | F3 | rust `A => x,` and `A => { … }` | `matchArmWithComma`, `matchArmBlockEnding` → `matchArm.expression`, `matchArm.block` | what the arm's body is; rustc has one `Arm` |
 | F4 | rust `struct S { a: u8 }` | `structItemBrace` → `structItemNamed` | syn `Fields::Named`; its siblings are `tuple` and `unit` |
 | F5 | rust `fn(u8) -> T` | `functionTypeFnForm` → `functionTypePointer`; its sibling `functionTypeTraitForm` → `functionTypeTrait` | the Reference's "function pointer type" |
@@ -1257,6 +1272,15 @@ A ceiling rises only with the user's grant, and only once this section names its
 - `packages/{go,java}/src/*` and `grammar.bindings.ts`, at the paths and members the rows rename.
 - `packages/typescript/grammar.bindings.ts`'s `renames`, at A3's six kinds.
 - Any other hunk is stop 4.
+
+## Project predicates after the naming work
+
+This follow-up belongs to the [project census](2026-12-22-project-context.md#task-1--census-and-generated-roles). It uses the settled names and leaves the rename ledger, completed steps and current handoff unchanged. Apply the [semantic predicates contract](../specs/2026-09-13-bindings-and-vocabulary-design.md#semantic-predicates) once the affected forms land.
+
+- [ ] In the vocabulary interfaces and pinned reader, trace each possible binding and reference through the composed form, holder, slot, pattern and namespace. Record the representative occurrence and name route. Verify that a single-name holder and its name select one declaration and that destructuring emits each binding separately. Preserve the fifth `Slot` argument and the grammar's current structural classifications.
+- [ ] Add paired fixtures in the vocabulary names and project resolver suites. Compare Python assignments with TypeScript assignments, a Python redirected binding, mixed Go redeclaration and a Rust constant pattern. Assert structural guards on detached syntax and semantic answers after admission. Verify a binding can also be a reference without a duplicate site.
+- [ ] Exercise a feature with a grammar-specific access predicate, a second grammar with different rules and a contract lacking the feature. Generate recorder types and dispatch only for supported compositions. Fail generation on conflicts or missing providers. Test negative types, dynamic refusal on empty input, unknown evidence, native and JavaScript agreement and a transform refusing insufficient evidence. Leave ordinary syntax and core project result types free of access flags.
+- [ ] Regenerate through the existing emitters, run the vocabulary type and binding suites and carry the same labeled cases into the [native query plan](2026-12-22-native-queries.md#project-predicates-and-batched-iteration). Report gaps per grammar.
 
 ## Tasks
 

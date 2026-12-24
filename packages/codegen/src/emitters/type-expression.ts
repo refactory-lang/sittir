@@ -1,6 +1,21 @@
 import { asciiJson } from '../util/generated-source.ts';
-import { isIdentifierKey, parenthesizeUnion } from './shared.ts';
+import { isValidIdent } from '../util/identifier-shape.ts';
 import type { FunctionParameter, IndexSignature, PredefinedTypeName, PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
+
+export function hasTopLevelUnion(type: string): boolean {
+	let depth = 0;
+	for (let i = 0; i < type.length; i++) {
+		const ch = type[i]!;
+		if (ch === '<' || ch === '(' || ch === '{' || ch === '[') depth++;
+		else if (ch === '>' || ch === ')' || ch === '}' || ch === ']') depth--;
+		else if (depth === 0 && type.startsWith(' | ', i)) return true;
+	}
+	return false;
+}
+
+export function parenthesizeUnion(elemType: string): string {
+	return hasTopLevelUnion(elemType) ? `(${elemType})` : elemType;
+}
 
 const PREDEFINED: ReadonlySet<string> = new Set<PredefinedTypeName>(['string', 'number', 'bigint', 'boolean', 'never', 'undefined', 'unknown', 'object']);
 
@@ -69,7 +84,7 @@ export const verbatimType = (text: string): TypeExpression => ({ kind: 'verbatim
 
 export const stringPropertyName = (value: string): PropertyName => ({ kind: 'stringPropertyName', value });
 
-export const propertyName = (key: string): PropertyName => (isIdentifierKey(key) ? key : { kind: 'stringPropertyName', value: key });
+export const propertyName = (key: string): PropertyName => (isValidIdent(key) ? key : { kind: 'stringPropertyName', value: key });
 
 export const stringUnionType = (values: readonly string[]): TypeExpression => unionType(values.map((value) => literalType(value)));
 

@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REPO_ROOT } from '@sittir/codegen/grammars';
-import { NODE_ENGINES } from '@sittir/model/grammars';
+import { BUN_ENGINES, NODE_ENGINES } from '@sittir/model/grammars';
 import { grammarPackageFiles } from '../src/bootstrap/templates.ts';
 
 const manifestPaths = [
@@ -12,15 +12,16 @@ const manifestPaths = [
 		.filter((path) => readdirSync(join(REPO_ROOT, path, '..')).includes('package.json'))
 ];
 
-const engineOf = (json: string): string | undefined => (JSON.parse(json) as { engines?: { node?: string } }).engines?.node;
+const enginesOf = (json: string): unknown => (JSON.parse(json) as { engines?: unknown }).engines;
+const floors = { bun: BUN_ENGINES, node: NODE_ENGINES };
 
-describe('every package declares the one Node floor', () => {
+describe('every package declares the one floor of each runtime', () => {
 	it.each(manifestPaths)('%s', (path) => {
-		expect(engineOf(readFileSync(join(REPO_ROOT, path), 'utf8'))).toBe(NODE_ENGINES);
+		expect(enginesOf(readFileSync(join(REPO_ROOT, path), 'utf8'))).toMatchObject(floors);
 	});
 
 	it('a bootstrapped grammar package declares it', () => {
 		const manifest = grammarPackageFiles({ name: 'sample', Name: 'Sample', upstreamDependency: 'tree-sitter-sample', upstreamRange: '^0.1.0' }).find((file) => file.path === 'package.json')!;
-		expect(engineOf(manifest.contents)).toBe(NODE_ENGINES);
+		expect(enginesOf(manifest.contents)).toEqual(floors);
 	});
 });

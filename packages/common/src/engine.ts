@@ -125,7 +125,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	 */
 	parse(source: string | object, options?: ParseOptions): string;
 	/** A validated native UTF-8 snapshot, consumed by one parse unless an interceptor needs to retain it. */
-	readSource?(path: string, retain: boolean): object;
+	readSource?(from: string | Uint8Array, retain: boolean): object;
 	/** The full snapshot, only when a parse interceptor requests its source. */
 	sourceText?(source: object): string;
 	/**
@@ -600,7 +600,7 @@ export interface RenderEngine<O extends object = RenderOptionValues, IndentChar 
  * makes it public, and what makes it need `wrap.ts`.
  */
 export interface ParseEngine<TTree> {
-	parse(source: string, options?: ParseOptions): TTree;
+	parse(source: string | Uint8Array, options?: ParseOptions): TTree;
 }
 
 /**
@@ -833,10 +833,10 @@ export function createNativeEngine<
 				},
 
 				writeText,
-				readSource(path, retain) {
+				readSource(from, retain) {
 					const { readSource, sourceText } = engine;
-					if (!readSource || !sourceText) throw new Error('engine.read needs an addon built with native file input');
-					const handle = readSource(path, retain);
+					if (!readSource || !sourceText) throw new Error('reading a file or bytes needs an addon built with native file input');
+					const handle = readSource(from, retain);
 					return {
 						handle,
 						text: () => sourceText(handle),

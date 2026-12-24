@@ -7,6 +7,18 @@ import rust from '../src/index.ts';
 setFlagsFromString('--expose-gc');
 const gc = runInNewContext('gc') as () => void;
 
+// A collection may leave an object the stack still seems to name, so each
+// further one runs in a later turn: only an object something holds outlives them.
+async function outliving(objects: readonly WeakRef<object>[], collections = 5): Promise<readonly WeakRef<object>[]> {
+	let left = objects;
+	for (let round = 0; round < collections && left.length > 0; round++) {
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		gc();
+		left = left.filter((object) => object.deref() !== undefined);
+	}
+	return left;
+}
+
 describe('the first node an arena engine builds of each kind', () => {
 	it('is refused as an input once the tree it went into is released', async () => {
 		const rs = await createEngine(rust, { nodeStorage: 'arena' });
@@ -37,9 +49,7 @@ describe('the first node an arena engine builds of each kind', () => {
 			if (released) rs.release(root);
 			return refs;
 		})();
-		await new Promise((resolve) => setTimeout(resolve, 0));
-		gc();
-		expect(firsts.map((first) => first.deref())).toEqual([undefined, undefined, undefined]);
+		expect(await outliving(firsts)).toEqual([]);
 		rs.dispose();
 	});
 });
@@ -53,9 +63,7 @@ describe('the first node an object engine builds of each kind', () => {
 			expect(root.$render()).toBe('futures.await;\n');
 			return [new WeakRef(statement), new WeakRef(root)];
 		})();
-		await new Promise((resolve) => setTimeout(resolve, 0));
-		gc();
-		expect(firsts.map((first) => first.deref())).toEqual([undefined, undefined]);
+		expect(await outliving(firsts)).toEqual([]);
 		rs.dispose();
 	});
 });

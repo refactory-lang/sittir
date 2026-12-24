@@ -128,7 +128,8 @@ export interface ParsedRecords {
 
 const STRINGS_WRITTEN_WORD = 1;
 const COPIED_AT = 4;
-const SHORTEST_SLICED_STRING = 13;
+const SHORTEST_SLICED_STRING = process.versions.bun === undefined ? 13 : 2;
+const SPACE = 0x20;
 const EXACT_SPAN_READS = 3;
 const READ_AHEAD_BYTES = 4096;
 
@@ -168,6 +169,12 @@ interface ReplacedRange {
 
 function byteWord(bytes: Uint8Array, at: number): number {
 	return (bytes[at]! | (bytes[at + 1]! << 8) | (bytes[at + 2]! << 16) | (bytes[at + 3]! << 24)) >>> 0;
+}
+
+function detached(slice: string): string {
+	if (slice.length < SHORTEST_SLICED_STRING) return slice;
+	const joined = ' ' + slice;
+	return joined.slice(joined.charCodeAt(0) === SPACE ? 1 : 0);
 }
 
 function units(size: number, least: number): void {
@@ -2816,8 +2823,7 @@ export class Arena {
 				throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
 			table = source.table === undefined ? (source.table = byteIndexTable(text)) : source.table;
 		}
-		const slice = table === null ? text.slice(start, end) : text.slice(indexAt(table, start), indexAt(table, end));
-		return slice.length < SHORTEST_SLICED_STRING ? slice : (' ' + slice).slice(1);
+		return detached(table === null ? text.slice(start, end) : text.slice(indexAt(table, start), indexAt(table, end)));
 	}
 
 	#wholeText(source: SourceText, node: number): string {

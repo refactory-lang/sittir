@@ -8,8 +8,10 @@ import typescript from '../../typescript/src/index.ts';
 import python from '../../python/src/index.ts';
 import { loadSlotAccessorOf, walkWrappedTree } from '../src/validate/common.ts';
 
-v8.setFlagsFromString('--allow-natives-syntax');
-const hasFastProperties = new Function('o', 'return %HasFastProperties(o)') as (o: object) => boolean;
+// Fast and slow properties are V8's: no other engine has the distinction.
+const onV8 = process.versions.bun === undefined;
+if (onV8) v8.setFlagsFromString('--allow-natives-syntax');
+const hasFastProperties = (onV8 ? new Function('o', 'return %HasFastProperties(o)') : undefined) as (o: object) => boolean;
 const COUNT = 1000;
 const fastCount = (make: () => object): number => Array.from({ length: COUNT }, make).filter(hasFastProperties).length;
 
@@ -113,20 +115,25 @@ describe('a wrapped node holds its tree token', () => {
 	});
 });
 
-describe.each(Object.entries(classes))('a built node keeps fast properties under %s construction', (_, built) => {
+describe.skipIf(!onV8).each(Object.entries(classes))('a built node keeps fast properties under %s construction', (_, built) => {
 	for (const [label, make] of Object.entries(built)) {
 		const run = () => expect(fastCount(make)).toBe(COUNT);
 		it(label, run);
 	}
 });
 
-describe('a built node without an engine, or with trivia, keeps fast properties', () => {
-	it('has no engine and refuses to render, as one shape', () => {
+describe('a built node without an engine', () => {
+	it('has no engine and refuses to render', () => {
 		const node = buildIdentifier('x');
 		expect(() => node.$render()).toThrow('node has no engine');
 		expect(() => node.toString()).toThrow('node has no engine');
 		expect('$trivia' in node).toBe(false);
 		expect((node as unknown as { $engine(): unknown }).$engine()).toBeUndefined();
+	});
+});
+
+describe.skipIf(!onV8)('a built node without an engine, or with trivia, keeps fast properties', () => {
+	it('has no engine, as one shape', () => {
 		expect(fastCount(() => buildIdentifier('x'))).toBe(COUNT);
 	});
 
@@ -142,7 +149,7 @@ const typedNodesOf = (root: unknown): object[] => {
 	return [...nodes];
 };
 
-describe('a parsed plain kind keeps fast properties', () => {
+describe.skipIf(!onV8)('a parsed plain kind keeps fast properties', () => {
 	it('binary expressions, let declarations and function items read from source', () => {
 		const nodes = typedNodesOf(rs.parse('fn f() { let x = a + b * c; }\nfn g() { 1 + 2 }\n', { depth: Infinity }));
 		const plain = nodes.filter((node) =>
@@ -155,7 +162,7 @@ describe('a parsed plain kind keeps fast properties', () => {
 	});
 });
 
-describe('a parsed node keeps fast properties', () => {
+describe.skipIf(!onV8)('a parsed node keeps fast properties', () => {
 	const source = 'fn f(a: i32) { let x = g(a, a + 1); match x { 1 => 1, _ => 2 } }\n';
 	for (const deep of [false, true]) {
 		it(deep ? 'deep parse' : 'shallow parse', () => {

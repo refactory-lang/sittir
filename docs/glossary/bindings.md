@@ -1018,13 +1018,21 @@ One run sent to the child: the id its reply carries, the mode and the mode's inp
 
 The child's answer to one request, by its id: the read's value, the lines of a `BindingsSyntaxError`, or another failure's stack.
 
+### `packages/codegen/src/bindings/read.ts::childFlags`
+
+The flags that make the running host load the child's TypeScript with `tsconfig.pinned.json`, which maps no `@sittir/*` name to source. Node loads it through `tsx`, which takes the config from `TSX_TSCONFIG_PATH`. Bun runs TypeScript itself and ignores that variable; without its own flag it would apply the nearest `tsconfig.json`, and the pinned build would load the `src` of the packages it imports beside their `dist`.
+
 ### `packages/codegen/src/bindings/read.ts::startReader`
 
 Starts the child and routes its marked stdout lines to the reads waiting on them (`settle`). The child's stdio is piped, so its streams are sockets; the cast to `ChildProcessByStdio<Socket, Socket, Socket>` exposes their `ref`/`unref`, which `hold` needs. When the child fails or exits, every waiting read is rejected with what it wrote to stderr, and the next read starts a new child.
 
+### `packages/codegen/src/bindings/read.ts::Holdable`
+
+What can keep the process open or be left out of what does: a child process or one of its streams.
+
 ### `packages/codegen/src/bindings/read.ts::hold`
 
-Keeps the child and its streams referenced while a read is waiting and unreferenced while none is, so an idle reader never holds the process open and a waiting read always does.
+Keeps the child and its streams referenced while a read is waiting and unreferenced while none is, so an idle reader never holds the process open and a waiting read always does. It acts only when that changes, from the held state a new child starts in, because Bun counts the references to a child's stdout and stderr where Node sets or clears one. The calls are optional because the child's stdin has neither on Bun, where it does not hold the process open.
 
 ### `packages/codegen/src/bindings/read.ts::settle`
 
@@ -1072,7 +1080,7 @@ A request waiting on its reply: its mode, which a failure names, and the promise
 
 ### `packages/codegen/src/bindings/read.ts::PinnedReader`
 
-The running child: the process, the requests waiting by id, the next id, and the stderr it has written, which a failure reports.
+The running child: the process, the requests waiting by id, whether it holds the process open (`hold`), the next id, and the stderr it has written, which a failure reports.
 
 ### `packages/codegen/src/bindings/read.ts::requireFromHere`
 
@@ -2189,10 +2197,6 @@ Joins the `nested` routes of one slot that land on one path with one arity, each
 
 Marks the routes of a slot that the read takes and no build does. A slot's routes form a group when each comes from a capture of its own and they part at one grammar slot, each through kinds the others don't reach: the forms that grammar slot holds. A route holds a list when the vocabulary takes the slot as a list (`listed`, from the slot's declared arity) and its grammar slot holds many nodes, directly or through a chain to a list. Where one of them holds a list, every route that holds one node is `readOnly`: typescript's `for (;;) x();` reads `statements: [x()]` through the bare route, and every build makes the block that the other route reads through. A `slot` route that holds one node and whose captures name kinds (`named`, the kinds `slotsOf` finds those captures land on) splits instead: a route of those kinds stays built, stamped with them (`kinds`), and the slot's other kinds go to a route that is `readOnly`, so the slot reads every kind it read before. The built route builds the slot's only item when it is one of those kinds (`portable-seats.ts::buildsOnlyItem`): rust's `else if c {}`. A `nested` route takes the same split from its captures. A route that captures named kinds stays built, stamped with them, and a route that captures any kind (`capturesAny`) is `readOnly`, with its siblings' kinds already excluded (`excludingSiblings`). So typescript's `(if_statement alternative: (else_clause body: (if_statement) @alternative))` builds an else-if bare, and beside it the wildcard capture still reads `else x();` and builds it braced. A slot the vocabulary takes as one value has no list form, so all its routes stay built: typescript's `exportClause` places the `export_clause` node whole, though that node holds the list of specifiers. Routes that each hold a list all stay built, and the build picks among them by what the items fit (rust's parameter list and its receiver form; python's indented and inline suites, where the grammar slot's default subtype breaks a tie). Several routes from one capture (a slot held through a split copy and the kind it shows as) are no group.
 
-### `packages/codegen/src/bindings/routes.ts::writesText`
-
-Whether some parse of a kind writes text that is not layout. A layout node writes none. Any other kind writes text when it has a text or a pattern of its own, enum members, a token it spells (`spells`) or a slot holding a terminal, or when a subtype or a kind one of its slots holds writes text. It is the least fixed point over the model, so kinds that only hold each other write none, and it is computed once per model. A kind the model doesn't hold counts as writing text, so an unknown never passes as empty. Python's `suite_empty` holds only `_newline`, a layout node, so it writes none; typescript's `debugger_statement` spells `debugger`, so it writes text. The portable table names a step's `empty` form only among the kinds that read no slot and write no text.
-
 ### `packages/codegen/src/bindings/routes.ts::droppedForms`
 
 The concrete kinds a `@dropped` capture takes out of one grammar slot while the slot's other forms stay routed. It answers only for a capture that names a kind on a grammar field, as rust's `(closure_expression_expr body: (block) @dropped)` does. It returns nothing for a wildcard, a token or a position, and nothing when the named kind covers every form the slot holds, so those captures still drop the whole slot. `slotsOf` feeds the result into the slot route's `except`, opening any supertype that holds a named form.
@@ -2384,6 +2388,10 @@ The read claims that test a node's own text, by path and kind id (`ownTextClaims
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::textChoices`
 
 The fixed texts each enum slot of a token's interior admits, keyed by the holder's kind id and the slot's key. A text value bound for a direct builder at such a seat is narrowed to them and any other text is refused, because that builder's parameter is the union of those texts rather than `string`.
+
+### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::valueBuilds`
+
+The paths no kind reads as, which build by their `$value` alone: for an integer, a float, `true` and `false`, the path under it that takes the value (python's `literal.number` builds `42` as `literal.number.integer`). Only the paths whose vocabulary declares a `$value` are here, so each one's function is typed. A path whose arms pick by the value has a build row of its own instead, as typescript's `literal.number` does.
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::readsEmptyWhenAbsent`
 

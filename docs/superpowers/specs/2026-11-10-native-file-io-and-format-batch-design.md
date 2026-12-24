@@ -124,6 +124,7 @@ Use the same rules for both storage modes and both Node and Bun. A path selects 
 | Operation | What crosses | Who owns the bytes |
 | --- | --- | --- |
 | `parse(source)` | The supplied string | JavaScript already has the string. The parser sees UTF-8. |
+| `parse(bytes)` | The supplied UTF-8 bytes, a `Uint8Array` | Rust copies them, validates the copy and holds it as it holds a file it read. The caller can change its bytes once `parse` returns. Invalid UTF-8 is an `Error`, not `ParseErrors`. |
 | `read(path)` | Path in, opaque snapshot handle, then the usual parse metadata | Rust validates and holds UTF-8. An ordinary parse consumes the snapshot. An interceptor can retain the snapshot to inspect it after `next()`. |
 | `$text()` on a file-backed leaf | A string for the span, with limited read-ahead for repeated arena lookups | Rust checks byte offsets and character boundaries. A returned string holds no borrowed arena memory. |
 | `write`, `create` and root save | Path and write result | The native writer consumes the render unless a hook or diff explicitly requests text. |
@@ -141,7 +142,7 @@ This contract also applies when the storage behind a TextRef changes. A reader a
 - `$text()` returns one leaf’s text. Nearby reads may share the bounded window described above.
 - `$snapshot()`, which returns plain data. It is refused in arena storage until the snapshot rule is unified.
 - Trivia sides read and written through `$trivia`.
-- The source handed to `parse(source)`.
+- The source handed to `parse`, a string or UTF-8 bytes.
 - Query inputs and requested results as described above.
 - Whatever an interceptor asks for.
 

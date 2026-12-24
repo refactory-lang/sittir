@@ -93,7 +93,7 @@ const LOADER_OVERRIDES = ['NAPI_RS_NATIVE_LIBRARY_PATH', 'NAPI_RS_FORCE_WASI'] a
 
 export const LOADED_ENGINE = Symbol.for('sittir.engine');
 
-const ENGINE_REFUSAL = 'sittir: ';
+export const ENGINE_REFUSAL = 'sittir: ';
 const LOADER_SYMBOL_FAILURE =
 	/Symbol not found|undefined symbol|Error relocating .*: symbol not found|The specified procedure could not be found/;
 
@@ -155,8 +155,10 @@ function engineSkew(binaryName: string, image: string, messages: readonly string
 	return `${ENGINE_REFUSAL}${binaryName} was built against engine ${built} but loaded engine ${loaded.stamp} from ${loaded.path ?? 'an unknown path'}`;
 }
 
-interface BinaryHome {
+/** A directory holding a grammar package's native binary. */
+export interface BinaryHome {
 	readonly dir: string;
+	/** How a message names it: `native/`, or the per-platform package. */
 	readonly label: string;
 }
 
@@ -168,6 +170,20 @@ function binaryHomes(spec: NativeBindingSpec, suffix: string): BinaryHome[] {
 	} catch {
 		return [{ dir: spec.dir, label: 'native/' }];
 	}
+}
+
+/**
+ * Where a grammar package's binary for a platform is.
+ *
+ * @param spec - The package, its binaries' name stem and their directory.
+ * @param suffix - The platform, as {@link platformSuffix} spells it.
+ * @returns The first place the loader looks that holds the binary: the
+ * package's own `native/`, then the installed per-platform package. `undefined`
+ * when neither does.
+ */
+export function nativeBinaryHome(spec: NativeBindingSpec, suffix: string): BinaryHome | undefined {
+	const file = addonFileName(spec.binaryName, suffix);
+	return binaryHomes(spec, suffix).find(({ dir }) => existsSync(join(dir, file)));
 }
 
 function linkedStd(image: string): string[] {
@@ -202,12 +218,13 @@ function messagesOf(error: unknown): string[] {
  * @param error - What the loader threw.
  * @param host - The host to explain the failure for; the running process by default.
  * @param env - The environment the loader ran in; the running process's by default.
- * @returns One line. When the environment redirected the loader
+ * @returns One line. When the package has its loader and the environment redirected it
  * (`NAPI_RS_NATIVE_LIBRARY_PATH`, `NAPI_RS_FORCE_WASI`), the packaged binary
  * was never tried: the override and the loader's own error. Otherwise the
  * binary is looked for where the loader looks for it: `native/`, then the
- * installed per-platform package. When neither holds it: the file, the package
- * and the platforms `native/` holds. When the binary is there: the reason it
+ * installed per-platform package. When neither holds it: sittir's own message
+ * when the loader threw one, as a compiled executable's does; else the file, the
+ * package and the platforms `native/` holds. When the binary is there: the reason it
  * would not load — the engine's refusal when it was built against another
  * engine release than the one the process mapped, whether the engine refused it
  * or the loader found a symbol missing; else the first engine or std copy it
@@ -220,7 +237,7 @@ export function nativeLoadFailure(
 	env: Readonly<Record<string, string | undefined>> = process.env
 ): string {
 	const messages = messagesOf(error);
-	const override = LOADER_OVERRIDES.find((name) => env[name]);
+	const override = existsSync(spec.dir) ? LOADER_OVERRIDES.find((name) => env[name]) : undefined;
 	if (override !== undefined) {
 		return (
 			`${spec.packageName}: the native loader was redirected by ${override}=${env[override]} ` +
@@ -229,7 +246,9 @@ export function nativeLoadFailure(
 	}
 	const suffix = platformSuffix(host);
 	const file = addonFileName(spec.binaryName, suffix);
-	const home = binaryHomes(spec, suffix).find(({ dir }) => existsSync(join(dir, file)));
+	const home = nativeBinaryHome(spec, suffix);
+	const refusal = messages.find((message) => message.startsWith(ENGINE_REFUSAL));
+	if (home === undefined && refusal !== undefined) return `${spec.packageName}: ${refusal.slice(ENGINE_REFUSAL.length)}`;
 	if (home === undefined) {
 		const shipped = shippedSuffixes(spec);
 		return (
@@ -238,7 +257,7 @@ export function nativeLoadFailure(
 		);
 	}
 	const reason =
-		messages.find((message) => message.startsWith(ENGINE_REFUSAL)) ??
+		refusal ??
 		engineSkew(spec.binaryName, join(home.dir, file), messages) ??
 		missingCopy(home, file, suffix) ??
 		messages.find((message) => message.includes(file) && !message.startsWith('Cannot find module')) ??

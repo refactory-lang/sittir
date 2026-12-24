@@ -1,7 +1,7 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { PortableBuildArm, PortableBuildTable, PortableContainer, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSpelledFact } from '@sittir/types';
+import type { PortableBuildArm, PortableBuildTable, PortableContainer, PortableReadTexts, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSpelledFact } from '@sittir/types';
 import { describe, expect, it } from 'vitest';
 import { runPinned } from '../read.ts';
 import type { EmitInputs } from '../../emitters/inputs/index.ts';
@@ -11,6 +11,9 @@ const emitBuild = async (input: EmitInputs['src/portable/build.ts']) => {
 	const { text, diagnostics } = await runPinned('emit', { module: 'src/portable/build.ts', input });
 	return { text: text!, diagnostics: diagnostics.map(({ module: _module, ...diagnostic }) => diagnostic) };
 };
+
+const declaredIn = (text: string, name: string): string => text.match(new RegExp(`type ${name.replace(/\$/g, '\\$')} = ([^;]*);`))?.[1] ?? '';
+const aliasIn = (text: string, name: string): string => declaredIn(text, name).replace(/\b_I\d+\b/g, (union) => declaredIn(text, union));
 
 const PROXY_BUILDERS = 'export const ir = new Proxy({}, { get: (_, name) => (...args) => ({ [name]: args.length === 1 ? args[0] : args }) });\n';
 
@@ -262,8 +265,8 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain("b.string({ prefix: 'f' })");
 	}, 60_000);
 
-	it('refuses a preset whose steps pass through a step that is not a plain slot', async () => {
-		const { diagnostics } = await emitBuild({
+	it('builds a preset through the mount its steps enter', async () => {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -298,11 +301,12 @@ describe('the pinned child emits a portable build module', () => {
 				decided: {},
 			narrowings: {}
 		});
-		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', message: 'a preset at child.flat.value passes the step at child, which is mounted, not a plain slot', path: 'element.mounted' }]);
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain("b.holder({ value: b.leaf('abc') })");
 	}, 60_000);
 
-	it('refuses a preset whose steps pass through one item of a list', async () => {
-		const { diagnostics } = await emitBuild({
+	it('builds a preset in the one item of a list its steps pass through', async () => {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -337,7 +341,8 @@ describe('the pinned child emits a portable build module', () => {
 				decided: {},
 			narrowings: {}
 		});
-		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', message: 'a preset at items.flat.value is one item of a list', path: 'element.listed' }]);
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain("b.root({ items: [b.holder({ value: b.leaf('abc') })] })");
 	}, 60_000);
 
 	it.each([
@@ -428,7 +433,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain('const statements$rest = (input.statements ?? []).slice(1);');
 		expect(text).toContain('statements$first === undefined ? undefined : b.blockBody(statement_block$1_statements$item(statements$first), ...statements$rest.map(statement_block$1_statements$item))');
 		expect(text).toContain("input.label === undefined ? missing('statement.block.label') : statement_block$1_label(input.label)");
-		expect(text).toContain("type statement_block$1_label$Item = 'a' | 'b';");
+		expect(aliasIn(text, 'statement_block$1_label$Item')).toBe("'a' | 'b'");
 		expect(text).toContain('const statement_block$1_label = (value: statement_block$1_label$Item) =>');
 		expect(text).toContain("return untexted('statement.block.label', value);");
 		expect(text).not.toContain('const listed');
@@ -486,9 +491,9 @@ describe('the pinned child emits a portable build module', () => {
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain(
-			'body: input.doc === undefined ? b.block(...(input.statements ?? []).map(declaration_function$1_statements$item)) : b.block(declaration_function$1_doc(input.doc), ...(input.statements ?? []).map(declaration_function$1_statements$item))'
+			'body: input.doc === undefined ? b.block(...(input.statements ?? []).map(declaration_function$1_statements)) : b.block(b.expressionStatement(declaration_function$1_doc(input.doc)), ...(input.statements ?? []).map(declaration_function$1_statements))'
 		);
-		expect(text).toContain('return b.expressionStatement(value);');
+		expect(text).toContain('if (seated(value, [8])) return value;');
 	}, 60_000);
 
 	it('places a token in its seat\'s containers, and refuses a text no token, leaf or text seat takes, whatever the slot\'s type admits', async () => {
@@ -589,7 +594,7 @@ describe('the pinned child emits a portable build module', () => {
 			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain("type macro_group$3_fragment$Item = 'block' | 'expr' | Text<RustMap, 'identifier'>;");
+		expect(aliasIn(text, 'macro_group$3_fragment$Item')).toBe("'block' | 'expr' | Text<RustMap, 'identifier'>");
 		expect(text).toContain('const macro_group$3_fragment = (value: macro_group$3_fragment$Item) =>');
 		expect(text).toContain("import type { PathInput, Text } from '@sittir/types/vocabulary';");
 	}, 60_000);
@@ -965,7 +970,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(listed.text).toContain('return expression_generator$2(value);');
 		expect(listed.text).toContain("return unbuilt('expression.call.arguments', value);");
 		expect(listed.text).toContain(
-			'arguments: listed(input.arguments) ? b.argumentList({ arguments: b.argumentListElements(...input.arguments.map(expression_call$1_arguments$item)) }) : expression_call$1_arguments(input.arguments)'
+			"arguments: listed(input.arguments) ? !(arguments$first === undefined) && arguments$rest.length === 0 && sitsIn(arguments$first, ['expression.generator'], [2]) ? expression_call$1_arguments(arguments$first) : b.argumentList({ arguments: b.argumentListElements(...input.arguments.map(expression_call$1_arguments$item)) }) : expression_call$1_arguments(input.arguments)"
 		);
 		expect(listed.text).toContain('if (seated(value, [4])) return value;');
 		expect(listed.text).not.toContain('seated(value, [2, 4])');
@@ -1145,10 +1150,10 @@ describe('the pinned child emits a portable build module', () => {
 		const { text, diagnostics } = await formsOf([body, doc], [[0], [1]]);
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain('if (input.doc === undefined) return b.functionDefinition({ body: declaration_function$1_body(input.body) });');
-		expect(text).toContain("if (input.body === undefined) return b.functionDefinition({ body: input.doc === undefined ? missing('declaration.function.doc') : declaration_function$1_doc(input.doc) });");
-		expect(text).toContain('return b.suiteBlock(b.expressionStatement(literal_string$5(value)));');
-		expect(text).toContain('if (seated(value, [5])) return b.suiteBlock(b.expressionStatement(value));');
-		expect(text).toContain("throw new Error('declaration.function: no form of arm 1 takes the slots it states together');");
+		expect(text).toContain("if (input.body === undefined) return b.functionDefinition({ body: b.suiteBlock(b.expressionStatement(input.doc === undefined ? missing('declaration.function.doc') : declaration_function$1_doc(input.doc))) });");
+		expect(text).toContain('return literal_string$5(value);');
+		expect(text).toContain('if (seated(value, [5])) return value;');
+		expect(text).toContain("throw noFormBuildsError('python', 'declaration.function', input, []);");
 	}, 60_000);
 
 	it.each([
@@ -1188,7 +1193,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(holding(minimum)).not.toThrow();
 	}, 60_000);
 
-	it("builds a slot reached in several steps through each step's builder as its seat's containers, and leaves out an optional first step whose list is empty", async () => {
+	it("builds a slot reached in several steps inside each step's builder, and leaves out the first step that may be left out when its list is empty", async () => {
 		const parameters: PortableSlotRoute = {
 			name: 'parameters',
 			steps: [{ key: 'parameters', builder: 'formalParameters' }, { key: 'elements', builder: 'formalParametersElements', optional: true }, { key: 'items' }],
@@ -1199,7 +1204,7 @@ describe('the pinned child emits a portable build module', () => {
 		const { text, diagnostics } = await formsOf([body, typeParameters, parameters], [[0, 1, 2]]);
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain(
-			'parameters: parameters$first === undefined ? b.formalParameters() : b.formalParameters(b.formalParametersElements(declaration_function$1_parameters$item(parameters$first), ...parameters$rest.map(declaration_function$1_parameters$item)))'
+			'parameters: b.formalParameters(parameters$first === undefined ? undefined : b.formalParametersElements(declaration_function$1_parameters(parameters$first), ...parameters$rest.map(declaration_function$1_parameters)))'
 		);
 		expect(text).toContain('const typeParameters$first = (input.typeParameters ?? [])[0];');
 		expect(text).toContain(
@@ -1210,8 +1215,8 @@ describe('the pinned child emits a portable build module', () => {
 	it('builds an arm whose forms seat one slot apart through the form its value seats in, each by its own route', async () => {
 		const { text, diagnostics } = await formsOf([body, { ...body, seats: [{ at: [1, 'body'], kinds: [5] }] }], [[0], [1]]);
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain("[7].includes(typeof input.body === 'number' ? input.body : input.body.$type))))) return b.functionDefinition({ body: declaration_function$1_body(input.body) });");
-		expect(text).toContain("[5].includes(typeof input.body === 'number' ? input.body : input.body.$type))))) return b.functionDefinition({ body: declaration_function$1_body$1(input.body) });");
+		expect(text).toContain("sitsIn(input.body, ['statement.block', undefined], [7]))))) return b.functionDefinition({ body: declaration_function$1_body(input.body) });");
+		expect(text).toContain("sitsIn(input.body, ['literal.string'], [5]))))) return b.functionDefinition({ body: declaration_function$1_body$1(input.body) });");
 		expect(text).toContain('if (seated(value, [5])) return value;');
 	}, 60_000);
 
@@ -1262,7 +1267,6 @@ describe('the pinned child emits a portable build module', () => {
 		presets: [],
 		modifiers: {}
 	});
-	const aliasIn = (text: string, name: string): string => text.match(new RegExp(`type ${name.replace(/\$/g, '\\$')} =[^;]*;`))?.[0] ?? '';
 	const ownerOf = async (text: string) => ((await imported(text)) as { readonly declaration: { readonly owner: (input: object) => unknown } }).declaration.owner;
 	const [one, two] = [{ $path: 'literal.one' }, { $path: 'literal.two' }];
 
@@ -1578,7 +1582,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("case 'identifier.qualified':");
 		expect(text).not.toContain("case 'type.primitive.boolean':");
-		expect(text).toMatch(/type declaration_parameter\$30_type\$Item =[^;]*Text<TypeScriptMap, 'type\.primitive\.boolean'>[^;]*TypeScriptMap\['nodes'\]\['type\.primitive\.boolean'\]/);
+		expect(aliasIn(text, 'declaration_parameter$30_type$Item')).toMatch(/Text<TypeScriptMap, 'type\.primitive\.boolean'>.*TypeScriptMap\['nodes'\]\['type\.primitive\.boolean'\]/s);
 	}, 60_000);
 
 	it("places facts in the container that spells them, at the index and in the spelling $at records, and builds the container at the root when a fact is set or a slot it holds is stated", async () => {
@@ -1742,13 +1746,51 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		const { text, diagnostics } = await emitBuild(input);
 		expect(diagnostics.filter((diagnostic) => diagnostic.path === 'expression.call.member')).toEqual([]);
 		const builder = text.slice(text.indexOf('const expression_call_member$10 ='), text.indexOf('\nconst ', text.indexOf('const expression_call_member$10 =') + 1));
-		expect(builder).toContain("if (!(input.typeArguments === undefined)) throw new Error('expression.call.member: no form of arm 10 takes the slots it states together');");
+		expect(builder).toContain("if (!(input.typeArguments === undefined)) throw noFormBuildsError('g', 'expression.call.member', input, []);");
 		expect(builder).toContain('return b.call({ content: ');
-		expect(builder).toContain("case 'expression.member':");
+		expect(builder).toContain("if (typeof function$given === 'object' && !isNode(function$given) && (function$given.$path === 'expression.member'))");
 		expect(builder).toContain("unroutedIn(function$given, ['object', 'property'])");
 		expect(builder).toContain('return b.call.arm({ object: ');
 		for (const read of ['expression_member$20$10_object(function$given.object)', 'expression_member$20$10_property(function$given.property)', 'expression_call_member$10_typeArguments(input.typeArguments)'])
 			expect(builder).toContain(read);
+	}, 60_000);
+
+	const PAIR = 30;
+	const NEGATIVE = 31;
+	const negative = arm(NEGATIVE, 'pair.negative', [route('value', [{ key: 'value' }], [word(NEGATIVE, 'value')])], { mounted: { call: 'keyed', key: 'key', seats: 'direct', holder: PAIR }, holders: [[PAIR, 'key']] });
+	const pairInput = (paths: PortableBuildTable['paths']): EmitInputs['src/portable/build.ts'] => ({
+		...input,
+		table: { builders: { pair: 'config', 'pair.negative': 'config', negative: 'config', identifier: 'text' }, paths: { identifier: { root: true, arms: [arm(1, 'identifier', [])] }, ...paths } },
+		slots: { 'element.pair': { key: exact(['identifier', 'literal.negative']), value: exact(['identifier']) }, 'literal.negative': { value: exact(['identifier']) } },
+		viewed: ['element.pair', 'identifier', 'literal.negative']
+	});
+	const pair = { root: true, arms: [arm(PAIR, 'pair', [route('key', [{ key: 'key' }], [{ ...word(PAIR, 'key'), kinds: [1, NEGATIVE] }]), route('value', [{ key: 'value' }], [word(PAIR, 'value')])])] };
+
+	it("builds a structure whose arm mounts at a key of its holder through the mount, the arm's own value at that key, and any other value plainly", async () => {
+		const { text, diagnostics } = await emitBuild(pairInput({ 'element.pair': pair, 'literal.negative': { root: false, arms: [negative] } }));
+		expect(diagnostics).toEqual([]);
+		const builder = text.slice(text.indexOf('const element_pair$30 ='), text.indexOf('\nconst ', text.indexOf('const element_pair$30 =') + 1));
+		expect(builder).toContain("(key$given.$path === 'literal.negative')");
+		expect(builder).toContain('return b.pair.negative({ value: ');
+		expect(builder).toContain(': literal_negative$31$30_value(key$given.value) });');
+		expect(builder).toContain(': element_pair$30_key(input.key), value: ');
+	}, 60_000);
+
+	it('writes a union that several slots take once, under the name each of them refers to', async () => {
+		const { text } = await emitBuild(pairInput({ 'element.pair': pair, 'literal.negative': { root: false, arms: [negative] } }));
+		const [union, other] = [declaredIn(text, 'element_pair$30_value$Item'), declaredIn(text, 'element_pair$30_key$Item')];
+		expect(union).toMatch(/^_I\d+$/);
+		expect(declaredIn(text, 'literal_negative$31$30_value$Item')).toBe(union);
+		expect(other).not.toBe(union);
+		expect(text.split(`type ${union} = `)).toHaveLength(2);
+	}, 60_000);
+
+	it("reports an arm that fails only in a holder's slot, though its path builds at the root through another arm", async () => {
+		const elsewhere = { ...negative, mounted: { ...negative.mounted!, holder: PAIR + 100 } };
+		const alone = arm(NEGATIVE + 1, 'negative', [route('value', [{ key: 'value' }], [word(NEGATIVE + 1, 'value')])]);
+		const { text, diagnostics } = await emitBuild(pairInput({ 'element.pair': pair, 'literal.negative': { root: true, arms: [alone, elsewhere] } }));
+		expect(text).toContain('const literal_negative = ');
+		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', path: 'literal.negative', message: 'arm 31 mounts into its holder' }]);
 	}, 60_000);
 });
 
@@ -1902,6 +1944,38 @@ describe('the generated build of a slot spelled from holes', () => {
 		for (const given of [{ name: '__len__' }, { name: '__len__', stem: 'len' }]) expect(special(given)).toEqual({ method: { name: { identifier: '__len__' }, generics: undefined } });
 		expect(() => special({ name: 'len' })).toThrow(/does not read as declaration\.special/);
 		expect(() => special({ stem: 'len' })).toThrow(/declaration\.special\.name is required/);
+	}, 60_000);
+
+	const reading = async (readTexts: PortableReadTexts, more: Partial<PortableBuildArm> = {}) => {
+		const { text, diagnostics } = await emitBuild({ ...input, table: { ...input.table, paths: { ...input.table.paths, 'declaration.special': { root: true, arms: [arm({ readTexts, ...more })] } } } });
+		return { diagnostics, build: async (given: object) => ((await imported(text)) as { readonly declaration: Record<'special', (input: object) => unknown> }).declaration.special({ $path: 'declaration.special', ...given }) };
+	};
+	const special = (name: string) => ({ method: { name: { identifier: name }, generics: undefined } });
+
+	it('builds a slot text its own claim takes, a structure or a text, and refuses any other', async () => {
+		const { diagnostics, build } = await reading({ own: [{ slot: 'name', pattern: '^[A-Z]' }], others: [] });
+		expect(diagnostics).toEqual([]);
+		expect(await build({ name: 'A' })).toEqual(special('A'));
+		expect(await build({ name: { $path: 'identifier', $value: 'A' } })).toEqual(special('A'));
+		for (const name of ['a', { $path: 'identifier', $value: 'a' }]) await expect(build({ name })).rejects.toThrow('declaration.special with the stated name does not read as declaration.special');
+		await expect(build({})).rejects.toThrow(/declaration\.special\.name is required/);
+	}, 60_000);
+
+	it("refuses the slot texts another claim takes, and builds where one of that claim's tests fails", async () => {
+		const { diagnostics, build } = await reading({ own: [], others: [[{ slot: 'name', pattern: '^__' }, { slot: 'generics', first: true, text: 'self' }], [{ slot: 'name', text: 'new' }], [{ slot: 'name', text: 'init' }]] });
+		expect(diagnostics).toEqual([]);
+		expect(await build({ name: 'a', generics: ['self'] })).toEqual({ method: { name: { identifier: 'a' }, generics: { generics: { identifier: 'self' } } } });
+		expect(await build({ name: '__a' })).toEqual(special('__a'));
+		await expect(build({ name: '__a', generics: ['self', 'T'] })).rejects.toThrow('declaration.special with the stated name and generics does not read as declaration.special');
+		for (const name of ['new', 'init']) await expect(build({ name })).rejects.toThrow('declaration.special with the stated name does not read as declaration.special');
+	}, 60_000);
+
+	it("tests a pattern on every item of a list slot, and leaves out a path whose claim compares any item with one text", async () => {
+		const { build } = await reading({ own: [{ slot: 'generics', pattern: '^[A-Z]' }], others: [] });
+		expect(await build({ name: 'a', generics: ['t', 'T'] })).toMatchObject({ method: { name: { identifier: 'a' }, generics: { generics: expect.anything() } } });
+		await expect(build({ name: 'a', generics: ['t'] })).rejects.toThrow('declaration.special with the stated generics does not read as declaration.special');
+		const { diagnostics } = await reading({ own: [], others: [[{ slot: 'generics', text: 'T' }]] });
+		expect(diagnostics.map(({ code, path, message }) => [code, path, message])).toEqual([['portable-emit-unfit-slot', 'declaration.special', 'declaration.special compares any item of generics with a text']]);
 	}, 60_000);
 });
 

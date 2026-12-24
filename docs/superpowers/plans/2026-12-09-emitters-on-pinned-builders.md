@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 16 done: the node tests. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
 
 ## Global Constraints
 
@@ -550,6 +550,15 @@ Sizes on `master` at 98bdbfd90, distinct slots out of all calls:
 | scm | 10 of 28 | 4 of 7 | 4 of 11 | 5 of 58 |
 | regex | 9 of 15 | 7 of 15 | 7 of 18 | 9 of 80 |
 
+**Time today.** One text given where an expression goes, against a node of the same name, in object storage, on a build of the tree merged as 09205e1a9 (µs per call, `sittir-evidence/loose-builders/text-cost.mjs`):
+
+| | csharp | rust | typescript | python | go | java |
+|---|---|---|---|---|---|---|
+| text | 12.6 | 8.2 | 5.9 | 4.3 | 2.5 | 2.1 |
+| node | 0.12 | 0.12 | 0.12 | 0.13 | 0.12 | 0.12 |
+
+Nearly all of the text's time goes to `_resolveBareText`, which tries every text kind of the grammar (45 in csharp) against the slot's list of kinds. A slot's own function tries only the texts and patterns that slot takes, so each should come below 1 µs. The PR reports the same row.
+
 **Behaviour.** Every input builds what it builds today, and what is refused today is refused. A refusal's text may change: it names the slot and what the slot takes, in place of a helper's name. This is the one task whose generated file says something else than before, so the constraint that only layout moves doesn't apply to `coerce.ts`.
 
 **Readers of today's tables, outside the module**
@@ -577,6 +586,10 @@ The recipe, for `src/wrap.ts` (`emitters/wrap.ts`, `node-members.ts`, `node-proj
 The recipe, for `tests/nodes.test.ts` (`emitters/test.ts::emitTests`).
 - **Facts from text, replaced:** each test block's emit input carries `knownFailure?: string`.
 - When it is set, the emitter writes the `// known-failing:` comment and `describe.skip`. The line rewrite is deleted.
+- **Drop the wrapper at the bump that brings the fix.** `pinned/tests.ts` wraps the destructured `build` parameter in `t.lhsExpression(…)`: the parameter builder refuses a bare object pattern at render.
+
+**Status:** done, in its PR. The eight generated test files are byte-identical.
+
 
 ### Task 17: The portable modules
 

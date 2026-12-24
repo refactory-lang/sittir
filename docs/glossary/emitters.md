@@ -105,6 +105,22 @@ Writes the generated `consts.ts` from the consts input through the pinned builde
 
 The facts of a grammar's `is.ts`, as plain data. It decides each guard's key (a nameless supertype is keyed by its id), the kind references a guard narrows to, the supertype member sets and ids, each form guard's seats (the host kind, the seat name, the stored slot key a chain wrapper reads and whether a hoisted value is tested too), and the named guard constants in the order they are first needed: the kind constants first, then the form constants, then the supertype constants. Everything the emitter spells the same for every grammar (the runtime helpers, the `kind` guard, the comments) stays in the emitter.
 
+### `packages/codegen/src/emitters/interned-unions.ts::InternedUnions`
+
+Names for the unions an emitted module repeats, so each distinct one is printed once. The portable build module names its slots' item unions through it (`_I0`, …): many slots take the same expressions, and before each printed that union whole, which was more than half of typescript's module.
+
+### `packages/codegen/src/emitters/interned-unions.ts::InternedUnions::constructor`
+
+Takes what the names start with and how a union is printed. The union is whatever node the emitter writes types with.
+
+### `packages/codegen/src/emitters/interned-unions.ts::InternedUnions::nameOf`
+
+The name of a union: the one its printed text already has, or the prefix and the next number.
+
+### `packages/codegen/src/emitters/interned-unions.ts::InternedUnions::aliases`
+
+Each name with its union, in the order the names were given, for the module to declare once.
+
 ### `packages/codegen/src/emitters/inputs/guards.ts::KindRefInput`
 
 A kind reference: `{ member }` is `TSKindId.<member>`, `{ id }` is a nameless entry's bare id, which has no enum member to name.
@@ -4665,39 +4681,13 @@ mark instead of referencing the slot.
  */
 ```
 
-### `packages/codegen/src/emitters/test.ts::emitBranchTest`
+### `packages/codegen/src/emitters/test.ts::branchBlocks`
 
-```text
-/**
- * Emit a branch test — dispatches to the container calling convention
- * (positional element args) when `classifyChildFactorySurface` recognizes
- * an unnamed child slot, otherwise falls through to the regular
- * field-carrying config-object test below. Single entry point so
- * `emitTests`' dispatch loop doesn't have to know about the two shapes.
- */
-```
+The blocks of a kind built from its parts. A kind `testConstructsWithChildren` accepts takes its child as an argument (`childrenBlocks`); every other takes a config object. One entry point, so the dispatch loop in `nodeTestsEmitInput` doesn't know the two shapes.
 
-#### body
+### `packages/codegen/src/emitters/test.ts::subFactoryBlocks`
 
-```text
-// Render test. Two variants depending on whether the minimal config
-// produces renderable content:
-//
-// - If renderConfig has any injected content (required fields,
-//   required children, or a dummy child for kinds with a children
-//   slot), the render output is expected to be non-empty.
-//
-// - If renderConfig is `{}` (no required content and no children
-//   slot — kinds whose fields are ALL optional, like self_parameter
-//   or field_pattern_shorthand), rendering with no input legitimately
-//   produces an empty string. We still invoke render() to catch
-//   template-walker crashes, but don't assert non-empty — the empty
-//   output is the correct behavior.
-```
-
-### `packages/codegen/src/emitters/test.ts::emitSubFactoryTests`
-
-One generated test per wired sub-factory, driven by `collectPolymorphWires` — the same derivation the overlay emits from, so tests exist exactly for wires that exist. Call arguments come from the dummy machinery, following the wire shapes (positional seat, residual config, merged config, seated tuple; list children lead with an options object when their surface takes one). `expectTestFailures["<kind>.<name>"]` skips a case and loosens its call target so a pinned, unwired name never type-errors. Alias wires get a form case each — the hoisted call with the child's bare-call arguments, asserting the child's discriminant (the form is its own node kind, not the parent's) — skipped when the dummy machinery cannot produce arguments for the child. A keyword or punctuation child is built as its kind-id value, not a node (as `emitKeywordTest` asserts for the kind itself), so its form case asserts the returned value is that kind id.
+One generated test per wired sub-factory, driven by `collectPolymorphWires` — the same derivation the overlay emits from, so tests exist exactly for wires that exist. Call arguments come from the dummy machinery, following the wire shapes (positional seat, residual config, merged config, seated tuple; list children lead with an options object when their surface takes one). `expectTestFailures["<kind>.<name>"]` skips a case and loosens its call target so a pinned, unwired name never type-errors. Alias wires get a form case each — the hoisted call with the child's bare-call arguments, asserting the child's discriminant (the form is its own node kind, not the parent's) — skipped when the dummy machinery cannot produce arguments for the child. A keyword or punctuation child is built as its kind-id value, not a node (as `keywordBlocks` asserts for the kind itself), so its form case asserts the returned value is that kind id.
 
 A case whose seated slot is a list owner's list slot asserts the slot reads back non-empty items, not a node: the accessor of that slot hoists the list away, so there is no child node whose discriminant could be checked.
 
@@ -4729,36 +4719,9 @@ flavor that spelling needs: the flat `ir` key (callable) for a bundled kind,
 the flattened-parent route plus `.coerce` for a variant reached only through
 its parent, or `undefined` when the kind has no public path.
 
-### `packages/codegen/src/emitters/test.ts::emitSeparatedListTest`
+### `packages/codegen/src/emitters/test.ts::separatedListBlocks`
 
-```text
-/**
- * SeparatedList factories (`emitSeparatedListFactory`, factories.ts) take a
- * positional `elements` array — never a config object — so this mirrors that
- * function's reading of the list's slot (`canonicalSeparatedListField`)
- * rather than routing through
- * `emitBranchTest`'s field-config-object shape. Builds a dummy for ONE
- * element via `dummyValueForField` and wraps it in an array literal here,
- * rather than delegating to `dummyValue` — `dummyValue`'s keyword-presence
- * fast path returns a bare scalar (`true` / `0 as never`) for the WHOLE
- * field before checking multiplicity, which is correct for a genuine
- * Config-object field but wrong for a list's slot (every
- * separatedList factory requires a real array, even when its content is
- * keyword/literal-shaped). This both satisfies `nonEmpty` lists'
- * types and the native repeat1 decode, and guarantees non-empty render output —
- * so no separate empty-config render-test branch is needed here (unlike
- * `emitBranchTest`, which must accommodate an all-optional minimal config).
- */
-```
-
-#### body
-
-```text
-// `ir.<key>` resolves to the coerceTo* resolver (see emitRestParamFromResolver,
-// from.ts), whose signature is `...input: readonly T[]` — rest params, not a
-// single array param like the underlying factory. Spread the elements here or
-// TS sees a lone `T[]` argument failing to match the first rest slot's `T`.
-```
+A list kind's builder takes its items as rest arguments, so the test spreads an array of `storage.minimum` items, at least one. One item's value comes from `dummyValueForField` and not `dummyValue`, whose keyword-presence shortcut answers for the whole slot with a scalar. The items satisfy a non-empty list, so the render is always asserted non-empty.
 
 ### `packages/codegen/src/emitters/test.ts::subFactoryChildrenArgs`
 
@@ -5417,12 +5380,6 @@ A slot's type parts, one per distinct component in the order `fieldTypeComponent
 
 The literal component of a slot's type, as `fieldTypeComponents` gives it: its text and the kind id it resolves to, if any.
 
-### `packages/codegen/src/emitters/shared.ts::quoteKey`
-
-```text
-/** Quote a type/object key if it is not a plain identifier. */
-```
-
 ### `packages/codegen/src/emitters/types.ts::namespaceSugarOf`
 
 ```text
@@ -5486,7 +5443,7 @@ The compile-time proof, inside a kind's namespace, that each of its non-empty li
 
 ### `packages/codegen/src/emitters/types.ts::aliasContentType`
 
-The content type of an AssembledAlias with one slot and no storage kind (an alias envelope over a storage kind has no content type, so no `__aliasContent__` brand and no `.Types`): the slot's storage type, except that a kind-enum slot names its member ids (`TSKindId.X | …`) rather than `number`. `<Alias>.Types` in the alias's namespace is this type resolved to its `.Bound` forms through `SupertypeSurface` over the `.Bound` map (a kind id passes through), so the public name never names a storage interface; it is referenced by the interface's `__aliasContent__` brand and by every construction input that admits the alias's content.
+The content type of an AssembledAlias with one slot and no storage kind (an alias envelope over a storage kind has no content type, so no `__aliasContent__` brand and no `.Types`): the slot's storage type, except that a kind-enum slot names its member ids (`TSKindId.X | …`) rather than `number`. `<Alias>.Types` in the alias's namespace is this type as a builder's input admits it (`Admit`; a kind id passes through), which is what the alias's own builder takes, so built and parsed content are admitted alike and the public name never names a storage interface; it is referenced by the interface's `__aliasContent__` brand and by every construction input that admits the alias's content.
 
 ### `packages/codegen/src/emitters/types.ts::formNamespaces`
 
@@ -9207,17 +9164,7 @@ A slot's setter as parts: the accessor `name`, the `input` type text, whether th
  *  alone can decide what a mixed slot's token arm seats. */
 ```
 
-### `packages/codegen/src/emitters/factories.ts::kindEnumTextExpr`
-
-```text
-/** The discriminant for a bare text with no value in hand — the generated
- *  tests' dummy-value path reads a kind-enum slot's first text without
- *  walking its values, so the only handle is the text: matched against the
- *  catalog's literal entries, else quoted. The one place a text match is
- *  the lookup; every value-bearing site goes through `valueKindIdExpr`. */
-```
-
-### `packages/codegen/src/emitters/shared.ts::parenthesizeUnion`
+### `packages/codegen/src/emitters/type-expression.ts::parenthesizeUnion`
 
 Wraps an element type in parentheses only when it has a union at its top level. A union inside generic arguments (`Admit<A | B>`) is atomic and stays bare before an array suffix.
 
@@ -9382,55 +9329,6 @@ The structure table the emitter recorded while emitting builders: each emitted c
  */
 ```
 
-### `packages/codegen/src/emitters/test.ts::emitTests`
-
-An alias kind gets no test of its own: it is not on `ir`, and every parent test that seats one exercises its builder.
-
-Every node a test builds passes through the file's `expectBuiltNode`: `sourceOf` gives `Factory`, it has no `$source` member, `isNode` takes it, and its string-key twin (`Object.fromEntries(Object.entries(node))`), the same keys without the stamp, is no node. That pins the node fact for every built kind of the grammar.
-
-#### body
-
-```text
-// Use catalog kinds (parser-symbol universe) as the basis for kindEntries.
-// TSGrammar-only kinds (no parser symbol) are excluded from the catalog
-// and therefore have no factory to test.
-```
-
-#### body
-
-```text
-// Branch/container/polymorph tests
-```
-
-#### body
-
-```text
-// TSGrammar-only kinds (no parser symbol — tree-sitter inlined) can
-// never appear at runtime; no factory was emitted for them, so no test.
-```
-
-```text
-// synthesised group or skipped kind
-```
-
-#### body
-
-```text
-// Skip kinds whose irKey isn't a valid JS identifier — those are
-// anonymous tokens that surface as leaves but can't be accessed
-// via `ir.<key>(...)` syntax. The external externals-inheritance
-// pass surfaces new such kinds for grammars that declare them.
-```
-
-#### body
-
-```text
-// Known-failing kind (`expectTestFailures:` in grammar.sittir.ts): emit the
-// tests into a scratch buffer, then splice them in as `describe.skip`
-// with the declared reason. Skipping at the describe level (rather than
-// per-`it`) keeps the override surface to one kind→reason entry.
-```
-
 ### `packages/codegen/src/emitters/test.ts::rendersText`
 
 True when a kind's render writes non-whitespace text for the arguments the dummy machinery samples. A layout member (`layoutSymbolsOf`) writes none: its text is whitespace, and at a node's edge the engine writes it as a gap. A kind is read through its layout node, its slots and its body (`templates.ts::renderBodyOf`) alike, so a kind under a fold answers as the fold. Any other kind with no body is a leaf and writes its text; a body that `writesText` writes it directly; a supertype writes text when every subtype does; any other kind writes text when some slot of `minimalSlots` referenced in its body holds only values that write text. A cycle reads as `false`.
@@ -9559,62 +9457,23 @@ The owner's own kind is the path handed to `resolveConcreteKind`, so a slot that
 
 Required registered slots get an options object, placed where the builder takes it: before the children on a builder with leading options, after the value otherwise.
 
-### `packages/codegen/src/emitters/test.ts::pushRenderTest`
+### `packages/codegen/src/emitters/test.ts::renderCase`
 
-The render test shared by the config-shaped and children-constructed blocks. An argument that carries content (`emitBranchTest`'s render config with required slots, or a children placeholder) asserts a non-empty render, but only for a kind whose render writes text (`rendersText`). A kind whose only content is layout — a lone newline, a token seam — can render empty at a root, as can an empty argument or `{}` for a kind whose slots are all optional; those cases assert only that render does not throw.
+The render case shared by the config-built and child-built blocks. An argument that carries content (a config with required slots, or a child) asserts a non-empty render, but only for a kind whose render writes text (`rendersText`). A kind whose only content is layout can render empty at a root, as can no argument or `{}` for a kind whose slots are all optional; those cases assert only that render does not throw.
 
-### `packages/codegen/src/emitters/test.ts::emitChildrenTest`
+### `packages/codegen/src/emitters/test.ts::childrenBlocks`
 
-The block carries the shared render test (`pushRenderTest`) after the type test, so a children-constructed kind asserts a non-empty render the way a config-shaped one does.
+The blocks of a kind built from a child argument. They carry the shared render case (`renderCase`) after the type case.
 
-The placeholder seats the optional single-valued slots of the top-level stub as well as the required ones, and collects the text of every leaf it seats (`DummyOptions.texts`). `pushRenderTest` then asserts the render contains each of them, so a slot that stops reaching the output (extends_clause_single's `type_arguments` is the case that motivated it) fails the generated test rather than only the aggregate validate counts. A stub with no optional slot is unchanged.
+The argument seats the optional single-valued slots of the top-level stub as well as the required ones, and collects the text of every leaf it seats (`DummyOptions.texts`). The render case then asserts the render contains each of them, so a slot that stops reaching the output fails the generated test and not only the aggregate validate counts.
 
-#### body
+### `packages/codegen/src/emitters/test.ts::keywordBlocks`
 
-```text
-// Container-shape branch factories take positional args: singular-
-// child containers require one `child?` and repeated containers take
-// `...children` rest args. We need a placeholder element when:
-//   - the singular child is required, OR
-//   - the multi children slot is `nonEmpty` (repeat1-sourced)
-//     — an empty list fails the native decode at render (and a
-//     `'runtime'` engine's verifier at the call), so the no-arg form
-//     `ir.kind()` would not render.
-//
-// `soleSlotFacts` is the same canonical derivation
-// `emitFieldCarryingFactory` (factories.ts) bases its real signature
-// on. Read it here too, so the test placeholder matches what the
-// factory actually requires.
-```
+A keyword kind's build entry is its kind id: there is no node, so the only fact to assert is that the entry is the id.
 
-### `packages/codegen/src/emitters/test.ts::emitKeywordTest`
+### `packages/codegen/src/emitters/test.ts::leafBlocks`
 
-```text
-/** A keyword kind's build entry is its kind id — there is no node, so the
- *  only fact to pin is that the entry is the id itself. */
-```
-
-### `packages/codegen/src/emitters/test.ts::emitLeafTest`
-
-#### body
-
-```text
-// Find a sample text that satisfies the leaf's regex pattern (if
-// any). The factory enforces patterns at runtime now — passing
-// `'test'` to a shebang or metavariable factory would throw at
-// construction time. Try a list of common shapes against the
-// pattern and pick the first match; if none match, the leaf has
-// an exotic shape and we skip the construction test (the regex
-// check itself is the test).
-```
-
-#### body
-
-```text
-// No working sample found — skip this leaf's construction
-// test rather than emit a known-failing assertion. The
-// pattern guard is exercised by other tests anyway.
-```
+The block of a pattern leaf. The builder checks its pattern at run time, so the sample must match it (`pickSampleForPattern`); a leaf with no working sample gets no block.
 
 ### `packages/codegen/src/emitters/test.ts::dummyValue`
 
@@ -11225,6 +11084,7 @@ The method behind a tuple seat: destructure the slot, spread it into the
 child, hand the rest to the parent. An array in that slot is the seated form
 and anything else is the parent's own input, which is what keeps the nested
 call (`fields: ir.structPatternElements.strict(a, b)`) working alongside it.
+Where the slot is optional, the seated form takes `undefined` as well.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::composeSeats`
 
@@ -12502,7 +12362,7 @@ The declarations of a kind's `Bound` and `Parsed` interfaces. Every `Parsed` ext
 
 The options parameter type of a generated list builder, a forwarding constructor's list overload and a list's argument rows: the list's options type under `ListOptions`, so a node is never taken as the options. The list view hint keeps the bare options type.
 
-### `packages/codegen/src/emitters/shared.ts::hasTopLevelUnion`
+### `packages/codegen/src/emitters/type-expression.ts::hasTopLevelUnion`
 
 Whether a type text has ` | ` outside every bracket pair, the test `parenthesizeUnion` applies.
 
@@ -12687,10 +12547,6 @@ The kind ids of a slot's drop set, for the reader: the `separatorKindId` stamped
 ### `packages/codegen/src/emitters/shared.ts::reportSkippedParserSymbol`
 
 Says why an emitter skipped a kind `classifyParserSymbolEmission` found no parser symbol for, when there is something to say. A kind the grammar inlines is named on stdout, as a note rather than a warning, since inlining is the grammar's choice. A synthesized kind and a kind tree-sitter left out of the parser are skipped silently. The kinds left out are unreachable by construction: rust's `comment` is a choice over `line_comment` and `block_comment`, which extras name directly, and `_layout` is sittir's layout-trivia union. A kind that goes missing by mistake shows up in the phantom-kind ratchet (`packages/codegen/src/__tests__/phantom-kind-ratchet.test.ts`), which only tightens.
-
-### `packages/codegen/src/emitters/shared.ts::isIdentifierKey`
-
-Whether a key can be written bare, as an object key or after a dot. `quoteKey` and the coercers' storage reads (`emitSingularChildrenFrom`) share it.
 
 ### `packages/codegen/src/emitters/shared.ts::typeExpressionOf`
 
@@ -14344,7 +14200,7 @@ The diagnostics raised while building the table.
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::portableBuildTable`
 
-Builds the portable build table and its diagnostics from the build input. A route with `reads` stamps each of its seats' outer containers with the container's kind (`PortableContainer.kind`), which `readsWhole` tests. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`). Only a flag builds a presence slot, so a route that seats one as a slot raises `portable-presence-unflagged`, naming the slot's holder and the slot. A preset that takes no step, which a claim testing the claimed node's own text or kind makes, raises `portable-preset-stepless`, naming the path and the kind: a read tests a preset at the slot its last step names and a build sets it there, so a preset with no step can be neither read nor built.
+Builds the portable build table and its diagnostics from the build input. A route with `reads` stamps each of its seats' outer containers with the container's kind (`PortableContainer.kind`), which `readsWhole` tests. A list route's `minimum` is two where its grammar rule needs two items, and where the claim's own tests say the slot holds other than one node (`Guaranteed.many`): python's comparison chain, whose claim takes two comparators side by side, since a comparison with one reads as its operator's path. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`). A text goes to a slot's one leaf that is no variant; where every leaf is a variant, to the one the grammar declares the default (rust's `comment.line` builds its text through `lineCommentRegular`). Only a flag builds a presence slot, so a route that seats one as a slot raises `portable-presence-unflagged`, naming the slot's holder and the slot. A preset that takes no step, which a claim testing the claimed node's own text or kind makes, raises `portable-preset-stepless`, naming the path and the kind: a read tests a preset at the slot its last step names and a build sets it there, so a preset with no step can be neither read nor built.
 
 A claim's child kind becomes an arm's preset only where its grammar slot admits that kind in the bound node model. A receiver claim written against the source parser (typescript's `(required_parameter pattern: (this))`, rust's `(parameter name: (self))`) names a slot the bound parser splits off into `receiver_parameter_declaration`, so the plain parameter builds no receiver arm: it would build a tree its own parser can't produce. For the same reason, an arm whose read entry names its literal claim's split (`ReadEntry.splitCopy`) gives way to the split's arm on the same path, since the parser reads the claim's text only as the split. Where the split has no arm on the path, the arm stays.
 
@@ -14356,7 +14212,7 @@ Arms that each hold exactly one slot no other arm of the group holds, that slot 
 
 A slot of one value is not required, though the steps to it are, when every seat of it that takes a kind sits in an optional member of its container and takes a kind that is not a text leaf: the read leaves the slot out where the container holds nothing, and the holder builds the container without it. Go's `struct{}` reads `type.object` with no slot and builds back. A seat of text leaves keeps its slot required, since the read gives the text, an empty string where the member holds nothing: rust's `/*!*/` reads its block doc comment with `$value: ''`.
 
-A path whose arms no pick test tells apart builds each arm at the holder slots that take it alone. Where a holder slot takes several of them, those are decided on their own, and the table keeps them in the order that decision gives, since a build takes the first arm whose tests pass: rust's `macro.token_tree` holds the variants of a matcher's tree and of a transcriber's, and at each holder the parenthesized one, the grammar's default, comes first. An arm states a test once, however many holder slots take it. An arm only one seat takes (one holder kind and slot) is that seat's own form, reached only from its holder. Of the group's arms that more than one seat takes, the one whose built slots include every other's is the path's root build, the arm a structure with no holder builds; when no one arm covers the rest, the path has none. An arm that alone is taken by several seats covers itself. An arm every seat of which is a slot of the path's own kinds never stands alone, so it is no candidate: python's `elif`, which sits only in an `if`'s or another `elif`'s alternative, leaves the `if` to build at the root. So typescript's `f<T>` builds at the root as its instantiation expression and the form `typeof f<T>` holds only at the type query's seat, python's bare tuple builds at the root as its expression list, typescript's destructuring declarator builds at the root over the for binding, whose one `name` it also holds, an identifier builds at the root as the word that takes its text over the alias forms that take none, and python's `*x`, whose two forms each sit in several seats and hold the same slot, has no root build. The rule reads which seats take an arm's kind, never how the grammar layer wrote the rule.
+A path whose arms no pick test tells apart builds each arm at the holder slots that take it alone. Where a holder slot takes several of them, those are decided on their own, and the table keeps them in the order that decision gives, since a build takes the first arm whose tests pass: rust's `macro.token_tree` holds the variants of a matcher's tree and of a transcriber's, and at each holder the parenthesized one, the grammar's default, comes first. An arm states a test once, however many holder slots take it. An arm only one seat takes (one holder kind and slot) is that seat's own form, reached only from its holder. Of the group's arms that more than one seat takes, the one whose built slots include every other's is the path's root build, the arm a structure with no holder builds; when no one arm covers the rest, none of the group builds at the root. An arm outside the group still does: rust's `clause.case.match` tells its block-ended arm by the body's kind, so that one builds at the root, while the two forms that end in a comma build in the match block. An arm that alone is taken by several seats covers itself. An arm every seat of which is a slot of the path's own kinds never stands alone, so it is no candidate: python's `elif`, which sits only in an `if`'s or another `elif`'s alternative, leaves the `if` to build at the root. So typescript's `f<T>` builds at the root as its instantiation expression and the form `typeof f<T>` holds only at the type query's seat, python's bare tuple builds at the root as its expression list, typescript's destructuring declarator builds at the root over the for binding, whose one `name` it also holds, an identifier builds at the root as the word that takes its text over the alias forms that take none, and python's `*x`, whose two forms each sit in several seats and hold the same slot, has no root build. The rule reads which seats take an arm's kind, never how the grammar layer wrote the rule.
 
 A step that holds a list and is followed by another step carries the bindings' anchor (`PortableSlotStep::anchor`). A list route whose first item another route of the arm takes through an anchored step is stamped `anchored` with that route's name (`takesFirstItem`): the other route follows the list route's steps, anchors `first` where the list route ends, and anchors `first` or `only` at every list step after it. The two routes do not conflict, so one owner holds both, and python's `def` builds `doc` and `statements` through one form. An anchored route that takes any other item of a list route, or two routes that each take a list's first item, fail the emitter. Of two routes of one list slot that the arm builds together (one owner holds both), that reach apart (`reachApart`) and that seat a kind in common, the second is stamped `split`, naming the holder's count slot, since no item's kind tells its place; the emitter fails when the path's vocabulary declares no `split` (`PortableBuildInput::declares`), and when more than two routes of the slot hold one kind. Over the finished table it names each kind a route seats that no claim or container reads (`portable-kind-unclaimed`): a branch or envelope kind with no arm, not a container, not a fold or its member, and not read as text, a token or a leaf at that seat, which the route's `reads` does not leave out. The read of such a kind carries the node. A lexed pattern is read by its interior, and the read reasons that carry it opaque count it, not this one. One record per kind lists every route that seats it, read-only routes included, and the grammar floors the kinds it accepts for now in its `expectDiagnostics`.
 
@@ -15180,3 +15036,110 @@ One grammar's shape file as data: the constant's name, its type alias's name and
 ### `packages/codegen/src/emitters/pinned/grammar-shape.ts::emitGrammarShape`
 
 A grammar shape module through the pinned typescript builders: the `GrammarJson` type import, the shape as a literal asserted `as const` and checked with `satisfies`, and the alias of its type. A negative number is a unary minus over its magnitude, which is how the grammar reads it.
+
+### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestMatcher`
+
+What a test asserts about a value: equality, presence, a length above zero, a substring, or that a call does not throw.
+
+### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestStatement`
+
+One statement of a generated node test: a binding, an expectation, or the check that a node was factory-built.
+
+### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestCase`
+
+One `it` of a generated node test. `knownFailure` is the reason it is skipped, written above it.
+
+### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestBlock`
+
+One `describe` of a generated node test. `knownFailure` is the reason the whole block is skipped.
+
+### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestsEmitInput`
+
+What `tests/nodes.test.ts` says for one grammar: its blocks, and the cases no builder call can build, listed in the file as untested.
+
+### `packages/codegen/src/emitters/value-expression.ts::assertedValue`
+
+A value asserted to `any` or `never`, for an argument or receiver a test passes outside its declared type.
+
+### `packages/codegen/src/emitters/value-expression.ts::nonNullValue`
+
+A value followed by `!`.
+
+### `packages/codegen/src/emitters/value-expression.ts::nullishValue`
+
+`left ?? right`.
+
+### `packages/codegen/src/emitters/value-expression.ts::spreadValue`
+
+`...expression`, as a call argument.
+
+### `packages/codegen/src/emitters/test.ts::nodeTestsEmitInput`
+
+Decides every block of a grammar's node tests from the node map: which kinds are tested, the arguments each builder is given and what is asserted. The values it states are data, so the text of the file is left to whatever writes it.
+
+An alias kind gets no test of its own: it is not on `ir`, and every parent test that seats one exercises its builder.
+
+Every node a test builds passes through the file's `expectBuiltNode`: `sourceOf` gives `Factory`, it has no `$source` member, `isNode` takes it, and its string-key twin (`Object.fromEntries(Object.entries(node))`), the same keys without the stamp, is no node. That pins the node fact for every built kind of the grammar.
+
+#### body
+
+```text
+// Use catalog kinds (parser-symbol universe) as the basis for kindEntries.
+// TSGrammar-only kinds (no parser symbol) are excluded from the catalog
+// and therefore have no factory to test.
+```
+
+#### body
+
+```text
+// Branch/container/polymorph tests
+```
+
+#### body
+
+```text
+// TSGrammar-only kinds (no parser symbol — tree-sitter inlined) can
+// never appear at runtime; no factory was emitted for them, so no test.
+```
+
+```text
+// synthesised group or skipped kind
+```
+
+#### body
+
+```text
+// Skip kinds whose irKey isn't a valid JS identifier — those are
+// anonymous tokens that surface as leaves but can't be accessed
+// via `ir.<key>(...)` syntax. The external externals-inheritance
+// pass surfaces new such kinds for grammars that declare them.
+```
+
+#### body
+
+```text
+// Known-failing kind (`expectTestFailures:` in grammar.sittir.ts): emit the
+// tests into a scratch buffer, then splice them in as `describe.skip`
+// with the declared reason. Skipping at the describe level (rather than
+// per-`it`) keeps the override surface to one kind→reason entry.
+```
+
+### `packages/codegen/src/emitters/factories.ts::valueStorageValue`
+
+The value a slot stores for a fixed text: the kind id where the slot stores ids, else the text.
+
+### `packages/codegen/src/emitters/factories.ts::kindEnumTextValue`
+
+The value a kind-enum slot takes for a bare text with no value in hand: the generated tests read a slot's first text without walking its values, so the text is matched against the catalog's literal entries and is kept as a string where none spells it. It is the one place a text match is the lookup; every value-bearing site goes through `valueKindIdExpr`.
+
+### `packages/codegen/src/emitters/pinned/tests.ts::emitNodeTests`
+
+Builds `tests/nodes.test.ts` from its emit input: the imports, the two engines and `expectBuiltNode`, which every grammar spells the same way, then one `describe` per block inside a `describe.each` over the engines. The `build` parameter is destructured through an explicit `lhsExpression`, because the parameter builder does not choose that layer for a bare object pattern.
+
+### `packages/codegen/src/emitters/value-expression.ts::needsReceiverParentheses`
+
+Whether a value needs parentheses where it is called, constructed, read from or followed by `!`: an assertion, a nullish or an arrow would otherwise take what follows into itself. The text printer and the pinned builder both ask it, as the two type printers ask `needsOperandParentheses`.
+
+### `packages/codegen/src/emitters/value-expression.ts::needsAssertedParentheses`
+
+Whether a value needs parentheses before `as`: a nullish or an arrow would otherwise assert only its last operand.

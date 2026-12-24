@@ -725,7 +725,7 @@ The maintainer, 2026-11-21: "The vocabulary should be content based by default",
 
 #### Declarations and reference-bearing slots
 
-**Project amendment · 2026-12-22.** The vocabulary owns the declaration and slot facts used for symbol resolution. A declaration path specifies where it introduces names, their namespaces, scope, visibility and repetition rules. Record declaration, read and write roles independently. A Python assignment can both declare and write a name. Follow the holding slot's roles through transparent wrappers and qualified names. The [resolver](2026-12-10-portable-resolver-design.md#the-facts) defines what these facts mean for lookup.
+**Project amendment · 2026-12-23.** The vocabulary owns the possible sites and the rules for binding them. A path and its holding slots specify candidate names, namespaces, scope, visibility and repetition rules. Follow roles through transparent wrappers and qualified names. The [resolver](2026-12-10-portable-resolver-design.md#the-facts) decides which sites actually declare and refer in a given project.
 
 **Use the existing vocabulary.** The base declares shared roles. The feature that introduces a form declares its differences. A refinement can narrow an inherited slot. As in §3.4, a parent admits the alternatives of its children. A portable author can use `Contract<F>` before choosing a language. The grammar map narrows the forms and syntax it realizes. Its bindings supply routes. Neither a second hierarchy of semantic kinds nor a per-language table of targets is required.
 
@@ -753,11 +753,28 @@ The [slot census](../plans/2026-12-03-vocabulary-compiler-names.md#d-a-slots-nam
 
 **Read both arguments before reducing the slot.** The vocabulary reader must distinguish declaration kinds in `Target` from concrete kinds in `Syntax`. An ordinary map can erase `Target`, so inferring it later from a concrete read loses the contract. Check syntax overrides with the existing `Fits` rules. Check target refinements against the parent alternatives separately. For a chosen path and form, compose features and apply slot restrictions before projecting each element. A disabled slot stays disabled. An empty target set contributes no reference arm. Preserve requiredness and list shape. Keep the existing route-gap policy of §4.4. A missing route cannot authorize a project reference.
 
-Ordinary reads and builds retain their syntax types. In [Phase 1](2026-12-22-project-phase1-calls.md), derive the read-only data field `$reference` on project declarations, name sites and usages from their roles. It holds one opaque `RefTo<K>` for the target's declaration kind. An unresolved name admits `undefined`. An occurrence in several namespaces can have one address and several roles. Preserve the roles separately so `findDeclarations(node)` and `findReferences(node)` can distinguish TypeScript’s type and value roles even when they share a symbol. The field lives outside the grammar’s slots, child walk and text storage.
+Ordinary reads and builds retain their syntax types. In [Phase 1](2026-12-22-project-phase1-calls.md), derive the read-only data field `$reference` on project declarations, name sites and usages from their roles. It holds one opaque `RefTo<K>` for the target's declaration kind. An unresolved name admits `undefined`. An occurrence in several namespaces can have one address and several roles. Preserve the roles separately so `isDeclarationFor(node)` and `isReferenceTo(node)` can distinguish TypeScript’s type and value roles even when they share a symbol. The field lives outside the grammar’s slots, child walk and text storage.
 
 In Phase 2 the [project projection](2026-12-22-project-context-design.md#typed-references) accepts a compatible `RefTo<Target>` or a project node supplying one where `Target` is nonempty. A node that satisfies `Syntax` goes in as syntax first. Apply the [copy rules](2026-12-22-project-context-design.md#copying-project-syntax) to every nested name. A resolved identifier preserves the same target as its address even when it fits `Syntax`. For a named expression that both fits and declares, pass its address explicitly to request its name. A class declaration in a base expression slot instead supplies a reference directly. Apply the distinction to each list item. A construction stores syntax with its established references or the chosen address. A concrete read still returns syntax.
 
 Derive project types, input checks and native roles from the same declarations. Reject malformed routes, conflicting facts and unrelated kind arguments. The project issues and interns the addresses, preserves targets across edits and checks ownership and liveness. The vocabulary carries no address values. Keep the existing concrete model and serialization.
+
+#### Semantic predicates
+
+A structural guard classifies a form. A project predicate tests a fact about one admitted occurrence. Keep all applicable structural roles. A binding rule does not reclassify the parsed node or require a second grammar kind. An identifier that supplies a declaration's name can select its symbol. Emit one declaration hit for that site, even when both holder and name expose its address. Choose the single declaring holder where one exists and the individual binding nodes for a pattern or multiple names. Where the holder is an assignment, designate the binding target as the site so an overlapping reference and declaration can be selected once.
+
+| Input | Evidence beyond syntax |
+| --- | --- |
+| Python `x = 1` and `x = 2` | The assignments retain their assignment form. Each local target can contribute to the same binding and also be a reference. Check enclosing `global` and `nonlocal` first. |
+| TypeScript `x = 1` | The left operand can refer to an earlier declaration. Assignment alone supplies no declaration. |
+| Go `x, y := pair()` | A same-block `x` can be reused while `y` is introduced. Decide separately per name. |
+| Rust pattern with a bare name | A visible constant can prevent a binding. Missing evidence remains unresolved. |
+
+Generate the [core project predicates](2026-12-10-portable-resolver-design.md#what-a-caller-asks) from these facts. The grammar's kind sets and `is.<path>` guards keep their structural meaning on detached syntax. The project supplies binding identities, role intersections, lookup and diagnostics. No binding result is a permanent property of a kind.
+
+**Additional predicates belong to features.** Register the operation, operand types, applicable roles and evidence requirements with the owning language feature. Each supporting grammar supplies its implementation using the composed form and slot routes and, when necessary, its own semantic rules. Generate the typed recorder and native dispatch together. Provide equivalent evaluation for the ordered JavaScript suffix. Reject duplicate or incompatible registrations and missing implementations for advertised support. Omit unsupported predicates from that contract and reject dynamic requests before scanning, including empty sources. Never substitute a spelling test or treat missing capability as a negative result.
+
+For example, a feature could distinguish reading a value, assigning it and doing both in a compound assignment. A directive can refer without doing either. There are no universal read/write flags or mandatory read/write predicates on query hits. A grammar can support lexical identity without implementing that feature. Safety checks requiring more evidence must refuse uncertain cases. Keep the existing `references` feature for language syntax such as `&x`.
 
 ## 5. The map
 

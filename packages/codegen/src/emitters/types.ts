@@ -1615,7 +1615,7 @@ function namespaceSugarOf(
 	const spelling = spellingTypeExpression(storage, nodeMap, kindEntries);
 	if (spelling !== undefined) members.push(alias('Options', spelling));
 	const aliasContent = aliasContentType(node, nodeMap, kindEntries);
-	if (aliasContent !== undefined) members.push(alias('Types', genericType('SupertypeSurface', aliasContent, typeIdentifier('BoundByKindId'))));
+	if (aliasContent !== undefined) members.push(alias('Types', genericType('Admit', aliasContent)));
 	const surface = emitsPlainBuiltAlias(kind, node, { nodeMap, kindEntries }) ? builtTypeSurfaceOf(node, nodeMap, kindEntries) : undefined;
 	if (surface !== undefined) members.push(...nodeSurfaceInterfaces(node, ctx, surface, groupSeatHints(node, nodeMap, kindEntries).length > 0 ? 'FlatShapesOf' : coOptionalBranchOfNode(node) === undefined ? undefined : 'BranchShapesOf'));
 	else members.push(alias('Bound', genericType('BoundFor', nsKey)), alias('Parsed', genericType('BoundFor', nsKey)));

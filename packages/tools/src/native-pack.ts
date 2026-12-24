@@ -37,10 +37,12 @@ export interface PlatformPackageManifest {
 
 export const readManifest = <T>(dir: string): T => JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as T;
 
+export const linkedCopies = (image: string, suffix: string): string[] => [engineLibraryName(suffix), ...stdLibrariesLinkedBy(image)];
+
 export function shipLinkedCopies(packageDir: string, source: string): string[] {
 	const manifest = readManifest<PlatformPackageManifest>(packageDir);
 	const image = join(source, manifest.main);
-	const copies = [engineLibraryName(basename(packageDir)), ...stdLibrariesLinkedBy(image)];
+	const copies = linkedCopies(image, basename(packageDir));
 	for (const copy of copies) {
 		if (!existsSync(join(source, copy))) throw new Error(`${image} links ${copy}, which ${source} does not hold`);
 		copyFileSync(join(source, copy), join(packageDir, copy));
@@ -207,7 +209,7 @@ export function platformPackGaps(dir: string, binaryName: string, suffix: string
 	const node = addonFileName(binaryName, suffix);
 	if (!existsSync(join(dir, node))) return [`lacks ${node}`];
 	const engine = engineLibraryName(suffix);
-	const lacking = [engine, ...stdLibrariesLinkedBy(join(dir, node))].filter((copy) => !existsSync(join(dir, copy)));
+	const lacking = linkedCopies(join(dir, node), suffix).filter((copy) => !existsSync(join(dir, copy)));
 	if (lacking.length > 0) return lacking.map((copy) => `lacks ${copy}`);
 	const [built, copied] = [engineStampOf(join(dir, node)), engineStampOf(join(dir, engine))];
 	return built === copied ? [] : [`${node} was built against engine ${built}, but ${engine} is ${copied}`];

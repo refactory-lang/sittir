@@ -82,7 +82,8 @@ describe('the live tree table of a language', () => {
 			pending: 'fn p() { a + b; }',
 			droppedCount: 2,
 			orphanCount: 3,
-			afterOrphanCount: 2
+			afterOrphanCount: 2,
+			kept: 'g + y; c + y'
 		});
 	}, 60_000);
 });

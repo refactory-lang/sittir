@@ -3,12 +3,14 @@ export { scopeBuilders } from './create-engine.ts';
 export { armsDiffer, armsRequireSlot } from './arms.ts';
 export { nodeStorageOf } from './engine-scope.ts';
 export {
+	ENGINE_REFUSAL,
 	LOADED_ENGINE,
 	addonFileName,
 	engineLibraryName,
 	engineStampOf,
 	hostPlatform,
 	isStdLibrary,
+	nativeBinaryHome,
 	nativeLoadFailure,
 	platformPackageName,
 	platformSuffix,
@@ -20,7 +22,7 @@ export { addressOf, cellFormatOf, chunkOf, decodeCell, decodeListCell, decodeSid
 export type { CellFormat, RecordCell, RecordCodecConstants, RecordListCell, SideField, SideSpan, TextRefFormat } from './record-cell.ts';
 export { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 export { Arena, builtCell, unitCell } from './built-arena.ts';
-export type { HostPlatform, NativeBindingSpec } from './native-binding.ts';
+export type { BinaryHome, HostPlatform, NativeBindingSpec } from './native-binding.ts';
 export type {
 	BackerParity,
 	LayoutWork,
