@@ -211,13 +211,13 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly memberExpression$dot: <const V extends OmitEach<ArgsOf<Builders['buildMemberExpression']>[0], 'operator'>>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMemberExpression']>[0], 'operator'>>,
 		options?: OptionsArg<Builders['buildMemberExpression']>
-	) => ReturnType<Builders['buildMemberExpression']>;
+	) => T.MemberExpression.Dot.Bound;
 	readonly memberExpression$optional: <
 		const V extends OmitEach<ArgsOf<Builders['buildMemberExpression']>[0], 'operator'>
 	>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMemberExpression']>[0], 'operator'>>,
 		options?: OptionsArg<Builders['buildMemberExpression']>
-	) => ReturnType<Builders['buildMemberExpression']>;
+	) => T.MemberExpression.Optional.Bound;
 	readonly memberExpression: Builders['buildMemberExpression'] & {
 		readonly dot: Overlay.Routes<Builders>['memberExpression$dot'];
 		readonly optional: Overlay.Routes<Builders>['memberExpression$optional'];
@@ -301,7 +301,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			ArgsOf<Builders['buildObjectTypeContent']>,
 			true
 		>,
-		ReturnType<Builders['buildObjectType']>
+		T.ObjectType.Curly.Bound
 	>;
 	readonly objectType$flow: Seat<
 		FormArgs<
@@ -310,7 +310,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			ArgsOf<Builders['buildObjectTypeContent']>,
 			true
 		>,
-		ReturnType<Builders['buildObjectType']>
+		T.ObjectType.Flow.Bound
 	>;
 	readonly objectType: Builders['objectType$seated'] & {
 		readonly curly: Overlay.Routes<Builders>['objectType$curly'];
@@ -533,7 +533,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			ArgsOf<Builders['buildObjectTypeContent']>,
 			true
 		>,
-		ReturnType<Builders['buildInterfaceBody']>
+		T.InterfaceBody.Curly.Bound
 	>;
 	readonly interfaceBody$flow: Seat<
 		FormArgs<
@@ -542,7 +542,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			ArgsOf<Builders['buildObjectTypeContent']>,
 			true
 		>,
-		ReturnType<Builders['buildInterfaceBody']>
+		T.InterfaceBody.Flow.Bound
 	>;
 	readonly interfaceBody: Builders['interfaceBody$seated'] & {
 		readonly curly: Overlay.Routes<Builders>['interfaceBody$curly'];
@@ -1645,7 +1645,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly importAlias: Overlay.Routes<Builders>['importAlias'];
 		readonly ambient: Overlay.Routes<Builders>['ambientDeclaration'];
 	};
-	readonly statement: {
+	readonly statement: Builders['buildExpressionStatement'] & {
 		readonly export: Overlay.Routes<Builders>['exportStatement'];
 		readonly import: Overlay.Routes<Builders>['importStatement'];
 		readonly debugger: Builders['buildDebuggerStatement'];
@@ -1873,14 +1873,22 @@ export const classHeritage$implementsClause =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const memberExpression$dot =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const memberExpression$optional =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const lhsExpression$memberExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -1983,7 +1991,7 @@ export const objectType$$default =
 		);
 
 export const objectType$curly =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
 		child: CF,
 		held: number,
@@ -1991,15 +1999,15 @@ export const objectType$curly =
 		pins: Readonly<Record<string, unknown>>,
 		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
+	(...args: readonly unknown[]): R =>
+		_s<R>(parent)(
 			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
 				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
 				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }
 		);
 
 export const objectType$flow =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
 		child: CF,
 		held: number,
@@ -2007,8 +2015,8 @@ export const objectType$flow =
 		pins: Readonly<Record<string, unknown>>,
 		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
+	(...args: readonly unknown[]): R =>
+		_s<R>(parent)(
 			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
 				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
 				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }
@@ -2239,7 +2247,7 @@ export const formalParametersElementsReceiver$formalParametersElementsReceiverGr
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['formalParametersElementsReceiverGroup'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(
 			parent,
 			{ ..._o(config), formalParametersElementsReceiverGroup: _c(child)(...seat) },
@@ -2264,7 +2272,7 @@ export const interfaceBody$$default =
 		);
 
 export const interfaceBody$curly =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
 		child: CF,
 		held: number,
@@ -2272,15 +2280,15 @@ export const interfaceBody$curly =
 		pins: Readonly<Record<string, unknown>>,
 		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
+	(...args: readonly unknown[]): R =>
+		_s<R>(parent)(
 			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
 				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
 				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }
 		);
 
 export const interfaceBody$flow =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
 		child: CF,
 		held: number,
@@ -2288,8 +2296,8 @@ export const interfaceBody$flow =
 		pins: Readonly<Record<string, unknown>>,
 		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
+	(...args: readonly unknown[]): R =>
+		_s<R>(parent)(
 			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
 				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
 				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }

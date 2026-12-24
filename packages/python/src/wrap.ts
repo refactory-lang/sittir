@@ -3216,6 +3216,7 @@ function wrapClassDefinition$with(node: Held, setter: string, args: readonly unk
 							kind: TSKindId.ArgumentList as const,
 							items: 'arguments',
 							optional: true,
+							empty: () => RAW.buildArgumentList(),
 							make: RAW.buildArgumentList
 						},
 						(v: NonNullable<T.ClassDefinition['_bases']>) =>

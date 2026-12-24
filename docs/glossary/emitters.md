@@ -1775,7 +1775,7 @@ elements: the leading options object is split off before it is called.
 // (`altKindDiscriminants`) — no runtime `kindIdFromName` re-resolution.
 ```
 
-A single branch kind at an optional slot resolves through `_resolveOneBranch(value, kind, alt, true)`: the trailing flag marks the slot optional, so an empty array is the slot absent (`undefined`) instead of an elements node the non-empty guard would reject. A required slot passes no flag. A leaf call takes the slot's site last (`_S<n>, '<Kind>.<slot>'`) when the slot has one; a branch call never does, since text sent to a branch becomes a word in that branch's own slot.
+A single branch kind at a slot where an empty array is the slot left out (`shared.ts::emptyArrayIsAbsent`) resolves through `_resolveOneBranch(value, kind, alt, true)`: the trailing flag, `emptyIsAbsent`, turns an empty array into `undefined`. Everywhere else the array builds the kind with nothing in it. A leaf call takes the slot's site last (`_S<n>, '<Kind>.<slot>'`) when the slot has one; a branch call never does, since text sent to a branch becomes a word in that branch's own slot.
 
 ### `packages/codegen/src/emitters/from.ts::altKindDiscriminants`
 
@@ -1905,7 +1905,7 @@ number scalar) still resolves to the kind.
 An affixed leaf (`isAffixedLeaf`: a lexed kind with a required fixed member) has a content row and no pattern: its text
 differs from its content, so a bare string is never matched against it. A slot never takes a bare string as an affixed kind,
 even as its only candidate: the kind is supplied built (`ir.charLiteral('a')`). Its namespace row gives its holders no
-bare slot (`coercerRowArgs`' `heldBare`), so a slot's type admits a string only through an unaffixed candidate. Where an
+bare slot (`coercerRowArgs`' `held`), so a slot's type admits a string only through an unaffixed candidate. Where an
 affixed kind is a slot's only candidate, the run time still hands a string to the kind's coercer; the type keeps typed
 callers off that path. The emitted `_AFFIXED_KINDS` set names
 them; `_resolveOne` throws when a choice consists only of affixed leaves. An unaffixed lexed kind (rust `integer_literal`)
@@ -2140,7 +2140,8 @@ supplied by `emitSeparatedListFrom`.
 from-coercer to that coercer, laundered through `(...args: unknown[]) =>
 unknown` the way the strict-factory array call already was, so children given
 as an array resolve through the kind's element slot exactly as a direct call
-would. A `'direct'` kind still takes `children[0]` into its strict factory.
+would. A `'direct'` kind hands `children[0]` to its coercer as well, so a node given where a wrapper goes is placed as
+the wrapper's own loose builder places it.
 `_wrapArray` therefore carries no element resolution of its own: it hands the
 array of a direct kind to that kind's coercer, which reads it as its child's
 slot does, and any other to `_wrapWithChildren`. One element resolver per
@@ -2156,7 +2157,7 @@ An array for a direct kind without a list inside goes to a slot that takes one t
 of one item too. The types refuse it as well.
 
 `_filled` stands around the value of a slot where an empty array is the slot left out (`shared.ts::emptyArrayIsAbsent`):
-the default list there needs an item, so building it from none would throw.
+the default list there has no empty form (`shared.ts::standsEmpty`).
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::collectCatalogKinds`
 
@@ -5289,7 +5290,7 @@ kept, and any other pair fails at codegen.
  *  when the slot's union reaches the kind itself (TS2310 / TS4110). */
 ```
 
-`heldBare` is false, so the row's `HeldBare` is `never`, for a kind a holder takes only as itself: one whose fold carries a fixed word, and an affixed leaf (`isAffixedLeaf`). A bare string at a slot never resolves to an affixed kind, even as the slot's only candidate, so a slot's type admits a string only through an unaffixed candidate. The kind's own `Loose` still takes its content, through `Bare`.
+`held` is the slot a holder reaches through the kind, the row's `HeldBare`: the same as `bare`, or the content slot of a kind whose own coercer takes nothing bare (`heldContentSlot`). It is `undefined`, so `HeldBare` is `never`, for a kind a holder takes only as itself: one whose fold carries a fixed word, and an affixed leaf (`isAffixedLeaf`). A bare string at a slot never resolves to an affixed kind, even as the slot's only candidate, so a slot's type admits a string only through an unaffixed candidate. The kind's own `Loose` still takes its content, through `Bare`.
 
 #### token interior
 
@@ -5440,7 +5441,7 @@ The content type of an AssembledAlias with one slot and no storage kind (an alia
 
 ### `packages/codegen/src/emitters/types.ts::formNamespaces`
 
-The sub-namespace of each declared form of a kind: the form's `Config` (the kind's config without the slots the form sets), its `Options` when the kind has any, the kind's own `Bound` and `Parsed`, and the rows of its calls (`formRowsOf`).
+The sub-namespace of each declared form of a kind: the form's `Config` (the kind's config without the slots the form sets), its `Options` when the kind has any, and its `Bound`: the kind's `Bound` with the reader of each slot the form sets narrowed to what it sets (`pinnedReads`). It extends the kind's, so it fits wherever the kind is expected and keeps the form through a setter, whose `this` it is. A form has no `Parsed`, `BuildArgs` or `LooseArgs`: a read can't tell which builder wrote it, and the form's builder names its own arguments.
 
 ### `packages/codegen/src/emitters/shared.ts::aliasEnvelopesOf`
 
@@ -6736,11 +6737,31 @@ there, not by the hoisted flag here.
 
 ### `packages/codegen/src/emitters/shared.ts::defaultArrayKind`
 
-The kind an array at the slot builds, where the slot's default (`bare-text.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default. A default with no bare slot (rust's token trees, a quoted string) is left out: its coercer takes an array, and the types refuse it.
+The kind an array at the slot builds, where the slot's default (`from.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default. A default with no bare slot (rust's token trees, a quoted string) is left out: its coercer takes an array, and the types refuse it.
+
+### `packages/codegen/src/emitters/shared.ts::soleWrappedKindOf`
+
+What a one-kind slot's value is built from: the slot that holds the kind whose builder takes the input (`constructorHolderOf` follows the wrappers above it), that kind's slots, and the first of them that repeats, if any. `undefined` where the slot repeats, holds several kinds, or holds one whose builder takes no children.
+
+### `packages/codegen/src/emitters/shared.ts::bareNodeKindsAt`
+
+The node kinds the slot takes besides its own (`from.ts::bareNodeKindsOf`), for the slot the input really goes to: the last slot of the wrapper chain, and there the repeated slot of its one kind. The kind that holds that repeated slot is among them, since the slot takes its node through the wrappers above it: rust's `extern` takes a string literal, and the items are the string's parts. A list whose item sits in a wrapper also takes the wrapper's content as an item, as C#'s arguments take an expression, so the wrapper's content slot answers for it, and the kinds that slot holds are among the ids: C#'s property pattern takes a pattern alone.
+
+### `packages/codegen/src/emitters/shared.ts::bareNodesType`
+
+The kinds of `bareNodeKindsAt` as a type: a union of their ids, `never` when there are none, `undefined` when the slot has no filter. A kind's interface carries it as the slot's `__bareNodes__` mark, and its coercer reads the mark there (`BareNodesAt`). A copy folded into the kind it shows as has no interface of its own, so its coercer gets the ids written out.
 
 ### `packages/codegen/src/emitters/shared.ts::emptyArrayIsAbsent`
 
-Whether an empty array at the slot is the slot left out: it is optional, holds one thing, and its default list needs an item. Rust's `parameters([])` is `()`, as `parameters()` is. Where the default list may be empty, an empty array builds the empty list, which can differ from leaving the slot out: python's `body: []` is a block with no statements.
+Whether an empty array at the slot is the slot left out. It is where the slot is optional, holds one thing, and the kind the array would build has no empty form (`standsEmpty`): rust's `whereClause: []` writes no `where`, java's `dimensions: []` no `[]` after the name.
+
+Where the kind has one, the array builds it, which says something else than no value at all. Java's `body: []` is `{ }` and a method without the key ends in `;`. C#'s `delegate () { }` converts only to a delegate without parameters, and `delegate { }` to any. A setter that takes an array reads an empty one the same way.
+
+A slot of one kind takes an array for that kind if the kind holds a list. Any other sole kind has no use for one, so an empty array there is no value.
+
+### `packages/codegen/src/emitters/shared.ts::standsEmpty`
+
+Whether a node of the kind can stand with nothing in it: the kind has an empty form (`emptyForms`), or each slot it needs holds one kind that can, as typescript's `finally` needs a block. A kind can lack an empty form and still be buildable from nothing: rust's `where` and `extern` keep only their word then, which is not an empty list to a reader. With a `holder`, the kind is asked about as that slot holds it (`heldSlotOf`): java's `type_arguments` can be empty after `new B`, and not before a method's name. `within` holds the kinds being asked about, so a kind that holds its own kind ends the walk.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyTemplateEmission`
 
@@ -7395,7 +7416,7 @@ A kind with setters, or that owns a list, stamps `__slotHints__` (`slotHintMembe
 
 ### `packages/codegen/src/emitters/types.ts::slotHintMembers`
 
-Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
+Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back; an empty array is the list slot's to take), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
 
 ### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantType`
 
@@ -9106,6 +9127,10 @@ The rest-parameter type of a list slot's setter (`isListStorage`), or nothing fo
 
 A slot's setter as parts: the accessor `name`, the `input` type text, whether the slot is `optional`, and whether the setter takes the input as `rest` arguments.
 
+### `packages/codegen/src/emitters/factories.ts::valueKindEntry`
+
+The catalog row of the kind a value is stored as, or `undefined` when it is not stored as a kind id. `valueKindIdExpr` writes that row's id and says when there is none.
+
 ### `packages/codegen/src/emitters/factories.ts::valueKindIdExpr`
 
 ```text
@@ -9812,7 +9837,9 @@ The scalar branch of `_resolveOne` and `_resolveOneLeaf`: a boolean, number or b
 
 ### `packages/codegen/src/emitters/from.ts::emitResolverHelpers`
 
-In `_resolveOne`, a value that is neither a config object nor kinded data hoists into a branch arm only when that arm is the slot's sole branch kind or its declared default arm; a string additionally needs the arm to be string-capable. A bare string never picks an arm by elimination among several — which kind it names is not decided by its text — so a string no leaf accepts throws when any arm could take it.
+In `_resolveOne`, a node that no kind of the slot holds is placed by its kind (`_placeKind`), and so is the literal a number or a boolean builds: it goes into the one kind that takes it and writes nothing of its own (`_takesAlone`, from `kindsTakenAlone`), else into the only kind that takes it bare (`_BARE_ACCEPTS`), else into the slot's default when that takes it and is no list (`_takesByDefault`, from `kindsTakenByDefault`). `_asContent`, on the way into any builder (`_builderInput`), puts it under the content slot's key where that kind's builder takes no bare value (`heldContentSlot`). `_resolveOneBranch` does the same at a slot of one such kind, which takes whatever its content slot takes (`_takesBare`, `_takesAlone` with `kindsTakenByContent`). These functions are written as `switch` statements over the kind names, not as tables.
+
+A value that is neither a config object nor kinded data hoists into a branch arm only when that arm is the slot's sole branch kind or its declared default arm; a string additionally needs the arm to be string-capable. Any other string goes where a node of the leaf it reads as would go (`_armOfText`), and only through kinds that write nothing: `string_fragment` reads almost any text, and the string around it would add its quotes. The first leaf in rank order that any kind takes decides: the one kind that takes it and writes nothing, else the default, else the string is refused, as a node of it is. At a slot that holds the grammar's word, no other kind takes a string.
 
 `_resolveBareText` tests the slot's text leaves in lexical-rank order, counting an envelope arm's leaves (`_ENVELOPE_TEXT_LEAVES`, from `transparentEnvelopeTextLeaves`) as the slot's own. A text reached through an envelope is passed as text to the envelope's coercer, which runs its own keyword extraction and rank, so `left: 'result'` builds the same `_lhs_expression` envelope the strict surface spells and `left: 'async'` builds the envelope around the keyword arm.
 
@@ -11045,15 +11072,19 @@ The emission carries its method's name, which `armPair` builds the flavor const 
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::emitForm`
 
-One form of a kind (`BuilderForm`), a declared one and one named after a token alike: the kind's own builder with the slots the form sets already given. The form is mounted on the builder the engine passes in, so it takes loose input where that builder does and strict input where it does not; a form has no raw builder of its own. A form that leaves one slot is also told which of the two it is on (`LOOSE_PARAM`), since only the default engine's takes a config there. Its arguments come from `formArgumentsOf`: the config without the slots it sets, or, when it leaves one slot, that slot's value.
+One form of a kind (`BuilderForm`), a declared one and one named after a token alike: the kind's own builder with the slots the form sets already given. The form is mounted on the builder the engine passes in, so it takes loose input where that builder does and strict input where it does not; a form has no raw builder of its own. A declared form returns its own `Bound`; one named after a token returns what the kind's builder does. A form that leaves one slot is also told which of the two it is on (`LOOSE_PARAM`), since only the default engine's takes a config there. Its arguments come from `formArgumentsOf`: the config without the slots it sets, or, when it leaves one slot, that slot's value.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::formMethod`
 
 The generated function of a form. It writes the config the kind's builder takes as an object literal of its own, instead of calling a shared merge, because every form then has one object shape the engine can optimise; a shared merge at run time costs about half of a small build. A form that leaves one slot takes that slot's value, or a config that holds it (`isFormConfig`, `packages/common/src/utils.ts`) where its types admit one: always for a bare builder with a default (`takesConfig`), and only on the default engine for a form. On the strict engine a form makes no test and hands on what it was given as the value, so the strict builder refuses a config under `'runtime'` as it does for a kind with one slot. A config goes through `formConfig`, so a key the form sets is refused where structure is checked at run time.
 
-### `packages/codegen/src/emitters/overlays/polymorphs.ts::formRowsOf`
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::formTypeName`
 
-The argument rows of a declared form, as `BuildArgs` and `LooseArgs` of its namespace: what its call takes on the strict and on the loose surface. They are written from the reading the form's own type is (`readFormOf`), so a row and its call name the same shape. A loose row starts from the kind's loose input, which takes text and tagged configs.
+The name of a declared form's namespace under its kind's: `T.MemberExpression.Optional`. The types emitter opens the namespace by it, and the form's builder names its return type by it.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::pinnedReads`
+
+What each slot a form sets reads on the node it builds: the catalog row of the kind id it stores. The form's own `Bound` narrows the slot's reader to it, and a fold's builder takes it as the slot's known read (`foldTypeOfPins`). A slot stored as text is left out, so its reader stays the kind's.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::bareFormOf`
 
@@ -11066,7 +11097,8 @@ Refuses a declared form whose name a route of the kind already has, naming the f
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::tupleShape`
 
 The method behind a tuple seat: destructure the slot, spread it into the
-child, hand the rest to the parent. An array in that slot is the seated form
+child, hand the rest to the parent. An array in that slot is the seated form,
+except an empty one, which the parent's own coercer reads (`emptyArrayIsAbsent`),
 and anything else is the parent's own input, which is what keeps the nested
 call (`fields: ir.structPatternElements.strict(a, b)`) working alongside it.
 Where the slot is optional, the seated form takes `undefined` as well.
@@ -12365,11 +12397,24 @@ The options a separated list's factory takes, each with the expression a list ow
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotTargets`
 
-The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, or whose wrapper chain leads to such a kind (`hoistedListKind`). Each is paired with that kind, the slot that holds it, the wrappers around it, and whether a wrapper above it is optional (`empty`). A chain whose items are already wrapped in a list further up is not a target.
+The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, or whose wrapper chain leads to such a kind (`hoistedListKind`). Each is paired with that kind, the slot that holds it, the wrappers around it, and `emptied`: the wrappers down to the first that can do without what it holds, or `undefined` where each needs it. `clears` says that an empty array leaves the slot out: it is optional, and what it holds has no empty form (`shared.ts::standsEmpty`), the rule the coercers follow too. A chain whose items are already wrapped in a list further up is not a target.
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotHints`
 
-The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, the slot that holds that kind (`holder`: the slot itself, or the last one on its wrapper chain above the list), and whether the empty call is allowed. `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the arguments `heldArgumentsType` gives for the kind in `holder`, adding `| []` when the empty call is allowed), so the slot's setter takes the kind's builder arguments, narrowed where the slot holds a copy that narrows the list.
+The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, the slot that holds that kind (`holder`: the slot itself, or the last one on its wrapper chain above the list), and what an empty array does there (`empty`). `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the arguments `heldArgumentsType` gives for the kind in `holder`), so the slot's setter takes the kind's builder arguments, narrowed where the slot holds a copy that narrows the list.
+
+### `packages/codegen/src/emitters/factories.ts::ListSlotHintFacts`
+
+One slot of `listSlotHints`. `empty` is what the slot's setter makes of an empty array:
+
+- `cleared`: the slot is left out, as with no argument.
+- `emptied`: a wrapper stays, without the list. The setter also takes no argument there.
+- `kept`: the array builds the list, or the wrapper around it, with nothing in it.
+- `refused`: the types take no empty array. The slot needs the list and the list needs an item, or the slot holds a copy of the list that needs one where the list itself does not (`wrapper-chain.ts::needsMoreWhenHeld`), as a java method call holds its type arguments. The builder's types refuse it there too, and untyped code gets an optional slot left out.
+
+### `packages/codegen/src/emitters/factories.ts::emptyListText`
+
+The `empty` part of a list slot's spec: a call that builds what an empty array stands for, or nothing. An optional slot without it is cleared by an empty array. A list that needs an item gets only the wrappers that can do without it.
 
 ### `packages/codegen/src/emitters/factories.ts::ListViewFacts`
 
@@ -13279,6 +13324,7 @@ Returns an interface's input-hint members, each present only when some slot has 
 - `__inputHints__`: the strict config input, keyed by raw field name.
 - `__wrapperHints__`: the wrapper a hoisted slot also admits.
 - `__looseHints__`: the loose widening. An option is always here, as an optional entry: the node always holds a value for it, and a loose config may leave it out wherever it stands. The one field a default form pins is here for the same reason.
+- `__bareNodes__`: for each slot that holds several kinds, the ids of the nodes it takes besides its own kinds (`bareNodeKindsAt`), or `never`. A slot of one kind has no entry. The type `BareNodesAt` reads it.
 - `__refusedWords__`: the node's words table, each word slot's key mapped to the interned union of the words it refuses.
 - `__foldKeywords__`: on a fold, the keywords only some kinds under it refuse (`foldKeywordEntries`), each text with its kind id.
 - `__shadowedTexts__`: the member texts each slot shadows (`shadowedSlotTexts`).
@@ -13291,7 +13337,7 @@ Writes `FoldFacts` in the grammar's internal types module when the grammar has f
 
 ### `packages/codegen/src/emitters/types.ts::foldSlotType`
 
-What text builds at one slot of a fold, as the generated resolver decides it (`compiler/model/bare-text.ts::slotTextKinds`). `texts` maps each keyword or enum member's text to its kind id, and a text a keyword branch claims to that branch's kind. `leaf` is the union of the leaves other text builds, or `never` where other text goes to a compound kind's coercer. A slot that reads through its wrapper is described by the last slot of the chain, the one its accessor returns.
+What text builds at one slot of a fold, as the generated resolver decides it (`compiler/model/bare-text.ts::slotTextKinds`). `texts` maps each keyword or enum member's text to its kind id, and a text a keyword branch claims to that branch's kind. `leaf` is the union of the leaves other text builds and the kinds it goes into as a leaf (`leafArms`), or `never` where other text goes to a compound kind's coercer. A slot that reads through its wrapper is described by the last slot of the chain, the one its accessor returns.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundarySide`
 
@@ -14359,7 +14405,7 @@ Type-checks a probe with tsrs and returns its diagnostics, through `tsrsDiagnost
 
 ### `packages/codegen/src/emitters/factories.ts::hoistedListKind`
 
-The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the one kind among the chain's last slot's kinds that does, and the slot's other kinds are forms seated as they are. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind and whether a wrapper slot above the list is optional (`empty`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when two of the last slot's kinds build from items: the items would build either, and no grammar fact picks one, so the slot takes a node.
+The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the one kind among the chain's last slot's kinds that does, and the slot's other kinds are forms seated as they are. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind, and those of them that can be built without the list (`emptied`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when two of the last slot's kinds build from items: the items would build either, and no grammar fact picks one, so the slot takes a node.
 
 ### `packages/codegen/src/emitters/factories.ts::chainItemsAt`
 

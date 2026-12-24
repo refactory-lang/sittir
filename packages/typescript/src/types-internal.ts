@@ -269,6 +269,7 @@ export interface SubBuilderRowKind {
 	'publicFieldDefinition.accessor': TSKindId.PublicFieldDefinitionAccessor;
 	'publicFieldDefinition.accessorDefinite': TSKindId.PublicFieldDefinitionAccessorDefinite;
 	'publicFieldDefinition.plain': TSKindId.PublicFieldDefinitionPlain;
+	statement: TSKindId.ExpressionStatement;
 	'statement.block': TSKindId.StatementBlock;
 	'statement.break': TSKindId.BreakStatement;
 	'statement.continue': TSKindId.ContinueStatement;

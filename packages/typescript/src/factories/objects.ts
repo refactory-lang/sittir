@@ -2306,6 +2306,7 @@ function buildTryStatement$with(node: Held, setter: string, args: readonly unkno
 					items: 'statements',
 					nests: true,
 					optional: true,
+					empty: () => buildFinallyClause(buildStatementBlock()),
 					make: buildStatementBlock
 				},
 				handle,
@@ -4686,6 +4687,7 @@ function buildFunctionExpression$with(node: Held, setter: string, args: readonly
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -4946,6 +4948,7 @@ function buildFunctionDeclaration$with(node: Held, setter: string, args: readonl
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -5202,6 +5205,7 @@ function buildGeneratorFunction$with(node: Held, setter: string, args: readonly 
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -5462,6 +5466,7 @@ function buildGeneratorFunctionDeclaration$with(node: Held, setter: string, args
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -5776,6 +5781,7 @@ function buildNewExpression$with(node: Held, setter: string, args: readonly unkn
 							kind: TSKindId.Arguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildArguments(),
 							make: buildArguments
 						},
 						(value?: Admit<T.Arguments>) => buildNewExpression({ ...config, arguments: value })
@@ -7977,6 +7983,7 @@ function buildFunctionSignature$with(node: Held, setter: string, args: readonly 
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -9051,6 +9058,7 @@ function buildModule$with(node: Held, setter: string, args: readonly unknown[]):
 							items: 'statements',
 							nests: true,
 							optional: true,
+							empty: () => buildStatementBlock(),
 							make: buildStatementBlock
 						},
 						(value?: Admit<T.StatementBlock>) => buildModule({ ...config, body: value })
@@ -9130,6 +9138,7 @@ function buildInternalModule$with(node: Held, setter: string, args: readonly unk
 							items: 'statements',
 							nests: true,
 							optional: true,
+							empty: () => buildStatementBlock(),
 							make: buildStatementBlock
 						},
 						(value?: Admit<T.StatementBlock>) => buildInternalModule({ ...config, body: value })
@@ -10887,6 +10896,7 @@ function buildConstructorType$with(node: Held, setter: string, args: readonly un
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -12517,6 +12527,7 @@ function buildCallSignature$with(node: Held, setter: string, args: readonly unkn
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -13257,6 +13268,7 @@ function buildConstructSignature$with(node: Held, setter: string, args: readonly
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -13834,6 +13846,7 @@ function buildFunctionType$with(node: Held, setter: string, args: readonly unkno
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -15566,6 +15579,7 @@ function buildImportType$with(node: Held, setter: string, args: readonly unknown
 							kind: TSKindId.ImportTypeAttributes as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildImportTypeAttributes(),
 							make: buildImportTypeAttributes
 						},
 						(value?: Admit<T.ImportTypeAttributes>) => buildImportType({ ...config, attributes: value })
@@ -21741,6 +21755,7 @@ function buildMethodDefinitionPlain$with(node: Held, setter: string, args: reado
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -22400,6 +22415,7 @@ function buildMethodSignaturePlain$with(node: Held, setter: string, args: readon
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -23166,6 +23182,7 @@ function buildAbstractMethodSignaturePlain$with(node: Held, setter: string, args
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -24708,6 +24725,7 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},

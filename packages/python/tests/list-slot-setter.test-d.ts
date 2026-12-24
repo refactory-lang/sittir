@@ -26,12 +26,14 @@ export function anOptionalNeverEmptyListTakesWhatItReads(): void {
 	fn.$with.typeParameters(...read);
 }
 
+export function anEmptyArrayClearsAnOptionalNeverEmptyList(): undefined {
+	return fn.$with.typeParameters([]).typeParameters();
+}
+
 export function anOptionalNeverEmptyListRefusesAnArrayThatMayBeEmpty(): void {
 	const read = fn.typeParameters();
 	if (read === undefined) return;
 	const many = [...read];
-	// @ts-expect-error the list is never empty, so an empty array is no value for it
-	fn.$with.typeParameters([]);
 	// @ts-expect-error an array of unknown length may be empty
 	fn.$with.typeParameters(many);
 }

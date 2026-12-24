@@ -348,7 +348,7 @@ function emitSeparatedListWrap(node: AssembledList | AssembledAlias<AssembledLis
 	if (!node.rawFactoryName) return undefined;
 	const canonical = canonicalSeparatedListField(storageNodeOf(node));
 	const parsedType = declaredParsedType(node);
-	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
+	const plan = seatPlanOf(node, ctx, kindEntries, 'RAW.');
 	const kindMembers = `O.${objectMembersOf(node.typeName)}`;
 	const view = listSelfViewParts(listSelfViewPlan(node, nodeMap, kindEntries), { elements: dataAccessExpr('data', canonical.storageKey) }, canonical.propertyName, 'wrap', `wrap${node.typeName}`, kindMembers);
 	const members = nodeMemberParts({
@@ -382,7 +382,7 @@ function emitSeparatedListWrap(node: AssembledList | AssembledAlias<AssembledLis
 function emitFieldCarryingWrap(node: AuthoredCompound | AssembledAlias<AuthoredCompound>, kindEntries: readonly KindEnumEntry[], ctx: InnerSideCtx): string {
 	const { nodeMap } = ctx;
 	const parsedType = declaredParsedType(node);
-	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
+	const plan = seatPlanOf(node, ctx, kindEntries, 'RAW.');
 	const owner = plan.viewPlan?.owner;
 	const kindMembers = `O.${objectMembersOf(node.typeName)}`;
 	const view = plan.viewPlan !== undefined && owner !== undefined ? ownerViewParts(plan.viewPlan, dataAccessExpr('data', owner.storage), owner.accessor, 'wrap', `wrap${node.typeName}`, kindMembers) : undefined;
@@ -533,7 +533,7 @@ function handleListParts(node: AuthoredCompound | AssembledList | AssembledAlias
 function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindEntries: readonly KindEnumEntry[], ctx: InnerSideCtx, places: RecordPlaces, shared: HandleShared): string {
 	const { nodeMap } = ctx;
 	const parsedType = declaredParsedType(node);
-	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
+	const plan = seatPlanOf(node, ctx, kindEntries, 'RAW.');
 	const prefix = `view${node.typeName}`;
 	const functions: string[] = [];
 	const member = (name: string, body: string): string => {

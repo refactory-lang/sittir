@@ -417,19 +417,19 @@ export interface Routes<Builders extends AnyBuilders> {
 	>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>>,
 		options?: OptionsArg<Builders['buildRangeExpressionBounded']>
-	) => ReturnType<Builders['buildRangeExpressionBounded']>;
+	) => T.RangeExpressionBounded.Exclusive.Bound;
 	readonly rangeExpressionBounded$inclusive: <
 		const V extends OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>
 	>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>>,
 		options?: OptionsArg<Builders['buildRangeExpressionBounded']>
-	) => ReturnType<Builders['buildRangeExpressionBounded']>;
+	) => T.RangeExpressionBounded.Inclusive.Bound;
 	readonly rangeExpressionBounded$legacy: <
 		const V extends OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>
 	>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>>,
 		options?: OptionsArg<Builders['buildRangeExpressionBounded']>
-	) => ReturnType<Builders['buildRangeExpressionBounded']>;
+	) => T.RangeExpressionBounded.Legacy.Bound;
 	readonly rangeExpressionBounded: Builders['buildRangeExpressionBounded'] & {
 		readonly exclusive: Overlay.Routes<Builders>['rangeExpressionBounded$exclusive'];
 		readonly inclusive: Overlay.Routes<Builders>['rangeExpressionBounded$inclusive'];
@@ -446,14 +446,14 @@ export interface Routes<Builders extends AnyBuilders> {
 		value: V &
 			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>, 'end'>>,
 		options?: OptionsArg<Builders['buildRangePatternUpperBounded']>
-	) => ReturnType<Builders['buildRangePatternUpperBounded']>;
+	) => T.RangePatternUpperBounded.Exclusive.Bound;
 	readonly rangePatternUpperBounded$inclusive: <
 		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>, 'end'>
 	>(
 		value: V &
 			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>, 'end'>>,
 		options?: OptionsArg<Builders['buildRangePatternUpperBounded']>
-	) => ReturnType<Builders['buildRangePatternUpperBounded']>;
+	) => T.RangePatternUpperBounded.Inclusive.Bound;
 	readonly rangePatternUpperBounded: Builders['rangePatternUpperBounded$seated'] & {
 		readonly exclusive: Overlay.Routes<Builders>['rangePatternUpperBounded$exclusive'];
 		readonly inclusive: Overlay.Routes<Builders>['rangePatternUpperBounded$inclusive'];
@@ -463,19 +463,19 @@ export interface Routes<Builders extends AnyBuilders> {
 	>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
 		options?: OptionsArg<Builders['buildRangePatternBounded']>
-	) => ReturnType<Builders['buildRangePatternBounded']>;
+	) => T.RangePatternBounded.Exclusive.Bound;
 	readonly rangePatternBounded$inclusive: <
 		const V extends OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>
 	>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
 		options?: OptionsArg<Builders['buildRangePatternBounded']>
-	) => ReturnType<Builders['buildRangePatternBounded']>;
+	) => T.RangePatternBounded.Inclusive.Bound;
 	readonly rangePatternBounded$legacy: <
 		const V extends OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>
 	>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
 		options?: OptionsArg<Builders['buildRangePatternBounded']>
-	) => ReturnType<Builders['buildRangePatternBounded']>;
+	) => T.RangePatternBounded.Legacy.Bound;
 	readonly rangePatternBounded: Builders['buildRangePatternBounded'] & {
 		readonly exclusive: Overlay.Routes<Builders>['rangePatternBounded$exclusive'];
 		readonly inclusive: Overlay.Routes<Builders>['rangePatternBounded$inclusive'];
@@ -1254,7 +1254,7 @@ export const tupleStructPattern$arguments = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['arguments'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), arguments: _c(child)(...seat) }, options);
 	};
 };
@@ -1266,7 +1266,7 @@ export const structPattern$fields = <PF extends (config: never) => unknown, CF e
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['fields'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), fields: _c(child)(...seat) }, options);
 	};
 };
@@ -1319,19 +1319,31 @@ export const parametersElements$items = <
 };
 
 export const rangeExpressionBounded$exclusive =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const rangeExpressionBounded$inclusive =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const rangeExpressionBounded$legacy =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const matchArmWithComma$flatten$match =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -1375,7 +1387,7 @@ export const macroDefinitionParen$macroRules = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['macroRules'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), macroRules: _c(child)(...seat) }, options);
 	};
 };
@@ -1390,7 +1402,7 @@ export const macroDefinitionBracket$macroRules = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['macroRules'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), macroRules: _c(child)(...seat) }, options);
 	};
 };
@@ -1405,7 +1417,7 @@ export const macroDefinitionBrace$macroRules = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['macroRules'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), macroRules: _c(child)(...seat) }, options);
 	};
 };
@@ -1416,14 +1428,14 @@ export const rangePatternUpperBounded$$default =
 		_s<ReturnType<PF>>(parent)(isFormConfig(value, 'end', kind, pins, ['operator']) ? value : { end: value }, options);
 
 export const rangePatternUpperBounded$exclusive =
-	<PF extends (...args: never[]) => unknown>(
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
 		kind: number,
 		pins: Readonly<Record<string, unknown>>,
 		loose: boolean
 	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
 			loose && isFormConfig(value, 'end', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { end: value, operator: pins.operator },
@@ -1431,14 +1443,14 @@ export const rangePatternUpperBounded$exclusive =
 		);
 
 export const rangePatternUpperBounded$inclusive =
-	<PF extends (...args: never[]) => unknown>(
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
 		kind: number,
 		pins: Readonly<Record<string, unknown>>,
 		loose: boolean
 	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
 			loose && isFormConfig(value, 'end', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { end: value, operator: pins.operator },
@@ -1446,19 +1458,31 @@ export const rangePatternUpperBounded$inclusive =
 		);
 
 export const rangePatternBounded$exclusive =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const rangePatternBounded$inclusive =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const rangePatternBounded$legacy =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const parametersElementsReceiverGroup$items = <
 	PF extends (...args: never[]) => unknown,
@@ -1498,7 +1522,7 @@ export const parametersElementsReceiver$parametersElementsReceiverGroup = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['parametersElementsReceiverGroup'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(
 			parent,
 			{ ..._o(config), parametersElementsReceiverGroup: _c(child)(...seat) },

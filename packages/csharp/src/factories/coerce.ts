@@ -292,6 +292,9 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 	_variable_designation: ['discard', 'identifier']
 };
+const _isTextOf = (entry: _LeafEntry, v: string): boolean =>
+	entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true;
+
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
@@ -306,7 +309,7 @@ function _resolveBareText(
 			: kinds.find((k) => _ENVELOPE_TEXT_LEAVES[k]?.includes(kind) === true && _isFromKind(k));
 		if (!direct && envelope === undefined) continue;
 		const entry = _leafRegistry[kind]!;
-		if (!(entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true)) continue;
+		if (!_isTextOf(entry, v)) continue;
 		if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);
 		return refused === undefined || entry.word === undefined
 			? entry.factory(v)
@@ -319,12 +322,19 @@ function _isFromKind(k: string): k is keyof _FromMap {
 	return k in _fromMap;
 }
 
+const _buildsFrom = (kind: string): boolean => _isFromKind(kind) || kind in _fromOptioned;
+
 function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 	const name = typeof tag === 'number' ? KIND_NAMES.get(tag) : undefined;
 	if (
 		name !== undefined &&
-		(_isFromKind(name) || name in _fromOptioned) &&
-		candidates.some((c) => c === name || _BARE_ACCEPTS[c]?.has(tag as number))
+		_buildsFrom(name) &&
+		candidates.some(
+			(c) =>
+				c === name ||
+				_BARE_ACCEPTS[c]?.has(tag as number) ||
+				(candidates.length === 1 ? _takesBare(c, name) : _takesAlone(c, name))
+		)
 	)
 		return name;
 	throw new Error(`the $type tag ${JSON.stringify(tag)} is not a kind id of [${candidates.join(', ')}]`);
@@ -359,8 +369,9 @@ function _isConfigBag(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _untagged(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
-	if (!_isConfigBag(rest) || !('$type' in rest)) return rest;
+function _builderInput(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
+	if (!_isConfigBag(rest)) return _asContent(kind, rest);
+	if (!('$type' in rest)) return rest;
 	const { $type: _tag, ...slots } = rest;
 	for (const key of _slotKeys[kind] ?? []) if (!Object.hasOwn(slots, key) && key in rest) slots[key] = rest[key];
 	return slots;
@@ -370,7 +381,7 @@ function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object
 	const optioned = _fromOptioned[kind];
 	if (optioned === undefined)
 		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
-	return optioned(_untagged(kind, rest), options);
+	return optioned(_builderInput(kind, rest), options);
 }
 
 function _resolveByKind(
@@ -386,10 +397,10 @@ function _resolveByKind(
 	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
 		return _buildWithOptions(kind, rest, options) as AnyUntypedNode | number;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => AnyUntypedNode | number;
-	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
+	if (!(kind in _leafRegistry) || !config) return fn(_builderInput(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "\u2026" }`);
-	return fn(_untagged(kind, rest));
+	return fn(_builderInput(kind, rest));
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -859,6 +870,688 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	172: ['boolean_literal'],
 	173: ['boolean_literal']
 };
+function _takesAlone(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'global_statement':
+			switch (kind) {
+				case 'block':
+				case 'break_statement':
+				case 'checked_statement':
+				case 'continue_statement':
+				case 'do_statement':
+				case 'empty_statement':
+				case 'expression_statement':
+				case 'fixed_statement':
+				case 'for_statement':
+				case 'foreach_statement':
+				case 'goto_statement':
+				case 'if_statement':
+				case 'labeled_statement':
+				case 'local_declaration_statement':
+				case 'local_function_statement':
+				case 'lock_statement':
+				case 'preproc_if_in_top_level':
+				case 'return_statement':
+				case 'switch_statement_parenthesized':
+				case 'switch_statement_tuple':
+				case 'throw_statement':
+				case 'try_statement':
+				case 'unsafe_statement':
+				case 'using_statement':
+				case 'while_statement':
+				case 'yield_statement':
+					return true;
+			}
+			return false;
+		case 'attribute':
+			switch (kind) {
+				case 'alias_qualified_name':
+				case 'generic_name':
+				case 'identifier':
+				case 'qualified_name':
+					return true;
+			}
+			return false;
+		case 'attribute_argument':
+		case 'constant_pattern':
+		case 'expression_element':
+		case 'ordering':
+			switch (kind) {
+				case 'anonymous_method_expression':
+				case 'anonymous_object_creation_expression':
+				case 'array_creation_expression':
+				case 'as_expression':
+				case 'assignment_expression':
+				case 'await_expression':
+				case 'base_keyword':
+				case 'binary_expression':
+				case 'boolean_literal':
+				case 'cast_expression':
+				case 'character_literal':
+				case 'checked_expression':
+				case 'collection_expression':
+				case 'conditional_access_expression':
+				case 'conditional_expression':
+				case 'default_expression':
+				case 'element_access_expression':
+				case 'false_keyword':
+				case 'generic_name':
+				case 'identifier':
+				case 'implicit_array_creation_expression':
+				case 'implicit_object_creation_expression':
+				case 'implicit_stackalloc_expression':
+				case 'initializer_expression':
+				case 'integer_literal_arm1':
+				case 'integer_literal_arm2':
+				case 'integer_literal_arm3':
+				case 'interpolated_string_expression':
+				case 'invocation_expression':
+				case 'is_expression':
+				case 'is_pattern_expression':
+				case 'lambda_expression':
+				case 'makeref_expression':
+				case 'member_access_expression':
+				case 'null_literal':
+				case 'object_creation_expression':
+				case 'parenthesized_expression':
+				case 'parenthesized_lvalue_expression':
+				case 'pointer_indirection_expression':
+				case 'postfix_unary_expression':
+				case 'prefix_unary_expression':
+				case 'preproc_if_in_expression':
+				case 'query_expression':
+				case 'range_expression':
+				case 'raw_string_literal':
+				case 'real_literal_arm1':
+				case 'real_literal_arm2':
+				case 'real_literal_arm3':
+				case 'real_literal_arm4':
+				case 'ref_expression':
+				case 'reftype_expression':
+				case 'refvalue_expression':
+				case 'sizeof_expression':
+				case 'stackalloc_expression':
+				case 'string_literal':
+				case 'switch_expression':
+				case 'this_keyword':
+				case 'throw_expression':
+				case 'true_keyword':
+				case 'tuple_expression':
+				case 'typeof_expression':
+				case 'verbatim_string_literal':
+				case 'with_expression':
+					return true;
+			}
+			return false;
+		case 'enum_member_declaration':
+		case 'type_parameter':
+		case 'parameter':
+		case 'using_variable_declarator':
+			switch (kind) {
+				case 'identifier':
+					return true;
+			}
+			return false;
+		case 'argument':
+			switch (kind) {
+				case 'anonymous_method_expression':
+				case 'anonymous_object_creation_expression':
+				case 'array_creation_expression':
+				case 'as_expression':
+				case 'assignment_expression':
+				case 'await_expression':
+				case 'base_keyword':
+				case 'binary_expression':
+				case 'boolean_literal':
+				case 'cast_expression':
+				case 'character_literal':
+				case 'checked_expression':
+				case 'collection_expression':
+				case 'conditional_access_expression':
+				case 'conditional_expression':
+				case 'declaration_expression':
+				case 'default_expression':
+				case 'element_access_expression':
+				case 'false_keyword':
+				case 'generic_name':
+				case 'identifier':
+				case 'implicit_array_creation_expression':
+				case 'implicit_object_creation_expression':
+				case 'implicit_stackalloc_expression':
+				case 'initializer_expression':
+				case 'integer_literal_arm1':
+				case 'integer_literal_arm2':
+				case 'integer_literal_arm3':
+				case 'interpolated_string_expression':
+				case 'invocation_expression':
+				case 'is_expression':
+				case 'is_pattern_expression':
+				case 'lambda_expression':
+				case 'makeref_expression':
+				case 'member_access_expression':
+				case 'null_literal':
+				case 'object_creation_expression':
+				case 'parenthesized_expression':
+				case 'parenthesized_lvalue_expression':
+				case 'pointer_indirection_expression':
+				case 'postfix_unary_expression':
+				case 'prefix_unary_expression':
+				case 'preproc_if_in_expression':
+				case 'query_expression':
+				case 'range_expression':
+				case 'raw_string_literal':
+				case 'real_literal_arm1':
+				case 'real_literal_arm2':
+				case 'real_literal_arm3':
+				case 'real_literal_arm4':
+				case 'ref_expression':
+				case 'reftype_expression':
+				case 'refvalue_expression':
+				case 'sizeof_expression':
+				case 'stackalloc_expression':
+				case 'string_literal':
+				case 'switch_expression':
+				case 'this_keyword':
+				case 'throw_expression':
+				case 'true_keyword':
+				case 'tuple_expression':
+				case 'typeof_expression':
+				case 'verbatim_string_literal':
+				case 'with_expression':
+					return true;
+			}
+			return false;
+		case 'variable_declarator':
+			switch (kind) {
+				case 'identifier':
+				case 'tuple_pattern':
+					return true;
+			}
+			return false;
+		case 'function_pointer_parameter':
+			switch (kind) {
+				case 'alias_qualified_name':
+				case 'array_type':
+				case 'bool_keyword':
+				case 'byte_keyword':
+				case 'char_keyword':
+				case 'decimal_keyword':
+				case 'double_keyword':
+				case 'float_keyword':
+				case 'function_pointer_type':
+				case 'generic_name':
+				case 'identifier':
+				case 'implicit_type':
+				case 'int_keyword':
+				case 'long_keyword':
+				case 'nint_keyword':
+				case 'nuint_keyword':
+				case 'nullable_type':
+				case 'object_keyword':
+				case 'pointer_type':
+				case 'predefined_type':
+				case 'qualified_name':
+				case 'sbyte_keyword':
+				case 'short_keyword':
+				case 'string_keyword':
+				case 'tuple_type':
+				case 'uint_keyword':
+				case 'ulong_keyword':
+				case 'ushort_keyword':
+				case 'void_keyword':
+					return true;
+			}
+			return false;
+		case 'tuple_element':
+		case 'type_pattern':
+			switch (kind) {
+				case 'alias_qualified_name':
+				case 'array_type':
+				case 'bool_keyword':
+				case 'byte_keyword':
+				case 'char_keyword':
+				case 'decimal_keyword':
+				case 'double_keyword':
+				case 'float_keyword':
+				case 'function_pointer_type':
+				case 'generic_name':
+				case 'identifier':
+				case 'implicit_type':
+				case 'int_keyword':
+				case 'long_keyword':
+				case 'nint_keyword':
+				case 'nuint_keyword':
+				case 'nullable_type':
+				case 'object_keyword':
+				case 'pointer_type':
+				case 'predefined_type':
+				case 'qualified_name':
+				case 'ref_type':
+				case 'sbyte_keyword':
+				case 'scoped_type':
+				case 'short_keyword':
+				case 'string_keyword':
+				case 'tuple_type':
+				case 'uint_keyword':
+				case 'ulong_keyword':
+				case 'ushort_keyword':
+				case 'void_keyword':
+					return true;
+			}
+			return false;
+		case 'subpattern':
+			switch (kind) {
+				case 'alias_qualified_name':
+				case 'and_pattern':
+				case 'anonymous_method_expression':
+				case 'anonymous_object_creation_expression':
+				case 'array_creation_expression':
+				case 'array_type':
+				case 'as_expression':
+				case 'assignment_expression':
+				case 'await_expression':
+				case 'base_keyword':
+				case 'binary_expression':
+				case 'bool_keyword':
+				case 'boolean_literal':
+				case 'byte_keyword':
+				case 'cast_expression':
+				case 'char_keyword':
+				case 'character_literal':
+				case 'checked_expression':
+				case 'collection_expression':
+				case 'conditional_access_expression':
+				case 'conditional_expression':
+				case 'constant_pattern':
+				case 'decimal_keyword':
+				case 'declaration_pattern':
+				case 'default_expression':
+				case 'discard':
+				case 'double_keyword':
+				case 'element_access_expression':
+				case 'false_keyword':
+				case 'float_keyword':
+				case 'function_pointer_type':
+				case 'generic_name':
+				case 'identifier':
+				case 'implicit_array_creation_expression':
+				case 'implicit_object_creation_expression':
+				case 'implicit_stackalloc_expression':
+				case 'implicit_type':
+				case 'initializer_expression':
+				case 'int_keyword':
+				case 'integer_literal_arm1':
+				case 'integer_literal_arm2':
+				case 'integer_literal_arm3':
+				case 'interpolated_string_expression':
+				case 'invocation_expression':
+				case 'is_expression':
+				case 'is_pattern_expression':
+				case 'lambda_expression':
+				case 'list_pattern':
+				case 'long_keyword':
+				case 'makeref_expression':
+				case 'member_access_expression':
+				case 'negated_pattern':
+				case 'nint_keyword':
+				case 'nuint_keyword':
+				case 'null_literal':
+				case 'nullable_type':
+				case 'object_creation_expression':
+				case 'object_keyword':
+				case 'or_pattern':
+				case 'parenthesized_expression':
+				case 'parenthesized_lvalue_expression':
+				case 'parenthesized_pattern':
+				case 'parenthesized_pattern_with_designation':
+				case 'pointer_indirection_expression':
+				case 'pointer_type':
+				case 'postfix_unary_expression':
+				case 'predefined_type':
+				case 'prefix_unary_expression':
+				case 'preproc_if_in_expression':
+				case 'qualified_name':
+				case 'query_expression':
+				case 'range_expression':
+				case 'raw_string_literal':
+				case 'real_literal_arm1':
+				case 'real_literal_arm2':
+				case 'real_literal_arm3':
+				case 'real_literal_arm4':
+				case 'recursive_pattern':
+				case 'ref_expression':
+				case 'ref_type':
+				case 'reftype_expression':
+				case 'refvalue_expression':
+				case 'relational_pattern':
+				case 'sbyte_keyword':
+				case 'scoped_type':
+				case 'short_keyword':
+				case 'sizeof_expression':
+				case 'stackalloc_expression':
+				case 'string_keyword':
+				case 'string_literal':
+				case 'switch_expression':
+				case 'this_keyword':
+				case 'throw_expression':
+				case 'true_keyword':
+				case 'tuple_expression':
+				case 'tuple_type':
+				case 'type_pattern':
+				case 'typeof_expression':
+				case 'uint_keyword':
+				case 'ulong_keyword':
+				case 'ushort_keyword':
+				case 'var_pattern':
+				case 'verbatim_string_literal':
+				case 'void_keyword':
+				case 'with_expression':
+					return true;
+			}
+			return false;
+		case 'preproc_line_arm1':
+			switch (kind) {
+				case 'integer_literal_arm1':
+				case 'integer_literal_arm2':
+				case 'integer_literal_arm3':
+					return true;
+			}
+			return false;
+		case 'property_declaration_arm':
+			switch (kind) {
+				case 'accessor_list':
+					return true;
+			}
+			return false;
+		case 'type_parameter_constraint_default':
+			switch (kind) {
+				case 'alias_qualified_name':
+				case 'array_type':
+				case 'bool_keyword':
+				case 'byte_keyword':
+				case 'char_keyword':
+				case 'constructor_constraint':
+				case 'decimal_keyword':
+				case 'double_keyword':
+				case 'float_keyword':
+				case 'function_pointer_type':
+				case 'generic_name':
+				case 'identifier':
+				case 'implicit_type':
+				case 'int_keyword':
+				case 'long_keyword':
+				case 'nint_keyword':
+				case 'nuint_keyword':
+				case 'nullable_type':
+				case 'object_keyword':
+				case 'pointer_type':
+				case 'predefined_type':
+				case 'qualified_name':
+				case 'ref_type':
+				case 'sbyte_keyword':
+				case 'scoped_type':
+				case 'short_keyword':
+				case 'string_keyword':
+				case 'tuple_type':
+				case 'uint_keyword':
+				case 'ulong_keyword':
+				case 'ushort_keyword':
+				case 'void_keyword':
+					return true;
+			}
+			return false;
+		case 'declaration_list_body_with_body':
+			switch (kind) {
+				case 'declaration_list':
+					return true;
+			}
+			return false;
+		default:
+			return false;
+	}
+}
+
+function _takesBare(holder: string, kind: string | undefined): boolean {
+	return _takesAlone(holder, kind);
+}
+
+function _takesByDefault(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'expression_statement':
+		case 'constant_pattern':
+			switch (kind) {
+				case 'alias_qualified_name':
+				case 'anonymous_method_expression':
+				case 'anonymous_object_creation_expression':
+				case 'anonymous_object_member_declarator_arm':
+				case 'anonymous_object_member_declarators':
+				case 'array_creation_expression':
+				case 'array_type':
+				case 'as_expression':
+				case 'assignment_expression':
+				case 'await_expression':
+				case 'base_keyword':
+				case 'binary_expression':
+				case 'bool_keyword':
+				case 'boolean_literal':
+				case 'byte_keyword':
+				case 'cast_expression':
+				case 'char_keyword':
+				case 'character_literal':
+				case 'character_literal_content':
+				case 'checked_expression':
+				case 'collection_element':
+				case 'collection_elements':
+				case 'collection_expression':
+				case 'conditional_access_expression':
+				case 'conditional_expression':
+				case 'decimal_keyword':
+				case 'default_expression':
+				case 'double_keyword':
+				case 'element_access_expression':
+				case 'escape_sequence_arm1':
+				case 'escape_sequence_arm2':
+				case 'escape_sequence_arm3':
+				case 'escape_sequence_arm4':
+				case 'expression_element':
+				case 'expressions':
+				case 'false_keyword':
+				case 'float_keyword':
+				case 'function_pointer_type':
+				case 'generic_name':
+				case 'identifier':
+				case 'implicit_array_creation_expression':
+				case 'implicit_object_creation_expression':
+				case 'implicit_stackalloc_expression':
+				case 'implicit_type':
+				case 'initializer_expression':
+				case 'int_keyword':
+				case 'integer_literal_arm1':
+				case 'integer_literal_arm2':
+				case 'integer_literal_arm3':
+				case 'interpolated_string_expression':
+				case 'invocation_expression':
+				case 'is_expression':
+				case 'is_pattern_expression':
+				case 'lambda_expression':
+				case 'long_keyword':
+				case 'makeref_expression':
+				case 'member_access_expression':
+				case 'nint_keyword':
+				case 'nuint_keyword':
+				case 'null_literal':
+				case 'nullable_type':
+				case 'object_creation_expression':
+				case 'object_keyword':
+				case 'parenthesized_expression':
+				case 'parenthesized_lvalue_expression':
+				case 'pointer_indirection_expression':
+				case 'pointer_type':
+				case 'postfix_unary_expression':
+				case 'predefined_type':
+				case 'prefix_unary_expression':
+				case 'preproc_if_in_expression':
+				case 'qualified_name':
+				case 'query_expression':
+				case 'range_expression':
+				case 'raw_string_literal':
+				case 'real_literal_arm1':
+				case 'real_literal_arm2':
+				case 'real_literal_arm3':
+				case 'real_literal_arm4':
+				case 'ref_expression':
+				case 'ref_type':
+				case 'reftype_expression':
+				case 'refvalue_expression':
+				case 'sbyte_keyword':
+				case 'scoped_type':
+				case 'short_keyword':
+				case 'sizeof_expression':
+				case 'spread_element':
+				case 'stackalloc_expression':
+				case 'string_keyword':
+				case 'string_literal':
+				case 'switch_expression':
+				case 'this_keyword':
+				case 'throw_expression':
+				case 'true_keyword':
+				case 'tuple_expression':
+				case 'tuple_type':
+				case 'typeof_expression':
+				case 'uint_keyword':
+				case 'ulong_keyword':
+				case 'ushort_keyword':
+				case 'verbatim_string_literal':
+				case 'void_keyword':
+				case 'with_expression':
+					return true;
+			}
+			return false;
+		case 'type_parameter_constraint_default':
+			switch (kind) {
+				case 'alias_qualified_name':
+				case 'array_type':
+				case 'bool_keyword':
+				case 'byte_keyword':
+				case 'char_keyword':
+				case 'constructor_constraint':
+				case 'decimal_keyword':
+				case 'double_keyword':
+				case 'float_keyword':
+				case 'function_pointer_type':
+				case 'generic_name':
+				case 'identifier':
+				case 'implicit_type':
+				case 'int_keyword':
+				case 'long_keyword':
+				case 'nint_keyword':
+				case 'nuint_keyword':
+				case 'nullable_type':
+				case 'object_keyword':
+				case 'pointer_type':
+				case 'predefined_type':
+				case 'qualified_name':
+				case 'ref_type':
+				case 'sbyte_keyword':
+				case 'scoped_type':
+				case 'short_keyword':
+				case 'string_keyword':
+				case 'tuple_type':
+				case 'uint_keyword':
+				case 'ulong_keyword':
+				case 'ushort_keyword':
+				case 'void_keyword':
+					return true;
+			}
+			return false;
+		default:
+			return false;
+	}
+}
+
+function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
+	if (v === undefined || v === null || Array.isArray(v)) return v;
+	switch (holder) {
+		case 'attribute':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'attribute_argument':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { expression: v };
+		case 'enum_member_declaration':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'type_parameter':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'parameter':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'argument':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { content: v };
+		case 'variable_declarator':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { content: v };
+		case 'using_variable_declarator':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'function_pointer_parameter':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { type: v };
+		case 'tuple_element':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { type: v };
+		case 'subpattern':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { pattern: v };
+		case 'preproc_line_arm1':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { integerLiteral: v };
+		case 'property_declaration_arm':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { accessors: v };
+		case 'ordering':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { expression: v };
+		default:
+			return v;
+	}
+}
+
+function _armOfText(
+	v: string,
+	leafKinds: readonly string[],
+	branchKinds: readonly string[],
+	defaultArm: string | undefined
+): string | undefined {
+	if (leafKinds.includes('identifier')) return undefined;
+	for (const kind of _TEXT_KINDS_BY_RANK) {
+		const arms = branchKinds.filter((b) => _takesAlone(b, kind));
+		const byDefault = defaultArm !== undefined && _takesByDefault(defaultArm, kind);
+		if ((arms.length === 0 && !byDefault) || !_isTextOf(_leafRegistry[kind]!, v)) continue;
+		return arms.length === 1 ? arms[0] : byDefault ? defaultArm : undefined;
+	}
+	return undefined;
+}
+
+function _placeKind(
+	v: unknown,
+	kindId: number,
+	leafKinds: readonly string[],
+	branchKinds: readonly string[],
+	defaultArm: string | undefined
+): unknown {
+	const kindName = KIND_NAMES.get(kindId);
+	if (
+		kindName !== undefined &&
+		(leafKinds.includes(kindName) ||
+			branchKinds.includes(kindName) ||
+			(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))
+	)
+		return v;
+	const alone = branchKinds.filter((b) => _takesAlone(b, kindName));
+	const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
+	const arm =
+		arms.length <= 1
+			? arms[0]
+			: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
+				(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
+	if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);
+	if (arms.length > 1 && !isNodeValue(v)) {
+		throw new Error(
+			`_resolveOne: a bare ${kindName ?? kindId} fits more than one arm: [${arms.join(', ')}]; name the arm explicitly`
+		);
+	}
+	return undefined;
+}
+
 function _resolveOne<T>(
 	v: _LooseFieldInput,
 	leafKinds: readonly string[],
@@ -871,27 +1564,14 @@ function _resolveOne<T>(
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
 	if (typeof kindId === 'number') {
-		const kindName = KIND_NAMES.get(kindId);
-		if (
-			kindName !== undefined &&
-			(leafKinds.includes(kindName) ||
-				branchKinds.includes(kindName) ||
-				(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))
-		)
-			return v as Admit<T>;
-		const arms = branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
-		const arm = arms.length <= 1 ? arms[0] : arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b);
-		if (arm !== undefined && _isFromKind(arm)) return _resolveByKind(arm, v) as Admit<T>;
-		if (isNodeValue(v)) return v as Admit<T>;
-		if (arms.length > 1) {
-			throw new Error(
-				`_resolveOne: a bare ${kindName ?? kindId} fits more than one arm: [${arms.join(', ')}]; name the arm explicitly`
-			);
-		}
+		const placed = _placeKind(v, kindId, leafKinds, branchKinds, defaultArm);
+		if (placed !== undefined || isNodeValue(v)) return (placed ?? v) as Admit<T>;
 	}
 	if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'bigint') {
 		const scalar = _resolveScalar(v);
-		if (scalar !== undefined) return scalar as Admit<T>;
+		if (scalar !== undefined)
+			return (_placeKind(scalar, isNodeValue(scalar) ? scalar.$type : scalar, leafKinds, branchKinds, defaultArm) ??
+				scalar) as Admit<T>;
 	}
 	if (typeof v === 'string') {
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where, members);
@@ -935,11 +1615,13 @@ function _resolveOne<T>(
 				? candidates[0]
 				: defaultArm !== undefined && candidates.includes(defaultArm)
 					? defaultArm
-					: undefined;
+					: typeof v === 'string'
+						? _armOfText(v, leafKinds, branchKinds, defaultArm)
+						: undefined;
 		if (target !== undefined && Array.isArray(v) && target in _wrapKindIds) {
 			return _wrapArray(target, v) as Admit<T>;
 		}
-		if (target !== undefined && _isFromKind(target)) return _resolveByKind(target, v) as Admit<T>;
+		if (target !== undefined && _buildsFrom(target)) return _resolveByName(target, v) as Admit<T>;
 		if (typeof v === 'string' && candidates.length > 0) {
 			_refuseMember(v, members, where);
 			throw new Error(
@@ -1484,17 +2166,15 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	const items = children.length === 1 && isNodeValue(children[0]) ? children : [children];
 	switch (kind) {
 		case 'global_statement':
-			return F.buildGlobalStatement(children[0] as Parameters<typeof F.buildGlobalStatement>[0]);
+			return (coerceToGlobalStatement as (child: unknown) => unknown)(children[0]);
 		case 'extern_alias_directive':
-			return F.buildExternAliasDirective(children[0] as Parameters<typeof F.buildExternAliasDirective>[0]);
+			return (coerceToExternAliasDirective as (child: unknown) => unknown)(children[0]);
 		case 'attribute_argument_list':
 			return (coerceToAttributeArgumentList as (...args: readonly unknown[]) => unknown)(...items);
 		case 'file_scoped_namespace_declaration':
-			return F.buildFileScopedNamespaceDeclaration(
-				children[0] as Parameters<typeof F.buildFileScopedNamespaceDeclaration>[0]
-			);
+			return (coerceToFileScopedNamespaceDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'enum_member_declaration_list':
-			return F.buildEnumMemberDeclarationList(children[0] as Parameters<typeof F.buildEnumMemberDeclarationList>[0]);
+			return (coerceToEnumMemberDeclarationList as (child: unknown) => unknown)(children[0]);
 		case 'type_parameter_list':
 			return (coerceToTypeParameterList as (...args: readonly unknown[]) => unknown)(...items);
 		case 'base_list':
@@ -1506,7 +2186,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'bracketed_parameter_list':
 			return (coerceToBracketedParameterList as (...args: readonly unknown[]) => unknown)(...items);
 		case 'explicit_interface_specifier':
-			return F.buildExplicitInterfaceSpecifier(children[0] as Parameters<typeof F.buildExplicitInterfaceSpecifier>[0]);
+			return (coerceToExplicitInterfaceSpecifier as (child: unknown) => unknown)(children[0]);
 		case 'parameter_list':
 			return (coerceToParameterList as (...args: readonly unknown[]) => unknown)(...items);
 		case 'argument_list':
@@ -1516,137 +2196,123 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'block':
 			return (coerceToBlock as (...args: readonly unknown[]) => unknown)(...items);
 		case 'arrow_expression_clause':
-			return F.buildArrowExpressionClause(children[0] as Parameters<typeof F.buildArrowExpressionClause>[0]);
+			return (coerceToArrowExpressionClause as (child: unknown) => unknown)(children[0]);
 		case 'bracketed_argument_list':
-			return F.buildBracketedArgumentList(children[0] as Parameters<typeof F.buildBracketedArgumentList>[0]);
+			return (coerceToBracketedArgumentList as (child: unknown) => unknown)(children[0]);
 		case 'array_rank_specifier':
 			return (coerceToArrayRankSpecifier as (...args: readonly unknown[]) => unknown)(...items);
 		case 'nullable_type':
-			return F.buildNullableType(children[0] as Parameters<typeof F.buildNullableType>[0]);
+			return (coerceToNullableType as (child: unknown) => unknown)(children[0]);
 		case 'pointer_type':
-			return F.buildPointerType(children[0] as Parameters<typeof F.buildPointerType>[0]);
+			return (coerceToPointerType as (child: unknown) => unknown)(children[0]);
 		case 'calling_convention':
-			return F.buildCallingConvention(children[0] as Parameters<typeof F.buildCallingConvention>[0]);
+			return (coerceToCallingConvention as (child: unknown) => unknown)(children[0]);
 		case 'scoped_type':
-			return F.buildScopedType(children[0] as Parameters<typeof F.buildScopedType>[0]);
+			return (coerceToScopedType as (child: unknown) => unknown)(children[0]);
 		case 'tuple_type':
 			return (coerceToTupleType as (...args: readonly unknown[]) => unknown)(...items);
 		case 'expression_statement':
-			return F.buildExpressionStatement(children[0] as Parameters<typeof F.buildExpressionStatement>[0]);
+			return (coerceToExpressionStatement as (child: unknown) => unknown)(children[0]);
 		case 'return_statement':
-			return F.buildReturnStatement(children[0] as Parameters<typeof F.buildReturnStatement>[0]);
+			return (coerceToReturnStatement as (child: unknown) => unknown)(children[0]);
 		case 'yield_statement':
-			return F.buildYieldStatement(children[0] as Parameters<typeof F.buildYieldStatement>[0]);
+			return (coerceToYieldStatement as (child: unknown) => unknown)(children[0]);
 		case 'switch_body':
 			return (coerceToSwitchBody as (...args: readonly unknown[]) => unknown)(...items);
 		case 'throw_statement':
-			return F.buildThrowStatement(children[0] as Parameters<typeof F.buildThrowStatement>[0]);
+			return (coerceToThrowStatement as (child: unknown) => unknown)(children[0]);
 		case 'catch_filter_clause':
-			return F.buildCatchFilterClause(children[0] as Parameters<typeof F.buildCatchFilterClause>[0]);
+			return (coerceToCatchFilterClause as (child: unknown) => unknown)(children[0]);
 		case 'finally_clause':
-			return F.buildFinallyClause(children[0] as Parameters<typeof F.buildFinallyClause>[0]);
+			return (coerceToFinallyClause as (child: unknown) => unknown)(children[0]);
 		case 'unsafe_statement':
-			return F.buildUnsafeStatement(children[0] as Parameters<typeof F.buildUnsafeStatement>[0]);
+			return (coerceToUnsafeStatement as (child: unknown) => unknown)(children[0]);
 		case 'constant_pattern':
-			return F.buildConstantPattern(children[0] as Parameters<typeof F.buildConstantPattern>[0]);
+			return (coerceToConstantPattern as (child: unknown) => unknown)(children[0]);
 		case 'parenthesized_pattern':
-			return F.buildParenthesizedPattern(children[0] as Parameters<typeof F.buildParenthesizedPattern>[0]);
+			return (coerceToParenthesizedPattern as (child: unknown) => unknown)(children[0]);
 		case 'var_pattern':
-			return F.buildVarPattern(children[0] as Parameters<typeof F.buildVarPattern>[0]);
+			return (coerceToVarPattern as (child: unknown) => unknown)(children[0]);
 		case 'type_pattern':
-			return F.buildTypePattern(children[0] as Parameters<typeof F.buildTypePattern>[0]);
+			return (coerceToTypePattern as (child: unknown) => unknown)(children[0]);
 		case 'positional_pattern_clause':
 			return (coerceToPositionalPatternClause as (...args: readonly unknown[]) => unknown)(...items);
 		case 'property_pattern_clause':
-			return F.buildPropertyPatternClause(children[0] as Parameters<typeof F.buildPropertyPatternClause>[0]);
+			return (coerceToPropertyPatternClause as (child: unknown) => unknown)(children[0]);
 		case 'negated_pattern':
-			return F.buildNegatedPattern(children[0] as Parameters<typeof F.buildNegatedPattern>[0]);
+			return (coerceToNegatedPattern as (child: unknown) => unknown)(children[0]);
 		case '_variable_designation':
-			return F.buildVariableDesignation(children[0] as Parameters<typeof F.buildVariableDesignation>[0]);
+			return (coerceToVariableDesignation as (child: unknown) => unknown)(children[0]);
 		case 'parenthesized_variable_designation':
 			return (coerceToParenthesizedVariableDesignation as (...args: readonly unknown[]) => unknown)(...items);
 		case 'pointer_indirection_expression':
-			return F.buildPointerIndirectionExpression(
-				children[0] as Parameters<typeof F.buildPointerIndirectionExpression>[0]
-			);
+			return (coerceToPointerIndirectionExpression as (child: unknown) => unknown)(children[0]);
 		case 'join_into_clause':
-			return F.buildJoinIntoClause(children[0] as Parameters<typeof F.buildJoinIntoClause>[0]);
+			return (coerceToJoinIntoClause as (child: unknown) => unknown)(children[0]);
 		case 'order_by_clause':
 			return (coerceToOrderByClause as (...args: readonly unknown[]) => unknown)(...items);
 		case 'where_clause':
-			return F.buildWhereClause(children[0] as Parameters<typeof F.buildWhereClause>[0]);
+			return (coerceToWhereClause as (child: unknown) => unknown)(children[0]);
 		case 'select_clause':
-			return F.buildSelectClause(children[0] as Parameters<typeof F.buildSelectClause>[0]);
+			return (coerceToSelectClause as (child: unknown) => unknown)(children[0]);
 		case 'when_clause':
-			return F.buildWhenClause(children[0] as Parameters<typeof F.buildWhenClause>[0]);
+			return (coerceToWhenClause as (child: unknown) => unknown)(children[0]);
 		case 'await_expression':
-			return F.buildAwaitExpression(children[0] as Parameters<typeof F.buildAwaitExpression>[0]);
+			return (coerceToAwaitExpression as (child: unknown) => unknown)(children[0]);
 		case 'throw_expression':
-			return F.buildThrowExpression(children[0] as Parameters<typeof F.buildThrowExpression>[0]);
+			return (coerceToThrowExpression as (child: unknown) => unknown)(children[0]);
 		case 'interpolation_alignment_clause':
-			return F.buildInterpolationAlignmentClause(
-				children[0] as Parameters<typeof F.buildInterpolationAlignmentClause>[0]
-			);
+			return (coerceToInterpolationAlignmentClause as (child: unknown) => unknown)(children[0]);
 		case 'member_binding_expression':
-			return F.buildMemberBindingExpression(children[0] as Parameters<typeof F.buildMemberBindingExpression>[0]);
+			return (coerceToMemberBindingExpression as (child: unknown) => unknown)(children[0]);
 		case 'parenthesized_expression':
-			return F.buildParenthesizedExpression(children[0] as Parameters<typeof F.buildParenthesizedExpression>[0]);
+			return (coerceToParenthesizedExpression as (child: unknown) => unknown)(children[0]);
 		case 'parenthesized_lvalue_expression':
-			return F.buildParenthesizedLvalueExpression(
-				children[0] as Parameters<typeof F.buildParenthesizedLvalueExpression>[0]
-			);
+			return (coerceToParenthesizedLvalueExpression as (child: unknown) => unknown)(children[0]);
 		case 'anonymous_object_creation_expression':
-			return F.buildAnonymousObjectCreationExpression(
-				children[0] as Parameters<typeof F.buildAnonymousObjectCreationExpression>[0]
-			);
+			return (coerceToAnonymousObjectCreationExpression as (child: unknown) => unknown)(children[0]);
 		case 'implicit_stackalloc_expression':
-			return F.buildImplicitStackallocExpression(
-				children[0] as Parameters<typeof F.buildImplicitStackallocExpression>[0]
-			);
+			return (coerceToImplicitStackallocExpression as (child: unknown) => unknown)(children[0]);
 		case 'collection_expression':
-			return F.buildCollectionExpression(children[0] as Parameters<typeof F.buildCollectionExpression>[0]);
+			return (coerceToCollectionExpression as (child: unknown) => unknown)(children[0]);
 		case 'collection_element':
-			return F.buildCollectionElement(children[0] as Parameters<typeof F.buildCollectionElement>[0]);
+			return (coerceToCollectionElement as (child: unknown) => unknown)(children[0]);
 		case 'expression_element':
-			return F.buildExpressionElement(children[0] as Parameters<typeof F.buildExpressionElement>[0]);
+			return (coerceToExpressionElement as (child: unknown) => unknown)(children[0]);
 		case 'spread_element':
-			return F.buildSpreadElement(children[0] as Parameters<typeof F.buildSpreadElement>[0]);
+			return (coerceToSpreadElement as (child: unknown) => unknown)(children[0]);
 		case 'initializer_expression':
-			return F.buildInitializerExpression(children[0] as Parameters<typeof F.buildInitializerExpression>[0]);
+			return (coerceToInitializerExpression as (child: unknown) => unknown)(children[0]);
 		case 'default_expression':
-			return F.buildDefaultExpression(children[0] as Parameters<typeof F.buildDefaultExpression>[0]);
+			return (coerceToDefaultExpression as (child: unknown) => unknown)(children[0]);
 		case 'sizeof_expression':
-			return F.buildSizeofExpression(children[0] as Parameters<typeof F.buildSizeofExpression>[0]);
+			return (coerceToSizeofExpression as (child: unknown) => unknown)(children[0]);
 		case 'typeof_expression':
-			return F.buildTypeofExpression(children[0] as Parameters<typeof F.buildTypeofExpression>[0]);
+			return (coerceToTypeofExpression as (child: unknown) => unknown)(children[0]);
 		case 'makeref_expression':
-			return F.buildMakerefExpression(children[0] as Parameters<typeof F.buildMakerefExpression>[0]);
+			return (coerceToMakerefExpression as (child: unknown) => unknown)(children[0]);
 		case 'ref_expression':
-			return F.buildRefExpression(children[0] as Parameters<typeof F.buildRefExpression>[0]);
+			return (coerceToRefExpression as (child: unknown) => unknown)(children[0]);
 		case 'reftype_expression':
-			return F.buildReftypeExpression(children[0] as Parameters<typeof F.buildReftypeExpression>[0]);
+			return (coerceToReftypeExpression as (child: unknown) => unknown)(children[0]);
 		case 'tuple_expression':
 			return (coerceToTupleExpression as (...args: readonly unknown[]) => unknown)(...items);
 		case 'character_literal':
-			return F.buildCharacterLiteral(children[0] as Parameters<typeof F.buildCharacterLiteral>[0]);
+			return (coerceToCharacterLiteral as (child: unknown) => unknown)(children[0]);
 		case 'preproc_else':
 			return (coerceToPreprocElse as (...args: readonly unknown[]) => unknown)(...items);
 		case 'preproc_else_in_top_level':
 			return (coerceToPreprocElseInTopLevel as (...args: readonly unknown[]) => unknown)(...items);
 		case 'preproc_else_in_expression':
-			return F.buildPreprocElseInExpression(children[0] as Parameters<typeof F.buildPreprocElseInExpression>[0]);
+			return (coerceToPreprocElseInExpression as (child: unknown) => unknown)(children[0]);
 		case 'preproc_else_in_enum_member_declaration':
-			return F.buildPreprocElseInEnumMemberDeclaration(
-				children[0] as Parameters<typeof F.buildPreprocElseInEnumMemberDeclaration>[0]
-			);
+			return (coerceToPreprocElseInEnumMemberDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'preproc_else_in_attribute_list':
-			return F.buildPreprocElseInAttributeList(children[0] as Parameters<typeof F.buildPreprocElseInAttributeList>[0]);
+			return (coerceToPreprocElseInAttributeList as (child: unknown) => unknown)(children[0]);
 		case 'preproc_parenthesized_expression':
-			return F.buildPreprocParenthesizedExpression(
-				children[0] as Parameters<typeof F.buildPreprocParenthesizedExpression>[0]
-			);
+			return (coerceToPreprocParenthesizedExpression as (child: unknown) => unknown)(children[0]);
 		case 'unary_expression':
-			return F.buildUnaryExpression(children[0] as Parameters<typeof F.buildUnaryExpression>[0]);
+			return (coerceToUnaryExpression as (child: unknown) => unknown)(children[0]);
 		case 'attributes':
 			return (coerceToAttributes as (...args: readonly unknown[]) => unknown)(...items);
 		case 'enum_member_declaration_list_elements':
@@ -1672,21 +2338,17 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'calling_convention_arm':
 			return (coerceToCallingConventionArm as (...args: readonly unknown[]) => unknown)(...items);
 		case 'slice_pattern':
-			return F.buildSlicePattern(children[0] as Parameters<typeof F.buildSlicePattern>[0]);
+			return (coerceToSlicePattern as (child: unknown) => unknown)(children[0]);
 		case 'type_parameter_constraint_default':
-			return F.buildTypeParameterConstraintDefault(
-				children[0] as Parameters<typeof F.buildTypeParameterConstraintDefault>[0]
-			);
+			return (coerceToTypeParameterConstraintDefault as (child: unknown) => unknown)(children[0]);
 		case 'declaration_list_body_with_body':
-			return F.buildDeclarationListBodyWithBody(
-				children[0] as Parameters<typeof F.buildDeclarationListBodyWithBody>[0]
-			);
+			return (coerceToDeclarationListBodyWithBody as (child: unknown) => unknown)(children[0]);
 		case 'type_argument_list_bound':
 			return (coerceToTypeArgumentListBound as (...args: readonly unknown[]) => unknown)(...items);
 		case 'record_base_names':
 			return (coerceToRecordBaseNames as (...args: readonly unknown[]) => unknown)(...items);
 		case 'element_binding_expression':
-			return F.buildElementBindingExpression(children[0] as Parameters<typeof F.buildElementBindingExpression>[0]);
+			return (coerceToElementBindingExpression as (child: unknown) => unknown)(children[0]);
 		default:
 			return undefined;
 	}
@@ -1706,15 +2368,15 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean,
+	emptyIsAbsent?: boolean,
 	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
-	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
+	if (emptyIsAbsent === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
-		if (kn !== kind && kind in _wrapKindIds)
+		if (kn !== kind && (kind in _wrapKindIds || _takesBare(kind, kn)))
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
 	if (isNodeValue(v)) {
@@ -1723,13 +2385,20 @@ function _resolveOneBranch<T>(
 			if (altKinds !== undefined && altKinds.some((k) => k === v.$type)) return v as Admit<T>;
 			return _wrapWithChildren(kind, [v]) as Admit<T>;
 		}
+		if (
+			wrapId === undefined &&
+			_buildsFrom(kind) &&
+			_takesBare(kind, KIND_NAMES.get(v.$type)) &&
+			altKinds?.some((k) => k === v.$type) !== true
+		)
+			return _resolveByName(kind, v, options) as Admit<T>;
 		return v as Admit<T>;
 	}
 	if (Array.isArray(v) && kind in _wrapKindIds) {
 		return _wrapArray(kind, v) as Admit<T>;
 	}
-	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _isFromKind(kind)) {
-		return _resolveByKind(kind, v, options) as Admit<T>;
+	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _buildsFrom(kind)) {
+		return _resolveByName(kind, v, options) as Admit<T>;
 	}
 	if (typeof v === 'object' && !Array.isArray(v)) {
 		const tagged = _splitTag(v);
@@ -3565,7 +4234,7 @@ export function resolveGlobalStatement_statement(
 	value: T.GlobalStatement.LooseConfig['statement']
 ): Admit<T.GlobalStatement['_statement']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3, 'expression_statement')),
 		[]
 	);
 }
@@ -3588,7 +4257,8 @@ export function coerceToGlobalStatement(input: T.GlobalStatement.Loose): ReturnT
 					_resolveOne<T.Statement>(
 						configFieldOr(input, 'statement', () => input, TSKindId.GlobalStatement),
 						_K2,
-						_K3
+						_K3,
+						'expression_statement'
 					)
 			),
 			[]
@@ -3715,7 +4385,7 @@ export function resolveAttribute_name(value: T.Attribute.LooseConfig['name']): A
 export function resolveAttribute_attributeArgumentList(
 	value: T.Attribute.LooseConfig['attributeArgumentList']
 ): Admit<T.Attribute['_attribute_argument_list']> {
-	return _resolveOneBranch<T.AttributeArgumentList>(value, 'attribute_argument_list', undefined, true);
+	return _resolveOneBranch<T.AttributeArgumentList>(value, 'attribute_argument_list');
 }
 
 export function coerceToAttribute<const I extends T.Attribute.Loose>(
@@ -5663,7 +6333,7 @@ export function resolveEventDeclaration_name(
 export function resolveEventDeclaration_accessors(
 	value: T.EventDeclaration.LooseConfig['accessors']
 ): Admit<T.EventDeclaration['_accessors']> {
-	return _resolveOneBranch<T.AccessorList>(value, 'accessor_list', undefined, true);
+	return _resolveOneBranch<T.AccessorList>(value, 'accessor_list');
 }
 
 export function coerceToEventDeclaration<const I extends T.EventDeclaration.Loose>(
@@ -6013,7 +6683,7 @@ export function resolveIndexerDeclaration_parameters(
 export function resolveIndexerDeclaration_accessors(
 	value: T.IndexerDeclaration.LooseConfig['accessors']
 ): Admit<T.IndexerDeclaration['_accessors']> {
-	return _resolveOneBranch<T.AccessorList>(value, 'accessor_list', undefined, true);
+	return _resolveOneBranch<T.AccessorList>(value, 'accessor_list');
 }
 
 export function resolveIndexerDeclaration_value(
@@ -6493,7 +7163,7 @@ export function coerceToBlock(...input: T.Block.LooseArgs): ReturnType<typeof F.
 	const _elems = restItems(input);
 	return F.buildBlock(
 		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.Statement>(_v, _K2, _K3)),
+			_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.Statement>(_v, _K2, _K3, 'expression_statement')),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildBlock>)
 	);
@@ -7770,7 +8440,7 @@ export function coerceToContinueStatement(_input?: T.ContinueStatement.Loose): t
 
 export function resolveDoStatement_body(value: T.DoStatement.LooseConfig['body']): Admit<T.DoStatement['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3, 'expression_statement')),
 		[]
 	);
 }
@@ -7859,7 +8529,7 @@ export function resolveFixedStatement_statement(
 	value: T.FixedStatement.LooseConfig['statement']
 ): Admit<T.FixedStatement['_statement']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3, 'expression_statement')),
 		[]
 	);
 }
@@ -7917,7 +8587,7 @@ export function resolveForStatement_updates(
 
 export function resolveForStatement_body(value: T.ForStatement.LooseConfig['body']): Admit<T.ForStatement['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3, 'expression_statement')),
 		[]
 	);
 }
@@ -8003,7 +8673,7 @@ export function resolveLockStatement_statement(
 	value: T.LockStatement.LooseConfig['statement']
 ): Admit<T.LockStatement['_statement']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3, 'expression_statement')),
 		[]
 	);
 }
@@ -8075,7 +8745,7 @@ export function coerceToYieldStatement(input?: T.YieldStatement.Loose): ReturnTy
 export function coerceToSwitchBody(): T.EmptySwitchBody;
 
 export function coerceToSwitchBody<const A extends T.SwitchBody.LooseArgs>(
-	...args: RefusingInput<A, T.SwitchBody.LooseArgs>
+	...args: RefusingInput<A, T.SwitchBody.LooseArgs | ShadowedTextsAt<T.SwitchBody, 'switchSections'>>
 ): ReturnType<typeof F.buildSwitchBody>;
 
 export function coerceToSwitchBody(...input: T.SwitchBody.LooseArgs): ReturnType<typeof F.buildSwitchBody> {
@@ -8113,7 +8783,7 @@ export function resolveSwitchSection_statements(
 	value: T.SwitchSection.LooseConfig['statements']
 ): Admit<T.SwitchSection['_statements']> {
 	return listStorage(
-		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.Statement>(_v, _K2, _K3)),
+		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.Statement>(_v, _K2, _K3, 'expression_statement')),
 		(item) => coerceMixedEnumStorage(item, [])
 	);
 }
@@ -8199,7 +8869,7 @@ export function resolveTryStatement_catchClauses(
 export function resolveTryStatement_finallyClause(
 	value: T.TryStatement.LooseConfig['finallyClause']
 ): Admit<T.TryStatement['_finally_clause']> {
-	return _resolveOneBranch<T.FinallyClause>(value, 'finally_clause', undefined, true);
+	return _resolveOneBranch<T.FinallyClause>(value, 'finally_clause');
 }
 
 export function coerceToTryStatement<const I extends T.TryStatement.Loose | undefined>(
@@ -8423,7 +9093,7 @@ export function resolveUsingStatement_body(
 	value: T.UsingStatement.LooseConfig['body']
 ): Admit<T.UsingStatement['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3, 'expression_statement')),
 		[]
 	);
 }
@@ -8483,7 +9153,7 @@ export function resolveForeachStatement_body(
 	value: T.ForeachStatement.LooseConfig['body']
 ): Admit<T.ForeachStatement['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3, 'expression_statement')),
 		[]
 	);
 }
@@ -8552,7 +9222,7 @@ export function resolveLabeledStatement_statement(
 	value: T.LabeledStatement.LooseConfig['statement']
 ): Admit<T.LabeledStatement['_statement']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3, 'expression_statement')),
 		[]
 	);
 }
@@ -8586,7 +9256,7 @@ export function resolveIfStatement_consequence(
 	value: T.IfStatement.LooseConfig['consequence']
 ): Admit<T.IfStatement['_consequence']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3, 'expression_statement')),
 		[]
 	);
 }
@@ -8595,7 +9265,7 @@ export function resolveIfStatement_alternative(
 	value: T.IfStatement.LooseConfig['alternative']
 ): Admit<T.IfStatement['_alternative']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3, 'expression_statement')),
 		[]
 	);
 }
@@ -8630,7 +9300,7 @@ export function resolveWhileStatement_body(
 	value: T.WhileStatement.LooseConfig['body']
 ): Admit<T.WhileStatement['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K2, _K3, 'expression_statement')),
 		[]
 	);
 }
@@ -8884,7 +9554,7 @@ export function resolveParenthesizedPatternWithDesignation_pattern(
 	value: T.ParenthesizedPatternWithDesignation.LooseConfig['pattern']
 ): Admit<T.ParenthesizedPatternWithDesignation['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }
@@ -8981,13 +9651,18 @@ export function resolveParenthesizedPattern_pattern(
 	value: T.ParenthesizedPattern.LooseConfig['pattern']
 ): Admit<T.ParenthesizedPattern['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }
 
 export function coerceToParenthesizedPattern<const I extends T.ParenthesizedPattern.Loose>(
-	input: RefusingInput<I, T.ParenthesizedPattern.Loose>
+	input: RefusingInput<
+		I,
+		| T.ParenthesizedPattern.Loose
+		| RefusedWordsAt<T.ParenthesizedPattern, 'pattern'>
+		| ShadowedTextsAt<T.ParenthesizedPattern, 'pattern'>
+	>
 ): ReturnType<typeof F.buildParenthesizedPattern>;
 
 export function coerceToParenthesizedPattern(
@@ -9004,7 +9679,8 @@ export function coerceToParenthesizedPattern(
 					_resolveOne<T.Pattern>(
 						configFieldOr(input, 'pattern', () => input, TSKindId.ParenthesizedPattern),
 						_K36,
-						_K37
+						_K37,
+						'constant_pattern'
 					)
 			),
 			[]
@@ -9256,13 +9932,13 @@ export function resolveRecursivePattern_type(
 export function resolveRecursivePattern_positionalPatternClause(
 	value: T.RecursivePattern.LooseConfig['positionalPatternClause']
 ): Admit<T.RecursivePattern['_positional_pattern_clause']> {
-	return _resolveOneBranch<T.PositionalPatternClause>(value, 'positional_pattern_clause', undefined, true);
+	return _resolveOneBranch<T.PositionalPatternClause>(value, 'positional_pattern_clause');
 }
 
 export function resolveRecursivePattern_propertyPatternClause(
 	value: T.RecursivePattern.LooseConfig['propertyPatternClause']
 ): Admit<T.RecursivePattern['_property_pattern_clause']> {
-	return _resolveOneBranch<T.PropertyPatternClause>(value, 'property_pattern_clause', undefined, true);
+	return _resolveOneBranch<T.PropertyPatternClause>(value, 'property_pattern_clause');
 }
 
 export function resolveRecursivePattern_variableDesignation(
@@ -9306,7 +9982,10 @@ export function coerceToRecursivePattern(input?: T.RecursivePattern.Loose): Retu
 export function coerceToPositionalPatternClause(): T.EmptyPositionalPatternClause;
 
 export function coerceToPositionalPatternClause<const A extends T.PositionalPatternClause.LooseArgs>(
-	...args: RefusingInput<A, T.PositionalPatternClause.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.PositionalPatternClause.LooseArgs | ShadowedTextsAt<T.PositionalPatternClause, 'subpatterns'>
+	>
 ): ReturnType<typeof F.buildPositionalPatternClause>;
 
 export function coerceToPositionalPatternClause(
@@ -9345,11 +10024,16 @@ export function resolvePropertyPatternClause_subpatterns(
 export function coerceToPropertyPatternClause(): T.EmptyPropertyPatternClause;
 
 export function coerceToPropertyPatternClause<const A extends T.Subpatterns.LooseArgs>(
-	...args: RefusingInput<A, T.Subpatterns.LooseArgs>
+	...args: RefusingInput<A, T.Subpatterns.LooseArgs | ShadowedTextsAt<T.Subpatterns, 'items'>>
 ): ReturnType<typeof F.buildPropertyPatternClause>;
 
 export function coerceToPropertyPatternClause<const I extends T.PropertyPatternClause.Loose | undefined>(
-	input: RefusingInput<I, T.PropertyPatternClause.Loose>
+	input: RefusingInput<
+		I,
+		| T.PropertyPatternClause.Loose
+		| RefusedWordsAt<T.PropertyPatternClause, 'subpatterns'>
+		| ShadowedTextsAt<T.PropertyPatternClause, 'subpatterns'>
+	>
 ): ReturnType<typeof F.buildPropertyPatternClause>;
 
 export function coerceToPropertyPatternClause(input?: undefined): ReturnType<typeof F.buildPropertyPatternClause>;
@@ -9380,7 +10064,7 @@ export function resolveSubpattern_subpatternArm(
 
 export function resolveSubpattern_pattern(value: T.Subpattern.LooseConfig['pattern']): Admit<T.Subpattern['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }
@@ -9443,13 +10127,16 @@ export function resolveNegatedPattern_pattern(
 	value: T.NegatedPattern.LooseConfig['pattern']
 ): Admit<T.NegatedPattern['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }
 
 export function coerceToNegatedPattern<const I extends T.NegatedPattern.Loose>(
-	input: RefusingInput<I, T.NegatedPattern.Loose>
+	input: RefusingInput<
+		I,
+		T.NegatedPattern.Loose | RefusedWordsAt<T.NegatedPattern, 'pattern'> | ShadowedTextsAt<T.NegatedPattern, 'pattern'>
+	>
 ): ReturnType<typeof F.buildNegatedPattern>;
 
 export function coerceToNegatedPattern(input: T.NegatedPattern.Loose): ReturnType<typeof F.buildNegatedPattern> {
@@ -9464,7 +10151,8 @@ export function coerceToNegatedPattern(input: T.NegatedPattern.Loose): ReturnTyp
 					_resolveOne<T.Pattern>(
 						configFieldOr(input, 'pattern', () => input, TSKindId.NegatedPattern),
 						_K36,
-						_K37
+						_K37,
+						'constant_pattern'
 					)
 			),
 			[]
@@ -9474,14 +10162,14 @@ export function coerceToNegatedPattern(input: T.NegatedPattern.Loose): ReturnTyp
 
 export function resolveAndPattern_left(value: T.AndPattern.LooseConfig['left']): Admit<T.AndPattern['_left']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }
 
 export function resolveAndPattern_right(value: T.AndPattern.LooseConfig['right']): Admit<T.AndPattern['_right']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }
@@ -9501,14 +10189,14 @@ export function coerceToAndPattern(input: T.AndPattern.Loose): ReturnType<typeof
 
 export function resolveOrPattern_left(value: T.OrPattern.LooseConfig['left']): Admit<T.OrPattern['_left']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }
 
 export function resolveOrPattern_right(value: T.OrPattern.LooseConfig['right']): Admit<T.OrPattern['_right']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }
@@ -10750,7 +11438,7 @@ export function resolveIsPatternExpression_pattern(
 	value: T.IsPatternExpression.LooseConfig['pattern']
 ): Admit<T.IsPatternExpression['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }
@@ -10964,7 +11652,7 @@ export function resolveSwitchExpressionArm_pattern(
 	value: T.SwitchExpressionArm.LooseConfig['pattern']
 ): Admit<T.SwitchExpressionArm['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }
@@ -11622,13 +12310,13 @@ export function resolveObjectCreationExpression_type(
 export function resolveObjectCreationExpression_arguments(
 	value: T.ObjectCreationExpression.LooseConfig['arguments']
 ): Admit<T.ObjectCreationExpression['_arguments']> {
-	return _resolveOneBranch<T.ArgumentList>(value, 'argument_list', undefined, true);
+	return _resolveOneBranch<T.ArgumentList>(value, 'argument_list');
 }
 
 export function resolveObjectCreationExpression_initializer(
 	value: T.ObjectCreationExpression.LooseConfig['initializer']
 ): Admit<T.ObjectCreationExpression['_initializer']> {
-	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression', undefined, true);
+	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression');
 }
 
 export function coerceToObjectCreationExpression<const I extends T.ObjectCreationExpression.Loose>(
@@ -11828,7 +12516,7 @@ export function resolveArrayCreationExpression_type(
 export function resolveArrayCreationExpression_initializerExpression(
 	value: T.ArrayCreationExpression.LooseConfig['initializerExpression']
 ): Admit<T.ArrayCreationExpression['_initializer_expression']> {
-	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression', undefined, true);
+	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression');
 }
 
 export function coerceToArrayCreationExpression<const I extends T.ArrayCreationExpression.Loose>(
@@ -11862,7 +12550,7 @@ export function resolveAnonymousMethodExpression_async(
 export function resolveAnonymousMethodExpression_parameters(
 	value: T.AnonymousMethodExpression.LooseConfig['parameters']
 ): Admit<T.AnonymousMethodExpression['_parameters']> {
-	return _resolveOneBranch<T.ParameterList>(value, 'parameter_list', undefined, true);
+	return _resolveOneBranch<T.ParameterList>(value, 'parameter_list');
 }
 
 export function resolveAnonymousMethodExpression_block(
@@ -12010,7 +12698,7 @@ export function resolveImplicitObjectCreationExpression_argumentList(
 export function resolveImplicitObjectCreationExpression_initializerExpression(
 	value: T.ImplicitObjectCreationExpression.LooseConfig['initializerExpression']
 ): Admit<T.ImplicitObjectCreationExpression['_initializer_expression']> {
-	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression', undefined, true);
+	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression');
 }
 
 export function coerceToImplicitObjectCreationExpression<
@@ -12100,11 +12788,16 @@ export function resolveCollectionExpression_collectionElements(
 export function coerceToCollectionExpression(): T.EmptyCollectionExpression;
 
 export function coerceToCollectionExpression<const A extends T.CollectionElements.LooseArgs>(
-	...args: RefusingInput<A, T.CollectionElements.LooseArgs>
+	...args: RefusingInput<A, T.CollectionElements.LooseArgs | ShadowedTextsAt<T.CollectionElements, 'items'>>
 ): ReturnType<typeof F.buildCollectionExpression>;
 
 export function coerceToCollectionExpression<const I extends T.CollectionExpression.Loose | undefined>(
-	input: RefusingInput<I, T.CollectionExpression.Loose>
+	input: RefusingInput<
+		I,
+		| T.CollectionExpression.Loose
+		| RefusedWordsAt<T.CollectionExpression, 'collectionElements'>
+		| ShadowedTextsAt<T.CollectionExpression, 'collectionElements'>
+	>
 ): ReturnType<typeof F.buildCollectionExpression>;
 
 export function coerceToCollectionExpression(input?: undefined): ReturnType<typeof F.buildCollectionExpression>;
@@ -12139,7 +12832,12 @@ export function resolveCollectionElement_content(
 }
 
 export function coerceToCollectionElement<const I extends T.CollectionElement.Loose>(
-	input: RefusingInput<I, T.CollectionElement.Loose>
+	input: RefusingInput<
+		I,
+		| T.CollectionElement.Loose
+		| RefusedWordsAt<T.CollectionElement, 'content'>
+		| ShadowedTextsAt<T.CollectionElement, 'content'>
+	>
 ): ReturnType<typeof F.buildCollectionElement>;
 
 export function coerceToCollectionElement(
@@ -12720,7 +13418,7 @@ export function resolveStackallocExpression_type(
 export function resolveStackallocExpression_initializerExpression(
 	value: T.StackallocExpression.LooseConfig['initializerExpression']
 ): Admit<T.StackallocExpression['_initializer_expression']> {
-	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression', undefined, true);
+	return _resolveOneBranch<T.InitializerExpression>(value, 'initializer_expression');
 }
 
 export function coerceToStackallocExpression<const I extends T.StackallocExpression.Loose>(
@@ -13197,7 +13895,7 @@ export function resolvePreprocIfInTopLevel_elements(
 				| T.TypeDeclaration
 				| T.FileScopedNamespaceDeclaration
 				| T.Statement
-			>(_v, _K2, _K64)
+			>(_v, _K2, _K64, 'expression_statement')
 		),
 		(item) => coerceMixedEnumStorage(item, [])
 	);
@@ -13254,7 +13952,7 @@ export function coerceToPreprocElseInTopLevel(
 					| T.TypeDeclaration
 					| T.FileScopedNamespaceDeclaration
 					| T.Statement
-				>(_v, _K2, _K64)
+				>(_v, _K2, _K64, 'expression_statement')
 			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildPreprocElseInTopLevel>)
@@ -13303,7 +14001,7 @@ export function resolvePreprocElifInTopLevel_elements(
 				| T.TypeDeclaration
 				| T.FileScopedNamespaceDeclaration
 				| T.Statement
-			>(_v, _K2, _K64)
+			>(_v, _K2, _K64, 'expression_statement')
 		),
 		(item) => coerceMixedEnumStorage(item, [])
 	);
@@ -15008,7 +15706,7 @@ export function coerceToForStatementConditionsInitializer(
 }
 
 export function coerceToListPatternElements<const A extends T.ListPatternElements.LooseArgs>(
-	...args: RefusingInput<A, T.ListPatternElements.LooseArgs>
+	...args: RefusingInput<A, T.ListPatternElements.LooseArgs | ShadowedTextsAt<T.ListPatternElements, 'items'>>
 ): ReturnType<typeof F.buildListPatternElements>;
 
 export function coerceToListPatternElements(
@@ -15040,7 +15738,7 @@ export function coerceToListPatternElements(
 			(els) =>
 				listStorage(
 					_resolveKindEnumItems(els, [TSKindId.DotDot], (_v) =>
-						_resolveMany<T.Pattern | T.SlicePattern | TSKindId.DotDot>(_v, _K36, _K73)
+						_resolveMany<T.Pattern | T.SlicePattern | TSKindId.DotDot>(_v, _K36, _K73, 'constant_pattern')
 					),
 					(item) => coerceMixedEnumStorage(item, [['..', TSKindId.DotDot] as const])
 				),
@@ -15065,7 +15763,7 @@ export function coerceToListPatternElements(
 }
 
 export function coerceToSubpatterns<const A extends T.Subpatterns.LooseArgs>(
-	...args: RefusingInput<A, T.Subpatterns.LooseArgs>
+	...args: RefusingInput<A, T.Subpatterns.LooseArgs | ShadowedTextsAt<T.Subpatterns, 'items'>>
 ): ReturnType<typeof F.buildSubpatterns>;
 
 export function coerceToSubpatterns(...input: T.Subpatterns.LooseArgs): ReturnType<typeof F.buildSubpatterns> {
@@ -15094,7 +15792,9 @@ export function coerceToSubpatterns(...input: T.Subpatterns.LooseArgs): ReturnTy
 			'subpattern',
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Subpattern | T.Pattern>(_v, _K36, _K37)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Subpattern | T.Pattern>(_v, _K36, _K37, 'constant_pattern')
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -15295,7 +15995,7 @@ export function coerceToAnonymousObjectMemberDeclarators(
 }
 
 export function coerceToCollectionElements<const A extends T.CollectionElements.LooseArgs>(
-	...args: RefusingInput<A, T.CollectionElements.LooseArgs>
+	...args: RefusingInput<A, T.CollectionElements.LooseArgs | ShadowedTextsAt<T.CollectionElements, 'items'>>
 ): ReturnType<typeof F.buildCollectionElements>;
 
 export function coerceToCollectionElements(
@@ -15884,13 +16584,16 @@ export function resolveSlicePattern_pattern(
 	value: T.SlicePattern.LooseConfig['pattern']
 ): Admit<T.SlicePattern['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }
 
 export function coerceToSlicePattern<const I extends T.SlicePattern.Loose>(
-	input: RefusingInput<I, T.SlicePattern.Loose>
+	input: RefusingInput<
+		I,
+		T.SlicePattern.Loose | RefusedWordsAt<T.SlicePattern, 'pattern'> | ShadowedTextsAt<T.SlicePattern, 'pattern'>
+	>
 ): ReturnType<typeof F.buildSlicePattern>;
 
 export function coerceToSlicePattern(input: T.SlicePattern.Loose): ReturnType<typeof F.buildSlicePattern> {
@@ -15906,7 +16609,8 @@ export function coerceToSlicePattern(input: T.SlicePattern.Loose): ReturnType<ty
 					_resolveOne<T.Pattern>(
 						configFieldOr(input, 'pattern', () => input, TSKindId.SlicePattern),
 						_K36,
-						_K37
+						_K37,
+						'constant_pattern'
 					)
 			),
 			[]
@@ -16545,7 +17249,7 @@ export function resolveSwitchSectionCase_pattern(
 	value: T.SwitchSectionCase.LooseConfig['pattern']
 ): Admit<T.SwitchSectionCase['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37, 'constant_pattern')),
 		[]
 	);
 }

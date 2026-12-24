@@ -1400,28 +1400,30 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		importAlias: importAlias,
 		ambient: ambientDeclaration
 	} as const);
-	const statement: Overlay.Routes<Builders>['statement'] = Object.freeze({
-		export: exportStatement,
-		import: importStatement,
-		debugger: $at('buildDebuggerStatement'),
-		expression: $at('buildExpressionStatement'),
-		declaration: declaration,
-		block: $at('buildStatementBlock'),
-		if: $at('buildIfStatement'),
-		switch: $at('buildSwitchStatement'),
-		for: $at('buildForStatement'),
-		forIn: $at('buildForInStatement'),
-		while: $at('buildWhileStatement'),
-		do: $at('buildDoStatement'),
-		try: $at('buildTryStatement'),
-		with: $at('buildWithStatement'),
-		break: $at('buildBreakStatement'),
-		continue: $at('buildContinueStatement'),
-		return: $at('buildReturnStatement'),
-		throw: $at('buildThrowStatement'),
-		empty: F.buildEmptyStatement,
-		labeled: $at('buildLabeledStatement')
-	} as const);
+	const statement: Overlay.Routes<Builders>['statement'] = Object.freeze(
+		Object.assign(delegate($at('buildExpressionStatement')), {
+			export: exportStatement,
+			import: importStatement,
+			debugger: $at('buildDebuggerStatement'),
+			expression: $at('buildExpressionStatement'),
+			declaration: declaration,
+			block: $at('buildStatementBlock'),
+			if: $at('buildIfStatement'),
+			switch: $at('buildSwitchStatement'),
+			for: $at('buildForStatement'),
+			forIn: $at('buildForInStatement'),
+			while: $at('buildWhileStatement'),
+			do: $at('buildDoStatement'),
+			try: $at('buildTryStatement'),
+			with: $at('buildWithStatement'),
+			break: $at('buildBreakStatement'),
+			continue: $at('buildContinueStatement'),
+			return: $at('buildReturnStatement'),
+			throw: $at('buildThrowStatement'),
+			empty: F.buildEmptyStatement,
+			labeled: $at('buildLabeledStatement')
+		} as const)
+	);
 	const number: Overlay.Routes<Builders>['number'] = Object.freeze(
 		Object.assign(delegate(F.buildNumberDecimal), {
 			hex: $at('buildNumberHex'),

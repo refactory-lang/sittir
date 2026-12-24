@@ -51,13 +51,8 @@ export type SameArguments<A, B> = HasAny<A> extends true
 
 export type Expect<Holds extends true> = Holds;
 
-/**
- * Whether a form's row is the argument list of its call. A form takes its kind's options after its own argument, and
- * on a kind with none that argument admits `undefined` alone: it says nothing, so the row leaves it out.
- */
-export type FormTakesRow<Form extends Call, Args> = SameArguments<HasAny<ArgsOf<Form>> extends true ? ArgsOf<Form> : WithoutAbsent<Unfolded<ArgsOf<Form>>>, Args>;
-
-type WithoutAbsent<Lists> = Lists extends readonly [...unknown[], infer Last] ? ([Last] extends [undefined] ? never : Lists) : Lists;
+/** Whether the node a form's builder returns reads `Read` at `Slot`, no more and no less. */
+export type FormReads<Form extends Call, Slot extends PropertyKey, Read> = ReturnType<Form> extends { readonly [Key in Slot]: () => infer Given } ? ([Given, Read] extends [Read, Given] ? true : false) : false;
 
 export type IsNever<A> = [A] extends [never] ? true : false;
 

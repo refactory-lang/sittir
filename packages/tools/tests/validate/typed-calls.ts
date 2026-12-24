@@ -17,6 +17,17 @@ export const slotsOf = (node: Node): readonly (readonly [key: string, value: unk
 		return value === undefined ? [] : [[key, value] as const];
 	});
 
+/** What `print` writes, without its spacing, or the error it throws. */
+export function outcomeOf(print: () => unknown): string {
+	try {
+		return written(String(print()));
+	} catch (error) {
+		return `throws: ${(error as Error).message.slice(0, 120)}`;
+	}
+}
+
+export const written = (text: string): string => text.replace(/\s+/g, '');
+
 export interface Call {
 	readonly what: string;
 	readonly text: string;
@@ -62,4 +73,5 @@ export function refusals(grammar: string, calls: readonly Call[]): ReadonlySet<C
 
 export const calleeOf = (kind: string): string => kind[0]!.toLowerCase() + kind.slice(1);
 export const slotType = (kind: string, key: string): string => `null as never as Slot<T.${kind}.Bound, '${key}'>`;
+export const itemType = (kind: string, key: string, item: string): string => `null as never as Extract<Slot<T.${kind}.Bound, '${key}'>[number], { readonly $type: typeof kinds.${item} }>`;
 export const typedSlot = (kind: string, key: string): string => `${key}: ${slotType(kind, key)}`;

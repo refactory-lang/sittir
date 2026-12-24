@@ -4432,6 +4432,7 @@ function withFunctionItem(node: object, setter: string, args: readonly unknown[]
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -4965,6 +4966,7 @@ function withFunctionSignatureItem(node: object, setter: string, args: readonly 
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -12684,7 +12686,13 @@ function withMatchExpression(node: object, setter: string, args: readonly unknow
 				'_body',
 				'matchBlockArms',
 				false,
-				{ kind: TSKindId.MatchBlockArms as const, items: 'arms', optional: false, make: buildMatchBlockArms },
+				{
+					kind: TSKindId.MatchBlockArms as const,
+					items: 'arms',
+					optional: false,
+					empty: () => buildMatchBlock(),
+					make: buildMatchBlockArms
+				},
 				handle,
 				restItems(args),
 				(args) =>
@@ -22544,6 +22552,7 @@ function withFunctionTypeTraitForm(node: object, setter: string, args: readonly 
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -22861,6 +22870,7 @@ function withFunctionTypeFnForm(node: object, setter: string, args: readonly unk
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -31337,6 +31347,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -31872,6 +31883,7 @@ function withSignatureMethodDeclaration(node: object, setter: string, args: read
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],

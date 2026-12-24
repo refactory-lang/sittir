@@ -311,19 +311,19 @@ export interface FoldFacts {
 		readonly [TSKindId.ParenTokenTreeMacro]: {
 			readonly tokens: {
 				readonly texts: {};
-				readonly leaf: never;
+				readonly leaf: NonSpecialToken;
 			};
 		};
 		readonly [TSKindId.BracketTokenTreeMacro]: {
 			readonly tokens: {
 				readonly texts: {};
-				readonly leaf: never;
+				readonly leaf: NonSpecialToken;
 			};
 		};
 		readonly [TSKindId.BraceTokenTreeMacro]: {
 			readonly tokens: {
 				readonly texts: {};
-				readonly leaf: never;
+				readonly leaf: NonSpecialToken;
 			};
 		};
 		readonly [TSKindId.QualifiedIdentifier]: {
