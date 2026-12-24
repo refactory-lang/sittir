@@ -22,7 +22,7 @@ describe('the portable engine', async () => {
 	});
 
 	it('parses source into the whole file as the map types it', () => {
-		expectTypeOf(engine.parse).toEqualTypeOf<(source: string, options?: ParseOptions) => File<PythonMap>>();
+		expectTypeOf(engine.parse).toEqualTypeOf<(source: string | Uint8Array, options?: ParseOptions) => File<PythonMap>>();
 	});
 
 	it("projects a node of its language, and reports each node it keeps", () => {

@@ -321,20 +321,11 @@ export function formatIsolateGrammarSummary(
 	return output;
 }
 
-/**
- * Resolve the tsx CLI entry point path for spawning a child process.
- * Returns the tsx binary path + the cli.ts file path.
- *
- * From packages/validator/src/commands.ts:
- *   ../../..  = repo root  (validator/src/ → validator/ → packages/ → root)
- */
-export function resolveCliEntryArgs(): { tsxBin: string; cliPath: string } {
-	// tsx is in node_modules/.bin relative to the repo root.
-	// import.meta.url is the current file; ../../.. from commands.ts reaches root.
+export function resolveCliEntryArgs(): { command: string; cliPath: string } {
 	const repoRoot = fileURLToPath(new URL('../../..', import.meta.url));
 	const cliPath = `${repoRoot}/packages/cli/src/cli.ts`;
-	const tsxBin = `${repoRoot}/node_modules/.bin/tsx`;
-	return { tsxBin, cliPath };
+	const command = process.versions.bun === undefined ? `${repoRoot}/node_modules/.bin/tsx` : process.execPath;
+	return { command, cliPath };
 }
 
 /**
@@ -352,7 +343,7 @@ export async function spawnIsolatedGrammarWorker(
 	exitCode: number | null;
 	signal: NodeJS.Signals | null;
 }> {
-	const { tsxBin, cliPath } = resolveCliEntryArgs();
+	const { command, cliPath } = resolveCliEntryArgs();
 	// Build child argv: validate counts <grammar> --_isolate-worker (native-only;
 	// the `validate` CLI no longer accepts --backend).
 	const childArgs = [cliPath, 'validate', 'counts', grammar, '--_isolate-worker', '--node-storage', nodeStorage];
@@ -363,7 +354,7 @@ export async function spawnIsolatedGrammarWorker(
 			...process.env,
 			SITTIR_ISOLATE_WORKER: '1'
 		};
-		const child = spawn(tsxBin, childArgs, {
+		const child = spawn(command, childArgs, {
 			env: childEnv,
 			stdio: ['ignore', 'pipe', 'pipe']
 		});

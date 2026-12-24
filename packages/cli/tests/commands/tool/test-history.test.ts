@@ -33,7 +33,7 @@ function makeResult(overrides: { newlyFailing?: string[]; newlyFixed?: string[] 
 describe('tool test-history command', () => {
 	afterEach(() => {
 		vi.clearAllMocks();
-		process.exitCode = undefined;
+		process.exitCode = 0;
 	});
 
 	it('registers command named test-history with an [n] argument and --record option', () => {
@@ -72,9 +72,10 @@ describe('tool test-history command', () => {
 
 	it('with --record and no newly-failing files, leaves the exit code untouched', async () => {
 		vi.mocked(recordTestRun).mockResolvedValue(makeResult());
+		process.exitCode = 7;
 		const program = new Command();
 		testHistoryCmd.register(program);
 		await program.parseAsync(['test-history', '--record'], { from: 'user' });
-		expect(process.exitCode).toBeUndefined();
+		expect(process.exitCode).toBe(7);
 	});
 });

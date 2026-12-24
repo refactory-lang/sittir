@@ -2,9 +2,9 @@
 
 **Status.** The original transform decisions were approved on 2026-12-10 (see [Calls](#calls)). This revision follows the 2026-12-22 [project design](2026-12-22-project-context-design.md) and its [resolver](2026-12-10-portable-resolver-design.md). It supersedes standalone tree resolution, choosing imports while rewriting a file and the requirement to reparse unplaced symbolic constructions between passes. Exact source edits, checked output and all-or-none saving still apply. The API examples use provisional names.
 
-The [implementation plan](../plans/2026-12-22-portable-transforms.md) covers the runner, editor output and the first three codemods. See the [roadmap](../plans/2026-12-22-project-roadmap.md) for their dependencies.
+The [implementation plan](../plans/2026-12-22-portable-transforms.md) covers query-based editing, editor output and the first three codemods. See the [roadmap](../plans/2026-12-22-project-roadmap.md) for their dependencies.
 
-A transform runs in a project, including for one in-memory root. It changes logical declarations and references. Printing decides how to express them in the chosen outputs. A rename can therefore be staged before the caller chooses any output paths.
+Portable codemods run in a project, even on one in-memory root. They change logical declarations and references. Printing decides how to express them in the chosen outputs. Ordinary node operations and structural query iteration also work without a project. This amendment replaces the proposed public pass runner with node operations, query iteration and project transactions.
 
 ## Why
 
@@ -44,12 +44,12 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
   - it reads and writes slots by their portable names;
   - it builds new content as portable structures.
 
-  It runs in every language whose composition has the paths it uses, and the types refuse it where a language lacks one ([structure API](2026-09-13-bindings-and-vocabulary-design.md#8-the-structure-api)).
+  It runs in every language whose composition supplies the paths and semantic features it uses. The types refuse it where a language lacks one ([structure API](2026-09-13-bindings-and-vocabulary-design.md#8-the-structure-api)).
 - **Only what changed is written.** Preserve source bytes outside the permitted edits, including comments and spacing. An edited list has the exception described in [A transform](#a-transform).
 - **Names come from the project.** Once bound, a reference keeps its target through renames, moves and changes to scope. Rechecking a spelling can detect capture. It cannot choose a new target for that occurrence.
 - **Check every output.** Each concrete output must reparse to the intended tree and keep the intended bindings.
-- **Writes go through a transaction.** The transform returns edits. The project stages and checks the edits before saving. The caller may scope a transaction to a run, a selected input or a package, or chain several transforms in one. All affected references must be accounted for even when the caller limits the write set.
-- **Rename, inline and extract ship on the foundation** in each supported project language with the required paths.
+- **Writes go through a transaction.** A helper stages node edits. A query iteration or an explicit project transaction commits the group. A caller can limit selection to one input or a package. Check every affected reference even when the write set is restricted.
+- **Rename, inline and extract ship on the foundation** in each supported project language with the required paths and evidence.
 - **Nothing when unused.** Ordinary parse, render and query pay nothing for transforms. Each pass pays for project analysis, projecting matches and staging edits. Printing pays for placement, materialization, rendering, reparsing and checking the resulting bindings.
 
 ## Non-goals
@@ -57,7 +57,7 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
 - **Members.** Renaming a method or a field, or anything reached through a type, remains out of scope. A member access's property is never rewritten. Its object is a name like any other.
 - **Types.** No type is inferred. Extract copies the types written on the declarations it reads ([Extract](#extract)).
 - **Formatting.** Built content takes the render options' layout. A transform doesn't re-lay what it didn't change.
-- **Incremental resolution.** Between passes the project can recompute all affected facts, including links to other roots.
+- **Incremental resolution.** Between transactions the project can recompute all affected facts, including links to other roots.
 - **Edits inside a macro call's tokens.** Rust's token trees aren't parsed into names ([Rename](#rename), and call 8).
 - **Edits that span languages.**
 
@@ -86,7 +86,7 @@ fn area(w:u32, h:u32)->u32 { w*h } // area
 | the rewrite | the transform is given each match's structure and returns it with `name`, or `left`, set to `{ $path: 'identifier', $value: 'width' }`. Every other value is returned as it was given |
 | the text written back | `fn area(width:u32, h:u32)->u32 { width*h } // area`. Two identifiers change and nothing else |
 
-The runner compares each returned structure with the one it gave. For this source edit it records both identifier sites and their original spans. It applies the changes together on a private root. The native writer can copy compatible bytes from a base slice, and the project verifies the exact edit when it prints.
+The internal comparison compares each returned structure with the one it gave. For this source edit it records both identifier sites and their original spans. It applies the changes together on a private root. The native writer can copy compatible bytes from a base slice, and the project verifies the exact edit when it prints.
 
 ### B. Rebuild with `$with` up to the root (today's way)
 
@@ -119,26 +119,40 @@ C matches A on a leaf rename. It parts from A in three cases:
 
 ```mermaid
 flowchart TD
-  project["Project scopes and trees"] --> matches["Match and project occurrences"]
+  project["Original project state"] --> matches["Select occurrences"]
   project --> names["Read target addresses"]
   matches --> stage["Stage logical edits"]
   names --> stage
-  stage -->|"Next pass"| refresh["Refresh affected scopes"]
-  refresh --> matches
-  refresh --> names
-  stage -->|"Print"| place["Place declarations and spell references"]
+  stage --> refresh["Validate private candidate"]
+  refresh -->|"Success"| publish["Publish once in memory"]
+  refresh -->|"Failure"| rollback["Discard candidate"]
+  publish -->|"Separate transaction"| project
+  publish -->|"Print"| place["Place declarations and spell references"]
   place --> write["Materialize, render and reparse"]
   write --> check{"Trees, bindings and bytes agree?"}
   check -->|"Yes"| show["Preview or save together"]
-  check -->|"No"| abort["Reject the output attempt"]
+  check -->|"No"| abort["Reject output and keep staged edits"]
 ```
 
 ### A transform
 
-The runner matches portable paths and slots on project contributions. An ordinary tree supplies its projection. An unprinted construction supplies the logical paths and slots already selected by the project builders. A symbolic reference exposes its target and the role and form of its occurrence. It has no fabricated identifier, import clause or source interval. A rewrite that depends on unchosen syntax must report that dependency.
+Use [query iteration](2026-10-02-node-query-traversal-modification-api-design.md#batched-iteration) for one selection or [a project transaction](2026-12-22-project-context-design.md#edits-staged-changes-and-saving) for several. Each hit is the actual node. Its route identifies the destination even when successive hits belong to different lists.
 
-- **A transform is a path to match and a rewrite.** The rewrite receives a match's portable structure and uses the project's questions at that occurrence. Return a structure, the same one for no change, or nothing to skip it.
-- **A match retains its place for the pass.** The runner associates each projected object with the root and route of its occurrence in a temporary weak map. This adds no work to ordinary projection. For a parsed primitive, a runner lookup by holder and slot supplies its original node, including its spelling. Moving the primitive value alone can turn `0x1F` into `31`. For project constructions the runner preserves symbolic references through the rewrite. A request for an output-specific spelling has to wait for printing.
+```ts
+// Independent examples on eligible occurrences.
+debugStatements.forEach(statement => statement.$remove())
+calls.forEach(call => call.$replaceWith(rewriteCall(call)))
+returns.forEach(statement => statement.$insertBefore(buildTrace(statement)))
+setup.$insertAfter(cleanup)
+fn.$update(draft => { draft.name = 'compute' })
+```
+
+The callback's return value never requests an edit. `map` and `flatMap` still compute values. Use array operations such as `splice` only on real draft lists. No public pass descriptor, occurrence parameter, collection editor or second transformation language is needed.
+
+`rename(target, name)`, `inline(declaration)` and `extract(input, name)` are checked helpers over the same operations. Run a helper in the target's project transaction or join the enclosing one. A helper that needs to observe a previous result starts after the earlier transaction has completed. A missing language feature or insufficient evidence for safety requires refusal.
+
+- **Projection and comparison are internal.** A helper can project matched nodes, compute a replacement and compare portable structures to preserve unchanged syntax. An unprinted construction supplies its logical paths and slots. A symbolic occurrence supplies its target and role without a fabricated identifier or source interval.
+- **A match retains its place for the pass.** The helper associates each projected object with the root and route of its occurrence in a temporary weak map. This adds no work to ordinary projection. For a parsed primitive, a private lookup by holder and slot supplies its original node, including its spelling. Moving the primitive value alone can turn `0x1F` into `31`. For project constructions the helper preserves symbolic references through the rewrite. A request for an output-specific spelling has to wait for printing.
 - **The comparison is by identity, then by slot.**
   - The same object is unchanged.
   - A new object of the same `$path` is compared slot by slot, recursively. Compare current target addresses by `===` within the pass. Compare the role, form and receiver separately. The project follows earlier addresses through legal merges before comparing the current targets.
@@ -146,7 +160,7 @@ The runner matches portable paths and slots on project contributions. An ordinar
   - A changed list is edited as the draft's array on its holder. A surviving item keeps its compatible bytes and comments. A removed item takes its own comments with it. Rebuilding the list regenerates its gaps from the render options and preserves a blank line following an item. The approved list exception allows rewriting the owner's range ([Calls](#calls)).
   - A changed value kept in a node's path or its `$modifiers` (an operator, an access level, a modifier keyword) is set in place at the token that spells it. A rename sets an identifier's own text, keyed by the identifier, which has one holder. A replaced range may name a node's own token beside a slot or a side (the user, 2026-12-10: "Yes, in place").
 - **A set follows the portable slot's route.** If the route needs a container missing in the source, build it through the same seat a build uses. A Python function gaining a return type is one example.
-- **Find all matches in tree order before applying any edit.** Capture the routes while the input is live. Compose edits from the inside out. Returning an inner occurrence as given carries its staged edit, moving it moves that edit, and dropping it drops the edit. Two identical siblings have different routes. Copying one into a second place creates a distinct occurrence. Apply the [project copy rules](2026-12-22-project-context-design.md#copying-project-syntax) before checking visibility.
+- **Match in original tree order and publish only after iteration.** Capture the routes while the input is live. Compose edits from the inside out. Returning an inner occurrence as given carries its staged edit, moving it moves that edit, and dropping it drops the edit. Two identical siblings have different routes. Copying one into a second place creates a distinct occurrence. Apply the [project copy rules](2026-12-22-project-context-design.md#copying-project-syntax) before checking visibility.
 
 ### Names
 
@@ -155,19 +169,19 @@ Every selection is interpreted in a project. Admit contributions with `project.a
 | Question | Project API |
 | --- | --- |
 | Which target does this declaration or usage denote? | `node.$reference` |
-| Which declarations contribute to this symbol in the selected roles? | `project.findDeclarations(node)` |
-| Where does that name occur as a reference? | `project.findReferences(node)` |
-| Which references occur inside this subtree? | `project.findReferences(node, { in: subtree })` |
-| Which names come from outside this subtree? | `project.freeNames(subtree)` |
-| Why is the selected name unresolved? | `project.unresolved(node)` |
+| Which declarations contribute to this symbol? | `project.$query().where(p => p.isDeclarationFor(node))` |
+| Where does it occur as a reference? | `project.$query().where(p => p.isReferenceTo(node))` |
+| Which references occur inside this subtree? | Add `.where(p => p.inSubtree(subtree))` to that selection |
+| Which names come from outside this subtree? | `project.$query().where(p => p.isFreeIn(subtree))` |
+| Why is a selected name unresolved? | Read `node.$unresolved` on a hit of `where(p => p.isUnresolved())` |
 
-Read [`$reference`](2026-12-22-project-phase1-calls.md) directly from the selected name node. The field holds an opaque project address or `undefined`. Reject an unresolved selection with its diagnostic before comparing addresses. A detached node or draft has no field. `findDeclarations` includes the selected declaration and any other contributing declarations in its roles. The native records and alias links stay internal.
+Read [`$reference`](2026-12-22-project-phase1-calls.md) directly from the selected name node. The field holds an opaque project address or `undefined`. Reject an unresolved selection with its diagnostic before comparing addresses. A detached node or draft has no field. `isDeclarationFor` includes the selected declaration and any other contributing declarations in its roles. The native records and alias links stay internal.
 
-Give `findReferences` a current declaration or usage node. The result is a `readonly Usage[]` in project order. Each usage records one reference occurrence with its `at` node, `reads` and `writes`. Read the address on `at.$reference`. The optional `in` includes the selected subtree root and its descendants, even across nested scopes. It excludes other contributions in the same scope. A declaration alone contributes no usage. A write that also declares a name contributes one.
+A hit carries its own address and role. Make a direct reference query from a current declaration or resolved reference. Where inline and extract need access information, require the [registered feature](2026-09-13-bindings-and-vocabulary-design.md#semantic-predicates) for the grammar and evidence at the actual site. Missing evidence cannot establish that an expression is safe to move. A declaration can also be a reference. Normalize overlapping results to one write per physical name.
 
 Compare two current, resolved addresses with `===`. The selected node supplies the applicable namespace roles. In TypeScript, `const Shape = 1; type Shape = string; export { Shape };` shares one address. Selecting the type declaration reaches its type references and the export. The distinct value declaration still matters. Refuse a rename that would split the shared identity or alter the unselected side of the export. Never select occurrences by address alone.
 
-`project.find(name, { in: scope, namespace })` gives declarations in the selected semantic scope. The project's resolver checks proposed names internally in every affected namespace at the declaration and wherever the new name will be visible. Recheck the staged program for capture in either direction and report both sites. When renaming `x` to `y` in `const y = 1; function f(x) { return x + y; }`, every renamed reference could reach the new parameter, yet the unchanged `y` would also start reading it. Refuse that rename.
+`p.isDeclaration(name, { in: scope, namespace })` selects declarations in the selected semantic scope. The project's resolver checks proposed names internally in every affected namespace at the declaration and wherever the new name will be visible. Recheck the staged program for capture in either direction and report both sites. When renaming `x` to `y` in `const y = 1; function f(x) { return x + y; }`, every renamed reference could reach the new parameter, yet the unchanged `y` would also start reading it. Refuse that rename.
 
 A compatible node fills a project builder slot as syntax. Preserve the target of a resolved identifier and every resolved name inside an expression. A copied function refers to its own copied parameter. Only a spelling with no prior target binds at the destination. When the node does not fit as syntax and its target kind fits the slot, the builder records a reference, as in `extends: model` for a class declaration. Supply [`RefTo<K>`](2026-12-22-project-context-design.md#typed-references) explicitly to request the name even when the expression fits. For example, passing a named function expression as a callee preserves the whole expression. Passing its `$reference` asks for its name and requires a placement where that name is accessible. A new function declaration can supply a provisional address before placement. Reading the field creates no usage. Check namespace, receiver and access at each placement. Only surviving references need a spelling.
 
@@ -177,19 +191,19 @@ A rename preserves identity. An explicit replacement of a single usage can intro
 
 ### Writing back
 
-1. **Plan against one project state per pass.** Ask every semantic question against that state. Stage each changed root privately. Combine nested edits by route and retain the target of each surviving reference, including those in unchanged roots. The project retains construction data between passes. Allow no symbolic object through the concrete builder or native render boundary. No borrowed view, TextRef descriptor, callback-scoped builder or draft token serves as the identity of a binding.
-2. **Apply concrete edits in one private root draft per affected root.** Use the [TextRef editor](2026-12-16-textref-rendered-text-design.md#owner-edits) when the replacements are ordinary syntax. Keep symbolic replacements in the project until materialization. The runner uses `$update` only on a private working owner. A successful change invalidates prior child views. Reacquire them before further work and discard temporary views and maps at pass end. Caller-owned trees and other transactions remain usable on failure.
-3. **Chain on the staged result.** Admit new occurrences and refresh affected scopes together. A deliberate replacement creates a new occurrence. Previously unresolved spellings may bind on admission. Reacquire their nodes for the next pass. Held diagnostics remain snapshots. For concrete edits at known placements, reparse and compare the observed targets with the intended ones. A shadowing name can invalidate a spelling without changing the target. For symbolic results defer spelling to printing. Reject foreign addresses and report `retired-target` for dangling references. The next pass needs no choice of `outputs`.
+1. **Plan against one project state per outer transaction.** Ask every semantic question against that state. Stage each changed root privately. Combine nested edits by route and retain the target of each surviving reference, including those in unchanged roots. The project retains construction data between passes. Allow no symbolic object through the concrete builder or native render boundary. No borrowed view, TextRef descriptor, callback-scoped builder or draft token serves as the identity of a binding.
+2. **Apply concrete edits in one private root draft per affected root.** Use the [TextRef editor](2026-12-16-textref-rendered-text-design.md#owner-edits) when the replacements are ordinary syntax. Keep symbolic replacements in the project until materialization. Project-bound node writes stage on the private owner. Public child views expire only at successful publication. Reacquire them before further work and discard temporary views and maps at pass end. Caller-owned trees and other transactions remain usable on failure.
+3. **Validate and publish in memory.** Admit new occurrences and refresh affected scopes privately. For concrete edits at known placements, reparse and compare observed targets with intended ones. Reject capture, foreign addresses and lost dependencies. Defer symbolic spelling to printing. A failure in steps 1–3 discards the private candidate and preserves prior staging and views. On success publish once and expire changed owners' old views. Inside the transaction all queries see the original tree. Reacquire sites for a subsequent transaction.
 4. **Print the affected outputs together.** `project.print(outputs)` assigns top-level contributions to destinations. Existing inputs default to their origins. The project computes legal qualifications, aliases, imports and exports, and materializes ordinary syntax through the generated builders. A move that would change meaning or violate visibility is refused. Keep the logical input intact so a second print can use it. The native writer sees only concrete syntax.
 5. **Check structure and bindings.** Compare every changed output's reparsed projection to its intended concrete projection. Compare a kept node by `$type` and exact text. Check the resulting references against the intended bindings across the whole output set, including existing references affected by new names or imports. Refuse a surviving reference to a still-pending declaration. A renamed binding or new parameter has the explicit correspondence established by the rewrite. Report the first mismatch with its destination and site.
 6. **Check source bytes.** Record permitted input intervals before changing the source, including explicit import and export edits when materializing into existing inputs. A list edit allows its owner's range, potentially the root for top-level statements. Compare the ordered comments there against the intended tree. Outside the permitted edits require identical bytes. A widened render or a structural fallback never expands permission. Refuse a change that cannot be verified. Newly generated outputs have no original bytes to compare.
-7. **Publish together.** Preview, diff and save use the same checks. Saving applies the project's all-or-none rule. Rejecting proposed `outputs` preserves the staged logical program for another arrangement. A failed transform check aborts that transform transaction. A refused or skipped write aborts the entire save attempt. Close temporary scopes on every exit and release private working trees and verification reads.
+7. **Accept only verified output.** Steps 4–6 run on the staged program for each output request, including the default arrangement. Preview, diff, text edits and save must pass them for all destinations before returning results or writing any file. A binding or byte mismatch rejects the whole output attempt. Keep the staged program and its current views available for retry. Views expired at step 3 stay expired. A skipped or failed write rolls back the entire save attempt. Close temporary scopes on every exit and release private working trees and verification reads.
 
 **Text edits for editors.** For an existing input, record the original and emitted intervals by value during printing. Return the original offset, old byte length and replacement text. Compose chained changes back to the original input, including an edit within previously inserted text. Replaying the edits must reproduce the checked output. A writer's replacement table can be absent, widened or retired during publication. The editor result must survive its release.
 
 ### Where it runs
 
-The JavaScript runner uses portable paths in both storages through the project's engine. The project owns native resolution and the native writer renders concrete syntax. The runner shares that project with callers using the portable API. Rust tool authors gain transforms when the portable layer reaches Rust (call 14).
+JavaScript helpers compose the same query and owner operations in both storages. Native selection and binding checks use the project's resolver. The native writer sees concrete syntax. Rust tool authors gain transforms when the portable layer reaches Rust (call 14).
 
 ## The codemods
 
@@ -197,7 +211,7 @@ The JavaScript runner uses portable paths in both storages through the project's
 
 **Input.** A current declaration or usage node in the project and a new name.
 
-1. Select the name and its roles. Combine `project.findDeclarations(node)` with `project.findReferences(node)`. A Python assignment can both declare and write one binding. Edit each occurrence once, even when both lists contain it. A later Rust `let` with the same spelling creates another binding. Follow module links for exported names, distinguishing an imported target from its local alias.
+1. Select `project.$query().where(p => p.isDeclarationFor(node).or(p.isReferenceTo(node)))`. Deduplicate overlapping name routes and write each once. A later Rust `let` with the same spelling creates another binding. Follow module links for exported names, distinguishing an imported target from its local alias.
 2. It refuses when any of these hold:
    - a declaration is `external` or a member;
    - a reference in the declaration's scope is `dynamic`;
@@ -382,14 +396,14 @@ Scope notes only. Each gets its own spec, in the order the queue gives: lowering
 
 - **Fixtures.** Include before-and-after pairs per codemod and language, and a refusal for each reason. In `let x = 1; let x = x + 1; consume(x);`, renaming only the second Rust binding must leave both the first declaration and the second initializer's read untouched.
 - **Deferred placement.** Stage a call using `load.$reference` before placement, rename the declaration in a second pass and print a legal TypeScript program both together and split. Verify the same logical targets with the imports and exports required each way. A discarded reference must produce no import. Reject a split that hides a target or captures an existing reference. Verify that printing the first way again gives identical bytes.
-- **Ownership.** Edit only the second of two identical nested occurrences. Then move, copy or discard it in the outer rewrite. Check both storages. Fail a later output and verify unchanged caller views, registrations and disk contents.
+- **Ownership.** Edit only the second of two identical nested occurrences. Then move, copy or discard it in the outer rewrite. Check both storages. Fail candidate validation and verify prior views and registrations survive. Separately fail the last output after a successful transaction. Check current views and staging survive, old views stay expired and disk contents remain unchanged.
 - **Bytes.** An ordinary corpus rename touches identifier bytes only. Check explicit alias expansions separately. Exercise a lexical join that widens a render, non-ASCII text, CRLF, a dropped list comment, missing parentheses and a chained edit within inserted text. Verify editor replay after releasing temporary owners.
 - **Oracle.** Compare the language server's reference sets before and after a sampled rename, accounting for changed coordinates. Run in the corpus workflow with a floor per grammar that only rises. Measure the run time first.
 - **Cost.** Time a project rename with analysis, projection, staging, materialization, rendering and verification broken out. Compare ordinary parse, build and render on the same TextRef revision. Measure queries locally on built packages.
 
 ## Calls
 
-The decisions below retain the original 2026-12-10 rulings except where the project revision above changes how the runner stages, resolves and prints. The original record follows.
+The decisions below retain the original 2026-12-10 rulings except where the project and query revisions above change selection, staging, resolution and printing. The original record follows.
 
 - call 1, "A: set in place (Recommended)". The user's note that the write-back "should be abstracted" is the transaction ([Writing back](#writing-back)), which the user confirmed ("Yes, that");
 - calls 5 and 7, by the same answer: the check and the all-or-none apply per transaction;
@@ -410,13 +424,13 @@ The probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/`) found one 
 
 ### Current decisions
 
-1. **The foundation is approach A.** Compare returned structures with their inputs and write changed slots in place on private trees. Source bytes supply the template where available.
+1. **The foundation is approach A.** Helpers may compare computed structures internally. The public operation is a node edit against the original occurrence. Source bytes supply the template where available.
 2. **`$update` and the draft lists are this work's prerequisite,** built from the TextRef design's plan.
 3. **Project each match.** A temporary route preserves its occurrence and any available spelling for this pass.
 4. **Replacing a whole match needs its holder's slot.** Capture the original route and carry the staged occurrence through list edits.
-5. **Verify every concrete output.** Reparse, compare, check bindings and verify the permitted source edits before publication.
-6. **Use one project analysis for planning each pass.** Recheck the staged program against its established targets before chaining. For unplaced constructions this replaces the former unconditional intermediate reparse. Printing still requires reparsing every changed output.
-7. **No partial write.** A refused edit stops its transaction. The project saves all outputs or none.
+5. **Verify every concrete output.** Reparse, compare, check bindings and verify the permitted source edits before returning output or writing any files. A rejected output leaves the published logical program staged.
+6. **Use one input analysis for the entire outer transaction.** Validate the private candidate before publishing it in memory. A subsequent transaction can use the resulting facts. Unplaced symbolic constructions require no intermediate reparse. Printing still requires reparsing every changed output.
+7. **No partial write.** A refused edit stops its transaction. A later output refusal stops that output request. A save writes all destinations or rolls back its writes.
 8. **Rust's macro calls.** A rename refuses and lists the token sites spelled as the name, rather than renaming those tokens (a guess) or leaving them (a broken program).
 9. **Inline's values.** A literal inlines at every reference, and so does a name whose value can't have changed since the declaration. Any other value inlines only into a single reference in the same block, with no statement between the two, that is sure to run. Everything else is refused ([evaluation order](#evaluation-order-and-shorthand-keys)).
 10. **Lists.** Withdrawn: a transform's list edit goes through the draft list inside `$update` ([A transform](#a-transform)).

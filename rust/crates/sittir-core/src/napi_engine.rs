@@ -386,11 +386,12 @@ macro_rules! napi_engine {
                     .map_err(::napi::Error::from_reason)
             }
 
-            /// Read and validate a file once. An interceptor can ask for its
-            /// text after parsing, so only that case retains the snapshot.
+            /// Read and validate a file, or bytes already in memory, once. An
+            /// interceptor can ask for its text after parsing, so only that
+            /// case retains the snapshot.
             #[::napi_derive::napi(ts_return_type = "object")]
-            pub fn read_source(&self, path: String, retain: bool) -> ::napi::Result<::napi::bindgen_prelude::External<$crate::napi_engine::FileSource>> {
-                $crate::napi_engine::read_source(&path, retain)
+            pub fn read_source(&self, from: ::napi::Either<String, ::napi::bindgen_prelude::Uint8Array>, retain: bool) -> ::napi::Result<::napi::bindgen_prelude::External<$crate::napi_engine::FileSource>> {
+                $crate::napi_engine::read_source(&from, retain)
             }
 
             /// The snapshot a parse interceptor explicitly asked to see.
@@ -1460,13 +1461,18 @@ fn consumed_source() -> napi::Error {
     napi::Error::from_reason("the native source has already been consumed")
 }
 
-/// Load a snapshot without making a JavaScript string of it.
+/// Load a snapshot of the file at a path, or of a copy of the bytes, without
+/// making a JavaScript string of it.
 ///
 /// # Errors
 ///
 /// An unreadable or invalid UTF-8 source.
-pub fn read_source(path: &str, retain: bool) -> napi::Result<napi::bindgen_prelude::External<FileSource>> {
-    let text = crate::file_io::read_source(std::path::Path::new(path)).map_err(|error| napi::Error::from_reason(error.to_string()))?;
+pub fn read_source(from: &napi::Either<String, napi::bindgen_prelude::Uint8Array>, retain: bool) -> napi::Result<napi::bindgen_prelude::External<FileSource>> {
+    let text = match from {
+        napi::Either::A(path) => crate::file_io::read_source(std::path::Path::new(path)).map_err(|error| error.to_string()),
+        napi::Either::B(bytes) => String::from_utf8(bytes.to_vec()).map_err(|error| format!("the source is not valid UTF-8 (byte {})", error.utf8_error().valid_up_to())),
+    }
+    .map_err(napi::Error::from_reason)?;
     let size = if retain { text.capacity() } else { 0 };
     Ok(napi::bindgen_prelude::External::new_with_size_hint(FileSource { text: Some(text), retain }, size))
 }

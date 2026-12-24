@@ -2,7 +2,7 @@ import { execFileSync, spawnSync, type StdioOptions } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { homedir, tmpdir } from 'node:os';
-import { dirname, isAbsolute, join } from 'node:path';
+import { dirname, isAbsolute, join, parse } from 'node:path';
 
 const require = createRequire(import.meta.url);
 
@@ -125,32 +125,73 @@ export function ensureWasmToolchain(env: NodeJS.ProcessEnv = process.env, instal
 	}
 }
 
+export function grammarRuntime(env: NodeJS.ProcessEnv = process.env, versions: NodeJS.ProcessVersions = process.versions): string {
+	return env.TREE_SITTER_JS_RUNTIME || (versions.bun === undefined ? 'node' : 'bun');
+}
+
+const treeSitterEnv = (): NodeJS.ProcessEnv => ({ ...process.env, TREE_SITTER_JS_RUNTIME: grammarRuntime() });
+
 export function runTreeSitterCli(args: readonly string[], cwd: string, stdio: StdioOptions): void {
-	execFileSync(process.execPath, [treeSitterCliPath(), ...args], { cwd, stdio });
+	execFileSync(process.execPath, [treeSitterCliPath(), ...args], { cwd, stdio, env: treeSitterEnv() });
 }
 
 export function runTreeSitterCliCapturing(args: readonly string[], cwd: string): { readonly status: number | null; readonly stderr: string } {
-	const run = spawnSync(process.execPath, [treeSitterCliPath(), ...args], { cwd, encoding: 'utf8', maxBuffer: 1 << 28 });
+	const run = spawnSync(process.execPath, [treeSitterCliPath(), ...args], { cwd, encoding: 'utf8', maxBuffer: 1 << 28, env: treeSitterEnv() });
 	if (run.error) throw run.error;
 	process.stdout.write(run.stdout);
 	return { status: run.status, stderr: run.stderr };
 }
 
-const NODE_FLOOR = (require('../../package.json') as { readonly engines: { readonly node: string } }).engines.node;
+interface RuntimeFloors {
+	readonly node: string;
+	readonly bun: string;
+}
+
+const RUNTIME_FLOORS = (require('../../package.json') as { readonly engines: RuntimeFloors }).engines;
+
+const GRAMMAR_NEEDS: RuntimeFloors = { node: 'stripping its TypeScript types needs node', bun: 'sittir needs bun' };
 
 function versionParts(version: string): number[] {
 	return version.replace(/^[v>=\s]+/, '').split('.').map(Number);
 }
 
-export function nodeFloorViolation(nodeVersion: string, floor: string = NODE_FLOOR): string | undefined {
-	const have = versionParts(nodeVersion);
+function meetsFloor(version: string, floor: string): boolean {
+	const have = versionParts(version);
 	const need = versionParts(floor);
 	const index = need.findIndex((part, i) => (have[i] ?? 0) !== part);
-	if (index === -1 || (have[index] ?? 0) > need[index]!) return undefined;
-	return `tree-sitter runs grammar.sittir.ts with the \`node\` on PATH, which is ${nodeVersion}; stripping its TypeScript types needs node ${floor}`;
+	return index === -1 || (have[index] ?? 0) > need[index]!;
 }
 
-export function assertGrammarRuntimeFloor(): void {
-	const violation = nodeFloorViolation(execFileSync('node', ['--version'], { encoding: 'utf8' }).trim());
+function runsGrammarWith(runtime: string): string {
+	return `tree-sitter runs grammar.sittir.ts with ${parse(runtime).dir === '' ? `the \`${runtime}\` on PATH` : runtime}`;
+}
+
+export function grammarRuntimeViolation(runtime: string, version: string, floor?: string): string | undefined {
+	const { dir, name } = parse(runtime);
+	if (name === 'bun' && dir !== '') return `tree-sitter starts Bun only by its name, not as ${runtime}: put it on PATH as \`bun\` and set TREE_SITTER_JS_RUNTIME=bun`;
+	if (name !== 'node' && name !== 'bun') return undefined;
+	const least = floor ?? RUNTIME_FLOORS[name];
+	if (meetsFloor(version, least)) return undefined;
+	return `${runsGrammarWith(runtime)}, which is ${version}; ${GRAMMAR_NEEDS[name]} ${least}`;
+}
+
+export function runtimeVersion(runtime: string): string {
+	try {
+		return execFileSync(runtime, ['--version'], { encoding: 'utf8' }).trim();
+	} catch (error) {
+		const reason = error instanceof Error ? error.message : String(error);
+		throw new Error(`${runsGrammarWith(runtime)}, which did not start (${reason}); install it, or name another runtime with TREE_SITTER_JS_RUNTIME`, { cause: error });
+	}
+}
+
+export function assertBunFloor(version: string | undefined = process.versions.bun): void {
+	if (version === undefined || meetsFloor(version, RUNTIME_FLOORS.bun)) return;
+	throw new Error(`sittir needs bun ${RUNTIME_FLOORS.bun}, and this is bun ${version}`);
+}
+
+export function assertGrammarRuntime(): void {
+	const runtime = grammarRuntime();
+	if (runtime === 'native') return;
+	const violation = grammarRuntimeViolation(runtime, runtimeVersion(runtime));
 	if (violation !== undefined) throw new Error(violation);
 }

@@ -312,7 +312,7 @@ export interface NativeLanguageEngine<API extends LanguageAPI> {
 	parseAndRead: EngineDiagnostics<AnyUntypedNode>['parseAndRead'];
 	/** One validated native snapshot. Only a parse interceptor needs to retain it beyond the parse and ask for its text. */
 	readSource?(
-		path: string,
+		from: string | Uint8Array,
 		retain: boolean
 	): {
 		readonly handle: object;
@@ -481,10 +481,13 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * Parses `source` and returns its root. The root's `$errors` lists every
 	 * region of the source that did not parse, and is empty for a clean parse.
 	 *
+	 * @param source - The text, or its UTF-8 bytes, such as a Node `Buffer` or what `Bun.file(path).bytes()` resolves
+	 * to. Bytes are copied, and become a JavaScript string only when a parse interceptor asks for the source. A byte
+	 * order mark stays part of the source.
 	 * @throws `ParseErrors` when `options.errors` is `'throw'` and the source
-	 * did not parse cleanly.
+	 * did not parse cleanly. A plain `Error` when bytes are not valid UTF-8, whatever `options.errors` is.
 	 */
-	readonly parse: (source: string, options?: ParseOptions) => API['root'];
+	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => API['root'];
 	/**
 	 * The query facet of a node this engine parsed: what `node.$query()` returns for a node with
 	 * structure, a view per slot over the slot's items, and `$children` and `$descendants`. A parsed
@@ -647,9 +650,11 @@ export interface PortableEngine<API extends PortableLanguageAPI> extends EngineI
 	 * Parses `source` and returns the whole source as one structure: plain data, read once, holding no tree. A node the vocabulary can't express
 	 * stays in its slot as the node itself ({@link isNode} tells it apart), and a build puts it back as it is. Comments are left out.
 	 *
-	 * @throws `ParseErrors` when `options.errors` is `'throw'` and the source did not parse cleanly.
+	 * @param source - The text, or its UTF-8 bytes, as {@link Engine.parse} takes it.
+	 * @throws `ParseErrors` when `options.errors` is `'throw'` and the source did not parse cleanly. A plain `Error` when bytes are not valid
+	 * UTF-8, whatever `options.errors` is.
 	 */
-	readonly parse: (source: string, options?: ParseOptions) => File<API['portable']['map']>;
+	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => File<API['portable']['map']>;
 	/**
 	 * The structure of a node this engine built, or of one another engine of the same language parsed or built. A node the vocabulary can't
 	 * express comes back as itself.

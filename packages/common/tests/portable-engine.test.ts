@@ -12,6 +12,7 @@ describe.each(['arena', 'object'] as const)('a portable engine on %s storage', (
 		using engine = await createEngine(python, { api: 'portable', nodeStorage });
 		const file = engine.parse(SOURCE);
 		expect(file).toEqual({ $path: 'file', statements: [IF] });
+		expect(engine.parse(new TextEncoder().encode(SOURCE))).toEqual(file);
 		const built = engine.build.file(file as never);
 		expect(recordOf(built) === undefined).toBe(nodeStorage === 'object');
 		expect(engine.render(built).toString()).toBe(SOURCE);

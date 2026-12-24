@@ -190,7 +190,7 @@ describe('runCountsCli --isolate mode', () => {
 
 	afterEach(() => {
 		// Restore process.exitCode
-		process.exitCode = undefined;
+		process.exitCode = 0;
 	});
 
 	it('spawns a child process per grammar when isolate=true + backend=native', async () => {
@@ -203,7 +203,7 @@ describe('runCountsCli --isolate mode', () => {
 		await runCountsCli(['rust'], 'native', { isolate: true });
 		expect(mockSpawn).toHaveBeenCalledOnce();
 		const [bin, args] = mockSpawn.mock.calls[0]!;
-		expect(typeof bin).toBe('string');
+		expect(bin).toMatch(process.versions.bun === undefined ? /\/node_modules\/\.bin\/tsx$/ : process.execPath);
 		expect(args).toContain('validate');
 		expect(args).toContain('counts');
 		expect(args).toContain('rust');

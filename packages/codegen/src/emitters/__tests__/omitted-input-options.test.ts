@@ -1,7 +1,7 @@
-import { stripTypeScriptTypes } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
 import { REPO_ROOT } from '../../grammars.ts';
 
 const Q11 = [
@@ -20,7 +20,7 @@ function emittedFunction(text: string, name: string): string {
 	const start = text.indexOf(`export function ${name}(...args`);
 	if (start < 0) throw new Error(`no ${name} in the shipped factories`);
 	const end = text.indexOf('\n}\n', start) + 2;
-	return stripTypeScriptTypes(text.slice(start, end)).replace(/^export /m, '');
+	return stripTypes(text.slice(start, end)).replace(/^export /m, '');
 }
 
 function callWrapper(text: string, name: string, args: readonly unknown[]): Recorded[] {

@@ -68,6 +68,7 @@ export const NATIVE_TARGETS = [
 ] as const;
 
 export const NODE_ENGINES = '>=24.12.0';
+export const BUN_ENGINES = '>=1.5.0';
 
 export function nativeBinaryName(name: GrammarName): string {
 	return `sittir-${name}`;

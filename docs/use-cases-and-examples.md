@@ -49,6 +49,8 @@ root.$errors.length === 0; // true
 root.$render() === source; // true
 ```
 
+`parse` also takes the UTF-8 bytes of a source, such as `await Bun.file(path).bytes()` or a Node `Buffer`. For a file on disk, `await ts.read(path)` reads it in native code. Neither makes a JavaScript string of the whole source.
+
 Without `errors: 'throw'`, inspect `root.$errors` before assuming a complete parse. `depth` controls eager hydration; increasing it is not a repair for an invalid grammar or source.
 
 ## Accessors, guards, and immutable updates

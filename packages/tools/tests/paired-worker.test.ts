@@ -178,7 +178,9 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(result.rows['library.allGrammarsRssBytes']![0]).toBeGreaterThan(one);
 	});
 
-	it('times the built side in its own kind', () => {
+	// `tool paired-refs` needs Node. Bun applies this repository's tsconfig paths to built files too, so the worker
+	// would load the engine once from `dist` and once from `src`.
+	it.skipIf(process.versions.bun !== undefined)('times the built side in its own kind', () => {
 		const result = run({ kind: 'built', grammar: 'regex', storage: 'object', warmupMs: 0, count: 2 });
 		expect(Object.keys(result.rows).every((row) => row.startsWith('built.'))).toBe(true);
 		expect(result.count).toBe(2);
