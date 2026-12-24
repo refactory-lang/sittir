@@ -1,6 +1,6 @@
 # Role Interfaces & `roles.scm`
 
-**Status:** Design spec, v2. Supersedes v1 (`superseded/`).
+**Status:** superseded by `2026-09-13-bindings-and-vocabulary-design.md`: `bindings.scm` and the shared vocabulary took its place.
 **Prerequisites:** Canonical rule library spec (slot model, shared discriminator resolution, unification). Overlay chain (`emitters/overlays/`, `OVERLAY_CHAIN`).
 **Replaces:** SCIP vocabulary spec's `SyntaxKind` adoption and expansion layer. See §8.
 **Sequence:** Native reader + `shape.scm` can land before the rule library, against today's grammars. Vocabulary and interfaces land with it. Field lift lands with the library.
