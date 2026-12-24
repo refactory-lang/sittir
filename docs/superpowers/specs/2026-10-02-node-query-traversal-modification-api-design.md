@@ -2,7 +2,7 @@
 
 **Query revision approved 2026-12-22.** This updates the October 2 design. The [evaluation contract](2026-10-08-one-query-evaluator.md) defines execution and parity. The [native query plan](../plans/2026-12-22-native-queries.md) tracks delivery after the TextRef switch. The examples show the target API.
 
-The [TextRef design](2026-12-16-textref-rendered-text-design.md) governs ownership, live reads, model slots and editing. It retires the old `$edit` facet and draft commit lifecycle. The edit material in sections 3.3–3.5 and 8–11, and the corresponding rulings, laws and tests, remains historical. This revision concerns selection only.
+The [TextRef design](2026-12-16-textref-rendered-text-design.md) governs ownership, live reads, model slots and editing. It retires the old `$edit` facet and draft commit lifecycle. The edit material in sections 3.3–3.5 and 8–11, and the corresponding rulings, laws and tests, remains historical. The December 23 amendment below adds project sources, project conditions and batched iteration. The query layer owns batching and the four structural operations. It uses the existing synchronous root editor after the TextRef switch.
 
 ## 1. Summary
 
@@ -27,7 +27,7 @@ The same search on the existing lazy surface is `root.$query().$descendants.ofTy
 
 Keep direct accessors, the no-argument facet and existing view chains. Share one vocabulary across slot views, direct children and descendants. Apply declarative selection at the data source and return only the result the consumer needs. Preserve the occurrence chosen by traversal, including its placement in a project.
 
-A structural walk stays under one receiver. For usages of a declaration within that tree, use `project.findReferences(node, { in: root })` with a declaration or usage node. The [project](2026-12-22-project-context-design.md) owns that search. A spelling query can find several declarations that shadow one another. This design adds no resolver, parent links, stored child array or editing API.
+A node walk stays under one receiver. A project walk spans its admitted contributions. Both use the same query operations. The [project](2026-12-22-project-context-design.md) supplies semantic facts to the evaluator and coordinates publication across owners. A structural query requires no resolver or stored parent links.
 
 ## 3. Slot facets
 
@@ -39,15 +39,36 @@ A structural walk stays under one receiver. For usages of a declaration within t
 
 | Form | Selection |
 | --- | --- |
-| `node.$query()` | The existing facet with named slot views, `$children` and `$descendants` |
+| `node.$query()` | Lazy descendants with the existing named slot views, `$children` and `$descendants` |
 | `node.$query(K)` | Exactly `node.$query().$descendants.ofType(K)`, including narrowing |
 | `engine.query(node)` and `engine.query(node, K)` | The same operations through the owning engine, also valid for live leaves |
+| `project.$query()` | All admitted roots and their occurrences, in contribution and tree order |
+| `project.$query(K)` | Exactly `project.$query().ofType(K)` with the same narrowing |
 
 Accept exactly the kind arguments `ofType` accepts, including a grammar kind, a portable path or a portable namespace. Keep an omitted argument distinct from an invalid one. An unsupported portable path yields the same empty view as `ofType`. No new per-kind methods are necessary.
 
 Expose the forwarding method on live structured reads. A leaf has no node method. Its engine facet has empty walks and the typed shorthand returns an empty view. Check the owning read at entry and on consumption. A draft, a structural copy, a changed `$with` result or a project addition without a live read cannot acquire this capability through the engine. Creation history and byte backing do not determine capability.
 
-Construct the facet only on demand. Keep the shared Proxy handler, reject writes and unknown string keys, and let symbols and an unclaimed `then` read as `undefined`. Only slots shared by every arm of a union are visible. A slot view is never callable. A singleton yields zero or one item, including a list node when that is its model value. Preserve the existing items of `x.slot()`, normalized to a sequence, including primitive values. The existing closure measurements are recorded with the [original probes](#17-tools).
+Construct the facet only on demand. Keep the shared Proxy handler, reject writes and unknown string keys, and let unclaimed symbols and an unclaimed `then` read as `undefined`. Only slots shared by every arm of a union are visible. A slot view is never callable. A singleton yields zero or one item, including a list node when that is its model value. Preserve the existing items of `x.slot()`, normalized to a sequence, including primitive values. The existing closure measurements are recorded with the [original probes](#17-tools).
+
+A bare `node.$query().where(…)` filters the same sequence as `node.$query().$descendants.where(…)`. Iteration supplies `Symbol.iterator`. Keep existing slot names on a collision with a view verb. Use the explicit `$descendants` view for that verb on such a facet. Generate the type and runtime key resolution together. A project has no synthetic parent, slots or extra `nodes` layer.
+
+#### The project as a source
+
+```ts
+const classes = project.$query(ts.kinds.ClassDeclaration)
+  .where(p => p.name.eq('Model'))
+const declarations = project.$query().where(p => p.isDeclaration('Model'))
+const uses = project.$query().where(p => p.isReferenceTo(model))
+const inside = uses.where(p => p.inSubtree(root))
+```
+
+Here `model` is the chosen declaration and `root` is an admitted subtree. The first search asks for one syntactic shape. The second asks which occurrences declare the name, including forms known only after binding. Continue to use the normal recorder's `eq` and combinators. A JavaScript `===` in a recorder returns a boolean.
+
+- Project sources traverse each admitted placement once, including roots, copied syntax and later symbolic references. They never follow an import or reference edge as a child. Narrowing to a concrete kind excludes unspelled references. A hit keeps just the capabilities of that occurrence. A copied root can be a project hit without gaining a live input read.
+- On project views, including navigation and queries on live project subtrees, `where` adds `isDeclaration()`, `isDeclaration(name, options?)`, `isDeclarationFor(node)`, `isReference()`, `isReferenceTo(node)`, `isResolved()`, `isUnresolved()`, `inSubtree(root)` and `isFreeIn(root)`. The [resolver table](2026-12-10-portable-resolver-design.md#what-a-caller-asks) fixes their truth conditions. They compose with existing predicates. Hits are nodes carrying applicable [project data](2026-12-22-project-phase1-calls.md#what-an-answer-holds), with no usage wrapper.
+- Require project context at recording and execution. Additional predicates require a [registered feature](2026-09-13-bindings-and-vocabulary-design.md#semantic-predicates) implemented by this grammar. Refuse a missing capability even on an empty selection. A plain engine query retains its syntactic surface and cost.
+- `ofType`, `where`, `slice` and `filter` preserve the identity and context of surviving occurrences. `map` and `flatMap` project values. A projection has no guaranteed project context or editable route. It cannot manufacture either by returning a lookalike. A real node returned by a callback retains its own capabilities.
 
 ### 3.3 `$with` replaces a slot's whole value
 
@@ -98,12 +119,78 @@ The prototype's methods reached the node's tree through the tree token the node 
 | `filter`, `map`, `flatMap` | Ordinary JavaScript callbacks, including type guards. |
 | `find()`, `at(i)` | One element or `undefined`. `find()` means the first. |
 | `some()`, `count()` | Whether any item remains, or how many remain. Both take account of all preceding steps. |
-| `find(fn)`, `findIndex`, `some(fn)`, `every`, `includes`, `reduce`, `forEach` | Existing terminal semantics, with callbacks in JavaScript. |
+| `find(fn)`, `findIndex`, `some(fn)`, `every`, `includes`, `reduce` | Existing terminal semantics, with callbacks in JavaScript. |
+| `forEach(fn)` | Synchronous terminal returning `void`. Visit in result order and batch node writes until successful completion. |
 | Iteration | Pull results as needed. Spread explicitly materializes the view. |
 
 `at` and `slice` use Array bounds, including negative indices, fractional values, `NaN` and infinities. An absent slot source has zero items. A declared boolean accessor that returns `false` yields one value on its view. Its recorder counts zero keyword occurrences. To read a field from the survivors use `map`, as in the example above. A separate projection operator would need a measured case where these reads are too costly.
 
 `includes(node)` compares occurrences under the existing node equality rules. Two occurrences with equal text can be distinct. There is no eager `length`, `first` or `toArray` alias.
+
+### Edits at an occurrence
+
+The [saved route](2026-12-16-textref-rendered-text-design.md#routes-on-borrowed-views) identifies the same occurrence through manual navigation, a forwarded accessor, iteration or a query. The query layer uses that route to translate structural operations into writes on the owning draft. All five methods return `void`. The existing [TextRef editor](2026-12-16-textref-rendered-text-design.md#owner-edits) still commits a successful standalone `$update` before it returns.
+
+Let `d` be the draft of the actual holder, `slot` the destination property, `xs = d.slot` for a list and `i` the original item index. Each structural operation makes the corresponding draft write.
+
+| Operation | Singleton | List item |
+| --- | --- | --- |
+| `$replaceWith(v)` | `d.slot = v` | `xs[i] = v` |
+| `$remove()` | `d.slot = undefined` for an optional slot. Reject a required slot. | `xs.splice(i, 1)` |
+| `$insertBefore(...vs)` | Reject | `xs.splice(i, 0, ...vs)` |
+| `$insertAfter(...vs)` | Reject | `xs.splice(i + 1, 0, ...vs)` |
+
+The destination write determines accepted inputs, coercion, wrappers, comments and [first placement](2026-12-16-textref-rendered-text-design.md#first-placement). An empty insertion at a valid site stages nothing. Check list minima on the final list. Express restrictions statically where possible. Follow the saved route through hidden holders. Generated code switches on the concrete holder kind and then slot to issue the write directly. Reject missing, stale, ambiguous or incompatible edges.
+
+A root has no incoming edge. Use `$update(fn)` to edit its contents or those of any routed occurrence. An item of a standalone root list still lacks a route. Use `list.$update(d => d.splice(i, 1))` on that list. A standalone structural operation uses one ordinary update on its owner. For project syntax, the project controls publication.
+
+### Batched iteration
+
+```ts
+// In f(a, b, c) and g(d, e), suppose the hits are the argument nodes b and d.
+hits.forEach(arg => arg.$remove())
+// The two calls now read f(a, c) and g(e).
+```
+
+**Run the callbacks now.** Query `forEach` opens a synchronous scope for its source owner or project. Visit the normal selection once in result order with the usual indices. Pull pages lazily from the original tree. No deletion shifts a later match, no insertion adds a match, and changing a spelling cannot change this traversal. A walk that calls no edit method creates no draft or candidate.
+
+```ts
+// Input contains exactly two identifiers spelled x.
+const seen: [number, string][] = []
+let next = 0
+root.$query(ts.kinds.Identifier).where('x').forEach(id => {
+  id.$update(d => { d.text = 'x' + ++next })
+  seen.push([next, id.$text()])
+})
+// seen holds [[1, 'x'], [2, 'x']]. The edited tree contains x1 and x2.
+```
+
+**Intercept the operation.** Inside that scope, `id.$update(fn)` dispatches to the query layer. Validate the original token and route, then call `fn(draft, build)` immediately and exactly once on an isolated draft of that occurrence. Capture its changes and input identities by value. Expire the draft, children and builders when `fn` exits. Retain no user callback, draft proxy or scoped builder for later execution. Generated methods can consult the active owner scope at call time. This covers aliases and manually navigated nodes without requiring a JavaScript `Proxy` per hit. An escaped node cannot keep the scope alive. Outside it, ordinary dispatch resumes.
+
+Ordinary reads, nested queries and project lookups see the original input. Only a draft sees its own overrides. Intercept the four structural operations in the same scope and record their original incoming edges. Nested iterations on the same owner or project join the outer scope. Reentrant writes from an active draft callback still fail. Independent owners and external JavaScript effects are outside rollback.
+
+**Compose by occurrence.** Combine the final changes from each independent draft or structural call. Within one draft, assignments and array methods have ordinary JavaScript semantics. Group by original holder, slot and item, never by match index. Apply nested edits inside out. Carry a retained or moved child's edits with it, copy them independently on duplication and drop them with a removed child. A new occurrence at the same index inherits nothing.
+
+Disjoint writes combine. On the same field or original item, coalesce repeated clears, removals and identical assignments. Compare normalized scalar values with `Object.is`. For node replacements require the same original occurrence or construction and the same effective edits, including trivia. Two separately built nodes with equal spelling remain distinct. Reject different assignments and removal paired with replacement. Two insertions always create two placements, even with the same input.
+
+**Merge draft lists by item.** Each callback below sees the original statements. With matches `f` and `g`, the result appends `testFor(f)` followed by `testFor(g)`.
+
+```ts
+fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)) }))
+```
+
+- Capture changes to each real draft list by original item. The selection itself has no shared list or draft array. Track retained items by identity, even through `d.slot = xs.filter(keep)` or removal and reinsertion. Within each changed run, pair deleted originals with new values in order, as in `xs.splice(i, 1, v)`. Record leftover deletions as removals and leftover values as insertions at the gap.
+- Keep the requested side for structural calls. For a draft insertion in a gap, anchor it before the next original item or at the tail if there is none. Fold edits to inserted values into that draft's final block.
+- Keep explicit head and tail anchors for `unshift` and `push`, even on an empty list. Emit the head block first. For each original item in order, emit insertions before it, the item or its replacement if present, then insertions after it. Emit the tail last. Preserve each draft's final order and combine blocks at the same anchor and side in call order. Removing an anchor keeps both sides.
+- If one draft changes the relative order of surviving original items, use its final sequence. Reject any other draft or structural call that inserts, removes, replaces or reorders items in that list. Edits inside retained items still follow them. Validate the composed order and cardinality once.
+
+**Apply once.** Finish the walk, revalidate the owner and surviving inputs, and apply the composed changes in one ordinary `root.$update` for a changed, non-project tree. The internal root callback applies data only. It never replays user code or invokes another live update. TextRef performs its existing validation, token swap and release before that call returns. There is no change to its commit protocol. For a project, pass the edits to the [project transaction](2026-12-22-project-context-design.md#edits-staged-changes-and-saving) for private application and atomic publication across contributions. An explicit enclosing transaction owns the final decision.
+
+Ignore synchronous callback results. Reject async and generator callbacks and thenable results. A throw, refused edit or failed validation aborts the batch, including a failed nested operation caught by the caller. Clean up the scope on every exit. If the batch fails or records no writes, skip publication. Prior views, reads and suspended walks stay usable unless independently released or disposed.
+
+**Ordinary iteration.** Iterators, spread arrays and other query terminals do not open this scope. For a query `ids` outside a batch, `for (const id of ids) id.$update(edit)` commits the first change immediately. On the next pull, check the input token before yielding even a buffered hit. If a commit invalidated the walk, the first change stands and the next pull throws this exact message.
+
+> Query input changed during iteration. Use query.forEach(...) to batch edits or project.transaction(...) for project edits.
 
 ## 5. Traversal and execution
 
@@ -127,6 +214,7 @@ One deep read of the same trees costs 3.5–8.7 µs per node natively, so a call
 - `$query().slot` follows one accessor in its model order. Read a scalar slot without manufacturing a node.
 - `$query().$children` visits direct structural children. The view stores no child array.
 - `$query().$descendants` visits all structural descendants in depth-first pre-order. `$query(K)` filters that sequence. Both exclude the receiver and descend through nonmatching parents.
+- `project.$query()` is the ordered concatenation of each contribution's root and structural walk. Apply filters, windows and terminal demand across that single sequence.
 
 Follow the [model slot walk](2026-12-16-textref-rendered-text-design.md#model-slots-after-hydration), in generated traversal order and list order. Slot numbers identify fields independently of this order. Apply the named-child and trivia filters. A scalar with no kind contributes no structural child. An alias or hidden holder cannot produce an extra visible occurrence. The walk never follows a reference to another node.
 
@@ -134,7 +222,7 @@ Keep `$descendants` for an unfiltered walk, mixed-kind processing and existing c
 
 ### 5.3 The plan
 
-The [evaluator](2026-10-08-one-query-evaluator.md) consumes the longest declarative prefix on all three sources. This includes generated portable refinements, predicates, ordered slices and compatible terminals. A `where` callback records a condition for each applicable kind. It never tests individual candidates in JavaScript during native selection.
+The [evaluator](2026-10-08-one-query-evaluator.md) consumes the longest declarative prefix on each source. This includes generated portable refinements, predicates, ordered slices and compatible terminals. A `where` callback records a condition for each applicable kind. It never tests individual candidates in JavaScript during native selection.
 
 The first opaque callback starts a JavaScript suffix. Every later step stays in order. In `view.filter((_, i) => i === 1).ofType(K)` the callback sees the original indices. In `view.slice(0, 1).where('x')` only the original first item may pass. In `view.where('x').slice(0, 1)` the first match anywhere may pass. The two plans are different even without a callback.
 
@@ -306,13 +394,13 @@ Under the arena, a stub becomes a row and a batch becomes a range of rows, so th
 Ruled by the maintainer on 2026-10-03:
 
 5. **The query facet is a closure in the literal (§3.2),** one per node, next to `$engine`. The engine owns the query engine, and the node only forwards to it. There is no class, prototype or getter.
-6. **Superseded by TextRef.** A query requires a live read as specified in section 3.2.
+6. **Revised.** A node query requires a live read. A project query requires current admitted occurrences. See section 3.2.
 7. **Revised.** Native execution for declarative selection. The JavaScript evaluator also supports portable guards and the ordered suffix after a callback.
-8. **The facet is made only when called (§3.2).** `engine.query(node)` returns a Proxy with one shared handler. Slot names are a type surface from the slot hints. Unknown string keys are refused; `then` and symbols read `undefined`.
+8. **The facet is made only when called (§3.2).** `engine.query(node)` returns a Proxy with one shared handler. Slot names are a type surface from the slot hints. Unknown string keys are refused; unclaimed `then` and symbols read `undefined`.
 9. **A facet slot is a lazy view, not callable (§3.2).** `node.slot()` gives the same items as `[...node.$query().slot]` (§13). Traversal is `$query().$children` and `$query().$descendants` (§5.2).
 10. **Revised.** `where` applies to every compatible node view. The model numbers each slot per kind. Parser fields no longer route predicates.
 11. **On a union, the facet has only the slots all members share (§3.2).**
-12. **The edit facet is `$edit: handle && (() => handle.current.edit(node))` (§3.4, §8.2), and comes later.** A node with no engine has neither member. Which nodes carry `$edit`, parsed only or drafts too, is not ruled. `engine.edit(path, fn)` is removed; `create` and `write` stay; `engine.commit(...drafts)` commits drafts; `Project.save()` writes (§8.3).
+12. **Superseded.** The [TextRef owner edits](2026-12-16-textref-rendered-text-design.md#owner-edits) and batched iteration replace the proposed edit facet and public draft commit.
 
 Ruled during the implementation's review:
 
@@ -327,14 +415,14 @@ Ruled by the maintainer on 2026-10-13:
 ## 13. Laws
 
 - **Read:** `x.slot()` and `[...x.$query().slot]` have the same items.
-- **Structure and lifetime:** Only a live read can supply a query. The engine supports live leaves. A lost read cannot be recovered from stored bytes.
+- **Structure and lifetime** — A node walk requires a live read. A project can select its own placements. Stored bytes confer neither capability.
 - **Replacement:** `node.$with.slot(v).slot()` is `v`, canonicalized.
-- **Add:** `node.$edit().items.add(x).items()` is `node.items()` with `x` appended.
+- **Insertion** — A legal insertion beside a list item uses its physical position and preserves unselected occurrences.
 - **Narrowing:** a terminal of a narrowed view never returns a value outside the narrowed type.
 - **Batching:** a view yields the same items, in the same order, at every batch limit.
 - **Order:** an opaque step's callback sees the elements and indices of the view as written, since no declarative step moves past it.
 - **Pushdown:** a native `where` selects exactly the nodes the same condition selects in JavaScript.
-- **Lifetime:** A changed `$with` preserves the input's views. A changed `$update` revokes the old read, including suspended iterators. Failure or no writes preserve it.
+- **Lifetime** — A changed `$with` preserves the input's views. A changed commit revokes old borrows and suspended walks on that owner. Staging, failure and no writes preserve them.
 - **Validity:** every successful `$with` or edit result satisfies the finalized structural contract of direct construction.
 - **Locality:** a slot edit changes that relationship and the syntax it owns, not other occurrences of the same node value.
 - **Gaps:** in a rebuilt list, an unchanged item renders its source bytes, and every gap renders from the options and what its items hold (§9), never from the source's whitespace.
@@ -349,19 +437,24 @@ Ruled by the maintainer on 2026-10-13:
 6. A yielded node has the same kind, physical occurrence and project placement as direct navigation, across every batch boundary.
 7. The recorder refuses unknown members, calls on slots, a plain boolean and flags other than `u`. `filter` refuses a condition.
 8. A native `where` and its JavaScript oracle select the same nodes across the three grammars.
-9. Optional singletons have `$edit().slot.remove()`; required singletons have no edit-facet member.
-10. Repeated slots expose `add`, `insert`, `removeAt`, `replaceAt` and `move`, and the shared edit function refuses an edit below a list's minimum.
-11. The edit facet on a slot holding a hoisted list kind edits the list's items.
+9. Remove an optional value, refuse removal of a required one and reject a final list below its minimum.
+10. Select nonadjacent siblings and items of two parents. Remove and insert by occurrence. Check original reads through the last callback, stable indices, no visit to inserted items and one publication.
+11. Verify forwarded list items edit their actual slots. A late throw, conflict or thenable leaves all original views usable.
 12. Add, insert, remove and move render each gap by §9: the seat, with the blank-line fact of the item before it and the list's separator, wherever its items came from.
 13. Test read revocation, no-write preservation, disposal and address reuse under both storage paths.
-14. A structured live node retains its existing forwarding closure and object shape. Both overloads use it.
+14. Both `$query` overloads use the existing forwarding closure on a structured live node. Measure the four structural methods separately on reads and builds.
 15. An added copy without a read cannot gain query rights from its donor.
-16. A draft or a value without a live read cannot start a query. An escaped child cannot keep a released root's query alive.
-17. The facet refuses an unknown string key, reads `then` and symbol keys as `undefined`, and over a union offers only the shared slots.
+16. A draft or a value without a live read cannot start a node query. An escaped child cannot keep a released root's query alive.
+17. Refuse unknown strings and writes. Supply the iterator, leave unclaimed symbols and `then` undefined and preserve shared slot names even on a verb collision.
 18. A parsed leaf has no `$query`, in its type and at run time, and `engine.query(leaf)` returns an empty facet.
 19. `view.filter((_, i) => i === 1).ofType(K)` tests the second element of the view as written, and `slice` and `at` match `Array` on fractional, `NaN` and negative bounds.
 20. On a boolean slot, `eq(true)` selects present keywords and `eq(false)` selects available, unset keywords. Neither selects an unavailable slot. Verify both implementations. A `match` on the slot fails to type.
 21. Compare typed and explicit traversal, shorthand and recorded text conditions, same-child conjunctions and ordered window results with the [implementation fixtures](../plans/2026-12-22-native-queries.md).
+22. Compare the [Phase 1 cases](2026-12-22-project-phase1-calls.md) with the native answers. Include the root of an admitted copy, subtree self, shared roles, empty sources and unsupported features.
+23. Check read-only, nested and failing iteration and a two-root transaction. Verify plain Array iteration and a naked iterator still obey immediate invalidation.
+24. In the two-identifier example, check the counter immediately after each call. Assert an escaped draft is already expired, both ordinary reads still see `x` and exactly one root update publishes `x1` and `x2`. Repeat with a second callback that throws and verify that neither spelling changes.
+25. Merge appends, prepends and splices from separate drafts on one list, including an empty one. Check duplicate removals, equal and unequal assignments, removal versus replacement and a reorder with a second structural edit.
+26. Check each structural operation against the corresponding holder draft write. In a two-hit `for…of`, check the exact invalidation message and the surviving first edit with both buffered and paged results.
 
 ## 15. Implementation direction
 
@@ -370,10 +463,7 @@ Derive recorder and result types, the runtime rows and the native slot numbers f
 ## 16. Deferred
 
 - `$ancestors`, siblings, a typed parent, `within` and `containing`.
-- `remove(value)`, `replace(value, …)`, `removeAll` and value equality.
-- Deep transformation (`node.$edit().remove(node.$query().$descendants…)`).
-- General graph traversal and project-wide query sources.
-- View-bound ergonomic edit inputs and explicit edit transactions.
+- Value-based removal and replacement, and arbitrary graph traversal.
 
 ## 17. Tools
 
