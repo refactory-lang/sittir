@@ -6805,7 +6805,7 @@ A slot of one kind takes an array for that kind if the kind holds a list. Any ot
 
 ### `packages/codegen/src/emitters/shared.ts::standsEmpty`
 
-Whether a node of the kind can stand with nothing in it: the kind has an empty form (`emptyForms`), or everything it needs is one kind that does, as typescript's `finally` needs a block. A kind can lack an empty form and still be buildable from nothing: rust's `where` and `extern` keep only their word then, which is not an empty list to a reader. `within` holds the kinds being asked about, so a kind that holds its own kind ends the walk.
+Whether a node of the kind can stand with nothing in it: the kind has an empty form (`emptyForms`), or each slot it needs holds one kind that can, as typescript's `finally` needs a block. A kind can lack an empty form and still be buildable from nothing: rust's `where` and `extern` keep only their word then, which is not an empty list to a reader. `within` holds the kinds being asked about, so a kind that holds its own kind ends the walk.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyTemplateEmission`
 

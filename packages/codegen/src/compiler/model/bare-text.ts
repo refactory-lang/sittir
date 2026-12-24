@@ -301,11 +301,12 @@ export function slotTextKinds(slot: AssembledNonterminal, textKinds: ReadonlySet
 	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
 	const { keywordBranches, stringCapable } = bareTextTables(nodeMap);
 	const defaultArm = defaultArmKindOf(slot, nodeMap);
+	const leaves = [...leafKinds, ...branchKinds.filter((kind) => textKinds.has(kind) || takesTextThrough(kind, nodeMap))];
 	return {
-		leaves: [...leafKinds, ...branchKinds.filter((kind) => textKinds.has(kind) || takesTextThrough(kind, nodeMap))],
+		leaves,
 		keywords: keywordBranches.filter(({ kind, text }) => branchKinds.includes(kind) && slot.reservedWords?.includes(text) !== true),
 		arm: textArmOf(branchKinds, defaultArm, new Set(stringCapable), nodeMap),
-		leafArms: leafArmsAt(leafKinds, branchKinds, defaultArm, textKinds, nodeMap)
+		leafArms: leafArmsAt(leafKinds, branchKinds, defaultArm, textKinds, nodeMap).filter((kind) => !leaves.includes(kind))
 	};
 }
 
