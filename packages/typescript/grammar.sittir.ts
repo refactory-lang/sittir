@@ -435,17 +435,17 @@ const ASSERTION_MISREADS = {
 } as const;
 
 const NON_NULL_MISREAD = [{ text: 'x = a - b!;\n', form: [operand, '!'], kind: 'non_null_expression', nodeText: 'b!' }] as const;
-const GENERIC_CALL_MISREAD = [{ text: 'x = !f<T>();\n', form: [operand, typeArguments, { symbol: 'arguments' }], kind: 'call_expression', nodeText: 'f<T>()' }] as const;
+const GENERIC_CALL_MISREAD = [{ text: 'x = !f<T>();\n', form: [operand, typeArguments, { symbol: 'arguments' }], kind: 'unary_expression', nodeText: '!f<T>()' }] as const;
 const INSTANTIATION_MISREAD = [{ text: 'x = !f<T>;\n', form: [operand, typeArguments], kind: 'instantiation_expression', nodeText: 'f<T>' }] as const;
 const QUALIFIED_ASSERTION_MISREAD = [{ text: 'x = a as T.A.B;\n', form: [operand, '.', { symbol: 'property_identifier' }], kind: 'as_expression', nodeText: 'a as T.A.B' }] as const;
-const CONST_ASSERTION_INDEXED = [
-	{ text: 'x = a as const[0];\n', form: [operand, '[', operand, ']'], kind: 'subscript_expression', production: 'ECMAScript MemberExpression: MemberExpression `[` Expression `]`, and an assertion is no MemberExpression' }
+const INDEXED_ASSERTION_MISREAD = [{ text: 'x = a as const[0];\n', form: [operand, '[', operand, ']'], kind: 'as_expression', nodeText: 'a as const[0]' }] as const;
+const ARROW_CONSTRUCTED = [
+	{ text: 'x = new () => a;\n', form: ['new', { symbol: 'arrow_function' }], kind: 'new_expression', production: 'ECMAScript NewExpression: `new` NewExpression, and an arrow function is an AssignmentExpression' }
 ] as const;
-const ARROW_BODY_MISREAD = [{ text: 'x = () => a as T.A.B;\n', form: [operand, 'as', { symbol: 'type' }], kind: 'arrow_function', nodeText: '() => a as T.A.B' }] as const;
-const NEW_OF_NEW_MISREAD = [{ text: 'x = new new A()();\n', form: ['new', { symbol: 'primary_expression' }], kind: 'new_expression', nodeText: 'new A()' }] as const;
+const NEW_OF_NEW_MISREAD = [{ text: 'x = new new A()()();\n', form: ['new', { symbol: 'primary_expression' }], kind: 'new_expression', nodeText: 'new new A()()' }] as const;
 const NEW_COMPARED = [{ text: 'x = new A < c && d;\n', form: [{ symbol: 'new_expression' }, '<', operand], kind: 'binary_expression' }] as const;
-const AWAIT_CALL_MISREAD = [{ text: 'async () => { await (a ?? b); };\n', form: ['await', operand], kind: 'await_expression', nodeText: 'await (a ?? b)' }] as const;
-const ASSERTED_UPDATE_MISREAD = [{ text: 'x = <T>a++;\n', form: ['<', { symbol: 'type' }, '>', operand], kind: 'update_expression', nodeText: 'a++' }] as const;
+const AWAIT_CALL_MISREAD = [{ text: 'await (f)(x);\n', form: ['await', operand], kind: 'await_expression', nodeText: 'await (f)(x)' }] as const;
+const ASSERTED_UPDATE_MISREAD = [{ text: 'x = <T>a++;\n', form: ['<', { symbol: 'type' }, '>', operand], kind: 'type_assertion', nodeText: '<T>a++' }] as const;
 const LABEL_MISREAD = [{ text: 'x = () => { k: 1 };\n', form: [{ symbol: 'identifier' }, ':', { symbol: 'statement' }], kind: 'labeled_statement', nodeText: 'k: 1' }] as const;
 
 const isOther = (name: string) => (member: GrammarRule) => !(member.type === 'SYMBOL' && member.name === name);
@@ -1064,7 +1064,7 @@ export default grammar(enrich(base), wire({
 		primary_expression: reauthored(
 			[
 				['rejects-valid-syntax', USING_IDENTIFIER_WITNESSES],
-				['misreads-valid-syntax', ARROW_BODY_MISREAD]
+				['accepts-invalid-syntax', ARROW_CONSTRUCTED]
 			],
 			($, original) => {
 				const [first, ...rest] = original.members;
@@ -1145,7 +1145,7 @@ export default grammar(enrich(base), wire({
 					)
 				)
 		),
-		subscript_expression: reauthored('accepts-invalid-syntax', CONST_ASSERTION_INDEXED, ($, original) => edit(original, { 'object:': leftHandSide($) })),
+		subscript_expression: reauthored('misreads-valid-syntax', INDEXED_ASSERTION_MISREAD, ($, original) => edit(original, { 'object:': leftHandSide($) })),
 		_single_statement: vocabulary(($) => singleStatement($, '_single_statement')),
 		_if_consequence: vocabulary(($) => singleStatement($, '_if_consequence', match('empty_statement'))),
 		_single_statement_declaration: vocabulary(() =>

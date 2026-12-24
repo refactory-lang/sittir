@@ -206,12 +206,12 @@ const IDENTIFIER_PRODUCTION = 'JLS 3.8 Identifier: IdentifierChars but not a Res
 
 const expressionSymbol = { symbol: 'expression' } as const;
 const CAST_MISREAD = [
-	{ text: 'class C { byte f(int a) { return (byte) a++; } }\n', form: ['(', { symbol: '_type' }, ')', { symbol: 'primary_expression' }], kind: 'update_expression', nodeText: 'a++' }
+	{ text: 'class C { byte f(int a) { return (byte) a++; } }\n', form: ['(', { symbol: '_type' }, ')', { symbol: 'primary_expression' }], kind: 'cast_expression', nodeText: '(byte) a++' }
 ] as const;
 const CAST_OPERAND_REJECTED = [
 	{ text: 'class C { Object q = (A & B) (C) x; }\n', form: ['(', { symbol: '_type' }, '&', { symbol: '_type' }, ')', { symbol: 'cast_expression' }], kind: 'cast_expression' }
 ] as const;
-const POSTFIX_MISREAD = [{ text: 'class C { int f(int a) { return -a++; } }\n', form: [expressionSymbol, '++'], kind: 'update_expression', nodeText: 'a++' }] as const;
+const POSTFIX_MISREAD = [{ text: 'class C { int f(int a) { return -a++; } }\n', form: [expressionSymbol, '++'], kind: 'unary_expression', nodeText: '-a++' }] as const;
 
 const RESERVED_WORD_WITNESSES = [
 	{ text: 'class C { void f() { int class = 1; } }\n', form: ['class'], kind: 'identifier', production: IDENTIFIER_PRODUCTION },

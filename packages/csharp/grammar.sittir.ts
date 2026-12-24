@@ -93,7 +93,7 @@ const CAST_MISREAD = [
 	{ text: 'x = (a) - b;\n', form: [expressionSymbol, '-', expressionSymbol], kind: 'binary_expression', nodeText: '(a) - b' },
 	{ text: 'x = (a) && b;\n', form: [expressionSymbol, '&&', expressionSymbol], kind: 'binary_expression', nodeText: '(a) && b' }
 ] as const;
-const PATTERN_OPERAND_MISREAD = [{ text: 'y = x is A<B> && z;\n', form: [expressionSymbol, '&&', expressionSymbol], kind: 'is_expression', nodeText: 'x is A<B>' }] as const;
+const PATTERN_OPERAND_MISREAD = [{ text: 'y = x is A<B> && z;\n', form: [expressionSymbol, '&&', expressionSymbol], kind: 'is_pattern_expression', nodeText: 'x is A<B>' }] as const;
 const COLLECTION_MISREAD = [{ text: 'x = (a)[b];\n', form: [expressionSymbol, { symbol: 'bracketed_argument_list' }], kind: 'element_access_expression', nodeText: '(a)[b]' }] as const;
 
 const OPTIONAL_SEMICOLON = "C# record_body: '{' class_member_declaration* '}' ';'?, and the same optional `;` after the body of a class, struct, interface, enum and namespace; white space may stand before it as before any token";
