@@ -84,7 +84,7 @@ describe('a group seat flattens exactly the group fields its config surface name
 			const hints = seated.flatMap(({ hints }) => hints);
 			const keyed = hints.filter((hint) => hint.keys.length > 0);
 			const readerSites = (source: string): readonly number[] => [...source.matchAll(/const readGroup_\w+ = /g)].map((match) => match.index);
-			for (const file of ['factories/objects.ts', 'factories/records.ts']) {
+			for (const file of ['factories/objects.ts', 'factories/setters.ts']) {
 				expect(readerSites(read(grammar, file)), file).toHaveLength(keyed.length);
 			}
 			const wrap = read(grammar, 'wrap.ts');

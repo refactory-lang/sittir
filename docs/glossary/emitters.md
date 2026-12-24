@@ -13153,7 +13153,7 @@ The store a slot's place takes: a count writes its word, a presence bit sets its
 
 ### `packages/codegen/src/emitters/factories.ts::Backend`
 
-Which construction a builder module's builders end in: `objects`, the node literal (`factories/objects.ts`), `records`, the record stores (`factories/records.ts`), or `drafts`, a construction staged in the session of the callback that builds it (`factories/draft.ts`). The modules come from one pass over the node map, and the backends hold that pass's `DataConstructors`, so a kind's slots and a leaf's spelling check are written once, in `factories/data.ts`, and each builder calls them; only what follows differs. The records backend also holds the pass's `BuiltViewTable`, which only its tails write to.
+Which construction a builder module's builders end in: `objects`, the node literal (`factories/objects.ts`), `records`, the record stores (`factories/records.ts`), or `drafts`, a construction staged in the session of the callback that builds it (`factories/draft.ts`). The modules come from one pass over the node map, and the backends hold that pass's `DataConstructors`, so a kind's slots and a leaf's spelling check are written once, in `factories/data.ts`, and each builder calls them; only what follows differs. The records backend also holds the pass's `BuiltViewTable`, which only its tails write to, and the texts of the setters its builders come with, which go to a module of their own (`withSetters`).
 
 ### `packages/codegen/src/emitters/factories.ts::stageLine`
 
@@ -13217,7 +13217,7 @@ Fails generation when a kind's builder sets an option on the child it is given (
 
 ### `packages/codegen/src/emitters/factories.ts::BuilderModule`
 
-The modules `FactoryEmitter` assembles from one preamble: each backend's builders, and the data constructors they share. `MODULE_IMPORTS` names what each imports of the others. The data module imports none of the others, not even a type, so the package stays acyclic and a program can load any of the modules first: a data module that took its builders from `raw.ts` would close the cycle `objects` → `data` → `raw` → `objects`, and `raw.ts` reads the object module's kind-id constants while it loads.
+The modules `FactoryEmitter` assembles from one preamble: each backend's builders, the setters of the built kinds, and the data constructors they share. `MODULE_IMPORTS` names what each imports of the others, and `MODULE_UTILS` the helpers it calls beyond the ones they all share. The data module imports none of the others, not even a type, so the package stays acyclic and a program can load any of the modules first: a data module that took its builders from `raw.ts` would close the cycle `objects` → `data` → `raw` → `objects`, and `raw.ts` reads the object module's kind-id constants while it loads.
 
 ### `packages/codegen/src/emitters/factories.ts::dataParamOf`
 
@@ -13275,9 +13275,13 @@ Declares the leaf builder's text function and returns the expression that calls 
 
 The functions declared so far, in the order the builders were emitted: the body of `factories/data.ts`.
 
+### `packages/codegen/src/emitters/data-constructors.ts::childBuildersIn`
+
+The builders a piece of generated code calls or passes on, each once, in the order it names them. A name inside a quoted string, as in a refusal's message, does not count.
+
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeRecords`
 
-The text of `factories/records.ts`: the record backend's builders, with the same preamble and maps as `objects.ts` and the shared record stores added to its imports. Only an engine that builds records loads it (`useRecordConstruction`).
+The text of `factories/records.ts`: the record backend's builders, with the same preamble and maps as `objects.ts` and the shared record stores added to its imports. Its table of views names each kind's setters from `setters.ts`. Only an engine that builds records loads it (`useRecordConstruction`).
 
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeDrafts`
 
@@ -13313,15 +13317,19 @@ A text leaf's record tail: the builder returns the leaf's literal (`leafLiteral`
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordParts`
 
-A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A list owner's builders hand `arena.view` the list they stored in the slot it keeps its list in (`ownedListSlot`), with that slot's word. A kind without record places gets the refusal instead.
+A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A list owner's builders hand `arena.view` the list they stored in the slot it keeps its list in (`ownedListSlot`), with that slot's word. A kind without record places gets the refusal instead. A setter that runs the whole prelude ends in `patchTail`: the same checks around `setSlots`, which is given every slot with its place's number and its storage key.
 
 ### `packages/codegen/src/emitters/record-construction.ts::ownedListSlot`
 
 The slot a list owner's record keeps its list in, among the slots its builders place, found by the storage key the owner's seat plan names (`RecordConstruction.ownerStorage`); `undefined` for a kind that owns no list. A list owner keeps its list as one record named by one cell, so a key naming no placed slot, or a slot placed as a count, a flag or a run, is refused as the builders are emitted.
 
-### `packages/codegen/src/emitters/record-construction.ts::slotPatch`
+### `packages/codegen/src/emitters/record-construction.ts::SETTER_IMPORTS`
 
-The lines a copying builder stores one slot with, by its place: a count's word, a flag's bit, a list's run (`patchList`), or one cell (`patchCell`). Each patch keeps the source's cell where the value is the one the source already holds.
+The shared helpers a setter calls, imported into `setters.ts` and pruned where no setter uses them.
+
+### `packages/codegen/src/emitters/record-construction.ts::SETTERS`
+
+The name `records.ts` imports the setters' module under, which its table of views reads each kind's setters from.
 
 ### `packages/codegen/src/emitters/factories.ts::sharedNames`
 
@@ -14889,6 +14897,18 @@ How a setter's body reads one option of the options object its arguments lead wi
 ### `packages/codegen/src/emitters/factories.ts::loneItemDelimiter`
 
 How a list whose one item always spells its separator treats a `Delimiter.None`, or `undefined` for any other list. `dropped` writes the test that one item is left with `None`, over the items and the delimiter the caller names, and `refusal` the call that refuses it (`packages/common/src/utils.ts::refuseLoneDelimiter`). A builder and a `delimiter` setter refuse there. A setter that puts in new items stores no delimiter there instead, since the caller asked for the items and not for the delimiter. A setter given the items and the options refuses the `None` it is given and drops one the list already had. The builder (`emitSeparatedListFactory`) and the setters of a list read from source (`wrap.ts::inlineSetters`, `listOptionSetters`) both write it from here, so the two hold the same rule.
+
+### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeSetters`
+
+The text of `factories/setters.ts`: for each kind the function that makes a node's `$with` members, and the functions they build through. A setter reads its node's other values, runs the kind's data constructor over them with the new one, and ends in `setSlot`, `setSlots` or `setListOptions`, so its text names no storage. Call it after every node is dispatched.
+
+### `packages/codegen/src/emitters/factories.ts::withSetters`
+
+A builder's text with the setters that belong to it. The record backend's go to the setters' module and its builder keeps none; an object builder's follow it in its own module.
+
+### `packages/codegen/src/emitters/factories.ts::childBuilderImports`
+
+The import of the builders the setters call for a default or a hoisted child. They come from `raw.ts`, so the child is built by the backend of the engine in scope, which is the one its holder was built by.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

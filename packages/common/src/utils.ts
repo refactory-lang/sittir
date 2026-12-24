@@ -363,12 +363,13 @@ export function patchesByCopy(source: object): boolean {
 
 export interface SlotChange {
 	readonly at: number;
+	readonly key: string;
 	readonly value: unknown;
 }
 
-export function setSlot(source: object, kind: number, kindName: string, at: number, accessor: string, value: unknown): object {
+export function setSlot(source: object, kind: number, kindName: string, at: number, accessor: string, key: string, value: unknown): object {
 	admitEngines(currentHandle(), kindName, accessor, value);
-	return setSlots(source, kind, [{ at, value }]);
+	return setSlots(source, kind, [{ at, key, value }]);
 }
 
 export function setListOptions(source: object, kind: number, delimiter: number | undefined, separator: number | undefined): object {
@@ -377,14 +378,14 @@ export function setListOptions(source: object, kind: number, delimiter: number |
 
 const NO_CHANGES: readonly SlotChange[] = [];
 
-export function setSlots(source: object, kind: number, changes: readonly SlotChange[], listOptions?: readonly [delimiter: number | undefined, separator: number | undefined]): object {
+export function setSlots(source: object, kind: number, changes: readonly SlotChange[], listOptions?: readonly [delimiter: number | undefined, separator: number | undefined], shown?: SlotChange): object {
 	const arena = handleArena(currentHandle());
 	return arena.scope(() => {
 		const record = arena.copy(source, kind);
 		const places = arena.placesOf(kind);
 		for (const { at, value } of changes) setPlace(arena, record, places[at]!, value);
 		if (listOptions !== undefined) storeListOptions(arena, record, ...listOptions);
-		return arena.view(record);
+		return shown === undefined ? arena.view(record) : arena.view(record, places[shown.at]![0] as number, shown.value);
 	});
 }
 

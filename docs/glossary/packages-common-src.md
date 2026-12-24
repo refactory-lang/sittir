@@ -3589,7 +3589,7 @@ Builds a word from a string for a slot that reserves some words, which it refuse
 
 ### `packages/common/src/utils.ts::SlotChange`
 
-A new value for one slot, named by its number among its kind's places (`Arena::placesOf`).
+A new value for one slot, named both by its number among its kind's places (`Arena::placesOf`) and by its storage key, so a setter names the slot without knowing how its node is stored.
 
 ### `packages/common/src/utils.ts::setSlot`
 
@@ -3597,7 +3597,7 @@ A record with one slot replaced: the writer of the direct setters in arena stora
 
 ### `packages/common/src/utils.ts::setSlots`
 
-A copy of a record (`Arena::copy`) with some of its slots replaced, given in the order of their places; the one writer of a setter's and a draft's changes in arena storage. The copy has its cells already, so only the changed places are visited. List options are written after them when given, else kept.
+A copy of a record (`Arena::copy`) with some of its slots replaced, given in the order of their places; the one writer of a setter's and a draft's changes in arena storage. The copy has its cells already, so only the changed places are visited. List options are written after them when given, else kept. For a list owner, `shown` is the change of the slot it keeps its list in, whose items its view shows as its own.
 
 ### `packages/common/src/utils.ts::setListOptions`
 

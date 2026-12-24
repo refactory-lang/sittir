@@ -182,10 +182,11 @@ function withLines(name: string, kind: string, nodeType: string, prelude: readon
 }
 
 export function builtWithLines(name: string, kind: string, inputs: readonly HeldRead[], readers: readonly string[], setters: readonly SetterEntry[]): string[] {
-	return withLines(name, kind, 'object', ['  const handle = handleOf(node as RecordHandle);', ...readers], setters, (entry) => {
+	const [head, ...body] = withLines(name, kind, 'object', ['  const handle = handleOf(node as RecordHandle);', ...readers], setters, (entry) => {
 		const read = inputs.filter(({ local }) => entry.reads === undefined || entry.reads.includes(local));
 		return read.length === 0 ? [] : ['  const inputs = builtInputs(node);', ...read.map(({ line }) => line)];
 	});
+	return [`export ${head}`, ...body];
 }
 
 function sharedSetterLines(setters: SharedSetters): string[] {

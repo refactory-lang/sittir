@@ -16,6 +16,10 @@ export interface DataConstruction {
 const STRING_LITERAL = /'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g;
 const CHILD_BUILDER = /(?<![.\w$])(_?build\w+)\b(?![$])/g;
 
+export function childBuildersIn(code: string): string[] {
+	return [...new Set([...code.replace(STRING_LITERAL, "''").matchAll(CHILD_BUILDER)].map((match) => match[1]!))];
+}
+
 function reads(code: string, name: string): boolean {
 	return new RegExp(`(?<![.\\w$])${name}\\b`).test(code);
 }
@@ -55,7 +59,7 @@ export class DataConstructors {
 		if (fields.length === 0) return [...head];
 		const name = `${builder}$data`;
 		const code = head.join('\n').replace(STRING_LITERAL, "''");
-		const children = [...new Set([...code.matchAll(CHILD_BUILDER)].map((match) => match[1]!))];
+		const children = childBuildersIn(code);
 		const taken = params.filter((param) => reads(code, param.name));
 		const signature = [...taken.map((param) => `${param.name}: ${param.type}`), ...children.map((child) => `${child}: (...args: any[]) => Admit<T.${this.#builtTypeOf(child)}>`)];
 		const args = [...taken.map((param) => param.name), ...children];

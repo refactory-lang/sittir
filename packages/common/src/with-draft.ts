@@ -1052,7 +1052,7 @@ export class DraftEdit implements PartEdit {
 			const settings: Record<string, unknown> = {};
 			const changes: SlotChange[] = [];
 			for (const [accessor, value] of stored) {
-				if (this.#settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], value });
+				if (this.#settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], key: this.#keyOf(kind, accessor), value });
 				else settings[accessor] = value;
 			}
 			changes.sort((one, other) => one.at - other.at);

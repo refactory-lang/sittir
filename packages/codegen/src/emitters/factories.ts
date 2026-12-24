@@ -58,11 +58,11 @@ import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { isHiddenStructuralFactoryKind, slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, factoryTakesSpreadChildren, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
-import { DataConstructors, type DataParam } from './data-constructors.ts';
+import { childBuildersIn, DataConstructors, type DataParam } from './data-constructors.ts';
 import { DraftKindTable } from './draft-kinds.ts';
 import { defaultFormOf, formDefinedProperties, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
 import { omittableWithDefault } from './refine-emit.ts';
-import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
+import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines, SETTER_IMPORTS, SETTERS } from './record-construction.ts';
 import { listNests, membershipKindsOf } from './membership.ts';
 import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
 import { chainReadsAsList, chainWrapExpr, readThroughSlots, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
@@ -74,7 +74,7 @@ import { coOptionalBranchOf, coOptionalBranchOfNode, exclusiveArmsOf, factoryArg
 
 export type Backend =
 	| { readonly name: 'objects'; readonly data: DataConstructors }
-	| { readonly name: 'records'; readonly data: DataConstructors; readonly views: BuiltViewTable }
+	| { readonly name: 'records'; readonly data: DataConstructors; readonly views: BuiltViewTable; readonly setters: string[] }
 	| { readonly name: 'drafts'; readonly data: DataConstructors; readonly kinds: DraftKindTable };
 
 function givenItems(backend: Backend, args: string): string {
@@ -85,14 +85,22 @@ function utilsImportLine(names: readonly string[]): string {
 	return `import { ${[...new Set(names)].join(', ')} } from '@sittir/common/utils';`;
 }
 
-type BuilderModule = Backend['name'] | 'data';
+type BuilderModule = Backend['name'] | 'data' | 'setters';
 
 const MODULE_IMPORTS: Readonly<Record<BuilderModule, readonly string[]>> = {
 	objects: ["import * as D from './data.js';"],
-	records: [`import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as O from './objects.js';", "import * as D from './data.js';"],
+	records: [`import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as O from './objects.js';", "import * as D from './data.js';", `import * as ${SETTERS} from './setters.js';`],
+	setters: ["import type { RecordHandle } from '@sittir/common/utils';", "import * as D from './data.js';"],
 	drafts: ["import { stageLeaf, stageNode, wordAt, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';", "import * as D from './data.js';", "import * as R from './raw.js';"],
 	data: []
 };
+
+const MODULE_UTILS: { readonly [M in BuilderModule]?: readonly string[] } = { records: RECORD_CONSTRUCTION_IMPORTS, setters: SETTER_IMPORTS, drafts: ['isNodeValue'] };
+
+function childBuilderImports(output: readonly string[]): string[] {
+	const names = new Set(output.flatMap((text) => childBuildersIn(text)));
+	return names.size === 0 ? [] : [`import { ${[...names].sort().join(', ')} } from './raw.js';`];
+}
 
 function sharedNames(declarations: readonly string[]): string[] {
 	return declarations.flatMap((line) => {
@@ -2501,7 +2509,14 @@ function emitFieldCarryingFactory(
 ): string {
 	const after: string[] = [];
 	const text = fieldCarryingFactoryText(backend, node, slots, ctx, kindEntries, leafReConsts, after);
-	return after.length === 0 ? text : [text, '', ...after].join('\n');
+	return withSetters(backend, text, after);
+}
+
+function withSetters(backend: Backend, text: string, setters: readonly string[]): string {
+	if (setters.length === 0) return text;
+	if (backend.name !== 'records') return [text, '', ...setters].join('\n');
+	backend.setters.push(setters.join('\n'));
+	return text;
 }
 
 function fieldCarryingFactoryText(
@@ -3930,7 +3945,7 @@ function emitSeparatedListFactory(
 			after.push(...members.hoisted);
 		}
 		lines.push('}');
-		return [...lines, ...(after.length === 0 ? [] : ['', ...after])].join('\n');
+		return withSetters(backend, lines.join('\n'), after);
 	}
 }
 
@@ -4047,6 +4062,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	readonly #shared: { readonly from: number; readonly to: number; readonly names: readonly string[] };
 	readonly #output: string[] = [];
 	readonly #records: string[] = [];
+	readonly #setters: string[] = [];
 	readonly #drafts: string[] = [];
 	readonly #data: DataConstructors;
 	readonly #views = new BuiltViewTable();
@@ -4085,7 +4101,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		this.#data = new DataConstructors(new Map([...nodeMap.nodes.values()].flatMap((node) => (node.rawFactoryName === undefined ? [] : [[node.rawFactoryName, node.typeName] as const]))));
 		this.#backends = [
 			{ backend: { name: 'objects', data: this.#data }, output: this.#output },
-			{ backend: { name: 'records', data: this.#data, views: this.#views }, output: this.#records },
+			{ backend: { name: 'records', data: this.#data, views: this.#views, setters: this.#setters }, output: this.#records },
 			{ backend: { name: 'drafts', data: this.#data, kinds: this.#draftKinds }, output: this.#drafts }
 		];
 		this.#ctx = config;
@@ -4194,6 +4210,10 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		return this.#module('records', this.#records);
 	}
 
+	finalizeSetters(): string {
+		return this.#module('setters', this.#setters);
+	}
+
 	finalizeDrafts(): string {
 		return this.#module('drafts', this.#drafts);
 	}
@@ -4222,7 +4242,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		return lines.join('\n');
 	}
 
-	#sharedImportLines(module: Backend['name']): string[] {
+	#sharedImportLines(module: Exclude<BuilderModule, 'data'>): string[] {
 		if (this.#shared.names.length === 0) return [];
 		const names = `{ ${this.#shared.names.join(', ')} }`;
 		return [`import ${names} from './data.js';`, ...(module === 'objects' ? [`export ${names};`] : [])];
@@ -4231,8 +4251,8 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	#module(module: BuilderModule, output: readonly string[]): string {
 		const lines = [...this.#preambleLines];
 		if (module !== 'data') lines.splice(this.#shared.from, this.#shared.to - this.#shared.from, ...this.#sharedImportLines(module));
-		const utils = [...this.#utilsImports, ...(module === 'records' ? RECORD_CONSTRUCTION_IMPORTS : module === 'drafts' ? ['isNodeValue'] : [])];
-		lines.splice(this.#utilsImportAt, 1, utilsImportLine(utils), ...MODULE_IMPORTS[module]);
+		const utils = [...this.#utilsImports, ...(MODULE_UTILS[module] ?? [])];
+		lines.splice(this.#utilsImportAt, 1, utilsImportLine(utils), ...MODULE_IMPORTS[module], ...(module === 'setters' ? childBuilderImports(output) : []));
 		for (const source of output) {
 			lines.push(source);
 			lines.push('');
@@ -4243,7 +4263,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		}
 		if (module === 'records') lines.push(...this.#views.tableLines(triviaWithoutFullForm(this.#ctx.nodeMap)), '');
 		if (module === 'drafts') lines.push(...this.#draftKinds.lines(), '');
-		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'O', 'D', 'R', 'wordAt', 'stageLeaf', 'stageNode', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...this.#shared.names.map(importLocalName)]).join('\n');
+		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'O', 'D', 'R', SETTERS, 'wordAt', 'stageLeaf', 'stageNode', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...this.#shared.names.map(importLocalName)]).join('\n');
 	}
 
 }
