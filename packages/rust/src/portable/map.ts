@@ -79,7 +79,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -130,7 +130,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -195,7 +195,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -246,8 +246,8 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -259,16 +259,16 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -370,7 +370,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -474,7 +474,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -522,7 +522,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly pattern:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -648,7 +648,7 @@ export interface RustMap extends V.GrammarMap {
 								| V.Read<RustMap, 'expression.yield'>
 								| V.Read<RustMap, 'identifier'>
 								| V.Text<RustMap, 'identifier'>
-								| V.Read<RustMap, 'identifier.qualified'>
+								| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 								| V.Text<RustMap, 'identifier.receiver'>
 								| V.Read<RustMap, 'literal.boolean.false'>
 								| V.Read<RustMap, 'literal.boolean.true'>
@@ -695,6 +695,242 @@ export interface RustMap extends V.GrammarMap {
 								| T.StringLiteral.Parsed;
 						}
 				  >;
+			readonly $arms: {
+				readonly last_match_arm: V.Form<
+					'pattern',
+					never,
+					{
+						readonly body:
+							| V.Read<RustMap, 'expression.assignment'>
+							| V.Read<RustMap, 'expression.assignment.compound.add'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
+							| V.Read<RustMap, 'expression.assignment.compound.divide'>
+							| V.Read<RustMap, 'expression.assignment.compound.modulo'>
+							| V.Read<RustMap, 'expression.assignment.compound.multiply'>
+							| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
+							| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
+							| V.Read<RustMap, 'expression.assignment.compound.subtract'>
+							| V.Read<RustMap, 'expression.await'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.add'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
+							| V.Read<RustMap, 'expression.binary.bitwise.and'>
+							| V.Read<RustMap, 'expression.binary.bitwise.or'>
+							| V.Read<RustMap, 'expression.binary.bitwise.xor'>
+							| V.Read<RustMap, 'expression.binary.comparison.equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.greater'>
+							| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.less'>
+							| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
+							| V.Read<RustMap, 'expression.binary.logical.and'>
+							| V.Read<RustMap, 'expression.binary.logical.or'>
+							| V.Read<RustMap, 'expression.binary.shift.left'>
+							| V.Read<RustMap, 'expression.binary.shift.right'>
+							| V.Read<RustMap, 'expression.call'>
+							| V.Read<RustMap, 'expression.call.macro'>
+							| V.Read<RustMap, 'expression.call.member'>
+							| V.Read<RustMap, 'expression.call.qualified'>
+							| V.Read<RustMap, 'expression.cast.conversion'>
+							| V.Read<RustMap, 'expression.collection.list'>
+							| V.Read<RustMap, 'expression.collection.list.repeat'>
+							| V.Read<RustMap, 'expression.collection.struct'>
+							| V.Read<RustMap, 'expression.collection.tuple'>
+							| V.Read<RustMap, 'expression.instantiation'>
+							| V.Read<RustMap, 'expression.lambda'>
+							| V.Read<RustMap, 'expression.member'>
+							| V.Read<RustMap, 'expression.parenthesized'>
+							| V.Read<RustMap, 'expression.propagate'>
+							| V.Read<RustMap, 'expression.range.exclusive'>
+							| V.Read<RustMap, 'expression.range.inclusive'>
+							| V.Read<RustMap, 'expression.range.inclusive.legacy'>
+							| V.Read<RustMap, 'expression.reference'>
+							| V.Read<RustMap, 'expression.subscript'>
+							| V.Read<RustMap, 'expression.unary.deref'>
+							| V.Read<RustMap, 'expression.unary.negation'>
+							| V.Read<RustMap, 'expression.unary.not'>
+							| V.Text<RustMap, 'expression.unit'>
+							| V.Read<RustMap, 'expression.yield'>
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'statement.block'>
+							| V.Read<RustMap, 'statement.block.async'>
+							| V.Read<RustMap, 'statement.block.const'>
+							| V.Read<RustMap, 'statement.block.generator'>
+							| V.Read<RustMap, 'statement.block.try'>
+							| V.Read<RustMap, 'statement.block.unsafe'>
+							| V.Read<RustMap, 'statement.break'>
+							| V.Read<RustMap, 'statement.continue'>
+							| V.Read<RustMap, 'statement.if'>
+							| V.Read<RustMap, 'statement.loop'>
+							| V.Read<RustMap, 'statement.loop.for_each'>
+							| V.Read<RustMap, 'statement.loop.while'>
+							| V.Read<RustMap, 'statement.match'>
+							| V.Read<RustMap, 'statement.return'>
+							| '()'
+							| 'false'
+							| 'self'
+							| 'true'
+							| T.CharLiteralEscapedHex.Parsed
+							| T.CharLiteralEscapedSimple.Parsed
+							| T.CharLiteralEscapedUnicodeBraced.Parsed
+							| T.CharLiteralEscapedUnicodeFixed.Parsed
+							| T.CharLiteralPlain.Parsed
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed;
+					}
+				>;
+				readonly match_arm_block_ending: V.Form<
+					'pattern',
+					never,
+					{
+						readonly body:
+							| V.Read<RustMap, 'statement.block'>
+							| V.Read<RustMap, 'statement.block.async'>
+							| V.Read<RustMap, 'statement.block.const'>
+							| V.Read<RustMap, 'statement.block.generator'>
+							| V.Read<RustMap, 'statement.block.try'>
+							| V.Read<RustMap, 'statement.block.unsafe'>
+							| V.Read<RustMap, 'statement.if'>
+							| V.Read<RustMap, 'statement.loop'>
+							| V.Read<RustMap, 'statement.loop.for_each'>
+							| V.Read<RustMap, 'statement.loop.while'>
+							| V.Read<RustMap, 'statement.match'>;
+					}
+				>;
+				readonly match_arm_with_comma: V.Form<
+					'pattern',
+					never,
+					{
+						readonly body:
+							| V.Read<RustMap, 'expression.assignment'>
+							| V.Read<RustMap, 'expression.assignment.compound.add'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
+							| V.Read<RustMap, 'expression.assignment.compound.divide'>
+							| V.Read<RustMap, 'expression.assignment.compound.modulo'>
+							| V.Read<RustMap, 'expression.assignment.compound.multiply'>
+							| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
+							| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
+							| V.Read<RustMap, 'expression.assignment.compound.subtract'>
+							| V.Read<RustMap, 'expression.await'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.add'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
+							| V.Read<RustMap, 'expression.binary.bitwise.and'>
+							| V.Read<RustMap, 'expression.binary.bitwise.or'>
+							| V.Read<RustMap, 'expression.binary.bitwise.xor'>
+							| V.Read<RustMap, 'expression.binary.comparison.equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.greater'>
+							| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.less'>
+							| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
+							| V.Read<RustMap, 'expression.binary.logical.and'>
+							| V.Read<RustMap, 'expression.binary.logical.or'>
+							| V.Read<RustMap, 'expression.binary.shift.left'>
+							| V.Read<RustMap, 'expression.binary.shift.right'>
+							| V.Read<RustMap, 'expression.call'>
+							| V.Read<RustMap, 'expression.call.macro'>
+							| V.Read<RustMap, 'expression.call.member'>
+							| V.Read<RustMap, 'expression.call.qualified'>
+							| V.Read<RustMap, 'expression.cast.conversion'>
+							| V.Read<RustMap, 'expression.collection.list'>
+							| V.Read<RustMap, 'expression.collection.list.repeat'>
+							| V.Read<RustMap, 'expression.collection.struct'>
+							| V.Read<RustMap, 'expression.collection.tuple'>
+							| V.Read<RustMap, 'expression.instantiation'>
+							| V.Read<RustMap, 'expression.lambda'>
+							| V.Read<RustMap, 'expression.member'>
+							| V.Read<RustMap, 'expression.parenthesized'>
+							| V.Read<RustMap, 'expression.propagate'>
+							| V.Read<RustMap, 'expression.range.exclusive'>
+							| V.Read<RustMap, 'expression.range.inclusive'>
+							| V.Read<RustMap, 'expression.range.inclusive.legacy'>
+							| V.Read<RustMap, 'expression.reference'>
+							| V.Read<RustMap, 'expression.subscript'>
+							| V.Read<RustMap, 'expression.unary.deref'>
+							| V.Read<RustMap, 'expression.unary.negation'>
+							| V.Read<RustMap, 'expression.unary.not'>
+							| V.Text<RustMap, 'expression.unit'>
+							| V.Read<RustMap, 'expression.yield'>
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'statement.block'>
+							| V.Read<RustMap, 'statement.block.async'>
+							| V.Read<RustMap, 'statement.block.const'>
+							| V.Read<RustMap, 'statement.block.generator'>
+							| V.Read<RustMap, 'statement.block.try'>
+							| V.Read<RustMap, 'statement.block.unsafe'>
+							| V.Read<RustMap, 'statement.break'>
+							| V.Read<RustMap, 'statement.continue'>
+							| V.Read<RustMap, 'statement.if'>
+							| V.Read<RustMap, 'statement.loop'>
+							| V.Read<RustMap, 'statement.loop.for_each'>
+							| V.Read<RustMap, 'statement.loop.while'>
+							| V.Read<RustMap, 'statement.match'>
+							| V.Read<RustMap, 'statement.return'>
+							| '()'
+							| 'false'
+							| 'self'
+							| 'true'
+							| T.CharLiteralEscapedHex.Parsed
+							| T.CharLiteralEscapedSimple.Parsed
+							| T.CharLiteralEscapedUnicodeBraced.Parsed
+							| T.CharLiteralEscapedUnicodeFixed.Parsed
+							| T.CharLiteralPlain.Parsed
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed;
+					}
+				>;
+			};
 		};
 		readonly 'clause.import.list': {
 			readonly items:
@@ -704,7 +940,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -715,7 +951,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -725,7 +961,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -734,7 +970,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly pattern:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -837,7 +1073,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -944,7 +1180,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -1048,7 +1284,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -1119,7 +1355,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -1129,7 +1365,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -1221,7 +1457,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -1273,7 +1509,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -1283,7 +1519,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -1375,7 +1611,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -1427,7 +1663,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -1437,7 +1673,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -1529,7 +1765,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -1581,7 +1817,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -1591,7 +1827,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -1683,7 +1919,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -1735,7 +1971,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -1745,7 +1981,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -1837,7 +2073,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -1889,14 +2125,14 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -1906,7 +2142,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -1998,7 +2234,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -2050,7 +2286,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly implements:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.expression.instantiation'>;
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
@@ -2156,7 +2392,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -2166,7 +2402,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -2212,11 +2448,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -2226,7 +2462,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -2266,7 +2502,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -2276,7 +2512,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -2453,7 +2689,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -2563,7 +2799,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -2619,11 +2855,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -2633,7 +2869,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -2673,7 +2909,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -2683,7 +2919,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -2860,7 +3096,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -2970,7 +3206,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -3026,11 +3262,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -3040,7 +3276,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -3080,7 +3316,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -3090,7 +3326,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -3267,7 +3503,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -3377,7 +3613,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -3433,11 +3669,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -3447,7 +3683,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -3487,7 +3723,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -3497,7 +3733,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -3674,7 +3910,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -3784,7 +4020,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -3840,11 +4076,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -3854,7 +4090,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -3894,7 +4130,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -3904,7 +4140,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -4081,7 +4317,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -4191,7 +4427,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -4247,11 +4483,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -4261,7 +4497,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -4300,7 +4536,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -4308,7 +4544,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -4318,7 +4554,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -4495,7 +4731,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -4605,7 +4841,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -4661,11 +4897,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -4675,7 +4911,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -4715,7 +4951,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -4725,7 +4961,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -4773,11 +5009,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -4787,7 +5023,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -4827,7 +5063,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -4837,7 +5073,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -4885,11 +5121,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -4899,7 +5135,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -4939,7 +5175,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -4949,7 +5185,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -4997,11 +5233,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -5011,7 +5247,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -5051,7 +5287,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -5061,7 +5297,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -5109,11 +5345,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -5123,7 +5359,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -5163,7 +5399,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -5173,7 +5409,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -5221,11 +5457,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -5235,7 +5471,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -5274,7 +5510,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -5282,7 +5518,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -5292,7 +5528,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -5390,7 +5626,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -5401,7 +5637,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -5494,7 +5730,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -5608,7 +5844,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -5722,7 +5958,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -5836,7 +6072,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -5950,7 +6186,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -6010,7 +6246,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -6071,7 +6307,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -6185,7 +6421,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -6299,7 +6535,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -6413,7 +6649,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -6527,7 +6763,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -6641,7 +6877,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -6701,7 +6937,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -6762,7 +6998,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -6876,7 +7112,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -6990,7 +7226,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -7104,7 +7340,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -7218,7 +7454,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -7332,7 +7568,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -7392,7 +7628,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -7453,7 +7689,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -7506,7 +7742,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -7516,7 +7752,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -7552,6 +7788,10 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize';
 			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $arms: {
+				readonly attributed_ordered_field: V.Form<'type', 'name'>;
+				readonly field_declaration: V.Form<'name' | 'type'>;
+			};
 		};
 		readonly 'declaration.member.field.private': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -7559,7 +7799,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -7569,7 +7809,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -7605,6 +7845,10 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize';
 			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $arms: {
+				readonly attributed_ordered_field: V.Form<'type', 'name'>;
+				readonly field_declaration: V.Form<'name' | 'type'>;
+			};
 		};
 		readonly 'declaration.member.field.public': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -7612,7 +7856,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -7622,7 +7866,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -7658,6 +7902,10 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize';
 			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $arms: {
+				readonly attributed_ordered_field: V.Form<'type', 'name'>;
+				readonly field_declaration: V.Form<'name' | 'type'>;
+			};
 		};
 		readonly 'declaration.member.field.public.internal': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -7665,7 +7913,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -7675,7 +7923,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -7711,6 +7959,10 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize';
 			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $arms: {
+				readonly attributed_ordered_field: V.Form<'type', 'name'>;
+				readonly field_declaration: V.Form<'name' | 'type'>;
+			};
 		};
 		readonly 'declaration.member.field.public.parent': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -7718,7 +7970,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -7728,7 +7980,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -7764,6 +8016,10 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize';
 			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
+			readonly $arms: {
+				readonly attributed_ordered_field: V.Form<'type', 'name'>;
+				readonly field_declaration: V.Form<'name' | 'type'>;
+			};
 		};
 		readonly 'declaration.member.field.public.restricted': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -7771,14 +8027,14 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -7788,7 +8044,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -7824,17 +8080,21 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize';
 			readonly $forms: V.Form<'name' | 'path' | 'type'> | V.Form<'path' | 'type', 'name'>;
+			readonly $arms: {
+				readonly attributed_ordered_field: V.Form<'path' | 'type', 'name'>;
+				readonly field_declaration: V.Form<'name' | 'path' | 'type'>;
+			};
 		};
 		readonly 'declaration.member.method': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -7844,7 +8104,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -7884,7 +8144,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -7894,7 +8154,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -8071,7 +8331,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -8181,7 +8441,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -8237,11 +8497,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -8251,7 +8511,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -8291,7 +8551,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -8301,7 +8561,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -8478,7 +8738,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -8588,7 +8848,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -8644,11 +8904,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -8658,7 +8918,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -8698,7 +8958,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -8708,7 +8968,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -8885,7 +9145,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -8995,7 +9255,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -9051,11 +9311,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -9065,7 +9325,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -9105,7 +9365,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -9115,7 +9375,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -9292,7 +9552,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -9402,7 +9662,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -9458,11 +9718,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -9472,7 +9732,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -9512,7 +9772,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -9522,7 +9782,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -9699,7 +9959,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -9809,7 +10069,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -9865,11 +10125,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -9879,7 +10139,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -9918,7 +10178,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -9926,7 +10186,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -9936,7 +10196,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10113,7 +10373,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -10223,7 +10483,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -10279,11 +10539,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10293,7 +10553,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10333,7 +10593,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10343,7 +10603,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10391,11 +10651,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10405,7 +10665,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10445,7 +10705,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10455,7 +10715,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10503,11 +10763,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10517,7 +10777,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10557,7 +10817,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10567,7 +10827,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10615,11 +10875,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10629,7 +10889,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10669,7 +10929,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10679,7 +10939,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10727,11 +10987,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10741,7 +11001,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10781,7 +11041,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10791,7 +11051,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10839,11 +11099,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10853,7 +11113,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10892,7 +11152,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -10900,7 +11160,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10910,7 +11170,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -10958,11 +11218,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -10972,7 +11232,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11012,7 +11272,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11022,7 +11282,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11070,11 +11330,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11084,7 +11344,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11124,7 +11384,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11134,7 +11394,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11182,11 +11442,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11196,7 +11456,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11236,7 +11496,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11246,7 +11506,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11294,11 +11554,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11308,7 +11568,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11348,7 +11608,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11358,7 +11618,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11406,11 +11666,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11420,7 +11680,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11460,7 +11720,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11470,7 +11730,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11518,11 +11778,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11532,7 +11792,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11571,7 +11831,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -11579,7 +11839,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11589,7 +11849,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11637,11 +11897,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11651,7 +11911,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11691,7 +11951,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -11701,7 +11961,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -11878,7 +12138,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -11988,7 +12248,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -12044,11 +12304,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -12058,7 +12318,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -12098,7 +12358,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -12108,7 +12368,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -12285,7 +12545,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -12395,7 +12655,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -12451,11 +12711,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -12465,7 +12725,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -12505,7 +12765,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -12515,7 +12775,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -12692,7 +12952,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -12802,7 +13062,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -12858,11 +13118,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -12872,7 +13132,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -12912,7 +13172,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -12922,7 +13182,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -13099,7 +13359,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -13209,7 +13469,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -13265,11 +13525,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -13279,7 +13539,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -13319,7 +13579,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -13329,7 +13589,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -13506,7 +13766,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -13616,7 +13876,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -13672,11 +13932,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -13686,7 +13946,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -13725,7 +13985,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -13733,7 +13993,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -13743,7 +14003,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -13920,7 +14180,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -14030,7 +14290,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -14179,6 +14439,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';';
 			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $arms: {
+				readonly mod_item_external: V.Form<'name', 'statements'>;
+				readonly mod_item_inline: V.Form<'name' | 'statements'>;
+			};
 		};
 		readonly 'declaration.module.foreign': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
@@ -14279,6 +14543,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';';
 			readonly $forms: V.Form<'extern', 'statements'> | V.Form<'extern' | 'statements'>;
+			readonly $arms: {
+				readonly foreign_mod_item_body: V.Form<'extern' | 'statements', 'name'>;
+				readonly foreign_mod_item_semi: V.Form<'extern', 'name' | 'statements'>;
+			};
 		};
 		readonly 'declaration.module.private': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -14378,6 +14646,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';';
 			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $arms: {
+				readonly mod_item_external: V.Form<'name', 'statements'>;
+				readonly mod_item_inline: V.Form<'name' | 'statements'>;
+			};
 		};
 		readonly 'declaration.module.public': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -14477,6 +14749,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';';
 			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $arms: {
+				readonly mod_item_external: V.Form<'name', 'statements'>;
+				readonly mod_item_inline: V.Form<'name' | 'statements'>;
+			};
 		};
 		readonly 'declaration.module.public.internal': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -14576,6 +14852,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';';
 			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $arms: {
+				readonly mod_item_external: V.Form<'name', 'statements'>;
+				readonly mod_item_inline: V.Form<'name' | 'statements'>;
+			};
 		};
 		readonly 'declaration.module.public.parent': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -14675,13 +14955,17 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';';
 			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
+			readonly $arms: {
+				readonly mod_item_external: V.Form<'name', 'statements'>;
+				readonly mod_item_inline: V.Form<'name' | 'statements'>;
+			};
 		};
 		readonly 'declaration.module.public.restricted': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -14781,13 +15065,17 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';';
 			readonly $forms: V.Form<'name' | 'path', 'statements'> | V.Form<'name' | 'path' | 'statements'>;
+			readonly $arms: {
+				readonly mod_item_external: V.Form<'name' | 'path', 'statements'>;
+				readonly mod_item_inline: V.Form<'name' | 'path' | 'statements'>;
+			};
 		};
 		readonly 'declaration.parameter': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
 			readonly name:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -14838,7 +15126,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -14848,7 +15136,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -14889,6 +15177,166 @@ export interface RustMap extends V.GrammarMap {
 				| V.Form<'name', 'attributes' | 'type'>
 				| V.Form<'name' | 'type'>
 				| V.Form<'attributes' | 'type', 'name'>;
+			readonly $arms: {
+				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name'>;
+				readonly closure_parameter: V.Form<
+					never,
+					'attributes' | 'type',
+					{
+						readonly name:
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.number.negative'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'pattern.declaration.variable'>
+							| V.Text<RustMap, 'pattern.element.struct.base'>
+							| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
+							| V.Read<RustMap, 'pattern.expression.call.construct'>
+							| V.Read<RustMap, 'pattern.expression.call.macro'>
+							| V.Read<RustMap, 'pattern.expression.collection.list'>
+							| V.Read<RustMap, 'pattern.expression.collection.tuple'>
+							| V.Read<RustMap, 'pattern.expression.instantiation'>
+							| V.Read<RustMap, 'pattern.expression.parenthesized'>
+							| V.Read<RustMap, 'pattern.expression.range.exclusive'>
+							| V.Read<RustMap, 'pattern.expression.range.inclusive'>
+							| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
+							| V.Read<RustMap, 'pattern.expression.reference'>
+							| V.Read<RustMap, 'pattern.statement.block.const'>
+							| V.Text<RustMap, 'pattern.wildcard'>
+							| '..'
+							| '_'
+							| 'false'
+							| 'true'
+							| T.CharLiteralEscapedHex.Parsed
+							| T.CharLiteralEscapedSimple.Parsed
+							| T.CharLiteralEscapedUnicodeBraced.Parsed
+							| T.CharLiteralEscapedUnicodeFixed.Parsed
+							| T.CharLiteralPlain.Parsed
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed;
+					}
+				>;
+				readonly parameter: V.Form<
+					never,
+					never,
+					{
+						readonly name:
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.number.negative'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'pattern.declaration.variable'>
+							| V.Text<RustMap, 'pattern.element.struct.base'>
+							| V.Read<RustMap, 'pattern.expression.call.construct'>
+							| V.Read<RustMap, 'pattern.expression.call.macro'>
+							| V.Read<RustMap, 'pattern.expression.collection.list'>
+							| V.Read<RustMap, 'pattern.expression.collection.tuple'>
+							| V.Read<RustMap, 'pattern.expression.instantiation'>
+							| V.Read<RustMap, 'pattern.expression.parenthesized'>
+							| V.Read<RustMap, 'pattern.expression.range.exclusive'>
+							| V.Read<RustMap, 'pattern.expression.range.inclusive'>
+							| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
+							| V.Read<RustMap, 'pattern.expression.reference'>
+							| V.Read<RustMap, 'pattern.statement.block.const'>
+							| V.Text<RustMap, 'pattern.wildcard'>
+							| '..'
+							| '_'
+							| 'false'
+							| 'true'
+							| T.CharLiteralEscapedHex.Parsed
+							| T.CharLiteralEscapedSimple.Parsed
+							| T.CharLiteralEscapedUnicodeBraced.Parsed
+							| T.CharLiteralEscapedUnicodeFixed.Parsed
+							| T.CharLiteralPlain.Parsed
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed;
+						readonly type:
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+							| V.Read<RustMap, 'type.abstract'>
+							| V.Read<RustMap, 'type.dynamic'>
+							| V.Read<RustMap, 'type.dynamic.bare'>
+							| V.Read<RustMap, 'type.expression.call.macro'>
+							| V.Read<RustMap, 'type.expression.collection.list'>
+							| V.Read<RustMap, 'type.expression.collection.list.sized'>
+							| V.Read<RustMap, 'type.expression.collection.tuple'>
+							| V.Read<RustMap, 'type.expression.function'>
+							| V.Read<RustMap, 'type.expression.instantiation'>
+							| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
+							| V.Read<RustMap, 'type.expression.reference'>
+							| V.Read<RustMap, 'type.expression.reference.raw'>
+							| V.Text<RustMap, 'type.expression.unit'>
+							| V.Text<RustMap, 'type.primitive.boolean'>
+							| V.Text<RustMap, 'type.primitive.character'>
+							| V.Text<RustMap, 'type.primitive.floating.float32'>
+							| V.Text<RustMap, 'type.primitive.floating.float64'>
+							| V.Text<RustMap, 'type.primitive.integral.int128'>
+							| V.Text<RustMap, 'type.primitive.integral.int16'>
+							| V.Text<RustMap, 'type.primitive.integral.int32'>
+							| V.Text<RustMap, 'type.primitive.integral.int64'>
+							| V.Text<RustMap, 'type.primitive.integral.int8'>
+							| V.Text<RustMap, 'type.primitive.integral.size'>
+							| V.Text<RustMap, 'type.primitive.never'>
+							| V.Text<RustMap, 'type.primitive.string'>
+							| '!'
+							| '()'
+							| 'bool'
+							| 'char'
+							| 'f32'
+							| 'f64'
+							| 'i128'
+							| 'i16'
+							| 'i32'
+							| 'i64'
+							| 'i8'
+							| 'isize'
+							| 'str'
+							| 'u128'
+							| 'u16'
+							| 'u32'
+							| 'u64'
+							| 'u8'
+							| 'usize';
+					}
+				>;
+			};
 		};
 		readonly 'declaration.parameter.receiver': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -14896,7 +15344,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -14906,7 +15354,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -14942,6 +15390,10 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize';
 			readonly $forms: V.Form<'type', 'lifetime'> | V.Form<never, 'type'>;
+			readonly $arms: {
+				readonly receiver_parameter_declaration: V.Form<'type', 'lifetime'>;
+				readonly self_parameter: V.Form<never, 'type'>;
+			};
 		};
 		readonly 'declaration.parameter.variadic': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -14949,7 +15401,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly pattern:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -15161,7 +15613,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -15179,16 +15631,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -15345,16 +15797,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -15511,16 +15963,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -15677,16 +16129,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -15843,16 +16295,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -16009,16 +16461,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -16164,7 +16616,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -16195,12 +16647,26 @@ export interface RustMap extends V.GrammarMap {
 						never,
 						{
 							readonly fields: readonly (
-								| V.Read<RustMap, 'declaration.member.field'>
-								| V.Read<RustMap, 'declaration.member.field.private'>
-								| V.Read<RustMap, 'declaration.member.field.public'>
-								| V.Read<RustMap, 'declaration.member.field.public.internal'>
-								| V.Read<RustMap, 'declaration.member.field.public.parent'>
-								| V.Read<RustMap, 'declaration.member.field.public.restricted'>
+								| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+								| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+								| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+								| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+								| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+								| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>
+							)[];
+						}
+				  >
+				| V.Form<
+						'name',
+						never,
+						{
+							readonly fields: readonly (
+								| V.Read<RustMap, 'declaration.member.field', 'attributed_ordered_field'>
+								| V.Read<RustMap, 'declaration.member.field.private', 'attributed_ordered_field'>
+								| V.Read<RustMap, 'declaration.member.field.public', 'attributed_ordered_field'>
+								| V.Read<RustMap, 'declaration.member.field.public.internal', 'attributed_ordered_field'>
+								| V.Read<RustMap, 'declaration.member.field.public.parent', 'attributed_ordered_field'>
+								| V.Read<RustMap, 'declaration.member.field.public.restricted', 'attributed_ordered_field'>
 							)[];
 						}
 				  >;
@@ -16208,12 +16674,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.private': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16224,12 +16690,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.public': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16240,12 +16706,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.public.internal': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16256,12 +16722,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.public.parent': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16272,17 +16738,17 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.public.restricted': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -16295,12 +16761,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.tuple': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'attributed_ordered_field'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16311,12 +16777,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.tuple.private': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'attributed_ordered_field'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16327,12 +16793,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.tuple.public': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'attributed_ordered_field'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16343,12 +16809,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.tuple.public.internal': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'attributed_ordered_field'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16359,12 +16825,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.tuple.public.parent': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'attributed_ordered_field'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16375,17 +16841,17 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.tuple.public.restricted': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'attributed_ordered_field'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'attributed_ordered_field'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -16452,7 +16918,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -16472,7 +16938,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly value:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -16482,7 +16948,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -16528,16 +16994,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -16590,7 +17056,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly value:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -16600,7 +17066,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -16647,7 +17113,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly value:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -16657,7 +17123,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -16704,7 +17170,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly value:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -16714,7 +17180,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -16761,7 +17227,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly value:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -16771,7 +17237,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -16814,7 +17280,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -16825,7 +17291,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly value:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -16835,7 +17301,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -16875,12 +17341,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.union': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16891,12 +17357,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.union.private': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16907,12 +17373,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.union.public': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16923,12 +17389,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.union.public.internal': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16939,12 +17405,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.union.public.parent': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -16955,17 +17421,17 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.union.public.restricted': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -16983,16 +17449,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -17030,7 +17496,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly default:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -17040,7 +17506,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -17086,16 +17552,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -17171,7 +17637,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -17181,7 +17647,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -17223,7 +17689,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly name:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -17272,7 +17738,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -17282,7 +17748,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -17374,7 +17840,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -17420,6 +17886,14 @@ export interface RustMap extends V.GrammarMap {
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'type', 'alternative'> | V.Form<'name'>;
+			readonly $arms: {
+				readonly let_declaration: V.Form<'name'>;
+				readonly static_item: V.Form<
+					'type',
+					'alternative',
+					{ readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'> }
+				>;
+			};
 		};
 		readonly 'declaration.variable.private': {
 			readonly alternative: never;
@@ -17427,7 +17901,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -17437,7 +17911,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -17529,7 +18003,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -17582,7 +18056,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -17592,7 +18066,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -17684,7 +18158,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -17737,7 +18211,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -17747,7 +18221,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -17839,7 +18313,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -17892,7 +18366,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -17902,7 +18376,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -17994,7 +18468,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -18047,14 +18521,14 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -18064,7 +18538,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -18156,7 +18630,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -18262,7 +18736,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -18313,7 +18787,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounded:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -18323,7 +18797,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -18364,16 +18838,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -18422,16 +18896,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -18527,7 +19001,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -18643,7 +19117,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -18689,6 +19163,14 @@ export interface RustMap extends V.GrammarMap {
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name', 'value'> | V.Form<'name' | 'value'>;
+			readonly $arms: {
+				readonly field_initializer: V.Form<'name' | 'value'>;
+				readonly shorthand_field_initializer: V.Form<
+					never,
+					'value',
+					{ readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'> }
+				>;
+			};
 		};
 		readonly 'element.type_argument': {
 			readonly argument:
@@ -18696,7 +19178,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -18721,7 +19203,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -18775,16 +19257,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -18826,7 +19308,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -18836,7 +19318,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -18932,7 +19414,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -19034,7 +19516,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -19139,7 +19621,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -19241,7 +19723,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -19345,7 +19827,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -19447,7 +19929,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -19552,7 +20034,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -19654,7 +20136,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -19759,7 +20241,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -19861,7 +20343,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -19966,7 +20448,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -20068,7 +20550,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -20173,7 +20655,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -20275,7 +20757,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -20380,7 +20862,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -20482,7 +20964,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -20587,7 +21069,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -20689,7 +21171,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -20794,7 +21276,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -20896,7 +21378,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -21001,7 +21483,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -21103,7 +21585,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -21208,7 +21690,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -21310,7 +21792,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -21415,7 +21897,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -21520,7 +22002,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -21622,7 +22104,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -21726,7 +22208,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -21828,7 +22310,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -21933,7 +22415,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -22035,7 +22517,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -22140,7 +22622,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -22242,7 +22724,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -22347,7 +22829,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -22449,7 +22931,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -22554,7 +23036,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -22656,7 +23138,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -22761,7 +23243,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -22863,7 +23345,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -22968,7 +23450,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -23070,7 +23552,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -23175,7 +23657,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -23277,7 +23759,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -23382,7 +23864,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -23484,7 +23966,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -23589,7 +24071,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -23691,7 +24173,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -23796,7 +24278,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -23898,7 +24380,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -24003,7 +24485,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -24105,7 +24587,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -24210,7 +24692,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -24312,7 +24794,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -24417,7 +24899,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -24519,7 +25001,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -24624,7 +25106,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -24726,7 +25208,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -24831,7 +25313,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -24933,7 +25415,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -25038,7 +25520,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -25140,7 +25622,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -25245,7 +25727,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -25347,7 +25829,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -25453,7 +25935,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -25551,7 +26033,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -25607,7 +26089,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly callee:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>;
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: never;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
@@ -25670,7 +26152,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -25719,7 +26201,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.member'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>;
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
@@ -25782,7 +26264,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -25831,7 +26313,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.member'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>;
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
@@ -25893,7 +26375,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -25941,7 +26423,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -25951,7 +26433,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -26047,7 +26529,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -26151,7 +26633,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -26254,7 +26736,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -26306,7 +26788,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier_in_expression_position'>
 				| V.Read<RustMap, 'type.expression.instantiation.turbofish'>;
 			readonly $forms: V.Form<'fields' | 'type'>;
 		};
@@ -26369,7 +26851,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -26421,7 +26903,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.member'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>;
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
 			readonly $forms: V.Form<'function', never, {}, 'typeArguments'>;
 		};
@@ -26483,7 +26965,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -26528,11 +27010,11 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly parameters: V.Read<RustMap, 'declaration.parameter'>;
+			readonly parameters: V.Read<RustMap, 'declaration.parameter', 'closure_parameter' | 'parameter'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -26542,7 +27024,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -26719,7 +27201,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -26829,7 +27311,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -26875,6 +27357,10 @@ export interface RustMap extends V.GrammarMap {
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'parameters', 'returnType'> | V.Form<'parameters', 'body'>;
+			readonly $arms: {
+				readonly closure_expression_block: V.Form<'parameters', 'body'>;
+				readonly closure_expression_expr: V.Form<'parameters', 'returnType'>;
+			};
 		};
 		readonly 'expression.member': {
 			readonly object:
@@ -26934,7 +27420,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -27049,7 +27535,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -27154,7 +27640,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -27259,7 +27745,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -27361,7 +27847,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -27466,7 +27952,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -27568,7 +28054,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -27618,6 +28104,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Form<'start', 'end'>
 				| V.Form<'end', 'start'>
 				| V.Form<'end' | 'start'>;
+			readonly $arms: {
+				readonly range_expression_bounded: V.Form<'end' | 'start'>;
+				readonly range_expression_lower_bounded: V.Form<'start', 'end'>;
+				readonly range_expression_unbounded: V.Form<never, 'end' | 'start'>;
+				readonly range_expression_upper_bounded: V.Form<'end', 'start'>;
+			};
 		};
 		readonly 'expression.range.inclusive': {
 			readonly end:
@@ -27677,7 +28169,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -27779,7 +28271,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -27884,7 +28376,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -27986,7 +28478,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -28091,7 +28583,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -28196,7 +28688,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -28298,7 +28790,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -28403,7 +28895,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -28507,7 +28999,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -28612,7 +29104,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -28717,7 +29209,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -28825,7 +29317,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -29014,7 +29506,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -29085,7 +29577,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly qualifier:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
 				| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
 				| V.Read<RustMap, 'type.qualified'>
@@ -29100,7 +29592,7 @@ export interface RustMap extends V.GrammarMap {
 							readonly qualifier?:
 								| V.Read<RustMap, 'identifier'>
 								| V.Text<RustMap, 'identifier'>
-								| V.Read<RustMap, 'identifier.qualified'>
+								| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 								| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
 								| V.Read<RustMap, 'type.qualified'>
 								| 'crate'
@@ -29114,7 +29606,7 @@ export interface RustMap extends V.GrammarMap {
 							readonly qualifier?:
 								| V.Read<RustMap, 'identifier'>
 								| V.Text<RustMap, 'identifier'>
-								| V.Read<RustMap, 'identifier.qualified'>
+								| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 								| V.Read<RustMap, 'type.expression.instantiation'>
 								| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
 								| V.Read<RustMap, 'type.qualified'>
@@ -29122,6 +29614,53 @@ export interface RustMap extends V.GrammarMap {
 								| 'super';
 						}
 				  >;
+			readonly $arms: {
+				readonly scoped_identifier: V.Form<
+					'name',
+					never,
+					{
+						readonly qualifier?:
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+							| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
+							| V.Read<RustMap, 'type.qualified'>
+							| 'crate'
+							| 'super';
+					}
+				>;
+				readonly scoped_type_identifier: V.Form<
+					never,
+					never,
+					{
+						readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+						readonly qualifier?:
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+							| V.Read<RustMap, 'type.expression.instantiation'>
+							| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
+							| V.Read<RustMap, 'type.qualified'>
+							| 'crate'
+							| 'super';
+					}
+				>;
+				readonly scoped_type_identifier_in_expression_position: V.Form<
+					never,
+					never,
+					{
+						readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+						readonly qualifier?:
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+							| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
+							| V.Read<RustMap, 'type.qualified'>
+							| 'crate'
+							| 'super';
+					}
+				>;
+			};
 		};
 		readonly 'identifier.receiver': {
 			readonly $text: PortableTexts['identifier.receiver'];
@@ -29134,6 +29673,30 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'literal.character': {
 			readonly content: V.Read<RustMap, 'literal.string.escape'> | string;
 			readonly $forms: V.Form<'content', '$value'> | V.Form<'$value', 'content'>;
+			readonly $arms: {
+				readonly char_literal_empty: V.Form<'$value', 'content'>;
+				readonly char_literal_escaped_hex: V.Form<
+					never,
+					'$value',
+					{ readonly content: V.Read<RustMap, 'literal.string.escape'> }
+				>;
+				readonly char_literal_escaped_simple: V.Form<
+					never,
+					'$value',
+					{ readonly content: V.Read<RustMap, 'literal.string.escape'> }
+				>;
+				readonly char_literal_escaped_unicode_braced: V.Form<
+					never,
+					'$value',
+					{ readonly content: V.Read<RustMap, 'literal.string.escape'> }
+				>;
+				readonly char_literal_escaped_unicode_fixed: V.Form<
+					never,
+					'$value',
+					{ readonly content: V.Read<RustMap, 'literal.string.escape'> }
+				>;
+				readonly char_literal_plain: V.Form<never, '$value', { readonly content: string }>;
+			};
 		};
 		readonly 'literal.number.float': {
 			readonly $forms: V.Form<'$value'>;
@@ -29241,6 +29804,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'literal.string.escape': {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
+			readonly $arms: {
+				readonly escape_sequence_hex: V.Form<'$value', 'elements'>;
+				readonly escape_sequence_simple: V.Form<'$value', 'elements'>;
+				readonly escape_sequence_unicode_braced: V.Form<'$value', 'elements'>;
+				readonly escape_sequence_unicode_fixed: V.Form<'$value', 'elements'>;
+			};
 		};
 		readonly 'literal.string.raw': {
 			readonly $forms: V.Form<'$value'>;
@@ -29255,9 +29824,9 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'macro.token_tree.bracket'>
 				| V.Read<RustMap, 'macro.token_tree.paren'>;
 			readonly transcriber:
-				| V.Read<RustMap, 'macro.token_tree.brace'>
-				| V.Read<RustMap, 'macro.token_tree.bracket'>
-				| V.Read<RustMap, 'macro.token_tree.paren'>;
+				| V.Read<RustMap, 'macro.token_tree.brace', 'token_tree_brace'>
+				| V.Read<RustMap, 'macro.token_tree.bracket', 'token_tree_bracket'>
+				| V.Read<RustMap, 'macro.token_tree.paren', 'token_tree_paren'>;
 			readonly $forms: V.Form<'matcher' | 'transcriber'>;
 		};
 		readonly 'macro.group': {
@@ -29911,6 +30480,130 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
+			readonly $arms: {
+				readonly token_repetition: V.Form<
+					never,
+					never,
+					{
+						readonly tokens?: readonly (
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'macro.identifier.metavariable'>
+							| V.Read<RustMap, 'macro.repetition.one_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_one', 'token_repetition'>
+							| V.Read<RustMap, 'macro.token_tree.brace', 'token_tree_brace'>
+							| V.Read<RustMap, 'macro.token_tree.bracket', 'token_tree_bracket'>
+							| V.Read<RustMap, 'macro.token_tree.paren', 'token_tree_paren'>
+							| '!'
+							| '!='
+							| '#'
+							| '%'
+							| '%='
+							| '&'
+							| '&&'
+							| '&='
+							| "'"
+							| '*'
+							| '*='
+							| '+'
+							| '+='
+							| ','
+							| '-'
+							| '-='
+							| '->'
+							| '.'
+							| '..'
+							| '...'
+							| '..='
+							| '/'
+							| '/='
+							| ':'
+							| '::'
+							| ';'
+							| '<'
+							| '<<'
+							| '<<='
+							| '<='
+							| '='
+							| '=='
+							| '=>'
+							| '>'
+							| '>='
+							| '>>'
+							| '>>='
+							| '?'
+							| '@'
+							| '^'
+							| '^='
+							| '_'
+							| 'as'
+							| 'async'
+							| 'await'
+							| 'break'
+							| 'const'
+							| 'continue'
+							| 'crate'
+							| 'default'
+							| 'enum'
+							| 'false'
+							| 'fn'
+							| 'for'
+							| 'gen'
+							| 'if'
+							| 'impl'
+							| 'let'
+							| 'loop'
+							| 'match'
+							| 'mod'
+							| 'mut'
+							| 'pub'
+							| 'return'
+							| 'self'
+							| 'static'
+							| 'struct'
+							| 'super'
+							| 'trait'
+							| 'true'
+							| 'type'
+							| 'union'
+							| 'unsafe'
+							| 'use'
+							| 'where'
+							| 'while'
+							| '|'
+							| '|='
+							| '||'
+							| T.CharLiteralEscapedHex.Parsed
+							| T.CharLiteralEscapedSimple.Parsed
+							| T.CharLiteralEscapedUnicodeBraced.Parsed
+							| T.CharLiteralEscapedUnicodeFixed.Parsed
+							| T.CharLiteralPlain.Parsed
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed
+						)[];
+					}
+				>;
+			};
 		};
 		readonly 'macro.repetition.zero_or_more': {
 			readonly separator: string;
@@ -30044,6 +30737,130 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
+			readonly $arms: {
+				readonly token_repetition: V.Form<
+					never,
+					never,
+					{
+						readonly tokens?: readonly (
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'macro.identifier.metavariable'>
+							| V.Read<RustMap, 'macro.repetition.one_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_one', 'token_repetition'>
+							| V.Read<RustMap, 'macro.token_tree.brace', 'token_tree_brace'>
+							| V.Read<RustMap, 'macro.token_tree.bracket', 'token_tree_bracket'>
+							| V.Read<RustMap, 'macro.token_tree.paren', 'token_tree_paren'>
+							| '!'
+							| '!='
+							| '#'
+							| '%'
+							| '%='
+							| '&'
+							| '&&'
+							| '&='
+							| "'"
+							| '*'
+							| '*='
+							| '+'
+							| '+='
+							| ','
+							| '-'
+							| '-='
+							| '->'
+							| '.'
+							| '..'
+							| '...'
+							| '..='
+							| '/'
+							| '/='
+							| ':'
+							| '::'
+							| ';'
+							| '<'
+							| '<<'
+							| '<<='
+							| '<='
+							| '='
+							| '=='
+							| '=>'
+							| '>'
+							| '>='
+							| '>>'
+							| '>>='
+							| '?'
+							| '@'
+							| '^'
+							| '^='
+							| '_'
+							| 'as'
+							| 'async'
+							| 'await'
+							| 'break'
+							| 'const'
+							| 'continue'
+							| 'crate'
+							| 'default'
+							| 'enum'
+							| 'false'
+							| 'fn'
+							| 'for'
+							| 'gen'
+							| 'if'
+							| 'impl'
+							| 'let'
+							| 'loop'
+							| 'match'
+							| 'mod'
+							| 'mut'
+							| 'pub'
+							| 'return'
+							| 'self'
+							| 'static'
+							| 'struct'
+							| 'super'
+							| 'trait'
+							| 'true'
+							| 'type'
+							| 'union'
+							| 'unsafe'
+							| 'use'
+							| 'where'
+							| 'while'
+							| '|'
+							| '|='
+							| '||'
+							| T.CharLiteralEscapedHex.Parsed
+							| T.CharLiteralEscapedSimple.Parsed
+							| T.CharLiteralEscapedUnicodeBraced.Parsed
+							| T.CharLiteralEscapedUnicodeFixed.Parsed
+							| T.CharLiteralPlain.Parsed
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed
+						)[];
+					}
+				>;
+			};
 		};
 		readonly 'macro.repetition.zero_or_one': {
 			readonly separator: string;
@@ -30177,6 +30994,130 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
+			readonly $arms: {
+				readonly token_repetition: V.Form<
+					never,
+					never,
+					{
+						readonly tokens?: readonly (
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'macro.identifier.metavariable'>
+							| V.Read<RustMap, 'macro.repetition.one_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_one', 'token_repetition'>
+							| V.Read<RustMap, 'macro.token_tree.brace', 'token_tree_brace'>
+							| V.Read<RustMap, 'macro.token_tree.bracket', 'token_tree_bracket'>
+							| V.Read<RustMap, 'macro.token_tree.paren', 'token_tree_paren'>
+							| '!'
+							| '!='
+							| '#'
+							| '%'
+							| '%='
+							| '&'
+							| '&&'
+							| '&='
+							| "'"
+							| '*'
+							| '*='
+							| '+'
+							| '+='
+							| ','
+							| '-'
+							| '-='
+							| '->'
+							| '.'
+							| '..'
+							| '...'
+							| '..='
+							| '/'
+							| '/='
+							| ':'
+							| '::'
+							| ';'
+							| '<'
+							| '<<'
+							| '<<='
+							| '<='
+							| '='
+							| '=='
+							| '=>'
+							| '>'
+							| '>='
+							| '>>'
+							| '>>='
+							| '?'
+							| '@'
+							| '^'
+							| '^='
+							| '_'
+							| 'as'
+							| 'async'
+							| 'await'
+							| 'break'
+							| 'const'
+							| 'continue'
+							| 'crate'
+							| 'default'
+							| 'enum'
+							| 'false'
+							| 'fn'
+							| 'for'
+							| 'gen'
+							| 'if'
+							| 'impl'
+							| 'let'
+							| 'loop'
+							| 'match'
+							| 'mod'
+							| 'mut'
+							| 'pub'
+							| 'return'
+							| 'self'
+							| 'static'
+							| 'struct'
+							| 'super'
+							| 'trait'
+							| 'true'
+							| 'type'
+							| 'union'
+							| 'unsafe'
+							| 'use'
+							| 'where'
+							| 'while'
+							| '|'
+							| '|='
+							| '||'
+							| T.CharLiteralEscapedHex.Parsed
+							| T.CharLiteralEscapedSimple.Parsed
+							| T.CharLiteralEscapedUnicodeBraced.Parsed
+							| T.CharLiteralEscapedUnicodeFixed.Parsed
+							| T.CharLiteralPlain.Parsed
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed
+						)[];
+					}
+				>;
+			};
 		};
 		readonly 'macro.token_tree': {
 			readonly tokens:
@@ -30441,6 +31382,130 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
+			readonly $arms: {
+				readonly token_tree_brace: V.Form<
+					never,
+					never,
+					{
+						readonly tokens?: readonly (
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'macro.identifier.metavariable'>
+							| V.Read<RustMap, 'macro.repetition.one_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_one', 'token_repetition'>
+							| V.Read<RustMap, 'macro.token_tree.brace', 'token_tree_brace'>
+							| V.Read<RustMap, 'macro.token_tree.bracket', 'token_tree_bracket'>
+							| V.Read<RustMap, 'macro.token_tree.paren', 'token_tree_paren'>
+							| '!'
+							| '!='
+							| '#'
+							| '%'
+							| '%='
+							| '&'
+							| '&&'
+							| '&='
+							| "'"
+							| '*'
+							| '*='
+							| '+'
+							| '+='
+							| ','
+							| '-'
+							| '-='
+							| '->'
+							| '.'
+							| '..'
+							| '...'
+							| '..='
+							| '/'
+							| '/='
+							| ':'
+							| '::'
+							| ';'
+							| '<'
+							| '<<'
+							| '<<='
+							| '<='
+							| '='
+							| '=='
+							| '=>'
+							| '>'
+							| '>='
+							| '>>'
+							| '>>='
+							| '?'
+							| '@'
+							| '^'
+							| '^='
+							| '_'
+							| 'as'
+							| 'async'
+							| 'await'
+							| 'break'
+							| 'const'
+							| 'continue'
+							| 'crate'
+							| 'default'
+							| 'enum'
+							| 'false'
+							| 'fn'
+							| 'for'
+							| 'gen'
+							| 'if'
+							| 'impl'
+							| 'let'
+							| 'loop'
+							| 'match'
+							| 'mod'
+							| 'mut'
+							| 'pub'
+							| 'return'
+							| 'self'
+							| 'static'
+							| 'struct'
+							| 'super'
+							| 'trait'
+							| 'true'
+							| 'type'
+							| 'union'
+							| 'unsafe'
+							| 'use'
+							| 'where'
+							| 'while'
+							| '|'
+							| '|='
+							| '||'
+							| T.CharLiteralEscapedHex.Parsed
+							| T.CharLiteralEscapedSimple.Parsed
+							| T.CharLiteralEscapedUnicodeBraced.Parsed
+							| T.CharLiteralEscapedUnicodeFixed.Parsed
+							| T.CharLiteralPlain.Parsed
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed
+						)[];
+					}
+				>;
+			};
 		};
 		readonly 'macro.token_tree.bracket': {
 			readonly tokens:
@@ -30573,6 +31638,130 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
+			readonly $arms: {
+				readonly token_tree_bracket: V.Form<
+					never,
+					never,
+					{
+						readonly tokens?: readonly (
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'macro.identifier.metavariable'>
+							| V.Read<RustMap, 'macro.repetition.one_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_one', 'token_repetition'>
+							| V.Read<RustMap, 'macro.token_tree.brace', 'token_tree_brace'>
+							| V.Read<RustMap, 'macro.token_tree.bracket', 'token_tree_bracket'>
+							| V.Read<RustMap, 'macro.token_tree.paren', 'token_tree_paren'>
+							| '!'
+							| '!='
+							| '#'
+							| '%'
+							| '%='
+							| '&'
+							| '&&'
+							| '&='
+							| "'"
+							| '*'
+							| '*='
+							| '+'
+							| '+='
+							| ','
+							| '-'
+							| '-='
+							| '->'
+							| '.'
+							| '..'
+							| '...'
+							| '..='
+							| '/'
+							| '/='
+							| ':'
+							| '::'
+							| ';'
+							| '<'
+							| '<<'
+							| '<<='
+							| '<='
+							| '='
+							| '=='
+							| '=>'
+							| '>'
+							| '>='
+							| '>>'
+							| '>>='
+							| '?'
+							| '@'
+							| '^'
+							| '^='
+							| '_'
+							| 'as'
+							| 'async'
+							| 'await'
+							| 'break'
+							| 'const'
+							| 'continue'
+							| 'crate'
+							| 'default'
+							| 'enum'
+							| 'false'
+							| 'fn'
+							| 'for'
+							| 'gen'
+							| 'if'
+							| 'impl'
+							| 'let'
+							| 'loop'
+							| 'match'
+							| 'mod'
+							| 'mut'
+							| 'pub'
+							| 'return'
+							| 'self'
+							| 'static'
+							| 'struct'
+							| 'super'
+							| 'trait'
+							| 'true'
+							| 'type'
+							| 'union'
+							| 'unsafe'
+							| 'use'
+							| 'where'
+							| 'while'
+							| '|'
+							| '|='
+							| '||'
+							| T.CharLiteralEscapedHex.Parsed
+							| T.CharLiteralEscapedSimple.Parsed
+							| T.CharLiteralEscapedUnicodeBraced.Parsed
+							| T.CharLiteralEscapedUnicodeFixed.Parsed
+							| T.CharLiteralPlain.Parsed
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed
+						)[];
+					}
+				>;
+			};
 		};
 		readonly 'macro.token_tree.paren': {
 			readonly tokens:
@@ -30705,6 +31894,130 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
+			readonly $arms: {
+				readonly token_tree_paren: V.Form<
+					never,
+					never,
+					{
+						readonly tokens?: readonly (
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'macro.identifier.metavariable'>
+							| V.Read<RustMap, 'macro.repetition.one_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_more', 'token_repetition'>
+							| V.Read<RustMap, 'macro.repetition.zero_or_one', 'token_repetition'>
+							| V.Read<RustMap, 'macro.token_tree.brace', 'token_tree_brace'>
+							| V.Read<RustMap, 'macro.token_tree.bracket', 'token_tree_bracket'>
+							| V.Read<RustMap, 'macro.token_tree.paren', 'token_tree_paren'>
+							| '!'
+							| '!='
+							| '#'
+							| '%'
+							| '%='
+							| '&'
+							| '&&'
+							| '&='
+							| "'"
+							| '*'
+							| '*='
+							| '+'
+							| '+='
+							| ','
+							| '-'
+							| '-='
+							| '->'
+							| '.'
+							| '..'
+							| '...'
+							| '..='
+							| '/'
+							| '/='
+							| ':'
+							| '::'
+							| ';'
+							| '<'
+							| '<<'
+							| '<<='
+							| '<='
+							| '='
+							| '=='
+							| '=>'
+							| '>'
+							| '>='
+							| '>>'
+							| '>>='
+							| '?'
+							| '@'
+							| '^'
+							| '^='
+							| '_'
+							| 'as'
+							| 'async'
+							| 'await'
+							| 'break'
+							| 'const'
+							| 'continue'
+							| 'crate'
+							| 'default'
+							| 'enum'
+							| 'false'
+							| 'fn'
+							| 'for'
+							| 'gen'
+							| 'if'
+							| 'impl'
+							| 'let'
+							| 'loop'
+							| 'match'
+							| 'mod'
+							| 'mut'
+							| 'pub'
+							| 'return'
+							| 'self'
+							| 'static'
+							| 'struct'
+							| 'super'
+							| 'trait'
+							| 'true'
+							| 'type'
+							| 'union'
+							| 'unsafe'
+							| 'use'
+							| 'where'
+							| 'while'
+							| '|'
+							| '|='
+							| '||'
+							| T.CharLiteralEscapedHex.Parsed
+							| T.CharLiteralEscapedSimple.Parsed
+							| T.CharLiteralEscapedUnicodeBraced.Parsed
+							| T.CharLiteralEscapedUnicodeFixed.Parsed
+							| T.CharLiteralPlain.Parsed
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed
+						)[];
+					}
+				>;
+			};
 		};
 		readonly 'modifier.extern': {
 			readonly abi:
@@ -30720,7 +32033,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -30731,7 +32044,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly pattern:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -30777,6 +32090,11 @@ export interface RustMap extends V.GrammarMap {
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<'name' | 'pattern'>;
+			readonly $arms: {
+				readonly captured_pattern: V.Form<'name' | 'pattern'>;
+				readonly mut_pattern: V.Form<'name'>;
+				readonly ref_pattern: V.Form<'name'>;
+			};
 		};
 		readonly 'pattern.element.struct.base': {
 			readonly $text: PortableTexts['pattern.element.struct.base'];
@@ -30786,7 +32104,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly pattern:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -30833,12 +32151,16 @@ export interface RustMap extends V.GrammarMap {
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'member', 'pattern'> | V.Form<'member' | 'pattern'>;
+			readonly $arms: {
+				readonly field_pattern_named: V.Form<'member' | 'pattern'>;
+				readonly field_pattern_shorthand: V.Form<'member', 'pattern'>;
+			};
 		};
 		readonly 'pattern.expression.binary.logical.or': {
 			readonly patterns:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -30889,7 +32211,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly arguments:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -30942,9 +32264,33 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier' | 'scoped_type_identifier_in_expression_position'>
 				| V.Read<RustMap, 'type.expression.instantiation.turbofish'>;
 			readonly $forms: V.Form<'fields' | 'type', 'arguments'> | V.Form<'arguments' | 'type', 'fields'>;
+			readonly $arms: {
+				readonly struct_pattern: V.Form<
+					'fields',
+					'arguments',
+					{
+						readonly type:
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier_in_expression_position'>
+							| V.Read<RustMap, 'type.expression.instantiation.turbofish'>;
+					}
+				>;
+				readonly tuple_struct_pattern: V.Form<
+					'arguments',
+					'fields',
+					{
+						readonly type:
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+							| V.Read<RustMap, 'type.expression.instantiation.turbofish'>;
+					}
+				>;
+			};
 		};
 		readonly 'pattern.expression.call.macro': {
 			readonly arguments:
@@ -30954,14 +32300,14 @@ export interface RustMap extends V.GrammarMap {
 			readonly callee:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>;
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'pattern.expression.collection.list': {
 			readonly elements:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31012,7 +32358,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly elements:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31063,7 +32409,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>;
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
 			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
@@ -31071,7 +32417,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly pattern:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31123,7 +32469,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly end:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31158,7 +32504,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly start:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31196,7 +32542,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly end:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31231,7 +32577,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly start:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31264,12 +32610,17 @@ export interface RustMap extends V.GrammarMap {
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'start', 'end'> | V.Form<'end', 'start'> | V.Form<'end' | 'start'>;
+			readonly $arms: {
+				readonly range_pattern_bounded: V.Form<'end' | 'start'>;
+				readonly range_pattern_lower_bounded: V.Form<'start', 'end'>;
+				readonly range_pattern_upper_bounded: V.Form<'end', 'start'>;
+			};
 		};
 		readonly 'pattern.expression.range.inclusive': {
 			readonly end:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31304,7 +32655,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly start:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31337,12 +32688,16 @@ export interface RustMap extends V.GrammarMap {
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'end', 'start'> | V.Form<'end' | 'start'>;
+			readonly $arms: {
+				readonly range_pattern_bounded: V.Form<'end' | 'start'>;
+				readonly range_pattern_upper_bounded: V.Form<'end', 'start'>;
+			};
 		};
 		readonly 'pattern.expression.range.inclusive.legacy': {
 			readonly end:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31377,7 +32732,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly start:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31415,7 +32770,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly pattern:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -31602,7 +32957,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -31712,7 +33067,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -31905,7 +33260,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -32015,7 +33370,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -32205,7 +33560,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -32315,7 +33670,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -32505,7 +33860,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -32615,7 +33970,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -32805,7 +34160,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -32915,7 +34270,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -33105,7 +34460,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -33215,7 +34570,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -33405,7 +34760,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -33515,7 +34870,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -33619,7 +34974,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -33733,7 +35088,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -33920,7 +35275,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -34030,7 +35385,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -34085,7 +35440,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -34099,7 +35454,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -34113,7 +35468,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -34127,7 +35482,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -34141,7 +35496,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -34155,14 +35510,14 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
 			readonly path:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -34312,7 +35667,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -34422,7 +35777,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -34526,7 +35881,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -34714,7 +36069,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -34770,7 +36125,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly target:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -34873,7 +36228,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -34980,7 +36335,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -35168,7 +36523,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -35278,7 +36633,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -35384,7 +36739,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -35489,7 +36844,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -35543,10 +36898,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>;
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>;
 			readonly $forms: V.Form<never, never, {}, 'bounds'>;
 		};
 		readonly 'type.dynamic': {
@@ -35557,10 +36912,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>;
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>;
 			readonly $forms: V.Form<never, never, {}, 'bounds'>;
 		};
 		readonly 'type.dynamic.bare': {
@@ -35571,10 +36926,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>;
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>;
 			readonly $forms: V.Form<never, never, {}, 'bounds'>;
 		};
 		readonly 'type.expression.call.macro': {
@@ -35585,14 +36940,14 @@ export interface RustMap extends V.GrammarMap {
 			readonly callee:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>;
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'type.expression.collection.list': {
 			readonly element:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -35602,7 +36957,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -35643,7 +36998,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly element:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -35653,7 +37008,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -35745,7 +37100,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
@@ -35796,7 +37151,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly elements:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -35806,7 +37161,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -35846,11 +37201,11 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.function': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly parameters:
-				| V.Read<RustMap, 'declaration.parameter'>
+				| V.Read<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -35860,7 +37215,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -35899,7 +37254,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -35909,7 +37264,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -35947,18 +37302,22 @@ export interface RustMap extends V.GrammarMap {
 			readonly trait:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>;
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
 				| V.Read<RustMap, 'declaration.type_parameter.value'>;
 			readonly $forms: V.Form<'trait', 'extern' | 'typeParameters'> | V.Form<never, 'trait'>;
+			readonly $arms: {
+				readonly function_type_fn_form: V.Form<never, 'trait'>;
+				readonly function_type_trait_form: V.Form<'trait', 'extern' | 'typeParameters'>;
+			};
 		};
 		readonly 'type.expression.instantiation': {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>;
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
 			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
@@ -35966,7 +37325,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>;
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
 			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
@@ -35974,7 +37333,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -35984,7 +37343,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -36027,9 +37386,9 @@ export interface RustMap extends V.GrammarMap {
 							readonly type:
 								| V.Read<RustMap, 'identifier'>
 								| V.Text<RustMap, 'identifier'>
-								| V.Read<RustMap, 'identifier.qualified'>
+								| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 								| V.Read<RustMap, 'type.dynamic.bare'>
-								| V.Read<RustMap, 'type.expression.function'>
+								| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 								| V.Read<RustMap, 'type.expression.instantiation'>;
 						}
 				  >
@@ -36040,7 +37399,7 @@ export interface RustMap extends V.GrammarMap {
 							readonly type:
 								| V.Read<RustMap, 'identifier'>
 								| V.Text<RustMap, 'identifier'>
-								| V.Read<RustMap, 'identifier.qualified'>
+								| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 								| V.Read<RustMap, 'type.abstract'>
 								| V.Read<RustMap, 'type.dynamic'>
 								| V.Read<RustMap, 'type.dynamic.bare'>
@@ -36050,7 +37409,7 @@ export interface RustMap extends V.GrammarMap {
 								| V.Read<RustMap, 'type.expression.collection.tuple'>
 								| V.Read<RustMap, 'type.expression.function'>
 								| V.Read<RustMap, 'type.expression.instantiation'>
-								| V.Read<RustMap, 'type.expression.parenthesized'>
+								| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 								| V.Read<RustMap, 'type.expression.reference'>
 								| V.Read<RustMap, 'type.expression.reference.raw'>
 								| V.Text<RustMap, 'type.expression.unit'>
@@ -36087,13 +37446,82 @@ export interface RustMap extends V.GrammarMap {
 								| 'usize';
 						}
 				  >;
+			readonly $arms: {
+				readonly parenthesized_trait_bound: V.Form<
+					never,
+					never,
+					{
+						readonly type:
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+							| V.Read<RustMap, 'type.dynamic.bare'>
+							| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
+							| V.Read<RustMap, 'type.expression.instantiation'>;
+					}
+				>;
+				readonly parenthesized_type: V.Form<
+					never,
+					never,
+					{
+						readonly type:
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+							| V.Read<RustMap, 'type.abstract'>
+							| V.Read<RustMap, 'type.dynamic'>
+							| V.Read<RustMap, 'type.dynamic.bare'>
+							| V.Read<RustMap, 'type.expression.call.macro'>
+							| V.Read<RustMap, 'type.expression.collection.list'>
+							| V.Read<RustMap, 'type.expression.collection.list.sized'>
+							| V.Read<RustMap, 'type.expression.collection.tuple'>
+							| V.Read<RustMap, 'type.expression.function'>
+							| V.Read<RustMap, 'type.expression.instantiation'>
+							| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
+							| V.Read<RustMap, 'type.expression.reference'>
+							| V.Read<RustMap, 'type.expression.reference.raw'>
+							| V.Text<RustMap, 'type.expression.unit'>
+							| V.Text<RustMap, 'type.primitive.boolean'>
+							| V.Text<RustMap, 'type.primitive.character'>
+							| V.Text<RustMap, 'type.primitive.floating.float32'>
+							| V.Text<RustMap, 'type.primitive.floating.float64'>
+							| V.Text<RustMap, 'type.primitive.integral.int128'>
+							| V.Text<RustMap, 'type.primitive.integral.int16'>
+							| V.Text<RustMap, 'type.primitive.integral.int32'>
+							| V.Text<RustMap, 'type.primitive.integral.int64'>
+							| V.Text<RustMap, 'type.primitive.integral.int8'>
+							| V.Text<RustMap, 'type.primitive.integral.size'>
+							| V.Text<RustMap, 'type.primitive.never'>
+							| V.Text<RustMap, 'type.primitive.string'>
+							| '!'
+							| '()'
+							| 'bool'
+							| 'char'
+							| 'f32'
+							| 'f64'
+							| 'i128'
+							| 'i16'
+							| 'i32'
+							| 'i64'
+							| 'i8'
+							| 'isize'
+							| 'str'
+							| 'u128'
+							| 'u16'
+							| 'u32'
+							| 'u64'
+							| 'u8'
+							| 'usize';
+					}
+				>;
+			};
 		};
 		readonly 'type.expression.reference': {
 			readonly lifetime: V.Read<RustMap, 'identifier.lifetime'>;
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -36103,7 +37531,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -36144,7 +37572,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -36154,7 +37582,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -36237,16 +37665,16 @@ export interface RustMap extends V.GrammarMap {
 			readonly trait:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait_form'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
@@ -36284,7 +37712,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.dynamic.bare'>
@@ -36294,7 +37722,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>

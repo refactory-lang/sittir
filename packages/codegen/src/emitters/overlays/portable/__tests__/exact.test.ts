@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { generate } from '../../../../generate.ts';
-import { exactSlotsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
+import { exactSetsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
 import type { PortableMapInput } from '../portable-map.ts';
 import { tmpdir } from 'node:os';
 import { SHARED_HOOK_MS } from './shared-generated.ts';
@@ -47,7 +47,7 @@ const exactOf = (grammar: string): Promise<ExactSlots> => {
 	return made;
 };
 
-describe('exactSlotsOf', () => {
+describe('exactSetsOf', () => {
 	it('keeps the paths a slot holds uncollapsed, where the role they share would admit the whole namespace', () => {
 		expect(setAt('attribute', 'path').kinds).toEqual(['identifier', 'identifier.qualified']);
 	});
@@ -81,7 +81,7 @@ describe('exactSlotsOf', () => {
 		const input = mapInputs.get('rust')!;
 		const [path, slot, kind] = [...exact].flatMap(([path, at]) => [...at].flatMap(([slot, set]) => set.raw.map((arm) => [path, slot, arm.kind] as const))).find(([at, name, held]) => !reasonsAt(exact, at, name, held).includes('preset') && input.routes.readEntries.has(held))!;
 		expect(reasonsAt(exact, path, slot, kind)).not.toContain('preset');
-		const carried = exactSlotsOf({ ...input, presetCarried: new Set(input.routes.readEntries.get(kind)) });
+		const { slots: carried } = exactSetsOf({ ...input, presetCarried: new Set(input.routes.readEntries.get(kind)) });
 		expect(reasonsAt(carried, path, slot, kind)).toContain('preset');
 	}, 30_000);
 
@@ -102,7 +102,7 @@ describe('exactSlotsOf', () => {
 	});
 });
 
-describe('exactSlotsOf, python', () => {
+describe('exactSetsOf, python', () => {
 	let python: ExactSlots;
 
 	beforeAll(async () => {
@@ -135,7 +135,7 @@ describe('exactSlotsOf, python', () => {
 	});
 });
 
-describe('exactSlotsOf, typescript', () => {
+describe('exactSetsOf, typescript', () => {
 	let typescript: ExactSlots;
 
 	beforeAll(async () => {

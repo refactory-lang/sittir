@@ -3,7 +3,7 @@ import type { PortableCondition } from '@sittir/types';
 import type { GrammarInput, GrammarRoutes, ReadEntry } from '../../../bindings/routes.ts';
 import type { KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
-import { exactReadsOf, exactSlotsOf, type ExactReads, type ExactSlots } from './exact.ts';
+import { exactReadsOf, exactSetsOf, type ExactReads, type ExactSlots } from './exact.ts';
 import { emitGrammarMap, type GrammarMapOutput } from './grammar-map.ts';
 
 export interface PortableMapInput {
@@ -27,6 +27,6 @@ export interface PortableMapOutput extends GrammarMapOutput {
 
 export function emitPortableMap(input: PortableMapInput): PortableMapOutput {
 	const reads = exactReadsOf(input);
-	const exact = exactSlotsOf(input, reads);
-	return { ...emitGrammarMap(input, exact), exact, reads };
+	const exact = exactSetsOf(input, reads);
+	return { ...emitGrammarMap(input, exact), exact: exact.slots, reads };
 }

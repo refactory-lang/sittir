@@ -104,6 +104,8 @@ type FormsAt<G extends GrammarMap, P> = [P] extends [keyof G['overrides']]
 		: []
 	: [];
 
+type ArmsAt<G extends GrammarMap, P, A> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $arms: infer Arms } ? (A extends keyof Arms ? Arms[A] : never) : never) : never;
+
 type NonEmptyOf<T> = T extends readonly (infer E)[] ? NonEmptyArray<E> : T;
 
 type TwoOrMoreOf<T> = T extends readonly (infer E)[] ? TwoOrMoreArray<E> : T;
@@ -127,7 +129,9 @@ export type Formed<G extends GrammarMap, R> = R extends { readonly $path: infer 
 		: R
 	: R;
 
-export type Read<G extends GrammarMap, P extends keyof Paths<G>> = NamedModifiers<G, Formed<G, Paths<G>[P]>> | Valued<G, Paths<G>[P]>;
+export type Read<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> =
+	| NamedModifiers<G, [A] extends [never] ? Formed<G, Paths<G>[P]> : Applied<Paths<G>[P], ArmsAt<G, P, A>>>
+	| Valued<G, Paths<G>[P]>;
 
 type Defaults<G extends GrammarMap> = Paths<Contract<G['features']>>;
 
@@ -168,6 +172,8 @@ type MemberMisfit<
 > = P extends keyof Defaults<G>
 	? M extends '$forms'
 		? FormMisfit<G, P, G['overrides'][P][M]>
+		: M extends '$arms'
+		? FormMisfit<G, P, G['overrides'][P][M][keyof G['overrides'][P][M]]>
 		: M extends '$text'
 			? [G['overrides'][P][M]] extends [string]
 				? P extends keyof TextPaths['texts']
