@@ -228,6 +228,15 @@ picks among structurally distinct candidates.
 Strict ⊆ loose: a prebuilt node that fits the slot passes through untouched
 and is never re-interpreted.
 
+The generated coercers hold all of this as code, never as tables read at run
+time (the user, 2026-12-23: "I don't like using generated tables at run time",
+then "Close it, generate code"). Each distinct slot has one function: a
+`switch` on the kind id, the slot's own texts and patterns, and direct calls to
+the builders. No kind name is looked up or compared, and no builder is found by
+name. The portable builders follow the same rule. Today's coercer modules still
+read tables (a leaf registry, kind lists per slot, a map from kind name to
+coercer), which go in one change for every grammar.
+
 | # | input | becomes | condition (all slot-driven) |
 | --- | --- | --- | --- |
 | 1 | string | a text leaf | the slot admits leaf kinds; matched by the leaf's own pattern |
