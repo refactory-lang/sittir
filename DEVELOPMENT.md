@@ -67,6 +67,11 @@ for an idle machine fails. In this repository Bun also follows the `paths` of
 `tsconfig.json` from built files, so a script in `dist` gets the other packages'
 sources there.
 
+Deriving the C# join seams takes about 11 GB of memory on Bun, twice what it
+takes on Node. The generator derives them when the C# parser has changed, and
+`packages/codegen/src/__tests__/join-seams-fresh.test.ts` always does. On Bun,
+run that file on its own and leave it out of the full run with `--exclude`.
+
 ### Compiling a codemod
 
 ```bash
