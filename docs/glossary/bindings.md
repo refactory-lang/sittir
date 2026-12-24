@@ -1270,7 +1270,7 @@ A kind `readKinds` produces for a claim, and whether the member's fixed text dec
 
 ### `packages/codegen/src/bindings/routes.ts::comparedText`
 
-The one text an `eq` predicate compares its capture with, or undefined for a predicate that compares two captures, takes several texts or uses another operator. A capture so compared always holds that text on the claim's nodes: `guaranteedBy` pins it where the capture is private (`_self`), and the typed portable module types a captured slot as it.
+The one text an `eq` predicate compares its capture with, or undefined for a predicate that compares two captures, takes several texts or uses another operator. A capture so compared always holds that text on the claim's nodes: `guaranteedBy` pins it where the capture is private (`_self`).
 
 ### `packages/codegen/src/bindings/routes.ts::comparesOwnText`
 
@@ -1504,7 +1504,7 @@ The name of a grammar package's bindings file. The bindings path, compile, gener
 
 ### `packages/codegen/src/bindings/derive.ts::wildcardUnrouted`
 
-Every required member of a path that a kind reached by a wildcard claim of that path has no route for, one line per claimed kind and path: the kinds a claimed node is read as share its line. A read through such an entry still owes the path's interface, so each line is a conformance gap the build stage closes; the ratchet test in the tools inventory pins the list until then.
+Every required member of a path that a kind reached by a wildcard claim of that path has no route for, one line per claimed kind and path: the kinds a claimed node is read as share its line. A read through such an entry still owes the path's interface, so each line is a gap in the bindings; the ratchet test in the tools inventory pins the list.
 
 ### `packages/codegen/src/bindings/facts.ts::MatchRead`
 

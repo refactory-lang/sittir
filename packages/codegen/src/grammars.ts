@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BINDINGS_MODULE, GRAMMAR_ENTRY, GRAMMAR_LAYERS, type GrammarName, grammarTypePrefix, NATIVE_TARGETS, nativeBindingRelDir, nativeCrateRelDir, NODE_MODEL_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_TABLE_FILE, PORTABLE_TYPE_TESTS, UPSTREAM_WASM, upstreamPackage } from '@sittir/model/grammars';
+import { BINDINGS_MODULE, GRAMMAR_ENTRY, GRAMMAR_LAYERS, type GrammarName, grammarTypePrefix, NATIVE_TARGETS, nativeBindingRelDir, nativeCrateRelDir, NODE_MODEL_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_TABLE_FILE, UPSTREAM_WASM, upstreamPackage } from '@sittir/model/grammars';
 import type { PortableBuildTable } from '@sittir/model/portable-table';
 
 export interface GrammarPackage {
@@ -18,7 +18,7 @@ export const PACKAGES_DIR = join(REPO_ROOT, 'packages');
 export type GrammarLayer = (typeof GRAMMAR_LAYERS)[number];
 export const SCANNER_SOURCES: readonly string[] = ['scanner.c', 'scanner.cc'];
 export const TRACKED_SCANNER_COPIES: readonly string[] = [...SCANNER_SOURCES, 'common/scanner.h'];
-export const PORTABLE_FITS_TEST = PORTABLE_TYPE_TESTS.replace('*', 'map-fits');
+export const PORTABLE_FITS_TEST = 'tests/map-fits.portable.test-d.ts';
 export const PORTABLE_SURFACE_FILE = 'portable/index.ts';
 export type NodeModelFile = typeof NODE_MODEL_FILE | typeof PORTABLE_NODE_MODEL_FILE | typeof PORTABLE_TABLE_FILE;
 

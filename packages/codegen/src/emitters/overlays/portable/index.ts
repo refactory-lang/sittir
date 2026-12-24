@@ -17,18 +17,18 @@ import { uncoveredListPresets } from './list-presets.ts';
 import type { Body } from '@sittir/model/render-body';
 import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotSubjectOf } from './read-tests.ts';
 import { emitPortableSurface } from './surface.ts';
-import { emitPortableTyped, type PortableTypedOutput } from './typed.ts';
+import { emitPortableMap, type PortableMapOutput } from './portable-map.ts';
 import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE } from './grammar-map.ts';
 import type { ExactSet, ExactSlots } from './exact.ts';
 import { type PortableBuildTable, readsEmptyWhenAbsent, tableSeats } from '@sittir/model/portable-table';
 import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 
-const withHeldSlots = (table: PortableBuildTable, typed: ExactSlots): PortableBuildTable => {
+const withHeldSlots = (table: PortableBuildTable, exact: ExactSlots): PortableBuildTable => {
 	const holding = new Map<number, Set<string>>();
 	for (const seat of tableSeats(table))
 		for (const { name } of (seat.within ?? []).flatMap((container) => container.slots ?? [])) for (const kind of seat.kinds) (holding.get(kind) ?? holding.set(kind, new Set()).get(kind)!).add(name);
-	const statedOf = (path: string, kinds: readonly number[]): readonly string[] => [...new Set(kinds.flatMap((kind) => [...(holding.get(kind) ?? [])]))].filter((name) => typed.get(path)?.has(name) === true).sort(byCodepoint);
+	const statedOf = (path: string, kinds: readonly number[]): readonly string[] => [...new Set(kinds.flatMap((kind) => [...(holding.get(kind) ?? [])]))].filter((name) => exact.get(path)?.has(name) === true).sort(byCodepoint);
 	return {
 		...table,
 		paths: Object.fromEntries(
@@ -44,7 +44,7 @@ export interface PortableOutputs {
 	readonly nodeModel: string;
 	readonly surface: string;
 	readonly emit: PortableEmitInput<PortableBuildTable>;
-	readonly typed: PortableTypedOutput;
+	readonly map: PortableMapOutput;
 	readonly pickDiagnostics: readonly PickDiagnostic[];
 }
 
@@ -115,22 +115,22 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	if (uncovered.length > 0)
 		throw new Error(`portable: a preset whose route crosses a list is never one value to a read, so a claim or fact has to test what it writes; none does for ${uncovered.join('; ')}`);
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
-	const typed = emitPortableTyped({ routes, input, nodeMap, kindEntries, readTest, table: build.table, presetCarried: build.presetCarried, covered: new Set(coverage.map(({ entry }) => entry)), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
+	const map = emitPortableMap({ routes, input, nodeMap, kindEntries, readTest, table: build.table, presetCarried: build.presetCarried, covered: new Set(coverage.map(({ entry }) => entry)), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
 	return {
 		emit: {
 			grammar: input.grammar,
 			map: grammarMapName(input.grammar),
 			node: grammarNodeTypeName(nodeMap.name),
 			imports: { vocabulary: VOCABULARY_MODULE, builders: moduleSpecifier(PORTABLE_BUILD_FILE, 'ir-strict.ts'), map: moduleSpecifier(PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE), utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: moduleSpecifier(PORTABLE_BUILD_FILE, 'types.ts'), internal: moduleSpecifier(PORTABLE_BUILD_FILE, 'types-internal.ts'), surface: '@sittir/types', words: moduleSpecifier(PORTABLE_BUILD_FILE, REFUSED_WORDS_FILE) },
-			table: withHeldSlots(build.table, typed.slots),
-			slots: emitSlotsOf(typed.slots, typed.exact, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)?.optional === true),
-			viewed: typed.reads.viewed,
-			textPaths: typed.reads.textPaths,
-			textInputs: typed.textInputs,
-			textValues: typed.textValues,
+			table: withHeldSlots(build.table, map.slots),
+			slots: emitSlotsOf(map.slots, map.exact, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)?.optional === true),
+			viewed: map.reads.viewed,
+			textPaths: map.reads.textPaths,
+			textInputs: map.textInputs,
+			textValues: map.textValues,
 			textKinds: [...input.vocabulary.kinds.keys()].filter((path) => textKind(input.vocabulary, path)).sort(byCodepoint),
-			modifiers: Object.fromEntries(typed.modifiers),
-			facts: Object.fromEntries(typed.facts),
+			modifiers: Object.fromEntries(map.modifiers),
+			facts: Object.fromEntries(map.facts),
 			holes: build.holes,
 			readsEmptyWhenAbsent: Object.fromEntries(
 				Object.entries(build.table.paths).flatMap(([path, row]) => {
@@ -141,23 +141,23 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			textChoices: build.textChoices,
 			valueBuilds: Object.fromEntries(Object.entries(build.table.values ?? {}).filter(([path]) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has('$value'))),
 			ownTextClaims: ownTextClaimsOf(routes.readEntries, readTest, nodeMap),
-			decided: Object.fromEntries(typed.decided.map(([path, slotKinds]) => [path, Object.fromEntries(slotKinds)])),
+			decided: Object.fromEntries(map.decided.map(([path, slotKinds]) => [path, Object.fromEntries(slotKinds)])),
 			narrowings: Object.fromEntries([...foldNarrowingsOf(nodeMap, kindEntries).keys()].flatMap((member) => (member.kindId === undefined ? [] : [[member.kindId, foldNarrowingNameOf(member)] as const]))),
-			copies: typed.copies,
+			copies: map.copies,
 			folds: Object.fromEntries(
 				[...nodeMap.nodes.values()].flatMap((node) =>
 					node.foldedKinds === undefined ? [] : [node, ...node.foldedKinds].flatMap((shown) => (shown.kindId === undefined ? [] : [[shown.kindId, node.typeName] as const]))
 				)
 			),
-			tails: Object.fromEntries(typed.tails.map(([path, slotTails]) => [path, Object.fromEntries(slotTails.map(([slot, at]) => [slot, Object.fromEntries(at)]))]))
+			tails: Object.fromEntries(map.tails.map(([path, slotTails]) => [path, Object.fromEntries(slotTails.map(([slot, at]) => [slot, Object.fromEntries(at)]))]))
 		},
-		typed,
+		map,
 		pickDiagnostics: [
 			...build.diagnostics,
 			...routes.unplaced.map(
 				(claim): PickDiagnostic => ({ code: 'portable-claim-unplaced', path: claim.vocab, kinds: [claim.kind ?? (claim.token === undefined ? '(_)' : `"${claim.token}"`)] })
 			),
-			...[...typed.slots].flatMap(([path, sets]) =>
+			...[...map.slots].flatMap(([path, sets]) =>
 				[...sets].flatMap(([slot, set]) =>
 					Object.entries(set.narrowings)
 						.filter(([child, admitted]) => set.kinds.includes(child) && (admitted.length === 0 || admitted.some((names) => names.length > 1)))

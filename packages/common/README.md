@@ -17,10 +17,9 @@ The language descriptor supplies the generated API and native binding. There is 
 For a language with bindings, `api: 'portable'` returns an engine over the cross-language vocabulary. It parses source into plain structures, each named by its vocabulary path in `$path`, and builds nodes from them with one function per path:
 
 ```ts
-import { createEngine } from '@sittir/common';
 import python from '@sittir/python';
 
-using py = await createEngine(python, { api: 'portable' });
+using py = await python.createEngine({ api: 'portable' });
 const file = py.parse('a = 1\n');
 file.$path; // "file"
 

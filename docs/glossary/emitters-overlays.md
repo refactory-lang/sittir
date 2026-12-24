@@ -266,9 +266,9 @@ A bound grammar's two portable outputs from one route resolution: `node-model-po
 
 The portable overlay's two emitted files: the routes model (`node-model-portable.json5`) and the typed surface (`portable/index.ts`).
 
-### `packages/codegen/src/emitters/overlays/portable/index.ts::PortableOutputs::typed`
+### `packages/codegen/src/emitters/overlays/portable/index.ts::PortableOutputs::map`
 
-The typed portable module, emitted from the same routes as the other portable outputs.
+The grammar's map with its exact sets (`PortableMapOutput`), from the same routes as the other portable outputs.
 
 ### `packages/codegen/src/emitters/overlays/portable/surface.ts::emitPortableSurface`
 
@@ -279,75 +279,35 @@ What the portable surface is emitted from: the grammar's node union type name (`
 
 Its `aliases` are those the grammar's composition holds: each gets a node with `$namespace`, and a row stamps the `targets` its aliases reach.
 
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedInput`
+### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::PortableMapInput`
 
-The inputs of the typed portable module: the read routes, the grammar input, the vocabulary, the node map and the kind entries that `emitPortableTyped` reads.
+What a grammar's portable map is written from: the read routes, the grammar input, the node map, the kind entries and the build table.
 
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedInput::routes`
+### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::PortableMapInput::routes`
 
 The grammar's read routes: for each kind, the vocabulary entries it claims and the member routes of each.
 
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedInput::input`
+### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::PortableMapInput::input`
 
 The grammar input the bindings were derived from, which supplies the model the reads are typed against.
 
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedInput::nodeMap`
+### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::PortableMapInput::nodeMap`
 
 The node map that gives each kind its type name and, through the kind entries, its kind id.
 
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedInput::kindEntries`
+### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::PortableMapInput::kindEntries`
 
-The kind enumeration entries, which give each kind the id that the typed module's kind lookups use.
+The kind enumeration entries, which give each kind its id.
 
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedUnemitted`
+### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::PortableMapOutput`
 
-A read entry or member that the typed emitter skipped, with the reason. Its kind and vocabulary name the entry; its member names the member when the skip is per member.
+A grammar's map (`GrammarMapOutput`) with the exact sets its slots are typed from and the paths the grammar reads as structures and as text. The build and the projection emitters take the same sets, so a slot's type, its build and its read agree.
 
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedUnemitted::kind`
+### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::emitPortableMap`
 
-The grammar kind of the skipped read entry.
+The one derivation of a grammar's exact sets and of the map written from them: `exactReadsOf`, `exactSlotsOf` over those reads, then `emitGrammarMap`.
 
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedUnemitted::vocab`
-
-The vocabulary path the skipped entry reads into.
-
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedUnemitted::slot`
-
-The member the skip applies to, when the skip is per member. Absent when the whole entry was skipped.
-
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedUnemitted::reason`
-
-Why the emitter skipped the entry or member.
-
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedOutput`
-
-The generated typed module: its source text and the reads the emitter skipped. `emitPortableTyped` returns it.
-
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedOutput::source`
-
-The module source, written to the portable typed file.
-
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedOutput::unemitted`
-
-The reads the emitter skipped, each with its reason.
-
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PORTABLE_TYPED_FILE`
-
-The file name the typed module is written under, in the `.sittir` directory.
-
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PORTABLE_TYPED_TSCONFIG`
-
-The name of the tsconfig that type-checks the typed module on its own, beside it in the `.sittir` directory.
-
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::emitPortableTyped`
-
-Emits one grammar's typed portable module as source text, with the reads the emitter could not type. Each read entry becomes a factory function bound to its kind. The module's views, its per-kind view map, its backward view and its enum view map are derived from the routes and the model. A leaf no claim names whose text varies is typed as `string`, since the reader gives its text. Reads that cannot be typed go to `unemitted` and are not emitted as code.
-
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::portableTsconfigText`
-
-The text of the tsconfig that type-checks the typed module together with the grammar's portable type tests. It is written beside the module in the `.sittir` directory.
-
-### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedOutput::fits`
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::GrammarMapOutput::fits`
 
 The source of the map's fit assertion, written to `PORTABLE_FITS_TEST`. The map module carries no assertion of its own, so it type-checks while it still has misfits.
 
@@ -358,10 +318,6 @@ Per path in the portable map, the sorted unique flags of its build arms, in code
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapInputsOf`
 
 Per path in the portable map, the input shapes that path accepts, sorted by codepoint. A text-built path always accepts a bare `string`, and a number or boolean path accepts its scalars (`scalarInputsOf`), so a slot whose type holds it admits a bare number or that bare boolean. A path whose scalar build is shared with another path's build also accepts `{ readonly $path; readonly $value }` for the owning path.
-
-### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapNeverOf`
-
-Predicate for the map's `never` members: true when a path's member has an exact set with no arms, so the member is typed `never` on that path.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapNodesOf`
 
@@ -409,7 +365,7 @@ Per path and slot, each admitted path that has a tail, with its tail. The map wr
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::scalarInputOf`
 
-The `ScalarInput` a literal arm's value read (`literalValueRead`) takes: `true` or `false` as they are, and the TypeScript type `SCALAR_TYPES` gives an integer or a float.
+The `ScalarInput` of the value a literal arm declares: `true` or `false` for a boolean, `number` for a number.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapFoldNarrowings`
 
@@ -599,13 +555,9 @@ Each kind whose readable entries hold a test-less one whose path builds none of 
 
 One spelling of a fact a container spells, from the read entry whose tests on the container name it: the item those tests reach (its own text, or the slots they test, each a text or a nested item), and a hole for each slot a capture fills. Every spelling also carries its text, rendered in the same codegen run from the render body each of the item's kinds renders by (`templates.ts::renderBodyOf`, so a kind under a fold spells by the fold's body): each body's text parts and placed slots in order, its seams written as nothing, and split where a hole's slot sits (`['', '.setter']` for `@x.setter`; one part for a spelling with no holes). That text is the spelling the reader records at the fact, so a build can tell `@override` from `@typing.override`, and the grammar map types `$at` from it. Word characters are checked for meeting only between parts no hole separates. A slot the item states that its kind's body never places, a body part that spells no one text (a gate, a space, a token seam), or two parts whose word characters would meet once its seams are written as nothing refuses the spelling, naming the kind.
 
-### `packages/codegen/src/emitters/overlays/portable/exact.ts::literalValueRead`
-
-The value read a literal arm's declared value stands for: `true` or `false` for a boolean, `integer` for a whole number, `float` for any other number. The exact reads give a literal arm's value this read, and the map's scalar inputs type it (`scalarInputOf`).
-
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::refinedBy`
 
-The kinds a read entry's refinements take at a path: the entries of the same kind, unplaced, that refine it (`ReadEntry.refines`), whose one test is a child test, with no pins, no absent or present slot and no predicate. The reader tries such a refinement first and it holds on every node whose slot holds what its test names, so the entry never reads those kinds there. An entry placed `within` another has none. The exact sets leave them out of a base path's slot (`exactSlotsOf`), and the typed module reads that slot `without` them (`emitPortableTyped`), so the slot's type and its typed read agree. typescript's `declaration.variable.pattern` takes `array_pattern` and `object_pattern` at a declarator's `name`; python's `expression.call.member` takes `attribute` at a call's `function`.
+The kinds a read entry's refinements take at a path: the entries of the same kind, unplaced, that refine it (`ReadEntry.refines`), whose one test is a child test, with no pins, no absent or present slot and no predicate. The reader tries such a refinement first and it holds on every node whose slot holds what its test names, so the entry never reads those kinds there. An entry placed `within` another has none. The exact sets leave them out of a base path's slot (`exactSlotsOf`), so the slot's type holds only what a read of it gives. typescript's `declaration.variable.pattern` takes `array_pattern` and `object_pattern` at a declarator's `name`; python's `expression.call.member` takes `attribute` at a call's `function`.
 
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::exactSlotsOf`
 

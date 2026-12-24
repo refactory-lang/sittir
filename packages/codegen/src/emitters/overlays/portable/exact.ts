@@ -10,7 +10,7 @@ import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { fixedTextKinds } from '../../kind-discriminant.ts';
 import { findKindEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
-import type { PortableTypedInput } from './typed.ts';
+import type { PortableMapInput } from './portable-map.ts';
 
 export function refinedBy(model: SlotModel, entries: readonly ReadEntry[], entry: ReadEntry): (path: readonly SlotStep[]) => readonly string[] {
 	const refinements =
@@ -64,13 +64,8 @@ export interface ExactReads {
 	readonly literalTextsOf: (kind: string) => readonly string[] | undefined;
 	readonly slotLevelOf: (path: string, slot: string) => string | undefined;
 	readonly token: (kind: string) => boolean;
-	readonly textual: (kind: string) => boolean;
-	readonly textTypeOf: (kind: string) => string | undefined;
-	readonly claimersOf: ReadonlyMap<string, readonly string[]>;
 	readonly viewed: readonly string[];
 	readonly textPaths: readonly string[];
-	readonly varies: (kind: string) => boolean;
-	readonly valueOf: (path: string, kind: string) => ValueRead | undefined;
 	readonly viewClassOf: (kind: string) => ViewClass;
 	readonly readsIn: (kinds: Iterable<string>, holder?: string) => RouteReads;
 	readonly readsHeld: (held: Iterable<readonly [holder: string, kinds: Iterable<string>]>) => RouteReads;
@@ -87,12 +82,7 @@ export interface RouteReads {
 
 export type ViewClass = 'text' | 'claimed' | 'refined' | 'never' | 'token' | 'varies' | 'container' | 'unmapped';
 
-export type ValueRead = 'text' | 'true' | 'false' | 'float' | 'integer' | 'bigint';
-
-export const literalValueRead = (value: boolean | number): Exclude<ValueRead, 'text' | 'bigint'> =>
-	typeof value === 'boolean' ? (value ? 'true' : 'false') : Number.isInteger(value) ? 'integer' : 'float';
-
-export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, table, covered }: PortableTypedInput): ExactReads {
+export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, covered }: PortableMapInput): ExactReads {
 	const typed = (kind: string): boolean => findKindEntry(kindEntries, kind) !== undefined;
 	const { model } = input;
 	const own = derive([input]);
@@ -122,10 +112,6 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, ta
 	const token = (kind: string): boolean => nodeOf(kind)?.modelType === 'enum' || fixedText.has(kind);
 	const literals = valueTokensOf(routes, fixedText);
 	const textual = (kind: string): boolean => token(kind) && !literals.has(kind);
-	const textTypeOf = (kind: string): string | undefined => {
-		const texts = literalTextsOf(kind);
-		return texts === undefined ? undefined : texts.map(q).join(' | ') || 'string';
-	};
 	const claimersOf = new Map<string, string[]>();
 	for (const [kind, list] of entries) for (const e of list) (claimersOf.get(e.vocab) ?? claimersOf.set(e.vocab, []).get(e.vocab)!).push(kind);
 	const claimed = [...claimersOf.keys()].sort();
@@ -135,22 +121,13 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, ta
 		const node = nodeOf(kind);
 		return node !== undefined && node.modelType !== 'enum' && (node.pattern !== null || input.textTokens.has(kind)) && !fixedText.has(kind);
 	};
-	const valueOf = (path: string, kind: string): ValueRead | undefined => {
-		const id = findKindEntry(kindEntries, kind)?.id;
-		const arms = (table.paths[path]?.arms ?? []).filter((arm) => arm.kind === id);
-		const literal = arms.find((arm) => arm.literal !== undefined)?.literal;
-		if (literal !== undefined) return literal.value === undefined ? undefined : literalValueRead(literal.value);
-		const scalar = arms.find((arm) => arm.scalar !== undefined)?.scalar;
-		if (scalar !== undefined) return scalar;
-		return varies(kind) ? 'text' : undefined;
-	};
 	const unclaimed = new Set(input.bindings.unclaimed.map((u) => u.kind));
 	const viewClassOf = (kind: string): ViewClass => {
 		if (textual(kind)) return 'text';
 		const unwrap = routes.containers.get(kind);
 		if (entriesFor(kind) !== undefined) return unwrap?.refined === true ? 'refined' : 'claimed';
 		if (unclaimed.has(kind)) return 'never';
-		if (textTypeOf(kind) !== undefined) return 'token';
+		if (literalTextsOf(kind) !== undefined) return 'token';
 		if (varies(kind)) return 'varies';
 		return unwrap !== undefined ? 'container' : 'unmapped';
 	};
@@ -200,10 +177,10 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, ta
 		return { kept: [...kept].sort(), paths: [...paths].sort(), texts: [...texts].sort(), unmapped: [...unmapped].sort(), varies: varying, claimed: [...claimed].sort() };
 	};
 	const readsIn = (kinds: Iterable<string>, holder = ''): RouteReads => readsHeld([[holder, kinds]]);
-	return { own, entries, readPathsOf, placedPathsOf, readPaths, entriesFor, literalTextsOf, slotLevelOf, token, textual, textTypeOf, claimersOf, viewed, textPaths, varies, valueOf, viewClassOf, readsIn, readsHeld };
+	return { own, entries, readPathsOf, placedPathsOf, readPaths, entriesFor, literalTextsOf, slotLevelOf, token, viewed, textPaths, viewClassOf, readsIn, readsHeld };
 }
 
-export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exactReadsOf(input)): ExactSlots {
+export function exactSlotsOf(input: PortableMapInput, reads: ExactReads = exactReadsOf(input)): ExactSlots {
 	const { routes, input: grammarInput, nodeMap, kindEntries, table, presetCarried, totalIntegerReads, freeTextClosedBy, modifiers: flags } = input;
 	const { model, vocabulary } = grammarInput;
 	const { own, readPaths, entriesFor, readPathsOf, literalTextsOf, slotLevelOf, readsIn, readsHeld, viewClassOf } = reads;

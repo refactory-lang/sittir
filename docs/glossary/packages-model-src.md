@@ -2782,7 +2782,7 @@ One way to spell a fact: the item as a structure, the slot paths that fill its h
 
 ### `packages/model/src/portable-table.ts::PortableBuildPath::scalar`
 
-Set on a path some arm of which reads its `$value` as a number (`PortableBuildArm::scalar`). The portable reader keeps a node there raw, carried as `scalar`, when none of its arms reads a number from it: a number spelling an arm's read refuses, or a kind whose arm has no number shape (`portable-value-unshaped`), such as java's `0`. Stamped once, where the build table writes the path's arms, so the reader and the typed module's raw arms (`exactSlotsOf`) read the same fact.
+Set on a path some arm of which reads its `$value` as a number (`PortableBuildArm::scalar`). The portable reader keeps a node there raw, carried as `scalar`, when none of its arms reads a number from it: a number spelling an arm's read refuses, or a kind whose arm has no number shape (`portable-value-unshaped`), such as java's `0`. Stamped once, where the build table writes the path's arms, so the reader and the map's raw arms (`exactSlotsOf`) read the same fact.
 
 ### `packages/model/src/portable-table.ts::PortableBuildPath::heldSlots`
 

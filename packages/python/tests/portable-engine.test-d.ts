@@ -41,6 +41,13 @@ describe('the portable engine', async () => {
 		expectTypeOf(engine.kinds).toEqualTypeOf<PortableKinds>();
 	});
 
+	it("is the engine the language's own createEngine makes", async () => {
+		expectTypeOf(await python.createEngine({ api: 'portable' })).toEqualTypeOf<typeof engine>();
+		expectTypeOf(await python.createEngine({ api: 'strict' })).toEqualTypeOf<typeof strict>();
+		// @ts-expect-error python indents with spaces or tabs
+		void python.createEngine({ api: 'portable', render: { layout: { indent: 'x' } } });
+	});
+
 	it('has none of the low-level surfaces', () => {
 		// @ts-expect-error a portable engine has no low-level kind types
 		void engine.types;

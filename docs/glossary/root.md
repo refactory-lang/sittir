@@ -666,9 +666,9 @@ The allow set a preflight ends with, and the compilation that passed the gate wi
 
 One gated compile for the preflight, with the generated top layer's fixpoint checked (`compiler/compile.ts::compileGrammar`'s `checkGeneratedLayers`), so every regeneration checks the layer it compiles: the compilation when it passes, or the blocked records and every record the gate saw when it throws `GrammarDiagnosticError`. Writes `grammar-diagnostics.json` into the package's `.sittir/` either way.
 
-### `packages/codegen/src/run-codegen.ts::writePortableTyped`
+### `packages/codegen/src/run-codegen.ts::writePortableMap`
 
-Writes the typed portable module and its tsconfig into a `.sittir` directory, the grammar map into the package's `src`, and the map's fit assertion to `PORTABLE_FITS_TEST`. When the source is undefined it removes all four files instead.
+Writes the grammar map into the package's `src` and the map's fit assertion to `PORTABLE_FITS_TEST`, or removes both for a grammar with no map.
 
 ### `packages/codegen/src/run-codegen.ts::portableBuildTypeDiagnostics`
 
@@ -783,7 +783,7 @@ The files, relative to a grammar package, that may hold the package's patched co
 
 ### `packages/codegen/src/grammars.ts::PORTABLE_FITS_TEST`
 
-The generated type test asserting that a grammar's portable map fits the vocabulary (`V.Assert<V.Fits<Map>>`), relative to the grammar package. It is one of the portable type tests (`PORTABLE_TYPE_TESTS`), so the package type-check leaves it out: a grammar whose map still has misfits type-checks, and the misfit ratchet counts them instead (`portableMisfits`). The conformance mirror checks it with the other portable type tests.
+The generated type test asserting that a grammar's portable map fits the vocabulary (`V.Assert<V.Fits<Map>>`), relative to the grammar package. The package type-check covers it like every other type test, except in a grammar whose map still has misfits: that package's `tsconfig.json` leaves it out while the misfit ratchet counts them (`portableMisfits`), and `packages/tools/tests/portable/type-tests-checked.test.ts` fails when it is left out without a ceiling above zero, or when any other type test is left out.
 
 ### `packages/codegen/src/grammars.ts::upstreamWasmOf`
 
@@ -1264,9 +1264,9 @@ The generated portable build module source, when the grammar emits one.
 
 The diagnostics emit raised for the grammar: an accessor name that holds more than one value class, a disagreement between the bindings and the vocabulary, and the portable build's picks.
 
-### `packages/codegen/src/generate.ts::GeneratedFiles::portableTyped`
+### `packages/codegen/src/generate.ts::GeneratedFiles::portableMap`
 
-The typed portable module for the grammar, or undefined when the grammar has no routes input.
+The grammar's portable map with its exact sets, or undefined for a grammar with no bindings.
 
 ### `packages/codegen/src/emit-generated.ts::Emitted`
 

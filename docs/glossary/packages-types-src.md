@@ -118,6 +118,14 @@ A language descriptor: the light default export of a grammar package. `load()` i
 
 It carries `fileTypes`, the file types the grammar declares upstream (an empty list when it declares none), stamped by the generator from the model.
 
+### `packages/types/src/engine-api.ts::PortableLanguage`
+
+The descriptor of a language with bindings. The second overload sits here and not on `Language`, so a language with no bindings refuses `api: 'portable'` as a type error and not when the engine is made. The generated descriptor states both overloads and narrows on `api`, since an arrow can't satisfy an overloaded type.
+
+### `packages/types/src/engine-api.ts::PortableLanguage::createEngine`
+
+The language's own way to make an engine, with the portable one beside the default and strict ones.
+
 ### `packages/types/src/engine-api.ts::NativeEngineOptions`
 
 The options a language's native engine is created with: the render options under `options`, and the engine's `nodeStorage`. It is the native boundary's shape only; `createEngine` maps its own `render` option onto `options`.

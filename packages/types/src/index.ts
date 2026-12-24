@@ -1549,6 +1549,7 @@ export type {
 	CreateEngineOptions,
 	PortableEngine,
 	PortableEngineOptions,
+	PortableLanguage,
 	PortableLanguageAPI,
 	EngineOptions,
 	EngineSettings,

@@ -816,7 +816,7 @@ pnpm exec tsx packages/cli/src/cli.ts tool phantom-kinds [grammars] [options]
 
 ### `tool portable-admission`
 
-List the vocabulary slots and own slots whose type admits a kind no read in the grammar's typed portable module gives
+List the vocabulary slots and own slots whose type admits a kind no read of the grammar gives
 
 **Options**
 
@@ -826,20 +826,6 @@ List the vocabulary slots and own slots whose type admits a kind no read in the 
 
 ```sh
 pnpm exec tsx packages/cli/src/cli.ts tool portable-admission [options]
-```
-
-### `tool portable-conformance`
-
-Write each grammar's vocabulary-typed portable module, type-check it and count its errors by cause
-
-**Options**
-
-- `--grammar <grammar...>` — The grammars to check (default: every stable grammar with bindings)
-
-**Example**
-
-```sh
-pnpm exec tsx packages/cli/src/cli.ts tool portable-conformance [options]
 ```
 
 ### `tool probe-kind`

@@ -25,8 +25,8 @@ const exactWith = async (claims: readonly string[]): Promise<ExactSlots> => {
 	const dir = mkdtempSync(join(tmpdir(), 'sittir-free-text-'));
 	writeFileSync(bindingsPathIn(dir), `${readFileSync(bindingsPathIn(compilation.package.dir), 'utf8').replace(REFINED_STRINGS, '')}${claims.join('\n')}\n`);
 	const generated = await generate({ grammar: 'python', outputDir: join(dir, 'src'), compilation: { ...compilation, package: { ...compilation.package, dir } } });
-	if (generated.portableTyped === undefined) throw new Error('python emitted no typed module');
-	return generated.portableTyped.exact;
+	if (generated.portableMap === undefined) throw new Error('python has no portable map');
+	return generated.portableMap.exact;
 };
 
 const elementsAt = (exact: ExactSlots, path: string): { readonly paths: readonly string[]; readonly raw: readonly string[] } => {

@@ -12,7 +12,6 @@ export const BOOTSTRAP_INDENT_UNIT = '    ';
 
 export const GRAMMAR_TSCONFIG = 'tsconfig.grammar-sittir.json';
 
-export const PORTABLE_TYPE_TESTS = 'tests/*.portable.test-d.ts';
 
 export const PORTABLE_BUILD_FILE = 'portable/build.ts';
 

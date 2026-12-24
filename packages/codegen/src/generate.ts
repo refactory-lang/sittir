@@ -23,7 +23,7 @@ import type { EmitInputs, EmitModule } from './emitters/inputs/index.ts';
 import type { TypesEmitInput } from './emitters/inputs/types.ts';
 import type { OverlayModulePath } from './emitters/overlays/builder-namespace.ts';
 import { emitGenerated, emitMessage } from './emit-generated.ts';
-import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
+import type { PortableMapOutput } from './emitters/overlays/portable/portable-map.ts';
 import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
 import { backendEmitInput } from './emitters/grammar-runtime.ts';
@@ -53,7 +53,7 @@ export interface GeneratedFiles {
 	types: string;
 	typesInternal: string;
 	kinds: string;
-	portableTyped: PortableTypedOutput | undefined;
+	portableMap: PortableMapOutput | undefined;
 	descriptor: string;
 	renderEngine: string;
 	api: string;
@@ -321,7 +321,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portableTable: portable?.emit.table,
 			portableBuild: portableModule?.text,
 			refusedWords: refusedLists.length === 0 ? undefined : await moduleText('src/refused-words.ts', REFUSED_WORDS_FILE, { lists: refusedLists }),
-			portableTyped: portable?.typed,
+			portableMap: portable?.map,
 			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...stalePortableExpectations, ...emitDiagnostics],
 			is,
 			kindIds: emitKindIdRust({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables }),

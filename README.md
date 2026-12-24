@@ -278,12 +278,13 @@ the file around them.
 
 #### Portable engine
 
-`api: 'portable'` selects an engine over the cross-language vocabulary, mapped
-through each grammar's bindings overlay. It parses source into plain
-structures named by vocabulary path, the same shapes in every language, and
-has one build function per path. A node the vocabulary has no path for stays
-in its slot as the node itself. Python, Rust and TypeScript build what they
-read. Java and Go read as much, and build only some of their paths so far.
+`python.createEngine({ api: 'portable' })` returns an engine over the
+cross-language vocabulary, mapped through each grammar's bindings overlay. It
+parses source into plain structures named by vocabulary path, the same shapes
+in every language, and has one build function per path. A node the vocabulary
+has no path for stays in its slot as the node itself. Python, Rust and
+TypeScript build what they read. Java and Go read as much, and build only some
+of their paths so far.
 
 ## Development
 

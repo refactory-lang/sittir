@@ -227,6 +227,20 @@ export interface Language<API extends LanguageAPI> {
 	): Promise<Engine<API, M>>;
 }
 
+/** A descriptor of a language whose grammar has bindings: a `Language` whose `createEngine` also makes the portable engine. */
+export interface PortableLanguage<API extends PortableLanguageAPI> extends Language<API> {
+	createEngine<const R extends API['options'] = API['options'], const M extends BuilderMode = 'default'>(options?: CreateEngineOptions<API, R, M>): Promise<Engine<API, M>>;
+	/**
+	 * Creates an engine for this language over its portable vocabulary: it parses source into structures named by vocabulary path, and builds
+	 * nodes from them.
+	 *
+	 * @param options - `api: 'portable'`, and the engine options every engine takes, with `render` checked against this language's options.
+	 * @returns The portable engine, once the language and its portable modules have loaded.
+	 * @throws When the language or its portable modules fail to load.
+	 */
+	createEngine<const R extends API['options'] = API['options']>(options: PortableEngineOptions<API, R>): Promise<PortableEngine<API>>;
+}
+
 /** An engine's node backend: record views of parsed nodes and records for built ones, or objects for both (`EngineOptions.nodeStorage`). */
 export type NodeStorage = 'arena' | 'object';
 

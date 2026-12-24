@@ -47,8 +47,8 @@ async function portableOf() {
 		'(word) @identifier'
 	];
 	const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model: slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw), textTokens: new Set<string>(), layoutSlots: [], vocabulary: vocabulary() };
-	const { typed, emit } = emitPortable(input, nodeMap, kindEntries, new Map());
-	return { map: typed.map, emit, copy: nodeMap.nodes.get('_dotted_name_pair')! };
+	const { map, emit } = emitPortable(input, nodeMap, kindEntries, new Map());
+	return { map: map.source, emit, copy: nodeMap.nodes.get('_dotted_name_pair')! };
 }
 
 describe('a claimed kind one slot holds by a copy that narrows it', () => {

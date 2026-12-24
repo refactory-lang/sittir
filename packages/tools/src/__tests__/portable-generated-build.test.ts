@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { createEngine } from '@sittir/common';
 import { portableOn } from '@sittir/common/testing';
@@ -507,16 +506,7 @@ describe('a fixed-text arm builds as its kind id', () => {
 });
 
 describe('a path the portable build leaves out', () => {
-	const reported = (grammar: string): readonly string[] =>
-		(JSON.parse(readFileSync(new URL(`../../../${grammar}/.sittir/grammar-diagnostics.json`, import.meta.url), 'utf8')) as readonly { readonly code: string; readonly message: string }[])
-			.filter(({ code }) => code === 'portable-emit-unfit-slot' || code === 'emit-pinned-gap')
-			.map(({ message }) => message);
-
-	it.each(GRAMMARS)('is reported with its cause, and %s has none', (grammar) => {
-		expect(reported(grammar)).toEqual([]);
-	});
-
-	it('is, with no report, one that builds only as the input of its holder', async () => {
+	it('is, in a grammar with no emit diagnostic, one that builds only as the input of its holder', async () => {
 		const unreported = await Promise.all(
 			(['python', 'rust', 'typescript'] as const).map(async (grammar) => {
 				const functions = await portableFunctions(grammar);

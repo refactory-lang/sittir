@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 import { deserialize, serialize } from 'node:v8';
 import { generate } from '../../../../generate.ts';
 import { SHARED_GENERATED_ENV, SHARED_HOOK_MS } from './shared-generated.ts';
-import type { PortableTypedOutput } from '../typed.ts';
+import type { PortableMapOutput } from '../portable-map.ts';
 
 export interface GeneratedFacts {
 	readonly factoriesHoldFactoryMap: boolean;
@@ -16,35 +16,35 @@ export interface GeneratedFacts {
 	readonly nodeCount: number;
 }
 
-export type SharedTyped = Omit<PortableTypedOutput, 'reads'> & { readonly generated: GeneratedFacts };
+export type SharedMap = Omit<PortableMapOutput, 'reads'> & { readonly generated: GeneratedFacts };
 
 const WAIT_MS = SHARED_HOOK_MS - 10_000;
 const POLL_MS = 200;
-const CHILD = fileURLToPath(new URL('./shared-typed-child.mts', import.meta.url));
+const CHILD = fileURLToPath(new URL('./shared-map-child.mts', import.meta.url));
 
-export const generateTyped = async (grammar: string, root: string = tmpdir()): Promise<SharedTyped> => {
-	const generated = await generate({ grammar, outputDir: join(root, `typed-${grammar}`, 'src') });
-	if (generated.portableTyped === undefined) throw new Error(`${grammar} emitted no typed module`);
-	const { reads: _reads, ...typed } = generated.portableTyped;
+export const generateMap = async (grammar: string, root: string = tmpdir()): Promise<SharedMap> => {
+	const generated = await generate({ grammar, outputDir: join(root, `map-${grammar}`, 'src') });
+	if (generated.portableMap === undefined) throw new Error(`${grammar} has no portable map`);
+	const { reads: _reads, ...map } = generated.portableMap;
 	const generatedFacts: GeneratedFacts = {
 		factoriesHoldFactoryMap: generated.factories.includes('_factoryMap'),
 		fromHoldsFromMap: generated.from.includes('_fromMap'),
 		nodeCount: generated.nodeMap.nodes.size
 	};
-	return { ...typed, generated: generatedFacts };
+	return { ...map, generated: generatedFacts };
 };
 
-export const publishTyped = (file: string, typed: SharedTyped): void => {
-	writeFileSync(`${file}.tmp`, serialize(typed));
+export const publishMap = (file: string, map: SharedMap): void => {
+	writeFileSync(`${file}.tmp`, serialize(map));
 	renameSync(`${file}.tmp`, file);
 };
 
-const readTyped = (file: string): SharedTyped => deserialize(readFileSync(file)) as SharedTyped;
+const readShared = (file: string): SharedMap => deserialize(readFileSync(file)) as SharedMap;
 
-const awaitShared = async (file: string, grammar: string): Promise<SharedTyped> => {
+const awaitShared = async (file: string, grammar: string): Promise<SharedMap> => {
 	const deadline = Date.now() + WAIT_MS;
 	while (Date.now() < deadline) {
-		if (existsSync(file)) return readTyped(file);
+		if (existsSync(file)) return readShared(file);
 		if (existsSync(`${file}.failed`)) throw new Error(`${grammar}: the worker generating it failed: ${readFileSync(`${file}.failed`, 'utf8')}`);
 		await sleep(POLL_MS);
 	}
@@ -65,13 +65,13 @@ const generateInChild = async (grammar: string, file: string, root: string): Pro
 const timed = async <T>(grammar: string, how: string, run: () => Promise<T>): Promise<T> => {
 	const started = Date.now();
 	const out = await run();
-	console.log(`[shared-typed] ${grammar} generated ${how} in ${Date.now() - started}ms`);
+	console.log(`[shared-map] ${grammar} generated ${how} in ${Date.now() - started}ms`);
 	return out;
 };
 
-const sharedTypedOf = async (grammar: string): Promise<SharedTyped> => {
+const sharedMapOf = async (grammar: string): Promise<SharedMap> => {
 	const root = process.env[SHARED_GENERATED_ENV];
-	if (root === undefined) return timed(grammar, 'in the worker', () => generateTyped(grammar));
+	if (root === undefined) return timed(grammar, 'in the worker', () => generateMap(grammar));
 	const file = join(root, `${grammar}.v8`);
 	try {
 		mkdirSync(`${file}.lock`);
@@ -81,19 +81,19 @@ const sharedTypedOf = async (grammar: string): Promise<SharedTyped> => {
 	}
 	try {
 		await timed(grammar, 'in a child', () => generateInChild(grammar, file, root));
-		return readTyped(file);
+		return readShared(file);
 	} catch (error) {
 		writeFileSync(`${file}.failed`, String(error));
 		throw error;
 	}
 };
 
-const memo = new Map<string, Promise<SharedTyped>>();
+const memo = new Map<string, Promise<SharedMap>>();
 
-export const portableTypedOf = (grammar: string): Promise<SharedTyped> => {
+export const portableMapOf = (grammar: string): Promise<SharedMap> => {
 	const held = memo.get(grammar);
 	if (held !== undefined) return held;
-	const made = sharedTypedOf(grammar);
+	const made = sharedMapOf(grammar);
 	memo.set(grammar, made);
 	return made;
 };

@@ -1,15 +1,15 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { generate } from '../../../../generate.ts';
 import { exactSlotsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
-import type { PortableTypedInput } from '../typed.ts';
+import type { PortableMapInput } from '../portable-map.ts';
 import { tmpdir } from 'node:os';
 import { SHARED_HOOK_MS } from './shared-generated.ts';
 
-const typedInputs = new Map<string, PortableTypedInput>();
+const mapInputs = new Map<string, PortableMapInput>();
 
-vi.mock('../typed.ts', async (importOriginal) => {
-	const original = await importOriginal<typeof import('../typed.ts')>();
-	return { ...original, emitPortableTyped: (input: PortableTypedInput) => (typedInputs.set(input.input.grammar, input), original.emitPortableTyped(input)) };
+vi.mock('../portable-map.ts', async (importOriginal) => {
+	const original = await importOriginal<typeof import('../portable-map.ts')>();
+	return { ...original, emitPortableMap: (input: PortableMapInput) => (mapInputs.set(input.input.grammar, input), original.emitPortableMap(input)) };
 });
 
 let exact: ExactSlots;
@@ -40,8 +40,8 @@ const exactOf = (grammar: string): Promise<ExactSlots> => {
 	const held = exacts.get(grammar);
 	if (held !== undefined) return held;
 	const made = generate({ grammar, outputDir: `${tmpdir()}/sittir-portable-exact-${grammar}/src` }).then((generated) => {
-		if (generated.portableTyped === undefined) throw new Error(`${grammar} emitted no typed module`);
-		return generated.portableTyped.exact;
+		if (generated.portableMap === undefined) throw new Error(`${grammar} has no portable map`);
+		return generated.portableMap.exact;
 	});
 	exacts.set(grammar, made);
 	return made;
@@ -60,7 +60,7 @@ describe('exactSlotsOf', () => {
 
 	it('gives no preset reason to a preset its read entry pins: a visibility, an operator', () => {
 		expect(setAt('file', 'statements').raw.map((arm) => arm.kind)).not.toContain('enum_item');
-		const input = typedInputs.get('rust')!;
+		const input = mapInputs.get('rust')!;
 		expect((input.routes.readEntries.get('binary_expression') ?? []).some((entry) => input.presetCarried.has(entry))).toBe(false);
 		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('binary_expression');
 	});
@@ -78,7 +78,7 @@ describe('exactSlotsOf', () => {
 	});
 
 	it("gives a raw arm the preset reason where the build picks a form the read doesn't record", () => {
-		const input = typedInputs.get('rust')!;
+		const input = mapInputs.get('rust')!;
 		const [path, slot, kind] = [...exact].flatMap(([path, at]) => [...at].flatMap(([slot, set]) => set.raw.map((arm) => [path, slot, arm.kind] as const))).find(([at, name, held]) => !reasonsAt(exact, at, name, held).includes('preset') && input.routes.readEntries.has(held))!;
 		expect(reasonsAt(exact, path, slot, kind)).not.toContain('preset');
 		const carried = exactSlotsOf({ ...input, presetCarried: new Set(input.routes.readEntries.get(kind)) });

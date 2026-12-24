@@ -13,7 +13,6 @@ import { runFrom, runRt, runCoverage, runFactory, type Backend, type FactorySurf
 import { combineBuiltRender, type BuiltRenderResult } from './validate/built-render.ts';
 import { runStoredLayout, type StoredLayoutResult } from './validate/stored-layout.ts';
 import { runPortableRoundTrip, type PortableRoundTripResult } from './validate/portable-round-trip.ts';
-import { portableConformance as computePortableConformance, type ConformanceReport } from './portable/conformance.ts';
 import { isGrammar, stableGrammars } from '@sittir/codegen/grammars';
 import type { GrammarName } from '@sittir/model/grammars';
 import { appendHistory, commitHistory, readHistory, type ValidationRun } from './history.ts';
@@ -78,7 +77,6 @@ export interface GrammarCounts {
 	readonly builtRenderParse: BuiltRenderResult;
 	readonly storedLayout: StoredLayoutResult;
 	readonly portableRoundTrip: PortableRoundTripResult | undefined;
-	readonly portableConformance: ConformanceReport | undefined;
 }
 
 export async function collectGrammarCounts(grammar: GrammarName, backend: Backend): Promise<GrammarCounts> {
@@ -98,7 +96,6 @@ export async function collectGrammarCounts(grammar: GrammarName, backend: Backen
 	const readRenderParseShallow = await runRt(grammar, backend, { recursive: false });
 	const storedLayout = await runStoredLayout(grammar);
 	const portableRoundTrip = await runPortableRoundTrip(grammar);
-	const portableConformance = await computePortableConformance(grammar);
 	return {
 		grammar,
 		backend,
@@ -110,13 +107,12 @@ export async function collectGrammarCounts(grammar: GrammarName, backend: Backen
 		irStorage,
 		builtRenderParse: combineBuiltRender({ factory: factoryStorage.render, ir: irStorage.render }),
 		storedLayout,
-		portableRoundTrip,
-		portableConformance
+		portableRoundTrip
 	};
 }
 
 export function formatGrammarCounts(counts: GrammarCounts): string {
-	const { grammar, backend, from, coverage, readRenderParse, readRenderParseShallow, factoryStorage, irStorage, builtRenderParse, storedLayout, portableRoundTrip, portableConformance } =
+	const { grammar, backend, from, coverage, readRenderParse, readRenderParseShallow, factoryStorage, irStorage, builtRenderParse, storedLayout, portableRoundTrip } =
 		counts;
 	const lines = [
 		`${grammar}/${formatBackendLabel(backend)}:`,
@@ -132,8 +128,7 @@ export function formatGrammarCounts(counts: GrammarCounts): string {
 			? []
 			: [
 					`  portable-round-tripPass=${portableRoundTrip.pass}    portable-round-tripTotal=${portableRoundTrip.total}    portable-round-tripAstMatchPass=${portableRoundTrip.astMatchPass}    portable-round-tripFlagReordered=${portableRoundTrip.flagReordered}    portable-round-tripCarried=${portableRoundTrip.carried.length}`
-				]),
-		...(portableConformance === undefined ? [] : [`  portable-conformance=${portableConformance.total}`])
+				])
 	];
 	const rtFails = formatFirstFailures(
 		'read-render-parse',
@@ -211,7 +206,7 @@ export function formatFirstFailures(
 }
 
 export function toValidationRun(counts: GrammarCounts): ValidationRun {
-	const { grammar, backend, from, coverage, readRenderParse, readRenderParseShallow, factoryStorage, irStorage, builtRenderParse, storedLayout, portableRoundTrip, portableConformance } =
+	const { grammar, backend, from, coverage, readRenderParse, readRenderParseShallow, factoryStorage, irStorage, builtRenderParse, storedLayout, portableRoundTrip } =
 		counts;
 	return {
 		ts: new Date().toISOString(),
@@ -257,8 +252,7 @@ export function toValidationRun(counts: GrammarCounts): ValidationRun {
 					portableRoundTripTotal: portableRoundTrip.total,
 					portableRoundTripAstMatchPass: portableRoundTrip.astMatchPass,
 					portableRoundTripCarried: portableRoundTrip.carried.length
-				}),
-		...(portableConformance === undefined ? {} : { portableConformance: portableConformance.total })
+				})
 	};
 }
 
