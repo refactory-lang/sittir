@@ -555,7 +555,7 @@ export type ShadowedTextsAt<N, Key> = Key extends keyof ShadowedTextsOf<N> ? Sha
  */
 export type WithRefusedWords<V, N, Key, Read = never> = CarriedShadows<[RefusedWordsAt<N, Key, Read>] extends [never] ? V : CarriedWords<V, RefusedWordsAt<N, Key, Read>>, ShadowedTextsAt<N, Key>>;
 
-type CarriedWords<V, Words> = V extends undefined ? V : V extends readonly unknown[] ? { [I in keyof V]: V[I] & Words } : V & Words;
+type CarriedWords<V, Words> = V extends undefined | null ? V : V extends readonly unknown[] ? { [I in keyof V]: (V[I] & Words) | Extract<V[I], null> } : V & Words;
 
 type CarriedShadows<V, Shadow> = [Shadow] extends [never] ? V : V extends string ? V & Shadow : V extends readonly unknown[] ? { [I in keyof V]: CarriedShadows<V[I], Shadow> } : V;
 

@@ -42,13 +42,8 @@ const NO_SAVE_ENGINE = 'node has no engine; write it with engine.write(path, nod
  * @param key - The items key of the list kind's config, for a builder that takes its config.
  * @returns The item list.
  */
-export function restItems<A extends readonly unknown[]>(items: A, key?: string): A {
-	if (items.length !== 1) return items;
-	const head: unknown = items[0];
-	if (Array.isArray(head)) return head as unknown as A;
-	if (key === undefined || typeof head !== 'object' || head === null || isNodeValue(head) || !(key in head)) return items;
-	const value = (head as Record<string, unknown>)[key];
-	return (Array.isArray(value) ? value : [value]) as unknown as A;
+export function restItems<A extends readonly unknown[]>(items: A): A {
+	return items.length === 1 && Array.isArray(items[0]) ? (items[0] as unknown as A) : items;
 }
 
 export function queryOf(handle: EngineHandle, node: object): object {
@@ -914,6 +909,19 @@ export function isWrapperConfig(
 		(!('$type' in input) || input.$type === own) &&
 		(key in input || Object.keys(input).every((name) => name === '$type' || options?.includes(name) === true))
 	);
+}
+
+export function configArguments(config: Readonly<Record<string, unknown>>, key: string, optionKeys?: readonly string[], given?: object): readonly unknown[] {
+	const value = config[key];
+	const items = value === undefined ? [] : Array.isArray(value) ? value : [value];
+	if (optionKeys === undefined) return [items];
+	const options: Record<string, unknown> = { ...given };
+	for (const name of optionKeys) {
+		if (config[name] === undefined) continue;
+		if (options[name] !== undefined) throw new TypeError(`${name} is given twice: in the options and in the config`);
+		options[name] = config[name];
+	}
+	return [options, items];
 }
 
 export function isItemConfig(input: unknown, ...holders: readonly unknown[]): boolean {

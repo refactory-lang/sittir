@@ -3157,7 +3157,8 @@
           "annotations": {
             "variant": "list",
             "variantOf": "_use_clause",
-            "definedBy": "enrich"
+            "definedBy": "enrich",
+            "default": true
           }
         },
         {
@@ -3313,7 +3314,8 @@
                     "type": "SYMBOL",
                     "name": "parameters_elements",
                     "annotations": {
-                      "symbolSource": "group-lift"
+                      "symbolSource": "group-lift",
+                      "default": true
                     }
                   },
                   {

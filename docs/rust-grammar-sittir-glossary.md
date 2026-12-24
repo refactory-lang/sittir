@@ -836,6 +836,11 @@ admits it as an ENUM (its string-literal-only admission check), not a SUPERTYPE
 — the keywords get type/enum/factory representation instead of being invisible
 to the type system.
 
+### `_use_clause` (`packages/rust/grammar.sittir.ts`, `edits`)
+
+The use list is the default, so an array where a use clause goes is the list of its items: `use {a, b};`. No other use
+clause takes an array.
+
 ### `use_wildcard` (`packages/rust/grammar.sittir.ts:1045`)
 
 ```text

@@ -26,6 +26,11 @@ go.build.sourceFile({
 });
 ```
 
+### `const_declaration` / `var_declaration` — the group in parentheses (`packages/go/grammar.sittir.ts`, `edits:`)
+
+Each declares one spec, or a group of specs in parentheses. An array can only mean the group, so the group is the
+default: `[a, b]` is `const ( a; b )`, and `[a]` is the group of one, not the bare spec.
+
 ### `special_argument_list_group` — the type and the expressions (`packages/go/grammar.sittir.ts`, `edits:`)
 
 Upstream's `special_argument_list`, the arguments of `make` and `new`, holds a
