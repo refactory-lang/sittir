@@ -98,8 +98,16 @@ export function codeKit(t: B) {
 	const when = (condition: Expression, consequence: Consequence) => t.ifStatement({ condition: paren(condition), consequence });
 	const constant = (name: string, value: Expression) => t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, value })] });
 	const typeRef = (name: string, first: TypeArgument, ...rest: TypeArgument[]) => t.genericType({ name, typeArguments: t.typeArguments(first, ...rest) });
-	const queried = (segments: readonly string[]): SlotOf<B['typeQueryMemberExpression'], 'object'> =>
-		segments.length === 1 ? segments[0]! : t.typeQueryMemberExpression({ object: queried(segments.slice(0, -1)), operator: '.', property: segments.at(-1)! });
+	const queried = (segments: readonly string[]): SlotOf<B['typeQueryMemberExpression'], 'object'> => {
+		if (segments.length === 1) return segments[0]!;
+		const [object, property] = [queried(segments.slice(0, -1)), segments.at(-1)!];
+		try {
+			return t.typeQueryMemberExpression({ object, operator: '.', property });
+		} catch (error) {
+			if (!(error instanceof PinnedGap)) throw error;
+			return t.typeQuerySubscriptExpression({ object, index: str(property) });
+		}
+	};
 	const builtType = (builder: string) => typeRef('ReturnType', t.typeQuery({ expression: queried(['b', ...builder.split('.')]) }));
 	const union = (types: readonly TypeNode[]): TypeNode => types.reduce((left, right) => t.unionType({ left, right }));
 	const arrow = (name: string, type: TypeNode, body: Built<B['statementBlock']>, returns?: TypeNode, more: readonly (readonly [string, TypeNode])[] = []) =>

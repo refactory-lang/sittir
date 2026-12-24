@@ -815,9 +815,9 @@ function elementsShape(
 	};
 }
 
-function tupleShape(k: string, m: string): SeatShape {
+function tupleShape(k: string, m: string, optional: boolean): SeatShape {
 	const seated = (p: string, c: string): string =>
-		`${p} | (OmitEach<NonNullable<${p}>, '${k}'> & { ${k}: ${c} })`;
+		`${p} | (OmitEach<NonNullable<${p}>, '${k}'> & { ${k}: ${c}${optional ? ' | undefined' : ''} })`;
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) => {`,
@@ -874,7 +874,7 @@ function seatEmission(
 	const child: FlavorRefs<ValueExpression> = refs.coerce === undefined && 'always' in seat && seat.always ? { ...refs, coerce: refs.strict } : refs;
 	const s =
 		kind === 'tuple'
-			? tupleShape(seat.slot.propertyName, m)
+			? tupleShape(seat.slot.propertyName, m, !isRequired(seat.slot))
 			: kind === 'flatten'
 			? flattenShape(
 					seat.slot.propertyName,

@@ -29,32 +29,28 @@ const emptied = (value: unknown, path: string, stated: boolean, found: { count: 
 };
 
 const holders = [
-	['declaration.function', 'declaration.function', 'def f():\n', 'built'],
-	['declaration.member.method', 'declaration.member.method', 'class A:\n    def f(self):\n', 'built'],
-	['declaration.member.method.special', 'declaration.member.method.special', 'class A:\n    def __eq__(self, other):\n', 'built'],
-	['declaration.member.constructor', 'declaration.member.constructor', 'class A:\n    def __init__(self):\n', 'built'],
-	['declaration.member.accessor.getter', 'declaration.member.accessor.getter', 'class A:\n    @property\n    def x(self):\n', 'not generated'],
-	['declaration.member.accessor.setter', 'declaration.member.accessor.setter', 'class A:\n    @x.setter\n    def x(self, value):\n', 'not generated'],
-	['statement.if', 'statement.if', 'if x:\n', 'built'],
-	["an elif's statement.if", 'statement.if', 'if x:\n    pass\nelif y:\n', 'built'],
-	['statement.loop.while', 'statement.loop.while', 'while x:\n', 'built'],
-	['statement.loop.for_each', 'statement.loop.for_each', 'for a in b:\n', 'built']
+	['declaration.function', 'declaration.function', 'def f():\n'],
+	['declaration.member.method', 'declaration.member.method', 'class A:\n    def f(self):\n'],
+	['declaration.member.method.special', 'declaration.member.method.special', 'class A:\n    def __eq__(self, other):\n'],
+	['declaration.member.constructor', 'declaration.member.constructor', 'class A:\n    def __init__(self):\n'],
+	['declaration.member.accessor.getter', 'declaration.member.accessor.getter', 'class A:\n    @property\n    def x(self):\n'],
+	['declaration.member.accessor.setter', 'declaration.member.accessor.setter', 'class A:\n    @x.setter\n    def x(self, value):\n'],
+	['statement.if', 'statement.if', 'if x:\n'],
+	["an elif's statement.if", 'statement.if', 'if x:\n    pass\nelif y:\n'],
+	['statement.loop.while', 'statement.loop.while', 'while x:\n'],
+	['statement.loop.for_each', 'statement.loop.for_each', 'for a in b:\n']
 ] as const;
 
-const cases = holders.flatMap(([label, path, source, generatedOutcome]) =>
-	Object.keys(builds).flatMap((build) => (['no statements', 'none stated'] as const).map((given) => [label, build, given, path, source, build === 'generated' ? generatedOutcome : 'built'] as const))
+const cases = holders.flatMap(([label, path, source]) =>
+	Object.keys(builds).flatMap((build) => (['no statements', 'none stated'] as const).map((given) => [label, build, given, path, source] as const))
 );
 
 describe('a python suite holder with no statements builds the empty suite', () => {
-	it.each(cases)('%s, through the %s build from %s', (_, build, given, path, source, outcome) => {
+	it.each(cases)('%s, through the %s build from %s', (_, build, given, path, source) => {
 		const [top] = (runtime.read(engine.parse(source)) as unknown as { readonly statements: readonly Structure[] }).statements;
 		const found = { count: 0 };
 		const structure = emptied(top, path, given === 'no statements', found) as Structure;
 		expect(found.count, 'one holder with an empty suite').toBe(1);
-		if (outcome === 'not generated') {
-			expect(() => builds[build]!(structure)).toThrow(/ is not generated$/);
-			return;
-		}
 		const rendered = String(engine.render(builds[build]!(structure) as never));
 		expect(rendered).toBe(source);
 		const reparsed = engine.parse(rendered).$query().$descendants;

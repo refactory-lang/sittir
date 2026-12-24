@@ -2,6 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { bindingsPathIn } from '../../../../bindings/facts.ts';
 import { compileGrammar, type Compilation } from '../../../../compiler/compile.ts';
 import { loadPackageIdTables } from '../../../../compiler/generated-metadata.ts';
@@ -14,7 +15,7 @@ let compilation: Compilation;
 beforeAll(async () => {
 	const pkg = grammarPackage('python');
 	compilation = await compileGrammar({ package: pkg, generatedIdTables: await loadPackageIdTables(pkg) });
-}, 120_000);
+}, FULL_PIPELINE_TIMEOUT);
 
 const REFINED_STRINGS = /^\(\(string \(string_start\) @_p\).*\n/gm;
 
@@ -49,7 +50,7 @@ describe("a string path's elements, by the prefixes that read as it", () => {
 			expect(elementsAt(exact, path).paths, path).not.toContain('expression.interpolation');
 			expect(elementsAt(exact, path).raw, path).not.toContain('interpolation');
 		}
-	}, 120_000);
+	}, FULL_PIPELINE_TIMEOUT);
 
 	it('closes no path of a kind with a claim the prefix alone cannot decide', async () => {
 		const ended = '((string (string_start) @_p (string_end) @_e) @literal.string.interpolated (#match? @_p "^[a-zA-Z]*[fF]") (#match? @_e "."))';
@@ -58,5 +59,5 @@ describe("a string path's elements, by the prefixes that read as it", () => {
 			expect(elementsAt(exact, path).paths, path).toContain('expression.interpolation');
 			expect(elementsAt(exact, path).raw, path).toContain('interpolation');
 		}
-	}, 120_000);
+	}, FULL_PIPELINE_TIMEOUT);
 });

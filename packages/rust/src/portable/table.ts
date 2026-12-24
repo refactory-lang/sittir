@@ -450,6 +450,10 @@ export const build: PortableBuildTable = {
 							]
 						}
 					],
+					owners: [
+						[0, 1],
+						[0, 2]
+					],
 					presets: [],
 					modifiers: {},
 					when: [
@@ -705,7 +709,7 @@ export const build: PortableBuildTable = {
 			]
 		},
 		'clause.case.match': {
-			root: false,
+			root: true,
 			arms: [
 				{
 					kind: 403,
@@ -1924,7 +1928,13 @@ export const build: PortableBuildTable = {
 						seats: [
 							{
 								at: [334, 'content'],
-								kinds: [155, 404]
+								kinds: [155, 404],
+								leaf: 'lineCommentRegular',
+								texts: [155],
+								pattern: {
+									source: '^(?:(?:[^\\x0A]*))$',
+									flags: 'u'
+								}
 							}
 						]
 					},
@@ -52019,8 +52029,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'function'
@@ -52049,8 +52058,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'typeArguments',
@@ -52267,8 +52275,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'function'
@@ -52290,8 +52297,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'typeArguments',
@@ -52449,8 +52455,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'function'
@@ -52472,8 +52477,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'typeArguments',
@@ -53104,8 +53108,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'block',
-									kinds: [310],
-									empty: 'charLiteral.empty'
+									kinds: [310]
 								},
 								{
 									key: 'statements',
@@ -53207,8 +53210,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'block',
-									kinds: [310],
-									empty: 'charLiteral.empty'
+									kinds: [310]
 								},
 								{
 									key: 'trailingExpression',
