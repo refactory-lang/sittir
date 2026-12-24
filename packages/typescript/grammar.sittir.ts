@@ -552,6 +552,7 @@ export default grammar(enrich(base), wire({
 		variable_declarator_definite: { '"!"/before': preference('tight') },
 		optional_tuple_parameter: { '"?"/before': preference('tight') },
 		optional_type: { '"?"/before': preference('tight') },
+		non_null_expression: { '"!"/before': preference('tight') },
 
 		_: {
 			...sharedPunctuation,

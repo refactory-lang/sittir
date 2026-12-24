@@ -42860,7 +42860,7 @@
     "wrappedText": "let _ = { name, description, static: 1 };"
   },
   {
-    "expectedOutput": "\nfoo ! = bar;\nfoo ! += bar;\n(foo) ! = bar;\n(foo) ! += bar;\n",
+    "expectedOutput": "\nfoo! = bar;\nfoo! += bar;\n(foo)! = bar;\n(foo)! += bar;\n",
     "grammar": "typescript",
     "input": {
       "$errors": [],
@@ -42961,16 +42961,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program statements: (expression_statement expression: (assignment_expression left: (lhs_expression (non_null_expression expression: (identifier))) right: (identifier))) statements: (expression_statement expression: (augmented_assignment_expression left: (non_null_expression expression: (identifier)) right: (identifier))) statements: (expression_statement expression: (assignment_expression left: (lhs_expression (non_null_expression expression: (parenthesized_expression_typed expression: (identifier)))) right: (identifier))) statements: (expression_statement expression: (augmented_assignment_expression left: (non_null_expression expression: (parenthesized_expression_typed expression: (identifier))) right: (identifier))))",
-    "expectedSourceOut": "\nfoo ! = bar;\nfoo ! += bar;\n(foo) ! = bar;\n(foo) ! += bar;\n",
+    "expectedSourceOut": "\nfoo! = bar;\nfoo! += bar;\n(foo)! = bar;\n(foo)! += bar;\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nfoo! = bar;\nfoo! += bar;\n(foo)! = bar;\n(foo)! += bar;\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nfoo ! = bar;\nfoo ! += bar;\n(foo) ! = bar;\n(foo) ! += bar;\n"
+    "wrappedText": "\nfoo! = bar;\nfoo! += bar;\n(foo)! = bar;\n(foo)! += bar;\n"
   },
   {
-    "expectedOutput": "foo ! = bar;",
+    "expectedOutput": "foo! = bar;",
     "grammar": "typescript",
     "input": {
       "$type": 204,
@@ -43000,16 +43000,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement expression: (assignment_expression left: (lhs_expression (non_null_expression expression: (identifier))) right: (identifier)))",
-    "expectedSourceOut": "foo ! = bar;",
+    "expectedSourceOut": "foo! = bar;",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "foo! = bar;",
     "wrappedOffset": 0,
-    "wrappedText": "foo ! = bar;"
+    "wrappedText": "foo! = bar;"
   },
   {
-    "expectedOutput": "foo ! += bar;",
+    "expectedOutput": "foo! += bar;",
     "grammar": "typescript",
     "input": {
       "$type": 204,
@@ -43037,16 +43037,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement expression: (augmented_assignment_expression left: (non_null_expression expression: (identifier)) right: (identifier)))",
-    "expectedSourceOut": "foo ! += bar;",
+    "expectedSourceOut": "foo! += bar;",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "foo! += bar;",
     "wrappedOffset": 0,
-    "wrappedText": "foo ! += bar;"
+    "wrappedText": "foo! += bar;"
   },
   {
-    "expectedOutput": "(foo) ! = bar;",
+    "expectedOutput": "(foo)! = bar;",
     "grammar": "typescript",
     "input": {
       "$type": 204,
@@ -43079,16 +43079,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement expression: (assignment_expression left: (lhs_expression (non_null_expression expression: (parenthesized_expression_typed expression: (identifier)))) right: (identifier)))",
-    "expectedSourceOut": "(foo) ! = bar;",
+    "expectedSourceOut": "(foo)! = bar;",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "(foo)! = bar;",
     "wrappedOffset": 0,
-    "wrappedText": "(foo) ! = bar;"
+    "wrappedText": "(foo)! = bar;"
   },
   {
-    "expectedOutput": "(foo) ! += bar;",
+    "expectedOutput": "(foo)! += bar;",
     "grammar": "typescript",
     "input": {
       "$type": 204,
@@ -43119,16 +43119,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement expression: (augmented_assignment_expression left: (non_null_expression expression: (parenthesized_expression_typed expression: (identifier))) right: (identifier)))",
-    "expectedSourceOut": "(foo) ! += bar;",
+    "expectedSourceOut": "(foo)! += bar;",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "(foo)! += bar;",
     "wrappedOffset": 0,
-    "wrappedText": "(foo) ! += bar;"
+    "wrappedText": "(foo)! += bar;"
   },
   {
-    "expectedOutput": "foo ! = bar",
+    "expectedOutput": "foo! = bar",
     "grammar": "typescript",
     "input": {
       "$type": 260,
@@ -43154,16 +43154,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(assignment_expression left: (lhs_expression (non_null_expression expression: (identifier))) right: (identifier))",
-    "expectedSourceOut": "foo ! = bar",
+    "expectedSourceOut": "foo! = bar",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "assignment_expression",
     "sourceIn": "foo! = bar",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = foo ! = bar;"
+    "wrappedText": "let _ = foo! = bar;"
   },
   {
-    "expectedOutput": "(foo) ! = bar",
+    "expectedOutput": "(foo)! = bar",
     "grammar": "typescript",
     "input": {
       "$type": 260,
@@ -43192,16 +43192,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(assignment_expression left: (lhs_expression (non_null_expression expression: (parenthesized_expression_typed expression: (identifier)))) right: (identifier))",
-    "expectedSourceOut": "(foo) ! = bar",
+    "expectedSourceOut": "(foo)! = bar",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "assignment_expression",
     "sourceIn": "(foo)! = bar",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = (foo) ! = bar;"
+    "wrappedText": "let _ = (foo)! = bar;"
   },
   {
-    "expectedOutput": "foo !",
+    "expectedOutput": "foo!",
     "grammar": "typescript",
     "input": {
       "$type": 259,
@@ -43220,16 +43220,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(lhs_expression (non_null_expression expression: (identifier)))",
-    "expectedSourceOut": "foo !",
+    "expectedSourceOut": "foo!",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "_lhs_expression",
     "sourceIn": "foo!",
     "wrappedOffset": 1,
-    "wrappedText": "(foo ! = null);"
+    "wrappedText": "(foo! = null);"
   },
   {
-    "expectedOutput": "(foo) !",
+    "expectedOutput": "(foo)!",
     "grammar": "typescript",
     "input": {
       "$type": 259,
@@ -43251,16 +43251,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(lhs_expression (non_null_expression expression: (parenthesized_expression_typed expression: (identifier))))",
-    "expectedSourceOut": "(foo) !",
+    "expectedSourceOut": "(foo)!",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "_lhs_expression",
     "sourceIn": "(foo)!",
     "wrappedOffset": 1,
-    "wrappedText": "((foo) ! = null);"
+    "wrappedText": "((foo)! = null);"
   },
   {
-    "expectedOutput": "foo !",
+    "expectedOutput": "foo!",
     "grammar": "typescript",
     "input": {
       "$type": 297,
@@ -43276,16 +43276,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(non_null_expression expression: (identifier))",
-    "expectedSourceOut": "foo !",
+    "expectedSourceOut": "foo!",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "non_null_expression",
     "sourceIn": "foo!",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = foo !;"
+    "wrappedText": "let _ = foo!;"
   },
   {
-    "expectedOutput": "foo !",
+    "expectedOutput": "foo!",
     "grammar": "typescript",
     "input": {
       "$type": 297,
@@ -43301,16 +43301,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(non_null_expression expression: (identifier))",
-    "expectedSourceOut": "foo !",
+    "expectedSourceOut": "foo!",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "non_null_expression",
     "sourceIn": "foo!",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = foo !;"
+    "wrappedText": "let _ = foo!;"
   },
   {
-    "expectedOutput": "(foo) !",
+    "expectedOutput": "(foo)!",
     "grammar": "typescript",
     "input": {
       "$type": 297,
@@ -43329,16 +43329,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(non_null_expression expression: (parenthesized_expression_typed expression: (identifier)))",
-    "expectedSourceOut": "(foo) !",
+    "expectedSourceOut": "(foo)!",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "non_null_expression",
     "sourceIn": "(foo)!",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = (foo) !;"
+    "wrappedText": "let _ = (foo)!;"
   },
   {
-    "expectedOutput": "(foo) !",
+    "expectedOutput": "(foo)!",
     "grammar": "typescript",
     "input": {
       "$type": 297,
@@ -43357,16 +43357,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(non_null_expression expression: (parenthesized_expression_typed expression: (identifier)))",
-    "expectedSourceOut": "(foo) !",
+    "expectedSourceOut": "(foo)!",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "non_null_expression",
     "sourceIn": "(foo)!",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = (foo) !;"
+    "wrappedText": "let _ = (foo)!;"
   },
   {
-    "expectedOutput": "foo ! += bar",
+    "expectedOutput": "foo! += bar",
     "grammar": "typescript",
     "input": {
       "$type": 262,
@@ -43390,16 +43390,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(augmented_assignment_expression left: (non_null_expression expression: (identifier)) right: (identifier))",
-    "expectedSourceOut": "foo ! += bar",
+    "expectedSourceOut": "foo! += bar",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "augmented_assignment_expression",
     "sourceIn": "foo! += bar",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = foo ! += bar;"
+    "wrappedText": "let _ = foo! += bar;"
   },
   {
-    "expectedOutput": "(foo) ! += bar",
+    "expectedOutput": "(foo)! += bar",
     "grammar": "typescript",
     "input": {
       "$type": 262,
@@ -43426,13 +43426,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(augmented_assignment_expression left: (non_null_expression expression: (parenthesized_expression_typed expression: (identifier))) right: (identifier))",
-    "expectedSourceOut": "(foo) ! += bar",
+    "expectedSourceOut": "(foo)! += bar",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "augmented_assignment_expression",
     "sourceIn": "(foo)! += bar",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = (foo) ! += bar;"
+    "wrappedText": "let _ = (foo)! += bar;"
   },
   {
     "expectedOutput": "(foo)",
@@ -118165,7 +118165,7 @@
     "wrappedText": "let _ = \"m\";"
   },
   {
-    "expectedOutput": "\nconst repository = (foo++) !\n",
+    "expectedOutput": "\nconst repository = (foo++)!\n",
     "grammar": "typescript",
     "input": {
       "$errors": [],
@@ -118208,16 +118208,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (non_null_expression expression: (parenthesized_expression_typed expression: (update_expression_postfix argument: (identifier))))) terminator: (automatic_semicolon)))",
-    "expectedSourceOut": "\nconst repository = (foo++) !\n",
+    "expectedSourceOut": "\nconst repository = (foo++)!\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nconst repository = (foo++)!\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nconst repository = (foo++) !\n"
+    "wrappedText": "\nconst repository = (foo++)!\n"
   },
   {
-    "expectedOutput": "const repository = (foo++) !\n",
+    "expectedOutput": "const repository = (foo++)!\n",
     "grammar": "typescript",
     "input": {
       "$type": 206,
@@ -118254,16 +118254,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (non_null_expression expression: (parenthesized_expression_typed expression: (update_expression_postfix argument: (identifier))))) terminator: (automatic_semicolon))",
-    "expectedSourceOut": "const repository = (foo++) !\n",
+    "expectedSourceOut": "const repository = (foo++)!\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "lexical_declaration",
     "sourceIn": "const repository = (foo++)!",
     "wrappedOffset": 0,
-    "wrappedText": "const repository = (foo++) !\n"
+    "wrappedText": "const repository = (foo++)!\n"
   },
   {
-    "expectedOutput": "repository = (foo++) !",
+    "expectedOutput": "repository = (foo++)!",
     "grammar": "typescript",
     "input": {
       "$type": 439,
@@ -118293,16 +118293,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(variable_declarator_plain name: (identifier) value: (non_null_expression expression: (parenthesized_expression_typed expression: (update_expression_postfix argument: (identifier)))))",
-    "expectedSourceOut": "repository = (foo++) !",
+    "expectedSourceOut": "repository = (foo++)!",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "variable_declarator_plain",
     "sourceIn": "repository = (foo++)!",
     "wrappedOffset": 4,
-    "wrappedText": "let repository = (foo++) !;"
+    "wrappedText": "let repository = (foo++)!;"
   },
   {
-    "expectedOutput": "(foo++) !",
+    "expectedOutput": "(foo++)!",
     "grammar": "typescript",
     "input": {
       "$type": 297,
@@ -118325,13 +118325,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(non_null_expression expression: (parenthesized_expression_typed expression: (update_expression_postfix argument: (identifier))))",
-    "expectedSourceOut": "(foo++) !",
+    "expectedSourceOut": "(foo++)!",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "non_null_expression",
     "sourceIn": "(foo++)!",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = (foo++) !;"
+    "wrappedText": "let _ = (foo++)!;"
   },
   {
     "expectedOutput": "(foo++)",
