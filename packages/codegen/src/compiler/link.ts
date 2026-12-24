@@ -1,4 +1,5 @@
 import type { MergeEffect } from '../dsl/verbs/effects.ts';
+import { needsSentinel, sentinelNamesOf } from '../dsl/primitives/role.ts';
 import { emitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import {
 	ALIAS,
@@ -161,7 +162,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const wordMatcherRegex = evaluated.wordMatcher;
 	const visible = stampParserVisibility(spliced, catalogCtx, wordMatcherRegex);
 	const externalRoles = buildExternalRolesMap(visible.externalRoles);
-	const sentinels = new Set([...externalRoles].filter(([, { role }]) => role === 'sentinel').map(([name]) => name));
+	const sentinels = sentinelNamesOf(externalRoles);
 	const raw = withoutReferences(visible, sentinels);
 	const supertypes = new Set(raw.supertypes);
 	const factoryInline = new Set(raw.factoryInline);
@@ -378,7 +379,7 @@ function stripResolvedRoleRules(rules: Record<string, Rule<'link'>>): void {
 function withoutReferences(raw: RawGrammar, names: ReadonlySet<string>): RawGrammar {
 	if (names.size === 0) return raw;
 	const pruned = (rule: Rule<'evaluate'>): Rule<'evaluate'> | undefined => {
-		if (rule.type === SYMBOL) return names.has(rule.name) ? undefined : rule;
+		if (needsSentinel(rule, names)) return undefined;
 		const { content, members } = rule as { content?: Rule<'evaluate'>; members?: readonly Rule<'evaluate'>[] };
 		if (content !== undefined) {
 			const kept = pruned(content);
@@ -388,7 +389,10 @@ function withoutReferences(raw: RawGrammar, names: ReadonlySet<string>): RawGram
 		if (members === undefined) return rule;
 		const kept = members.flatMap((member) => pruned(member) ?? []);
 		if (kept.length === members.length && kept.every((member, i) => member === members[i])) return rule;
-		return kept.length === 0 ? undefined : ({ ...rule, members: kept } as Rule<'evaluate'>);
+		if (kept.length === 0) return undefined;
+		const pruning = { ...rule, members: kept } as Rule<'evaluate'>;
+		const lostAnEmptyArm = rule.type === CHOICE && members.some((member) => (member.type === OPTIONAL || member.type === REPEAT) && pruned(member) === undefined);
+		return lostAnEmptyArm ? ({ type: OPTIONAL, content: pruning } as Rule<'evaluate'>) : pruning;
 	};
 	const rules = Object.fromEntries(
 		Object.entries(raw.rules).map(([name, rule]) => {

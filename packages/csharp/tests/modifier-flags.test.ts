@@ -83,7 +83,7 @@ describe.each(Object.entries(engines))('C# modifiers are flags in %s storage', (
 		expect(tokens(ir.usingDirective!({ content: id('Math') }))).toBe('usingMath;');
 		expect(tokens(ir.usingDirective!.alias!({ unsafe: true, name: id('P'), type: id('T') }))).toBe('usingunsafeP=T;');
 		expect(rendered(engine, ir.lambdaExpression!({ async: true, static: true, parameters: id('x'), body: id('x') }))).toBe('static async x => x');
-		expect(rendered(engine, ir.anonymousMethodExpression!({ async: true, static: true, block: ir.block!([]) }))).toBe('static async delegate { }');
+		expect(rendered(engine, ir.anonymousMethodExpression!({ async: true, static: true, block: ir.block!([]) }))).toBe('static async delegate {}');
 		expect(rendered(engine, ir.parameter!({ mode: 'ref readonly', scoped: true, this: true, type: id('T'), name: id('x') }))).toBe('this scoped ref readonly T x');
 		expect(rendered(engine, ir.parameter!({ mode: 'ref', this: true, type: kinds.IntKeyword, name: id('x') }))).toBe('this ref int x');
 		expect(rendered(engine, ir.parameter!({ mode: 'in', this: true, type: kinds.IntKeyword, name: id('x') }))).toBe('this in int x');

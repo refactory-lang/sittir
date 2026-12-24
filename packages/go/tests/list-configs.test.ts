@@ -13,7 +13,7 @@ describe.each(engines)('a list given as a config ($nodeStorage storage)', ({ eng
 		const field = build.fieldDeclaration({ names: ['i'], type: 'int' });
 		const list = build.fieldDeclarations(field);
 		expect(String(list)).toContain('i int');
-		expect(String(build.fieldDeclarationList({ fieldDeclarations: { $type: kinds.FieldDeclarations, items: [field] } }))).toBe('{ i int }');
+		expect(String(build.fieldDeclarationList({ fieldDeclarations: { $type: kinds.FieldDeclarations, items: [field] } }))).toBe('{\n\ti int\n}');
 	});
 });
 
@@ -38,7 +38,7 @@ describe.each(engines)("a group given under its own key, without a tag ($nodeSto
 		const field = build.fieldDeclaration({ names: ['i'], type: 'int' });
 		const group = { fieldDeclarations: [field] } as const;
 		expect(String(build.fieldDeclarationList({ fieldDeclarationListGroup: group }))).toBe(String(build.fieldDeclarationList(group)));
-		expect(String(build.structType({ fieldDeclarationListGroup: group }))).toBe('struct { i int }');
+		expect(String(build.structType({ fieldDeclarationListGroup: group }))).toBe('struct {\n\ti int\n}');
 		const specs = { importSpecs: [{ module: build.rawStringLiteral('fmt') }] } as const;
 		expect(String(build.importSpecList({ importSpecListGroup: specs }))).toBe(String(build.importSpecList(specs)));
 	});
@@ -93,7 +93,7 @@ describe.each(engines)('an array where a function takes its results ($nodeStorag
 	});
 
 	it('leaves one type without them', () => {
-		expect(String(build.functionDeclaration({ name: 'f', parameters, returnType: 'int' }))).toBe('func f ( ) int');
+		expect(String(build.functionDeclaration({ name: 'f', parameters, returnType: 'int' }))).toBe('func f() int');
 	});
 
 	it('is refused with a field of a struct in it', () => {

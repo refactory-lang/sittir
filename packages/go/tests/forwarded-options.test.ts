@@ -20,9 +20,9 @@ describe.each(['object', 'arena'] as const)('a forwarded child takes its registe
 	it('renders the nested trailing comma, the same as the bag form', async () => {
 		const { engine, group, rendered, comma } = await open();
 		await using _ = engine;
-		expect(rendered(forward({ specialArgumentListGroup: { ...group(), trailingComma: comma } }))).toBe('( int , n , )');
-		expect(rendered(forward(group(), { trailingComma: comma }))).toBe('( int , n , )');
-		expect(rendered(forward(group()))).toBe('( int , n )');
+		expect(rendered(forward({ specialArgumentListGroup: { ...group(), trailingComma: comma } }))).toBe('(int, n,)');
+		expect(rendered(forward(group(), { trailingComma: comma }))).toBe('(int, n,)');
+		expect(rendered(forward(group()))).toBe('(int, n)');
 	});
 
 	it('refuses the same option given in both the bag and the nested config', async () => {
@@ -34,7 +34,7 @@ describe.each(['object', 'arena'] as const)('a forwarded child takes its registe
 	it('keeps a nested option when the options bag names it as undefined', async () => {
 		const { engine, group, rendered, comma } = await open();
 		await using _ = engine;
-		expect(rendered(forward({ specialArgumentListGroup: { ...group(), trailingComma: comma } }, { trailingComma: undefined }))).toBe('( int , n , )');
+		expect(rendered(forward({ specialArgumentListGroup: { ...group(), trailingComma: comma } }, { trailingComma: undefined }))).toBe('(int, n,)');
 	});
 
 	it.each([
@@ -48,7 +48,7 @@ describe.each(['object', 'arena'] as const)('a forwarded child takes its registe
 	] as const)('reads a bag option held as %s', async (_label, makeBag) => {
 		const { engine, group, rendered, comma } = await open();
 		await using _ = engine;
-		expect(rendered(forward(group(), makeBag(comma)))).toBe('( int , n , )');
+		expect(rendered(forward(group(), makeBag(comma)))).toBe('(int, n,)');
 	});
 
 	it('refuses options beside a built group, passed directly or inside a config, and builds from the config without them', async () => {

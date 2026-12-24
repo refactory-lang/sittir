@@ -17,16 +17,16 @@ const LISTS: readonly Case[] = [
 	['python type arguments', 'python', 'x: dict[\n    str,  # the key\n    int,\n] = {}\n', 'GenericType', 'typeParameter', 'dict[str, # the key\nint,]'],
 	['python with items', 'python', 'with (open(a) as b,  # first\n      open(c) as d):\n    pass\n', 'WithClauseParen', 'withItems', '(open(a) as b, # first\nopen(c) as d)'],
 	['typescript decorators', 'typescript', '@foo /* note */ class A {}\n', 'ClassDeclaration', 'attributes', '@foo /* note */\nclass A {}\n'],
-	['csharp collection elements', 'csharp', 'int[] x = [1, /* two */ 2, 3];\n', 'CollectionExpression', 'collectionElements', '[ 1 , /* two */ 2 , 3 ]'],
+	['csharp collection elements', 'csharp', 'int[] x = [1, /* two */ 2, 3];\n', 'CollectionExpression', 'collectionElements', '[1, /* two */ 2, 3]'],
 	['rust attributes', 'rust', 'enum E {\n    // first\n    #[a]\n    B,\n}\n', 'AttributedEnumVariant', 'attributeItems', '// first\n#[a]\nB'],
 	['a java type list', 'java', 'class B implements /* a */ A {}\n', 'ClassDeclaration', 'implements', 'class B implements /* a */ A {}'],
-	['a java resource', 'java', 'class C { void m() { try (/* r */ A a = b) { } } }\n', 'TryWithResourcesStatement', 'resources', 'try ( /* r */ A a = b ) { }']
+	['a java resource', 'java', 'class C { void m() { try (/* r */ A a = b) { } } }\n', 'TryWithResourcesStatement', 'resources', 'try (/* r */ A a = b) { }']
 ];
 
 const HELD_LISTS: readonly Case[] = [
 	['a rust where clause that ends with its separator', 'rust', 'fn f<D>()\nwhere\n    D: A,\n{}\n', 'FunctionItem', 'whereClause', 'fn f<D>() where D: A, {}'],
 	['a rust where clause with a comment after it', 'rust', 'type Foo<T> where T: Copy/* 1 */ = Box<T>;\n', 'TypeItem', 'whereClause', 'type Foo<T> where T: Copy /* 1 */ = Box<T>;'],
-	['a csharp initializer with a comment before it', 'csharp', 'var x = new A /* 1 */ { a = 1, b = 2 };\n', 'ObjectCreationExpression', 'initializer', 'new A /* 1 */ { a = 1 , b = 2 }']
+	['a csharp initializer with a comment before it', 'csharp', 'var x = new A /* 1 */ { a = 1, b = 2 };\n', 'ObjectCreationExpression', 'initializer', 'new A /* 1 */ { a = 1, b = 2 }']
 ];
 
 type Nested = readonly [what: string, grammar: string, source: string, kind: string, slot: string, items: (node: any) => readonly unknown[], other: string];

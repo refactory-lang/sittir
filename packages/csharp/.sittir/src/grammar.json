@@ -573,38 +573,63 @@
       ]
     },
     "namespace_declaration": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "namespace"
-        },
-        {
-          "type": "FIELD",
-          "name": "name",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_name"
-          }
-        },
-        {
-          "type": "FIELD",
-          "name": "body",
-          "content": {
-            "type": "SYMBOL",
-            "name": "declaration_list"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_optional_semi"
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "namespace"
+              },
+              {
+                "type": "FIELD",
+                "name": "name",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_name"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "body",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "declaration_list"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              }
+            ]
           },
-          "named": true,
-          "value": "optional_semi"
-        }
-      ]
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "terminator",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_kw_terminator"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "file_scoped_namespace_declaration": {
       "type": "SEQ",
@@ -1375,11 +1400,15 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "declaration_list_body_with_body",
-          "annotations": {
-            "variant": "with_body",
-            "variantOf": "_declaration_list_body"
+          "type": "PREC_RIGHT",
+          "value": 0,
+          "content": {
+            "type": "SYMBOL",
+            "name": "declaration_list_body_with_body",
+            "annotations": {
+              "variant": "with_body",
+              "variantOf": "_declaration_list_body"
+            }
           }
         },
         {
@@ -17115,29 +17144,42 @@
           "name": "_enum_declaration_initializer"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "body",
-              "content": {
-                "type": "SYMBOL",
-                "name": "enum_member_declaration_list"
-              }
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_optional_semi"
+          "type": "PREC_RIGHT",
+          "value": 0,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "body",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "enum_member_declaration_list"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               },
-              "named": true,
-              "value": "optional_semi"
-            }
-          ],
-          "annotations": {
-            "variantOf": "enum_declaration",
-            "definedBy": "enrich"
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "FIELD",
+                    "name": "terminator",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_kw_terminator"
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              }
+            ]
           }
         }
       ],
@@ -17154,11 +17196,7 @@
         },
         {
           "type": "STRING",
-          "value": ";",
-          "annotations": {
-            "variantOf": "enum_declaration",
-            "definedBy": "enrich"
-          }
+          "value": ";"
         }
       ],
       "annotations": {
@@ -17166,28 +17204,45 @@
       }
     },
     "declaration_list_body_with_body": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "body",
-          "content": {
-            "type": "SYMBOL",
-            "name": "declaration_list"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_optional_semi"
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "body",
+            "content": {
+              "type": "SYMBOL",
+              "name": "declaration_list"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
           },
-          "named": true,
-          "value": "optional_semi"
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "terminator",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_kw_terminator"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ],
+        "annotations": {
+          "hoisted": true
         }
-      ],
-      "annotations": {
-        "hoisted": true
       }
     },
     "declaration_list_body_without_body": {
@@ -17395,6 +17450,10 @@
       "annotations": {
         "hoisted": true
       }
+    },
+    "_kw_terminator": {
+      "type": "STRING",
+      "value": ";"
     },
     "_kw_async": {
       "type": "STRING",
@@ -17831,6 +17890,7 @@
     "_kw_operator",
     "_operator_declaration_operator",
     "_assignment_expression_operator",
+    "_kw_terminator",
     "_kw_async",
     "_kw_this"
   ],
@@ -17850,10 +17910,10 @@
     "comment",
     "_layout",
     "_tuple_pattern_element",
+    "_declaration_list_body",
+    "enum_declaration",
     "switch_statement",
     "type_parameter_constraint",
-    "enum_declaration",
-    "_declaration_list_body",
     "type_argument_list",
     "record_base"
   ],
