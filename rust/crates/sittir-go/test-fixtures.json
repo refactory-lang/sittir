@@ -26908,7 +26908,7 @@
     "wrappedText": "type a p.Person\n"
   },
   {
-    "expectedOutput": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n",
+    "expectedOutput": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n",
     "grammar": "go",
     "input": {
       "$errors": [],
@@ -27075,19 +27075,23 @@
                           "$type": 155,
                           "_expression": [
                             {
-                              "$type": 217,
+                              "$type": 224,
                               "_operand": {
-                                "$text": "c",
-                                "$type": 1
-                              },
-                              "_trailing_comma": 0,
-                              "_type": {
-                                "$type": 267,
-                                "_value": {
-                                  "$text": "int",
+                                "$type": 217,
+                                "_operand": {
+                                  "$text": "c",
                                   "$type": 1
+                                },
+                                "_trailing_comma": 0,
+                                "_type": {
+                                  "$type": 265,
+                                  "_value": {
+                                    "$text": "int",
+                                    "$type": 1
+                                  }
                                 }
-                              }
+                              },
+                              "_operator": 28
                             }
                           ]
                         }
@@ -27287,14 +27291,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier)))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text)))))) terminator: (source_file_text)))",
-    "expectedSourceOut": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n",
+    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text)))))) terminator: (source_file_text)))",
+    "expectedSourceOut": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
+    "wrappedText": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
   },
   {
     "expectedOutput": "package main\n\n",
@@ -27329,7 +27333,7 @@
     "wrappedText": "package main\n\n"
   },
   {
-    "expectedOutput": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n",
+    "expectedOutput": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n",
     "grammar": "go",
     "input": {
       "$type": 237,
@@ -27478,19 +27482,23 @@
                       "$type": 155,
                       "_expression": [
                         {
-                          "$type": 217,
+                          "$type": 224,
                           "_operand": {
-                            "$text": "c",
-                            "$type": 1
-                          },
-                          "_trailing_comma": 0,
-                          "_type": {
-                            "$type": 267,
-                            "_value": {
-                              "$text": "int",
+                            "$type": 217,
+                            "_operand": {
+                              "$text": "c",
                               "$type": 1
+                            },
+                            "_trailing_comma": 0,
+                            "_type": {
+                              "$type": 265,
+                              "_value": {
+                                "$text": "int",
+                                "$type": 1
+                              }
                             }
-                          }
+                          },
+                          "_operator": 28
                         }
                       ]
                     }
@@ -27688,14 +27696,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier)))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text)))))) terminator: (source_file_text))",
-    "expectedSourceOut": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n",
+    "expectedReparseTree": "(source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text)))))) terminator: (source_file_text))",
+    "expectedSourceOut": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file_arm2",
     "sourceIn": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
+    "wrappedText": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
   },
   {
     "expectedOutput": "package main",
@@ -27723,7 +27731,7 @@
     "wrappedText": "package main\n"
   },
   {
-    "expectedOutput": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}",
+    "expectedOutput": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}",
     "grammar": "go",
     "input": {
       "$type": 145,
@@ -27866,19 +27874,23 @@
                     "$type": 155,
                     "_expression": [
                       {
-                        "$type": 217,
+                        "$type": 224,
                         "_operand": {
-                          "$text": "c",
-                          "$type": 1
-                        },
-                        "_trailing_comma": 0,
-                        "_type": {
-                          "$type": 267,
-                          "_value": {
-                            "$text": "int",
+                          "$type": 217,
+                          "_operand": {
+                            "$text": "c",
                             "$type": 1
+                          },
+                          "_trailing_comma": 0,
+                          "_type": {
+                            "$type": 265,
+                            "_value": {
+                              "$text": "int",
+                              "$type": 1
+                            }
                           }
-                        }
+                        },
+                        "_operator": 28
                       }
                     ]
                   }
@@ -28075,14 +28087,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier)))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))))",
-    "expectedSourceOut": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}",
+    "expectedReparseTree": "(function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))))",
+    "expectedSourceOut": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "function_declaration",
     "sourceIn": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}",
     "wrappedOffset": 0,
-    "wrappedText": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
+    "wrappedText": "func main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
   },
   {
     "expectedOutput": "()",
@@ -28106,7 +28118,7 @@
     "wrappedText": "func f()\n"
   },
   {
-    "expectedOutput": "{\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}",
+    "expectedOutput": "{\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -28247,19 +28259,23 @@
                   "$type": 155,
                   "_expression": [
                     {
-                      "$type": 217,
+                      "$type": 224,
                       "_operand": {
-                        "$text": "c",
-                        "$type": 1
-                      },
-                      "_trailing_comma": 0,
-                      "_type": {
-                        "$type": 267,
-                        "_value": {
-                          "$text": "int",
+                        "$type": 217,
+                        "_operand": {
+                          "$text": "c",
                           "$type": 1
+                        },
+                        "_trailing_comma": 0,
+                        "_type": {
+                          "$type": 265,
+                          "_value": {
+                            "$text": "int",
+                            "$type": 1
+                          }
                         }
-                      }
+                      },
+                      "_operator": 28
                     }
                   ]
                 }
@@ -28448,17 +28464,17 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statement_list: (statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier)))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text)))))",
-    "expectedSourceOut": "{\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}",
+    "expectedReparseTree": "(block statement_list: (statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text)))))",
+    "expectedSourceOut": "{\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}",
     "wrappedOffset": 10,
-    "wrappedText": "func f1() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
+    "wrappedText": "func f1() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
   },
   {
-    "expectedOutput": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
+    "expectedOutput": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <-chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
     "grammar": "go",
     "input": {
       "$type": 175,
@@ -28597,19 +28613,23 @@
                 "$type": 155,
                 "_expression": [
                   {
-                    "$type": 217,
+                    "$type": 224,
                     "_operand": {
-                      "$text": "c",
-                      "$type": 1
-                    },
-                    "_trailing_comma": 0,
-                    "_type": {
-                      "$type": 267,
-                      "_value": {
-                        "$text": "int",
+                      "$type": 217,
+                      "_operand": {
+                        "$text": "c",
                         "$type": 1
+                      },
+                      "_trailing_comma": 0,
+                      "_type": {
+                        "$type": 265,
+                        "_value": {
+                          "$text": "int",
+                          "$type": 1
+                        }
                       }
-                    }
+                    },
+                    "_operator": 28
                   }
                 ]
               }
@@ -28797,17 +28817,17 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier)))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
+    "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))",
+    "expectedSourceOut": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <-chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "_ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n }\n"
+    "wrappedText": "func f1() { _ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <-chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n }\n"
   },
   {
-    "expectedOutput": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
+    "expectedOutput": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <-chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
     "grammar": "go",
     "input": {
       "$type": 262,
@@ -28944,19 +28964,23 @@
               "$type": 155,
               "_expression": [
                 {
-                  "$type": 217,
+                  "$type": 224,
                   "_operand": {
-                    "$text": "c",
-                    "$type": 1
-                  },
-                  "_trailing_comma": 0,
-                  "_type": {
-                    "$type": 267,
-                    "_value": {
-                      "$text": "int",
+                    "$type": 217,
+                    "_operand": {
+                      "$text": "c",
                       "$type": 1
+                    },
+                    "_trailing_comma": 0,
+                    "_type": {
+                      "$type": 265,
+                      "_value": {
+                        "$text": "int",
+                        "$type": 1
+                      }
                     }
-                  }
+                  },
+                  "_operator": 28
                 }
               ]
             }
@@ -29143,17 +29167,17 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier)))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
+    "expectedReparseTree": "(statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text)))",
+    "expectedSourceOut": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <-chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "_ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n }\n"
+    "wrappedText": "func f1() { _ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <-chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n }\n"
   },
   {
-    "expectedOutput": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)",
+    "expectedOutput": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <-chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)",
     "grammar": "go",
     "input": {
       "$type": 245,
@@ -29281,19 +29305,23 @@
             "$type": 155,
             "_expression": [
               {
-                "$type": 217,
+                "$type": 224,
                 "_operand": {
-                  "$text": "c",
-                  "$type": 1
-                },
-                "_trailing_comma": 0,
-                "_type": {
-                  "$type": 267,
-                  "_value": {
-                    "$text": "int",
+                  "$type": 217,
+                  "_operand": {
+                    "$text": "c",
                     "$type": 1
+                  },
+                  "_trailing_comma": 0,
+                  "_type": {
+                    "$type": 265,
+                    "_value": {
+                      "$text": "int",
+                      "$type": 1
+                    }
                   }
-                }
+                },
+                "_operator": 28
               }
             ]
           }
@@ -29479,14 +29507,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier)))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))))",
-    "expectedSourceOut": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)",
+    "expectedReparseTree": "(statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))))",
+    "expectedSourceOut": "_ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <-chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "_ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g) }\n"
+    "wrappedText": "func f1() { _ = []a.b(c.d)\n_ = ([]a.b)(c.d)\n_ = <-chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g) }\n"
   },
   {
     "expectedOutput": "_ = []a.b(c.d)",
@@ -29622,7 +29650,7 @@
     "wrappedText": "func f1() { _ = ([]a.b)(c.d) }\n"
   },
   {
-    "expectedOutput": "_ = <- chan int(c)",
+    "expectedOutput": "_ = <-chan int(c)",
     "grammar": "go",
     "input": {
       "$type": 184,
@@ -29640,19 +29668,23 @@
         "$type": 155,
         "_expression": [
           {
-            "$type": 217,
+            "$type": 224,
             "_operand": {
-              "$text": "c",
-              "$type": 1
-            },
-            "_trailing_comma": 0,
-            "_type": {
-              "$type": 267,
-              "_value": {
-                "$text": "int",
+              "$type": 217,
+              "_operand": {
+                "$text": "c",
                 "$type": 1
+              },
+              "_trailing_comma": 0,
+              "_type": {
+                "$type": 265,
+                "_value": {
+                  "$text": "int",
+                  "$type": 1
+                }
               }
-            }
+            },
+            "_operator": 28
           }
         ]
       }
@@ -29663,14 +29695,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier))))",
-    "expectedSourceOut": "_ = <- chan int(c)",
+    "expectedReparseTree": "(assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier)))))",
+    "expectedSourceOut": "_ = <-chan int(c)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "assignment_statement",
     "sourceIn": "_ = <-chan int(c)",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = <- chan int(c) }\n"
+    "wrappedText": "func f1() { _ = <-chan int(c) }\n"
   },
   {
     "expectedOutput": "_",
@@ -29861,25 +29893,29 @@
     "wrappedText": "a := _\n"
   },
   {
-    "expectedOutput": "<- chan int(c)",
+    "expectedOutput": "<-chan int(c)",
     "grammar": "go",
     "input": {
       "$type": 155,
       "_expression": [
         {
-          "$type": 217,
+          "$type": 224,
           "_operand": {
-            "$text": "c",
-            "$type": 1
-          },
-          "_trailing_comma": 0,
-          "_type": {
-            "$type": 267,
-            "_value": {
-              "$text": "int",
+            "$type": 217,
+            "_operand": {
+              "$text": "c",
               "$type": 1
+            },
+            "_trailing_comma": 0,
+            "_type": {
+              "$type": 265,
+              "_value": {
+                "$text": "int",
+                "$type": 1
+              }
             }
-          }
+          },
+          "_operator": 28
         }
       ]
     },
@@ -29889,14 +29925,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier)))",
-    "expectedSourceOut": "<- chan int(c)",
+    "expectedReparseTree": "(expression_list expression: (unary_expression operand: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))",
+    "expectedSourceOut": "<-chan int(c)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "expression_list",
     "sourceIn": "<-chan int(c)",
     "wrappedOffset": 5,
-    "wrappedText": "a := <- chan int(c)\n"
+    "wrappedText": "a := <-chan int(c)\n"
   },
   {
     "expectedOutput": "[]a.b(c.d)",
@@ -29996,7 +30032,7 @@
     "wrappedText": "([]a.b)(c.d)\n"
   },
   {
-    "expectedOutput": "<- chan int(c)",
+    "expectedOutput": "chan int(c)",
     "grammar": "go",
     "input": {
       "$type": 217,
@@ -30006,7 +30042,7 @@
       },
       "_trailing_comma": 0,
       "_type": {
-        "$type": 267,
+        "$type": 265,
         "_value": {
           "$text": "int",
           "$type": 1
@@ -30019,14 +30055,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier))",
-    "expectedSourceOut": "<- chan int(c)",
+    "expectedReparseTree": "(type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))",
+    "expectedSourceOut": "chan int(c)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "type_conversion_expression",
-    "sourceIn": "<-chan int(c)",
+    "sourceIn": "chan int(c)",
     "wrappedOffset": 0,
-    "wrappedText": "<- chan int(c)\n"
+    "wrappedText": "chan int(c)\n"
   },
   {
     "expectedOutput": "chan int(c)",
@@ -30335,29 +30371,157 @@
     "wrappedText": "func f(optionalDefault ...([]a.b))\n"
   },
   {
-    "expectedOutput": "<- chan int",
+    "expectedOutput": "<-chan int(c)",
     "grammar": "go",
     "input": {
-      "$type": 267,
+      "$type": 224,
+      "_operand": {
+        "$type": 217,
+        "_operand": {
+          "$text": "c",
+          "$type": 1
+        },
+        "_trailing_comma": 0,
+        "_type": {
+          "$type": 265,
+          "_value": {
+            "$text": "int",
+            "$type": 1
+          }
+        }
+      },
+      "_operator": 28
+    },
+    "kind": "render",
+    "pattern": "unary_expression",
+    "source": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(unary_expression operand: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier)))",
+    "expectedSourceOut": "<-chan int(c)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "unary_expression",
+    "sourceIn": "<-chan int(c)",
+    "wrappedOffset": 0,
+    "wrappedText": "<-chan int(c)\n"
+  },
+  {
+    "expectedOutput": "<-(chan int(c))",
+    "grammar": "go",
+    "input": {
+      "$type": 224,
+      "_operand": {
+        "$type": 208,
+        "_expression": {
+          "$type": 217,
+          "_operand": {
+            "$text": "c",
+            "$type": 1
+          },
+          "_trailing_comma": 0,
+          "_type": {
+            "$type": 265,
+            "_value": {
+              "$text": "int",
+              "$type": 1
+            }
+          }
+        }
+      },
+      "_operator": 28
+    },
+    "kind": "render",
+    "pattern": "unary_expression",
+    "source": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))",
+    "expectedSourceOut": "<-(chan int(c))",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "unary_expression",
+    "sourceIn": "<-(chan int(c))",
+    "wrappedOffset": 0,
+    "wrappedText": "<-(chan int(c))\n"
+  },
+  {
+    "expectedOutput": "*Point",
+    "grammar": "go",
+    "input": {
+      "$type": 224,
+      "_operand": {
+        "$text": "Point",
+        "$type": 1
+      },
+      "_operator": 20
+    },
+    "kind": "render",
+    "pattern": "unary_expression",
+    "source": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(unary_expression operand: (identifier))",
+    "expectedSourceOut": "*Point",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "unary_expression",
+    "sourceIn": "*Point",
+    "wrappedOffset": 0,
+    "wrappedText": "*Point\n"
+  },
+  {
+    "expectedOutput": "chan int",
+    "grammar": "go",
+    "input": {
+      "$type": 265,
       "_value": {
         "$text": "int",
         "$type": 1
       }
     },
     "kind": "render",
-    "pattern": "channel_type_receive_only",
+    "pattern": "channel_type_bidirectional",
     "source": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(channel_type_receive_only value: (identifier))",
-    "expectedSourceOut": "<- chan int",
+    "expectedReparseTree": "(channel_type_bidirectional value: (identifier))",
+    "expectedSourceOut": "chan int",
     "grammar": "go",
     "kind": "roundtrip",
-    "pattern": "channel_type_receive_only",
-    "sourceIn": "<-chan int",
+    "pattern": "channel_type_bidirectional",
+    "sourceIn": "chan int",
     "wrappedOffset": 0,
-    "wrappedText": "<- chan int(c)\n"
+    "wrappedText": "chan int(c)\n"
+  },
+  {
+    "expectedOutput": "chan int",
+    "grammar": "go",
+    "input": {
+      "$type": 265,
+      "_value": {
+        "$text": "int",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "channel_type_bidirectional",
+    "source": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(channel_type_bidirectional value: (identifier))",
+    "expectedSourceOut": "chan int",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "channel_type_bidirectional",
+    "sourceIn": "chan int",
+    "wrappedOffset": 0,
+    "wrappedText": "chan int(c)\n"
   },
   {
     "expectedOutput": "<-(chan int(c))",
@@ -30603,72 +30767,6 @@
     "wrappedText": "(e.f)(g)\n"
   },
   {
-    "expectedOutput": "<-(chan int(c))",
-    "grammar": "go",
-    "input": {
-      "$type": 224,
-      "_operand": {
-        "$type": 208,
-        "_expression": {
-          "$type": 217,
-          "_operand": {
-            "$text": "c",
-            "$type": 1
-          },
-          "_trailing_comma": 0,
-          "_type": {
-            "$type": 265,
-            "_value": {
-              "$text": "int",
-              "$type": 1
-            }
-          }
-        }
-      },
-      "_operator": 28
-    },
-    "kind": "render",
-    "pattern": "unary_expression",
-    "source": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))",
-    "expectedSourceOut": "<-(chan int(c))",
-    "grammar": "go",
-    "kind": "roundtrip",
-    "pattern": "unary_expression",
-    "sourceIn": "<-(chan int(c))",
-    "wrappedOffset": 0,
-    "wrappedText": "<-(chan int(c))\n"
-  },
-  {
-    "expectedOutput": "*Point",
-    "grammar": "go",
-    "input": {
-      "$type": 224,
-      "_operand": {
-        "$text": "Point",
-        "$type": 1
-      },
-      "_operator": 20
-    },
-    "kind": "render",
-    "pattern": "unary_expression",
-    "source": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(unary_expression operand: (identifier))",
-    "expectedSourceOut": "*Point",
-    "grammar": "go",
-    "kind": "roundtrip",
-    "pattern": "unary_expression",
-    "sourceIn": "*Point",
-    "wrappedOffset": 0,
-    "wrappedText": "*Point\n"
-  },
-  {
     "expectedOutput": "(chan int(c))",
     "grammar": "go",
     "input": {
@@ -30764,31 +30862,6 @@
     "sourceIn": "(e.f)",
     "wrappedOffset": 2,
     "wrappedText": "<-(e.f)\n"
-  },
-  {
-    "expectedOutput": "chan int",
-    "grammar": "go",
-    "input": {
-      "$type": 265,
-      "_value": {
-        "$text": "int",
-        "$type": 1
-      }
-    },
-    "kind": "render",
-    "pattern": "channel_type_bidirectional",
-    "source": "\npackage main\n\nfunc main() {\n  _ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(channel_type_bidirectional value: (identifier))",
-    "expectedSourceOut": "chan int",
-    "grammar": "go",
-    "kind": "roundtrip",
-    "pattern": "channel_type_bidirectional",
-    "sourceIn": "chan int",
-    "wrappedOffset": 0,
-    "wrappedText": "chan int(c)\n"
   },
   {
     "expectedOutput": "T(x)",
@@ -106561,8 +106634,8 @@
     "kind": "roundtrip",
     "pattern": "channel_type_receive_only",
     "sourceIn": "<- chan int",
-    "wrappedOffset": 0,
-    "wrappedText": "<- chan int(c)\n"
+    "wrappedOffset": 4,
+    "wrappedText": "chan<- chan int(c)\n"
   },
   {
     "expectedOutput": "<- chan int",
@@ -106586,8 +106659,8 @@
     "kind": "roundtrip",
     "pattern": "channel_type_receive_only",
     "sourceIn": "<-chan int",
-    "wrappedOffset": 0,
-    "wrappedText": "<- chan int(c)\n"
+    "wrappedOffset": 4,
+    "wrappedText": "chan<- chan int(c)\n"
   },
   {
     "expectedOutput": "chan<- chan<- struct {}",

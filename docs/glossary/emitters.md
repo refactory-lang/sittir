@@ -1406,8 +1406,8 @@ so no kind-to-text table is needed here.
  * `typeof _fromMap`: the inferred object type of the const coercers would name
  * `T.X.Loose`, which TypeScript cannot serialize (TS7056).
  *
- * Declared BEFORE the resolver helpers so `_resolveByKind<K>` can reference
- * `_FromMap[K]` / `_fromMap[kind]` in its signature — the per-kind function
+ * Declared BEFORE the resolver helpers so `_resolveByKind` can reference
+ * `keyof _FromMap` and `_fromMap[kind]` — the per-kind function
  * declarations it points at are hoisted at both the TS type level and the
  * runtime level, so forward references across the per-node blocks below
  * resolve cleanly.
@@ -1903,16 +1903,15 @@ A stored leaf's row carries `word: F.<builder>` when the kind is a word kind (`w
 
 ```text
 /**
- * Emits the `_resolveByKind` generic helper into generated from.ts.
+ * Emits the `_resolveByKind` helper into generated from.ts.
  *
  * @remarks
- * Generic over the kind literal so the return type is the precise
- * `ReturnType<_FromMap[K]>` — each per-kind factory's output flows through,
- * not a widened `AnyUntypedNode` union. Callers pass a narrow kind (string-
- * literal from the field's content types or narrowed via an `in`-check
- * against `_fromMap`) to get the specific return shape back. The internal
- * sideways cast routes around per-slot parameter variance without going
- * through `unknown` / `any`.
+ * It returns a node or a kind id, not the kind's own coercer result. Its
+ * callers know the kind only at run time, so a result by kind would be the
+ * union over every kind, and TypeScript would work out each coercer's loose
+ * parameter types to get it, all in one expression: past its limit in a
+ * grammar as large as csharp's (TS2589). A caller that needs a slot's type
+ * casts to it.
  *
  * @param lines - Output lines array to push into.
  */
