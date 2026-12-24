@@ -347,19 +347,19 @@ function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object
 	return optioned(_untagged(kind, rest), options);
 }
 
-function _resolveByKind<K extends keyof _FromMap>(
-	kind: K,
+function _resolveByKind(
+	kind: keyof _FromMap,
 	rest: _LooseFieldInput,
 	options?: object,
 	refused?: ReadonlyMap<string, string>,
 	where?: string
-): ReturnType<_FromMap[K]> {
+): AnyUntypedNode | number {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
-	if (typeof text === 'string') return _buildGuardedText(text, kind, refused, where) as ReturnType<_FromMap[K]>;
+	if (typeof text === 'string') return _buildGuardedText(text, kind, refused, where) as AnyUntypedNode | number;
 	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
-		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
-	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
+		return _buildWithOptions(kind, rest, options) as AnyUntypedNode | number;
+	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => AnyUntypedNode | number;
 	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "\u2026" }`);

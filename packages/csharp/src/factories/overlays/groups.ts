@@ -24,7 +24,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly conditional: Builders['buildConditionalExpression'];
 		readonly conditionalAccess: Overlay.Routes<Builders>['conditionalAccessExpression'];
 		readonly assignment: Builders['buildAssignmentExpression'];
-		readonly invocation: Builders['buildInvocationExpression'];
+		readonly invocation: Overlay.Routes<Builders>['invocationExpression'];
 		readonly postfixUnary: Overlay.Routes<Builders>['postfixUnaryExpression'];
 		readonly prefixUnary: Overlay.Routes<Builders>['prefixUnaryExpression'];
 		readonly await: Builders['buildAwaitExpression'];
@@ -48,7 +48,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly reftype: Builders['buildReftypeExpression'];
 		readonly refvalue: Builders['buildRefvalueExpression'];
 		readonly stackalloc: Builders['buildStackallocExpression'];
-		readonly range: Builders['buildRangeExpression'];
+		readonly range: Overlay.Routes<Builders>['rangeExpression'];
 		readonly arrayCreation: Builders['buildArrayCreationExpression'];
 		readonly anonymousMethod: Builders['buildAnonymousMethodExpression'];
 		readonly anonymousObjectCreation: Overlay.Routes<Builders>['anonymousObjectCreationExpression'];
@@ -64,9 +64,8 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly tuple: Builders['buildTupleExpression'];
 		readonly identifier: typeof F.buildIdentifier;
 		readonly genericName: Builders['buildGenericName'];
-		readonly elementAccess: Builders['buildElementAccessExpression'];
-		readonly elementBinding: Builders['buildElementBindingExpression'];
-		readonly pointerIndirection: Builders['buildPointerIndirectionExpression'];
+		readonly elementAccess: Overlay.Routes<Builders>['elementAccessExpression'];
+		readonly pointerIndirection: Overlay.Routes<Builders>['pointerIndirectionExpression'];
 		readonly parenthesized: Builders['buildParenthesizedLvalueExpression'];
 	};
 	readonly literal: {

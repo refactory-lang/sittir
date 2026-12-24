@@ -35,7 +35,7 @@ describe.each(Object.entries(engines))('a creation writes its constructor type a
 	])('builds new <B> @%s @%s D() from text as a read of it writes it', (first, second) => {
 		const creation = `new <B> @${first} @${second} D()`;
 		const built = build.unqualifiedObjectCreationExpression({
-			typeArguments: build.typeArguments(['B']),
+			typeArguments: ['B'],
 			annotations: [build.markerAnnotation(first), build.markerAnnotation(second)],
 			type: 'D',
 			arguments: build.argumentList()

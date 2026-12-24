@@ -107,7 +107,6 @@ export interface KindMembers {
 		| TSKindId.Object
 		| TSKindId.Array
 		| TSKindId.FunctionExpression
-		| TSKindId.ArrowFunction
 		| TSKindId.GeneratorFunction
 		| TSKindId.Class
 		| TSKindId.MetaPropertyNewTarget
@@ -126,7 +125,8 @@ export interface KindMembers {
 		| TSKindId.UpdateExpressionPostfix
 		| TSKindId.UpdateExpressionPrefix
 		| TSKindId.NewExpression
-		| TSKindId.YieldExpression;
+		| TSKindId.YieldExpression
+		| TSKindId.ArrowFunction;
 	[TSKindId.PrimaryExpression]:
 		| TSKindId.SubscriptExpression
 		| TSKindId.MemberExpression
@@ -158,7 +158,6 @@ export interface KindMembers {
 		| TSKindId.Object
 		| TSKindId.Array
 		| TSKindId.FunctionExpression
-		| TSKindId.ArrowFunction
 		| TSKindId.GeneratorFunction
 		| TSKindId.Class
 		| TSKindId.MetaPropertyNewTarget
@@ -6860,12 +6859,12 @@ const _supertype_variableDeclarator_ids = new Set<number>([439, 440]);
 const _supertype_parenthesizedExpression_ids = new Set<number>([417, 418]);
 const _supertype_expression_ids = new Set<number>([
 	303, 304, 305, 302, 258, 257, 417, 418, 112, 1, 277, 278, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142,
-	425, 426, 272, 274, 279, 280, 281, 236, 240, 246, 250, 248, 243, 441, 442, 422, 423, 424, 297, 260, 262, 256, 268,
-	405, 404, 266, 427, 428, 255, 235
+	425, 426, 272, 274, 279, 280, 281, 236, 240, 246, 248, 243, 441, 442, 422, 423, 424, 297, 260, 262, 256, 268, 405,
+	404, 266, 427, 428, 255, 235, 250
 ]);
 const _supertype_primaryExpression_ids = new Set<number>([
 	258, 257, 417, 418, 112, 1, 277, 278, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 425, 426, 272, 274,
-	279, 280, 281, 236, 240, 246, 250, 248, 243, 441, 442, 422, 423, 424, 297
+	279, 280, 281, 236, 240, 246, 248, 243, 441, 442, 422, 423, 424, 297
 ]);
 const _supertype_callExpression_ids = new Set<number>([422, 423, 424]);
 const _supertype_binaryExpression_ids = new Set<number>([405, 404]);

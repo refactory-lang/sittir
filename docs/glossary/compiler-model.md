@@ -5645,6 +5645,18 @@ A lead whose witness joins two witnesses: a head's (a witness, or a lead's) and,
 
 A lead read from a solved step table: the table and the slot of its step, nothing else. Its cost is the step's; its witness is the table's `witness(slot)`, which follows each step's via (the slot of the step it continues) down to a seed and prepends the steps' bases. Leads are made only from a table already solved, so reading the cost when asked gives what reading it at creation would. A lead keeps no witness: each `witness()` call builds one, and the `JoinedLead` that holds the lead keeps the result.
 
+### `packages/codegen/src/compiler/model/join-seams/sorted.ts::SortedSet`
+
+An immutable set of integers held as one sorted `Int32Array` and searched by bisection. The seam closure keeps one set of parser states for every previous symbol and tail, thousands of them alive at once. A `Set` costs tens of bytes a member and this costs four, which is what keeps the derivation of the largest grammar inside Node's default heap. Iteration is in ascending order.
+
+### `packages/codegen/src/compiler/model/join-seams/sorted.ts::SortedMap`
+
+An immutable map from integer to integer, held as two parallel `Int32Array`s in key order. It is for lookups that are built once and only read afterwards, where the entries of a `Map` would dominate the memory of the derivation.
+
+### `packages/codegen/src/compiler/model/join-seams/sorted.ts::SortedRows`
+
+An immutable map of maps from integer to integer: all rows lie in one pair of `Int32Array`s, each row sorted by key, with the bounds of every row kept beside them. `get(row, key)` bisects only the row's own span and answers `undefined` for a missing row or key alike.
+
 ### `packages/codegen/src/compiler/model/choice-partition.ts::ArmTest`
 
 One test of a partition tree: a slot, or a choice of slots, whose presence opens the arm, or one slot restricted to the kinds an arm admits there. It becomes an `IfArm`: `test` and `or` for presence, `test` and `kinds` for a kind test.

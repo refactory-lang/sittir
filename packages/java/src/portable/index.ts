@@ -4082,7 +4082,7 @@ const table: PortableTable = {
 			{
 				path: 'expression.call.member',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [319], slots: { '192': 0 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [318], slots: { '192': 0 } } }],
 				refines: ['expression.call']
 			},
 			{ path: 'expression.call', within: [], test: [] }
@@ -4176,13 +4176,13 @@ const table: PortableTable = {
 			{
 				path: 'expression.update.increment',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '334': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '333': 1 } } }],
 				refines: ['expression.update']
 			},
 			{
 				path: 'expression.update.decrement',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '334': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '333': 1 } } }],
 				refines: ['expression.update']
 			},
 			{ path: 'expression.update', within: [], test: [] }
@@ -4191,13 +4191,13 @@ const table: PortableTable = {
 			{
 				path: 'expression.update.increment',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '335': 0 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '334': 0 } } }],
 				refines: ['expression.update']
 			},
 			{
 				path: 'expression.update.decrement',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '335': 0 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '334': 0 } } }],
 				refines: ['expression.update']
 			},
 			{ path: 'expression.update', within: [], test: [] }
@@ -4368,21 +4368,22 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			synchronized: { types: [], kinds: [304] }
 		}
 	},
-	169: { expression: { prefix: { types: [335], kinds: [] } } },
-	174: { right: { prefix: { types: [335], kinds: [] } } },
-	175: { left: { prefix: { types: [335], kinds: [] } }, right: { prefix: { types: [335], kinds: [] } } },
-	176: { left: { prefix: { types: [335], kinds: [] } } },
-	177: { body: { prefix: { types: [335], kinds: [] } } },
+	169: { expression: { prefix: { types: [334], kinds: [] } } },
+	173: { value: { prefix: { types: [334], kinds: [] } } },
+	174: { right: { prefix: { types: [334], kinds: [] } } },
+	175: { left: { prefix: { types: [334], kinds: [] } }, right: { prefix: { types: [334], kinds: [] } } },
+	176: { left: { prefix: { types: [334], kinds: [] } } },
+	177: { body: { prefix: { types: [334], kinds: [] } } },
 	179: {
-		condition: { prefix: { types: [335], kinds: [] } },
-		consequence: { prefix: { types: [335], kinds: [] } },
-		alternative: { prefix: { types: [335], kinds: [] } }
+		condition: { prefix: { types: [334], kinds: [] } },
+		consequence: { prefix: { types: [334], kinds: [] } },
+		alternative: { prefix: { types: [334], kinds: [] } }
 	},
-	180: { operand: { prefix: { types: [335], kinds: [] } } },
-	184: { expression: { prefix: { types: [335], kinds: [] } } },
-	185: { expression: { prefix: { types: [335], kinds: [] } } },
-	191: { index: { prefix: { types: [335], kinds: [] } } },
-	193: { expressions: { prefix: { types: [335], kinds: [] } } },
+	180: { operand: { prefix: { types: [334], kinds: [] } } },
+	184: { expression: { prefix: { types: [334], kinds: [] } } },
+	185: { expression: { prefix: { types: [334], kinds: [] } } },
+	191: { index: { prefix: { types: [334], kinds: [] } } },
+	193: { expressions: { prefix: { types: [334], kinds: [] } } },
 	201: {
 		statements: {
 			abstract: { types: [], kinds: [258] },
@@ -4390,7 +4391,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	209: { expression: { prefix: { types: [335], kinds: [] } } },
+	209: { expression: { prefix: { types: [334], kinds: [] } } },
 	211: {
 		statements: {
 			abstract: { types: [], kinds: [258] },
@@ -4398,7 +4399,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	212: { expression: { prefix: { types: [335], kinds: [] } } },
+	212: { expression: { prefix: { types: [334], kinds: [] } } },
 	213: {
 		statement: {
 			abstract: { types: [], kinds: [258] },
@@ -4406,7 +4407,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	214: { content: { prefix: { types: [335], kinds: [] } } },
+	214: { content: { prefix: { types: [334], kinds: [] } } },
 	215: {
 		body: {
 			abstract: { types: [], kinds: [258] },
@@ -4414,9 +4415,9 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	218: { expression: { prefix: { types: [335], kinds: [] } } },
-	219: { expression: { prefix: { types: [335], kinds: [] } } },
-	221: { expression: { prefix: { types: [335], kinds: [] } } },
+	218: { expression: { prefix: { types: [334], kinds: [] } } },
+	219: { expression: { prefix: { types: [334], kinds: [] } } },
+	221: { expression: { prefix: { types: [334], kinds: [] } } },
 	230: {
 		consequence: {
 			abstract: { types: [], kinds: [258] },
@@ -4437,8 +4438,8 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		}
 	},
 	232: {
-		condition: { prefix: { types: [335], kinds: [] } },
-		updates: { prefix: { types: [335], kinds: [] } },
+		condition: { prefix: { types: [334], kinds: [] } },
+		updates: { prefix: { types: [334], kinds: [] } },
 		body: {
 			abstract: { types: [], kinds: [258] },
 			reflective: { types: [], kinds: [242] },
@@ -4446,15 +4447,15 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		}
 	},
 	233: {
-		value: { prefix: { types: [335], kinds: [] } },
+		value: { prefix: { types: [334], kinds: [] } },
 		body: {
 			abstract: { types: [], kinds: [258] },
 			reflective: { types: [], kinds: [242] },
 			static: { types: [], kinds: [252] }
 		}
 	},
-	237: { contents: { prefix: { types: [335], kinds: [] } } },
-	238: { value: { prefix: { types: [335], kinds: [] } } },
+	237: { contents: { prefix: { types: [334], kinds: [] } } },
+	238: { value: { prefix: { types: [334], kinds: [] } } },
 	256: {
 		classBodyDeclarations: {
 			abstract: { types: [], kinds: [258] },
@@ -4483,7 +4484,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		}
 	},
 	277: { elements: { abstract: { types: [], kinds: [258] } } },
-	278: { value: { prefix: { types: [335], kinds: [] } } },
+	278: { value: { prefix: { types: [334], kinds: [] } } },
 	282: {
 		elements: {
 			abstract: { types: [], kinds: [258] },
@@ -4492,16 +4493,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			synchronized: { types: [], kinds: [304] }
 		}
 	},
-	285: { value: { prefix: { types: [335], kinds: [] } } },
-	312: { items: { prefix: { types: [335], kinds: [] } } },
-	316: { items: { prefix: { types: [335], kinds: [] } } },
-	317: { value: { prefix: { types: [335], kinds: [] } } },
-	321: { contents: { prefix: { types: [335], kinds: [] } } },
-	323: { condition: { prefix: { types: [335], kinds: [] } }, message: { prefix: { types: [335], kinds: [] } } },
-	324: { value: { prefix: { types: [335], kinds: [] } } },
-	325: { inits: { prefix: { types: [335], kinds: [] } } },
-	334: { expression: { prefix: { types: [335], kinds: [] } } },
-	335: { expression: { prefix: { types: [335], kinds: [] } } }
+	285: { value: { prefix: { types: [334], kinds: [] } } },
+	312: { items: { prefix: { types: [334], kinds: [] } } },
+	316: { items: { prefix: { types: [334], kinds: [] } } },
+	320: { contents: { prefix: { types: [334], kinds: [] } } },
+	322: { condition: { prefix: { types: [334], kinds: [] } }, message: { prefix: { types: [334], kinds: [] } } },
+	323: { value: { prefix: { types: [334], kinds: [] } } },
+	324: { inits: { prefix: { types: [334], kinds: [] } } },
+	334: { expression: { prefix: { types: [334], kinds: [] } } }
 } satisfies QuerySlotModifiers);
 
 declare module '../types.js' {
@@ -4531,6 +4530,9 @@ declare module '../types.js' {
 	}
 	interface StringInterpolation {
 		readonly __slotModifiers__?: { readonly expression: 'prefix' };
+	}
+	interface CastExpression {
+		readonly __slotModifiers__?: { readonly value: 'prefix' };
 	}
 	interface AssignmentExpression {
 		readonly __slotModifiers__?: { readonly right: 'prefix' };
@@ -4652,9 +4654,6 @@ declare module '../types.js' {
 	interface VariableInitializers {
 		readonly __slotModifiers__?: { readonly items: 'prefix' };
 	}
-	interface CastExpressionArm {
-		readonly __slotModifiers__?: { readonly value: 'prefix' };
-	}
 	interface SwitchLabelArm {
 		readonly __slotModifiers__?: { readonly contents: 'prefix' };
 	}
@@ -4666,9 +4665,6 @@ declare module '../types.js' {
 	}
 	interface ForStatementArm {
 		readonly __slotModifiers__?: { readonly inits: 'prefix' };
-	}
-	interface UpdateExpressionPostfix {
-		readonly __slotModifiers__?: { readonly expression: 'prefix' };
 	}
 	interface UpdateExpressionPrefix {
 		readonly __slotModifiers__?: { readonly expression: 'prefix' };

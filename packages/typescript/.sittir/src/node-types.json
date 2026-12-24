@@ -778,6 +778,10 @@
     "named": true,
     "subtypes": [
       {
+        "type": "arrow_function",
+        "named": true
+      },
+      {
         "type": "as_expression",
         "named": true
       },
@@ -1039,10 +1043,6 @@
     "subtypes": [
       {
         "type": "array",
-        "named": true
-      },
-      {
-        "type": "arrow_function",
         "named": true
       },
       {
@@ -2425,11 +2425,15 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "import",
             "named": true
           },
           {
-            "type": "import",
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -5518,7 +5522,11 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -6024,11 +6032,15 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "import",
             "named": true
           },
           {
-            "type": "import",
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -6850,6 +6862,10 @@
         "required": true,
         "types": [
           {
+            "type": "new_expression",
+            "named": true
+          },
+          {
             "type": "primary_expression",
             "named": true
           }
@@ -6876,7 +6892,15 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "instantiation_expression",
+            "named": true
+          },
+          {
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -8404,7 +8428,11 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]

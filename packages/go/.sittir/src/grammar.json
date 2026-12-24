@@ -3651,8 +3651,65 @@
             "type": "FIELD",
             "name": "type",
             "content": {
-              "type": "SYMBOL",
-              "name": "_type"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "PREC_DYNAMIC",
+                  "value": -1,
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_type_identifier"
+                  }
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "generic_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "qualified_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "struct_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "interface_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "array_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "slice_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "map_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "channel_type_bidirectional"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "channel_type_send_only"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "function_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "negated_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "parenthesized_type"
+                }
+              ]
             }
           },
           {
@@ -9787,6 +9844,10 @@
       "qualified_type"
     ],
     [
+      "_expression",
+      "type_conversion_expression"
+    ],
+    [
       "_simple_type",
       "_expression"
     ],
@@ -9820,11 +9881,11 @@
     ],
     [
       "type_parameter_declaration",
-      "_expression"
+      "_expression",
+      "type_conversion_expression"
     ],
     [
       "type_parameter_declaration",
-      "_simple_type",
       "_expression"
     ],
     [
@@ -9887,8 +9948,8 @@
     "_if_statement_optional2",
     "__type_switch_header_optional1",
     "_assignment_statement_operator",
-    "_kw_operator",
-    "_kw_trailing_comma"
+    "_kw_trailing_comma",
+    "_kw_operator"
   ],
   "supertypes": [
     "_expression",

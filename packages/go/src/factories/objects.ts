@@ -6931,8 +6931,25 @@ function buildTypeConversionExpression$with(node: Held, setter: string, args: re
 	const options = node[OPTIONS] as T.TypeConversionExpression.Options;
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type>) =>
-				rebuilt(node, handle, () => buildTypeConversionExpression({ ...config, type: value }, options))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						| T.Identifier
+						| T.GenericType
+						| T.QualifiedType
+						| T.StructType
+						| T.InterfaceType
+						| T.ArrayType
+						| T.SliceType
+						| T.MapType
+						| T.ChannelTypeBidirectional
+						| T.ChannelTypeSendOnly
+						| T.FunctionType
+						| T.NegatedType
+						| T.ParenthesizedType
+					>
+				) => rebuilt(node, handle, () => buildTypeConversionExpression({ ...config, type: value }, options))
 			);
 		case 'operand':
 			return applySetter(args, (value: Admit<NonNullable<T.TypeConversionExpression.Config>['operand']>) =>

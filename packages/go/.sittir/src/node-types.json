@@ -3138,11 +3138,55 @@
         "required": true,
         "types": [
           {
-            "type": "_simple_type",
+            "type": "array_type",
+            "named": true
+          },
+          {
+            "type": "channel_type_bidirectional",
+            "named": true
+          },
+          {
+            "type": "channel_type_send_only",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic_type",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interface_type",
+            "named": true
+          },
+          {
+            "type": "map_type",
+            "named": true
+          },
+          {
+            "type": "negated_type",
             "named": true
           },
           {
             "type": "parenthesized_type",
+            "named": true
+          },
+          {
+            "type": "qualified_type",
+            "named": true
+          },
+          {
+            "type": "slice_type",
+            "named": true
+          },
+          {
+            "type": "struct_type",
             "named": true
           }
         ]

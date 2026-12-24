@@ -2,6 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { ArmInput, BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { JavaMap } from './map.js';
+import type { NarrowingMember } from '@sittir/types';
 import {
 	admittedStructure,
 	admittedWord,
@@ -542,7 +543,7 @@ type _I1 =
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -857,7 +858,7 @@ type _I3 =
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -1227,7 +1228,7 @@ type _I7 =
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -1337,7 +1338,7 @@ type _I8 =
 	| JavaMap['nodes']['type.expression.instantiation']
 	| Unmapped<'java:annotated_type'>;
 type _I9 =
-	| ArmInput<PathInput<JavaMap, 'expression.member'>, expression_member$319$192$Slots>
+	| ArmInput<PathInput<JavaMap, 'expression.member'>, expression_member$318$192$Slots>
 	| JavaMap['nodes']['expression.member'];
 type _I10 =
 	| 'boolean'
@@ -1601,7 +1602,7 @@ type _I11 =
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -1708,8 +1709,8 @@ type _I13 =
 	| TailInput<JavaMap, 'expression.collection.list', 'list'>
 	| JavaMap['nodes']['expression.collection.list']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$325$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -1831,8 +1832,8 @@ type _I17 =
 	| BuildInput<JavaMap, 'expression.collection.list'>
 	| JavaMap['nodes']['expression.collection.list']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$325$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -2189,7 +2190,7 @@ type _I21 =
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -2460,20 +2461,20 @@ type expression_lambda$Slots = {
 type expression_member$Slots = {
 	readonly object: expression_member$189_object$Item;
 };
-type expression_member$319$192$Slots = {
-	readonly object: expression_member$319$192_object$Item;
+type expression_member$318$192$Slots = {
+	readonly object: expression_member$318$192_object$Item;
+};
+type expression_member$325$Slots = {
+	readonly object: expression_member$325_object$Item;
+};
+type expression_member$325_326_189$Slots = {
+	readonly object:
+		| expression_member$189_object$Item
+		| expression_member$325_object$Item
+		| expression_member$326_object$Item;
 };
 type expression_member$326$Slots = {
 	readonly object: expression_member$326_object$Item;
-};
-type expression_member$326_327_189$Slots = {
-	readonly object:
-		| expression_member$189_object$Item
-		| expression_member$326_object$Item
-		| expression_member$327_object$Item;
-};
-type expression_member$327$Slots = {
-	readonly object: expression_member$327_object$Item;
 };
 type expression_member_reference$Slots = {
 	readonly object: expression_member_reference$194_object$Item;
@@ -2482,10 +2483,10 @@ type expression_parenthesized$Slots = {
 	readonly expression: expression_parenthesized$185_expression$Item;
 };
 type literal_string$Slots = {
-	readonly elements: literal_string$330_elements$Item | literal_string$331_elements$Item;
+	readonly elements: literal_string$329_elements$Item | literal_string$330_elements$Item;
 };
 type literal_string_multiline$Slots = {
-	readonly elements: literal_string_multiline$331_elements$Item;
+	readonly elements: literal_string_multiline$330_elements$Item;
 };
 type statement_block$Slots = {
 	readonly statements: statement_block$211_statements$Item;
@@ -2542,7 +2543,7 @@ const argument_named$238_value = (value: argument_named$Slots['value']) => {
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
 					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 235, 236, 240,
-					307, 308, 327, 330, 331, 334, 335
+					307, 308, 326, 329, 330, 333, 334
 				]
 			)
 		)
@@ -2681,7 +2682,7 @@ const argument_named$238_value = (value: argument_named$Slots['value']) => {
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -2745,11 +2746,11 @@ const argument_named$238_value = (value: argument_named$Slots['value']) => {
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('argument.named.value', value);
@@ -2807,7 +2808,7 @@ const attribute$236_arguments$item = (value: attribute$Slots['arguments']) => {
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
 					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 235, 236, 238,
-					240, 307, 308, 327, 330, 331, 334, 335
+					240, 307, 308, 326, 329, 330, 333, 334
 				]
 			)
 		)
@@ -2949,7 +2950,7 @@ const attribute$236_arguments$item = (value: attribute$Slots['arguments']) => {
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -3013,11 +3014,11 @@ const attribute$236_arguments$item = (value: attribute$Slots['arguments']) => {
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('attribute.arguments', value);
@@ -3540,8 +3541,8 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -3675,7 +3676,7 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -3739,11 +3740,11 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.add.right', value);
@@ -3817,8 +3818,8 @@ const expression_assignment_compound_bitwise_and$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -3952,7 +3953,7 @@ const expression_assignment_compound_bitwise_and$174_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -4016,11 +4017,11 @@ const expression_assignment_compound_bitwise_and$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
@@ -4094,8 +4095,8 @@ const expression_assignment_compound_bitwise_or$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -4229,7 +4230,7 @@ const expression_assignment_compound_bitwise_or$174_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -4293,11 +4294,11 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
@@ -4371,8 +4372,8 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -4506,7 +4507,7 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -4570,11 +4571,11 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
@@ -4643,8 +4644,8 @@ const expression_assignment_compound_divide$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -4778,7 +4779,7 @@ const expression_assignment_compound_divide$174_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -4842,11 +4843,11 @@ const expression_assignment_compound_divide$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.divide.right', value);
@@ -4915,8 +4916,8 @@ const expression_assignment_compound_modulo$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -5050,7 +5051,7 @@ const expression_assignment_compound_modulo$174_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -5114,11 +5115,11 @@ const expression_assignment_compound_modulo$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
@@ -5192,8 +5193,8 @@ const expression_assignment_compound_multiply$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -5327,7 +5328,7 @@ const expression_assignment_compound_multiply$174_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -5391,11 +5392,11 @@ const expression_assignment_compound_multiply$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
@@ -5469,8 +5470,8 @@ const expression_assignment_compound_shift_left$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -5604,7 +5605,7 @@ const expression_assignment_compound_shift_left$174_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -5668,11 +5669,11 @@ const expression_assignment_compound_shift_left$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
@@ -5746,8 +5747,8 @@ const expression_assignment_compound_shift_right$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -5881,7 +5882,7 @@ const expression_assignment_compound_shift_right$174_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -5945,11 +5946,11 @@ const expression_assignment_compound_shift_right$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
@@ -6023,8 +6024,8 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -6158,7 +6159,7 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -6222,11 +6223,11 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
@@ -6300,8 +6301,8 @@ const expression_assignment_compound_subtract$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -6435,7 +6436,7 @@ const expression_assignment_compound_subtract$174_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -6499,11 +6500,11 @@ const expression_assignment_compound_subtract$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
@@ -6535,8 +6536,8 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -6670,7 +6671,7 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -6734,11 +6735,11 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
@@ -6770,8 +6771,8 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -6905,7 +6906,7 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -6969,11 +6970,11 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
@@ -7005,8 +7006,8 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -7140,7 +7141,7 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -7204,11 +7205,11 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
@@ -7240,8 +7241,8 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -7375,7 +7376,7 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -7439,11 +7440,11 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
@@ -7475,8 +7476,8 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -7610,7 +7611,7 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -7674,11 +7675,11 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
@@ -7710,8 +7711,8 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -7845,7 +7846,7 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -7909,11 +7910,11 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
@@ -7945,8 +7946,8 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -8080,7 +8081,7 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -8144,11 +8145,11 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
@@ -8182,8 +8183,8 @@ const expression_binary_arithmetic_multiply$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -8317,7 +8318,7 @@ const expression_binary_arithmetic_multiply$175_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -8381,11 +8382,11 @@ const expression_binary_arithmetic_multiply$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
@@ -8417,8 +8418,8 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -8552,7 +8553,7 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -8616,11 +8617,11 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
@@ -8654,8 +8655,8 @@ const expression_binary_arithmetic_subtract$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -8789,7 +8790,7 @@ const expression_binary_arithmetic_subtract$175_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -8853,11 +8854,11 @@ const expression_binary_arithmetic_subtract$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
@@ -8889,8 +8890,8 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -9024,7 +9025,7 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -9088,11 +9089,11 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.and.left', value);
@@ -9124,8 +9125,8 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -9259,7 +9260,7 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -9323,11 +9324,11 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.and.right', value);
@@ -9359,8 +9360,8 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -9494,7 +9495,7 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -9558,11 +9559,11 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.or.left', value);
@@ -9594,8 +9595,8 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -9729,7 +9730,7 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -9793,11 +9794,11 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.or.right', value);
@@ -9829,8 +9830,8 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -9964,7 +9965,7 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -10028,11 +10029,11 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
@@ -10064,8 +10065,8 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -10199,7 +10200,7 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -10263,11 +10264,11 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
@@ -10299,8 +10300,8 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -10434,7 +10435,7 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -10498,11 +10499,11 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.equal.left', value);
@@ -10534,8 +10535,8 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -10669,7 +10670,7 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -10733,11 +10734,11 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.equal.right', value);
@@ -10769,8 +10770,8 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -10904,7 +10905,7 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -10968,11 +10969,11 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.greater.left', value);
@@ -11004,8 +11005,8 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -11139,7 +11140,7 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -11203,11 +11204,11 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.greater.right', value);
@@ -11241,8 +11242,8 @@ const expression_binary_comparison_greater_equal$175_left = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -11376,7 +11377,7 @@ const expression_binary_comparison_greater_equal$175_left = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -11440,11 +11441,11 @@ const expression_binary_comparison_greater_equal$175_left = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
@@ -11478,8 +11479,8 @@ const expression_binary_comparison_greater_equal$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -11613,7 +11614,7 @@ const expression_binary_comparison_greater_equal$175_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -11677,11 +11678,11 @@ const expression_binary_comparison_greater_equal$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
@@ -11713,8 +11714,8 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -11848,7 +11849,7 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -11912,11 +11913,11 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.less.left', value);
@@ -11948,8 +11949,8 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -12083,7 +12084,7 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -12147,11 +12148,11 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.less.right', value);
@@ -12185,8 +12186,8 @@ const expression_binary_comparison_less_equal$175_left = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -12320,7 +12321,7 @@ const expression_binary_comparison_less_equal$175_left = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -12384,11 +12385,11 @@ const expression_binary_comparison_less_equal$175_left = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
@@ -12422,8 +12423,8 @@ const expression_binary_comparison_less_equal$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -12557,7 +12558,7 @@ const expression_binary_comparison_less_equal$175_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -12621,11 +12622,11 @@ const expression_binary_comparison_less_equal$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
@@ -12659,8 +12660,8 @@ const expression_binary_comparison_not_equal$175_left = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -12794,7 +12795,7 @@ const expression_binary_comparison_not_equal$175_left = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -12858,11 +12859,11 @@ const expression_binary_comparison_not_equal$175_left = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
@@ -12896,8 +12897,8 @@ const expression_binary_comparison_not_equal$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -13031,7 +13032,7 @@ const expression_binary_comparison_not_equal$175_right = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -13095,11 +13096,11 @@ const expression_binary_comparison_not_equal$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
@@ -13131,8 +13132,8 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -13266,7 +13267,7 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -13330,11 +13331,11 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.logical.and.left', value);
@@ -13366,8 +13367,8 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -13501,7 +13502,7 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -13565,11 +13566,11 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.logical.and.right', value);
@@ -13601,8 +13602,8 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -13736,7 +13737,7 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -13800,11 +13801,11 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.logical.or.left', value);
@@ -13836,8 +13837,8 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -13971,7 +13972,7 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -14035,11 +14036,11 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.logical.or.right', value);
@@ -14073,8 +14074,8 @@ const expression_binary_membership_instanceof$176_left = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -14208,7 +14209,7 @@ const expression_binary_membership_instanceof$176_left = (
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -14272,11 +14273,11 @@ const expression_binary_membership_instanceof$176_left = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.membership.instanceof.left', value);
@@ -14372,8 +14373,8 @@ const expression_call$192_arguments = (value: expression_call$Slots['arguments']
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -14507,7 +14508,7 @@ const expression_call$192_arguments = (value: expression_call$Slots['arguments']
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return b.argumentList(expression_member$327(value));
+				return b.argumentList(expression_member$326(value));
 			return b.argumentList(expression_member$189(value));
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -14571,11 +14572,11 @@ const expression_call$192_arguments = (value: expression_call$Slots['arguments']
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return b.argumentList(literal_string$330(value));
-			return b.argumentList(literal_string$331(value));
+				return b.argumentList(literal_string$329(value));
+			return b.argumentList(literal_string$330(value));
 		case 'multiline':
 		case 'literal.string.multiline':
-			return b.argumentList(literal_string_multiline$331(value));
+			return b.argumentList(literal_string_multiline$330(value));
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.call.arguments', value);
@@ -14607,8 +14608,8 @@ const expression_call$192_arguments$item = (value: expression_call$Slots['argume
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -14742,7 +14743,7 @@ const expression_call$192_arguments$item = (value: expression_call$Slots['argume
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -14806,11 +14807,11 @@ const expression_call$192_arguments$item = (value: expression_call$Slots['argume
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.call.arguments', value);
@@ -14863,8 +14864,8 @@ const expression_call_member$192_arguments = (value: expression_call_member$Slot
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -14998,7 +14999,7 @@ const expression_call_member$192_arguments = (value: expression_call_member$Slot
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return b.argumentList(expression_member$327(value));
+				return b.argumentList(expression_member$326(value));
 			return b.argumentList(expression_member$189(value));
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -15062,11 +15063,11 @@ const expression_call_member$192_arguments = (value: expression_call_member$Slot
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return b.argumentList(literal_string$330(value));
-			return b.argumentList(literal_string$331(value));
+				return b.argumentList(literal_string$329(value));
+			return b.argumentList(literal_string$330(value));
 		case 'multiline':
 		case 'literal.string.multiline':
-			return b.argumentList(literal_string_multiline$331(value));
+			return b.argumentList(literal_string_multiline$330(value));
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.call.member.arguments', value);
@@ -15098,8 +15099,8 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -15233,7 +15234,7 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -15297,11 +15298,11 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.call.member.arguments', value);
@@ -15318,7 +15319,7 @@ const expression_call_member$192_callee = (value: expression_call_member$Slots['
 		return unnumbered('expression.call.member.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [319])) return value;
+		if (seated(value, [318])) return value;
 		return unseated('expression.call.member.callee', value);
 	}
 	if (spelledValueIs(value.property, 'super', false))
@@ -15404,7 +15405,7 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
 					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 235, 236, 240,
-					307, 308, 327, 330, 331, 334, 335
+					307, 308, 326, 329, 330, 333, 334
 				]
 			)
 		)
@@ -15543,7 +15544,7 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -15607,11 +15608,11 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.collection.list.elements', value);
@@ -15643,8 +15644,8 @@ const expression_conditional$179_alternative = (value: expression_conditional$Sl
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -15778,7 +15779,7 @@ const expression_conditional$179_alternative = (value: expression_conditional$Sl
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -15842,11 +15843,11 @@ const expression_conditional$179_alternative = (value: expression_conditional$Sl
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.conditional.alternative', value);
@@ -15878,8 +15879,8 @@ const expression_conditional$179_condition = (value: expression_conditional$Slot
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -16013,7 +16014,7 @@ const expression_conditional$179_condition = (value: expression_conditional$Slot
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -16077,11 +16078,11 @@ const expression_conditional$179_condition = (value: expression_conditional$Slot
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.conditional.condition', value);
@@ -16113,8 +16114,8 @@ const expression_conditional$179_consequence = (value: expression_conditional$Sl
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -16248,7 +16249,7 @@ const expression_conditional$179_consequence = (value: expression_conditional$Sl
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -16312,11 +16313,11 @@ const expression_conditional$179_consequence = (value: expression_conditional$Sl
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.conditional.consequence', value);
@@ -16348,8 +16349,8 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -16483,7 +16484,7 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -16547,11 +16548,11 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.interpolation.expression', value);
@@ -16584,7 +16585,7 @@ const expression_lambda$177_body = (value: expression_lambda$Slots['body']) => {
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
 					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 211, 307, 308,
-					327, 330, 331, 334, 335
+					326, 329, 330, 333, 334
 				]
 			)
 		)
@@ -16718,7 +16719,7 @@ const expression_lambda$177_body = (value: expression_lambda$Slots['body']) => {
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -16782,11 +16783,11 @@ const expression_lambda$177_body = (value: expression_lambda$Slots['body']) => {
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$211(value);
@@ -16810,7 +16811,7 @@ const expression_lambda$177_parameters = (value: expression_lambda$177_parameter
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 298, 329])) return value;
+		if (seated(value, [1, 298, 328])) return value;
 		if (seated(value, [300])) return b.formalParametersReceiver(value);
 		return unseated('expression.lambda.parameters', value);
 	}
@@ -16851,7 +16852,7 @@ const expression_lambda$177_parameters$item = (value: expression_lambda$177_para
 	}
 };
 type expression_member$189_object$Item = _I13;
-const expression_member$189_object = (value: expression_member$326_327_189$Slots['object']) => {
+const expression_member$189_object = (value: expression_member$325_326_189$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'super':
@@ -16879,7 +16880,7 @@ const expression_member$189_object = (value: expression_member$326_327_189$Slots
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 326, 327, 330, 331
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 325, 326, 329, 330
 				]
 			)
 		)
@@ -16904,9 +16905,9 @@ const expression_member$189_object = (value: expression_member$326_327_189$Slots
 			return unbuilt('expression.member.object', value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false) && value.object !== undefined)
-				return expression_member$326(value);
+				return expression_member$325(value);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -16954,11 +16955,11 @@ const expression_member$189_object = (value: expression_member$326_327_189$Slots
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		default:
 			return unbuilt('expression.member.object', value);
 	}
@@ -16984,8 +16985,8 @@ const expression_member$189_property = (value: expression_member$189_property$It
 			return unbuilt('expression.member.property', value);
 	}
 };
-type expression_member$319$192_object$Item = _I13;
-const expression_member$319$192_object = (value: expression_member$319$192$Slots['object']) => {
+type expression_member$318$192_object$Item = _I13;
+const expression_member$318$192_object = (value: expression_member$318$192$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'super':
@@ -17013,7 +17014,7 @@ const expression_member$319$192_object = (value: expression_member$319$192$Slots
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 326, 327, 330, 331
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 325, 326, 329, 330
 				]
 			)
 		)
@@ -17038,9 +17039,9 @@ const expression_member$319$192_object = (value: expression_member$319$192$Slots
 			return unbuilt('expression.member.object', value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false) && value.object !== undefined)
-				return expression_member$326(value);
+				return expression_member$325(value);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -17088,17 +17089,17 @@ const expression_member$319$192_object = (value: expression_member$319$192$Slots
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		default:
 			return unbuilt('expression.member.object', value);
 	}
 };
-type expression_member$319$192_property$Item = _I14;
-const expression_member$319$192_property = (value: expression_member$319$192_property$Item) => {
+type expression_member$318$192_property$Item = _I14;
+const expression_member$318$192_property = (value: expression_member$318$192_property$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, slotWords0, 'MethodInvocationArm.property'));
@@ -17118,8 +17119,8 @@ const expression_member$319$192_property = (value: expression_member$319$192_pro
 			return unbuilt('expression.member.property', value);
 	}
 };
-type expression_member$326_object$Item = _I15;
-const expression_member$326_object = (value: expression_member$326_327_189$Slots['object']) => {
+type expression_member$325_object$Item = _I15;
+const expression_member$325_object = (value: expression_member$325_326_189$Slots['object']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, slotWords0, 'QualifiedSuper.object'));
@@ -17142,8 +17143,8 @@ const expression_member$326_object = (value: expression_member$326_327_189$Slots
 			return unbuilt('expression.member.object', value);
 	}
 };
-type expression_member$327_object$Item = _I15;
-const expression_member$327_object = (value: expression_member$326_327_189$Slots['object']) => {
+type expression_member$326_object$Item = _I15;
+const expression_member$326_object = (value: expression_member$325_326_189$Slots['object']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, slotWords0, 'QualifiedThis.object'));
@@ -17243,7 +17244,7 @@ const expression_member_reference$194_object = (value: expression_member_referen
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 115, 116, 120, 121, 122, 123, 124, 125, 126,
 					127, 128, 129, 161, 162, 163, 164, 165, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 288, 289, 290, 291,
-					292, 293, 294, 295, 307, 308, 326, 327, 330, 331
+					292, 293, 294, 295, 307, 308, 325, 326, 329, 330
 				]
 			)
 		)
@@ -17267,9 +17268,9 @@ const expression_member_reference$194_object = (value: expression_member_referen
 			return unbuilt('expression.member_reference.object', value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false) && value.object !== undefined)
-				return expression_member$326(value);
+				return expression_member$325(value);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -17319,11 +17320,11 @@ const expression_member_reference$194_object = (value: expression_member_referen
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'type.expression.collection.list':
 			return unbuilt('expression.member_reference.object', value);
 		case 'instantiation':
@@ -17409,8 +17410,8 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -17544,7 +17545,7 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -17608,11 +17609,11 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.parenthesized.expression', value);
@@ -17715,8 +17716,8 @@ const literal_number_integer_octal$3_suffix = (value: literal_number_integer_oct
 	}
 	throw new Error('literal.number.integer.octal.suffix takes no structure');
 };
-type literal_string$330_elements$Item = _I20;
-const literal_string$330_elements = (value: literal_string$Slots['elements']) => {
+type literal_string$329_elements$Item = _I20;
+const literal_string$329_elements = (value: literal_string$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\]+))$/u.test(value)) return b.stringFragment(value);
 		return b.stringFragment(value);
@@ -17760,8 +17761,8 @@ const literal_string$330_elements = (value: literal_string$Slots['elements']) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string$331_elements$Item = _I20;
-const literal_string$331_elements = (value: literal_string$Slots['elements']) => {
+type literal_string$330_elements$Item = _I20;
+const literal_string$330_elements = (value: literal_string$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^"\\]+)|(?:"([^"\\]|\\")*)))$/u.test(value)) return b.multilineStringFragment(value);
 		return b.multilineStringFragment(value);
@@ -17806,8 +17807,8 @@ const literal_string$331_elements = (value: literal_string$Slots['elements']) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string_multiline$331_elements$Item = _I20;
-const literal_string_multiline$331_elements = (value: literal_string_multiline$Slots['elements']) => {
+type literal_string_multiline$330_elements$Item = _I20;
+const literal_string_multiline$330_elements = (value: literal_string_multiline$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^"\\]+)|(?:"([^"\\]|\\")*)))$/u.test(value)) return b.multilineStringFragment(value);
 		return b.multilineStringFragment(value);
@@ -17880,7 +17881,7 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 				value,
 				[
 					69, 199, 210, 211, 213, 214, 215, 216, 217, 218, 220, 221, 222, 227, 230, 231, 232, 233, 241, 242, 251, 252,
-					254, 258, 275, 276, 280, 303, 332, 333
+					254, 258, 275, 276, 280, 303, 331, 332
 				]
 			)
 		)
@@ -17890,8 +17891,8 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 327, 330,
-					331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 326, 329,
+					330, 333, 334
 				]
 			)
 		)
@@ -18049,7 +18050,7 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return b.expressionStatement(expression_member$327(value));
+				return b.expressionStatement(expression_member$326(value));
 			return b.expressionStatement(expression_member$189(value));
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -18114,11 +18115,11 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return b.expressionStatement(literal_string$330(value));
-			return b.expressionStatement(literal_string$331(value));
+				return b.expressionStatement(literal_string$329(value));
+			return b.expressionStatement(literal_string$330(value));
 		case 'multiline':
 		case 'literal.string.multiline':
-			return b.expressionStatement(literal_string_multiline$331(value));
+			return b.expressionStatement(literal_string_multiline$330(value));
 		case 'assert':
 		case 'statement.assert':
 			return unbuilt('statement.block.statements', value);
@@ -18166,7 +18167,7 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 			return statement_throw$221(value);
 		case 'try':
 		case 'statement.try':
-			return statement_try$333(value);
+			return statement_try$332(value);
 		default:
 			return unbuilt('statement.block.statements', value);
 	}
@@ -18264,8 +18265,8 @@ const statement_return$218_expression = (value: statement_return$Slots['expressi
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -18399,7 +18400,7 @@ const statement_return$218_expression = (value: statement_return$Slots['expressi
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -18463,11 +18464,11 @@ const statement_return$218_expression = (value: statement_return$Slots['expressi
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('statement.return.expression', value);
@@ -18499,8 +18500,8 @@ const statement_throw$221_expression = (value: statement_throw$Slots['expression
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
-					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
-					330, 331, 334, 335
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326,
+					329, 330, 333, 334
 				]
 			)
 		)
@@ -18634,7 +18635,7 @@ const statement_throw$221_expression = (value: statement_throw$Slots['expression
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
 			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
-				return expression_member$327(value);
+				return expression_member$326(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -18698,11 +18699,11 @@ const statement_throw$221_expression = (value: statement_throw$Slots['expression
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$330(value);
-			return literal_string$331(value);
+				return literal_string$329(value);
+			return literal_string$330(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$331(value);
+			return literal_string_multiline$330(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('statement.throw.expression', value);
@@ -19482,6 +19483,8 @@ const expression_call_member$192 = (
 	if (unroutedSlot !== undefined) return unrouted('expression.call.member', unroutedSlot);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
+	const typeArguments$first = (input.typeArguments ?? [])[0];
+	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	const callee$given = input.callee;
 	if (typeof callee$given === 'object' && !isNode(callee$given)) {
 		const unroutedSlot = unroutedIn(callee$given, ['object', 'property']);
@@ -19495,15 +19498,18 @@ const expression_call_member$192 = (
 							...arguments$rest.map(expression_call_member$192_arguments$item)
 						)
 				: expression_call_member$192_arguments(input.arguments),
-			object: expression_member$319$192_object(callee$given.object),
-			property: expression_member$319$192_property(callee$given.property),
+			object: expression_member$318$192_object(callee$given.object),
+			property: expression_member$318$192_property(callee$given.property),
 			typeArguments:
-				input.typeArguments === undefined
+				typeArguments$first === undefined
 					? undefined
-					: b.typeArguments(...(input.typeArguments ?? []).map(expression_call_member$192_typeArguments$item))
+					: b.typeArguments(
+							expression_call_member$192_typeArguments$item(typeArguments$first),
+							...typeArguments$rest.map(expression_call_member$192_typeArguments$item)
+						)
 		});
 	}
-	if (!(input.typeArguments === undefined)) throw noFormBuildsError('java', 'expression.call.member', input, []);
+	if (!((input.typeArguments ?? []).length === 0)) throw noFormBuildsError('java', 'expression.call.member', input, []);
 	return b.methodInvocation({
 		content: expression_call_member$192_callee(input.callee),
 		arguments: listed(input.arguments)
@@ -19568,7 +19574,7 @@ const expression_lambda$177 = (
 		parameters: listed(input.parameters)
 			? !(parameters$first === undefined) &&
 				parameters$rest.length === 0 &&
-				sitsIn(parameters$first, ['declaration.parameter.receiver', 'receiver', undefined], [298, 300, 329])
+				sitsIn(parameters$first, ['declaration.parameter.receiver', 'receiver', undefined], [298, 300, 328])
 				? expression_lambda$177_parameters(parameters$first)
 				: b.inferredParameters(
 						...atLeast('expression.lambda.parameters', 1, input.parameters.map(expression_lambda$177_parameters$item))
@@ -19580,7 +19586,7 @@ const expression_lambda$177 = (
 	});
 };
 const expression_member$189 = (
-	input: ArmInput<PathInput<JavaMap, 'expression.member', 'member'>, expression_member$326_327_189$Slots>
+	input: ArmInput<PathInput<JavaMap, 'expression.member', 'member'>, expression_member$325_326_189$Slots>
 ): ReturnType<typeof b.fieldAccess> => {
 	const unroutedSlot = unroutedIn(input, ['object', 'property']);
 	if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
@@ -19589,19 +19595,19 @@ const expression_member$189 = (
 		property: expression_member$189_property(input.property)
 	});
 };
-const expression_member$326 = (
-	input: ArmInput<PathInput<JavaMap, 'expression.member', 'member'>, expression_member$326_327_189$Slots>
+const expression_member$325 = (
+	input: ArmInput<PathInput<JavaMap, 'expression.member', 'member'>, expression_member$325_326_189$Slots>
 ): ReturnType<typeof b.qualifiedSuper> => {
 	const unroutedSlot = unroutedIn(input, ['object', 'property']);
 	if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
-	return b.qualifiedSuper(expression_member$326_object(input.object));
+	return b.qualifiedSuper(expression_member$325_object(input.object));
 };
-const expression_member$327 = (
-	input: ArmInput<PathInput<JavaMap, 'expression.member', 'member'>, expression_member$326_327_189$Slots>
+const expression_member$326 = (
+	input: ArmInput<PathInput<JavaMap, 'expression.member', 'member'>, expression_member$325_326_189$Slots>
 ): ReturnType<typeof b.qualifiedThis> => {
 	const unroutedSlot = unroutedIn(input, ['object', 'property']);
 	if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
-	return b.qualifiedThis(expression_member$327_object(input.object));
+	return b.qualifiedThis(expression_member$326_object(input.object));
 };
 const expression_member_reference$194 = (
 	input: ArmInput<
@@ -19611,12 +19617,17 @@ const expression_member_reference$194 = (
 ): ReturnType<typeof b.methodReference> => {
 	const unroutedSlot = unroutedIn(input, ['method', 'object', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.member_reference', unroutedSlot);
+	const typeArguments$first = (input.typeArguments ?? [])[0];
+	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.methodReference({
 		content: expression_member_reference$194_object(input.object),
 		typeArguments:
-			input.typeArguments === undefined
+			typeArguments$first === undefined
 				? undefined
-				: b.typeArguments(...(input.typeArguments ?? []).map(expression_member_reference$194_typeArguments$item)),
+				: b.typeArguments(
+						expression_member_reference$194_typeArguments$item(typeArguments$first),
+						...typeArguments$rest.map(expression_member_reference$194_typeArguments$item)
+					),
 		method: expression_member_reference$194_method(input.method)
 	});
 };
@@ -19709,19 +19720,19 @@ const literal_number_integer_octal$3 = (
 		content: input.$value
 	});
 };
-const literal_string$330 = (
+const literal_string$329 = (
 	input: ArmInput<PathInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
 ): ReturnType<typeof b.stringLiteralLine> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string', unroutedSlot);
-	return b.stringLiteralLine(...(input.elements ?? []).map(literal_string$330_elements));
+	return b.stringLiteralLine(...(input.elements ?? []).map(literal_string$329_elements));
 };
-const literal_string$331 = (
+const literal_string$330 = (
 	input: ArmInput<PathInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
 ): ReturnType<typeof b.stringLiteralTextBlock> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string', unroutedSlot);
-	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string$331_elements) });
+	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string$330_elements) });
 };
 const literal_string_escape$130 = (
 	input: PathInput<JavaMap, 'literal.string.escape', 'escape'>
@@ -19763,12 +19774,12 @@ const literal_string_escape$134 = (
 	const text = input.$value;
 	return b.escapeSequenceArm5(text);
 };
-const literal_string_multiline$331 = (
+const literal_string_multiline$330 = (
 	input: ArmInput<PathInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
 ): ReturnType<typeof b.stringLiteralTextBlock> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.multiline', unroutedSlot);
-	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string_multiline$331_elements) });
+	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string_multiline$330_elements) });
 };
 const literal_string_text$10 = (
 	input: PathInput<JavaMap, 'literal.string.text', 'text'>
@@ -19843,7 +19854,7 @@ const statement_throw$221 = (
 			: statement_throw$221_expression(input.expression)
 	);
 };
-const statement_try$333 = (
+const statement_try$332 = (
 	input: PathInput<JavaMap, 'statement.try', 'try'>
 ): ReturnType<typeof b.tryStatementFinally> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -20261,8 +20272,8 @@ const literal_number_integer_octal = (input: PathInput<JavaMap, 'literal.number.
 };
 const literal_string = (input: ArmInput<PathInput<JavaMap, 'literal.string'>, literal_string$Slots>) => {
 	if ((input.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-		return literal_string$330(input);
-	return literal_string$331(input);
+		return literal_string$329(input);
+	return literal_string$330(input);
 };
 const literal_string_escape = (input: PathInput<JavaMap, 'literal.string.escape'>) => {
 	if ((typeof input.$value !== 'string' || /^(?:(?:[^xu0-7]))$/u.test(input.$value)) && input.$value !== undefined)
@@ -20284,7 +20295,7 @@ const literal_string_escape = (input: PathInput<JavaMap, 'literal.string.escape'
 const literal_string_multiline = (
 	input: ArmInput<PathInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 ) => {
-	return literal_string_multiline$331(input);
+	return literal_string_multiline$330(input);
 };
 const pattern_wildcard = (input: PathInput<JavaMap, 'pattern.wildcard'>) => {
 	return pattern_wildcard$67(input);
@@ -20308,7 +20319,7 @@ const statement_throw = (input: ArmInput<PathInput<JavaMap, 'statement.throw'>, 
 	return statement_throw$221(input);
 };
 const statement_try = (input: PathInput<JavaMap, 'statement.try'>) => {
-	return statement_try$333(input);
+	return statement_try$332(input);
 };
 const type_expression_instantiation = (input: PathInput<JavaMap, 'type.expression.instantiation'>) => {
 	return type_expression_instantiation$292(input);
