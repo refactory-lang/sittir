@@ -95,7 +95,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 			sittirTypes,
 			namedOf(COMBINATOR_UTILS, '@sittir/common/utils', false),
 			namedOf(['TSKindId'], '../../types.js', false),
-			namespaceOf('T', '../../types.js'),
+			namespaceOf('T', '../../types-internal.js'),
 			namespaceOf(OVERLAY_NAMESPACE, './groups.js'),
 			...BUILDER_SURFACES.map((surface) => namespaceOf(buildersTypeOf(surface), `../${surface}.js`))
 		],

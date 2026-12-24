@@ -11,7 +11,7 @@ const render = (node: unknown): string => String(engine.render(node as never));
 const squash = (text: string): string => text.replace(/\s+/g, ' ').trim();
 const classWith = (modifiers: string): string => `abstract class A extends B { ${modifiers} x: number; }\n`;
 
-describe('a class field keeps abstract, override and readonly as flags of one kind', () => {
+describe('a class field keeps abstract, override and readonly as modifiers of one kind', () => {
 	it.each(['abstract override', 'abstract override readonly', 'public abstract override', 'protected abstract override readonly', 'abstract readonly', 'readonly abstract', 'static override', 'override readonly'])(
 		'parses %s without errors',
 		(modifiers) => {
@@ -23,17 +23,17 @@ describe('a class field keeps abstract, override and readonly as flags of one ki
 		expect(engine.parse(classWith(modifiers)).$errors.length).toBeGreaterThan(0);
 	});
 
-	it('reads declaration.member.field with both flags and rebuilds the source', () => {
+	it('reads declaration.member.field with both modifiers and rebuilds the source', () => {
 		const source = classWith('abstract override readonly');
-		const read = runtime.read(engine.parse(source)) as unknown as { statements: { members: { $path: string; $flags: string[] }[] }[] };
+		const read = runtime.read(engine.parse(source)) as unknown as { statements: { members: { $path: string; $modifiers: string[] }[] }[] };
 		const field = read.statements[0]!.members[0]!;
 		expect(field.$path).toBe('declaration.member.field');
-		expect(field.$flags).toEqual(['abstract', 'override', 'readonly']);
+		expect(field.$modifiers).toEqual(['abstract', 'override', 'readonly']);
 		expect(squash(render(runtime.build(read as never)))).toBe(squash(source));
 	});
 
 	it('writes abstract before override', () => {
-		const built = runtime.build({ $path: 'declaration.member.field', name: 'x', $flags: ['override', 'abstract'] } as never);
+		const built = runtime.build({ $path: 'declaration.member.field', name: 'x', $modifiers: ['override', 'abstract'] } as never);
 		expect(render(built)).toMatch(/abstract override x/);
 	});
 

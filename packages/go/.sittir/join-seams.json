@@ -1,7 +1,7 @@
 {
 	"parser": {
-		"source": "ec56657d8d15a850e9a002f131dc1014a53d56c64eb950b8adba8b3ebeeff7a3",
-		"wasm": "a832c55d862409fb33fd4581be0bfa9bffac469167484cb4b502b324ea09f874"
+		"source": "ba923023225fc4b08b16d3eefee1eb66f31a55247ba908c88551b3f3e5d46885",
+		"wasm": "b978b9700ee14c6ecf7a46855c9ba2a5c7bd9584ec358de9e778bab5a479caf0"
 	},
 	"inputs": "17fb2c3b2d23a659dd2c167f9b1f71527e275a8463787ae5eea79f852eca6ce5",
 	"seams": [

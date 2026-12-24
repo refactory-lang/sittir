@@ -52,13 +52,9 @@ describe('the strict builders of a list that admits a hole', () => {
 		const b = (await createEngine(typescript, { api: 'strict' })).build;
 		const x = b.identifier('x');
 		const pattern = b.lhsExpression(b.identifier('p'));
-		const spread = b.spreadElement(x);
-		const rest = b.restPattern(b.identifier('r'));
 		expect(String(b.array(x, null, x))).toBe('[x,, x]');
 		expect(String(b.arguments(x, null, x))).toBe('(x,, x)');
 		expect(String(b.arrayPattern(pattern, null, pattern))).toBe('[p,, p]');
-		expect(String(b.object(spread, null, spread))).toBe('{ ...x,, ...x }');
-		expect(String(b.objectPattern(rest, null, rest))).toBe('{ ...r,, ...r }');
 	});
 });
 
@@ -68,5 +64,16 @@ describe('a list whose element admits no hole', () => {
 		// @ts-expect-error a statement block holds no holes
 		const refused = () => b.statementBlock(b.emptyStatement(), undefined);
 		expect(refused).toBeTypeOf('function');
+	});
+
+	it('refuses null between two properties of an object and of an object pattern in their types', async () => {
+		const b = (await createEngine(typescript, { api: 'strict' })).build;
+		const spread = b.spreadElement(b.identifier('x'));
+		const rest = b.restPattern(b.identifier('r'));
+		// @ts-expect-error an object literal holds no holes
+		const object = () => b.object(spread, null, spread);
+		// @ts-expect-error an object pattern holds no holes
+		const pattern = () => b.objectPattern(rest, null, rest);
+		expect([object, pattern].map((build) => typeof build)).toEqual(['function', 'function']);
 	});
 });

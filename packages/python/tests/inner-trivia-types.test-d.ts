@@ -11,7 +11,7 @@ import { createEngine } from '@sittir/common';
 
 const engine = await createEngine(python);
 
-const placed = engine.build.keywordArgument({ name: engine.build.identifier('a'), value: engine.build.identifier('b') }).name();
+const placed = engine.build.keywordArgument({ parameter: engine.build.identifier('a'), value: engine.build.identifier('b') }).parameter();
 if (engine.is.identifier(placed)) {
 	// @ts-expect-error a kind with no inner gap has no inner position
 	placed.$trivia.inner();

@@ -8,7 +8,7 @@ const [AMBIENT, FORM, BLOCK, BINDING] = [8, 9, 6, 10];
 const plain: PortableSeat = { at: [AMBIENT, 'content'], kinds: [BINDING] };
 const mounted: PortableSeat = { at: [FORM, 'body'], kinds: [BLOCK], within: [{ builder: 'ambient.form', key: 'body', mounted: { call: 'child', key: 'content' } }] };
 const bodyOf = (...seats: readonly PortableSeat[]): PortableSlotRoute => ({ name: 'body', steps: [{ key: 'content' }], multiple: false, list: false, seats });
-const nullary = (kind: number, builder: string) => ({ root: true as const, arms: [{ kind, builder, when: [], slots: [], presets: [], flags: {} }] });
+const nullary = (kind: number, builder: string) => ({ root: true as const, arms: [{ kind, builder, when: [], slots: [], presets: [], modifiers: {} }] });
 
 const emitted = (arm: Partial<PortableBuildArm>) =>
 	emitThroughPin('src/portable/build.ts', {
@@ -19,7 +19,7 @@ const emitted = (arm: Partial<PortableBuildArm>) =>
 		table: {
 			builders: { ambient: 'direct', 'ambient.form': 'forwarded', binding: 'nullary', block: 'nullary' },
 			paths: {
-				'declaration.ambient': { root: true, arms: [{ kind: AMBIENT, builder: 'ambient', when: [{ absent: [], required: ['body'] }], slots: [], presets: [], flags: {}, ...arm }] },
+				'declaration.ambient': { root: true, arms: [{ kind: AMBIENT, builder: 'ambient', when: [{ absent: [], required: ['body'] }], slots: [], presets: [], modifiers: {}, ...arm }] },
 				'declaration.variable': nullary(BINDING, 'binding'),
 				'statement.block': nullary(BLOCK, 'block')
 			}
@@ -30,7 +30,7 @@ const emitted = (arm: Partial<PortableBuildArm>) =>
 		textInputs: [],
 		textValues: [],
 		textKinds: [],
-		flags: {},
+		modifiers: {},
 		facts: {},
 		holes: [],
 		decided: {},

@@ -19,7 +19,7 @@ import { builtTypeSurfaceOf } from '../factories.ts';
 import { seatedRowsOf } from '../overlays/polymorphs.ts';
 import { collectPolymorphWires } from '../../compiler/model/polymorphs.ts';
 import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
-import { listRestParamType } from '../shared.ts';
+import { itemsTypeOf, listRestParamType } from '../shared.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { stampConfigFacts, storageNodeOf } from '../../compiler/model/node-map.ts';
 
@@ -316,7 +316,7 @@ describe('a repeated hoisted group seats as an array of its configs', () => {
 });
 
 describe('a repeated hoisted group on a spread-shaped parent seats through the rest parameters', () => {
-	it('maps each rest argument through the group builder when it is a config', () => {
+	it("maps each rest argument through the group builder when it is a config, on the parent and on an owner that forwards to it", () => {
 		const { nodeMap } = assembledNodeMap({
 			root: { type: SEQ, members: [{ type: STRING, value: 'u' }, { type: SYMBOL, name: 'union' }] },
 			union: {
@@ -346,7 +346,8 @@ describe('a repeated hoisted group on a spread-shaped parent seats through the r
 		});
 		const { combinators } = emitBuilderNamespace(nodeMap);
 		expect(combinators).toContain('export const union$patterns =');
-		expect(combinators).toContain('_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)))');
+		expect(combinators).toContain('export const root$patterns =');
+		expect(combinators.split('_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)))')).toHaveLength(3);
 	});
 });
 
@@ -460,24 +461,24 @@ function typeChecks(lines: readonly string[]): void {
 
 describe('a list takes its rest parameter by cardinality and options', () => {
 	it('requires an element from a non-empty list, as its items or one array of them, and puts the options object first', () => {
-		expect(listRestParamType(1, 'E', undefined)).toBe('[...elements: NonEmptyArgs<E>] | [elements: ListItems<NonEmptyArgs<E>>]');
-		expect(listRestParamType(1, 'E', 'O')).toBe(
+		expect(listRestParamType(itemsTypeOf(1, 'E'), undefined)).toBe('[...elements: NonEmptyArgs<E>] | [elements: ListItems<NonEmptyArgs<E>>]');
+		expect(listRestParamType(itemsTypeOf(1, 'E'), 'O')).toBe(
 			'[...elements: NonEmptyArgs<E>] | [options: ListOptions<O>, ...elements: NonEmptyArgs<E>] | [elements: ListItems<NonEmptyArgs<E>>] | [options: ListOptions<O>, elements: ListItems<NonEmptyArgs<E>>]'
 		);
 	});
 
 	it('takes two or more items from a list whose rule needs two', () => {
-		expect(listRestParamType(2, 'E', undefined)).toBe('[...elements: TwoOrMoreArgs<E>] | [elements: ListItems<TwoOrMoreArgs<E>>]');
+		expect(listRestParamType(itemsTypeOf(2, 'E'), undefined)).toBe('[...elements: TwoOrMoreArgs<E>] | [elements: ListItems<TwoOrMoreArgs<E>>]');
 	});
 
 	it('lets an empty-capable list take nothing, or only its options', () => {
-		expect(listRestParamType(0, 'E', undefined)).toBe('[...elements: E[]] | [elements: ListItems<E[]>]');
-		expect(listRestParamType(0, 'E', 'O')).toBe('[...elements: E[]] | [options: ListOptions<O>, ...elements: E[]] | [elements: ListItems<E[]>] | [options: ListOptions<O>, elements: ListItems<E[]>]');
+		expect(listRestParamType(itemsTypeOf(0, 'E'), undefined)).toBe('[...elements: E[]] | [elements: ListItems<E[]>]');
+		expect(listRestParamType(itemsTypeOf(0, 'E'), 'O')).toBe('[...elements: E[]] | [options: ListOptions<O>, ...elements: E[]] | [elements: ListItems<E[]>] | [options: ListOptions<O>, elements: ListItems<E[]>]');
 	});
 
 	it('puts required options first with no elements-only form', () => {
-		expect(listRestParamType(1, 'E', 'O', true)).toBe('[options: ListOptions<O>, ...elements: NonEmptyArgs<E>] | [options: ListOptions<O>, elements: ListItems<NonEmptyArgs<E>>]');
-		expect(listRestParamType(0, 'E', 'O', true)).toBe('[options: ListOptions<O>, ...elements: E[]] | [options: ListOptions<O>, elements: ListItems<E[]>]');
+		expect(listRestParamType(itemsTypeOf(1, 'E'), 'O', true)).toBe('[options: ListOptions<O>, ...elements: NonEmptyArgs<E>] | [options: ListOptions<O>, elements: ListItems<NonEmptyArgs<E>>]');
+		expect(listRestParamType(itemsTypeOf(0, 'E'), 'O', true)).toBe('[options: ListOptions<O>, ...elements: E[]] | [options: ListOptions<O>, elements: ListItems<E[]>]');
 	});
 
 	it('rejects an elements-only call at the type level when the options are required', () => {
@@ -490,7 +491,7 @@ describe('a list takes its rest parameter by cardinality and options', () => {
 		];
 		for (const nonEmpty of [true, false]) {
 			const fn = nonEmpty ? 'nonEmpty' : 'emptyCapable';
-			lines.push(`declare function ${fn}(...input: ${listRestParamType(nonEmpty ? 1 : 0, 'E', 'O', true)}): void;`);
+			lines.push(`declare function ${fn}(...input: ${listRestParamType(itemsTypeOf(nonEmpty ? 1 : 0, 'E'), 'O', true)}): void;`);
 			lines.push('// @ts-expect-error a required-separator list has no elements-only call');
 			lines.push(`${fn}(element);`);
 			lines.push('// @ts-expect-error a required-separator list has no elements-only call');

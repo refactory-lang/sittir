@@ -91,7 +91,7 @@ describe('from emitter — separatedList', () => {
 		expect(emitted).not.toContain('KIND_LITERAL_TEXT');
 	});
 
-	it('_wrapWithChildren dispatches separatedList kinds through their coercer, spreading the children, never indexing', () => {
+	it('_wrapWithChildren dispatches separatedList kinds through their coercer, with the array as it is, never indexing', () => {
 		const rule: SeparatedListElementRule = {
 			type: SYMBOL,
 			name: 'member',
@@ -105,7 +105,7 @@ describe('from emitter — separatedList', () => {
 		// A list kind is built through its own coercer, so the children resolve
 		// through the content slot exactly as a direct call would.
 		expect(emitted).toContain(
-			'case "member_list": return (coerceToMemberList as (...args: unknown[]) => unknown)(...children);'
+			'case "member_list": return (coerceToMemberList as (...args: readonly unknown[]) => unknown)(...items);'
 		);
 	});
 

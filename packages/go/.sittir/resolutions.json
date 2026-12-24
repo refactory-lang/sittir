@@ -1,5 +1,5 @@
 {
-	"grammarHash": "b981fcfe8b2276a670bbab3e3bac37545a0d5c4fb1acd10a0d94648461923412",
+	"grammarHash": "70f847a049fc0652fe6c04bbce819f0f2ae29cf837a53d28bd3342ead999a761",
 	"resolutions": [
 		{"resolution":{"kind":"AddConflict","symbols":["_expression","qualified_type"]},"step":"upstream-declared","sourceChains":[["_expression"],["qualified_type"]],"conflict":{"symbolSequence":["identifier"],"lookahead":"'.'","interpretations":["_expression","qualified_type"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_simple_type","_expression"]},"step":"upstream-declared","sourceChains":[["_simple_type"],["_expression"]],"conflict":{"symbolSequence":["identifier"],"lookahead":"'('","interpretations":["_simple_type","_expression"]}},
@@ -16,7 +16,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["type_parameter_declaration","_simple_type","generic_type","_expression"]},"step":"upstream-declared","sourceChains":[["type_parameter_declaration"],["_simple_type"],["generic_type"],["_expression"]],"conflict":{"symbolSequence":["'type'","identifier","'['","identifier"],"lookahead":"'['","interpretations":["type_parameter_declaration","_simple_type","generic_type","_expression"]}}
 	],
 	"bound": {
-		"grammarHash": "c95ba97ed99e50d262b246ad7691fa1854fcd203bda72e39e79373fec0185b0c",
+		"grammarHash": "b4fcbb420fbe38272e9746beef56d65f3d0400ac023dac4d5a2f81970cf288ca",
 		"resolutions": []
 	}
 }

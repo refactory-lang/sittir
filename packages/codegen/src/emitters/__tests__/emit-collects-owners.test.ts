@@ -8,7 +8,7 @@ const sym = (name: string) => ({ type: 'SYMBOL', name });
 const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content });
 
 describe('one emission reports every owner that breaks', () => {
-	it('lists two kinds whose slot is named like the where-condition flag, not only the first', () => {
+	it('lists two kinds whose slot is named like the where-condition modifier, not only the first', () => {
 		const raw = predictedRawGrammarOf({
 			source: { type: 'REPEAT', content: { type: 'CHOICE', members: [sym('left'), sym('right')] } },
 			left: { type: 'SEQ', members: [S('l'), field('is', sym('word'))] },

@@ -463,10 +463,9 @@ pub fn named_fixed_pairs(name: &str) -> &'static [NamedFixedPair] {
         pair("mut_pattern", "mutable_specifier", "fn f() { let g = move |mut e| e; }\n"),
         pair("receiver_parameter_declaration", "self", "impl S { fn f(self: Box<Self>) {} }\n"),
     ];
-    const TYPESCRIPT: [NamedFixedPair; 6] = [
+    const TYPESCRIPT: [NamedFixedPair; 5] = [
         pair("object_type_content", "automatic_semicolon", "type T = {\n  a: string\n  b: number\n};\n"),
         pair("method_definition_getter", "formal_parameters", "class C { get a() { return 1; } }\n"),
-        pair("type_query_call_expression", "import", "type T = typeof import('a');\n"),
         pair("receiver_parameter_declaration", "this", "function f(this: T) {}\n"),
         pair("abstract_method_signature_getter", "formal_parameters", "abstract class C { abstract get a(): number; }\n"),
         pair("method_signature_getter", "formal_parameters", "interface I { get a(): number; }\n"),

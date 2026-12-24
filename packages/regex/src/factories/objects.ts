@@ -209,6 +209,7 @@ function buildTerm$with(node: Held, setter: string, args: readonly unknown[]): u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: buildTermGroup },
 						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm(...restItems(vs))

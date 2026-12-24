@@ -72,7 +72,6 @@ const SLOTS: Readonly<Record<string, readonly (readonly [kind: string, slot: str
 		['TypeAliasStatement', 'typeParameters']
 	],
 	rust: [
-		['AbstractType', 'typeParameters'],
 		['Arguments', 'elements'],
 		['ArrayExpressionList', 'elements'],
 		['AssociatedType', 'bounds'],
@@ -83,10 +82,8 @@ const SLOTS: Readonly<Record<string, readonly (readonly [kind: string, slot: str
 		['FieldInitializerList', 'initializers'],
 		['FunctionItem', 'typeParameters'],
 		['FunctionSignatureItem', 'typeParameters'],
-		['FunctionTypeFnForm', 'forLifetimes'],
-		['FunctionTypeTraitForm', 'forLifetimes'],
-		['ImplItemBody', 'typeParameters'],
-		['ImplItemSemi', 'typeParameters'],
+		['FunctionTypeFnForm', 'typeParameters'],
+		['ImplItem', 'typeParameters'],
 		['LifetimeParameter', 'bounds'],
 		['MacroDefinitionBrace', 'macroRules'],
 		['MacroDefinitionBracket', 'macroRules'],

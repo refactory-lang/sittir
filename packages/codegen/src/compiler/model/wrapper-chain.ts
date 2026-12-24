@@ -156,9 +156,7 @@ function holdsList(slot: AssembledNonterminal): boolean {
 }
 
 function canBeEmpty(slot: AssembledNonterminal): boolean {
-	const multiple = holdsList(slot);
-	const nonEmpty = slot.values.every((value) => value.multiplicity === 'nonEmptyArray');
-	return !isRequired(slot) || (multiple && !nonEmpty);
+	return !isRequired(slot) || (holdsList(slot) && !isNonEmpty(slot));
 }
 
 export function heldSlotsOf(holder: AssembledNonterminal, inner: AssembledNonterminal, nodeMap: NodeMap): readonly AssembledNonterminal[] {
@@ -317,9 +315,4 @@ export function chainReadsAsList(nodeMap: NodeMap, chain: WrapperChain, slot: As
 		kindsOf(last).some((name) => storageNodeOf(nodeMap.nodes.get(name)) instanceof AssembledList) ||
 		chain.storage.some((_, hop) => isListHop(nodeMap, chain, hop))
 	);
-}
-
-export function endsAChain(nodeMap: NodeMap, slot: { readonly values: unknown }): boolean {
-	for (const chain of chainTablesOf(nodeMap).byHolder.values()) if (chain.slots[chain.slots.length - 1] === slot) return true;
-	return false;
 }

@@ -6,7 +6,7 @@ const ts = await typescript.createEngine();
 export function rebuildFormatLoose() {
 	return ts.build.program({
 		statements: [ts.build.importStatement.clauseFrom({
-			typeKeyword: ts.kinds.TypeKeyword,
+			typeOnly: true,
 			importClause: ts.build.namedImports(ts.build.importSpecifierName({
 				name: "FormatRecord",
 			}), ts.build.importSpecifierName({
@@ -33,13 +33,13 @@ export function rebuildFormatLoose() {
 				}), ts.build.expressionStatement(ts.build.assignmentExpression({
 					left: "result",
 					right: ts.build.callExpressionCall({
-						function: "applyTrivia",
+						callee: "applyTrivia",
 						arguments: ["result", "format"],
 					}),
 				})), ts.build.expressionStatement(ts.build.assignmentExpression({
 					left: "result",
 					right: ts.build.callExpressionCall({
-						function: "applyBoundary",
+						callee: "applyBoundary",
 						arguments: ["result", "format"],
 					}),
 				})), ts.build.returnStatement(ts.build.identifier("result"))],
@@ -142,7 +142,7 @@ export function rebuildFormatLoose() {
 				declarators: [ts.build.variableDeclaratorPlain({
 					name: "sorted",
 					value: ts.build.callExpressionCall({
-						function: ts.build.memberExpression({
+						callee: ts.build.memberExpression({
 							object: ts.build.array(ts.build.spreadElement("trivia")),
 							operator: ts.kinds.Dot,
 							property: "sort",
@@ -191,13 +191,13 @@ export function rebuildFormatLoose() {
 					declarators: [ts.build.variableDeclaratorPlain({
 						name: "offset",
 						value: ts.build.callExpressionCall({
-							function: ts.build.memberExpression({
+							callee: ts.build.memberExpression({
 								object: "Math",
 								operator: ts.kinds.Dot,
 								property: "max",
 							}),
 							arguments: ["0", ts.build.callExpressionCall({
-								function: ts.build.memberExpression({
+								callee: ts.build.memberExpression({
 									object: "Math",
 									operator: ts.kinds.Dot,
 									property: "min",
@@ -219,7 +219,7 @@ export function rebuildFormatLoose() {
 					right: ts.build.binaryExpressionDefault({
 						left: ts.build.binaryExpressionDefault({
 							left: ts.build.callExpressionCall({
-								function: ts.build.memberExpression({
+								callee: ts.build.memberExpression({
 									object: "result",
 									operator: ts.kinds.Dot,
 									property: "slice",
@@ -235,7 +235,7 @@ export function rebuildFormatLoose() {
 						}),
 						operator: ts.kinds.Plus,
 						right: ts.build.callExpressionCall({
-							function: ts.build.memberExpression({
+							callee: ts.build.memberExpression({
 								object: "result",
 								operator: ts.kinds.Dot,
 								property: "slice",
@@ -260,13 +260,13 @@ export function rebuildFormatLoose() {
 					name: "delta",
 					type: ts.kinds.NumberKeyword,
 				})),
-				returnType: ts.build.typeAnnotation("FormatRecord"),
+				returnType: ts.build.identifier("FormatRecord"),
 				body: [ts.build.lexicalDeclaration({
 					kind: ts.kinds.ConstKeyword,
 					declarators: [ts.build.variableDeclaratorPlain({
 						name: "trivia",
 						value: ts.build.callExpressionCall({
-							function: "rebaseTriviaItems",
+							callee: "rebaseTriviaItems",
 							arguments: [ts.build.memberExpression({
 								object: "format",
 								operator: ts.kinds.Dot,
@@ -279,7 +279,7 @@ export function rebuildFormatLoose() {
 					declarators: [ts.build.variableDeclaratorPlain({
 						name: "kinds",
 						value: ts.build.callExpressionCall({
-							function: "rebaseKinds",
+							callee: "rebaseKinds",
 							arguments: [ts.build.memberExpression({
 								object: "format",
 								operator: ts.kinds.Dot,
@@ -315,10 +315,7 @@ export function rebuildFormatLoose() {
 			name: "rebaseTriviaItems",
 			parameters: ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: "trivia",
-				type: ts.build.readonlyType(ts.build.unionType({
-					left: ts.build.arrayType("FormatTrivia"),
-					right: ts.build.literalType(ts.kinds.Undefined),
-				})),
+				type: ts.build.orTypeExpression(ts.build.readonlyType(ts.build.arrayType("FormatTrivia")), ts.build.literalType(ts.kinds.Undefined)),
 			}), ts.build.requiredParameter({
 				name: "editStart",
 				type: ts.kinds.NumberKeyword,
@@ -326,10 +323,7 @@ export function rebuildFormatLoose() {
 				name: "delta",
 				type: ts.kinds.NumberKeyword,
 			})),
-			returnType: ts.build.unionType({
-				left: ts.build.arrayType("FormatTrivia"),
-				right: ts.build.literalType(ts.kinds.Undefined),
-			}),
+			returnType: ts.build.orTypeExpression(ts.build.arrayType("FormatTrivia"), ts.build.literalType(ts.kinds.Undefined)),
 			body: [ts.build.ifStatement({
 				condition: ts.build.parenthesizedExpressionTyped({
 					expression: ts.build.unaryExpression({
@@ -339,7 +333,7 @@ export function rebuildFormatLoose() {
 				}),
 				consequence: ts.build.returnStatement(ts.kinds.Undefined),
 			}), ts.build.returnStatement(ts.build.callExpressionCall({
-				function: ts.build.memberExpression({
+				callee: ts.build.memberExpression({
 					object: "trivia",
 					operator: ts.kinds.Dot,
 					property: "map",
@@ -380,7 +374,7 @@ export function rebuildFormatLoose() {
 					}), ts.build.returnStatement(ts.build.object(ts.build.spreadElement("item"), ts.build.pair({
 						key: "offset",
 						value: ts.build.callExpressionCall({
-							function: ts.build.memberExpression({
+							callee: ts.build.memberExpression({
 								object: "Math",
 								operator: ts.kinds.Dot,
 								property: "max",
@@ -396,13 +390,10 @@ export function rebuildFormatLoose() {
 			name: "rebaseKinds",
 			parameters: ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: "kinds",
-				type: ts.build.unionType({
-					left: ts.build.genericType({
-						name: "Record",
-						typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
-					}),
-					right: ts.build.literalType(ts.kinds.Undefined),
-				}),
+				type: ts.build.orTypeExpression(ts.build.genericType({
+					type: "Record",
+					typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
+				}), ts.build.literalType(ts.kinds.Undefined)),
 			}), ts.build.requiredParameter({
 				name: "editStart",
 				type: ts.kinds.NumberKeyword,
@@ -410,13 +401,10 @@ export function rebuildFormatLoose() {
 				name: "delta",
 				type: ts.kinds.NumberKeyword,
 			})),
-			returnType: ts.build.unionType({
-				left: ts.build.genericType({
-					name: "Record",
-					typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
-				}),
-				right: ts.build.literalType(ts.kinds.Undefined),
-			}),
+			returnType: ts.build.orTypeExpression(ts.build.genericType({
+				type: "Record",
+				typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
+			}), ts.build.literalType(ts.kinds.Undefined)),
 			body: [ts.build.ifStatement({
 				condition: ts.build.parenthesizedExpressionTyped({
 					expression: ts.build.unaryExpression({
@@ -430,7 +418,7 @@ export function rebuildFormatLoose() {
 				declarators: [ts.build.variableDeclaratorPlain({
 					name: "result",
 					type: ts.build.genericType({
-						name: "Record",
+						type: "Record",
 						typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
 					}),
 					value: ts.build.object(),
@@ -442,7 +430,7 @@ export function rebuildFormatLoose() {
 				}),
 				operator: ts.kinds.OfKeyword,
 				iterable: ts.build.callExpressionCall({
-					function: ts.build.memberExpression({
+					callee: ts.build.memberExpression({
 						object: "Object",
 						operator: ts.kinds.Dot,
 						property: "entries",
@@ -457,7 +445,7 @@ export function rebuildFormatLoose() {
 						index: "key",
 					}),
 					right: ts.build.callExpressionCall({
-						function: "rebaseTrivia",
+						callee: "rebaseTrivia",
 						arguments: ["sub", "editStart", "delta"],
 					}),
 				}))),

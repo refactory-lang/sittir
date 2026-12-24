@@ -66,8 +66,10 @@ export function pathOfADeclaration(d: V.Declaration.Any<TypeScript>): unknown {
 }
 
 type HasUndefined<T> = undefined extends T ? true : false;
-export type RustPathIsAString = Expect<Equal<HasUndefined<V.Expression.Any<Rust>['$path']>, false>>;
+type PathOf<T extends string | { readonly $path: unknown }> = Exclude<T, string>['$path'];
+export type ANameIsAnExpressionAsItsText = Expect<Equal<Extract<V.Expression.Any<Rust>, string>, string>>;
+export type RustPathIsAString = Expect<Equal<HasUndefined<PathOf<V.Expression.Any<Rust>>>, false>>;
 export type TypeScriptPathIsAString = Expect<Equal<HasUndefined<V.Declaration.Any<TypeScript>['$path']>, false>>;
-export type PythonPathIsAString = Expect<Equal<HasUndefined<V.Expression.Any<Python>['$path']>, false>>;
-export type PathReadsAsString = Expect<V.Expression.Any<TypeScript>['$path'] extends string ? true : false>;
+export type PythonPathIsAString = Expect<Equal<HasUndefined<PathOf<V.Expression.Any<Python>>>, false>>;
+export type PathReadsAsString = Expect<PathOf<V.Expression.Any<TypeScript>> extends string ? true : false>;
 export type MissingArmLeavesExtract = Expect<Equal<Extract<V.Expression.If<TypeScript>, { readonly $path: 'statement.if' }>, never>>;

@@ -41,7 +41,7 @@ const slotsIn = (shape: Shape): Readonly<Record<string, readonly string[]>> => (
 });
 
 const vocabularyOf = (slots: Readonly<Record<string, readonly string[]>>): Vocabulary => {
-	const declared = (path: string) => new Map((slots[path] ?? []).map((slot) => [slot, { optional: false, flag: false, slot: true as const }]));
+	const declared = (path: string) => new Map((slots[path] ?? []).map((slot) => [slot, { optional: false, modifier: false, slot: true as const }]));
 	const vocabulary: Vocabulary = {
 		...EMPTY_VOCABULARY,
 		kinds: new Map(Object.keys(slots).map((path) => [path, { name: path, own: declared(path), parent: undefined, refines: undefined }])),

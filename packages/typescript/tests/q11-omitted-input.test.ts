@@ -12,7 +12,7 @@ afterAll(() => {
 });
 
 type Builder = (...args: unknown[]) => unknown;
-type Builders = { readonly finallyClause: Builder; readonly typeQueryCallExpression: Builder; readonly classStaticBlock: Builder };
+type Builders = { readonly finallyClause: Builder; readonly classStaticBlock: Builder };
 
 const render = (node: unknown): string => String((node as { $render(): unknown }).$render());
 
@@ -23,11 +23,6 @@ describe.each(Object.entries(engines))('an omitted input in the %s storage', (_,
 	it('a spread target (a statement block inside a finally clause) builds its default with no value or undefined', () => {
 		expect(render(b.finallyClause())).toBe('finally {}');
 		expect(render(b.finallyClause(undefined))).toBe('finally {}');
-	});
-
-	it('a spread target (an argument list inside a type query call) builds its default with no value or undefined', () => {
-		expect(render(b.typeQueryCallExpression())).toBe('import()');
-		expect(render(b.typeQueryCallExpression(undefined))).toBe('import()');
 	});
 
 	it('a value-plus-options target (a class static block) builds its default and keeps the options passed alongside undefined', () => {

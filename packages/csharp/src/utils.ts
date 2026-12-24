@@ -40,7 +40,6 @@ export const triviaFacts = Object.freeze({
 		[252, ['_shebang_directive', '_top_level_items']],
 		[259, ['_attribute_argument']],
 		[273, ['_elements']],
-		[287, ['_type', '_argument_list']],
 		[293, ['_declarations']],
 		[302, ['_accessor_declaration']],
 		[305, ['_element']],
@@ -198,10 +197,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['operator', 1, undefined, '_operator'],
 		['name', 2, undefined, '_name']
 	],
-	287: [
-		['types', 0, undefined, '_type'],
-		['argumentList', 1, undefined, '_argument_list']
-	],
+	287: [['types', 0, undefined, '_type']],
 	288: [
 		['identifier', 0, undefined, '_identifier'],
 		['typeParameterConstraints', 1, undefined, '_type_parameter_constraint']
@@ -1364,7 +1360,10 @@ export const structure: StructureTable = Object.freeze({
 				[2, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
 			]
 		],
-		hoisted: [['typeParameters', 'InterfaceDeclaration.typeParameters', 'a built TypeParameterList', [1, 285, 286]]],
+		hoisted: [
+			['typeParameters', 'InterfaceDeclaration.typeParameters', 'a built TypeParameterList', [1, 285, 286]],
+			['baseList', 'InterfaceDeclaration.baseList', 'a built BaseList', [283, 287, 329]]
+		],
 		config: [
 			'attributeLists',
 			'modifiers',
@@ -1539,15 +1538,9 @@ export const structure: StructureTable = Object.freeze({
 	},
 	287: {
 		kind: 'base_list',
-		nodeOnly: [
-			['_type', 'BaseList.types', 'a built Type', [329]],
-			['_argument_list', 'BaseList.argumentList', 'a built ArgumentList', [312]]
-		],
-		config: ['types', 'argumentList'],
-		lists: [
-			['types', false, 'key'],
-			['argumentList', false, 'key']
-		]
+		nonEmpty: [['_type', 'base_list.children']],
+		nodeOnly: [['_type', 'BaseList.types', 'a built Type / PrimaryConstructorBaseType', [283, 329]]],
+		lists: [['types', false, 0]]
 	},
 	288: {
 		kind: 'type_parameter_constraints_clause',
@@ -5045,7 +5038,10 @@ export const structure: StructureTable = Object.freeze({
 				[2, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
 			]
 		],
-		hoisted: [['body', 'EnumDeclarationWithBody.body', 'a built EnumMemberDeclarationList', [1, 273, 274, 496, 516]]],
+		hoisted: [
+			['baseList', 'EnumDeclarationWithBody.baseList', 'a built BaseList', [283, 287, 329]],
+			['body', 'EnumDeclarationWithBody.body', 'a built EnumMemberDeclarationList', [1, 273, 274, 496, 516]]
+		],
 		config: ['attributeLists', 'modifiers', 'name', 'baseList', 'body'],
 		lists: [
 			['attributeLists', false, 'key'],
@@ -5076,6 +5072,7 @@ export const structure: StructureTable = Object.freeze({
 				[2, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
 			]
 		],
+		hoisted: [['baseList', 'EnumDeclarationWithoutBody.baseList', 'a built BaseList', [283, 287, 329]]],
 		config: ['attributeLists', 'modifiers', 'name', 'baseList'],
 		lists: [
 			['attributeLists', false, 'key'],

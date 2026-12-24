@@ -26,5 +26,5 @@ export function namedNodes(root: TSNode): NamedNode[] {
 }
 
 export function namedSpans(root: TSNode, except: ReadonlySet<string> = new Set()): Set<string> {
-	return new Set(namedNodes(root).flatMap(({ span, type }) => (except.has(type) ? [] : [span])));
+	return new Set(namedNodes(root).flatMap(({ span, type, parent }) => (except.has(type) || except.has(`${parent}>${type}`) ? [] : [span])));
 }

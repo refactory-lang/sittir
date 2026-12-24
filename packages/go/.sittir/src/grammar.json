@@ -174,10 +174,13 @@
         },
         {
           "type": "FIELD",
-          "name": "path",
+          "name": "module",
           "content": {
             "type": "SYMBOL",
             "name": "_string_literal"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         }
       ]
@@ -276,7 +279,8 @@
                 "symbolSource": "group-lift",
                 "variant": "arm",
                 "variantOf": "const_declaration",
-                "definedBy": "enrich"
+                "definedBy": "enrich",
+                "default": true
               }
             }
           ]
@@ -361,7 +365,8 @@
               "annotations": {
                 "variant": "var_spec_list",
                 "variantOf": "var_declaration",
-                "definedBy": "enrich"
+                "definedBy": "enrich",
+                "default": true
               }
             }
           ]
@@ -549,7 +554,10 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "parameter_list"
+                      "name": "parameter_list",
+                      "annotations": {
+                        "default": true
+                      }
                     },
                     {
                       "type": "SYMBOL",
@@ -630,7 +638,10 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "parameter_list"
+                      "name": "parameter_list",
+                      "annotations": {
+                        "default": true
+                      }
                     },
                     {
                       "type": "SYMBOL",
@@ -1626,7 +1637,10 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "parameter_list"
+                    "name": "parameter_list",
+                    "annotations": {
+                      "default": true
+                    }
                   },
                   {
                     "type": "SYMBOL",
@@ -1787,7 +1801,10 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "parameter_list"
+                      "name": "parameter_list",
+                      "annotations": {
+                        "default": true
+                      }
                     },
                     {
                       "type": "SYMBOL",
@@ -3832,7 +3849,8 @@
           "annotations": {
             "variant": "literal_value",
             "variantOf": "literal_element",
-            "definedBy": "enrich"
+            "definedBy": "enrich",
+            "default": true
           }
         }
       ]
@@ -3888,7 +3906,10 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "parameter_list"
+                    "name": "parameter_list",
+                    "annotations": {
+                      "default": true
+                    }
                   },
                   {
                     "type": "SYMBOL",

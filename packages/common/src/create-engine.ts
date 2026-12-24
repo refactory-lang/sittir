@@ -355,8 +355,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		);
 	const queryHooks: QueryHooks = {
 		querySlots: hooks.querySlots,
-		queryFlags: hooks.queryFlags ?? {},
-		querySlotFlags: hooks.querySlotFlags ?? {},
+		queryModifiers: hooks.queryModifiers ?? {},
+		querySlotModifiers: hooks.querySlotModifiers ?? {},
 		membership: hooks.membership,
 		kindTest: kindTestOf(language),
 		portable: hooks.portable,

@@ -64,7 +64,7 @@ describe('rule ids', () => {
 			kindEntries: collectGeneratedKindEntries(stampVisibleExternals(await loadGeneratedIdTables('rust'), raw))
 		});
 		const arms = (collapsed.rules['non_special_token'] as { members: readonly Rule<'evaluate'>[] }).members;
-		expect(arms.map((arm) => readAnnotations(arm)?.variantOf)).toEqual(Array(9).fill('_non_special_token'));
+		expect(arms.map((arm) => readAnnotations(arm)?.variantOf)).toEqual(Array(8).fill('_non_special_token'));
 		expect(collapsed.collapsedFrom?.non_special_token).toBe('_non_special_token');
 	});
 

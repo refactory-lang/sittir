@@ -4,7 +4,7 @@ import type {
 	PortableBuildTable,
 	PortableCallShape,
 	PortableContainer,
-	PortableFlagStep,
+	PortableModifierStep,
 	PortableSpelledFact,
 	PortableKeyedMount,
 	PortableSlotRoute,
@@ -19,9 +19,9 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { admittedWord, statesOnly, builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind, statedTextOf } from './facts.ts';
-import { flagFormOf } from '@sittir/model/portable-forms';
-import { buildsOnlyItem, flagContainersOf, reachApart, readsWhole, seatsOfBuilt, wrapperSeats, kindsWithWrappers } from '@sittir/model/portable-seats';
+import { admittedWord, builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, statedTextOf, statesOnly, tableSeats, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind, tooFewError } from './facts.ts';
+import { modifierFormOf } from '@sittir/model/portable-forms';
+import { buildsOnlyItem, kindsWithWrappers, modifierSeatsOf, mountHolderOf, reachApart, readsWhole, seatsOfBuilt, wrapperSeats } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
 
 export interface PortableBuildContext {
@@ -187,11 +187,11 @@ function spellSlot(path: string, structure: object, template: PortableTemplate):
 }
 
 export function respelled<T extends object>(path: string, input: T, templates: Readonly<Record<string, PortableTemplate>>): T {
-	const given = input as Readonly<Record<string, unknown>> & { readonly $flags?: readonly string[] };
+	const given = input as Readonly<Record<string, unknown>> & { readonly $modifiers?: readonly string[] };
 	const out: Record<string, unknown> = { ...given };
 	for (const [flag, template] of Object.entries(templates)) {
 		const text = statedTextOf(given[template.slot]);
-		if (given.$flags?.includes(flag) === true) {
+		if (given.$modifiers?.includes(flag) === true) {
 			for (const hole of template.holes) delete out[hole];
 			out[template.slot] = spellSlot(path, given, template);
 		} else if (typeof text === 'string' && new RegExp(template.match, 'u').test(text))
@@ -203,11 +203,11 @@ export function respelled<T extends object>(path: string, input: T, templates: R
 export const noFormBuildsError = (language: string, path: string, given: object | string, presences: readonly Extract<PortablePickTest, { readonly absent: readonly string[] }>[]): Error => {
 	const structure: Partial<PortableStructure> = typeof given === 'string' ? { $value: given } : { ...given };
 	const slots = slotKeys(structure);
-	const flags = structure.$flags ?? [];
+	const flags = structure.$modifiers ?? [];
 	const stated = [
 		...(structure.$value === undefined ? [] : [`value ${spelledValue(structure.$value)}`]),
 		...(slots.length === 0 && structure.$value === undefined ? ['no slots'] : slots.length === 0 ? [] : [`slots ${slots.join(', ')}`]),
-		...(flags.length === 0 ? [] : [`flags ${flags.join(', ')}`])
+		...(flags.length === 0 ? [] : [`modifiers ${flags.join(', ')}`])
 	];
 	const needed = [
 		...new Set(
@@ -281,7 +281,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 	const seats = tableSeats(table);
 	const flagSeats = new Map<number, readonly PortableSeat[]>();
 	const flagSeatsOf = (kind: number): readonly PortableSeat[] =>
-		flagSeats.get(kind) ?? flagSeats.set(kind, flagContainersOf(seats, kind).map((within) => ({ at: [kind, ''], kinds: [kind], within }))).get(kind)!;
+		flagSeats.get(kind) ?? flagSeats.set(kind, modifierSeatsOf(seats, kind)).get(kind)!;
 	const wrapEmpty = (containers: readonly PortableContainer[]): unknown => {
 		const stop = containers.findIndex((container) => container.optional === true);
 		if (stop < 0) return wrap([], containers);
@@ -346,7 +346,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const slotsOf = (seats: readonly PortableSeat[]): string => [...new Set(seats.map(({ at: [holder, key] }) => `${nameOf(holder)}.${key}`))].sort().join(', ');
 		const ownedBy = (seat: PortableSeat): ReadonlySet<string> => new Set(within(seat).flatMap((container) => (container.slots ?? []).map((slot) => slot.name)));
 		const factsSet = (arm: PortableBuildArm, structure: PortableStructure): readonly PortableSpelledFact[] =>
-			(arm.facts ?? []).filter((fact) => fact.flag === undefined || (structure.$flags ?? []).includes(fact.flag));
+			(arm.facts ?? []).filter((fact) => fact.modifier === undefined || (structure.$modifiers ?? []).includes(fact.modifier));
 		const spelledIn = new WeakMap<object, readonly { readonly slot: string; readonly index: number | undefined; readonly item: PortableStructure }[]>();
 		const filledAt = (item: PortableStructure, [key, ...rest]: readonly string[], text: string): PortableStructure =>
 			({ ...item, [key!]: rest.length === 0 ? text : filledAt((item[key!] ?? {}) as PortableStructure, rest, text) }) as PortableStructure;
@@ -375,15 +375,17 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			for (const { index, item } of spelled.filter((at) => at.index !== undefined).sort((a, b) => a.index! - b.index!)) items.splice(Math.min(index!, items.length), 0, item);
 			return [...spelled.flatMap(({ index, item }) => (index === undefined ? [item] : [])), ...items];
 		};
+		const holdingOf = (arm: PortableBuildArm, seats: readonly PortableSeat[]): readonly PortableSeat[] =>
+			seats.filter((seat) => (arm.holders === undefined || arm.holders.some(([holder, key]) => holder === seat.at[0] && key === seat.at[1])) && seat.kinds.includes(arm.kind));
+		const neededModifiers = (arm: PortableBuildArm, seats: readonly PortableSeat[] | undefined, structure: PortableStructure): readonly string[] => {
+			const [first, ...others] = holdingOf(arm, seats ?? flagSeatsOf(arm.kind).filter((seat) => mountHolderOf(arm, seat) === 'built')).map((seat) => seatSets(seat, arm.kind));
+			return (first ?? []).filter((modifier) => others.every((set) => set.includes(modifier)) && !(structure.$modifiers ?? []).includes(modifier));
+		};
 		const seatOf = (arm: PortableBuildArm, seats: readonly PortableSeat[], structure?: PortableStructure): PortableSeat | undefined => {
-			const holding = seats.filter(
-				(seat) =>
-					(arm.holders === undefined || arm.holders.some(([holder, key]) => holder === seat.at[0] && key === seat.at[1])) &&
-					seat.kinds.includes(arm.kind)
-			);
+			const holding = holdingOf(arm, seats);
 			const setting = new Set(holding.flatMap((seat) => seatSets(seat, arm.kind)));
 			const fitting =
-				structure === undefined || setting.size === 0 ? holding : holding.filter((seat) => [...setting].every((flag) => (structure.$flags ?? []).includes(flag) === seatSets(seat, arm.kind).includes(flag)));
+				structure === undefined || setting.size === 0 ? holding : holding.filter((seat) => [...setting].every((flag) => (structure.$modifiers ?? []).includes(flag) === seatSets(seat, arm.kind).includes(flag)));
 			if (structure === undefined || fitting.length < 2) return fitting[0];
 			const named = [...slotKeys(structure).filter((name) => structure[name] !== undefined), ...factsSet(arm, structure).map((fact) => fact.slot)];
 			const stated = named.filter((name) => fitting.some((seat) => ownedBy(seat).has(name)));
@@ -417,7 +419,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const passes = (test: PortablePickTest, arm: PortableBuildArm, structure: PortableStructure, arms: readonly PortableBuildArm[]): boolean => {
 			if ('absent' in test) return test.required.every((name) => structure[name] !== undefined || readsEmptyWhenAbsent(arms, name)) && test.absent.every((name) => structure[name] === undefined);
 			if ('empty' in test) return test.empty.every((name) => structure[name] === undefined || (Array.isArray(structure[name]) && structure[name].length === 0));
-			if ('flag' in test) return (structure.$flags ?? []).includes(test.flag) === test.set;
+			if ('modifier' in test) return (structure.$modifiers ?? []).includes(test.modifier) === test.set;
 			if ('text' in test) return structure.$value === test.text;
 			if ('literal' in test) return literalValueIs(structure.$value, test.literal);
 			if ('spelled' in test) return spelledValueIs(structure[test.spelled], test.value, test.list === true);
@@ -450,7 +452,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const open = arms.flatMap((arm): Picked[] => {
 				if (claimed.length > 0 && !claimed.includes(arm)) return [];
 				const seat = seatOf(arm, seats ?? flagSeatsOf(arm.kind), structure);
-				return (seats === undefined ? arm.holders !== undefined : seat === undefined) ? [] : [{ arm, seat }];
+				return (seats === undefined ? arm.holders !== undefined || neededModifiers(arm, seats, structure).length > 0 : seat === undefined) ? [] : [{ arm, seat }];
 			});
 			const scalar = scalarOf(structure);
 			const scalars = scalar === undefined ? [] : open.filter(({ arm }) => arm.scalar !== undefined && path?.builds?.[arm.scalar] === arm.kind);
@@ -475,6 +477,8 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				const spelled = spelledTests(claimed[0]!).map((test) => `${test.spelled} ${JSON.stringify(test.value)}`);
 				throw new Error(`portable build: ${structure.$path}'s ${spelled.join(' and ')} builds only in its holder's ${holderSlotsOf(claimed[0]!)} slot`);
 			}
+			const needed = path.arms.filter((arm) => seats === undefined || seatOf(arm, seats) !== undefined).map((arm) => neededModifiers(arm, seats, structure));
+			if (needed.length > 0 && needed.every((modifiers) => modifiers.length > 0)) throw new Error(`portable build: ${structure.$path} needs ${[...new Set(needed.flat())].join(' and ')} in its $modifiers`);
 			if (seats !== undefined && !path.arms.some((arm) => seatOf(arm, seats) !== undefined))
 				throw new Error(`portable build: no ${language} form of ${structure.$path} sits in ${slotsOf(seats)}`);
 			throw noFormBuildsError(
@@ -623,6 +627,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				);
 			return seated(built, containers, false, fill);
 		};
+		const unbuiltOf = ({ holder }: Built, containers: readonly PortableContainer[]): readonly PortableContainer[] => (holder === 'built' ? containers.slice(0, -1) : containers);
 		const element = (value: unknown, slot: PortableSlotRoute, seats: readonly PortableSeat[], depth: number): Placed => {
 			if (isStructure(value)) {
 				const text = value.$value;
@@ -636,7 +641,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				if (built.holder === 'host') return { value: undefined, host: { structure: value, seats } };
 				const containers = within(built.seat ?? seats[0]!).slice(depth);
 				if (built.holder === 'built' && containers.length === 0) throw new Error(`portable build: ${value.$path} builds its holder, which sits in a container this list does not wrap`);
-				return contained(value, built.value, built.holder === 'built' ? containers.slice(0, -1) : containers);
+				return contained(value, built.value, unbuiltOf(built, containers));
 			}
 			const token = typeof value === 'string' ? tokenKind(value, seats) : undefined;
 			if (token !== undefined) {
@@ -752,15 +757,17 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			throw new Error(`portable build: ${path}: ${name} builds only beside ${[...new Set(routes.map((route) => unmet(route).map((group) => group.join(' or ')).join(' and ')))].join(', or beside ')}`);
 		};
 		const refuseKey = (path: string, arm: PortableBuildArm, name: string): never => {
-			const named = (table.paths[path]?.flags ?? []).includes(name)
-				? `${name} is a flag of ${path}; state it in $flags`
+			const named = (table.paths[path]?.modifiers ?? []).includes(name)
+				? `${name} is a modifier of ${path}; state it in $modifiers`
 				: (arm.options ?? []).includes(name)
 					? `${name} is an option of ${nameOf(arm.kind)}; the build writes it from its preference default, and the built node's $with changes it`
 					: `${nameOf(arm.kind)} has no slot ${name}`;
 			throw new Error(`portable build: ${path}: ${named}`);
 		};
 		const fitsShape = (route: PortableSlotRoute, value: unknown): boolean =>
-			Array.isArray(value) ? (value.length > 0 || route.nonEmpty !== true) && listFits(route, value) : !route.multiple && seatsIn(route.seats.filter((seat) => seat.many !== true || route.list === false), value);
+			Array.isArray(value) ? value.length >= (route.minimum ?? 0) && listFits(route, value) : !route.multiple && seatsIn(route.seats.filter((seat) => seat.many !== true || route.list === false), value);
+		const tooFew = (route: PortableSlotRoute, value: unknown): boolean =>
+			Array.isArray(value) ? value.length < (route.minimum ?? 0) : route.minimum === 2 && !fitsShape(route, value);
 		const onlyItemFits = (route: PortableSlotRoute, value: unknown): boolean => {
 			if (!Array.isArray(value) || value.length !== 1) return false;
 			const [item] = value;
@@ -776,8 +783,8 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if (arm.owners === undefined) return undefined;
 			const names = [...values.keys()];
 			const agrees = (route: PortableSlotRoute): boolean => {
-				const form = flagFormOf(route.steps, arm.flags);
-				return form === undefined || flags.includes(form.flag) === form.set;
+				const form = modifierFormOf(route.steps, arm.modifiers);
+				return form === undefined || flags.includes(form.modifier) === form.set;
 			};
 			const fitting = arm.owners.map((owner) =>
 				owner.flatMap((i) => {
@@ -842,7 +849,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const build = (structure: PortableStructure, seats: readonly PortableSeat[] | undefined, host?: Frame): Built => {
 			const path = builtPathOf(structure);
 			const { arm, seat } = pick(structure, seats) ?? refuse(structure, path, seats);
-			const holder = arm.mounted !== undefined && seats !== undefined && seat !== undefined && seat.at[0] === arm.mounted.holder && seat.at[1] === arm.mounted.key ? (within(seat).at(-1)?.key === arm.mounted.key ? 'built' : within(seat).length === 0 ? 'host' : undefined) : undefined;
+			const holder = seat === undefined ? undefined : mountHolderOf(arm, seat);
 			if (holder === 'host' && host === undefined) return { value: undefined, seat, holder };
 			const top = host ?? new Frame(arm.builder);
 			const frame = arm.mounted === undefined ? top : enter(top, arm.builder!, arm.mounted, true)?.frame;
@@ -857,24 +864,24 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 					throw new Error(`portable build: ${structure.$path}'s ${unheld.name} is spelled in its container's ${unheld.slot}, which ${seats === undefined ? 'a structure built on its own' : 'its seat'} has none of`);
 				spelledIn.set(structure, facts.map((fact) => ({ slot: fact.slot, index: structure.$at?.[fact.name]?.index, item: spelledItem(fact, structure) })));
 			}
-			const listed: (readonly [string, PortableFlagStep])[] = [];
-			for (const flag of structure.$flags ?? []) {
-				const steps = arm.flags[flag];
-				if (steps === undefined && (facts.some((fact) => fact.flag === flag) || (seat !== undefined && seatSets(seat, arm.kind).includes(flag)))) continue;
-				if (steps === undefined && !arm.when.some((test) => 'flag' in test && test.flag === flag && test.set))
-					throw new Error(`portable build: ${structure.$path}: ${flag} is not a flag of ${nameOf(arm.kind)}`);
+			const listed: (readonly [string, PortableModifierStep])[] = [];
+			for (const flag of structure.$modifiers ?? []) {
+				const steps = arm.modifiers[flag];
+				if (steps === undefined && (facts.some((fact) => fact.modifier === flag) || (seat !== undefined && seatSets(seat, arm.kind).includes(flag)))) continue;
+				if (steps === undefined && !arm.when.some((test) => 'modifier' in test && test.modifier === flag && test.set))
+					throw new Error(`portable build: ${structure.$path}: ${flag} is not a modifier of ${nameOf(arm.kind)}`);
 				for (const step of steps?.presets ?? []) preset(frame, step, structure.$path);
 				if (steps?.delimiter !== undefined && steps.list !== undefined) listed.push([flag, steps]);
 				else if (steps?.delimiter !== undefined) frame.delimiter = (frame.delimiter ?? 0) | steps.delimiter;
 			}
 			const sole = arm.sole === undefined ? undefined : structure[arm.sole.slot];
 			if (arm.sole !== undefined && Array.isArray(sole) && sole.length === 1) frame.delimiter = (frame.delimiter ?? 0) | arm.sole.delimiter;
-			for (const [flag, steps] of Object.entries(arm.flags)) {
-				if ((structure.$flags ?? []).includes(flag)) continue;
+			for (const [flag, steps] of Object.entries(arm.modifiers)) {
+				if ((structure.$modifiers ?? []).includes(flag)) continue;
 				for (const step of steps.unset ?? []) preset(frame, step, structure.$path);
 			}
-			const respell = respelled(structure.$path, structure, Object.fromEntries(Object.entries(arm.flags).flatMap(([flag, steps]) => (steps.template === undefined ? [] : [[flag, steps.template] as const])))) as Readonly<Record<string, unknown>>;
-			const flagTemplates = (structure.$flags ?? []).flatMap((flag) => arm.flags[flag]?.template ?? []);
+			const respell = respelled(structure.$path, structure, Object.fromEntries(Object.entries(arm.modifiers).flatMap(([flag, steps]) => (steps.template === undefined ? [] : [[flag, steps.template] as const])))) as Readonly<Record<string, unknown>>;
+			const flagTemplates = (structure.$modifiers ?? []).flatMap((flag) => arm.modifiers[flag]?.template ?? []);
 			const holes = new Set([...(arm.template?.holes ?? []), ...flagTemplates.flatMap((template) => template.holes)]);
 			const owned = seat === undefined ? new Set<string>() : ownedBy(seat);
 			const emptied = new Set(arm.when.flatMap((test) => ('empty' in test ? test.empty : 'spelled' in test ? [test.spelled] : [])));
@@ -906,6 +913,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 					Object.assign(frame.config, spelled);
 				}
 			}
+			if (structure.$value !== undefined && arm.valueless === true) refuseKey(structure.$path, arm, '$value');
 			const text = takesTextValue(table, arm) && typeof structure.$value === 'string' ? structure.$value : undefined;
 			if (arm.content !== undefined && text === undefined) throw new Error(`portable build: ${structure.$path} takes its ${nameOf(arm.kind)} as a text $value`);
 			if (text !== undefined && arm.content === undefined) frame.input = text;
@@ -923,19 +931,21 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				values.delete(name);
 				return [];
 			});
-			const unfilled = (name: string): boolean => emptyList(values.get(name)) && routesOf(arm, name).every((route) => route.nonEmpty === true);
-			const present = (other: string): boolean => !unfilled(other) && (structure[other] !== undefined || values.has(other) || (structure.$flags ?? []).includes(other));
+			const unfilled = (name: string): boolean => emptyList(values.get(name)) && routesOf(arm, name).every((route) => route.minimum !== undefined);
+			const present = (other: string): boolean => !unfilled(other) && (structure[other] !== undefined || values.has(other) || (structure.$modifiers ?? []).includes(other));
 			const unmet = (route: PortableSlotRoute): readonly (readonly string[])[] => (route.requires ?? []).filter((group) => !group.some(present));
-			const owner = ownerFor(arm, values, unmet, structure.$path, structure.$flags ?? []);
+			const owner = ownerFor(arm, values, unmet, structure.$path, structure.$modifiers ?? []);
 			const delimitedFlags = new Set<string>();
 			const filledFlags = new Set<string>();
 			const anchoring = new Set(arm.slots.flatMap((route) => route.anchored ?? []));
-			for (const [name, all] of [...routed].sort(([x, a], [y, b]) => Number(anchoring.has(y)) - Number(anchoring.has(x)) || a.length - b.length)) {
+			const addsNothing = ([name, all]: (typeof routed)[number]): boolean => emptyList(values.get(name)) && all.every((route) => route.emptyContainer !== true);
+			const placingOrder = [...routed].sort((x, y) => Number(anchoring.has(y[0])) - Number(anchoring.has(x[0])) || Number(addsNothing(x)) - Number(addsNothing(y)) || x[1].length - y[1].length);
+			for (const [name, all] of placingOrder) {
 				const value = values.get(name);
 				const routes = all.filter((route) => (owner === undefined || owner.has(route)) && unmet(route).length === 0);
 				if (routes.length === 0 && owner !== undefined && emptyList(value)) continue;
 				if (routes.length === 0) refuseUnmet(structure.$path, name, all, unmet);
-				if (emptyList(value) && routes.every((route) => route.nonEmpty === true)) throw new Error(`portable build: ${structure.$path}: ${name} requires at least one element`);
+				if (routes.every((route) => tooFew(route, value))) throw tooFewError(`portable build: ${structure.$path}: ${name}`, Math.min(...routes.map((route) => route.minimum!)));
 				const open = routes.flatMap((candidate) => {
 					const reach = descend(frame, candidate.steps.slice(0, -1), false);
 					return reach === undefined ? [] : [{ candidate, reached: reach.reached }];
@@ -943,13 +953,16 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				if (open.length === 0) throw new Error(`portable build: ${structure.$path}: ${name} has no route beside the other slots`);
 				const offered = open.map(({ candidate }) => candidate);
 				const divided = offered.length > 1 ? offered.find((route) => route.split !== undefined && structure[route.split] !== undefined) : undefined;
-				const whole = divided === undefined ? furthest(open.filter(({ candidate }) => admits(candidate, value)))?.candidate : undefined;
+				const short = (route: PortableSlotRoute, items: unknown): boolean => !emptyList(items) && tooFew(route, items);
+				const fitting = divided === undefined ? open.filter(({ candidate }) => admits(candidate, value)) : [];
+				const whole = (furthest(fitting.filter(({ candidate }) => !short(candidate, value))) ?? furthest(fitting))?.candidate;
 				const parts =
 					divided !== undefined
 						? splitAt(offered, divided, value as readonly unknown[], structure[divided.split!] as number, structure.$path, name)
 						: whole === undefined
 							? (splitAcross(offered, value) ?? refuseValue(structure.$path, name, value, offered))
 							: [[whole, value] as const];
+				for (const [route, items] of parts) if (short(route, items)) throw tooFewError(`portable build: ${structure.$path}: ${name}`, route.minimum!);
 				for (const [route, items] of parts) {
 					const lists = listed.filter(([, steps]) => sameRoute(steps.list!, route.steps));
 					const delimiter = lists.length === 0 ? undefined : lists.reduce((bits, [, steps]) => bits | steps.delimiter!, 0);
@@ -973,6 +986,6 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			return holder === 'built' ? { value, seat, holder } : { value, seat };
 		};
 		const built = build(root, undefined);
-		return built.seat === undefined ? built.value : contained(root, built.value, within(built.seat)).value;
+		return built.seat === undefined ? built.value : contained(root, built.value, unbuiltOf(built, within(built.seat))).value;
 	};
 }

@@ -19,9 +19,7 @@ export function rebuildKeywordOpenersRustLoose() {
 			}), rs.build.parameter({
 				name: "b",
 				type: rs.build.referenceType({
-					type: rs.build.arrayType({
-						element: "Foo",
-					}),
+					type: rs.build.sliceType("Foo"),
 				}),
 			})),
 			returnType: rs.build.genericType({
@@ -96,12 +94,12 @@ export function rebuildKeywordOpenersRustLoose() {
 					name: "z",
 					value: rs.build.typeCastExpression({
 						expression: "a",
-						type: rs.build.tupleType("Foo"),
+						type: rs.build.parenthesizedType("Foo"),
 					}),
 				}), rs.build.letDeclaration({
 					name: "m",
 					value: rs.build.macroInvocation({
-						function: "vec",
+						callee: "vec",
 						arguments: rs.build.delimTokenTreeBracket(rs.build.integerLiteralDecimal({
 							content: "1",
 						}), rs.kinds.Comma, rs.build.integerLiteralDecimal({

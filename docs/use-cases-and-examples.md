@@ -83,7 +83,7 @@ using py = await python.createEngine();
 const root = py.parse('load(1)\nstore(2)\n');
 const calls = Array.from(
 	root.$query().$descendants.ofType(py.kinds.Call)
-		.where((call) => call.function.eq('load'))
+		.where((call) => call.callee.eq('load'))
 );
 calls.length === 1; // true
 ```

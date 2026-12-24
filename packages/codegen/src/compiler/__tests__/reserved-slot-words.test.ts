@@ -38,7 +38,7 @@ describe('the words a slot refuses', () => {
 				expect(of(path), path).not.toContain('export');
 				expect(of(path), path).not.toContain('new');
 			}
-			for (const path of ['object.properties', 'object_pattern.properties', 'object_assignment_pattern.left'] as const) {
+			for (const path of ['object_properties.item', 'object_pattern_properties.item', 'object_assignment_pattern.name'] as const) {
 				expect(of(path), path).toContain('export');
 				expect(of(path), path).toContain('new');
 				expect(of(path), path).toContain('for');

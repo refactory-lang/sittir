@@ -107,10 +107,10 @@ export type NarrowTo<T, D extends number> = T extends number
 export type Remap<T, K extends PropertyKey> = { [P in keyof T as P extends K ? never : P]: T[P] };
 
 type HintsOf<Self> = Self extends { readonly __slotHints__?: infer H } ? NonNullable<H> : never;
-/** The vocabulary flags a node type's kind declares (its `__flags__`), or `never` for a kind with none. */
-export type FlagsHintOf<Self> = Self extends { readonly __flags__?: infer F } ? NonNullable<F> : never;
-/** The vocabulary flags a slot test can read on each of a node type's slots (its `__slotFlags__`), by slot accessor. */
-export type SlotFlagsHintOf<Self> = Self extends { readonly __slotFlags__?: infer F } ? NonNullable<F> : never;
+/** The vocabulary modifiers a node type's kind declares (its `__modifiers__`), or `never` for a kind with none. */
+export type ModifiersHintOf<Self> = Self extends { readonly __modifiers__?: infer F } ? NonNullable<F> : never;
+/** The vocabulary modifiers a slot test can read on each of a node type's slots (its `__slotModifiers__`), by slot accessor. */
+export type SlotModifiersHintOf<Self> = Self extends { readonly __slotModifiers__?: infer F } ? NonNullable<F> : never;
 export type SlotHintsOf<Self> = Remap<HintsOf<Self>, '$listView' | '$listSlots' | '$flat' | '$branch' | '$clears'>;
 type ClearsOf<Self> = HintsOf<Self> extends { readonly $clears: infer C } ? C : {};
 type ClearedBy<Self, K> = K extends keyof ClearsOf<Self> ? ClearsOf<Self>[K] & PropertyKey : never;
@@ -313,22 +313,22 @@ type ItemArgument = { readonly $type: unknown } | string | number | bigint | boo
 type AfterOptions<A, Options extends boolean> = Options extends false
 	? A
 	: A extends readonly [infer Head, ...infer Rest]
-		? Head extends ItemArgument | readonly unknown[]
-			? A
+		? Head extends ItemArgument | readonly unknown[] | undefined
+			? readonly [Head, ...Rest]
 			: Rest
 		: A;
 type FoldArguments<A, Id, Slot extends PropertyKey, Keyed extends boolean, SelfHeld extends boolean> = A extends readonly [infer Only]
 	? Only extends { readonly $type: unknown }
 		? Only extends FoldSelf<Id, SelfHeld>
 			? Only
-			: { readonly [P in Slot]: A }
+			: { readonly [P in Slot]: readonly [Only] }
 		: Only extends readonly unknown[]
 			? { readonly [P in Slot]: Only }
 			: Keyed extends true
 				? Only extends { readonly [P in Slot]: unknown }
 					? Only
-					: { readonly [P in Slot]: A }
-				: { readonly [P in Slot]: A }
+					: { readonly [P in Slot]: readonly [Only] }
+				: { readonly [P in Slot]: readonly [Only] }
 	: { readonly [P in Slot]: FoldSpread<A, FoldSelf<Id, SelfHeld>> };
 type FoldSpread<A, Self> = A extends readonly unknown[]
 	? [{ [I in keyof A]: 0 extends 1 & A[I] ? never : Extract<A[I], Self> }[number]] extends [never]
@@ -555,7 +555,7 @@ export type ShadowedTextsAt<N, Key> = Key extends keyof ShadowedTextsOf<N> ? Sha
  */
 export type WithRefusedWords<V, N, Key, Read = never> = CarriedShadows<[RefusedWordsAt<N, Key, Read>] extends [never] ? V : CarriedWords<V, RefusedWordsAt<N, Key, Read>>, ShadowedTextsAt<N, Key>>;
 
-type CarriedWords<V, Words> = V extends undefined ? V : V extends readonly unknown[] ? { [I in keyof V]: V[I] & Words } : V & Words;
+type CarriedWords<V, Words> = V extends undefined | null ? V : V extends readonly unknown[] ? { [I in keyof V]: (V[I] & Words) | Extract<V[I], null> } : V & Words;
 
 type CarriedShadows<V, Shadow> = [Shadow] extends [never] ? V : V extends string ? V & Shadow : V extends readonly unknown[] ? { [I in keyof V]: CarriedShadows<V[I], Shadow> } : V;
 
@@ -623,8 +623,14 @@ type KeyRefusals<V, Shapes, Path extends string> = [Shapes] extends [never]
 type KeyText<K> = K extends string | number ? `${K}` : '[symbol]';
 
 type FieldRefusals<V, Shapes, Signed extends boolean, Depth extends readonly 0[], Path extends string> = {
-	[K in keyof V]-?: K extends '$type' ? never : Refusals<V[K], FieldOf<Shapes, K>, Signed, Depth, Step<Path, KeyText<K>>>;
+	[K in keyof V]-?: K extends '$type' ? never : Refusals<V extends { readonly $type: unknown } ? UntakenText<V[K], Shapes, K> : V[K], FieldOf<Shapes, K>, Signed, Depth, Step<Path, KeyText<K>>>;
 }[keyof V];
+
+type UntakenText<V, Shapes, K> = V extends string
+	? true extends (Shapes extends unknown ? (K extends keyof Shapes ? (V extends ShadowedAt<Shapes[K]> ? false : true) : false) : never)
+		? never
+		: V
+	: V;
 
 type FieldOf<C, K> = C extends unknown ? (K extends keyof C ? Exclude<C[K], undefined> : never) : never;
 
@@ -1050,8 +1056,8 @@ type SurfaceOf<N, ByChild, S = Storage<N>> = S &
 	ListPart<N, ByChild> &
 	Pick<N, Extract<keyof N, '__refusedWords__' | '__foldKeywords__'>> & {
 		readonly __slotHints__?: HintsOf<N>;
-		readonly __flags__?: FlagsHintOf<N>;
-		readonly __slotFlags__?: SlotFlagsHintOf<N>;
+		readonly __modifiers__?: ModifiersHintOf<N>;
+		readonly __slotModifiers__?: SlotModifiersHintOf<N>;
 	};
 export type BoundOf<N, ByBound> = SurfaceOf<N, ByBound>;
 export type ParsedOf<N, ByParsed> = SurfaceOf<N, ByParsed, PublicStorage<N>>;

@@ -8,6 +8,7 @@ import type { AnyUntypedNode, Admit, PlainBuilders, RefusingInput } from '@sitti
 import {
 	coerceKindEnumStorage,
 	coerceMixedEnumStorage,
+	configArguments,
 	configFieldOr,
 	currentHandle,
 	describeValue,
@@ -413,7 +414,7 @@ function _resolveOne<T>(
 		if (typeof v === 'string' && candidates.length > 0) {
 			_refuseMember(v, members, where);
 			throw new Error(
-				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (defaultArm()) or name it explicitly`
+				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (arm.default) or name it explicitly`
 			);
 		}
 	}
@@ -455,14 +456,15 @@ function _listElements(
 	wrapperKind: string | undefined,
 	resolve: (elements: readonly unknown[]) => readonly unknown[],
 	tagKinds: readonly string[],
-	bagKinds?: readonly string[]
+	bagKinds: readonly string[] = [],
+	itemKey = ''
 ): readonly unknown[] {
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
-		if (bagKinds === undefined || bagKinds.length === 0) return e;
-		if (bagKinds.length > 1)
+		if (bagKinds.length === 0) return e;
+		if (bagKinds.length > 1 && !(itemKey in e))
 			throw new Error(
 				`a bag in this list needs a $type tag naming one of [${bagKinds.join(', ')}]: ${describeValue(e)}`
 			);
@@ -519,19 +521,9 @@ const _wrapKindIds: {
 	count_quantifier_group: TSKindId.CountQuantifierGroup,
 	unicode_property_value_expression_group: TSKindId.UnicodePropertyValueExpressionGroup
 };
-const _wrapElementKinds: {
-	readonly [kind: string]: string;
-} = {
-	alternation: 'term',
-	term: 'term_group',
-	posix_character_class: 'posix_class_name',
-	anonymous_capturing_group: 'pattern',
-	non_capturing_group: 'pattern',
-	backreference_escape: 'group_name',
-	named_group_backreference: 'group_name',
-	count_quantifier_group: 'decimal_digits',
-	unicode_property_value_expression_group: 'unicode_property_name'
-};
+const _wrapItemKinds: {
+	readonly [kind: string]: readonly string[] | undefined;
+} = { alternation: ['term'], term: ['term_group'] };
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'pattern',
 	'lookaround_assertion',
@@ -544,15 +536,15 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'count_quantifier_group',
 	'unicode_property_value_expression_group'
 ]);
-const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set(['count_quantifier_group']);
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
+	const items = children.length === 1 && isNodeValue(children[0]) ? children : [children];
 	switch (kind) {
 		case 'pattern':
 			return F.buildPattern(children[0] as Parameters<typeof F.buildPattern>[0]);
 		case 'alternation':
-			return (coerceToAlternation as (...args: unknown[]) => unknown)(...children);
+			return (coerceToAlternation as (...args: readonly unknown[]) => unknown)(...items);
 		case 'term':
-			return (coerceToTerm as (...args: unknown[]) => unknown)(...children);
+			return (coerceToTerm as (...args: readonly unknown[]) => unknown)(...items);
 		case 'lookaround_assertion':
 			return F.buildLookaroundAssertion(children[0] as Parameters<typeof F.buildLookaroundAssertion>[0]);
 		case 'posix_character_class':
@@ -578,13 +570,14 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	}
 }
 
+function _filled(v: _LooseFieldInput): _LooseFieldInput {
+	return Array.isArray(v) && v.length === 0 ? undefined : v;
+}
+
 function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
-	const elementKind = _wrapElementKinds[kind];
-	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
-		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
-		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
-	}
-	return _wrapWithChildren(kind, arr) as Admit<T>;
+	return (
+		_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)
+	) as Admit<T>;
 }
 
 function _resolveOneBranch<T>(
@@ -598,7 +591,7 @@ function _resolveOneBranch<T>(
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const kn = _fromOfTag(tagged.tag, [kind]);
+		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
 		if (kn !== kind && kind in _wrapKindIds)
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
@@ -744,7 +737,11 @@ export function coerceToAlternation(...input: T.Alternation.LooseArgs): ReturnTy
 	currentHandle()?.admit?.(TSKindId.Alternation, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Alternation))
 		return input[0] as unknown as ReturnType<typeof F.buildAlternation>;
-	const _elems = restItems(input, 'terms');
+	if (input.length === 1 && isWrapperConfig(input[0], 'terms', TSKindId.Alternation))
+		return (coerceToAlternation as (...args: readonly unknown[]) => ReturnType<typeof F.buildAlternation>)(
+			...configArguments(input[0], 'terms')
+		);
+	const _elems = restItems(input);
 	return F.buildAlternation(
 		...(_resolveManyBranch<T.Term>(_elems, 'term') as unknown as Parameters<typeof F.buildAlternation>)
 	);
@@ -758,7 +755,11 @@ export function coerceToTerm(...input: T.Term.LooseArgs): ReturnType<typeof F.bu
 	currentHandle()?.admit?.(TSKindId.Term, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Term))
 		return input[0] as unknown as ReturnType<typeof F.buildTerm>;
-	const _elems = restItems(input, 'termGroups');
+	if (input.length === 1 && isWrapperConfig(input[0], 'termGroups', TSKindId.Term))
+		return (coerceToTerm as (...args: readonly unknown[]) => ReturnType<typeof F.buildTerm>)(
+			...configArguments(input[0], 'termGroups')
+		);
+	const _elems = restItems(input);
 	return F.buildTerm(
 		...(_resolveManyBranch<T.TermGroup>(_elems, 'term_group') as unknown as Parameters<typeof F.buildTerm>)
 	);

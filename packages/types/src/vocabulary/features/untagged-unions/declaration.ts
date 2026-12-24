@@ -6,10 +6,10 @@ export namespace Declaration {
 		export interface Union<G extends GrammarMap, K extends Under<'declaration.type.union'> = 'declaration.type.union'> extends SubKindOf<V.Declaration<G, K>> {
 			// claimed by r
 			readonly $path: K;
-			readonly body: Slot<
+			readonly fields: Slot<
 				G,
 				K,
-				'body',
+				'fields',
 				| V.Declaration.Member.Field<G>
 				| V.Declaration.Member.Field.Private<G>
 				| V.Declaration.Member.Field.Public.Any<G>

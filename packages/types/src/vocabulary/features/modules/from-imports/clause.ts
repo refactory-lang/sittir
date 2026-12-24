@@ -7,7 +7,7 @@ export namespace Clause {
 			// claimed by p
 			readonly $path: K;
 			readonly level?: number;
-			readonly name?: Slot<G, K, 'name', V.Identifier.Qualified<G>>;
+			readonly module?: Slot<G, K, 'module', V.Identifier.Qualified<G>>;
 		}
 	}
 }

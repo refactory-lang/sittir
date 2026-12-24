@@ -5,7 +5,7 @@ export namespace Clause {
 	export namespace Case {
 		export interface Switch<G extends GrammarMap, K extends Under<'clause.case.switch'> = 'clause.case.switch'> extends SubKindOf<V.Clause.Case<G, K>> {
 			readonly $path: K;
-			readonly labels: Slot<G, K, 'labels', V.Clause.Case.Label.Default<G> | V.Expression.Any<G> | V.Pattern.Any<G> | V.Type.Any<G>>[];
+			readonly labels: Slot<G, K, 'labels', V.Clause.Case.Label.Default<G> | V.Expression.AnyWithType<G> | V.Expression.AnyWithPattern<G>>[];
 			readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 		}
 		export namespace Label {

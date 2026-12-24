@@ -1,7 +1,7 @@
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { CHOICE } from '@sittir/model/rule-types'; // @rule-type-consts
 import { guaranteesOne, isRepeatedMultiplicity, type Multiplicity } from '@sittir/model/multiplicity';
-import type { RenderRule } from '@sittir/model/rule';
+import type { DelimiterMode, RenderRule } from '@sittir/model/rule';
 
 export interface MergeSlotShape {
 	readonly name: string;
@@ -15,35 +15,94 @@ export interface MergeShape {
 	readonly kind: string;
 	readonly slots: readonly MergeSlotShape[];
 	readonly template?: unknown;
+	readonly slotKinds?: readonly (readonly string[] | undefined)[];
 }
 
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
 const countText = ({ multiple, minimum }: MergeSlotShape): string => (!multiple ? 'one' : minimum === 2 ? 'two or more' : 'several');
 
-const slotText = (slot: MergeSlotShape): string => `${slot.name === '' ? 'a slot' : `slot '${slot.name}'`} (${slot.required ? 'required' : 'optional'}, ${countText(slot)})`;
+export const slotText = (slot: MergeSlotShape): string => `${slot.name === '' ? 'a slot' : `slot '${slot.name}'`} (${slot.required ? 'required' : 'optional'}, ${countText(slot)})`;
 
 const orderOf = (slots: readonly MergeSlotShape[]): readonly MergeSlotShape[] =>
 	[...slots].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : Number(b.required) - Number(a.required) || Number(a.multiple) - Number(b.multiple)));
 
+const sameSlot = (a: MergeSlotShape, b: MergeSlotShape): boolean => a.name === b.name && a.required === b.required && a.multiple === b.multiple;
+
+const sameCountedSlot = (a: MergeSlotShape, b: MergeSlotShape): boolean => sameSlot(a, b) && a.minimum === b.minimum && a.maximum === b.maximum;
+
 export function mergeDifference(first: MergeShape, other: MergeShape): string | undefined {
+	return slotDifference(first, other, sameSlot) ?? templateDifference(first, other) ?? leadDifference(first, other);
+}
+
+export function copyDifference(source: MergeShape, copy: MergeShape): string | undefined {
+	return slotDifference(source, copy, sameCountedSlot) ?? (same(source.template, copy.template) ? undefined : differentTemplates(source, copy));
+}
+
+const differentTemplates = (first: MergeShape, other: MergeShape): string => `'${first.kind}' and '${other.kind}' have different templates`;
+
+function slotDifference(first: MergeShape, other: MergeShape, agree: (a: MergeSlotShape, b: MergeSlotShape) => boolean): string | undefined {
 	const [held, given] = [orderOf(first.slots), orderOf(other.slots)];
 	for (let at = 0; at < Math.max(held.length, given.length); at++) {
 		const [a, b] = [held[at], given[at]];
-		if (a !== undefined && b !== undefined && a.name === b.name && a.required === b.required && a.multiple === b.multiple && a.minimum === b.minimum && a.maximum === b.maximum) continue;
+		if (a !== undefined && b !== undefined && agree(a, b)) continue;
 		return `'${first.kind}' has ${a === undefined ? 'no more slots' : slotText(a)} where '${other.kind}' has ${b === undefined ? 'no more slots' : slotText(b)}`;
 	}
-	if (!same(first.template, other.template)) return `'${first.kind}' and '${other.kind}' have different templates`;
 	return undefined;
 }
 
-function slotMultiplicities(layout: unknown, into = new Map<string, unknown>()): Map<string, unknown> {
-	if (Array.isArray(layout)) for (const each of layout) slotMultiplicities(each, into);
-	else if (layout !== null && typeof layout === 'object') {
-		const { slot, multiplicity } = layout as { readonly slot?: unknown; readonly multiplicity?: unknown };
-		if (typeof slot === 'string') into.set(slot, multiplicity);
-		for (const value of Object.values(layout)) slotMultiplicities(value, into);
+function templateDifference(first: MergeShape, other: MergeShape): string | undefined {
+	return same(withoutLeading(first.template), withoutLeading(other.template)) ? undefined : differentTemplates(first, other);
+}
+
+export function foldDifference(shapes: readonly MergeShape[]): string | undefined {
+	for (const [at, first] of shapes.entries()) {
+		for (const other of shapes.slice(at + 1)) {
+			const difference = mergeDifference(first, other);
+			if (difference !== undefined) return difference;
+		}
 	}
+	return undefined;
+}
+
+function leadDifference(first: MergeShape, other: MergeShape): string | undefined {
+	if (same(first.template, other.template)) return undefined;
+	const [led, bare] = leadOf(first) === 'mandatory' ? [first, other] : [other, first];
+	const needsTwo = ({ slots }: MergeShape): boolean => slots[0]?.minimum === 2;
+	const [ours, theirs] = [led.slotKinds?.[0], bare.slotKinds?.[0]];
+	if (leadOf(led) === 'mandatory' && leadOf(bare) === 'none' && ours !== undefined && same(ours, theirs) && !needsTwo(led) && needsTwo(bare)) return undefined;
+	return `'${first.kind}' and '${other.kind}' lead a list with its separator differently, and a fold takes that separator as its option only where each kind is that list and nothing else, one leads with it and takes one item, the other doesn't and needs two, and both lists hold the same kinds`;
+}
+
+const leadOf = ({ template }: MergeShape): DelimiterMode | 'none' | undefined => (isSlotLayout(template) ? (template.leading ?? 'none') : undefined);
+
+function visitLayout(layout: unknown, visit: (node: Readonly<Record<string, unknown>>) => void): void {
+	if (Array.isArray(layout)) for (const each of layout) visitLayout(each, visit);
+	else if (layout !== null && typeof layout === 'object') {
+		visit(layout as Readonly<Record<string, unknown>>);
+		for (const value of Object.values(layout)) visitLayout(value, visit);
+	}
+}
+
+export function withoutLeading(layout: unknown): unknown {
+	if (Array.isArray(layout)) return layout.map(withoutLeading);
+	if (layout === null || typeof layout !== 'object') return layout;
+	return Object.fromEntries(Object.entries(layout).flatMap(([key, value]) => (key === 'leading' ? [] : [[key, withoutLeading(value)] as const])));
+}
+
+export function slotKindsInLayout(layout: unknown, kindsOf: (slot: string) => readonly string[]): readonly (readonly string[] | undefined)[] {
+	const named: string[] = [];
+	visitLayout(layout, (node) => {
+		if (typeof node.slot === 'string') named.push(node.slot);
+	});
+	return named.map((slot) => (named.indexOf(slot) === named.lastIndexOf(slot) ? [...new Set(kindsOf(slot))].sort() : undefined));
+}
+
+function slotMultiplicities(layout: unknown): Map<string, unknown> {
+	const into = new Map<string, unknown>();
+	visitLayout(layout, ({ slot, multiplicity }) => {
+		if (typeof slot === 'string') into.set(slot, multiplicity);
+	});
 	return into;
 }
 
@@ -77,15 +136,16 @@ export function asSourceHolds({ source, copy }: { readonly source: MergeShape; r
 
 const layoutWalker = new RuleWalker<RenderRule>();
 
-export function withoutSlotNames(layout: unknown): unknown {
-	if (Array.isArray(layout)) return layout.map(withoutSlotNames);
+export function withSlotNames(layout: unknown, nameOf: (slot: string) => string): unknown {
+	if (Array.isArray(layout)) return layout.map((each) => withSlotNames(each, nameOf));
 	if (layout === null || typeof layout !== 'object') return layout;
-	return Object.fromEntries(Object.entries(layout).map(([key, value]) => [key, key === 'slot' ? '' : withoutSlotNames(value)]));
+	return Object.fromEntries(Object.entries(layout).map(([key, value]) => [key, key === 'slot' && typeof value === 'string' ? nameOf(value) : withSlotNames(value, nameOf)]));
 }
 
 interface SlotLayout {
 	readonly slot: string;
 	readonly multiplicity: Multiplicity | 'one';
+	readonly leading?: DelimiterMode;
 }
 
 export const isSlotLayout = (layout: unknown): layout is SlotLayout => typeof (layout as Partial<SlotLayout> | null)?.slot === 'string';

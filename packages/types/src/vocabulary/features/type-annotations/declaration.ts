@@ -19,7 +19,6 @@ export namespace Declaration {
 			G,
 			K,
 			'returnType',
-			| V.Clause.Bounds.Removed<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>
 			| V.Type.AnyWithExpression<G>
@@ -35,7 +34,6 @@ export namespace Declaration {
 				G,
 				K,
 				'returnType',
-				| V.Clause.Bounds.Removed<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
 				| V.Type.AnyWithExpression<G>
@@ -55,30 +53,23 @@ export namespace Declaration {
 			G,
 			K,
 			'type',
-			| V.Clause.Bounds.Removed<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>
 			| V.Type.AnyWithExpression<G>
 		>;
 	}
-	export namespace Parameter {
-		export interface Typed<G extends GrammarMap, K extends Under<'declaration.parameter.typed'> = 'declaration.parameter.typed'> {
-		}
-		export interface TypedDefault<G extends GrammarMap, K extends Under<'declaration.parameter.typed_default'> = 'declaration.parameter.typed_default'> {
-		}
-	}
 	export namespace Member {
 		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> {
 		}
-		export namespace Property {
-			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.property.getter'> = 'declaration.member.property.getter'> {
+		export namespace Accessor {
+			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> {
 			}
-			export namespace Signature {
-				export namespace Abstract {
-					export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.property.signature.abstract.getter'> = 'declaration.member.property.signature.abstract.getter'> {
-					}
+			export namespace Getter {
+				export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter.signature'> = 'declaration.member.accessor.getter.signature'> {
 				}
-				export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.property.signature.getter'> = 'declaration.member.property.signature.getter'> {
+				export namespace Signature {
+					export interface Abstract<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter.signature.abstract'> = 'declaration.member.accessor.getter.signature.abstract'> {
+					}
 				}
 			}
 		}
@@ -88,7 +79,6 @@ export namespace Declaration {
 			G,
 			K,
 			'type',
-			| V.Clause.Bounds.Removed<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>
 			| V.Type.AnyWithExpression<G>

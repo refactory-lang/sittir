@@ -115,7 +115,7 @@ describe('rust rule ids survive normalize', () => {
 	}, FULL_PIPELINE_TIMEOUT);
 
 	it.each([
-		['the first element of a separated list', 'rule:trait_bounds:members.1/members.0'],
+		['the first element of a separated list', 'rule:trait_bounds:members.1'],
 		['an arm member that factoring shares with the first arm', 'rule:binary_expression:members.2/members.2'],
 		['a literal minted into its catalog kind', 'rule:range_expression_bounded:members.1/content/members.0'],
 		['a list item under a collapsed field', 'rule:token_tree_paren:members.1/content/content'],

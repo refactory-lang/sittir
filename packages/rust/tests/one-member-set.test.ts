@@ -11,8 +11,8 @@ type Engine = (typeof engines)['object'];
 type Node = Record<string, unknown>;
 
 const SOURCE = 'fn f<T>() where T: Copy + Clone {}\n';
-const MEMBER_KEYS = ['left', 'bounds', '$render', 'toString', '$engine', '$equals'] as const;
-const RECEIVED_KEYS = { $with: ['left', 'bounds'], $trivia: ['leading', 'trailing'] } as const;
+const MEMBER_KEYS = ['bounded', 'bounds', '$render', 'toString', '$engine', '$equals'] as const;
+const RECEIVED_KEYS = { $with: ['bounded', 'bounds'], $trivia: ['leading', 'trailing'] } as const;
 const MULTIPLE_SLOT_KEYS = ['bounds', '$render', 'toString', '$engine', '$equals'] as const;
 const LIST_KEYS = ['items', 'at', 'map', '$render', 'toString', '$engine', '$equals'] as const;
 const LEAF_KEYS = ['$text', '$render', 'toString', '$engine', '$equals'] as const;
@@ -31,7 +31,7 @@ function builtBoundsOf(rs: Engine): Node {
 }
 
 function builtNodeOf(rs: Engine): Node {
-	return rs.build.wherePredicate({ left: 'T', bounds: builtBoundsOf(rs) as never }) as unknown as Node;
+	return rs.build.wherePredicateTypeBound({ bounded: 'T', bounds: builtBoundsOf(rs) as never }) as unknown as Node;
 }
 
 function builtListOf(rs: Engine): Node {
@@ -47,9 +47,9 @@ function expectSameMembers(label: string, parsed: Node, built: Node, keys: reado
 
 describe.each(Object.entries(engines) as [string, Engine][])('one member set per kind, %s storage', (_, rs) => {
 	it('a parsed and a built node of one kind name the same member functions', () => {
-		const parsed = parsedNodeOf(rs, rs.kinds.WherePredicate);
+		const parsed = parsedNodeOf(rs, rs.kinds.WherePredicateTypeBound);
 		const built = builtNodeOf(rs);
-		expectSameMembers('where_predicate', parsed, built, MEMBER_KEYS);
+		expectSameMembers('where_predicate_type_bound', parsed, built, MEMBER_KEYS);
 		for (const [member, keys] of Object.entries(RECEIVED_KEYS)) {
 			const [made, fromParse] = [built[member] as Node, parsed[member] as Node];
 			for (const key of keys) expect([`${member}.${key}`, fromParse[key]]).toEqual([`${member}.${key}`, made[key]]);
@@ -65,10 +65,10 @@ describe.each(Object.entries(engines) as [string, Engine][])('one member set per
 	});
 
 	it('the shared members answer for each node', () => {
-		const parsed = parsedNodeOf(rs, rs.kinds.WherePredicate);
+		const parsed = parsedNodeOf(rs, rs.kinds.WherePredicateTypeBound);
 		const built = builtNodeOf(rs);
-		expect([(parsed as { $render(): string }).$render(), (read(parsed, 'left') as { $render(): string }).$render()]).toEqual(['T: Copy + Clone', 'T']);
-		expect([(built as { $render(): string }).$render(), (read(built, 'left') as { $render(): string }).$render()]).toEqual(['T: Copy + Clone', 'T']);
+		expect([(parsed as { $render(): string }).$render(), (read(parsed, 'bounded') as { $render(): string }).$render()]).toEqual(['T: Copy + Clone', 'T']);
+		expect([(built as { $render(): string }).$render(), (read(built, 'bounded') as { $render(): string }).$render()]).toEqual(['T: Copy + Clone', 'T']);
 		expect((read(parsed, 'bounds') as unknown as readonly Node[]).map((bound) => (bound as { $render(): string }).$render())).toEqual(['Copy', 'Clone']);
 		expect((read(built, 'bounds') as unknown as readonly Node[]).map((bound) => (bound as { $render(): string }).$render())).toEqual(['Copy', 'Clone']);
 	});
@@ -77,8 +77,8 @@ describe.each(Object.entries(engines) as [string, Engine][])('one member set per
 describe('one member set per leaf kind, object storage', () => {
 	it('a leaf read from a parsed holder and one read from a built holder name the same member functions', () => {
 		const rs = engines.object;
-		const parsed = read(parsedNodeOf(rs, rs.kinds.WherePredicate), 'left');
-		const built = read(builtNodeOf(rs), 'left');
+		const parsed = read(parsedNodeOf(rs, rs.kinds.WherePredicateTypeBound), 'bounded');
+		const built = read(builtNodeOf(rs), 'bounded');
 		expect([parsed.$type, built.$type]).toEqual([built.$type, parsed.$type]);
 		expectSameMembers('leaf', parsed, built, LEAF_KEYS);
 		expect([(parsed as { $text(): string }).$text(), (built as { $text(): string }).$text()]).toEqual(['T', 'T']);

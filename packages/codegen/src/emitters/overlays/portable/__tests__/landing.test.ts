@@ -33,7 +33,7 @@ describe('two routes of one slot that land on one grammar slot', () => {
 });
 
 describe('a direct builder an arm has nothing to pass to', () => {
-	const bare = { slots: [], presets: [], flags: {}, scalar: undefined, content: undefined };
+	const bare = { slots: [], presets: [], modifiers: {}, scalar: undefined, content: undefined };
 
 	it('is unfilled where its kind requires a slot no route of the arm fills', () => {
 		expect(directBuilderUnfilled('direct', bare, true)).toBe(true);
@@ -43,8 +43,8 @@ describe('a direct builder an arm has nothing to pass to', () => {
 		expect(directBuilderUnfilled('direct', bare, false)).toBe(false);
 	});
 
-	it('is filled by a slot, a preset, a flag, a number or a text value', () => {
-		for (const filled of [{ slots: [{}] }, { presets: [{}] }, { flags: { on: {} } }, { scalar: 'integer' }, { content: {} }]) expect(directBuilderUnfilled('direct', { ...bare, ...filled }, true)).toBe(false);
+	it('is filled by a slot, a preset, a modifier, a number or a text value', () => {
+		for (const filled of [{ slots: [{}] }, { presets: [{}] }, { modifiers: { on: {} } }, { scalar: 'integer' }, { content: {} }]) expect(directBuilderUnfilled('direct', { ...bare, ...filled }, true)).toBe(false);
 	});
 
 	it('leaves a builder of any other shape alone', () => {

@@ -3,7 +3,7 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { FieldRule, GrammarRule, SeqRule } from '@sittir/model/grammar-json';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
-import { copy, enrich, field, preference, reauthored, replace, role, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { arm, copy, enrich, field, preference, reauthored, replace, role, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const GENERIC_TYPE_MISREAD = [
 	{ text: 'type C interface { ~pkg.List[int] }\n', form: ['~', { symbol: 'generic_type' }], kind: 'negated_type', read: 'generic_type' }
@@ -34,6 +34,7 @@ export default grammar(enrich(base), wire({
 		unary_expression: { 'operator:/after': preference('tight') },
 		const_declaration_arm: { 'const_spec:/separator/kind': preference('source_file_text') },
 		field_declarations: { 'item:/separator/kind': preference('source_file_text'), after: preference('tight') },
+		import_spec: { '"."/after': preference('space') },
 		import_specs: { 'item:/separator/kind': preference('source_file_text') },
 		interface_elems: { 'item:/separator/kind': preference('source_file_text') },
 		special_argument_list_group: { 'trailing_comma:': preference('blank'), 'expression:/start': preference('tight') },
@@ -122,12 +123,19 @@ export default grammar(enrich(base), wire({
 	},
 	edits: {
 		channel_type: { 0: variant('bidirectional'), 1: variant('send_only'), 2: variant('receive_only') },
+		const_declaration: { '1/1': arm.default },
 		field_declaration_arm: {
 			'.': ($, arm) => {
 				const type = (arm as unknown as SeqRule<readonly [GrammarRule, FieldRule]>).members[1];
 				return field('type', choice(replace(copy($.pointer_type), 'type:', type.content), type.content));
 			}
 		},
+		func_literal: { 'result:/(parameter_list)': arm.default },
+		function_declaration: { 'result:/(parameter_list)': arm.default },
+		function_type: { 'result:/(parameter_list)': arm.default },
+		literal_element: { '(literal_value)': arm.default },
+		method_declaration: { 'result:/(parameter_list)': arm.default },
+		method_elem: { 'result:/(parameter_list)': arm.default },
 		rune_literal: {
 			0: variant('plain', { default: true }),
 			1: variant('escaped'),
@@ -144,6 +152,7 @@ export default grammar(enrich(base), wire({
 		source_file: { '0/0/0/0/1': field('terminator'), '0/0/0/1/1': field('terminator') },
 		special_argument_list_group: { 0: field('type'), '1/0/1': field('expression'), '2/0': field('trailing_comma') },
 		type_conversion_expression: { '3/0': field('trailing_comma') },
+		var_declaration: { '1/1': arm.default },
 		// The extras' `\s` also matches `\n`, so the lexer reads a whole run of
 		// line breaks as this terminator; the rule says what the lexer reads.
 		source_file_text: { '.': /\n+/ }

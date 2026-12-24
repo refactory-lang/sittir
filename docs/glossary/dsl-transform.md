@@ -674,7 +674,7 @@ the arm index, and whether the choice was reached through an optional.
 ```text
 // An arm enrich already lifted contributes its lift BODY to the hoisted
 // seq, not the alias (enrichLiftArmOf); copying the alias verbatim left
-// the `_arm<N>` kind alive inside the variant (array_expression_semi
+// the `_arm<N>` kind alive inside the variant (array_expression_repeat
 // wrapping array_expression_arm).
 ```
 

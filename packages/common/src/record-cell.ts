@@ -637,6 +637,19 @@ function sideFieldWords(field: SideField | SideSpanField, words: ArrayLike<numbe
 	return textRefWords(head, format);
 }
 
+export interface NamedSource {
+	readonly holder: number;
+	readonly site: number;
+	readonly span: ByteSpan;
+}
+
+export function decodeSideSides(words: ArrayLike<number>, at: number, format: CellFormat): NamedSource | undefined {
+	const holder = sideAddress(words, at, format, format.sideSides, 'source node');
+	if (holder === undefined) return undefined;
+	const from = at + sideFieldOffset(words, at, words[at]!, format, format.sideSides.bit);
+	return { holder, site: words[from + 1]!, span: { start: words[from + 3]!, end: words[from + 4]! } };
+}
+
 export function decodeSideSource(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
 	return sideAddress(words, at, format, format.sideSource, 'source');
 }

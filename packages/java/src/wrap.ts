@@ -1350,8 +1350,15 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.TypeArguments as const, optional: true, make: RAW.buildTypeArguments },
+						{
+							slot: 'typeArguments',
+							kind: TSKindId.TypeArguments as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildTypeArguments
+						},
 						(v: NonNullable<T.UnqualifiedObjectCreationExpression['_type_arguments']>) =>
 							wrapUnqualifiedObjectCreationExpression(
 								{
@@ -1388,8 +1395,15 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ArgumentList as const, optional: false, make: RAW.buildArgumentList },
+						{
+							slot: 'arguments',
+							kind: TSKindId.ArgumentList as const,
+							items: 'expressions',
+							optional: false,
+							make: RAW.buildArgumentList
+						},
 						(v: NonNullable<T.UnqualifiedObjectCreationExpression['_arguments']>) =>
 							wrapUnqualifiedObjectCreationExpression(
 								{
@@ -1405,8 +1419,15 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ClassBody as const, optional: true, make: RAW.buildClassBody },
+						{
+							slot: 'classBody',
+							kind: TSKindId.ClassBody as const,
+							items: 'classBodyDeclarations',
+							optional: true,
+							make: RAW.buildClassBody
+						},
 						(v: NonNullable<T.UnqualifiedObjectCreationExpression['_class_body']>) =>
 							wrapUnqualifiedObjectCreationExpression(
 								{
@@ -1644,13 +1665,20 @@ function wrapMethodInvocation$with(node: Held, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: RAW.buildArgumentList },
+								{
+									slot: 'arguments',
+									kind: TSKindId.ArgumentList as const,
+									items: 'expressions',
+									optional: false,
+									make: RAW.buildArgumentList
+								},
 								(v: NonNullable<T.MethodInvocation['_arguments']>) =>
 									wrapMethodInvocation(
 										{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.MethodInvocation, 'arguments', v) },
@@ -1730,7 +1758,7 @@ export function wrapMethodReference(data: T.MethodReference, tree: TreeHandle): 
 		$with: undefined as unknown as object,
 		content: O.objectMethodReference$content,
 		typeArguments: O.objectMethodReference$typeArguments,
-		name: O.objectMethodReference$name,
+		method: O.objectMethodReference$method,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -1750,7 +1778,7 @@ export function wrapMethodReference(data: T.MethodReference, tree: TreeHandle): 
 	node.$with = {
 		content: O.objectMethodReference$with$content,
 		typeArguments: O.objectMethodReference$with$typeArguments,
-		name: O.objectMethodReference$with$name,
+		method: O.objectMethodReference$with$method,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1774,8 +1802,15 @@ function wrapMethodReference$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.TypeArguments as const, optional: true, make: RAW.buildTypeArguments },
+						{
+							slot: 'typeArguments',
+							kind: TSKindId.TypeArguments as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildTypeArguments
+						},
 						(v: NonNullable<T.MethodReference['_type_arguments']>) =>
 							wrapMethodReference(
 								{ ...$edited(data), _type_arguments: admitSlot(handle, TSKindId.MethodReference, 'typeArguments', v) },
@@ -1784,10 +1819,13 @@ function wrapMethodReference$with(node: Held, setter: string, args: readonly unk
 					)
 				)
 			);
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.MethodReference['_name']>) =>
+		case 'method':
+			return applySetter(args, (v: NonNullable<T.MethodReference['_method']>) =>
 				rebuilt(node, handle, () =>
-					wrapMethodReference({ ...$edited(data), _name: admitSlot(handle, TSKindId.MethodReference, 'name', v) }, tree)
+					wrapMethodReference(
+						{ ...$edited(data), _method: admitSlot(handle, TSKindId.MethodReference, 'method', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -2069,7 +2107,9 @@ function wrapSwitchExpression$with(node: Held, setter: string, args: readonly un
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
 					),
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return hoistedWith(
@@ -2080,13 +2120,20 @@ function wrapSwitchExpression$with(node: Held, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.SwitchBlock as const, optional: false, make: RAW.buildSwitchBlock },
+								{
+									slot: 'body',
+									kind: TSKindId.SwitchBlock as const,
+									items: 'contents',
+									optional: false,
+									make: RAW.buildSwitchBlock
+								},
 								(v: NonNullable<T.SwitchExpression['_body']>) =>
 									wrapSwitchExpression(
 										{ ...$edited(data), _body: admitSlot(handle, TSKindId.SwitchExpression, 'body', v) },
@@ -2492,13 +2539,20 @@ function wrapRecordPattern$with(node: Held, setter: string, args: readonly unkno
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.RecordPatternBody as const, optional: false, make: RAW.buildRecordPatternBody },
+								{
+									slot: 'recordPatternBody',
+									kind: TSKindId.RecordPatternBody as const,
+									items: 'elements',
+									optional: false,
+									make: RAW.buildRecordPatternBody
+								},
 								(v: NonNullable<T.RecordPattern['_record_pattern_body']>) =>
 									wrapRecordPattern(
 										{
@@ -2920,7 +2974,9 @@ function wrapDoStatement$with(node: Held, setter: string, args: readonly unknown
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
 					),
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`do_statement has no $with.${setter}`);
@@ -3180,7 +3236,9 @@ function wrapSynchronizedStatement$with(node: Held, setter: string, args: readon
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
 					),
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return hoistedWith(
@@ -3191,13 +3249,21 @@ function wrapSynchronizedStatement$with(node: Held, setter: string, args: readon
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: RAW.buildBlock },
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
 								(v: NonNullable<T.SynchronizedStatement['_body']>) =>
 									wrapSynchronizedStatement(
 										{ ...$edited(data), _body: admitSlot(handle, TSKindId.SynchronizedStatement, 'body', v) },
@@ -3213,7 +3279,9 @@ function wrapSynchronizedStatement$with(node: Held, setter: string, args: readon
 							? RAW.buildBlock()
 							: (RAW.buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`synchronized_statement has no $with.${setter}`);
@@ -3332,13 +3400,21 @@ function wrapCatchClause$with(node: Held, setter: string, args: readonly unknown
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: RAW.buildBlock },
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
 								(v: NonNullable<T.CatchClause['_body']>) =>
 									wrapCatchClause({ ...$edited(data), _body: admitSlot(handle, TSKindId.CatchClause, 'body', v) }, tree)
 							)
@@ -3351,7 +3427,9 @@ function wrapCatchClause$with(node: Held, setter: string, args: readonly unknown
 							? RAW.buildBlock()
 							: (RAW.buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`catch_clause has no $with.${setter}`);
@@ -3410,8 +3488,15 @@ function wrapCatchFormalParameter$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.CatchFormalParameter['_modifiers']>) =>
 							wrapCatchFormalParameter(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.CatchFormalParameter, 'modifiers', v) },
@@ -3429,13 +3514,20 @@ function wrapCatchFormalParameter$with(node: Held, setter: string, args: readonl
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.CatchType as const, optional: false, make: RAW.buildCatchType },
+								{
+									slot: 'catchType',
+									kind: TSKindId.CatchType as const,
+									items: 'unannotatedTypes',
+									optional: false,
+									make: RAW.buildCatchType
+								},
 								(v: NonNullable<T.CatchFormalParameter['_catch_type']>) =>
 									wrapCatchFormalParameter(
 										{ ...$edited(data), _catch_type: admitSlot(handle, TSKindId.CatchFormalParameter, 'catchType', v) },
@@ -3465,8 +3557,15 @@ function wrapCatchFormalParameter$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Dimensions as const, optional: true, make: RAW.buildDimensions },
+						{
+							slot: 'dimensions',
+							kind: TSKindId.Dimensions as const,
+							items: 'annotations',
+							optional: true,
+							make: RAW.buildDimensions
+						},
 						(v: NonNullable<T.CatchFormalParameter['_dimensions']>) =>
 							wrapCatchFormalParameter(
 								{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.CatchFormalParameter, 'dimensions', v) },
@@ -3573,13 +3672,21 @@ function wrapFinallyClause$with(node: Held, setter: string, args: readonly unkno
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: RAW.buildBlock },
+								{
+									slot: 'block',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
 								(v: NonNullable<T.FinallyClause['_block']>) =>
 									wrapFinallyClause(
 										{ ...$edited(data), _block: admitSlot(handle, TSKindId.FinallyClause, 'block', v) },
@@ -3595,7 +3702,9 @@ function wrapFinallyClause$with(node: Held, setter: string, args: readonly unkno
 							? RAW.buildBlock()
 							: (RAW.buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`finally_clause has no $with.${setter}`);
@@ -3659,7 +3768,7 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (v: NonNullable<T.TryWithResourcesStatement['_resources']>) =>
 						rebuilt(node, handle, () =>
@@ -3691,13 +3800,21 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: RAW.buildBlock },
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
 								(v: NonNullable<T.TryWithResourcesStatement['_body']>) =>
 									wrapTryWithResourcesStatement(
 										{ ...$edited(data), _body: admitSlot(handle, TSKindId.TryWithResourcesStatement, 'body', v) },
@@ -3713,7 +3830,9 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 							? RAW.buildBlock()
 							: (RAW.buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 		case 'catchClauses':
 			return applySetter(args, (...v: NonNullable<T.TryWithResourcesStatement['_catch_clause']>[number][]) =>
@@ -3839,7 +3958,7 @@ function wrapResourceSpecification$with(node: Held, setter: string, args: readon
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (v: NonNullable<T.ResourceSpecification['_resources']>) =>
 						rebuilt(node, handle, () =>
@@ -3972,7 +4091,9 @@ function wrapIfStatement$with(node: Held, setter: string, args: readonly unknown
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
 					),
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'consequence':
 			return applySetter(args, (v: NonNullable<T.IfStatement['_consequence']>) =>
@@ -4062,7 +4183,9 @@ function wrapWhileStatement$with(node: Held, setter: string, args: readonly unkn
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
 					),
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.WhileStatement['_body']>) =>
@@ -4206,8 +4329,15 @@ function wrapEnhancedForStatement$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.EnhancedForStatement['_modifiers']>) =>
 							wrapEnhancedForStatement(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.EnhancedForStatement, 'modifiers', v) },
@@ -4238,8 +4368,15 @@ function wrapEnhancedForStatement$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Dimensions as const, optional: true, make: RAW.buildDimensions },
+						{
+							slot: 'dimensions',
+							kind: TSKindId.Dimensions as const,
+							items: 'annotations',
+							optional: true,
+							make: RAW.buildDimensions
+						},
 						(v: NonNullable<T.EnhancedForStatement['_dimensions']>) =>
 							wrapEnhancedForStatement(
 								{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.EnhancedForStatement, 'dimensions', v) },
@@ -4276,7 +4413,7 @@ export function wrapMarkerAnnotation(data: T.MarkerAnnotation, tree: TreeHandle)
 		...data,
 		$type: TSKindId.MarkerAnnotation as const,
 		$with: undefined as unknown as object,
-		name: O.objectMarkerAnnotation$name,
+		path: O.objectMarkerAnnotation$path,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4293,7 +4430,7 @@ export function wrapMarkerAnnotation(data: T.MarkerAnnotation, tree: TreeHandle)
 		[WITH]: wrapMarkerAnnotation$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectMarkerAnnotation$with$name, [RECEIVER]: node };
+	node.$with = { path: O.objectMarkerAnnotation$with$path, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MarkerAnnotation.Parsed;
 }
@@ -4302,11 +4439,11 @@ function wrapMarkerAnnotation$with(node: Held, setter: string, args: readonly un
 	const data = node[INPUT] as T.MarkerAnnotation;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.MarkerAnnotation['_name']>) =>
+		case 'path':
+			return applySetter(args, (v: NonNullable<T.MarkerAnnotation['_path']>) =>
 				rebuilt(node, handle, () =>
 					wrapMarkerAnnotation(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.MarkerAnnotation, 'name', v) },
+						{ ...$edited(data), _path: admitSlot(handle, TSKindId.MarkerAnnotation, 'path', v) },
 						tree
 					)
 				)
@@ -4321,7 +4458,7 @@ export function wrapAnnotation(data: T.Annotation, tree: TreeHandle): T.Annotati
 		...data,
 		$type: TSKindId.Annotation as const,
 		$with: undefined as unknown as object,
-		name: O.objectAnnotation$name,
+		path: O.objectAnnotation$path,
 		arguments: O.objectAnnotation$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -4339,7 +4476,7 @@ export function wrapAnnotation(data: T.Annotation, tree: TreeHandle): T.Annotati
 		[WITH]: wrapAnnotation$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectAnnotation$with$name, arguments: O.objectAnnotation$with$arguments, [RECEIVER]: node };
+	node.$with = { path: O.objectAnnotation$with$path, arguments: O.objectAnnotation$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Annotation.Parsed;
 }
@@ -4348,10 +4485,10 @@ function wrapAnnotation$with(node: Held, setter: string, args: readonly unknown[
 	const data = node[INPUT] as T.Annotation;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.Annotation['_name']>) =>
+		case 'path':
+			return applySetter(args, (v: NonNullable<T.Annotation['_path']>) =>
 				rebuilt(node, handle, () =>
-					wrapAnnotation({ ...$edited(data), _name: admitSlot(handle, TSKindId.Annotation, 'name', v) }, tree)
+					wrapAnnotation({ ...$edited(data), _path: admitSlot(handle, TSKindId.Annotation, 'path', v) }, tree)
 				)
 			);
 		case 'arguments':
@@ -4363,14 +4500,17 @@ function wrapAnnotation$with(node: Held, setter: string, args: readonly unknown[
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'arguments',
 									kind: TSKindId.AnnotationArgumentList as const,
+									items: 'contents',
 									optional: false,
 									make: RAW.buildAnnotationArgumentList
 								},
@@ -4457,7 +4597,7 @@ export function wrapElementValuePair(data: T.ElementValuePair, tree: TreeHandle)
 		...data,
 		$type: TSKindId.ElementValuePair as const,
 		$with: undefined as unknown as object,
-		key: O.objectElementValuePair$key,
+		parameter: O.objectElementValuePair$parameter,
 		value: O.objectElementValuePair$value,
 		$render: objectRender,
 		toString: handleToString,
@@ -4475,7 +4615,11 @@ export function wrapElementValuePair(data: T.ElementValuePair, tree: TreeHandle)
 		[WITH]: wrapElementValuePair$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { key: O.objectElementValuePair$with$key, value: O.objectElementValuePair$with$value, [RECEIVER]: node };
+	node.$with = {
+		parameter: O.objectElementValuePair$with$parameter,
+		value: O.objectElementValuePair$with$value,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ElementValuePair.Parsed;
 }
@@ -4484,10 +4628,13 @@ function wrapElementValuePair$with(node: Held, setter: string, args: readonly un
 	const data = node[INPUT] as T.ElementValuePair;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'key':
-			return applySetter(args, (v: NonNullable<T.ElementValuePair['_key']>) =>
+		case 'parameter':
+			return applySetter(args, (v: NonNullable<T.ElementValuePair['_parameter']>) =>
 				rebuilt(node, handle, () =>
-					wrapElementValuePair({ ...$edited(data), _key: admitSlot(handle, TSKindId.ElementValuePair, 'key', v) }, tree)
+					wrapElementValuePair(
+						{ ...$edited(data), _parameter: admitSlot(handle, TSKindId.ElementValuePair, 'parameter', v) },
+						tree
+					)
 				)
 			);
 		case 'value':
@@ -4591,13 +4738,20 @@ function wrapElementValueArrayInitializer$with(node: Held, setter: string, args:
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ElementValues as const, optional: true, make: RAW.buildElementValues },
+								{
+									slot: 'elementValues',
+									kind: TSKindId.ElementValues as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildElementValues
+								},
 								(v: NonNullable<T.ElementValueArrayInitializer['_element_values']>) =>
 									wrapElementValueArrayInitializer(
 										{
@@ -4707,13 +4861,20 @@ function wrapModuleDeclaration$with(node: Held, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ModuleBody as const, optional: false, make: RAW.buildModuleBody },
+								{
+									slot: 'body',
+									kind: TSKindId.ModuleBody as const,
+									items: 'moduleDirectives',
+									optional: false,
+									make: RAW.buildModuleBody
+								},
 								(v: NonNullable<T.ModuleDeclaration['_body']>) =>
 									wrapModuleDeclaration(
 										{ ...$edited(data), _body: admitSlot(handle, TSKindId.ModuleDeclaration, 'body', v) },
@@ -5295,8 +5456,15 @@ function wrapEnumDeclaration$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.EnumDeclaration['_modifiers']>) =>
 							wrapEnumDeclaration(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.EnumDeclaration, 'modifiers', v) },
@@ -5318,9 +5486,9 @@ function wrapEnumDeclaration$with(node: Held, setter: string, args: readonly unk
 				'_interfaces',
 				'typeList',
 				true,
-				{ kind: TSKindId.TypeList as const, optional: true, make: RAW.buildTypeList },
+				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.EnumDeclaration['_interfaces']>) =>
@@ -5413,14 +5581,17 @@ function wrapEnumBody$with(node: Held, setter: string, args: readonly unknown[])
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'enumConstants',
 									kind: TSKindId.EnumConstants as const,
+									items: 'items',
 									optional: true,
 									make: RAW.buildEnumConstants,
 									element: { make: RAW.buildEnumConstant, wrapper: { kind: TSKindId.EnumConstant, content: 'name' } }
@@ -5446,8 +5617,15 @@ function wrapEnumBody$with(node: Held, setter: string, args: readonly unknown[])
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.EnumBodyDeclarations as const, optional: true, make: RAW.buildEnumBodyDeclarations },
+						{
+							slot: 'enumBodyDeclarations',
+							kind: TSKindId.EnumBodyDeclarations as const,
+							items: 'classBodyDeclarations',
+							optional: true,
+							make: RAW.buildEnumBodyDeclarations
+						},
 						(v: NonNullable<T.EnumBody['_enum_body_declarations']>) =>
 							wrapEnumBody(
 								{
@@ -5569,8 +5747,15 @@ function wrapEnumConstant$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.EnumConstant['_modifiers']>) =>
 							wrapEnumConstant(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.EnumConstant, 'modifiers', v) },
@@ -5589,8 +5774,15 @@ function wrapEnumConstant$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ArgumentList as const, optional: true, make: RAW.buildArgumentList },
+						{
+							slot: 'arguments',
+							kind: TSKindId.ArgumentList as const,
+							items: 'expressions',
+							optional: true,
+							make: RAW.buildArgumentList
+						},
 						(v: NonNullable<T.EnumConstant['_arguments']>) =>
 							wrapEnumConstant(
 								{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.EnumConstant, 'arguments', v) },
@@ -5603,8 +5795,15 @@ function wrapEnumConstant$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ClassBody as const, optional: true, make: RAW.buildClassBody },
+						{
+							slot: 'body',
+							kind: TSKindId.ClassBody as const,
+							items: 'classBodyDeclarations',
+							optional: true,
+							make: RAW.buildClassBody
+						},
 						(v: NonNullable<T.EnumConstant['_body']>) =>
 							wrapEnumConstant({ ...$edited(data), _body: admitSlot(handle, TSKindId.EnumConstant, 'body', v) }, tree)
 					)
@@ -5665,8 +5864,15 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.ClassDeclaration['_modifiers']>) =>
 							wrapClassDeclaration(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.ClassDeclaration, 'modifiers', v) },
@@ -5693,13 +5899,20 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameters as const, optional: true, make: RAW.buildTypeParameters },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameters as const,
+									items: 'typeParameters',
+									optional: true,
+									make: RAW.buildTypeParameters
+								},
 								(v: NonNullable<T.ClassDeclaration['_type_parameters']>) =>
 									wrapClassDeclaration(
 										{
@@ -5751,9 +5964,9 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 				'_implements',
 				'typeList',
 				true,
-				{ kind: TSKindId.TypeList as const, optional: true, make: RAW.buildTypeList },
+				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.ClassDeclaration['_implements']>) =>
@@ -5792,9 +6005,9 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 				'_permits',
 				'typeList',
 				true,
-				{ kind: TSKindId.TypeList as const, optional: true, make: RAW.buildTypeList },
+				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.ClassDeclaration['_permits']>) =>
@@ -5830,8 +6043,15 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ClassBody as const, optional: false, make: RAW.buildClassBody },
+						{
+							slot: 'body',
+							kind: TSKindId.ClassBody as const,
+							items: 'classBodyDeclarations',
+							optional: false,
+							make: RAW.buildClassBody
+						},
 						(v: NonNullable<T.ClassDeclaration['_body']>) =>
 							wrapClassDeclaration(
 								{ ...$edited(data), _body: admitSlot(handle, TSKindId.ClassDeclaration, 'body', v) },
@@ -6023,13 +6243,20 @@ function wrapTypeParameter$with(node: Held, setter: string, args: readonly unkno
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeBound as const, optional: true, make: RAW.buildTypeBound },
+								{
+									slot: 'bounds',
+									kind: TSKindId.TypeBound as const,
+									items: 'types',
+									optional: true,
+									make: RAW.buildTypeBound
+								},
 								(v: NonNullable<T.TypeParameter['_bounds']>) =>
 									wrapTypeParameter(
 										{ ...$edited(data), _bounds: admitSlot(handle, TSKindId.TypeParameter, 'bounds', v) },
@@ -6181,13 +6408,20 @@ function wrapSuperInterfaces$with(node: Held, setter: string, args: readonly unk
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeList as const, optional: false, make: RAW.buildTypeList },
+								{
+									slot: 'typeList',
+									kind: TSKindId.TypeList as const,
+									items: 'types',
+									optional: false,
+									make: RAW.buildTypeList
+								},
 								(v: NonNullable<T.SuperInterfaces['_type_list']>) =>
 									wrapSuperInterfaces(
 										{ ...$edited(data), _type_list: admitSlot(handle, TSKindId.SuperInterfaces, 'typeList', v) },
@@ -6296,13 +6530,20 @@ function wrapPermits$with(node: Held, setter: string, args: readonly unknown[]):
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeList as const, optional: false, make: RAW.buildTypeList },
+								{
+									slot: 'typeList',
+									kind: TSKindId.TypeList as const,
+									items: 'types',
+									optional: false,
+									make: RAW.buildTypeList
+								},
 								(v: NonNullable<T.Permits['_type_list']>) =>
 									wrapPermits(
 										{ ...$edited(data), _type_list: admitSlot(handle, TSKindId.Permits, 'typeList', v) },
@@ -6417,13 +6658,21 @@ function wrapStaticInitializer$with(node: Held, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: RAW.buildBlock },
+								{
+									slot: 'block',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
 								(v: NonNullable<T.StaticInitializer['_block']>) =>
 									wrapStaticInitializer(
 										{ ...$edited(data), _block: admitSlot(handle, TSKindId.StaticInitializer, 'block', v) },
@@ -6439,7 +6688,9 @@ function wrapStaticInitializer$with(node: Held, setter: string, args: readonly u
 							? RAW.buildBlock()
 							: (RAW.buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`static_initializer has no $with.${setter}`);
@@ -6502,8 +6753,15 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.ConstructorDeclaration['_modifiers']>) =>
 							wrapConstructorDeclaration(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.ConstructorDeclaration, 'modifiers', v) },
@@ -6521,13 +6779,20 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameters as const, optional: true, make: RAW.buildTypeParameters },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameters as const,
+									items: 'typeParameters',
+									optional: true,
+									make: RAW.buildTypeParameters
+								},
 								(v: NonNullable<T.ConstructorDeclaration['_type_parameters']>) =>
 									wrapConstructorDeclaration(
 										{
@@ -6575,13 +6840,20 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Throws as const, optional: true, make: RAW.buildThrows },
+								{
+									slot: 'throws',
+									kind: TSKindId.Throws as const,
+									items: 'types',
+									optional: true,
+									make: RAW.buildThrows
+								},
 								(v: NonNullable<T.ConstructorDeclaration['_throws']>) =>
 									wrapConstructorDeclaration(
 										{ ...$edited(data), _throws: admitSlot(handle, TSKindId.ConstructorDeclaration, 'throws', v) },
@@ -6747,13 +7019,20 @@ function wrapExplicitConstructorInvocation$with(node: Held, setter: string, args
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: RAW.buildArgumentList },
+								{
+									slot: 'arguments',
+									kind: TSKindId.ArgumentList as const,
+									items: 'expressions',
+									optional: false,
+									make: RAW.buildArgumentList
+								},
 								(v: NonNullable<T.ExplicitConstructorInvocation['_arguments']>) =>
 									wrapExplicitConstructorInvocation(
 										{
@@ -6885,8 +7164,15 @@ function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.FieldDeclaration['_modifiers']>) =>
 							wrapFieldDeclaration(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.FieldDeclaration, 'modifiers', v) },
@@ -6969,8 +7255,15 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.RecordDeclaration['_modifiers']>) =>
 							wrapRecordDeclaration(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.RecordDeclaration, 'modifiers', v) },
@@ -6997,13 +7290,20 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameters as const, optional: true, make: RAW.buildTypeParameters },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameters as const,
+									items: 'typeParameters',
+									optional: true,
+									make: RAW.buildTypeParameters
+								},
 								(v: NonNullable<T.RecordDeclaration['_type_parameters']>) =>
 									wrapRecordDeclaration(
 										{
@@ -7040,9 +7340,9 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 				'_implements',
 				'typeList',
 				true,
-				{ kind: TSKindId.TypeList as const, optional: true, make: RAW.buildTypeList },
+				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.RecordDeclaration['_implements']>) =>
@@ -7078,8 +7378,15 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ClassBody as const, optional: false, make: RAW.buildClassBody },
+						{
+							slot: 'body',
+							kind: TSKindId.ClassBody as const,
+							items: 'classBodyDeclarations',
+							optional: false,
+							make: RAW.buildClassBody
+						},
 						(v: NonNullable<T.RecordDeclaration['_body']>) =>
 							wrapRecordDeclaration(
 								{ ...$edited(data), _body: admitSlot(handle, TSKindId.RecordDeclaration, 'body', v) },
@@ -7148,8 +7455,15 @@ function wrapAnnotationTypeDeclaration$with(node: Held, setter: string, args: re
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.AnnotationTypeDeclaration['_modifiers']>) =>
 							wrapAnnotationTypeDeclaration(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.AnnotationTypeDeclaration, 'modifiers', v) },
@@ -7171,8 +7485,15 @@ function wrapAnnotationTypeDeclaration$with(node: Held, setter: string, args: re
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.AnnotationTypeBody as const, optional: false, make: RAW.buildAnnotationTypeBody },
+						{
+							slot: 'body',
+							kind: TSKindId.AnnotationTypeBody as const,
+							items: 'elements',
+							optional: false,
+							make: RAW.buildAnnotationTypeBody
+						},
 						(v: NonNullable<T.AnnotationTypeDeclaration['_body']>) =>
 							wrapAnnotationTypeDeclaration(
 								{ ...$edited(data), _body: admitSlot(handle, TSKindId.AnnotationTypeDeclaration, 'body', v) },
@@ -7280,8 +7601,15 @@ function wrapAnnotationTypeElementDeclaration$with(node: Held, setter: string, a
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.AnnotationTypeElementDeclaration['_modifiers']>) =>
 							wrapAnnotationTypeElementDeclaration(
 								{
@@ -7315,8 +7643,15 @@ function wrapAnnotationTypeElementDeclaration$with(node: Held, setter: string, a
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Dimensions as const, optional: true, make: RAW.buildDimensions },
+						{
+							slot: 'dimensions',
+							kind: TSKindId.Dimensions as const,
+							items: 'annotations',
+							optional: true,
+							make: RAW.buildDimensions
+						},
 						(v: NonNullable<T.AnnotationTypeElementDeclaration['_dimensions']>) =>
 							wrapAnnotationTypeElementDeclaration(
 								{
@@ -7393,8 +7728,15 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.InterfaceDeclaration['_modifiers']>) =>
 							wrapInterfaceDeclaration(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.InterfaceDeclaration, 'modifiers', v) },
@@ -7421,13 +7763,20 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameters as const, optional: true, make: RAW.buildTypeParameters },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameters as const,
+									items: 'typeParameters',
+									optional: true,
+									make: RAW.buildTypeParameters
+								},
 								(v: NonNullable<T.InterfaceDeclaration['_type_parameters']>) =>
 									wrapInterfaceDeclaration(
 										{
@@ -7455,9 +7804,9 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 				'_extends_interfaces',
 				'typeList',
 				true,
-				{ kind: TSKindId.TypeList as const, optional: true, make: RAW.buildTypeList },
+				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.InterfaceDeclaration['_extends_interfaces']>) =>
@@ -7505,9 +7854,9 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 				'_permits',
 				'typeList',
 				true,
-				{ kind: TSKindId.TypeList as const, optional: true, make: RAW.buildTypeList },
+				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.InterfaceDeclaration['_permits']>) =>
@@ -7543,8 +7892,15 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.InterfaceBody as const, optional: false, make: RAW.buildInterfaceBody },
+						{
+							slot: 'body',
+							kind: TSKindId.InterfaceBody as const,
+							items: 'elements',
+							optional: false,
+							make: RAW.buildInterfaceBody
+						},
 						(v: NonNullable<T.InterfaceDeclaration['_body']>) =>
 							wrapInterfaceDeclaration(
 								{ ...$edited(data), _body: admitSlot(handle, TSKindId.InterfaceDeclaration, 'body', v) },
@@ -7613,13 +7969,20 @@ function wrapExtendsInterfaces$with(node: Held, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeList as const, optional: false, make: RAW.buildTypeList },
+								{
+									slot: 'typeList',
+									kind: TSKindId.TypeList as const,
+									items: 'types',
+									optional: false,
+									make: RAW.buildTypeList
+								},
 								(v: NonNullable<T.ExtendsInterfaces['_type_list']>) =>
 									wrapExtendsInterfaces(
 										{ ...$edited(data), _type_list: admitSlot(handle, TSKindId.ExtendsInterfaces, 'typeList', v) },
@@ -7733,8 +8096,15 @@ function wrapConstantDeclaration$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.ConstantDeclaration['_modifiers']>) =>
 							wrapConstantDeclaration(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.ConstantDeclaration, 'modifiers', v) },
@@ -7820,8 +8190,15 @@ function wrapVariableDeclarator$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Dimensions as const, optional: true, make: RAW.buildDimensions },
+						{
+							slot: 'dimensions',
+							kind: TSKindId.Dimensions as const,
+							items: 'annotations',
+							optional: true,
+							make: RAW.buildDimensions
+						},
 						(v: NonNullable<T.VariableDeclarator['_dimensions']>) =>
 							wrapVariableDeclarator(
 								{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.VariableDeclarator, 'dimensions', v) },
@@ -7926,13 +8303,20 @@ function wrapArrayInitializer$with(node: Held, setter: string, args: readonly un
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.VariableInitializers as const, optional: true, make: RAW.buildVariableInitializers },
+								{
+									slot: 'variableInitializers',
+									kind: TSKindId.VariableInitializers as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildVariableInitializers
+								},
 								(v: NonNullable<T.ArrayInitializer['_variable_initializers']>) =>
 									wrapArrayInitializer(
 										{
@@ -8149,13 +8533,20 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeArguments as const, optional: false, make: RAW.buildTypeArguments },
+								{
+									slot: 'typeArguments',
+									kind: TSKindId.TypeArguments as const,
+									items: 'elements',
+									optional: false,
+									make: RAW.buildTypeArguments
+								},
 								(v: NonNullable<T.GenericType['_type_arguments']>) =>
 									wrapGenericType(
 										{ ...$edited(data), _type_arguments: admitSlot(handle, TSKindId.GenericType, 'typeArguments', v) },
@@ -8229,8 +8620,15 @@ function wrapArrayType$with(node: Held, setter: string, args: readonly unknown[]
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Dimensions as const, optional: false, make: RAW.buildDimensions },
+						{
+							slot: 'dimensions',
+							kind: TSKindId.Dimensions as const,
+							items: 'annotations',
+							optional: false,
+							make: RAW.buildDimensions
+						},
 						(v: NonNullable<T.ArrayType['_dimensions']>) =>
 							wrapArrayType(
 								{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.ArrayType, 'dimensions', v) },
@@ -8288,8 +8686,15 @@ function wrapFormalParameter$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.FormalParameter['_modifiers']>) =>
 							wrapFormalParameter(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.FormalParameter, 'modifiers', v) },
@@ -8314,8 +8719,15 @@ function wrapFormalParameter$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Dimensions as const, optional: true, make: RAW.buildDimensions },
+						{
+							slot: 'dimensions',
+							kind: TSKindId.Dimensions as const,
+							items: 'annotations',
+							optional: true,
+							make: RAW.buildDimensions
+						},
 						(v: NonNullable<T.FormalParameter['_dimensions']>) =>
 							wrapFormalParameter(
 								{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.FormalParameter, 'dimensions', v) },
@@ -8452,8 +8864,15 @@ function wrapSpreadParameter$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.SpreadParameter['_modifiers']>) =>
 							wrapSpreadParameter(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.SpreadParameter, 'modifiers', v) },
@@ -8587,8 +9006,15 @@ function wrapLocalVariableDeclaration$with(node: Held, setter: string, args: rea
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.LocalVariableDeclaration['_modifiers']>) =>
 							wrapLocalVariableDeclaration(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.LocalVariableDeclaration, 'modifiers', v) },
@@ -8677,8 +9103,15 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.MethodDeclaration['_modifiers']>) =>
 							wrapMethodDeclaration(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.MethodDeclaration, 'modifiers', v) },
@@ -8696,13 +9129,20 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameters as const, optional: true, make: RAW.buildTypeParameters },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameters as const,
+									items: 'typeParameters',
+									optional: true,
+									make: RAW.buildTypeParameters
+								},
 								(v: NonNullable<T.MethodDeclaration['_type_parameters']>) =>
 									wrapMethodDeclaration(
 										{
@@ -8766,8 +9206,15 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Dimensions as const, optional: true, make: RAW.buildDimensions },
+						{
+							slot: 'dimensions',
+							kind: TSKindId.Dimensions as const,
+							items: 'annotations',
+							optional: true,
+							make: RAW.buildDimensions
+						},
 						(v: NonNullable<T.MethodDeclaration['_dimensions']>) =>
 							wrapMethodDeclaration(
 								{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.MethodDeclaration, 'dimensions', v) },
@@ -8785,13 +9232,20 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Throws as const, optional: true, make: RAW.buildThrows },
+								{
+									slot: 'throws',
+									kind: TSKindId.Throws as const,
+									items: 'types',
+									optional: true,
+									make: RAW.buildThrows
+								},
 								(v: NonNullable<T.MethodDeclaration['_throws']>) =>
 									wrapMethodDeclaration(
 										{ ...$edited(data), _throws: admitSlot(handle, TSKindId.MethodDeclaration, 'throws', v) },
@@ -8813,8 +9267,16 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Block as const, optional: true, make: RAW.buildBlock },
+						{
+							slot: 'body',
+							kind: TSKindId.Block as const,
+							items: 'statements',
+							nests: true,
+							optional: true,
+							make: RAW.buildBlock
+						},
 						(v: NonNullable<T.MethodDeclaration['_body']>) =>
 							wrapMethodDeclaration(
 								{ ...$edited(data), _body: admitSlot(handle, TSKindId.MethodDeclaration, 'body', v) },
@@ -8883,8 +9345,15 @@ function wrapCompactConstructorDeclaration$with(node: Held, setter: string, args
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.CompactConstructorDeclaration['_modifiers']>) =>
 							wrapCompactConstructorDeclaration(
 								{
@@ -8914,13 +9383,21 @@ function wrapCompactConstructorDeclaration$with(node: Held, setter: string, args
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: RAW.buildBlock },
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
 								(v: NonNullable<T.CompactConstructorDeclaration['_body']>) =>
 									wrapCompactConstructorDeclaration(
 										{ ...$edited(data), _body: admitSlot(handle, TSKindId.CompactConstructorDeclaration, 'body', v) },
@@ -8936,7 +9413,9 @@ function wrapCompactConstructorDeclaration$with(node: Held, setter: string, args
 							? RAW.buildBlock()
 							: (RAW.buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`compact_constructor_declaration has no $with.${setter}`);
@@ -9695,8 +10174,15 @@ function wrapArrayCreationExpressionArm2$with(node: Held, setter: string, args: 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Dimensions as const, optional: false, make: RAW.buildDimensions },
+						{
+							slot: 'dimensions',
+							kind: TSKindId.Dimensions as const,
+							items: 'annotations',
+							optional: false,
+							make: RAW.buildDimensions
+						},
 						(v: NonNullable<T.ArrayCreationExpressionArm2['_dimensions']>) =>
 							wrapArrayCreationExpressionArm2(
 								{
@@ -9717,13 +10203,21 @@ function wrapArrayCreationExpressionArm2$with(node: Held, setter: string, args: 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArrayInitializer as const, optional: false, make: RAW.buildArrayInitializer },
+								{
+									slot: 'value',
+									kind: TSKindId.ArrayInitializer as const,
+									items: 'variableInitializers',
+									nests: true,
+									optional: false,
+									make: RAW.buildArrayInitializer
+								},
 								(v: NonNullable<T.ArrayCreationExpressionArm2['_value']>) =>
 									wrapArrayCreationExpressionArm2(
 										{ ...$edited(data), _value: admitSlot(handle, TSKindId.ArrayCreationExpressionArm2, 'value', v) },
@@ -9743,7 +10237,9 @@ function wrapArrayCreationExpressionArm2$with(node: Held, setter: string, args: 
 										: (RAW.buildVariableInitializers as unknown as (...items: never[]) => never)(...(v as never[]))
 								))(wholeOr(args, [TSKindId.VariableInitializers]))
 				],
-				TSKindId.ArrayInitializer
+				TSKindId.ArrayInitializer,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`array_creation_expression_arm2 has no $with.${setter}`);
@@ -9832,7 +10328,7 @@ function wrapResources$with(node: Held, setter: string, args: readonly unknown[]
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...v: NonEmptyArray<NonNullable<T.Resources['_item']>[number]>) =>
 						rebuilt(node, handle, () =>
@@ -10082,6 +10578,7 @@ function wrapEnumConstants$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'items', make: RAW.buildEnumConstant, wrapper: { kind: TSKindId.EnumConstant, content: 'name' } },
 						(...v: NonEmptyArray<NonNullable<T.EnumConstants['_item']>[number]>) =>
@@ -10167,8 +10664,15 @@ function wrapExplicitConstructorInvocationArm1$with(node: Held, setter: string, 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.TypeArguments as const, optional: true, make: RAW.buildTypeArguments },
+						{
+							slot: 'typeArguments',
+							kind: TSKindId.TypeArguments as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildTypeArguments
+						},
 						(v: NonNullable<T.ExplicitConstructorInvocationArm1['_type_arguments']>) =>
 							wrapExplicitConstructorInvocationArm1(
 								{
@@ -10249,8 +10753,15 @@ function wrapExplicitConstructorInvocationArm2$with(node: Held, setter: string, 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.TypeArguments as const, optional: true, make: RAW.buildTypeArguments },
+						{
+							slot: 'typeArguments',
+							kind: TSKindId.TypeArguments as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildTypeArguments
+						},
 						(v: NonNullable<T.ExplicitConstructorInvocationArm2['_type_arguments']>) =>
 							wrapExplicitConstructorInvocationArm2(
 								{
@@ -10505,8 +11016,15 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.TypeArguments as const, optional: true, make: RAW.buildTypeArguments },
+						{
+							slot: 'typeArguments',
+							kind: TSKindId.TypeArguments as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildTypeArguments
+						},
 						(v: NonNullable<T.ObjectCreationExpressionArm['_type_arguments']>) =>
 							wrapObjectCreationExpressionArm(
 								{
@@ -10548,13 +11066,20 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: RAW.buildArgumentList },
+								{
+									slot: 'arguments',
+									kind: TSKindId.ArgumentList as const,
+									items: 'expressions',
+									optional: false,
+									make: RAW.buildArgumentList
+								},
 								(v: NonNullable<T.ObjectCreationExpressionArm['_arguments']>) =>
 									wrapObjectCreationExpressionArm(
 										{
@@ -10579,8 +11104,15 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ClassBody as const, optional: true, make: RAW.buildClassBody },
+						{
+							slot: 'classBody',
+							kind: TSKindId.ClassBody as const,
+							items: 'classBodyDeclarations',
+							optional: true,
+							make: RAW.buildClassBody
+						},
 						(v: NonNullable<T.ObjectCreationExpressionArm['_class_body']>) =>
 							wrapObjectCreationExpressionArm(
 								{
@@ -10653,8 +11185,15 @@ function wrapMethodInvocationArm$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.TypeArguments as const, optional: true, make: RAW.buildTypeArguments },
+						{
+							slot: 'typeArguments',
+							kind: TSKindId.TypeArguments as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildTypeArguments
+						},
 						(v: NonNullable<T.MethodInvocationArm['_type_arguments']>) =>
 							wrapMethodInvocationArm(
 								{
@@ -10973,8 +11512,15 @@ function wrapResourceArm$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Modifiers as const, optional: true, make: RAW.buildModifiers },
+						{
+							slot: 'modifiers',
+							kind: TSKindId.Modifiers as const,
+							items: 'elements',
+							optional: true,
+							make: RAW.buildModifiers
+						},
 						(v: NonNullable<T.ResourceArm['_modifiers']>) =>
 							wrapResourceArm(
 								{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.ResourceArm, 'modifiers', v) },
@@ -10999,8 +11545,15 @@ function wrapResourceArm$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.Dimensions as const, optional: true, make: RAW.buildDimensions },
+						{
+							slot: 'dimensions',
+							kind: TSKindId.Dimensions as const,
+							items: 'annotations',
+							optional: true,
+							make: RAW.buildDimensions
+						},
 						(v: NonNullable<T.ResourceArm['_dimensions']>) =>
 							wrapResourceArm(
 								{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.ResourceArm, 'dimensions', v) },
@@ -11433,13 +11986,21 @@ function wrapTryStatementCatches$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: RAW.buildBlock },
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
 								(v: NonNullable<T.TryStatementCatches['_body']>) =>
 									wrapTryStatementCatches(
 										{ ...$edited(data), _body: admitSlot(handle, TSKindId.TryStatementCatches, 'body', v) },
@@ -11455,7 +12016,9 @@ function wrapTryStatementCatches$with(node: Held, setter: string, args: readonly
 							? RAW.buildBlock()
 							: (RAW.buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 		case 'catchClauses':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TryStatementCatches['_catch_clause']>[number]>) =>
@@ -11526,13 +12089,21 @@ function wrapTryStatementFinally$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: RAW.buildBlock },
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
 								(v: NonNullable<T.TryStatementFinally['_body']>) =>
 									wrapTryStatementFinally(
 										{ ...$edited(data), _body: admitSlot(handle, TSKindId.TryStatementFinally, 'body', v) },
@@ -11548,7 +12119,9 @@ function wrapTryStatementFinally$with(node: Held, setter: string, args: readonly
 							? RAW.buildBlock()
 							: (RAW.buildBlock as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 		case 'catchClauses':
 			return applySetter(args, (...v: NonNullable<T.TryStatementFinally['_catch_clause']>[number][]) =>
@@ -11569,9 +12142,9 @@ function wrapTryStatementFinally$with(node: Held, setter: string, args: readonly
 				'_finally_clause',
 				'block',
 				false,
-				{ kind: TSKindId.Block as const, optional: false, make: RAW.buildBlock },
+				{ kind: TSKindId.Block as const, items: 'statements', nests: true, optional: false, make: RAW.buildBlock },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.TryStatementFinally['_finally_clause']>) =>
@@ -12628,7 +13201,7 @@ function viewMethodReference$content(this: RecordHandle) {
 function viewMethodReference$typeArguments(this: RecordHandle) {
 	return viewSlot<T.TypeArguments | undefined>(this, 3);
 }
-function viewMethodReference$name(this: RecordHandle) {
+function viewMethodReference$method(this: RecordHandle) {
 	return viewSlot<TSKindId.NewKeyword | T.Identifier>(this, 4);
 }
 function viewMethodReference(data: RecordPosition, tree: TreeHandle): T.MethodReference.Parsed {
@@ -12641,7 +13214,7 @@ function viewMethodReference(data: RecordPosition, tree: TreeHandle): T.MethodRe
 		$_layout: data.$_layout,
 		content: viewMethodReference$content,
 		typeArguments: viewMethodReference$typeArguments,
-		name: viewMethodReference$name,
+		method: viewMethodReference$method,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12653,7 +13226,7 @@ function viewMethodReference(data: RecordPosition, tree: TreeHandle): T.MethodRe
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: $with$content, typeArguments: $with$typeArguments, name: $with$name, [RECEIVER]: node };
+	node.$with = { content: $with$content, typeArguments: $with$typeArguments, method: $with$method, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MethodReference.Parsed;
 }
@@ -14050,7 +14623,7 @@ function viewEnhancedForStatement(data: RecordPosition, tree: TreeHandle): T.Enh
 	return node as unknown as T.EnhancedForStatement.Parsed;
 }
 
-function viewMarkerAnnotation$name(this: RecordHandle) {
+function viewMarkerAnnotation$path(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewMarkerAnnotation(data: RecordPosition, tree: TreeHandle): T.MarkerAnnotation.Parsed {
@@ -14061,7 +14634,7 @@ function viewMarkerAnnotation(data: RecordPosition, tree: TreeHandle): T.MarkerA
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewMarkerAnnotation$name,
+		path: viewMarkerAnnotation$path,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -14073,12 +14646,12 @@ function viewMarkerAnnotation(data: RecordPosition, tree: TreeHandle): T.MarkerA
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, [RECEIVER]: node };
+	node.$with = { path: $with$path, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MarkerAnnotation.Parsed;
 }
 
-function viewAnnotation$name(this: RecordHandle) {
+function viewAnnotation$path(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewAnnotation$arguments(this: RecordHandle) {
@@ -14105,7 +14678,7 @@ function viewAnnotation(data: RecordPosition, tree: TreeHandle): T.Annotation.Pa
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewAnnotation$name,
+		path: viewAnnotation$path,
 		arguments: viewAnnotation$arguments,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -14118,7 +14691,7 @@ function viewAnnotation(data: RecordPosition, tree: TreeHandle): T.Annotation.Pa
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, arguments: $with$arguments, [RECEIVER]: node };
+	node.$with = { path: $with$path, arguments: $with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Annotation.Parsed;
 }
@@ -14153,7 +14726,7 @@ function viewAnnotationArgumentList(data: RecordPosition, tree: TreeHandle): T.A
 	return node as unknown as T.AnnotationArgumentList.Parsed;
 }
 
-function viewElementValuePair$key(this: RecordHandle) {
+function viewElementValuePair$parameter(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
 }
 function viewElementValuePair$value(this: RecordHandle) {
@@ -14167,7 +14740,7 @@ function viewElementValuePair(data: RecordPosition, tree: TreeHandle): T.Element
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		key: viewElementValuePair$key,
+		parameter: viewElementValuePair$parameter,
 		value: viewElementValuePair$value,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -14180,7 +14753,7 @@ function viewElementValuePair(data: RecordPosition, tree: TreeHandle): T.Element
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { key: $with$key, value: $with$value, [RECEIVER]: node };
+	node.$with = { parameter: $with$parameter, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ElementValuePair.Parsed;
 }
@@ -18138,9 +18711,6 @@ function $with$interfaces(this: Received<RecordPosition>, ...args: unknown[]): u
 function $with$items(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.items'), _wrap, 'items', args);
 }
-function $with$key(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.key'), _wrap, 'key', args);
-}
 function $with$label(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.label'), _wrap, 'label', args);
 }
@@ -18149,6 +18719,9 @@ function $with$left(this: Received<RecordPosition>, ...args: unknown[]): unknown
 }
 function $with$message(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.message'), _wrap, 'message', args);
+}
+function $with$method(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.method'), _wrap, 'method', args);
 }
 function $with$modifiers(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.modifiers'), _wrap, 'modifiers', args);
@@ -18176,6 +18749,9 @@ function $with$operator(this: Received<RecordPosition>, ...args: unknown[]): unk
 }
 function $with$package(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.package'), _wrap, 'package', args);
+}
+function $with$parameter(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.parameter'), _wrap, 'parameter', args);
 }
 function $with$parameters(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.parameters'), _wrap, 'parameters', args);

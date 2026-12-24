@@ -16,9 +16,7 @@ export interface SemanticGapWitness extends OtherKindWitness {
 	readonly meaning: string;
 }
 
-export interface MisreadWitness extends OtherKindWitness {
-	readonly read: string;
-}
+export type MisreadWitness = OtherKindWitness & ({ readonly read: string; readonly nodeText?: undefined } | { readonly read?: undefined; readonly nodeText: string });
 
 export interface InvalidSyntaxWitness extends OtherKindWitness {
 	readonly production: string;

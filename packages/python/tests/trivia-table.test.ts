@@ -30,7 +30,7 @@ const viaAccessors = (root: Root) => ifBlock(root.statements()[0]);
 const viaQuery = (root: Root) => ifBlock(root.$query().$descendants.ofType(engine.kinds.IfStatement).at(0));
 
 const call = (name: string) =>
-	build.simpleStatements(build.expressionStatement(build.call({ function: build.identifier(name), arguments: build.argumentList() } as never) as never) as never);
+	build.simpleStatements(build.expressionStatement(build.call({ callee: build.identifier(name), arguments: build.argumentList() } as never) as never) as never);
 
 /** The text of each node entry of a side; its layout entries are not text. */
 const texts = (entries: readonly unknown[]): string[] =>

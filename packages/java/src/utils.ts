@@ -167,7 +167,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	194: [
 		['content', 0, undefined, '_content'],
 		['typeArguments', 1, undefined, '_type_arguments'],
-		['name', 2, undefined, '_name']
+		['method', 2, undefined, '_method']
 	],
 	195: [['elements', 0, undefined, '_element']],
 	196: [
@@ -266,14 +266,14 @@ export const querySlots: QuerySlots = Object.freeze({
 		['value', 4, undefined, '_value'],
 		['body', 5, undefined, '_body']
 	],
-	235: [['name', 0, undefined, '_name']],
+	235: [['path', 0, undefined, '_path']],
 	236: [
-		['name', 0, undefined, '_name'],
+		['path', 0, undefined, '_path'],
 		['arguments', 1, undefined, '_arguments']
 	],
 	237: [['contents', 0, undefined, '_content']],
 	238: [
-		['key', 0, undefined, '_key'],
+		['parameter', 0, undefined, '_parameter'],
 		['value', 1, undefined, '_value']
 	],
 	240: [['elementValues', 0, undefined, '_element_values']],
@@ -1044,12 +1044,12 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'method_reference',
 		required: [
 			['_content', 'content'],
-			['_name', 'name']
+			['_method', 'method']
 		],
 		single: [
 			['_content', 'MethodReference.content'],
 			['_type_arguments', 'MethodReference.typeArguments'],
-			['_name', 'MethodReference.name']
+			['_method', 'MethodReference.method']
 		],
 		nodeOnly: [
 			[
@@ -1059,9 +1059,9 @@ export const structure: StructureTable = Object.freeze({
 				[116, 182, 288, 326]
 			],
 			['_type_arguments', 'MethodReference.typeArguments', 'a built TypeArguments', [195]],
-			['_name', 'MethodReference.name', 'buildIdentifier(\u2026)', [1]]
+			['_method', 'MethodReference.method', 'buildIdentifier(\u2026)', [1]]
 		],
-		config: ['content', 'typeArguments', 'name']
+		config: ['content', 'typeArguments', 'method']
 	},
 	195: {
 		kind: 'type_arguments',
@@ -1509,27 +1509,27 @@ export const structure: StructureTable = Object.freeze({
 	},
 	235: {
 		kind: 'marker_annotation',
-		required: [['_name', 'name']],
-		single: [['_name', 'MarkerAnnotation.name']],
-		nodeOnly: [['_name', 'MarkerAnnotation.name', 'buildIdentifier(\u2026)', [1, 273]]],
-		config: ['name']
+		required: [['_path', 'path']],
+		single: [['_path', 'MarkerAnnotation.path']],
+		nodeOnly: [['_path', 'MarkerAnnotation.path', 'buildIdentifier(\u2026)', [1, 273]]],
+		config: ['path']
 	},
 	236: {
 		kind: 'annotation',
 		required: [
-			['_name', 'name'],
+			['_path', 'path'],
 			['_arguments', 'arguments']
 		],
 		single: [
-			['_name', 'Annotation.name'],
+			['_path', 'Annotation.path'],
 			['_arguments', 'Annotation.arguments']
 		],
 		nodeOnly: [
-			['_name', 'Annotation.name', 'buildIdentifier(\u2026)', [1, 273]],
+			['_path', 'Annotation.path', 'buildIdentifier(\u2026)', [1, 273]],
 			['_arguments', 'Annotation.arguments', 'a built AnnotationArgumentList', [237]]
 		],
 		hoisted: [['arguments', 'Annotation.arguments', 'a built AnnotationArgumentList', [172, 235, 236, 237, 238, 240]]],
-		config: ['name', 'arguments']
+		config: ['path', 'arguments']
 	},
 	237: {
 		kind: 'annotation_argument_list',
@@ -1546,15 +1546,15 @@ export const structure: StructureTable = Object.freeze({
 	238: {
 		kind: 'element_value_pair',
 		required: [
-			['_key', 'key'],
+			['_parameter', 'parameter'],
 			['_value', 'value']
 		],
 		single: [
-			['_key', 'ElementValuePair.key'],
+			['_parameter', 'ElementValuePair.parameter'],
 			['_value', 'ElementValuePair.value']
 		],
 		nodeOnly: [
-			['_key', 'ElementValuePair.key', 'buildIdentifier(\u2026)', [1]],
+			['_parameter', 'ElementValuePair.parameter', 'buildIdentifier(\u2026)', [1]],
 			[
 				'_value',
 				'ElementValuePair.value',
@@ -1562,7 +1562,7 @@ export const structure: StructureTable = Object.freeze({
 				[172, 235, 236, 240]
 			]
 		],
-		config: ['key', 'value']
+		config: ['parameter', 'value']
 	},
 	240: {
 		kind: 'element_value_array_initializer',

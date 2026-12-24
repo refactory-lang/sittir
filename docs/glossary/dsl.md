@@ -2255,7 +2255,7 @@ The fused element absorbs the head's id (and, for the separator-choice idiom, th
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::edit`
 
-The authoring view of `transform/transform.ts::edit`: `edit(previous, ...sets)` applies each set, keyed by path as an `edits:` entry is, to the rule a `rules:` callback received, or to a copy's body when `previous` is a reference `copy()` returned. It is the same application as the kind's `edits:` entry, which the layer lowers to `transform(result, edits[K])` after the callback, so it records the same patch sites and effects.
+The authoring view of `transform/transform.ts::edit`: `edit(previous, ...sets)` applies each set in order, keyed by path as an `edits:` entry is, to the rule a `rules:` callback received, or to a copy's body when `previous` is a reference `copy()` returned. It is the same application as the kind's `edits:` entry, which the layer lowers to `transform(result, edits[K])` after the callback, so it records the same patch sites and effects. A set's entry is a rule, a placeholder or `replace`'s `($, member) => rule`, so a function entry takes that function's parameter types.
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::replace`
 
@@ -2851,6 +2851,10 @@ declaration. Every route that mints a rule which is a form of its parent
 stamps through here; link's `classifyHiddenRule` reads the stamp and nothing
 else decides hoisting. Stamp the body, not a wrapper around it — evaluate
 unwraps `prec` and a stamp on the wrapper is lost.
+
+### `packages/codegen/src/dsl/annotations.ts::withoutHoistedAnnotation`
+
+The inverse of `withHoistedAnnotation`: a group rule's body as it reads outside the group, with every other annotation kept. A narrowing that leaves a choice only its lifted arm places the arm's body this way, since the body is then no form of its parent.
 
 ### `packages/codegen/src/dsl/annotations.ts::withEmptyChoices`
 
@@ -4062,6 +4066,14 @@ shared field name over different rules does not match either, and neither do
 `item` and `_item`. The lift replaces every position with the repeat's
 element, so it is sound only when the positions really are the same rule.
 Every form compares its positions this way.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::fieldNameOf`
+
+The name of the field a rule is, or undefined for any other rule.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::unfielded`
+
+A rule without the field around it. A list's items are the same element whether or not each position is written with a field, so the list recognizer compares them through this and judges the field names apart.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatorFlank`
 
@@ -7488,9 +7500,21 @@ A name through a rename record: the mapped name where the record has one of its 
 
 The rules in the owner's transparent reach that use a field: where a rename of that field has to happen.
 
+### `packages/codegen/src/dsl/bind.ts::FieldRequest`
+
+A field the bindings ask for on an owner: an existing field under a new name (`FieldRename`), or a name for a child or token that has no field (`FieldWrap`). Requests are judged as one batch, since one can depend on another.
+
+### `packages/codegen/src/dsl/bind.ts::renamedField`
+
+A field's name after a batch of renames, looked up once by the name the grammar gives it. Two fields of one rule can trade names or move along a chain (`name` to `export`, `alias` to `name`), so a result is never looked up again: that would put both fields under one name, depending on the order of the batch.
+
+### `packages/codegen/src/dsl/bind.ts::fieldTaken`
+
+Whether an owner still has a field of this name once the batch has run: it reaches one, and no rename of its own in the batch moves it to another name.
+
 ### `packages/codegen/src/dsl/bind.ts::fieldRenameIssue`
 
-Why a field rename cannot apply, or nothing. The owner must be a rule, and the field one it reaches. A hidden host that another kind shares must be renamed the same way for every sharer in the same batch. The new name must not already be a field of the owner.
+Why a field rename cannot apply, or nothing. The owner must be a rule, and the field one it reaches. A hidden host that another kind shares must be renamed the same way for every sharer in the same batch. The new name must not already be a field of the owner, unless the batch renames that field of the owner away. A caller that refuses a rename must judge the rest of the batch again without it, since the refused rename may be the one that freed a name.
 
 ### `packages/codegen/src/dsl/bind.ts::isWrapTarget`
 
@@ -7506,7 +7530,7 @@ The rules in the owner's transparent reach that hold the wrap's target.
 
 ### `packages/codegen/src/dsl/bind.ts::fieldWrapIssue`
 
-Why a field wrap cannot apply, or nothing: the owner must be a rule that reaches an unfielded target. A child the grammar inlines whose body already fields its parts is refused, since the parser would tag those parts with both fields. Shared hidden hosts must agree across the batch, as for a rename. The field name must not already be the owner's.
+Why a field wrap cannot apply, or nothing: the owner must be a rule that reaches an unfielded target. A child the grammar inlines whose body already fields its parts is refused, since the parser would tag those parts with both fields. Shared hidden hosts must agree across the batch, as for a rename. The field name must not already be the owner's, unless a rename in the batch frees it.
 
 ### `packages/codegen/src/dsl/bind.ts::ChildFields`
 
@@ -8498,6 +8522,14 @@ The authoring surface for `spellings`: it builds a spelling choice from members 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::AuthoringCopy::base`
 
 `copy.base(source, path?)`: a copy of the source's base body, the enriched upstream rule with none of the layer's edits and before any `rules:` redefinition. Named, referenced and shown as `copy` names, references and shows a copy. It lets a redefinition seed a copy from the body it replaces; an edit for an arm the copy holds is written on the copy, at the base body's paths. A source with no upstream rule has no base (`edit-entry-invalid`). The copy references the grammar's rules, so a base body reaching a rule enrich minted upstream that the grammar dropped or changed is refused too, once the layer settles (`edit-entry-invalid`, naming the mint; `wire/wire.ts::refuseChangedBaseCopyMints`), and so is one reaching an upstream rule a later rename took the name of (`wire/wire.ts::freshCopyBody`). The source is the upstream rule that bears its name now, and the copied body takes the names now. A base copy and a layered copy of one source in one context would take one name, so the second is `rule-name-taken`.
+
+### `packages/codegen/src/dsl/dsl-authoring.ts::tupleElements`
+
+`tupleElements(element)`: a comma list whose first element always spells its comma, `seq(seq(element, ','), repeat(seq(element, ',')), optional(element))`. A list of one is `x,`, and a longer list ends with or without a trailing comma. A layer writes a tuple's elements with it where one element without a comma is another construct: python's and rust's `(x)` is a parenthesized expression, type or pattern, and only `(x,)` is a one-element tuple. It builds through each runtime's own `seq`, `repeat` and `optional` (`runtimeDsl`), so tree-sitter's CLI and `evaluate()` read the same rule.
+
+### `packages/codegen/src/dsl/dsl-authoring.ts::AuthoringEditSet`
+
+The type of one set an inline `edit(rule, ...sets)` takes: a map from a member path to what replaces that member. An entry is a rule, the replacing function `($, member) => rule` that `replace` takes, or an object such as a placeholder. Naming the function arm gives a grammar file's function entries their parameter types from context, as an `edits:` entry gets them through the layer's types; under a plain record type each parameter would be implicitly `any`. Wire's runtime type for the same map is `PatchMap`.
 
 ### `packages/codegen/src/dsl/enrich-shapes.ts::EnrichShape`
 

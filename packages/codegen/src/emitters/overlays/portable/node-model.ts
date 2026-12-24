@@ -18,7 +18,7 @@ const readEntryRecord = (entry: ReadEntry, test: readonly PortableCondition[]) =
 });
 
 function slotRecord(route: SlotRoute) {
-	return { ...routeRecord(route), ...(route.flag === true ? { flag: true as const } : {}), ...(route.spelled === true ? { spelled: true as const } : {}) };
+	return { ...routeRecord(route), ...(route.modifier === true ? { modifier: true as const } : {}), ...(route.spelled === true ? { spelled: true as const } : {}) };
 }
 
 function routeRecord(route: SlotRoute) {

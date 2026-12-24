@@ -1938,7 +1938,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "path"
+			"name": "module"
 		},
 		{
 			"kind": "seam",

@@ -4,7 +4,14 @@ import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/t
 import type { GoMap } from './map.js';
 import type { NarrowingMember } from '@sittir/types';
 import type { PointerType as Built$PointerType } from '../types.js';
-import { admittedStructure, admittedWord, literalValueIs, partIs } from '@sittir/common/portable/utils';
+import {
+	admittedStructure,
+	admittedWord,
+	atLeast,
+	literalValueIs,
+	partIs,
+	statesOnly
+} from '@sittir/common/portable/utils';
 import type { GoNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is GoNode => isAnyNode(value);
@@ -25,7 +32,8 @@ const unrouted = (owner: string, slot: string): never => {
 const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | undefined =>
 	typeof input === 'object' && input !== null
 		? Object.entries(input).find(
-				(entry) => entry[1] !== undefined && !entry[0].startsWith('$') && !routed.includes(entry[0])
+				(entry) =>
+					entry[1] !== undefined && (!entry[0].startsWith('$') || entry[0] === '$value') && !routed.includes(entry[0])
 			)?.[0]
 		: undefined;
 const seated = <
@@ -80,11 +88,6 @@ const untexted = (owner: string, value: string): never => {
 const unnumbered = (owner: string, scalar: string): never => {
 	throw new Error(owner + ' builds no ' + scalar + ' number');
 };
-const nonEmpty = <T>(owner: string, items: ReadonlyArray<T>): readonly [T, ...T[]] => {
-	const first = items[0];
-	if (first === undefined) throw new Error(owner + ' requires at least one element');
-	return [first, ...items.slice(1)];
-};
 const slotWords0 = {
 	break: 'is a reserved word',
 	default: 'is a reserved word',
@@ -112,23 +115,51 @@ const slotWords0 = {
 	return: 'is a reserved word',
 	var: 'is a reserved word'
 };
-type clause_import_wildcard$136_path$Item =
+const slotWords1 = {
+	break: 'is a reserved word',
+	default: 'is a reserved word',
+	func: 'is a reserved word',
+	interface: 'is a reserved word',
+	select: 'is a reserved word',
+	case: 'is a reserved word',
+	defer: 'is a reserved word',
+	go: 'is a reserved word',
+	map: 'is a reserved word',
+	struct: 'is a reserved word',
+	chan: 'is a reserved word',
+	else: 'is a reserved word',
+	goto: 'is a reserved word',
+	package: 'is a reserved word',
+	switch: 'is a reserved word',
+	const: 'is a reserved word',
+	fallthrough: 'is a reserved word',
+	if: 'is a reserved word',
+	range: 'is a reserved word',
+	type: 'is a reserved word',
+	continue: 'is a reserved word',
+	for: 'is a reserved word',
+	import: 'is a reserved word',
+	return: 'is a reserved word',
+	var: 'is a reserved word',
+	_: 6
+};
+type clause_import_wildcard$136_module$Item =
 	| PathInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
 	| GoMap['nodes']['literal.string']
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
 	| GoMap['nodes']['literal.string.raw'];
-const clause_import_wildcard$136_path = (value: clause_import_wildcard$136_path$Item) => {
+const clause_import_wildcard$136_module = (value: clause_import_wildcard$136_module$Item) => {
 	if (typeof value === 'string') {
-		return untexted('clause.import.wildcard.path', value);
+		return untexted('clause.import.wildcard.module', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('clause.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('clause.import.wildcard.module', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('clause.import.wildcard.path', value);
+		return unseated('clause.import.wildcard.module', value);
 	}
 	switch (value.$path) {
 		case undefined:
@@ -139,7 +170,71 @@ const clause_import_wildcard$136_path = (value: clause_import_wildcard$136_path$
 		case 'literal.string.raw':
 			return literal_string_raw$227(value);
 		default:
-			return unbuilt('clause.import.wildcard.path', value);
+			return unbuilt('clause.import.wildcard.module', value);
+	}
+};
+type declaration_import_namespace$136_module$Item =
+	| PathInput<GoMap, 'literal.string'>
+	| TailInput<GoMap, 'literal.string', 'string'>
+	| GoMap['nodes']['literal.string']
+	| BuildInput<GoMap, 'literal.string.raw'>
+	| TailInput<GoMap, 'literal.string.raw', 'raw'>
+	| GoMap['nodes']['literal.string.raw'];
+const declaration_import_namespace$136_module = (value: declaration_import_namespace$136_module$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.import.namespace.module', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.namespace.module', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [227, 228])) return value;
+		return unseated('declaration.import.namespace.module', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'string':
+		case 'literal.string':
+			return literal_string$228(value);
+		case 'raw':
+		case 'literal.string.raw':
+			return literal_string_raw$227(value);
+		default:
+			return unbuilt('declaration.import.namespace.module', value);
+	}
+};
+type declaration_import_namespace$136_name$Item =
+	| '_'
+	| Text<GoMap, 'identifier'>
+	| Text<GoMap, 'pattern.wildcard'>
+	| BuildInput<GoMap, 'identifier'>
+	| GoMap['nodes']['identifier'];
+const declaration_import_namespace$136_name = (value: declaration_import_namespace$136_name$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '_':
+				return 6;
+			default:
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === '_') return 6;
+					return b.identifier(admittedWord(value, slotWords1, 'ImportSpec.name'));
+				}
+				if (value === '_') return 6;
+				return b.identifier(admittedWord(value, slotWords1, 'ImportSpec.name'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.namespace.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 6])) return value;
+		return unseated('declaration.import.namespace.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return statesOnly(value, '_') ? 6 : identifier$1(admittedStructure(value, slotWords1, 'ImportSpec.name'));
+		default:
+			return unbuilt('declaration.import.namespace.name', value);
 	}
 };
 type declaration_parameter$150_names$Item =
@@ -173,24 +268,27 @@ type declaration_parameter$150_type$Item =
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.array'>
-	| TailInput<GoMap, 'type.array', 'array'>
-	| GoMap['nodes']['type.array']
-	| BuildInput<GoMap, 'type.function'>
-	| TailInput<GoMap, 'type.function', 'function'>
-	| GoMap['nodes']['type.function']
-	| BuildInput<GoMap, 'type.generic'>
-	| TailInput<GoMap, 'type.generic', 'generic'>
-	| GoMap['nodes']['type.generic']
-	| BuildInput<GoMap, 'type.object'>
-	| TailInput<GoMap, 'type.object', 'object'>
-	| GoMap['nodes']['type.object']
-	| BuildInput<GoMap, 'type.parenthesized'>
-	| TailInput<GoMap, 'type.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.parenthesized']
-	| BuildInput<GoMap, 'type.pointer'>
-	| TailInput<GoMap, 'type.pointer', 'pointer'>
-	| GoMap['nodes']['type.pointer']
+	| BuildInput<GoMap, 'type.expression.collection.list'>
+	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
+	| GoMap['nodes']['type.expression.collection.list']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
+	| BuildInput<GoMap, 'type.expression.collection.object'>
+	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
+	| GoMap['nodes']['type.expression.collection.object']
+	| BuildInput<GoMap, 'type.expression.function'>
+	| TailInput<GoMap, 'type.expression.function', 'function'>
+	| GoMap['nodes']['type.expression.function']
+	| BuildInput<GoMap, 'type.expression.instantiation'>
+	| TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>
+	| GoMap['nodes']['type.expression.instantiation']
+	| BuildInput<GoMap, 'type.expression.parenthesized'>
+	| TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
+	| GoMap['nodes']['type.expression.parenthesized']
+	| BuildInput<GoMap, 'type.expression.reference'>
+	| TailInput<GoMap, 'type.expression.reference', 'reference'>
+	| GoMap['nodes']['type.expression.reference']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
 const declaration_parameter$150_type = (value: declaration_parameter$150_type$Item) => {
@@ -580,25 +678,27 @@ const declaration_parameter$150_type = (value: declaration_parameter$150_type$It
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.parameter.type', value);
-		case 'array':
-		case 'type.array':
-			if (value.element !== undefined && value.length === undefined) return type_array$163(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$163(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return unbuilt('declaration.parameter.type', value);
+		case 'object':
+		case 'type.expression.collection.object':
 			return unbuilt('declaration.parameter.type', value);
 		case 'function':
-		case 'type.function':
+		case 'type.expression.function':
 			return unbuilt('declaration.parameter.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$158(value);
-		case 'object':
-		case 'type.object':
-			return unbuilt('declaration.parameter.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$158(value);
 		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$156(value);
-		case 'pointer':
-		case 'type.pointer':
-			return type_pointer$160(value);
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$156(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$160(value);
 		default:
 			return unbuilt('declaration.parameter.type', value);
 	}
@@ -634,24 +734,27 @@ type declaration_parameter_variadic$151_type$Item =
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.array'>
-	| TailInput<GoMap, 'type.array', 'array'>
-	| GoMap['nodes']['type.array']
-	| BuildInput<GoMap, 'type.function'>
-	| TailInput<GoMap, 'type.function', 'function'>
-	| GoMap['nodes']['type.function']
-	| BuildInput<GoMap, 'type.generic'>
-	| TailInput<GoMap, 'type.generic', 'generic'>
-	| GoMap['nodes']['type.generic']
-	| BuildInput<GoMap, 'type.object'>
-	| TailInput<GoMap, 'type.object', 'object'>
-	| GoMap['nodes']['type.object']
-	| BuildInput<GoMap, 'type.parenthesized'>
-	| TailInput<GoMap, 'type.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.parenthesized']
-	| BuildInput<GoMap, 'type.pointer'>
-	| TailInput<GoMap, 'type.pointer', 'pointer'>
-	| GoMap['nodes']['type.pointer']
+	| BuildInput<GoMap, 'type.expression.collection.list'>
+	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
+	| GoMap['nodes']['type.expression.collection.list']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
+	| BuildInput<GoMap, 'type.expression.collection.object'>
+	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
+	| GoMap['nodes']['type.expression.collection.object']
+	| BuildInput<GoMap, 'type.expression.function'>
+	| TailInput<GoMap, 'type.expression.function', 'function'>
+	| GoMap['nodes']['type.expression.function']
+	| BuildInput<GoMap, 'type.expression.instantiation'>
+	| TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>
+	| GoMap['nodes']['type.expression.instantiation']
+	| BuildInput<GoMap, 'type.expression.parenthesized'>
+	| TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
+	| GoMap['nodes']['type.expression.parenthesized']
+	| BuildInput<GoMap, 'type.expression.reference'>
+	| TailInput<GoMap, 'type.expression.reference', 'reference'>
+	| GoMap['nodes']['type.expression.reference']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
 const declaration_parameter_variadic$151_type = (value: declaration_parameter_variadic$151_type$Item) => {
@@ -1041,25 +1144,27 @@ const declaration_parameter_variadic$151_type = (value: declaration_parameter_va
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.parameter.variadic.type', value);
-		case 'array':
-		case 'type.array':
-			if (value.element !== undefined && value.length === undefined) return type_array$163(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$163(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return unbuilt('declaration.parameter.variadic.type', value);
+		case 'object':
+		case 'type.expression.collection.object':
 			return unbuilt('declaration.parameter.variadic.type', value);
 		case 'function':
-		case 'type.function':
+		case 'type.expression.function':
 			return unbuilt('declaration.parameter.variadic.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$158(value);
-		case 'object':
-		case 'type.object':
-			return unbuilt('declaration.parameter.variadic.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$158(value);
 		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$156(value);
-		case 'pointer':
-		case 'type.pointer':
-			return type_pointer$160(value);
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$156(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$160(value);
 		default:
 			return unbuilt('declaration.parameter.variadic.type', value);
 	}
@@ -1400,34 +1505,37 @@ const statement_continue$190_label = (value: statement_continue$190_label$Item) 
 			return unbuilt('statement.continue.label', value);
 	}
 };
-type type_array$163_element$Item =
+type type_expression_collection_list$163_element$Item =
 	| Text<GoMap, 'identifier'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.array'>
-	| TailInput<GoMap, 'type.array', 'array'>
-	| GoMap['nodes']['type.array']
-	| BuildInput<GoMap, 'type.function'>
-	| TailInput<GoMap, 'type.function', 'function'>
-	| GoMap['nodes']['type.function']
-	| BuildInput<GoMap, 'type.generic'>
-	| TailInput<GoMap, 'type.generic', 'generic'>
-	| GoMap['nodes']['type.generic']
-	| BuildInput<GoMap, 'type.object'>
-	| TailInput<GoMap, 'type.object', 'object'>
-	| GoMap['nodes']['type.object']
-	| BuildInput<GoMap, 'type.parenthesized'>
-	| TailInput<GoMap, 'type.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.parenthesized']
-	| BuildInput<GoMap, 'type.pointer'>
-	| TailInput<GoMap, 'type.pointer', 'pointer'>
-	| GoMap['nodes']['type.pointer']
+	| BuildInput<GoMap, 'type.expression.collection.list'>
+	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
+	| GoMap['nodes']['type.expression.collection.list']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
+	| BuildInput<GoMap, 'type.expression.collection.object'>
+	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
+	| GoMap['nodes']['type.expression.collection.object']
+	| BuildInput<GoMap, 'type.expression.function'>
+	| TailInput<GoMap, 'type.expression.function', 'function'>
+	| GoMap['nodes']['type.expression.function']
+	| BuildInput<GoMap, 'type.expression.instantiation'>
+	| TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>
+	| GoMap['nodes']['type.expression.instantiation']
+	| BuildInput<GoMap, 'type.expression.parenthesized'>
+	| TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
+	| GoMap['nodes']['type.expression.parenthesized']
+	| BuildInput<GoMap, 'type.expression.reference'>
+	| TailInput<GoMap, 'type.expression.reference', 'reference'>
+	| GoMap['nodes']['type.expression.reference']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
-const type_array$163_element = (value: type_array$163_element$Item) => {
+const type_expression_collection_list$163_element = (value: type_expression_collection_list$163_element$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, slotWords0, 'SliceType.element'));
@@ -1796,7 +1904,7 @@ const type_array$163_element = (value: type_array$163_element$Item) => {
 		return b.identifier(admittedWord(value, slotWords0, 'SliceType.element'));
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.array.element', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.collection.list.element', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 156, 157, 158, 160, 161, 163, 164, 171, 172, 173, 226])) return value;
@@ -1806,56 +1914,58 @@ const type_array$163_element = (value: type_array$163_element$Item) => {
 		if (seated(value, [267])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
 		if (seated(value, [165]))
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
-		return unseated('type.array.element', value);
+		return unseated('type.expression.collection.list.element', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, slotWords0, 'SliceType.element'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return unbuilt('type.array.element', value);
-		case 'array':
-		case 'type.array':
-			if (value.element !== undefined && value.length === undefined) return type_array$163(value);
-			return unbuilt('type.array.element', value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.array.element', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$158(value);
+			return unbuilt('type.expression.collection.list.element', value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$163(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return unbuilt('type.expression.collection.list.element', value);
 		case 'object':
-		case 'type.object':
-			return unbuilt('type.array.element', value);
+		case 'type.expression.collection.object':
+			return unbuilt('type.expression.collection.list.element', value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.collection.list.element', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$158(value);
 		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$156(value);
-		case 'pointer':
-		case 'type.pointer':
-			return type_pointer$160(value);
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$156(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$160(value);
 		default:
-			return unbuilt('type.array.element', value);
+			return unbuilt('type.expression.collection.list.element', value);
 	}
 };
-type type_generic$158_type$Item =
+type type_expression_instantiation$158_type$Item =
 	| Text<GoMap, 'identifier'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| PathInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified'];
-const type_generic$158_type = (value: type_generic$158_type$Item) => {
+const type_expression_instantiation$158_type = (value: type_expression_instantiation$158_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, slotWords0, 'GenericType.type'));
 		return b.identifier(admittedWord(value, slotWords0, 'GenericType.type'));
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.instantiation.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 226])) return value;
-		return unseated('type.generic.type', value);
+		return unseated('type.expression.instantiation.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -1863,39 +1973,44 @@ const type_generic$158_type = (value: type_generic$158_type$Item) => {
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
-			return unbuilt('type.generic.type', value);
+			return unbuilt('type.expression.instantiation.type', value);
 		default:
-			return unbuilt('type.generic.type', value);
+			return unbuilt('type.expression.instantiation.type', value);
 	}
 };
-type type_generic$158_typeArguments$item$Item =
+type type_expression_instantiation$158_typeArguments$item$Item =
 	| Text<GoMap, 'identifier'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.array'>
-	| TailInput<GoMap, 'type.array', 'array'>
-	| GoMap['nodes']['type.array']
-	| BuildInput<GoMap, 'type.function'>
-	| TailInput<GoMap, 'type.function', 'function'>
-	| GoMap['nodes']['type.function']
-	| BuildInput<GoMap, 'type.generic'>
-	| TailInput<GoMap, 'type.generic', 'generic'>
-	| GoMap['nodes']['type.generic']
-	| BuildInput<GoMap, 'type.object'>
-	| TailInput<GoMap, 'type.object', 'object'>
-	| GoMap['nodes']['type.object']
-	| BuildInput<GoMap, 'type.parenthesized'>
-	| TailInput<GoMap, 'type.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.parenthesized']
-	| BuildInput<GoMap, 'type.pointer'>
-	| TailInput<GoMap, 'type.pointer', 'pointer'>
-	| GoMap['nodes']['type.pointer']
+	| BuildInput<GoMap, 'type.expression.collection.list'>
+	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
+	| GoMap['nodes']['type.expression.collection.list']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
+	| BuildInput<GoMap, 'type.expression.collection.object'>
+	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
+	| GoMap['nodes']['type.expression.collection.object']
+	| BuildInput<GoMap, 'type.expression.function'>
+	| TailInput<GoMap, 'type.expression.function', 'function'>
+	| GoMap['nodes']['type.expression.function']
+	| BuildInput<GoMap, 'type.expression.instantiation'>
+	| TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>
+	| GoMap['nodes']['type.expression.instantiation']
+	| BuildInput<GoMap, 'type.expression.parenthesized'>
+	| TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
+	| GoMap['nodes']['type.expression.parenthesized']
+	| BuildInput<GoMap, 'type.expression.reference'>
+	| TailInput<GoMap, 'type.expression.reference', 'reference'>
+	| GoMap['nodes']['type.expression.reference']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
-const type_generic$158_typeArguments$item = (value: type_generic$158_typeArguments$item$Item) => {
+const type_expression_instantiation$158_typeArguments$item = (
+	value: type_expression_instantiation$158_typeArguments$item$Item
+) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.typeElem(b.identifier(admittedWord(value, slotWords0, 'TypeElem.types')));
@@ -2400,7 +2515,7 @@ const type_generic$158_typeArguments$item = (value: type_generic$158_typeArgumen
 		return b.typeElem(b.identifier(admittedWord(value, slotWords0, 'TypeElem.types')));
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 156, 157, 158, 160, 161, 163, 164, 171, 172, 173, 226])) return b.typeElem(value);
@@ -2413,65 +2528,70 @@ const type_generic$158_typeArguments$item = (value: type_generic$158_typeArgumen
 			return b.typeElem(
 				b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))))
 			);
-		return unseated('type.generic.typeArguments', value);
+		return unseated('type.expression.instantiation.typeArguments', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return b.typeElem(identifier$1(admittedStructure(value, slotWords0, 'TypeElem.types')));
 		case 'qualified':
 		case 'identifier.qualified':
-			return unbuilt('type.generic.typeArguments', value);
-		case 'array':
-		case 'type.array':
-			if (value.element !== undefined && value.length === undefined) return b.typeElem(type_array$163(value));
-			return unbuilt('type.generic.typeArguments', value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.generic.typeArguments', value);
-		case 'generic':
-		case 'type.generic':
-			return b.typeElem(type_generic$158(value));
+			return unbuilt('type.expression.instantiation.typeArguments', value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return b.typeElem(type_expression_collection_list$163(value));
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'object':
-		case 'type.object':
-			return unbuilt('type.generic.typeArguments', value);
+		case 'type.expression.collection.object':
+			return unbuilt('type.expression.instantiation.typeArguments', value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.instantiation.typeArguments', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.typeElem(type_expression_instantiation$158(value));
 		case 'parenthesized':
-		case 'type.parenthesized':
-			return b.typeElem(type_parenthesized$156(value));
-		case 'pointer':
-		case 'type.pointer':
-			return b.typeElem(type_pointer$160(value));
+		case 'type.expression.parenthesized':
+			return b.typeElem(type_expression_parenthesized$156(value));
+		case 'reference':
+		case 'type.expression.reference':
+			return b.typeElem(type_expression_reference$160(value));
 		default:
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
 };
-type type_parenthesized$156_type$Item =
+type type_expression_parenthesized$156_type$Item =
 	| Text<GoMap, 'identifier'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.array'>
-	| TailInput<GoMap, 'type.array', 'array'>
-	| GoMap['nodes']['type.array']
-	| BuildInput<GoMap, 'type.function'>
-	| TailInput<GoMap, 'type.function', 'function'>
-	| GoMap['nodes']['type.function']
-	| BuildInput<GoMap, 'type.generic'>
-	| TailInput<GoMap, 'type.generic', 'generic'>
-	| GoMap['nodes']['type.generic']
-	| BuildInput<GoMap, 'type.object'>
-	| TailInput<GoMap, 'type.object', 'object'>
-	| GoMap['nodes']['type.object']
-	| BuildInput<GoMap, 'type.parenthesized'>
-	| TailInput<GoMap, 'type.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.parenthesized']
-	| BuildInput<GoMap, 'type.pointer'>
-	| TailInput<GoMap, 'type.pointer', 'pointer'>
-	| GoMap['nodes']['type.pointer']
+	| BuildInput<GoMap, 'type.expression.collection.list'>
+	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
+	| GoMap['nodes']['type.expression.collection.list']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
+	| BuildInput<GoMap, 'type.expression.collection.object'>
+	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
+	| GoMap['nodes']['type.expression.collection.object']
+	| BuildInput<GoMap, 'type.expression.function'>
+	| TailInput<GoMap, 'type.expression.function', 'function'>
+	| GoMap['nodes']['type.expression.function']
+	| BuildInput<GoMap, 'type.expression.instantiation'>
+	| TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>
+	| GoMap['nodes']['type.expression.instantiation']
+	| BuildInput<GoMap, 'type.expression.parenthesized'>
+	| TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
+	| GoMap['nodes']['type.expression.parenthesized']
+	| BuildInput<GoMap, 'type.expression.reference'>
+	| TailInput<GoMap, 'type.expression.reference', 'reference'>
+	| GoMap['nodes']['type.expression.reference']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
-const type_parenthesized$156_type = (value: type_parenthesized$156_type$Item) => {
+const type_expression_parenthesized$156_type = (value: type_expression_parenthesized$156_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedType.type'));
@@ -2840,7 +2960,7 @@ const type_parenthesized$156_type = (value: type_parenthesized$156_type$Item) =>
 		return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedType.type'));
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.parenthesized.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.parenthesized.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 156, 157, 158, 160, 161, 163, 164, 171, 172, 173, 226])) return value;
@@ -2850,65 +2970,70 @@ const type_parenthesized$156_type = (value: type_parenthesized$156_type$Item) =>
 		if (seated(value, [267])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
 		if (seated(value, [165]))
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
-		return unseated('type.parenthesized.type', value);
+		return unseated('type.expression.parenthesized.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, slotWords0, 'ParenthesizedType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return unbuilt('type.parenthesized.type', value);
-		case 'array':
-		case 'type.array':
-			if (value.element !== undefined && value.length === undefined) return type_array$163(value);
-			return unbuilt('type.parenthesized.type', value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.parenthesized.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$158(value);
+			return unbuilt('type.expression.parenthesized.type', value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$163(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return unbuilt('type.expression.parenthesized.type', value);
 		case 'object':
-		case 'type.object':
-			return unbuilt('type.parenthesized.type', value);
+		case 'type.expression.collection.object':
+			return unbuilt('type.expression.parenthesized.type', value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.parenthesized.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$158(value);
 		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$156(value);
-		case 'pointer':
-		case 'type.pointer':
-			return type_pointer$160(value);
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$156(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$160(value);
 		default:
-			return unbuilt('type.parenthesized.type', value);
+			return unbuilt('type.expression.parenthesized.type', value);
 	}
 };
-type type_pointer$160_type$Item =
+type type_expression_reference$160_type$Item =
 	| Text<GoMap, 'identifier'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.array'>
-	| TailInput<GoMap, 'type.array', 'array'>
-	| GoMap['nodes']['type.array']
-	| BuildInput<GoMap, 'type.function'>
-	| TailInput<GoMap, 'type.function', 'function'>
-	| GoMap['nodes']['type.function']
-	| BuildInput<GoMap, 'type.generic'>
-	| TailInput<GoMap, 'type.generic', 'generic'>
-	| GoMap['nodes']['type.generic']
-	| BuildInput<GoMap, 'type.object'>
-	| TailInput<GoMap, 'type.object', 'object'>
-	| GoMap['nodes']['type.object']
-	| BuildInput<GoMap, 'type.parenthesized'>
-	| TailInput<GoMap, 'type.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.parenthesized']
-	| BuildInput<GoMap, 'type.pointer'>
-	| TailInput<GoMap, 'type.pointer', 'pointer'>
-	| GoMap['nodes']['type.pointer']
+	| BuildInput<GoMap, 'type.expression.collection.list'>
+	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
+	| GoMap['nodes']['type.expression.collection.list']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
+	| BuildInput<GoMap, 'type.expression.collection.object'>
+	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
+	| GoMap['nodes']['type.expression.collection.object']
+	| BuildInput<GoMap, 'type.expression.function'>
+	| TailInput<GoMap, 'type.expression.function', 'function'>
+	| GoMap['nodes']['type.expression.function']
+	| BuildInput<GoMap, 'type.expression.instantiation'>
+	| TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>
+	| GoMap['nodes']['type.expression.instantiation']
+	| BuildInput<GoMap, 'type.expression.parenthesized'>
+	| TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
+	| GoMap['nodes']['type.expression.parenthesized']
+	| BuildInput<GoMap, 'type.expression.reference'>
+	| TailInput<GoMap, 'type.expression.reference', 'reference'>
+	| GoMap['nodes']['type.expression.reference']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
-const type_pointer$160_type = (value: type_pointer$160_type$Item) => {
+const type_expression_reference$160_type = (value: type_expression_reference$160_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, slotWords0, 'PointerType.type'));
@@ -3277,7 +3402,7 @@ const type_pointer$160_type = (value: type_pointer$160_type$Item) => {
 		return b.identifier(admittedWord(value, slotWords0, 'PointerType.type'));
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.pointer.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.reference.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 156, 157, 158, 160, 161, 163, 164, 171, 172, 173, 226])) return value;
@@ -3287,59 +3412,76 @@ const type_pointer$160_type = (value: type_pointer$160_type$Item) => {
 		if (seated(value, [267])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
 		if (seated(value, [165]))
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
-		return unseated('type.pointer.type', value);
+		return unseated('type.expression.reference.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, slotWords0, 'PointerType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return unbuilt('type.pointer.type', value);
-		case 'array':
-		case 'type.array':
-			if (value.element !== undefined && value.length === undefined) return type_array$163(value);
-			return unbuilt('type.pointer.type', value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.pointer.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$158(value);
+			return unbuilt('type.expression.reference.type', value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$163(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return unbuilt('type.expression.reference.type', value);
 		case 'object':
-		case 'type.object':
-			return unbuilt('type.pointer.type', value);
+		case 'type.expression.collection.object':
+			return unbuilt('type.expression.reference.type', value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.reference.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$158(value);
 		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$156(value);
-		case 'pointer':
-		case 'type.pointer':
-			return type_pointer$160(value);
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$156(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$160(value);
 		default:
-			return unbuilt('type.pointer.type', value);
+			return unbuilt('type.expression.reference.type', value);
 	}
 };
 const clause_import_wildcard$136 = (
 	input: PathInput<GoMap, 'clause.import.wildcard'>
 ): ReturnType<typeof b.importSpec> => {
-	const unroutedSlot = unroutedIn(input, ['path']);
+	const unroutedSlot = unroutedIn(input, ['module']);
 	if (unroutedSlot !== undefined) return unrouted('clause.import.wildcard', unroutedSlot);
 	return b.importSpec({
-		path:
-			input.path === undefined ? missing('clause.import.wildcard.path') : clause_import_wildcard$136_path(input.path),
+		module:
+			input.module === undefined
+				? missing('clause.import.wildcard.module')
+				: clause_import_wildcard$136_module(input.module),
 		name: 137
 	});
 };
 const comment_block$103 = (input: PathInput<GoMap, 'comment.block'>): ReturnType<typeof b.commentArm2> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
 	const text = input.$value;
 	return b.commentArm2(text);
 };
 const comment_line$102 = (input: PathInput<GoMap, 'comment.line'>): ReturnType<typeof b.commentArm1> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('comment.line', unroutedSlot);
 	const text = input.$value;
 	return b.commentArm1(text);
+};
+const declaration_import_namespace$136 = (
+	input: PathInput<GoMap, 'declaration.import.namespace'>
+): ReturnType<typeof b.importSpec> => {
+	const unroutedSlot = unroutedIn(input, ['module', 'name']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.import.namespace', unroutedSlot);
+	return b.importSpec({
+		name: input.name === undefined ? undefined : declaration_import_namespace$136_name(input.name),
+		module:
+			input.module === undefined
+				? missing('declaration.import.namespace.module')
+				: declaration_import_namespace$136_module(input.module)
+	});
 };
 const declaration_parameter$150 = (
 	input: PathInput<GoMap, 'declaration.parameter', 'parameter'>
@@ -3372,8 +3514,9 @@ const declaration_type_parameter$148 = (
 	const bounds$only = declaration_type_parameter$148_bounds$only(input.bounds);
 	if (bounds$only !== undefined)
 		return b.typeParameterDeclaration({
-			names: nonEmpty(
+			names: atLeast(
 				'declaration.type_parameter.names',
+				1,
 				(input.names ?? []).map(declaration_type_parameter$148_names)
 			),
 			bounds: bounds$only
@@ -3381,17 +3524,17 @@ const declaration_type_parameter$148 = (
 	throw new Error('declaration.type_parameter: no form of arm 148 takes the slots it states together');
 };
 const identifier$1 = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
 const literal_boolean_false$71 = (input: PathInput<GoMap, 'literal.boolean.false', 'false'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.false', unroutedSlot);
 	return 71;
 };
 const literal_boolean_true$70 = (input: PathInput<GoMap, 'literal.boolean.true', 'true'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
 	return 70;
 };
@@ -3455,14 +3598,14 @@ const literal_null$69 = (input: PathInput<GoMap, 'literal.null', 'null'>) => {
 	return 69;
 };
 const literal_number_integer$81 = (input: PathInput<GoMap, 'literal.number.integer', 'integer'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer', unroutedSlot);
 	return 81;
 };
 const literal_number_integer$82 = (
 	input: PathInput<GoMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.intLiteral.arm3> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteral.arm3(value) : b.intLiteral.arm3(value);
@@ -3470,7 +3613,7 @@ const literal_number_integer$82 = (
 const literal_number_integer_binary$80 = (
 	input: PathInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
 ): ReturnType<typeof b.intLiteral.arm1> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.binary', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteral.arm1(value) : b.intLiteral.arm1(value);
@@ -3478,7 +3621,7 @@ const literal_number_integer_binary$80 = (
 const literal_number_integer_hex$84 = (
 	input: PathInput<GoMap, 'literal.number.integer.hex', 'hex'>
 ): ReturnType<typeof b.intLiteral.arm5> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.hex', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteral.arm5(value) : b.intLiteral.arm5(value);
@@ -3486,7 +3629,7 @@ const literal_number_integer_hex$84 = (
 const literal_number_integer_imaginary$91 = (
 	input: PathInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
 ): ReturnType<typeof b.imaginaryLiteralArm1> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.imaginary', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.imaginaryLiteralArm1(value) : b.imaginaryLiteralArm1(value);
@@ -3494,7 +3637,7 @@ const literal_number_integer_imaginary$91 = (
 const literal_number_integer_imaginary$96 = (
 	input: PathInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
 ): ReturnType<typeof b.imaginaryLiteralArm6> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.imaginary', unroutedSlot);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.integer.imaginary', 'bigint');
 	return b.imaginaryLiteralArm6(input.$value);
@@ -3502,7 +3645,7 @@ const literal_number_integer_imaginary$96 = (
 const literal_number_integer_octal$83 = (
 	input: PathInput<GoMap, 'literal.number.integer.octal', 'octal'>
 ): ReturnType<typeof b.intLiteral.arm4> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.octal', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteral.arm4(value) : b.intLiteral.arm4(value);
@@ -3517,7 +3660,7 @@ const literal_string$228 = (
 const literal_string_escape$75 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm1> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = input.$value;
 	return b.escapeSequenceArm1(text);
@@ -3525,7 +3668,7 @@ const literal_string_escape$75 = (
 const literal_string_escape$76 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm2> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = input.$value;
 	return b.escapeSequenceArm2(text);
@@ -3533,7 +3676,7 @@ const literal_string_escape$76 = (
 const literal_string_escape$77 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm3> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = input.$value;
 	return b.escapeSequenceArm3(text);
@@ -3541,7 +3684,7 @@ const literal_string_escape$77 = (
 const literal_string_escape$78 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm4> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = input.$value;
 	return b.escapeSequenceArm4(text);
@@ -3549,7 +3692,7 @@ const literal_string_escape$78 = (
 const literal_string_escape$79 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm5> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = input.$value;
 	return b.escapeSequenceArm5(text);
@@ -3557,7 +3700,7 @@ const literal_string_escape$79 = (
 const literal_string_raw$227 = (
 	input: PathInput<GoMap, 'literal.string.raw', 'raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.raw', unroutedSlot);
 	const text = input.$value;
 	return b.rawStringLiteral(b.rawStringLiteralContent(text));
@@ -3565,11 +3708,11 @@ const literal_string_raw$227 = (
 const literal_string_text$74 = (
 	input: PathInput<GoMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.interpretedStringLiteralContent> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.interpretedStringLiteralContent(typeof input === 'string' ? input : input.$value);
 };
-const pattern_wildcard$6 = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
+const pattern_wildcard$6 = (input: PathInput<GoMap, 'pattern.wildcard', 'wildcard'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('pattern.wildcard', unroutedSlot);
 	return 6;
@@ -3591,36 +3734,51 @@ const statement_empty$177 = (input: PathInput<GoMap, 'statement.empty'>) => {
 	if (unroutedSlot !== undefined) return unrouted('statement.empty', unroutedSlot);
 	return 177;
 };
-const type_array$163 = (input: PathInput<GoMap, 'type.array', 'array'>): ReturnType<typeof b.sliceType> => {
+const type_expression_collection_list$163 = (
+	input: PathInput<GoMap, 'type.expression.collection.list', 'list'>
+): ReturnType<typeof b.sliceType> => {
 	const unroutedSlot = unroutedIn(input, ['element']);
-	if (unroutedSlot !== undefined) return unrouted('type.array', unroutedSlot);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.collection.list', unroutedSlot);
 	return b.sliceType(
-		input.element === undefined ? missing('type.array.element') : type_array$163_element(input.element)
+		input.element === undefined
+			? missing('type.expression.collection.list.element')
+			: type_expression_collection_list$163_element(input.element)
 	);
 };
-const type_generic$158 = (input: PathInput<GoMap, 'type.generic', 'generic'>): ReturnType<typeof b.genericType> => {
+const type_expression_instantiation$158 = (
+	input: PathInput<GoMap, 'type.expression.instantiation', 'instantiation'>
+): ReturnType<typeof b.genericType> => {
 	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
-	if (unroutedSlot !== undefined) return unrouted('type.generic', unroutedSlot);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.instantiation', unroutedSlot);
 	return b.genericType({
-		type: input.type === undefined ? missing('type.generic.type') : type_generic$158_type(input.type),
+		type:
+			input.type === undefined
+				? missing('type.expression.instantiation.type')
+				: type_expression_instantiation$158_type(input.type),
 		typeArguments: b.typeArguments(
 			b.typeElems(
-				...nonEmpty('type.generic.typeArguments', (input.typeArguments ?? []).map(type_generic$158_typeArguments$item))
+				...atLeast(
+					'type.expression.instantiation.typeArguments',
+					1,
+					(input.typeArguments ?? []).map(type_expression_instantiation$158_typeArguments$item)
+				)
 			)
 		)
 	});
 };
-const type_parenthesized$156 = (
-	input: PathInput<GoMap, 'type.parenthesized', 'parenthesized'>
+const type_expression_parenthesized$156 = (
+	input: PathInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
 ): ReturnType<typeof b.parenthesizedType> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.parenthesized', unroutedSlot);
-	return b.parenthesizedType(type_parenthesized$156_type(input.type));
+	if (unroutedSlot !== undefined) return unrouted('type.expression.parenthesized', unroutedSlot);
+	return b.parenthesizedType(type_expression_parenthesized$156_type(input.type));
 };
-const type_pointer$160 = (input: PathInput<GoMap, 'type.pointer', 'pointer'>): Built$PointerType.Bound => {
+const type_expression_reference$160 = (
+	input: PathInput<GoMap, 'type.expression.reference', 'reference'>
+): Built$PointerType.Bound => {
 	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.pointer', unroutedSlot);
-	return b.pointerType(type_pointer$160_type(input.type));
+	if (unroutedSlot !== undefined) return unrouted('type.expression.reference', unroutedSlot);
+	return b.pointerType(type_expression_reference$160_type(input.type));
 };
 const clause_import_wildcard = (input: PathInput<GoMap, 'clause.import.wildcard'>) => {
 	return clause_import_wildcard$136(input);
@@ -3630,6 +3788,9 @@ const comment_block = (input: PathInput<GoMap, 'comment.block'>) => {
 };
 const comment_line = (input: PathInput<GoMap, 'comment.line'>) => {
 	return comment_line$102(input);
+};
+const declaration_import_namespace = (input: PathInput<GoMap, 'declaration.import.namespace'>) => {
+	return declaration_import_namespace$136(input);
 };
 const declaration_parameter = (input: PathInput<GoMap, 'declaration.parameter'>) => {
 	return declaration_parameter$150(input);
@@ -3742,16 +3903,20 @@ const statement_continue = (input: PathInput<GoMap, 'statement.continue'>) => {
 const statement_empty = (input: PathInput<GoMap, 'statement.empty'>) => {
 	return statement_empty$177(input);
 };
-const type_generic = (input: PathInput<GoMap, 'type.generic'>) => {
-	return type_generic$158(input);
+const type_expression_collection_list = (input: PathInput<GoMap, 'type.expression.collection.list'>) => {
+	return type_expression_collection_list$163(input);
 };
-const type_parenthesized = (input: PathInput<GoMap, 'type.parenthesized'>) => {
-	return type_parenthesized$156(input);
+const type_expression_instantiation = (input: PathInput<GoMap, 'type.expression.instantiation'>) => {
+	return type_expression_instantiation$158(input);
+};
+const type_expression_parenthesized = (input: PathInput<GoMap, 'type.expression.parenthesized'>) => {
+	return type_expression_parenthesized$156(input);
 };
 export const portableBuild = {
 	clause: { import: { wildcard: clause_import_wildcard } },
 	comment: { block: comment_block, line: comment_line },
 	declaration: {
+		import: { namespace: declaration_import_namespace },
 		parameter: Object.assign(declaration_parameter, { variadic: declaration_parameter_variadic }),
 		type_parameter: declaration_type_parameter
 	},
@@ -3772,5 +3937,11 @@ export const portableBuild = {
 	},
 	pattern: { wildcard: pattern_wildcard },
 	statement: { break: statement_break, continue: statement_continue, empty: statement_empty },
-	type: { generic: type_generic, parenthesized: type_parenthesized }
+	type: {
+		expression: {
+			collection: { list: type_expression_collection_list },
+			instantiation: type_expression_instantiation,
+			parenthesized: type_expression_parenthesized
+		}
+	}
 };

@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "6ca9cc8d2e39301fd89aae7e7dcd6d7cb386a562d0247b6eecf633ec8e81051e";
+export const hash = "ec3408d29c0689a285f7963ccabe9a76744d5f8aad080fbaa676c73f030678ff";
 
 export const renames = {
 	source_file: "file",
@@ -12,7 +12,7 @@ export const renames = {
 	const_spec: "constant_declaration",
 	type_spec: "declaration",
 	type_alias: "type_alias_declaration",
-	import_spec: "import_clause",
+	import_spec: "namespace_import_declaration",
 	expression_case: "switch_case_clause",
 	import_declaration: "import_statement",
 	block: "block_statement",
@@ -31,7 +31,12 @@ export const renames = {
 	composite_literal: "map_expression",
 	assignment_statement: "assignment_expression",
 	blank_identifier: "wildcard_pattern",
-	struct_type: "object_type",
+	pointer_type: "reference_type_expression",
+	array_type: "sized_list_type_expression",
+	function_type: "function_type_expression",
+	generic_type: "instantiation_type_expression",
+	struct_type: "object_type_expression",
+	parenthesized_type: "parenthesized_type_expression",
 	int_literal: "integer_number_literal",
 	int_literal_arm1: "binary_integer_number_literal",
 	int_literal_arm4: "octal_integer_number_literal",
@@ -58,6 +63,7 @@ export default grammar(
 			continue_statement: { "1/0": field("label") },
 			func_literal: { "2": field("return_type") },
 			function_declaration: { "4": field("return_type") },
+			import_spec: { "1": field("module") },
 			method_declaration: { "4": field("return_type") },
 			method_elem: { "2": field("return_type") },
 			type_parameter_declaration: { "1": field("bounds") }

@@ -67,9 +67,8 @@ describe('from() auto-wrapped array elements', () => {
 	const emitted = emitFrom({ grammar: 'synth', nodeMap: withIdTables((kindEntries) => makeNodeMap(kindEntries), ID_TABLES).nodeMap, generatedIdTables: ID_TABLES });
 
 	it('resolves a bare element against the element kind, never the container kind', () => {
-		expect(emitted).toContain("_struct_pattern_elements: 'field_pattern'");
 		expect(emitted).toContain(
-			'case "_struct_pattern_elements": return (coerceToStructPatternElements as (...args: unknown[]) => unknown)(...children);'
+			'case "_struct_pattern_elements": return (coerceToStructPatternElements as (...args: readonly unknown[]) => unknown)(...items);'
 		);
 		expect(emitted).toContain(
 			'_resolveKindEnumItems(els, [TSKindId.RemainingFieldPattern], (_v) => _resolveManyBranch<T.FieldPattern | TSKindId.RemainingFieldPattern>(_v, "field_pattern", '
@@ -82,13 +81,6 @@ describe('from() auto-wrapped array elements', () => {
 		// `remaining_field_pattern` is the bare `..` — it takes no config, so
 		// it can never be what a bare config object meant, and its presence
 		// must not make the element kind ambiguous.
-		expect(emitted).not.toContain('"_struct_pattern_elements": "remaining_field_pattern",');
-	});
-
-	it('emits the element table unconditionally beside _wrapKindIds', () => {
-		// Both are read by the same branch, so a gate admitting one without
-		// the other emits a reference to a table that does not exist.
-		expect(emitted).toContain('const _wrapKindIds:');
-		expect(emitted).toContain('const _wrapElementKinds:');
+		expect(emitted).not.toContain('_v, "remaining_field_pattern", ');
 	});
 });

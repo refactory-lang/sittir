@@ -16,12 +16,12 @@ const negative = () => pyStrict.build.simplePattern.negative(py.build.integerDec
 
 export function envelopeAdmittedWhereItsRuleIsSpliced(): string[] {
 	const statements = py.parse('a; b\n').statements()[0]!;
-	const pattern = pyStrict.build.unionPattern({ left: two(), right: two() });
+	const pattern = pyStrict.build.unionPattern(two(), two());
 	if (!py.is.simpleStatements(statements)) return [];
 	return [
-		pyStrict.build.unionPattern({ left: negative(), right: two() }).$render(),
-		py.build.unionPattern({ left: two(), right: negative() }).$render(),
-		pattern.$with.left(negative()).$render(),
+		pyStrict.build.unionPattern(negative(), two()).$render(),
+		py.build.unionPattern({ patterns: [two(), negative()] }).$render(),
+		pattern.$with.patterns(negative(), two()).$render(),
 		py.build.suiteInline(statements).$render()
 	];
 }
@@ -30,9 +30,9 @@ export function otherEnvelopesAndKindsRefused(): void {
 	const statements = py.parse('a; b\n').statements()[0]!;
 	if (!py.is.simpleStatements(statements)) return;
 	// @ts-expect-error a simple_statements envelope is not a simple_pattern's
-	pyStrict.build.unionPattern({ left: statements, right: two() });
+	pyStrict.build.unionPattern(statements, two());
 	// @ts-expect-error a Parameters node is neither a simple pattern arm nor its envelope
-	pyStrict.build.unionPattern({ left: py.build.parameters(), right: two() });
+	pyStrict.build.unionPattern(py.build.parameters(), two());
 	// @ts-expect-error a simple_pattern envelope is not a simple_statements'
 	py.build.suiteInline(negative());
 }

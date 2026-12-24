@@ -34,7 +34,7 @@ export const buildTypeItem = dispatched(() => backend().buildTypeItem);
 export const buildFunctionItem = dispatched(() => backend().buildFunctionItem);
 export const buildFunctionSignatureItem = dispatched(() => backend().buildFunctionSignatureItem);
 export const buildWhereClause = dispatched(() => backend().buildWhereClause);
-export const buildWherePredicate = dispatched(() => backend().buildWherePredicate);
+export const buildImplItem = dispatched(() => backend().buildImplItem);
 export const buildTraitItem = dispatched(() => backend().buildTraitItem);
 export const buildAssociatedType = dispatched(() => backend().buildAssociatedType);
 export const buildTraitBounds = dispatched(() => backend().buildTraitBounds);
@@ -57,10 +57,8 @@ export const buildParameter = dispatched(() => backend().buildParameter);
 export const buildExternModifier = dispatched(() => backend().buildExternModifier);
 export const buildVisibilityModifier = dispatched(() => backend().buildVisibilityModifier);
 export const buildBracketedType = dispatched(() => backend().buildBracketedType);
-export const buildQualifiedType = dispatched(() => backend().buildQualifiedType);
 export const buildLifetime = dispatched(() => backend().buildLifetime);
 export const buildArrayType = dispatched(() => backend().buildArrayType);
-export const buildForLifetimes = dispatched(() => backend().buildForLifetimes);
 export const buildTupleType = dispatched(() => backend().buildTupleType);
 export const buildUnitType = O.buildUnitType;
 export const buildGenericFunction = dispatched(() => backend().buildGenericFunction);
@@ -152,16 +150,20 @@ export const buildWherePredicates = dispatched(() => backend().buildWherePredica
 export const buildTypeParametersElements = dispatched(() => backend().buildTypeParametersElements);
 export const buildUseClauses = dispatched(() => backend().buildUseClauses);
 export const buildParametersElements = dispatched(() => backend().buildParametersElements);
-export const buildLifetimes = dispatched(() => backend().buildLifetimes);
-export const buildTypes = dispatched(() => backend().buildTypes);
 export const buildUseBoundsElements = dispatched(() => backend().buildUseBoundsElements);
 export const buildTypeArgumentsElements = dispatched(() => backend().buildTypeArgumentsElements);
 export const buildArgumentsElements = dispatched(() => backend().buildArgumentsElements);
 export const buildFieldInitializerListElements = dispatched(() => backend().buildFieldInitializerListElements);
-export const buildTuplePatternElements = dispatched(() => backend().buildTuplePatternElements);
 export const buildPatterns = dispatched(() => backend().buildPatterns);
 export const buildStructPatternElements = dispatched(() => backend().buildStructPatternElements);
 export const buildUseWildcardGroup = dispatched(() => backend().buildUseWildcardGroup);
+export const buildOrPatternElements = dispatched(() => backend().buildOrPatternElements);
+export const buildDynamicTypeElements = dispatched(() => backend().buildDynamicTypeElements);
+export const buildAbstractTypeElements = dispatched(() => backend().buildAbstractTypeElements);
+export const buildBoundedTypeElements = dispatched(() => backend().buildBoundedTypeElements);
+export const buildParenthesizedType = dispatched(() => backend().buildParenthesizedType);
+export const buildTupleTypeElements = dispatched(() => backend().buildTupleTypeElements);
+export const buildSliceType = dispatched(() => backend().buildSliceType);
 export const buildAttributedElement = dispatched(() => backend().buildAttributedElement);
 export const buildArrayExpressionListElements = dispatched(() => backend().buildArrayExpressionListElements);
 export const buildTupleExpressionElements = dispatched(() => backend().buildTupleExpressionElements);
@@ -188,17 +190,15 @@ export const buildReferenceExpressionMut = dispatched(() => backend().buildRefer
 export const buildReferenceExpressionBare = dispatched(() => backend().buildReferenceExpressionBare);
 export const buildImplItemPositiveClause = dispatched(() => backend().buildImplItemPositiveClause);
 export const buildImplItemNegativeClause = dispatched(() => backend().buildImplItemNegativeClause);
-export const buildImplItemBody = dispatched(() => backend().buildImplItemBody);
-export const buildImplItemSemi = dispatched(() => backend().buildImplItemSemi);
 export const buildVisibilityModifierPubScopeInPath = dispatched(() => backend().buildVisibilityModifierPubScopeInPath);
 export const buildVisibilityModifierPubScope = dispatched(() => backend().buildVisibilityModifierPubScope);
 export const buildVisibilityModifierPub = dispatched(() => backend().buildVisibilityModifierPub);
 export const buildFunctionTypeTraitForm = dispatched(() => backend().buildFunctionTypeTraitForm);
 export const buildFunctionTypeFnForm = dispatched(() => backend().buildFunctionTypeFnForm);
+export const buildWherePredicateLifetime = dispatched(() => backend().buildWherePredicateLifetime);
+export const buildWherePredicateTypeBound = dispatched(() => backend().buildWherePredicateTypeBound);
 export const buildModItemExternal = dispatched(() => backend().buildModItemExternal);
 export const buildModItemInline = dispatched(() => backend().buildModItemInline);
-export const buildOrPatternBinary = dispatched(() => backend().buildOrPatternBinary);
-export const buildOrPatternPrefix = dispatched(() => backend().buildOrPatternPrefix);
 export const buildPointerTypeConst = dispatched(() => backend().buildPointerTypeConst);
 export const buildPointerTypeMut = dispatched(() => backend().buildPointerTypeMut);
 export const buildRangeExpressionBounded = dispatched(() => backend().buildRangeExpressionBounded);
@@ -217,12 +217,6 @@ export const buildLineCommentRegular = dispatched(() => backend().buildLineComme
 export const buildBlockCommentDocOuter = dispatched(() => backend().buildBlockCommentDocOuter);
 export const buildBlockCommentDocInner = dispatched(() => backend().buildBlockCommentDocInner);
 export const buildBlockCommentRegular = dispatched(() => backend().buildBlockCommentRegular);
-export const buildTokenTreePatternParen = dispatched(() => backend().buildTokenTreePatternParen);
-export const buildTokenTreePatternBracket = dispatched(() => backend().buildTokenTreePatternBracket);
-export const buildTokenTreePatternBrace = dispatched(() => backend().buildTokenTreePatternBrace);
-export const buildTokenTreeParen = dispatched(() => backend().buildTokenTreeParen);
-export const buildTokenTreeBracket = dispatched(() => backend().buildTokenTreeBracket);
-export const buildTokenTreeBrace = dispatched(() => backend().buildTokenTreeBrace);
 export const buildDelimTokenTreeParen = dispatched(() => backend().buildDelimTokenTreeParen);
 export const buildDelimTokenTreeBracket = dispatched(() => backend().buildDelimTokenTreeBracket);
 export const buildDelimTokenTreeBrace = dispatched(() => backend().buildDelimTokenTreeBrace);
@@ -240,14 +234,19 @@ export const buildStructItemUnit = dispatched(() => backend().buildStructItemUni
 export const buildAttributedFieldDeclaration = dispatched(() => backend().buildAttributedFieldDeclaration);
 export const buildAttributedEnumVariant = dispatched(() => backend().buildAttributedEnumVariant);
 export const buildAttributedParameter = dispatched(() => backend().buildAttributedParameter);
-export const buildAttributedTypeParameter = dispatched(() => backend().buildAttributedTypeParameter);
 export const buildArgument = dispatched(() => backend().buildArgument);
 export const buildAttributedOrderedField = dispatched(() => backend().buildAttributedOrderedField);
 export const buildTypeArgument = dispatched(() => backend().buildTypeArgument);
 export const buildMatchBlockArms = dispatched(() => backend().buildMatchBlockArms);
+export const buildParenthesizedTraitBound = dispatched(() => backend().buildParenthesizedTraitBound);
 export const buildWildcardPattern = O.buildWildcardPattern;
-export const buildArrayExpressionSemi = dispatched(() => backend().buildArrayExpressionSemi);
+export const buildParenthesizedPattern = dispatched(() => backend().buildParenthesizedPattern);
+export const buildOrPatternList = dispatched(() => backend().buildOrPatternList);
+export const buildOrPatternPrefix = dispatched(() => backend().buildOrPatternPrefix);
+export const buildTuplePatternElements = dispatched(() => backend().buildTuplePatternElements);
+export const buildArrayExpressionRepeat = dispatched(() => backend().buildArrayExpressionRepeat);
 export const buildArrayExpressionList = dispatched(() => backend().buildArrayExpressionList);
+export const buildAttributedTypeParameter = dispatched(() => backend().buildAttributedTypeParameter);
 export const buildFloatLiteral = dispatched(() => backend().buildFloatLiteral);
 export const buildStringContent = dispatched(() => backend().buildStringContent);
 export const buildRawStringLiteralContent = dispatched(() => backend().buildRawStringLiteralContent);
@@ -272,10 +271,16 @@ export const buildAttributedParameterReceiver = dispatched(() => backend().build
 export const buildParametersElementsReceiver = dispatched(() => backend().buildParametersElementsReceiver);
 export const buildParametersElementsReceiverGroup = dispatched(() => backend().buildParametersElementsReceiverGroup);
 export const buildErrorSentinel = dispatched(() => backend().buildErrorSentinel);
+export const buildParenTokenTreeMacro = dispatched(() => backend().buildParenTokenTreeMacro);
+export const buildBracketTokenTreeMacro = dispatched(() => backend().buildBracketTokenTreeMacro);
+export const buildBraceTokenTreeMacro = dispatched(() => backend().buildBraceTokenTreeMacro);
 export const buildSelfModule = O.buildSelfModule;
 export const buildQualifiedIdentifier = dispatched(() => backend().buildQualifiedIdentifier);
 export const buildCrateVisibilityModifier = O.buildCrateVisibilityModifier;
+export const buildMacroType = dispatched(() => backend().buildMacroType);
 export const buildClosureParameter = dispatched(() => backend().buildClosureParameter);
+export const buildConstPattern = dispatched(() => backend().buildConstPattern);
+export const buildMacroPattern = dispatched(() => backend().buildMacroPattern);
 export const buildMethodDeclaration = dispatched(() => backend().buildMethodDeclaration);
 export const buildSignatureMethodDeclaration = dispatched(() => backend().buildSignatureMethodDeclaration);
 
@@ -307,7 +312,7 @@ export const _factoryMap = {
 	function_item: buildFunctionItem,
 	function_signature_item: buildFunctionSignatureItem,
 	where_clause: buildWhereClause,
-	where_predicate: buildWherePredicate,
+	impl_item: buildImplItem,
 	trait_item: buildTraitItem,
 	associated_type: buildAssociatedType,
 	trait_bounds: buildTraitBounds,
@@ -330,10 +335,8 @@ export const _factoryMap = {
 	extern_modifier: buildExternModifier,
 	visibility_modifier: buildVisibilityModifier,
 	bracketed_type: buildBracketedType,
-	qualified_type: buildQualifiedType,
 	lifetime: buildLifetime,
 	array_type: buildArrayType,
-	for_lifetimes: buildForLifetimes,
 	tuple_type: buildTupleType,
 	unit_type: buildUnitType,
 	generic_function: buildGenericFunction,
@@ -423,16 +426,20 @@ export const _factoryMap = {
 	type_parameters_elements: buildTypeParametersElements,
 	use_clauses: buildUseClauses,
 	parameters_elements: buildParametersElements,
-	lifetimes: buildLifetimes,
-	types: buildTypes,
 	use_bounds_elements: buildUseBoundsElements,
 	type_arguments_elements: buildTypeArgumentsElements,
 	arguments_elements: buildArgumentsElements,
 	field_initializer_list_elements: buildFieldInitializerListElements,
-	tuple_pattern_elements: buildTuplePatternElements,
 	patterns: buildPatterns,
 	struct_pattern_elements: buildStructPatternElements,
 	use_wildcard_group: buildUseWildcardGroup,
+	or_pattern_elements: buildOrPatternElements,
+	dynamic_type_elements: buildDynamicTypeElements,
+	abstract_type_elements: buildAbstractTypeElements,
+	bounded_type_elements: buildBoundedTypeElements,
+	parenthesized_type: buildParenthesizedType,
+	tuple_type_elements: buildTupleTypeElements,
+	slice_type: buildSliceType,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -459,17 +466,15 @@ export const _factoryMap = {
 	reference_expression_bare: buildReferenceExpressionBare,
 	impl_item_positive_clause: buildImplItemPositiveClause,
 	impl_item_negative_clause: buildImplItemNegativeClause,
-	impl_item_body: buildImplItemBody,
-	impl_item_semi: buildImplItemSemi,
 	visibility_modifier_pub_scope_in_path: buildVisibilityModifierPubScopeInPath,
 	visibility_modifier_pub_scope: buildVisibilityModifierPubScope,
 	visibility_modifier_pub: buildVisibilityModifierPub,
 	function_type_trait_form: buildFunctionTypeTraitForm,
 	function_type_fn_form: buildFunctionTypeFnForm,
+	where_predicate_lifetime: buildWherePredicateLifetime,
+	where_predicate_type_bound: buildWherePredicateTypeBound,
 	mod_item_external: buildModItemExternal,
 	mod_item_inline: buildModItemInline,
-	or_pattern_binary: buildOrPatternBinary,
-	or_pattern_prefix: buildOrPatternPrefix,
 	pointer_type_const: buildPointerTypeConst,
 	pointer_type_mut: buildPointerTypeMut,
 	range_expression_bounded: buildRangeExpressionBounded,
@@ -488,12 +493,6 @@ export const _factoryMap = {
 	block_comment_doc_outer: buildBlockCommentDocOuter,
 	block_comment_doc_inner: buildBlockCommentDocInner,
 	block_comment_regular: buildBlockCommentRegular,
-	token_tree_pattern_paren: buildTokenTreePatternParen,
-	token_tree_pattern_bracket: buildTokenTreePatternBracket,
-	token_tree_pattern_brace: buildTokenTreePatternBrace,
-	token_tree_paren: buildTokenTreeParen,
-	token_tree_bracket: buildTokenTreeBracket,
-	token_tree_brace: buildTokenTreeBrace,
 	delim_token_tree_paren: buildDelimTokenTreeParen,
 	delim_token_tree_bracket: buildDelimTokenTreeBracket,
 	delim_token_tree_brace: buildDelimTokenTreeBrace,
@@ -511,14 +510,19 @@ export const _factoryMap = {
 	attributed_field_declaration: buildAttributedFieldDeclaration,
 	attributed_enum_variant: buildAttributedEnumVariant,
 	attributed_parameter: buildAttributedParameter,
-	attributed_type_parameter: buildAttributedTypeParameter,
 	argument: buildArgument,
 	attributed_ordered_field: buildAttributedOrderedField,
 	type_argument: buildTypeArgument,
 	match_block_arms: buildMatchBlockArms,
+	parenthesized_trait_bound: buildParenthesizedTraitBound,
 	wildcard_pattern: buildWildcardPattern,
-	array_expression_semi: buildArrayExpressionSemi,
+	parenthesized_pattern: buildParenthesizedPattern,
+	or_pattern_list: buildOrPatternList,
+	or_pattern_prefix: buildOrPatternPrefix,
+	tuple_pattern_elements: buildTuplePatternElements,
+	array_expression_repeat: buildArrayExpressionRepeat,
 	array_expression_list: buildArrayExpressionList,
+	attributed_type_parameter: buildAttributedTypeParameter,
 	float_literal: buildFloatLiteral,
 	string_content: buildStringContent,
 	raw_string_literal_content: buildRawStringLiteralContent,
@@ -543,10 +547,16 @@ export const _factoryMap = {
 	parameters_elements_receiver: buildParametersElementsReceiver,
 	parameters_elements_receiver_group: buildParametersElementsReceiverGroup,
 	_error_sentinel: buildErrorSentinel,
+	paren_token_tree_macro: buildParenTokenTreeMacro,
+	bracket_token_tree_macro: buildBracketTokenTreeMacro,
+	brace_token_tree_macro: buildBraceTokenTreeMacro,
 	self_module: buildSelfModule,
 	qualified_identifier: buildQualifiedIdentifier,
 	crate_visibility_modifier: buildCrateVisibilityModifier,
+	macro_type: buildMacroType,
 	closure_parameter: buildClosureParameter,
+	const_pattern: buildConstPattern,
+	macro_pattern: buildMacroPattern,
 	method_declaration: buildMethodDeclaration,
 	signature_method_declaration: buildSignatureMethodDeclaration
 } as const;
