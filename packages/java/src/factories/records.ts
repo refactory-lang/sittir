@@ -2246,6 +2246,7 @@ function withUnqualifiedObjectCreationExpression(node: object, setter: string, a
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildTypeArguments(),
 							make: buildTypeArguments
 						},
 						(value?: Admit<T.TypeArguments>) =>
@@ -2292,6 +2293,7 @@ function withUnqualifiedObjectCreationExpression(node: object, setter: string, a
 							kind: TSKindId.ClassBody as const,
 							items: 'classBodyDeclarations',
 							optional: true,
+							empty: () => buildClassBody(),
 							make: buildClassBody
 						},
 						(value?: Admit<T.ClassBody>) =>
@@ -2939,6 +2941,7 @@ function withMethodReference(node: object, setter: string, args: readonly unknow
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildTypeArguments(),
 							make: buildTypeArguments
 						},
 						(value?: Admit<T.TypeArguments>) =>
@@ -8837,6 +8840,7 @@ function withEnumConstant(node: object, setter: string, args: readonly unknown[]
 							kind: TSKindId.ArgumentList as const,
 							items: 'expressions',
 							optional: true,
+							empty: () => buildArgumentList(),
 							make: buildArgumentList
 						},
 						(value?: Admit<T.ArgumentList>) => buildEnumConstant$set(node, 'arguments', { arguments: value })
@@ -8854,6 +8858,7 @@ function withEnumConstant(node: object, setter: string, args: readonly unknown[]
 							kind: TSKindId.ClassBody as const,
 							items: 'classBodyDeclarations',
 							optional: true,
+							empty: () => buildClassBody(),
 							make: buildClassBody
 						},
 						(value?: Admit<T.ClassBody>) => buildEnumConstant$set(node, 'body', { body: value })
@@ -14717,6 +14722,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 							items: 'statements',
 							nests: true,
 							optional: true,
+							empty: () => buildBlock(),
 							make: buildBlock
 						},
 						(value?: Admit<T.Block>) => buildMethodDeclaration$set(node, 'body', { body: value })
@@ -17396,6 +17402,7 @@ function withExplicitConstructorInvocationArm1(node: object, setter: string, arg
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildTypeArguments(),
 							make: buildTypeArguments
 						},
 						(value?: Admit<T.TypeArguments>) =>
@@ -17527,6 +17534,7 @@ function withExplicitConstructorInvocationArm2(node: object, setter: string, arg
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildTypeArguments(),
 							make: buildTypeArguments
 						},
 						(value?: Admit<T.TypeArguments>) =>
@@ -18049,6 +18057,7 @@ function withObjectCreationExpressionArm(node: object, setter: string, args: rea
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildTypeArguments(),
 							make: buildTypeArguments
 						},
 						(value?: Admit<T.TypeArguments>) =>
@@ -18114,6 +18123,7 @@ function withObjectCreationExpressionArm(node: object, setter: string, args: rea
 							kind: TSKindId.ClassBody as const,
 							items: 'classBodyDeclarations',
 							optional: true,
+							empty: () => buildClassBody(),
 							make: buildClassBody
 						},
 						(value?: Admit<T.ClassBody>) =>
@@ -18259,6 +18269,7 @@ function withMethodInvocationArm(node: object, setter: string, args: readonly un
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildTypeArguments(),
 							make: buildTypeArguments
 						},
 						(value?: Admit<T.TypeArguments>) =>

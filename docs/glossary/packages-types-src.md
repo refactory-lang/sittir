@@ -262,7 +262,7 @@ Marks a kind that reads as a list, a separated list or a list owner: the item ty
 
 ### `packages/types/src/node-surface.ts::ListSlotHint`
 
-Marks a slot that holds a list, carrying the arguments of the kind its setter builds (`Args`, that kind's `BuildArgs`). Stamped per slot under the reserved `$listSlots` key of `__slotHints__`. The slot's setter (`ItemsSetter`) takes the same arguments as that kind's strict builder, so `$with.<slot>` is that builder. The kind is either the slot's own list kind or the list a chain of wrappers holds (`hoistedListKind`); a builder whose sole slot repeats counts as a list (`buildsFromItems`). When a wrapper above the list is optional, `Args` adds `[]`, so the empty call drops the optional wrapper. The whole node and, on an optional slot, no argument stay separate setter forms.
+Marks a slot that holds a list, carrying the arguments of the kind its setter builds (`Args`, that kind's `BuildArgs`). Stamped per slot under the reserved `$listSlots` key of `__slotHints__`. The slot's setter (`ItemsSetter`) takes the same arguments as that kind's strict builder, so `$with.<slot>` is that builder. The kind is either the slot's own list kind or the list a chain of wrappers holds (`hoistedListKind`); a builder whose sole slot repeats counts as a list (`buildsFromItems`). When a wrapper above the list is optional, `Args` adds `[]`, so the empty call drops the optional wrapper. An empty array is among `Args` where it builds something. Where it leaves an optional slot out, `Cleared` is true instead, and the slot of the result reads as `undefined`. The whole node and, on an optional slot, no argument stay separate setter forms.
 
 ### `packages/types/src/node-surface.ts::FlatShapesOf`
 
@@ -348,7 +348,7 @@ A list's options bag where a caller passes it: a list slot's setter and a genera
 
 ### `packages/types/src/node-surface.ts::SlotSetterOf`
 
-A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`.
+A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`. Where an empty array leaves the slot out (`ListSlotHint`'s `Cleared`), `ClearingSetter` takes it. It stands between the two, because a value typed `any` picks the first signature and `SetterResults` reads the last.
 
 ### `packages/types/src/node-surface.ts::WithNode`
 

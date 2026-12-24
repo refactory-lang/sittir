@@ -2306,6 +2306,7 @@ function buildTryStatement$with(node: Held, setter: string, args: readonly unkno
 					items: 'statements',
 					nests: true,
 					optional: true,
+					empty: () => buildFinallyClause(buildStatementBlock()),
 					make: buildStatementBlock
 				},
 				handle,
@@ -5780,6 +5781,7 @@ function buildNewExpression$with(node: Held, setter: string, args: readonly unkn
 							kind: TSKindId.Arguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildArguments(),
 							make: buildArguments
 						},
 						(value?: Admit<T.Arguments>) => buildNewExpression({ ...config, arguments: value })
@@ -9052,6 +9054,7 @@ function buildModule$with(node: Held, setter: string, args: readonly unknown[]):
 							items: 'statements',
 							nests: true,
 							optional: true,
+							empty: () => buildStatementBlock(),
 							make: buildStatementBlock
 						},
 						(value?: Admit<T.StatementBlock>) => buildModule({ ...config, body: value })
@@ -9131,6 +9134,7 @@ function buildInternalModule$with(node: Held, setter: string, args: readonly unk
 							items: 'statements',
 							nests: true,
 							optional: true,
+							empty: () => buildStatementBlock(),
 							make: buildStatementBlock
 						},
 						(value?: Admit<T.StatementBlock>) => buildInternalModule({ ...config, body: value })
@@ -15571,6 +15575,7 @@ function buildImportType$with(node: Held, setter: string, args: readonly unknown
 							kind: TSKindId.ImportTypeAttributes as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildImportTypeAttributes(),
 							make: buildImportTypeAttributes
 						},
 						(value?: Admit<T.ImportTypeAttributes>) => buildImportType({ ...config, attributes: value })

@@ -4806,7 +4806,7 @@ export const forStatement$initializer = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['initializer'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), initializer: _c(child)(...seat) }, options);
 	};
 };
@@ -4906,7 +4906,7 @@ export const globalAttribute$attributes = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['attributes'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), attributes: _c(child)(...seat) }, options);
 	};
 };
@@ -5024,7 +5024,7 @@ export const attributeList$attributes = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['attributes'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), attributes: _c(child)(...seat) }, options);
 	};
 };
@@ -5597,7 +5597,7 @@ export const listPattern$elements = <PF extends (config: never) => unknown, CF e
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['elements'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), elements: _c(child)(...seat) }, options);
 	};
 };
@@ -5712,7 +5712,7 @@ export const switchExpression$switchExpressionArms = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['switchExpressionArms'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), switchExpressionArms: _c(child)(...seat) }, options);
 	};
 };
@@ -5761,7 +5761,7 @@ export const withExpression$withInitializers = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['withInitializers'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), withInitializers: _c(child)(...seat) }, options);
 	};
 };

@@ -824,7 +824,7 @@ function tupleShape(k: string, m: string): SeatShape {
 			`	return (config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (config === undefined) return ${CALL_PO('config')};`,
 			`		const seat = _o(config)[${asciiJson(k)}];`,
-			`		if (!Array.isArray(seat)) return ${CALL_PO('config')};`,
+			`		if (!Array.isArray(seat) || seat.length === 0) return ${CALL_PO('config')};`,
 			`		return ${CALL_PO(`{ ..._o(config), ${k}: ${CALL_C}(...seat) }`)};`,
 			`	};`,
 			`};`

@@ -59,7 +59,7 @@ import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { chainHeldBy, heldListItems, heldSlotsOf, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf } from './factories.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, listSlotHints, type ListSlotHintFacts, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf } from './factories.ts';
 import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
@@ -183,7 +183,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		emitInterface(
 			lines,
 			node,
-			nodeMap,
+			config,
 			stampedDiscriminantType(node.kind, nodeMap, kindEntries),
 			kindEntries,
 			wordUnions,
@@ -970,12 +970,13 @@ class InternedUnions {
 function emitInterface(
 	lines: TypesLines,
 	node: StructuralNode,
-	nodeMap: NodeMap,
+	ctx: InnerSideCtx,
 	kindDiscriminant: TypeExpression,
 	kindEntries: readonly KindEnumEntry[],
 	wordUnions: InternedUnions,
 	nodeUnions: InternedUnions
 ): void {
+	const { nodeMap } = ctx;
 	const slots = storageNodeOf(node).slots;
 	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
 	const storageTypeOf = (s: AssembledNonterminal): TypeExpression => storageFieldType(s, nodeMap, fieldType(s, nodeMap, narrowing, kindEntries), kindEntries, narrowing);
@@ -991,7 +992,7 @@ function emitInterface(
 		if (storageNodeOf(node) instanceof AssembledList) members.push(...listOptionStorageSignatures(separatedListSurface(node as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries)));
 		members.push({ name: '__slotNames__', readonly: true, optional: true, type: objectType(slots.map((f) => ({ name: propertyName(f.storageKey), readonly: true, type: literalType(f.propertyName) }))) });
 		members.push(...fieldInputHintMembers(slots, node.kind, nodeMap, kindEntries, narrowing, storageElementType, wordUnions, nodeUnions));
-		members.push(...slotHintMembers(node, nodeMap, kindEntries));
+		members.push(...slotHintMembers(node, ctx, kindEntries));
 		if (aliasContentType(node, nodeMap, kindEntries) !== undefined) {
 			members.push({ name: '__aliasContent__', readonly: true, optional: true, type: qualifiedIdentifier(node.typeName, 'Types') });
 		}
@@ -1160,10 +1161,17 @@ function narrowingType(member: AssembledNode, slots: readonly (readonly [accesso
 	]);
 }
 
-function slotHintMembers(node: StructuralNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): PropertySignature[] {
+function listSlotHintType({ holder, kind, empty }: ListSlotHintFacts, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
+	const args = heldArgumentsType(holder, kind, 'BuildArgs', nodeMap, kindEntries);
+	if (empty === 'cleared') return genericType('ListSlotHint', args, literalType(true));
+	return genericType('ListSlotHint', unionType([args, ...(empty === 'emptied' ? [tupleType([])] : []), ...(empty === 'refused' ? [] : [tupleType([readonlyType(tupleType([]))])])]));
+}
+
+function slotHintMembers(node: StructuralNode, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[]): PropertySignature[] {
+	const { nodeMap } = ctx;
 	const setters = builtTypeSurfaceOf(node, nodeMap, kindEntries)?.setters ?? [];
 	const view = listViewHint(node, nodeMap, kindEntries);
-	const listSlots = listSlotHints(node, nodeMap);
+	const listSlots = listSlotHints(node, ctx);
 	const groupSeats = groupSeatHints(node, nodeMap, kindEntries);
 	if (setters.length === 0 && view === undefined) return [];
 	const entries: PropertySignature[] = [];
@@ -1207,7 +1215,7 @@ function slotHintMembers(node: StructuralNode, nodeMap: NodeMap, kindEntries: re
 		entries.push({ name: '$clears', readonly: true, type: objectType([...clears].map(([slot, cleared]) => ({ name: propertyName(slot), readonly: true, type: stringUnionType(cleared) }))) });
 	}
 	if (listSlots.length > 0) {
-		entries.push({ name: '$listSlots', readonly: true, type: objectType(listSlots.map((hint) => ({ name: propertyName(hint.slot), readonly: true, type: genericType('ListSlotHint', unionType([heldArgumentsType(hint.holder, hint.kind, 'BuildArgs', nodeMap, kindEntries), ...(hint.empty ? [tupleType([])] : [])])) }))) });
+		entries.push({ name: '$listSlots', readonly: true, type: objectType(listSlots.map((hint) => ({ name: propertyName(hint.slot), readonly: true, type: listSlotHintType(hint, nodeMap, kindEntries) }))) });
 	}
 	return [{ name: '__slotHints__', readonly: true, optional: true, type: objectType(entries) }];
 }

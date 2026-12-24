@@ -80,13 +80,13 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 		it(`${grammar}: every slot that holds a list is stamped with its held kind's builder arguments and wired to its builder`, () => {
 			const nodeMap = nodeMaps[grammar]!;
 			const types = typeSources(grammar);
-			const parents = [...nodeMap.nodes.values()].filter((node) => listSlotHints(node, nodeMap).length > 0);
+			const parents = [...nodeMap.nodes.values()].filter((node) => listSlotHints(node, { nodeMap }).length > 0);
 			if (['rust', 'python', 'typescript'].includes(grammar)) expect(parents.length).toBeGreaterThan(0);
 			for (const node of parents) {
 				const block = compact(interfaceBlock(types, node.typeName));
-				for (const hint of listSlotHints(node, nodeMap)) {
+				for (const hint of listSlotHints(node, { nodeMap })) {
 					expect(compact(types), `${hint.kind.typeName} builder arguments`).toContain(`exportnamespace${hint.kind.typeName}{`);
-					expect(block, `${node.kind}.${hint.slot}`).toContain(`readonly${hint.slot}:ListSlotHint<T.${hint.kind.typeName}.BuildArgs${hint.empty ? '|[]' : ''}>;`);
+					expect(block, `${node.kind}.${hint.slot}`).toContain(`readonly${hint.slot}:ListSlotHint<T.${hint.kind.typeName}.BuildArgs${{ refused: '', cleared: ',true', kept: '|[readonly[]]', emptied: '|[]|[readonly[]]' }[hint.empty]}>;`);
 				}
 			}
 			const stamped = [...types.matchAll(/readonly \$listSlots: \{/g)];
@@ -94,7 +94,7 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 			for (const file of ['wrap.ts', 'factories/objects.ts']) {
 				const text = read(grammar, file);
 				const wired = [...text.matchAll(/kind: TSKindId\.(\w+) as const,\s*items: '(\w+)',\s*(?:nests: true,\s*)?optional: (?:true|false),\s*(?:empty: \(\) => [\w.()]+,\s*)?make:/g)];
-				expect(wired, file).toHaveLength(parents.reduce((total, node) => total + listSlotHints(node, nodeMap).length, 0));
+				expect(wired, file).toHaveLength(parents.reduce((total, node) => total + listSlotHints(node, { nodeMap }).length, 0));
 				for (const [, kind, items] of wired) expect(functionsOf(text, new RegExp(`^function (?:build|wrap)${kind}\\$with\\(`)).join(''), `${kind}.${items} takes the list's items`).toContain(`case '${items}':`);
 			}
 		});

@@ -834,7 +834,7 @@ export function emptyArrayIsAbsent(slot: AssembledNonterminal, ctx: InnerSideCtx
 	return !(isWrapChildrenKind(branchKinds[0]!, only, nodeMap, kindEntries) && holdsList(only, nodeMap) && standsEmpty(only, ctx));
 }
 
-function standsEmpty(kind: AssembledNode, ctx: InnerSideCtx, within: ReadonlySet<AssembledNode> = new Set()): boolean {
+export function standsEmpty(kind: AssembledNode, ctx: InnerSideCtx, within: ReadonlySet<AssembledNode> = new Set()): boolean {
 	if (emptyForms(ctx).has(kind.kind)) return true;
 	const needed = within.has(kind) ? [] : storageNodeOf(kind).slots.filter((slot) => !canBeEmpty(slot));
 	return needed.length > 0 && needed.every((slot) => {

@@ -2210,7 +2210,7 @@ export const formalParametersElementsReceiver$formalParametersElementsReceiverGr
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['formalParametersElementsReceiverGroup'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(
 			parent,
 			{ ..._o(config), formalParametersElementsReceiverGroup: _c(child)(...seat) },

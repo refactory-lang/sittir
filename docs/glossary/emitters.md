@@ -7460,7 +7460,7 @@ A kind with setters, or that owns a list, stamps `__slotHints__` (`slotHintMembe
 
 ### `packages/codegen/src/emitters/types.ts::slotHintMembers`
 
-Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
+Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back; an empty array is the list slot's to take), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
 
 ### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantType`
 
@@ -11235,7 +11235,8 @@ Refuses a declared form whose name a route of the kind already has, naming the f
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::tupleShape`
 
 The method behind a tuple seat: destructure the slot, spread it into the
-child, hand the rest to the parent. An array in that slot is the seated form
+child, hand the rest to the parent. An array in that slot is the seated form,
+except an empty one, which the parent's own coercer reads (`emptyArrayIsAbsent`),
 and anything else is the parent's own input, which is what keeps the nested
 call (`fields: ir.structPatternElements.strict(a, b)`) working alongside it.
 
@@ -12533,11 +12534,24 @@ The options a separated list's factory takes, each with the expression a list ow
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotTargets`
 
-The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, or whose wrapper chain leads to such a kind (`hoistedListKind`). Each is paired with that kind, the slot that holds it, the wrappers around it, and `emptied`: the wrappers down to the first that can do without what it holds, or `undefined` where each needs it. A list that needs an item gets those wrappers in its spec as `empty`, a call that builds them with nothing inside, and a setter given an empty array uses it. A chain whose items are already wrapped in a list further up is not a target.
+The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, or whose wrapper chain leads to such a kind (`hoistedListKind`). Each is paired with that kind, the slot that holds it, the wrappers around it, and `emptied`: the wrappers down to the first that can do without what it holds, or `undefined` where each needs it. `clears` says that an empty array leaves the slot out: it is optional, and what it holds has no empty form (`shared.ts::standsEmpty`), the rule the coercers follow too. A chain whose items are already wrapped in a list further up is not a target.
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotHints`
 
-The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, the slot that holds that kind (`holder`: the slot itself, or the last one on its wrapper chain above the list), and whether the empty call is allowed. `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the arguments `heldArgumentsType` gives for the kind in `holder`, adding `| []` when the empty call is allowed), so the slot's setter takes the kind's builder arguments, narrowed where the slot holds a copy that narrows the list.
+The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, the slot that holds that kind (`holder`: the slot itself, or the last one on its wrapper chain above the list), and what an empty array does there (`empty`). `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the arguments `heldArgumentsType` gives for the kind in `holder`), so the slot's setter takes the kind's builder arguments, narrowed where the slot holds a copy that narrows the list.
+
+### `packages/codegen/src/emitters/factories.ts::ListSlotHintFacts`
+
+One slot of `listSlotHints`. `empty` is what the slot's setter makes of an empty array:
+
+- `cleared`: the slot is left out, as with no argument.
+- `emptied`: a wrapper stays, without the list. The setter also takes no argument there.
+- `kept`: the array builds the list, or the wrapper around it, with nothing in it.
+- `refused`: the slot needs the list, and the list needs an item.
+
+### `packages/codegen/src/emitters/factories.ts::emptyListText`
+
+The `empty` part of a list slot's spec: a call that builds what an empty array stands for, or nothing. An optional slot without it is cleared by an empty array. A list that needs an item gets only the wrappers that can do without it.
 
 ### `packages/codegen/src/emitters/factories.ts::ListViewFacts`
 

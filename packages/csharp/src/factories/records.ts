@@ -729,6 +729,7 @@ function withAttribute(node: object, setter: string, args: readonly unknown[]): 
 							kind: TSKindId.AttributeArgumentList as const,
 							items: 'attributeArguments',
 							optional: true,
+							empty: () => buildAttributeArgumentList(),
 							make: buildAttributeArgumentList
 						},
 						(value?: Admit<T.AttributeArgumentList>) =>
@@ -6104,6 +6105,7 @@ function withEventDeclaration(node: object, setter: string, args: readonly unkno
 							kind: TSKindId.AccessorList as const,
 							items: 'accessorDeclarations',
 							optional: true,
+							empty: () => buildAccessorList(),
 							make: buildAccessorList
 						},
 						(value?: Admit<T.AccessorList>) => buildEventDeclaration$set(node, 'accessors', { accessors: value })
@@ -6859,6 +6861,7 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 							kind: TSKindId.AccessorList as const,
 							items: 'accessorDeclarations',
 							optional: true,
+							empty: () => buildAccessorList(),
 							make: buildAccessorList
 						},
 						(value: Admit<T.AccessorList>) =>
@@ -14399,6 +14402,7 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 							kind: TSKindId.PositionalPatternClause as const,
 							items: 'subpatterns',
 							optional: true,
+							empty: () => buildPositionalPatternClause(),
 							make: buildPositionalPatternClause
 						},
 						(value?: Admit<T.PositionalPatternClause>) => (
@@ -14419,6 +14423,7 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 							kind: TSKindId.PropertyPatternClause as const,
 							items: 'subpatterns',
 							optional: true,
+							empty: () => buildPropertyPatternClause(),
 							make: buildPropertyPatternClause,
 							element: { make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } }
 						},
@@ -19115,6 +19120,7 @@ function withObjectCreationExpression(node: object, setter: string, args: readon
 							kind: TSKindId.ArgumentList as const,
 							items: 'arguments',
 							optional: true,
+							empty: () => buildArgumentList(),
 							make: buildArgumentList
 						},
 						(value?: Admit<T.ArgumentList>) =>
@@ -19134,6 +19140,7 @@ function withObjectCreationExpression(node: object, setter: string, args: readon
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) =>
@@ -19578,6 +19585,7 @@ function withArrayCreationExpression(node: object, setter: string, args: readonl
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) =>
@@ -19771,6 +19779,7 @@ function withAnonymousMethodExpression(node: object, setter: string, args: reado
 							kind: TSKindId.ParameterList as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildParameterList(),
 							make: buildParameterList
 						},
 						(value?: Admit<T.ParameterList>) =>
@@ -20354,6 +20363,7 @@ function withImplicitObjectCreationExpression(node: object, setter: string, args
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) =>
@@ -21681,6 +21691,7 @@ function withStackallocExpression(node: object, setter: string, args: readonly u
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) =>

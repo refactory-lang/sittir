@@ -3022,7 +3022,7 @@ export interface ExportClause {
 			}
 		>;
 		readonly $listSlots: {
-			readonly exportSpecifiers: ListSlotHint<T.ExportSpecifiers.BuildArgs>;
+			readonly exportSpecifiers: ListSlotHint<T.ExportSpecifiers.BuildArgs, true>;
 		};
 	};
 	readonly exportSpecifiers: () => NonEmptyArray<ExportSpecifier> | undefined;
@@ -3158,7 +3158,7 @@ export interface NamedImports {
 			}
 		>;
 		readonly $listSlots: {
-			readonly importSpecifiers: ListSlotHint<T.ImportSpecifiers.BuildArgs>;
+			readonly importSpecifiers: ListSlotHint<T.ImportSpecifiers.BuildArgs, true>;
 		};
 	};
 	readonly importSpecifiers: () => NonEmptyArray<ImportSpecifier> | undefined;
@@ -3200,7 +3200,7 @@ export interface ImportAttribute {
 			true
 		>;
 		readonly $listSlots: {
-			readonly elements: ListSlotHint<T.ImportAttributeElements.BuildArgs>;
+			readonly elements: ListSlotHint<T.ImportAttributeElements.BuildArgs, true>;
 		};
 	};
 	readonly operator: () => TSKindId.WithKeyword | TSKindId.AssertKeyword;
@@ -3560,7 +3560,7 @@ export interface SwitchStatement {
 		readonly value: SlotHint<T.ParenthesizedExpression>;
 		readonly body: SlotHint<NonNullable<T.SwitchStatement.Config>['body']>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.SwitchBody.BuildArgs>;
+			readonly body: ListSlotHint<T.SwitchBody.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly value: () => ParenthesizedExpression;
@@ -3934,8 +3934,8 @@ export interface TryStatement {
 		readonly handlers: SlotHint<T.CatchClause, true>;
 		readonly finalizer: SlotHint<NonNullable<T.TryStatement.Config>['finalizer'], true>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
-			readonly finalizer: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
+			readonly finalizer: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly body: () => StatementBlock;
@@ -4302,7 +4302,7 @@ export interface CatchClause {
 			true
 		>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly catchClauseGroup: () => CatchClauseGroup | undefined;
@@ -4324,7 +4324,7 @@ export interface FinallyClause {
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly body: () => StatementBlock;
@@ -4392,7 +4392,7 @@ export interface Object {
 			}
 		>;
 		readonly $listSlots: {
-			readonly properties: ListSlotHint<T.ObjectProperties.BuildArgs>;
+			readonly properties: ListSlotHint<T.ObjectProperties.BuildArgs, true>;
 		};
 	};
 	readonly properties: () => NonEmptyArray<Pair | SpreadElement | MethodDefinition | Identifier> | undefined;
@@ -4430,7 +4430,7 @@ export interface ObjectPattern {
 			}
 		>;
 		readonly $listSlots: {
-			readonly properties: ListSlotHint<T.ObjectPatternProperties.BuildArgs>;
+			readonly properties: ListSlotHint<T.ObjectPatternProperties.BuildArgs, true>;
 		};
 	};
 	readonly properties: () =>
@@ -4625,9 +4625,9 @@ export interface Class {
 		readonly heritage: SlotHint<NonNullable<T.Class.Config>['heritage'], true>;
 		readonly body: SlotHint<NonNullable<T.Class.Config>['body']>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly heritage: ListSlotHint<T.ImplementsClause.BuildArgs>;
-			readonly body: ListSlotHint<T.ClassBody.BuildArgs>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly heritage: ListSlotHint<T.ImplementsClause.BuildArgs, true>;
+			readonly body: ListSlotHint<T.ClassBody.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly attributes: () => readonly (
@@ -4712,9 +4712,9 @@ export interface ClassDeclaration {
 		readonly body: SlotHint<NonNullable<T.ClassDeclaration.Config>['body']>;
 		readonly terminator: SlotHint<NonNullable<T.ClassDeclaration.Options>['terminator'], true>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly heritage: ListSlotHint<T.ImplementsClause.BuildArgs>;
-			readonly body: ListSlotHint<T.ClassBody.BuildArgs>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly heritage: ListSlotHint<T.ImplementsClause.BuildArgs, true>;
+			readonly body: ListSlotHint<T.ClassBody.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly attributes: () => readonly (
@@ -4795,9 +4795,9 @@ export interface FunctionExpression {
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly async: () => boolean;
@@ -4863,9 +4863,9 @@ export interface FunctionDeclaration {
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly terminator: SlotHint<NonNullable<T.FunctionDeclaration.Options>['terminator'], true>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly async: () => boolean;
@@ -4927,9 +4927,9 @@ export interface GeneratorFunction {
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly async: () => boolean;
@@ -4995,9 +4995,9 @@ export interface GeneratorFunctionDeclaration {
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly terminator: SlotHint<NonNullable<T.GeneratorFunctionDeclaration.Options>['terminator'], true>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly async: () => boolean;
@@ -5102,8 +5102,8 @@ export interface NewExpression {
 		>;
 		readonly arguments: SlotHint<T.Arguments, true>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs>;
-			readonly arguments: ListSlotHint<T.Arguments.BuildArgs>;
+			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
+			readonly arguments: ListSlotHint<T.Arguments.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly callee: () => PrimaryExpression;
@@ -5801,8 +5801,8 @@ export interface DecoratorCallExpression {
 		>;
 		readonly arguments: SlotHint<NonNullable<T.DecoratorCallExpression.Config>['arguments']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs>;
-			readonly arguments: ListSlotHint<T.Arguments.BuildArgs>;
+			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
+			readonly arguments: ListSlotHint<T.Arguments.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly function: () => Identifier | QualifiedIdentifier;
@@ -5868,7 +5868,7 @@ export interface ClassStaticBlock {
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly terminator: SlotHint<NonNullable<T.ClassStaticBlock.Options>['terminator'], true>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly terminator: () => NonNullable<T.ClassStaticBlock.Options>['terminator'] | undefined;
@@ -6102,8 +6102,8 @@ export interface FunctionSignature {
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly terminator: SlotHint<NonNullable<T.FunctionSignature.Options>['terminator']>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
 		};
 	};
 	readonly async: () => boolean;
@@ -6460,7 +6460,7 @@ export interface ExtendsClauseSingle {
 			true
 		>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs>;
+			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
 		};
 	};
 	readonly value: () => Expression;
@@ -6601,9 +6601,9 @@ export interface AbstractClassDeclaration {
 		readonly heritage: SlotHint<NonNullable<T.AbstractClassDeclaration.Config>['heritage'], true>;
 		readonly body: SlotHint<NonNullable<T.AbstractClassDeclaration.Config>['body']>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly heritage: ListSlotHint<T.ImplementsClause.BuildArgs>;
-			readonly body: ListSlotHint<T.ClassBody.BuildArgs>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly heritage: ListSlotHint<T.ImplementsClause.BuildArgs, true>;
+			readonly body: ListSlotHint<T.ClassBody.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly attributes: () => readonly (
@@ -6640,7 +6640,7 @@ export interface Module {
 		readonly name: SlotHint<T.String | T.Identifier | T.QualifiedIdentifier>;
 		readonly body: SlotHint<T.StatementBlock, true>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly name: () => String | Identifier | QualifiedIdentifier;
@@ -6669,7 +6669,7 @@ export interface InternalModule {
 		readonly name: SlotHint<T.String | T.Identifier | T.QualifiedIdentifier>;
 		readonly body: SlotHint<T.StatementBlock, true>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly name: () => String | Identifier | QualifiedIdentifier;
@@ -6720,8 +6720,8 @@ export interface InterfaceDeclaration {
 		>;
 		readonly body: SlotHint<T.InterfaceBody>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly extendsTypeClause: ListSlotHint<T.ExtendsTypeClause.BuildArgs>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly extendsTypeClause: ListSlotHint<T.ExtendsTypeClause.BuildArgs, true>;
 		};
 	};
 	readonly name: () => Identifier;
@@ -6779,7 +6779,7 @@ export interface EnumDeclaration {
 		readonly name: SlotHint<T.Identifier>;
 		readonly body: SlotHint<NonNullable<T.EnumDeclaration.Config>['body']>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.EnumBody.BuildArgs>;
+			readonly body: ListSlotHint<T.EnumBody.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly const: () => boolean;
@@ -6817,7 +6817,7 @@ export interface EnumBody {
 			}
 		>;
 		readonly $listSlots: {
-			readonly elements: ListSlotHint<T.EnumBodyElements.BuildArgs>;
+			readonly elements: ListSlotHint<T.EnumBodyElements.BuildArgs, true>;
 		};
 	};
 	readonly elements: () => NonEmptyArray<EnumBodyElement> | undefined;
@@ -6930,7 +6930,7 @@ export interface TypeAliasDeclaration {
 		readonly value: SlotHint<NonNullable<T.TypeAliasDeclaration.Config>['value']>;
 		readonly terminator: SlotHint<NonNullable<T.TypeAliasDeclaration.Options>['terminator']>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 		};
 	};
 	readonly name: () => Identifier;
@@ -7467,8 +7467,8 @@ export interface ConstructorType {
 		readonly parameters: SlotHint<NonNullable<T.ConstructorType.Config>['parameters']>;
 		readonly type: SlotHint<NonNullable<T.ConstructorType.Config>['type']>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
 		};
 	};
 	readonly abstract: () => boolean;
@@ -8447,7 +8447,7 @@ export interface ObjectType {
 			true
 		>;
 		readonly $listSlots: {
-			readonly members: ListSlotHint<T.ObjectTypeContent.BuildArgs>;
+			readonly members: ListSlotHint<T.ObjectTypeContent.BuildArgs, true>;
 		};
 	};
 	readonly opening: () => TSKindId.Lbrace | TSKindId.LbracePipe;
@@ -8494,8 +8494,8 @@ export interface CallSignature {
 		readonly parameters: SlotHint<NonNullable<T.CallSignature.Config>['parameters']>;
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
 		};
 	};
 	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
@@ -8792,8 +8792,8 @@ export interface ConstructSignature {
 		readonly parameters: SlotHint<NonNullable<T.ConstructSignature.Config>['parameters']>;
 		readonly type: SlotHint<NonNullable<T.ConstructSignature.Config>['type'], true>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
 		};
 	};
 	readonly abstract: () => boolean;
@@ -8961,7 +8961,7 @@ export interface TupleType {
 			}
 		>;
 		readonly $listSlots: {
-			readonly tupleTypeMembers: ListSlotHint<T.TupleTypeMembers.BuildArgs>;
+			readonly tupleTypeMembers: ListSlotHint<T.TupleTypeMembers.BuildArgs, true>;
 		};
 	};
 	readonly tupleTypeMembers: () =>
@@ -9093,8 +9093,8 @@ export interface FunctionType {
 		readonly parameters: SlotHint<NonNullable<T.FunctionType.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.FunctionType.Config>['returnType']>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
 		};
 	};
 	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
@@ -9439,7 +9439,7 @@ export interface ImportTypeAttributes {
 			}
 		>;
 		readonly $listSlots: {
-			readonly elements: ListSlotHint<T.ImportAttributeElements.BuildArgs>;
+			readonly elements: ListSlotHint<T.ImportAttributeElements.BuildArgs, true>;
 		};
 	};
 	readonly elements: () =>
@@ -9494,8 +9494,8 @@ export interface ImportType {
 			true
 		>;
 		readonly $listSlots: {
-			readonly attributes: ListSlotHint<T.ImportTypeAttributes.BuildArgs>;
-			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs>;
+			readonly attributes: ListSlotHint<T.ImportTypeAttributes.BuildArgs | [readonly []]>;
+			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
 		};
 	};
 	readonly source: () => String;
@@ -9686,7 +9686,7 @@ export interface MappedType {
 		>;
 		readonly terminator: SlotHint<NonNullable<T.MappedType.Options>['terminator']>;
 		readonly $listSlots: {
-			readonly members: ListSlotHint<T.ObjectTypeContent.BuildArgs>;
+			readonly members: ListSlotHint<T.ObjectTypeContent.BuildArgs, true>;
 		};
 	};
 	readonly readonlyToken: () => MappedTypeReadonlyToken | undefined;
@@ -10338,7 +10338,7 @@ export interface AmbientDeclarationGlobal {
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly body: () => StatementBlock;
@@ -10369,7 +10369,7 @@ export interface ImportStatementClauseFrom {
 		readonly importClause: SlotHint<NonNullable<T.ImportStatementClauseFrom.Config>['importClause']>;
 		readonly source: SlotHint<T.String>;
 		readonly $listSlots: {
-			readonly importClause: ListSlotHint<T.NamedImports.BuildArgs>;
+			readonly importClause: ListSlotHint<T.NamedImports.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly importClause: () => NamespaceImport | NamedImports | ImportClauseDefaultImport;
@@ -10649,8 +10649,8 @@ export interface CallExpressionCall {
 		>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionCall.Config>['arguments']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs>;
-			readonly arguments: ListSlotHint<T.Arguments.BuildArgs>;
+			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
+			readonly arguments: ListSlotHint<T.Arguments.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly callee: () => Expression | TSKindId.Import;
@@ -10698,7 +10698,7 @@ export interface CallExpressionTemplateCall {
 		readonly callee: SlotHint<NonNullable<T.CallExpressionTemplateCall.Config>['callee']>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionTemplateCall.Config>['arguments']>;
 		readonly $listSlots: {
-			readonly arguments: ListSlotHint<T.TemplateString.BuildArgs>;
+			readonly arguments: ListSlotHint<T.TemplateString.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly callee: () => PrimaryExpression | NewExpression;
@@ -10758,8 +10758,8 @@ export interface CallExpressionMember {
 		>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionMember.Config>['arguments']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs>;
-			readonly arguments: ListSlotHint<T.Arguments.BuildArgs>;
+			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
+			readonly arguments: ListSlotHint<T.Arguments.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly callee: () => PrimaryExpression;
@@ -10920,7 +10920,7 @@ export interface ClassHeritageExtendsClause {
 		>;
 		readonly $listSlots: {
 			readonly extendsClause: ListSlotHint<T.ExtendsClause.BuildArgs>;
-			readonly implementsClause: ListSlotHint<T.ImplementsClause.BuildArgs>;
+			readonly implementsClause: ListSlotHint<T.ImplementsClause.BuildArgs, true>;
 		};
 	};
 	readonly extendsClause: () => NonEmptyArray<ExtendsClauseSingle>;
@@ -10954,7 +10954,7 @@ export interface ImportClauseDefaultImport {
 		readonly identifier: SlotHint<T.Identifier>;
 		readonly importClauseGroup: SlotHint<NonNullable<T.ImportClauseDefaultImport.Config>['importClauseGroup'], true>;
 		readonly $listSlots: {
-			readonly importClauseGroup: ListSlotHint<T.NamedImports.BuildArgs>;
+			readonly importClauseGroup: ListSlotHint<T.NamedImports.BuildArgs, true>;
 		};
 	};
 	readonly identifier: () => Identifier;
@@ -11112,7 +11112,7 @@ export interface ExportStatementDefaultFromClauseFrom {
 		readonly exportClause: SlotHint<NonNullable<T.ExportStatementDefaultFromClauseFrom.Config>['exportClause']>;
 		readonly source: SlotHint<T.String, true>;
 		readonly $listSlots: {
-			readonly exportClause: ListSlotHint<T.ExportClause.BuildArgs>;
+			readonly exportClause: ListSlotHint<T.ExportClause.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly exportClause: () => readonly ExportSpecifier[];
@@ -11630,9 +11630,9 @@ export interface MethodDefinitionPlain {
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly accessibilityModifier: () =>
@@ -11697,7 +11697,7 @@ export interface MethodDefinitionGetter {
 		readonly type: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly accessibilityModifier: () =>
@@ -11761,7 +11761,7 @@ export interface MethodDefinitionSetter {
 		readonly parameter: SlotHint<NonNullable<T.MethodDefinitionSetter.Config>['parameter']>;
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly accessibilityModifier: () =>
@@ -11847,8 +11847,8 @@ export interface MethodSignaturePlain {
 		readonly parameters: SlotHint<NonNullable<T.MethodSignaturePlain.Config>['parameters']>;
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
 		};
 	};
 	readonly accessibilityModifier: () =>
@@ -12105,8 +12105,8 @@ export interface AbstractMethodSignaturePlain {
 		readonly parameters: SlotHint<NonNullable<T.AbstractMethodSignaturePlain.Config>['parameters']>;
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly $listSlots: {
-			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs>;
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
+			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
 		};
 	};
 	readonly accessibilityModifier: () =>
@@ -12632,8 +12632,8 @@ export interface ConstructorDeclaration {
 		readonly parameters: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['parameters']>;
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly $listSlots: {
-			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | []>;
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs>;
+			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
 	readonly accessibilityModifier: () =>
@@ -12765,7 +12765,10 @@ export interface FormalParametersElementsReceiver {
 		readonly receiver: SlotHint<T.ReceiverParameterDeclaration>;
 		readonly formalParametersElementsReceiverGroup: SlotHint<T.FormalParametersElementsReceiverGroup, true>;
 		readonly $listSlots: {
-			readonly formalParametersElementsReceiverGroup: ListSlotHint<T.FormalParametersElementsReceiverGroup.BuildArgs>;
+			readonly formalParametersElementsReceiverGroup: ListSlotHint<
+				T.FormalParametersElementsReceiverGroup.BuildArgs,
+				true
+			>;
 		};
 	};
 	readonly receiver: () => ReceiverParameterDeclaration;
@@ -12803,7 +12806,7 @@ export interface FormalParametersElementsReceiverGroup {
 			}
 		>;
 		readonly $listSlots: {
-			readonly elements: ListSlotHint<T.FormalParametersElements.BuildArgs>;
+			readonly elements: ListSlotHint<T.FormalParametersElements.BuildArgs, true>;
 		};
 	};
 	readonly elements: () => NonEmptyArray<RequiredParameter | OptionalParameter> | undefined;
@@ -12876,7 +12879,7 @@ export interface InterfaceBody {
 			true
 		>;
 		readonly $listSlots: {
-			readonly members: ListSlotHint<T.ObjectTypeContent.BuildArgs>;
+			readonly members: ListSlotHint<T.ObjectTypeContent.BuildArgs, true>;
 		};
 	};
 	readonly opening: () => TSKindId.Lbrace | TSKindId.LbracePipe;

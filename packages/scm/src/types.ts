@@ -538,7 +538,7 @@ export interface String {
 			true
 		>;
 		readonly $listSlots: {
-			readonly stringContent: ListSlotHint<T.StringContent.BuildArgs>;
+			readonly stringContent: ListSlotHint<T.StringContent.BuildArgs, true>;
 		};
 	};
 	readonly stringContent: () => NonEmptyArray<StringContentText | EscapeSequence> | undefined;
@@ -568,7 +568,7 @@ export interface ImmediateString {
 			true
 		>;
 		readonly $listSlots: {
-			readonly stringContent: ListSlotHint<T.StringContent.BuildArgs>;
+			readonly stringContent: ListSlotHint<T.StringContent.BuildArgs, true>;
 		};
 	};
 	readonly stringContent: () => NonEmptyArray<StringContentText | EscapeSequence> | undefined;
@@ -769,7 +769,7 @@ export interface Predicate {
 			true
 		>;
 		readonly $listSlots: {
-			readonly parameters: ListSlotHint<T.Parameters.BuildArgs>;
+			readonly parameters: ListSlotHint<T.Parameters.BuildArgs, true>;
 		};
 	};
 	readonly prefix: () => TSKindId.Pound | TSKindId.Dot;

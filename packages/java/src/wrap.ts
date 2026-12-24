@@ -1357,6 +1357,7 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => RAW.buildTypeArguments(),
 							make: RAW.buildTypeArguments
 						},
 						(v: NonNullable<T.UnqualifiedObjectCreationExpression['_type_arguments']>) =>
@@ -1426,6 +1427,7 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 							kind: TSKindId.ClassBody as const,
 							items: 'classBodyDeclarations',
 							optional: true,
+							empty: () => RAW.buildClassBody(),
 							make: RAW.buildClassBody
 						},
 						(v: NonNullable<T.UnqualifiedObjectCreationExpression['_class_body']>) =>
@@ -1809,6 +1811,7 @@ function wrapMethodReference$with(node: Held, setter: string, args: readonly unk
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => RAW.buildTypeArguments(),
 							make: RAW.buildTypeArguments
 						},
 						(v: NonNullable<T.MethodReference['_type_arguments']>) =>
@@ -5781,6 +5784,7 @@ function wrapEnumConstant$with(node: Held, setter: string, args: readonly unknow
 							kind: TSKindId.ArgumentList as const,
 							items: 'expressions',
 							optional: true,
+							empty: () => RAW.buildArgumentList(),
 							make: RAW.buildArgumentList
 						},
 						(v: NonNullable<T.EnumConstant['_arguments']>) =>
@@ -5802,6 +5806,7 @@ function wrapEnumConstant$with(node: Held, setter: string, args: readonly unknow
 							kind: TSKindId.ClassBody as const,
 							items: 'classBodyDeclarations',
 							optional: true,
+							empty: () => RAW.buildClassBody(),
 							make: RAW.buildClassBody
 						},
 						(v: NonNullable<T.EnumConstant['_body']>) =>
@@ -9275,6 +9280,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 							items: 'statements',
 							nests: true,
 							optional: true,
+							empty: () => RAW.buildBlock(),
 							make: RAW.buildBlock
 						},
 						(v: NonNullable<T.MethodDeclaration['_body']>) =>
@@ -10671,6 +10677,7 @@ function wrapExplicitConstructorInvocationArm1$with(node: Held, setter: string, 
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => RAW.buildTypeArguments(),
 							make: RAW.buildTypeArguments
 						},
 						(v: NonNullable<T.ExplicitConstructorInvocationArm1['_type_arguments']>) =>
@@ -10760,6 +10767,7 @@ function wrapExplicitConstructorInvocationArm2$with(node: Held, setter: string, 
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => RAW.buildTypeArguments(),
 							make: RAW.buildTypeArguments
 						},
 						(v: NonNullable<T.ExplicitConstructorInvocationArm2['_type_arguments']>) =>
@@ -11023,6 +11031,7 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => RAW.buildTypeArguments(),
 							make: RAW.buildTypeArguments
 						},
 						(v: NonNullable<T.ObjectCreationExpressionArm['_type_arguments']>) =>
@@ -11111,6 +11120,7 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 							kind: TSKindId.ClassBody as const,
 							items: 'classBodyDeclarations',
 							optional: true,
+							empty: () => RAW.buildClassBody(),
 							make: RAW.buildClassBody
 						},
 						(v: NonNullable<T.ObjectCreationExpressionArm['_class_body']>) =>
@@ -11192,6 +11202,7 @@ function wrapMethodInvocationArm$with(node: Held, setter: string, args: readonly
 							kind: TSKindId.TypeArguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => RAW.buildTypeArguments(),
 							make: RAW.buildTypeArguments
 						},
 						(v: NonNullable<T.MethodInvocationArm['_type_arguments']>) =>

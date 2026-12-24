@@ -1810,6 +1810,7 @@ function wrapTryStatement$with(node: Held, setter: string, args: readonly unknow
 					items: 'statements',
 					nests: true,
 					optional: true,
+					empty: () => RAW.buildFinallyClause(RAW.buildStatementBlock()),
 					make: RAW.buildStatementBlock
 				},
 				handle,
@@ -4618,6 +4619,7 @@ function wrapNewExpression$with(node: Held, setter: string, args: readonly unkno
 							kind: TSKindId.Arguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => RAW.buildArguments(),
 							make: RAW.buildArguments
 						},
 						(v: NonNullable<T.NewExpression['_arguments']>) =>
@@ -7155,6 +7157,7 @@ function wrapModule$with(node: Held, setter: string, args: readonly unknown[]): 
 							items: 'statements',
 							nests: true,
 							optional: true,
+							empty: () => RAW.buildStatementBlock(),
 							make: RAW.buildStatementBlock
 						},
 						(v: NonNullable<T.Module['_body']>) =>
@@ -7217,6 +7220,7 @@ function wrapInternalModule$with(node: Held, setter: string, args: readonly unkn
 							items: 'statements',
 							nests: true,
 							optional: true,
+							empty: () => RAW.buildStatementBlock(),
 							make: RAW.buildStatementBlock
 						},
 						(v: NonNullable<T.InternalModule['_body']>) =>
@@ -12433,6 +12437,7 @@ function wrapImportType$with(node: Held, setter: string, args: readonly unknown[
 							kind: TSKindId.ImportTypeAttributes as const,
 							items: 'elements',
 							optional: true,
+							empty: () => RAW.buildImportTypeAttributes(),
 							make: RAW.buildImportTypeAttributes
 						},
 						(v: NonNullable<T.ImportType['_attributes']>) =>
